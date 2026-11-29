@@ -42,3 +42,23 @@ Registered 29 November 2026, before any code for these tests was written. They f
 * **Reading:** if test bits per character stay within 0.2 of G's, a two-character visual unit is about 2× cheaper in the body at matched quality.
 
 All endpoints use the same 262,144 test targets and the article bootstrap. There is no checkpoint selection, no change of criteria and no seed rerun.
+
+## Addendum to E12b, registered 29 November 2026 before the controls were run
+
+E12b found a k-NN radical accuracy of 66.0 % for the trained pixel lexicon, against 5.1 % for table rows. Radicals are shared pixels, so part of that structure is visible before any training. Two controls separate what training adds:
+
+* **Raw pixels:** the same k-NN (k = 10, cosine, leave-one-out) on the 1,024 pixel values of each glyph cell.
+* **Untrained encoder:** the same k-NN on the output of the glyph encoder at its random initialisation (seed 20261129), before any update.
+
+The same two controls are computed for the Simplified–Traditional variant AUC.
+
+**Reading:**
+* If raw pixels or the untrained encoder reach the trained lexicon's accuracy, the radical system is *visible in the input*, and the model keeps it. A table cannot use it either way.
+* If the trained lexicon is higher, training on text sharpens it.
+
+## E13c: does a reader trained on Chinese see cuneiform sign families? (registered with the addendum)
+
+* **Test:** the frozen Chinese glyph encoder of E4 (arm G), which has never seen a cuneiform sign, encodes every assigned cuneiform sign from its Noto Sans Cuneiform cell.
+* **Family labels:** from the Unicode names, as in [E13](cuneiform_protocol.md). Signs whose family has at least 2 members are scored.
+* **Endpoint:** k-NN family accuracy (k = 10, cosine, leave-one-out), against raw pixels, the untrained encoder and the family base rate.
+* **Reading:** an accuracy above raw pixels and above the untrained encoder would mean that the shape code learned from Chinese text transfers to a script 4,500 years older. Otherwise the family structure is in the pixels alone.
