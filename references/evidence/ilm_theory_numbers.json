@@ -1,0 +1,101 @@
+{
+ "reported_inputs": {
+  "next_word_passages": 9216,
+  "absent_passages": 6723,
+  "two_word_eligible": 5618,
+  "three_word_eligible": 5162,
+  "arms": {
+   "consecutive": {
+    "first": 1145,
+    "absent": 210,
+    "two": 85,
+    "three": 8
+   },
+   "endpoint": {
+    "first": 897,
+    "absent": 132,
+    "two": 52,
+    "three": 5
+   },
+   "local_count": {
+    "first": 1308,
+    "absent": 668,
+    "two": 194,
+    "three": 25
+   }
+  },
+  "copa_mirrored_pairs": 500,
+  "copa_both_correct_consecutive": 41,
+  "first_word_misses": 8071,
+  "misses_reference_lower": 8070
+ },
+ "true_visible_rate_pi": 0.2705078125,
+ "arms": {
+  "consecutive": {
+   "first_rate": 0.1242404513888889,
+   "present_correct": 935,
+   "present_rate": 0.3750501403931007,
+   "absent_rate": 0.031236055332440876,
+   "two_rate": 0.015129939480242079,
+   "three_rate": 0.0015497869043006587,
+   "second_given_first": 0.12177949541476943,
+   "third_given_two": 0.10243179798071883,
+   "chunk_coherence_2": 0.9801919910414978
+  },
+  "endpoint": {
+   "first_rate": 0.09733072916666667,
+   "present_correct": 765,
+   "present_rate": 0.30685920577617326,
+   "absent_rate": 0.01963409192324855,
+   "two_rate": 0.009255962976148096,
+   "three_rate": 0.0009686168151879117,
+   "second_given_first": 0.09509805439039114,
+   "third_given_two": 0.1046478705331863,
+   "chunk_coherence_2": 0.9770609467802059
+  },
+  "local_count": {
+   "first_rate": 0.14192708333333334,
+   "present_correct": 640,
+   "present_rate": 0.2567188126754914,
+   "absent_rate": 0.09936040458128811,
+   "two_rate": 0.034531861872552506,
+   "three_rate": 0.0048430840759395586,
+   "second_given_first": 0.24330706346899378,
+   "third_given_two": 0.14024972339499198,
+   "chunk_coherence_2": 1.7143103187540112
+  }
+ },
+ "present_absent_decomposition": {
+  "present_advantage_visual_minus_count": 295,
+  "absent_deficit_visual_minus_count": -458,
+  "net": -163,
+  "oracle_router_ceiling": 1603,
+  "oracle_router_rate": 0.17393663194444445
+ },
+ "presence_only_gain_ceiling_nats": {
+  "m=0.02": 0.4892072348086435,
+  "m=0.05": 0.2640237736877179,
+  "m=0.1": 0.11596366165040453,
+  "m=0.15": 0.04797879855712339,
+  "m=0.2": 0.014383738427956858,
+  "m=0.27": 6.539111577700922e-07,
+  "m=0.35": 0.014474590216273842,
+  "m=0.5": 0.10938391256606575
+ },
+ "descriptor_collision_df_fraction": 0.0022474649230168125,
+ "descriptor_window_entropy_upper_bits": 0.215756632609614,
+ "copa": {
+  "both_correct": 41,
+  "rate": 0.082,
+  "premise_blind_ceiling": 0,
+  "independent_fair_coin_expectation": 125.0,
+  "flips_lower_bound": 41
+ },
+ "search_error_rate_upper": 0.00012390038409119069,
+ "capacity": {
+  "parameters": 759351,
+  "bits_per_parameter_assumed": 2.0,
+  "parametric_capacity_megabits": 1.518702,
+  "note": "2 bits/parameter is an empirical estimate for transformers (Allen-Zhu & Li 2024); an assumption, not a measurement for this model"
+ }
+}
