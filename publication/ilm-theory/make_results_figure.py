@@ -23,7 +23,7 @@ def main():
     colors = {"T": "muted", "G": "vis", "GT": "lean", "E": "cnt"}
     names = {"T": "table", "G": "glyph", "GT": "glyph + table", "E": "IDS etymology"}
     L = [r"\documentclass[tikz,border=6pt]{standalone}", r"\input{figstyle}", r"\begin{document}", r"\begin{tikzpicture}",
-         r"\pgfplotsset{every axis/.append style={label style={font=\scriptsize},tick label style={font=\scriptsize},legend style={font=\scriptsize,draw=none,fill=none},axis lines=left}}"]
+         r"\pgfplotsset{every axis/.append style={label style={font=\scriptsize},tick label style={font=\scriptsize},legend style={font=\scriptsize,draw=none,fill=none},axis lines=left,scaled ticks=false,xticklabel style={/pgf/number format/fixed}}}"]
     # (a) E4 curves
     L.append(r"\begin{axis}[name=a,width=8.6cm,height=5.6cm,xmode=log,log basis x=2,xlabel={training characters seen},ylabel={test bits per character},"
              r"legend style={at={(0.98,0.98)},anchor=north east},title={\small\textbf{a}\enspace E4: four lexicons on Chinese Wikipedia}]")
@@ -36,9 +36,9 @@ def main():
     bins = ["all", "0", "1-9", "10-99", "100-999", ">=1000"]
     lab = {"all": "all", "0": "unseen", "1-9": "1--9", "10-99": "10--99", "100-999": "100--999", ">=1000": "$\\ge$1000"}
     L.append(r"\begin{axis}[name=b,at={($(a.east)+(2.4cm,0)$)},anchor=west,width=8.6cm,height=5.6cm,xbar=0pt,bar width=4pt,"
-             r"ytick={0,1,2,3,4,5},yticklabels={" + ",".join(lab[b] for b in bins) + r"},y dir=reverse,"
+             r"ytick={0,1,2,3,4,5},ymin=-0.7,ymax=5.7,yticklabels={" + ",".join(lab[b] for b in bins) + r"},y dir=reverse,"
              r"xlabel={paired difference against the table (bits per character)},title={\small\textbf{b}\enspace Where pixels help: by training count},"
-             r"legend style={at={(0.98,0.02)},anchor=south east}]")
+             r"legend style={at={(0.02,0.98)},anchor=north west},legend cell align=left]")
     if e4 and e4.get("paired"):
         for key, c, nm in (("G-T", "vis", "glyph $-$ table"), ("GT-T", "lean", "glyph+table $-$ table"), ("E-T", "cnt", "IDS $-$ table")):
             if key not in e4["paired"]:
@@ -54,7 +54,7 @@ def main():
     L.append(r"\end{axis}")
     # (c) E5
     L.append(r"\begin{axis}[name=c,at={($(a.south west)+(0,-2.2cm)$)},anchor=north west,width=8.6cm,height=5.2cm,xbar,bar width=6pt,"
-             r"ytick={0,1,2,3,4,5,6},yticklabels={1--9,10--99,100--999,1k--10k,$\ge$10k,rare inflected,rare other},y dir=reverse,"
+             r"ytick={0,1,2,3,4,5,6},ymin=-0.7,ymax=6.7,yticklabels={1--9,10--99,100--999,1k--10k,$\ge$10k,rare inflected,rare other},y dir=reverse,"
              r"xlabel={token $-$ glyph log-loss (nats per word)},title={\small\textbf{c}\enspace E5: English, by memory count}]")
     if e5:
         rows = [e5["bins"][b]["token_minus_glyph_nats"] for b in ("1-9", "10-99", "100-999", "1000-9999", ">=10000")]
@@ -65,7 +65,7 @@ def main():
     L.append(r"\end{axis}")
     # (d) memory experiments
     L.append(r"\begin{axis}[name=d,at={($(c.east)+(2.4cm,0)$)},anchor=west,width=8.6cm,height=5.2cm,xbar,bar width=6pt,"
-             r"ytick={0,1,2},yticklabels={E6 pruned,E9 modified KN,E10 3.7$\times$ data},y dir=reverse,"
+             r"ytick={0,1,2},ymin=-0.7,ymax=2.7,yticklabels={E6 pruned,E9 modified KN,E10 3.7$\times$ data},y dir=reverse,"
              r"xlabel={change in held log-loss vs the previous memory (nats)},title={\small\textbf{d}\enspace The count memory}]")
     rows = []
     for i, v in enumerate(("v3p", "v3m", "v3x")):

@@ -28,6 +28,7 @@
 \newtheorem*{design}{Design consequence}
 \newtheorem*{falsifier}{What would break it}
 
+\newcommand{\zhg}[1]{\raisebox{-0.18em}{\includegraphics[height=1.05em]{figures/zh/u#1.png}}}
 \newcommand{\checked}[1]{\hfill{\small Lean: \lean{#1}}}
 
 \title{\textbf{Why a visual reader can learn language structure, and what it still lacks}\\[4pt]
@@ -260,6 +261,8 @@ One Kneser--Ney context assigns $p(y)=(k_y+\beta\,l_y)/N$, with discounted count
 
 \paragraph{Measured: two forces on one gate.} Autograd through the trained PTLM v3 on 5,568 held targets gives the real backward signal on the pointer gate's logit. Targets already in the history push it open: mean $-0.065$, and 29\% of them push open. New words push it shut: $+0.068$, with 0.4\% pushing open. The net is $+0.0001$, as \cref{thm:gate} requires at a trained, stationary gate. One scalar gate serves two kinds of future, and its value differs only slightly between them (0.106 against 0.074). This locates v3's absent-word top-1 deficit (\cref{sec:test}) in the gate's discrimination, not in the memory or the tilt.
 
+\paragraph{Measured: how a glyph teaches its relatives.} For the trained Chinese glyph lexicon of E4 (\cref{sec:etym}), we computed the exact first-order effect of one gradient step on 64 real test contexts. With the body's state fixed, that is a forward-mode Jacobian--vector product over all 22,298 characters. Among the twelve characters whose log-probability rises most besides the target, 45.1\% share the target's Kangxi radical, against 3.9\% for the table lexicon and 2.1\% by chance. Same-radical characters gain relative to the others in 56 of 64 contexts. Many of the remaining co-gainers share the target's sound component instead: \zhg{749c} lifts \zhg{58b4}, \zhg{71bf}, \zhg{66c2}, \zhg{78fa} and \zhg{6497}, all built on \zhg{9ec4}. The script's etymology appears in the learning dynamics exactly as \cref{thm:kernel} describes, although the model was never given a decomposition.
+
 %======================================================================
 \section{From one-step prediction to autonomous writing}
 %======================================================================
@@ -343,6 +346,25 @@ A multiplier is a ratio of costs at \emph{matched quality} $Q$, stated per cost 
 \paragraph{Where $1{,}000\times$ can and cannot come from.} It cannot come from information on clean print (\cref{cor:inj}). Compute ratios depend on $Q$, because a count memory plateaus while a transformer keeps improving. The one source that grows without bound is the lexical parameter ratio, linear in $V$, as Heaps' law grows $V$ with the corpus. None of these ratios is a meaning result.
 
 %======================================================================
+\section{Etymology in pixels: Chinese characters and English morphology}\label{sec:etym}
+%======================================================================
+
+\Cref{thm:kernel} predicts that a pixel lexicon shares evidence among words with shared parts, and a table cannot. Two registered tests ask whether that sharing is real and where it pays (protocol \texttt{ilm\_etymology\_protocol.md}; \cref{fig:etym}).
+
+\paragraph{E4: Chinese characters.} Four lexicons share one causal transformer (width 128, 4 layers). They train on the same $2^{23}$ characters of Chinese Wikipedia and are scored with an exact softmax over all 20,992 CJK Unified Ideographs plus every other training character (22,298 events):
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item a table (T);
+\item a pixel function of Noto Sans CJK cells (G);
+\item pixels plus a table residual (GT);
+\item a symbolic decomposition into Kangxi radicals and IDS components (E).
+\end{itemize}
+Against the table, the pixel lexicon is decisively better on characters never seen in training: $-19.8$ bits per character [$-21.8$, $-19.2$]. It is also better on characters seen 1--9 times: $-3.9$ [$-5.1$, $-2.4$]. It is worse overall: $+1.32$ [$+1.23$, $+1.40$]. A pixel function cannot store arbitrary per-character frequencies (\cref{thm:cap}), so the registered success rule fails. The family-level radical log-loss does not differ significantly on rare characters. The learning dynamics, however, follow radicals and phonetic series (\cref{sec:dyn}).
+
+\paragraph{E11: counts plus pixels.} A character Kneser--Ney memory built in 12\,s reaches 6.08 test bits per character. The table transformer reaches 7.67 after 1,141\,s of training on the same data. Mixed with the memory, the pixel lexicon beats the table on unseen ($-6.7$ bits) and rarely seen ($-0.57$) characters, but not overall ($+0.06$). E11b measures how much more compute the transformer needs to reach the memory's quality.
+
+\paragraph{E5: English morphology.} In the frozen E2 comparison, the pixel lexicon's advantage over the token table is concentrated on rare words: $+0.187$ nats [0.120, 0.260] for words seen 10--99 times, and $+0.197$ [0.167, 0.227] for 100--999. It is near zero for frequent words. Against the registered prediction, the advantage is not on inflected forms of frequent lemmas ($-0.001$ [$-0.060$, 0.049]).
+
+%======================================================================
 \section{Insights from other fields that change a design}
 %======================================================================
 
@@ -406,6 +428,10 @@ Numbers: \texttt{scripts/ilm\_theory\_numbers.py} and \texttt{scripts/measure\_d
 \begin{figure}[p]\centering
 \includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{figures/fig_efficiency.pdf}
 \caption{Registered efficiency and induction tests at one quality level, PTLM v2 on 64 held books. \textbf{a},~\textbf{b},~A standard token transformer at $1\times$, $4\times$ and $16\times$ v2's CPU fitting time never reaches v2 (shaded: 95\% book-bootstrap interval). \textbf{c},~Learned parameters of the glyph lexicon and of its token-table twin. \textbf{d},~Referent rebinding, the prediction of \cref{thm:ind}.}\label{fig:eff}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{figures/fig_etymology.pdf}
+\caption{Etymology in pixels. \textbf{a},~Test bits per character of four Chinese lexicons as training proceeds. \textbf{b},~Paired differences against the table by how often the target was seen in training (95\% article-bootstrap intervals). \textbf{c},~English: token-table minus pixel-lexicon loss by memory count. \textbf{d},~The count memory experiments.}\label{fig:etym}
 \end{figure}
 \begin{figure}[p]\centering
 \includegraphics[width=0.85\linewidth]{figures/fig_specimen.pdf}

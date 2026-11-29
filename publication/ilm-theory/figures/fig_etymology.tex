@@ -1,0 +1,26 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+\pgfplotsset{every axis/.append style={label style={font=\scriptsize},tick label style={font=\scriptsize},legend style={font=\scriptsize,draw=none,fill=none},axis lines=left,scaled ticks=false,xticklabel style={/pgf/number format/fixed}}}
+\begin{axis}[name=a,width=8.6cm,height=5.6cm,xmode=log,log basis x=2,xlabel={training characters seen},ylabel={test bits per character},legend style={at={(0.98,0.98)},anchor=north east},title={\small\textbf{a}\enspace E4: four lexicons on Chinese Wikipedia}]
+\addplot[muted,thick,mark=*,mark size=1.4pt] coordinates {(262144,9.8417) (524288,9.8464) (1048576,9.4793) (2097152,8.9547) (4194304,8.5197) (8388608,7.6673)};
+\addlegendentry{table}
+\addplot[vis,thick,mark=*,mark size=1.4pt] coordinates {(262144,12.4651) (524288,11.8317) (1048576,10.8706) (2097152,10.2544) (4194304,9.6593) (8388608,8.9851)};
+\addlegendentry{glyph}
+\end{axis}
+\begin{axis}[name=b,at={($(a.east)+(2.4cm,0)$)},anchor=west,width=8.6cm,height=5.6cm,xbar=0pt,bar width=4pt,ytick={0,1,2,3,4,5},ymin=-0.7,ymax=5.7,yticklabels={all,unseen,1--9,10--99,100--999,$\ge$1000},y dir=reverse,xlabel={paired difference against the table (bits per character)},title={\small\textbf{b}\enspace Where pixels help: by training count},legend style={at={(0.02,0.98)},anchor=north west},legend cell align=left]
+\addplot[fill=vis!60,draw=vis,error bars/.cd,x dir=both,x explicit] coordinates {(1.3178,0) -= (0.0892,0) += (0.0794,0) (-19.7566,1) -= (2.0172,0) += (0.5177,0) (-3.8514,2) -= (1.2239,0) += (1.4171,0) (1.3278,3) -= (0.2141,0) += (0.2011,0) (3.7926,4) -= (0.2254,0) += (0.2924,0) (1.0827,5) -= (0.0569,0) += (0.0542,0)};
+\addlegendentry{glyph $-$ table}
+\draw[muted] (axis cs:0,-0.5) -- (axis cs:0,5.5);
+\end{axis}
+\begin{axis}[name=c,at={($(a.south west)+(0,-2.2cm)$)},anchor=north west,width=8.6cm,height=5.2cm,xbar,bar width=6pt,ytick={0,1,2,3,4,5,6},ymin=-0.7,ymax=6.7,yticklabels={1--9,10--99,100--999,1k--10k,$\ge$10k,rare inflected,rare other},y dir=reverse,xlabel={token $-$ glyph log-loss (nats per word)},title={\small\textbf{c}\enspace E5: English, by memory count}]
+\addplot[fill=vis!60,draw=vis,error bars/.cd,x dir=both,x explicit] coordinates {(0.0554,0) -= (0.0910,0) += (0.0925,0) (0.1867,1) -= (0.0664,0) += (0.0730,0) (0.1969,2) -= (0.0297,0) += (0.0300,0) (-0.0027,3) -= (0.0134,0) += (0.0130,0) (0.0168,4) -= (0.0032,0) += (0.0031,0) (-0.0014,5) -= (0.0590,0) += (0.0506,0) (0.1735,6) -= (0.0620,0) += (0.0668,0)};
+\draw[muted] (axis cs:0,-0.5) -- (axis cs:0,6.5);
+\end{axis}
+\begin{axis}[name=d,at={($(c.east)+(2.4cm,0)$)},anchor=west,width=8.6cm,height=5.2cm,xbar,bar width=6pt,ytick={0,1,2},ymin=-0.7,ymax=2.7,yticklabels={E6 pruned,E9 modified KN,E10 3.7$\times$ data},y dir=reverse,xlabel={change in held log-loss vs the previous memory (nats)},title={\small\textbf{d}\enspace The count memory}]
+\addplot[fill=good!60,draw=good,error bars/.cd,x dir=both,x explicit] coordinates {(-0.0002,0) -= (0.0037,0) += (0.0038,0)};
+\draw[muted] (axis cs:0,-0.5) -- (axis cs:0,2.5);
+\end{axis}
+\end{tikzpicture}
+\end{document}
