@@ -1,0 +1,78 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\definecolor{tfm}{HTML}{4D4D4D}
+\begin{document}
+\begin{tikzpicture}
+  \pgfplotsset{every axis/.append style={label style={font=\scriptsize},tick label style={font=\scriptsize},
+    legend style={font=\scriptsize,draw=none,fill=none},axis lines=left}}
+  % (a) top-1 against compute
+  \begin{axis}[name=a,width=9.6cm,height=5.6cm,xmode=log,log basis x=2,xmin=0.8,xmax=20,
+      xtick={1,4,16},xticklabels={$1\times$,$4\times$,$16\times$},ymin=0,ymax=26,
+      xlabel={CPU fitting time (multiples of v2's 224\,s)},ylabel={exact next run, all targets (\%)},
+      title={\small\textbf{a}\enspace E3: a standard transformer against PTLM v2}]
+    \fill[vis!12] (axis cs:0.8,21.66) rectangle (axis cs:20,22.89);
+    \addplot[vis,very thick,domain=0.8:20] {22.27};
+    \addplot[cnt,dashed,thick,domain=0.8:20] {19.45};
+    \addplot[tfm,thick,mark=*,mark size=1.8pt] coordinates {(1,9.76) (4,12.91) (16,17.09)};
+    \node[font=\tiny,vis,anchor=south west] at (axis cs:0.85,22.9) {PTLM v2 (pixel lexicon + count memory) at $1\times$: 22.27\,\% [21.66, 22.89]};
+    \node[font=\tiny,cnt,anchor=north west] at (axis cs:0.85,19.2) {count rule (no training): 19.45\,\%};
+    \node[font=\tiny,tfm,anchor=west] at (axis cs:16.5,17.09) {17.09};
+    \node[font=\tiny,tfm,anchor=north] at (axis cs:4,12.6) {12.91};
+    \node[font=\tiny,tfm,anchor=north] at (axis cs:1,9.4) {9.76};
+    \node[font=\tiny,tfm,anchor=north west,align=left] at (axis cs:5,11.6) {token transformer,\\17.8\,M parameters,\\no count memory};
+  \end{axis}
+  \node[note,anchor=north west,text width=9.0cm] at ($(a.outer south west)+(0,-0.05)$) {Same books, same 89,088 held targets,
+    same 4-core CPU, 3 threads each. No budget reaches v2, so the registered compute multiplier at this quality is
+    $>16\times$. The transformer is still improving; no larger number is claimed.};
+
+  % (b) log-loss against compute
+  \begin{axis}[name=b,at={($(a.east)+(2.2cm,0)$)},anchor=west,width=9.6cm,height=5.6cm,xmode=log,log basis x=2,
+      xmin=0.8,xmax=20,xtick={1,4,16},xticklabels={$1\times$,$4\times$,$16\times$},ymin=4.5,ymax=6.6,
+      xlabel={CPU fitting time (multiples of v2's 224\,s)},ylabel={log-loss, all targets (nats)},
+      title={\small\textbf{b}\enspace The gap is the rote tail, bought with storage}]
+    \fill[vis!12] (axis cs:0.8,4.765) rectangle (axis cs:20,4.976);
+    \addplot[vis,very thick,domain=0.8:20] {4.870};
+    \addplot[tfm,thick,mark=*,mark size=1.8pt] coordinates {(1,6.352) (4,5.873) (16,5.361)};
+    \node[font=\tiny,vis,anchor=north west] at (axis cs:0.85,4.75) {PTLM v2: 4.870 [4.765, 4.976]};
+    \node[font=\tiny,tfm,anchor=south west] at (axis cs:1.05,6.36) {6.352};
+    \node[font=\tiny,tfm,anchor=south west] at (axis cs:4.2,5.88) {5.873};
+    \node[font=\tiny,tfm,anchor=south] at (axis cs:16,5.40) {5.361};
+  \end{axis}
+  \node[note,anchor=north west,text width=9.0cm] at ($(b.outer south west)+(0,-0.05)$) {At $16\times$ the transformer's
+    deficit is widest on words absent from the history: 5.06\,\% top-1 against 8.95\,\% for v2 and 9.43\,\% for counts.
+    The count memory stores that tail in one pass; gradient descent learns it exposure by exposure. Storage runs the
+    other way: 2.15\,GB of counts against 71\,MB of transformer weights.};
+
+  % (c) parameters
+  \begin{axis}[name=c,at={($(a.outer south west)+(0,-1.9cm)$)},anchor=outer north west,width=9.6cm,height=5.4cm,
+      xbar,bar width=9pt,bar shift=0pt,xmode=log,xmin=1e4,xmax=3e8,log origin=infty,ytick={tfm,tokall,glyall,toklex,glylex},enlarge y limits=0.14,
+      symbolic y coords={tfm,tokall,glyall,toklex,glylex},
+      yticklabels={{transformer (E3)},{token twin, whole},{glyph v2, whole},{token twin, lexicon},{glyph v2, lexicon}},
+      yticklabel style={font=\scriptsize},xlabel={learned parameters},
+      nodes near coords,every node near coord/.append style={font=\tiny,anchor=west},point meta=explicit symbolic,
+      title={\small\textbf{c}\enspace E2: the lexicon as a function of pixels, not a table}]
+    \addplot[fill=vis!70,draw=vis] coordinates {(66208,glylex) [66,208] (369494,glyall) [369,494]};
+    \addplot[fill=tfm!40,draw=tfm] coordinates {(11472672,toklex) [{11,472,672 ($173\times$)}]
+      (11775958,tokall) [{11,775,958 ($31.9\times$)}] (17752208,tfm) [17,752,208]};
+  \end{axis}
+  \node[note,anchor=north west,text width=9.0cm] at ($(c.outer south west)+(0,-0.05)$) {Token twin = v2 with an embedding
+    row per run ($V=119{,}507$) instead of the letter CNN and run encoder. It is \emph{worse}: $+0.033$ nats
+    [0.029, 0.037] and 47 against 70 LAMBADA words. A token lexicon grows as $V d$; the glyph encoder does not
+    depend on $V$. The ratio reaches $1{,}000\times$ at $V\approx 690{,}000$ (formula, not measured quality).};
+
+  % (d) E1 referent rebinding
+  \begin{axis}[name=d,at={($(c.east)+(2.2cm,0)$)},anchor=west,width=9.6cm,height=5.4cm,ybar,bar width=14pt,
+      ymin=0,ymax=26,ylabel={both-correct referent pairs (of 216)},symbolic x coords={v1,v2,v3,blind},xtick=data,
+      xticklabels={v1 tilt,v2 pointer,v3 + induction,v3 blind twin},enlarge x limits=0.18,
+      nodes near coords,every node near coord/.append style={font=\tiny},
+      title={\small\textbf{d}\enspace E1: exact pixel identity rebinds a renamed referent}]
+    \addplot[fill=vis!70,draw=vis] coordinates {(v1,0) (v2,0) (v3,8) (blind,0)};
+    \draw[bad,dashed,thick] (axis cs:v1,21.6) -- (axis cs:blind,21.6);
+    \node[font=\tiny,bad,anchor=south east] at (axis cs:blind,21.8) {registered bar: 10\,\% = 21.6 pairs};
+  \end{axis}
+  \node[note,anchor=north west,text width=9.0cm] at ($(d.outer south west)+(0,-0.05)$) {An equality-only cache commutes
+    with renaming (\leanname{induction\_rebinds}); a fixed table cannot follow a rename
+    (\leanname{table\_cannot\_follow\_rename}). First rebindings in any arm, but below the bar: only 25 of 216 original
+    referents are recalled, 8 of them rebind. LAMBADA final words: 2 (v1), 70 (v2), 401 (v3) of 5,153.};
+\end{tikzpicture}
+\end{document}
