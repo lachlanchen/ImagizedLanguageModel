@@ -33,6 +33,26 @@ def read(p):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def units():
+    """Information per visual unit, from frozen evidence (bits)."""
+    import math
+    e11 = read("e11_zh/summary.json")
+    words = json.loads((ROOT / "data/ptlm/vocab.json").read_text())
+    t = np.load(EV / "ptlm_v3p/teacher_forced.npz")
+    y = t["target"].reshape(-1)
+    letters = float(np.mean([len(words[i]) for i in y]))
+    bits_word = float(-t["lq_B"].reshape(-1).mean() / math.log(2))
+    c = np.load(ROOT / "data/zh_glyph/counts.npy").astype(float)
+    pz = c[c > 0] / c.sum()
+    u = np.load(ROOT / "data/ptlm/memory.npz")["unigram_raw"].astype(float)
+    pe = u[u > 0] / u.sum()
+    return [
+        dict(unit="Chinese character", context=e11["bpc"]["KN+T"]["all"] if e11 else None, unigram=float(-(pz * np.log2(pz)).sum()), capacity=math.log2(22298)),
+        dict(unit="English word shape", context=bits_word, unigram=float(-(pe * np.log2(pe)).sum()), capacity=math.log2(len(words))),
+        dict(unit="English letter cell", context=bits_word / letters, unigram=None, capacity=math.log2(52)),
+    ]
+
+
 def main():
     from ilm.visual_lm.ptlm_memory import LETTERS
     from scripts.train_ptlm import letter_cells
@@ -64,6 +84,9 @@ def main():
         kernel=read("e4_zh/kernel_transfer.json"),
         e6=read("ptlm_v3p/summary.json"),
         e11=read("e11_zh/summary.json"),
+        e12=read("e12_zh/forms_structure.json"),
+        e12c=read("e12_zh/chunk.json"),
+        units=units(),
         e11b=read("e11b_zh/T_long.json"),
         e6_memory=read("ptlm_v3p/memory.json"),
         images=dict(english=english, zh=zh),

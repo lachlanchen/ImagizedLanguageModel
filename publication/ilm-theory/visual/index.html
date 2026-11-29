@@ -127,7 +127,7 @@ nav.toc a:hover { color: var(--ink); }
   <div class="facts" id="hero-facts"></div>
   <nav class="toc" aria-label="Sections">
     <a href="#loop">The loop</a><a href="#flow">Gradient flow</a><a href="#gate">Two forces on one gate</a>
-    <a href="#kernel">How a glyph teaches its relatives</a><a href="#evidence">Evidence</a><a href="#proofs">Proof map</a><a href="#structure">Synthesis</a><a href="#limits">What is not shown</a>
+    <a href="#kernel">How a glyph teaches its relatives</a><a href="#image">Language is image</a><a href="#evidence">Evidence</a><a href="#proofs">Proof map</a><a href="#structure">Synthesis</a><a href="#limits">What is not shown</a>
   </nav>
 </header>
 
@@ -185,9 +185,18 @@ nav.toc a:hover { color: var(--ink); }
   <div id="kernel-body" style="display:grid; gap:22px"></div>
 </section>
 
+<section id="image">
+  <div class="prose">
+    <div class="eyebrow">5 · Language is image</div>
+    <h2>Information, forms and reading speed</h2>
+    <p>A glyph adds nothing about the next sign once its identity is known (<span class="lean">injective_no_excess</span>). What it does carry is information about how the sign behaves, and that is worth at most <span class="math">I(θ; S)</span> in learning however much data follows (<span class="lean">shape_information_bound</span>). So shapes pay on the tail. Reading whole visual units raises the information per step, and the reading cost falls by a factor between k and k² (<span class="lean">chunk_cost</span>).</p>
+  </div>
+  <div id="image-body" style="display:grid; gap:22px"></div>
+</section>
+
 <section id="evidence">
   <div class="prose">
-    <div class="eyebrow">5 · Registered results</div>
+    <div class="eyebrow">6 · Registered results</div>
     <h2>Evidence</h2>
     <p>Each comparison was registered before fitting, with fixed endpoints and decision rules. Intervals are 95% bootstrap intervals over held books or articles.</p>
   </div>
@@ -196,7 +205,7 @@ nav.toc a:hover { color: var(--ink); }
 
 <section id="proofs">
   <div class="prose">
-    <div class="eyebrow">6 · Lean 4, Mathlib v4.12.0</div>
+    <div class="eyebrow">7 · Lean 4, Mathlib v4.12.0</div>
     <h2>Proof map</h2>
     <p id="proof-summary">Every result of the theory, with an edge wherever one proof cites another. Select a node to read its statement. Size shows how many later results build on it.</p>
   </div>
@@ -211,7 +220,7 @@ nav.toc a:hover { color: var(--ink); }
 
 <section id="structure">
   <div class="prose">
-    <div class="eyebrow">7 · Synthesis</div>
+    <div class="eyebrow">8 · Synthesis</div>
     <h2>What the dynamics can teach, and what they cannot</h2>
     <p>Each mechanism below turns a gradient into a specific kind of language structure. Each has a theorem saying what it can reach, and a measurement saying what it reached.</p>
   </div>
@@ -231,7 +240,7 @@ nav.toc a:hover { color: var(--ink); }
 
 <section id="limits">
   <div class="prose">
-    <div class="eyebrow">8 · Scope</div>
+    <div class="eyebrow">9 · Scope</div>
     <h2>What is not shown</h2>
   </div>
   <ul class="limits">
@@ -259,6 +268,7 @@ nav.toc a:hover { color: var(--ink); }
     safe("flow", () => flow());
     safe("gate", () => gate(D));
     safe("kernel", () => kernel(D));
+    safe("image", () => image(D));
     safe("evidence", () => evidence(D));
     safe("proofs", () => proofs(D));
   }).catch(err => {
@@ -592,6 +602,64 @@ nav.toc a:hover { color: var(--ink); }
     });
   }
 
+  // ------------------------------------------------------------------ 5. language is image
+  function image(D) {
+    const body = document.getElementById("image-body");
+    if (D.units) {
+      const plate = el("div", { class: "plate plate-grid" }); body.appendChild(plate);
+      const f = el("div", { class: "figure" }); plate.appendChild(f);
+      const W = 520, H = 210, m = { l: 150, r: 60, t: 22, b: 30 };
+      const svg = d3.select(f).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Information per visual unit");
+      const x = d3.scaleLinear().domain([0, 18]).range([m.l, W - m.r]);
+      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
+      svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 2).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--muted)").text("bits per visual unit");
+      D.units.forEach((u, i) => {
+        const y = m.t + i * 56;
+        svg.append("text").attr("x", m.l - 8).attr("y", y + 22).attr("text-anchor", "end").style("font-size", "12px").text(u.unit);
+        svg.append("rect").attr("x", m.l).attr("y", y + 6).attr("height", 12).attr("width", x(u.capacity) - m.l).style("fill", "var(--paper)").style("stroke", "var(--rule)");
+        if (u.unigram) svg.append("rect").attr("x", m.l).attr("y", y + 20).attr("height", 8).attr("width", x(u.unigram) - m.l).style("fill", "var(--fill-forward)").style("stroke", "var(--forward)").style("stroke-width", 0.6);
+        svg.append("rect").attr("x", m.l).attr("y", y + 8).attr("height", 8).attr("width", x(u.context) - m.l).style("fill", "var(--forward)");
+        svg.append("text").attr("x", x(u.context) + 4).attr("y", y + 16).style("font-size", "10.5px").style("fill", "var(--forward)").text(u.context.toFixed(1));
+        svg.append("text").attr("x", x(u.capacity) + 4).attr("y", y + 16).style("font-size", "10px").style("fill", "var(--muted)").text("cap " + u.capacity.toFixed(1));
+      });
+      const r = el("div", { style: "display:grid; gap:10px; min-width:0" }); plate.appendChild(r);
+      r.appendChild(el("h3", {}, "Information per visual unit"));
+      r.appendChild(el("p", { class: "caption", style: "color:var(--ink)" }, "Solid bars show bits in context (held-out log-loss of the best model here), light bars bits without context, and outlines the capacity, log₂ of the inventory. A Chinese glyph and an English word shape each carry about 6–7 bits per step, against 1.7 for an English letter cell. That is about 4× fewer reading steps for the same text. A 32×32 cell has 1,024 binary pixels for those bits, a redundancy margin that lets glyphs survive noise and changes of form."));
+    }
+    const E = D.e12;
+    if (E) {
+      const plate = el("div", { class: "plate plate-grid" }); body.appendChild(plate);
+      const f = el("div", { class: "figure" }); plate.appendChild(f);
+      const W = 520, H = 220, m = { l: 190, r: 70, t: 14, b: 30 };
+      const rows = [["pixel lexicon, all CJK", E.knn.G.accuracy, "var(--forward)"], ["pixel lexicon, seen only", E.knn.G_on_seen.accuracy, "var(--forward)"],
+        ["table rows, seen only", E.knn.T.accuracy, "var(--muted)"], ["base rate", E.knn.base_rate_all, "var(--rule)"]];
+      if (E.knn.E) rows.splice(2, 0, ["IDS etymology (given radicals)", E.knn.E.accuracy, "var(--backward)"]);
+      if (E.knn.GT) rows.splice(1, 0, ["glyph + table, all CJK", E.knn.GT.accuracy, "var(--lean)"]);
+      const svg = d3.select(f).append("svg").attr("viewBox", `0 0 ${W} ${m.t + rows.length * 34 + m.b}`).attr("role", "img").attr("aria-label", "Radical recovered from nearest neighbours");
+      const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
+      rows.forEach(([k, v, c], i) => {
+        const y = m.t + i * 34;
+        svg.append("text").attr("x", m.l - 8).attr("y", y + 16).attr("text-anchor", "end").style("font-size", "12px").text(k);
+        svg.append("rect").attr("x", m.l).attr("y", y + 4).attr("height", 16).attr("width", Math.max(1, x(v) - m.l)).style("fill", c);
+        svg.append("text").attr("x", x(v) + 5).attr("y", y + 16).style("font-size", "11px").style("fill", "var(--muted)").text((v * 100).toFixed(1) + "%");
+      });
+      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${m.t + rows.length * 34})`).call(d3.axisBottom(x).ticks(5).tickFormat(d3.format(".0%")).tickSizeOuter(0));
+      const r = el("div", { style: "display:grid; gap:10px; min-width:0" }); plate.appendChild(r);
+      r.appendChild(el("h3", {}, "The reader discovers the radical system"));
+      const v = E.variants;
+      let txt = `Each bar is how often a character's Kangxi radical is the majority among its 10 nearest lexicon neighbours. No radical, component or variant label is used anywhere in training. Simplified–Traditional variant pairs (${v.G.pairs.toLocaleString()}) lie closer than random pairs: AUC ${v.G.auc.toFixed(2)} for pixels, ${v.T.auc.toFixed(2)} for the table.`;
+      if (E.forms && E.forms.G) {
+        const fm = E.forms.G.serif_minus_face;
+        txt += ` Form change is not free. The same text in a serif face costs ${sgn(fm.all.mean, 2)} bits per character, mostly on frequent characters (${sgn(fm[">=1000"].mean, 2)}), while unseen ones change by ${sgn(fm["0"].mean, 2)}. Historical forms need multi-form training.`;
+      }
+      r.appendChild(el("p", { class: "caption", style: "color:var(--ink)" }, txt));
+    }
+    if (D.e12c) {
+      const c = D.e12c, b = c.chunk_minus_G.all;
+      body.appendChild(el("p", { class: "caption" }, `E12c, two characters per position: ${c.bpc.all.toFixed(3)} bits per character against G's ${c.bpc_G_same_targets.all.toFixed(3)} on the same targets (difference ${sgn(b.mean, 3)} [${fmt(b.lo)}, ${fmt(b.hi)}]), with half the body positions per character.`));
+    }
+  }
+
   // ------------------------------------------------------------------ 5. evidence
   function evidence(D) {
     const body = document.getElementById("evidence-body");
@@ -625,7 +693,7 @@ nav.toc a:hover { color: var(--ink); }
       const f2 = el("div", { class: "figure" }); grid.appendChild(f2);
       diffChart(f2, E4.paired, "bpc", "paired difference against the table, bits per character, final checkpoint");
       if (E4.paired) {
-        const f3 = el("div", { class: "figure" }); plate.appendChild(f3);
+        const f3 = el("div", { class: "figure", style: "max-width:560px" }); plate.appendChild(f3);
         diffChart(f3, E4.paired, "radical", "radical log-loss difference against the table: does the model know the right family of the next character?");
       }
       const tw = el("div", { class: "tablewrap" }); plate.appendChild(tw);
