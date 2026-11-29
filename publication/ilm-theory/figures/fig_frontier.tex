@@ -1,0 +1,16 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\definecolor{tfm}{HTML}{4D4D4D}
+\begin{document}
+\begin{tikzpicture}
+\pgfplotsset{every axis/.append style={label style={font=\scriptsize},tick label style={font=\scriptsize},legend style={font=\scriptsize,draw=none,fill=none},axis lines=left}}
+\begin{axis}[name=a0,width=10.2cm,height=6.4cm,xmode=log,xlabel={training cost (CPU-seconds)},ylabel={test bits per character},title={\small\textbf{a}\enspace Chinese Wikipedia},legend style={at={(0.98,0.98)},anchor=north east}]
+\addplot[cnt,only marks,mark=square*,mark size=2.4pt] coordinates {(13.85,6.0783) (76.78,5.8601)};
+\addlegendentry{count systems, no gradient step}
+\end{axis}
+\begin{axis}[name=a1,at={($(a0.east)+(2.4cm,0)$)},anchor=west,width=10.2cm,height=6.4cm,xmode=log,xlabel={training cost (CPU-seconds)},ylabel={test bits per symbol},title={\small\textbf{b}\enspace Sumerian cuneiform},legend style={at={(0.98,0.98)},anchor=north east}]
+\addplot[cnt,only marks,mark=square*,mark size=2.4pt] coordinates {(3.29,3.2504) (66.55,3.1605)};
+\addlegendentry{count systems, no gradient step}
+\end{axis}
+\end{tikzpicture}
+\end{document}

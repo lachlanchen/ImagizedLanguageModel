@@ -169,6 +169,17 @@ Eight times more training lowered the transformer's loss by 1.8 bits on frequent
 
 The Chinese figure is below every mixture with a trained transformer measured here (5.988).
 
+**History length (E14b).** Given the previous L symbols of the stream, the count system's cost grows linearly with L:
+
+| History L | Chinese (bits per character) | Cuneiform (bits per symbol) |
+|---|---:|---:|
+| 64 | 5.679 | 3.055 |
+| 256 | 5.544 | **3.045** |
+| 1,024 | **5.506** | 3.065 |
+| 4,096 | 5.509 | 3.093 |
+
+A longer history can never raise the Bayes loss (`excessRisk_nonneg`). This simple copier turns it into gains up to about 1,000 characters in Chinese, and only up to about 250 symbols on cuneiform tablets, which average about 110 symbols. Full result: [counts_cache_induction_result.md](counts_cache_induction_result.md).
+
 ## 5. The efficiency ledger
 
 | Source | Cost type | Measured | Status |
