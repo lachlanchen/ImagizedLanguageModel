@@ -951,6 +951,38 @@
    "doc": "The bound is met exactly when every step is full.",
    "statement": "theorem chunk_steps_full {m : ℕ} (h : Fin m → ℝ) (C H : ℝ) (hC : 0 < C) (hfull : ∀ i, h i = C) (hsum : ∑ i, h i = H) : H / C = m",
    "audited": true
+  },
+  {
+   "id": "counts_sufficient",
+   "module": "Sufficiency",
+   "kind": "theorem",
+   "doc": "**Counts are sufficient.** Equal counts give equal totals of any per-event score.",
+   "statement": "theorem counts_sufficient {α : Type*} [DecidableEq α] (l₁ l₂ : List α) (h : ∀ x, l₁.count x = l₂.count x) (f : α → ℝ) : (l₁.map f).sum = (l₂.map f).sum",
+   "audited": true
+  },
+  {
+   "id": "count_mle",
+   "module": "Sufficiency",
+   "kind": "theorem",
+   "doc": "**The relative frequencies are the exact optimum.** For counts `c` with total `N > 0`, no sub-distribution `θ` has a larger log-likelihood `∑ c log θ` than `c / N`.",
+   "statement": "theorem count_mle {ι : Type*} [Fintype ι] (c θ : ι → ℝ) (N : ℝ) (hc : ∀ i, 0 ≤ c i) (hN : 0 < N) (hsum : ∑ i, c i = N) (hθ : ∀ i, 0 < θ i) (hθ1 : ∑ i, θ i ≤ 1) : ∑ i, c i * Real.log (θ i) ≤ ∑ i, c i * Real.log (c i / N)",
+   "audited": true
+  },
+  {
+   "id": "error_le_max",
+   "module": "Sufficiency",
+   "kind": "theorem",
+   "doc": "The gradient error at a word is at most the larger of its true and predicted mass.",
+   "statement": "theorem error_le_max (p q : ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q) : |p - q| ≤ max p q",
+   "audited": true
+  },
+  {
+   "id": "steps_lower_bound",
+   "module": "Sufficiency",
+   "kind": "theorem",
+   "doc": "**Relaxation time of a rare word.** If every step moves a logit by at most `η · f`, then after `n` steps it has moved by at most `n · η · f`.",
+   "statement": "theorem steps_lower_bound (r : ℕ → ℝ) (η f : ℝ) (n : ℕ) (hstep : ∀ k, k < n → |r (k + 1) - r k| ≤ η * f) : |r n - r 0| ≤ n * (η * f)",
+   "audited": true
   }
  ],
  "edges": [
@@ -1297,9 +1329,13 @@
   {
    "source": "count_merge",
    "target": "count_monotone"
+  },
+  {
+   "source": "gibbs",
+   "target": "count_mle"
   }
  ],
- "audited": 81,
+ "audited": 85,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -1312,6 +1348,7 @@
   "Dynamics",
   "Memory",
   "SideInformation",
-  "Counts"
+  "Counts",
+  "Sufficiency"
  ]
 }

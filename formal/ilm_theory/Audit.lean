@@ -86,3 +86,7 @@ open IlmTheory
 #print axioms mixture_loglik_concave
 #print axioms chunk_steps_lower
 #print axioms chunk_steps_full
+#print axioms counts_sufficient
+#print axioms count_mle
+#print axioms error_le_max
+#print axioms steps_lower_bound
