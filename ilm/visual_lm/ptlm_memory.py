@@ -127,14 +127,59 @@ class _Table:
         self.by_count = np.lexsort((-counts, rank)).astype(np.int64)
         self.start = starts.astype(np.int64)
 
+    FIELDS = ("ctx", "total", "types", "pair", "y", "count", "by_count", "start")
+
     def arrays(self, prefix):
-        return {f"{prefix}_{k}": getattr(self, k) for k in ("ctx", "total", "types", "pair", "y", "count", "by_count", "start")}
+        out = {f"{prefix}_{k}": getattr(self, k) for k in self.FIELDS}
+        if hasattr(self, "bo"):
+            out[f"{prefix}_bo"] = self.bo
+        return out
 
     @classmethod
     def from_arrays(cls, d, prefix):
         t = cls.__new__(cls)
-        for k in ("ctx", "total", "types", "pair", "y", "count", "by_count", "start"):
+        for k in cls.FIELDS:
             setattr(t, k, d[f"{prefix}_{k}"])
+        if f"{prefix}_bo" in d:
+            t.bo = d[f"{prefix}_bo"]
+        return t
+
+    def backoff_types(self):
+        """Back-off weight numerator divided by the discount (types, or its pruned correction)."""
+        return getattr(self, "bo", self.types)
+
+    def pruned(self, discount, min_count=2):
+        """Count cutoff with exact Kneser-Ney renormalisation (E6): drop pairs with
+        count < min_count, keep each surviving context's total, and add the pruned
+        discount mass (1 - d) * n_pruned to its back-off, so every context stays
+        normalised. Contexts with no surviving pair back off with weight exactly 1
+        and are removed. Index arrays are stored as int32."""
+        rank = (self.pair >> SHIFT).astype(np.int64)
+        keep = self.count >= min_count
+        n_pruned = np.bincount(rank[~keep], minlength=len(self.ctx))
+        kept_types = np.bincount(rank[keep], minlength=len(self.ctx))
+        alive = kept_types > 0
+        new_rank = np.cumsum(alive) - 1
+        t = _Table.__new__(_Table)
+        t.ctx = self.ctx[alive]
+        t.total = self.total[alive].astype(np.int32)
+        t.types = kept_types[alive].astype(np.int32)
+        t.bo = (self.backoff_types()[alive] + (1 - discount) / discount * n_pruned[alive]).astype(np.float32)
+        r = new_rank[rank[keep]]
+        t.y = self.y[keep]
+        t.count = self.count[keep]
+        t.pair = (r.astype(np.int64) << SHIFT) | t.y.astype(np.int64)
+        t.by_count = np.lexsort((-t.count, r)).astype(np.int32)
+        t.start = np.concatenate([[0], np.cumsum(t.types)[:-1]]).astype(np.int32)
+        return t
+
+    def compact(self):
+        """Same table with int32 index arrays."""
+        t = _Table.__new__(_Table)
+        for k in self.FIELDS:
+            setattr(t, k, getattr(self, k))
+        t.total, t.types = self.total.astype(np.int32), self.types.astype(np.int32)
+        t.by_count, t.start = self.by_count.astype(np.int32), self.start.astype(np.int32)
         return t
 
     def find(self, key):
@@ -233,7 +278,7 @@ class RunMemory:
             r, found = t.find(keys[order])
             c = t.pair_count(r, found, np.where(inside, y, 0)) * inside
             tot = np.where(found, t.total[r], 1)
-            interp = (np.maximum(c - self.d, 0) + self.d * t.types[r] * p) / tot
+            interp = (np.maximum(c - self.d, 0) + self.d * t.backoff_types()[r] * p) / tot
             p = np.where(found, interp, p)
         return p
 
@@ -264,6 +309,25 @@ class RunMemory:
             out[ok] = best["y"][r][ok]
             done |= ok
         return out
+
+    def pruned(self, min_count=2, orders=(4, 3)):
+        """E6: count cutoff at the given orders with exact renormalisation; the
+        count-rule tables (baseline only) are carried over unchanged."""
+        m = RunMemory(self.d)
+        m.tokens, m.vocab_size = self.tokens, self.vocab_size
+        m.unigram, m.unigram_raw, m.top_unigram = self.unigram, self.unigram_raw, self.top_unigram
+        for o in (4, 3, 2):
+            t = getattr(self, f"t{o}")
+            setattr(m, f"t{o}", t.pruned(self.d, min_count) if o in orders else t.compact())
+        m.best4, m.rule3, m.rule2 = self.best4, self.rule3, self.rule2
+        return m
+
+    def model_nbytes(self):
+        """Bytes the model uses (orders 4, 3, 2 and the unigram); excludes count-rule tables."""
+        n = self.unigram.nbytes + self.top_unigram.nbytes
+        for t in (self.t4, self.t3, self.t2):
+            n += sum(v.nbytes for v in t.arrays("x").values())
+        return int(n)
 
     def nbytes(self):
         n = self.unigram.nbytes + self.unigram_raw.nbytes

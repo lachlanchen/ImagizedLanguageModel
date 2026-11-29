@@ -21,7 +21,8 @@ sys.path.insert(0, str(ROOT))
 
 from ilm.visual_lm.ptlm import PTLM, PTLM2, PTLM2Token, PTLM3, build_batch, to_torch  # noqa: E402
 
-CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token}
+CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token, "v3p": PTLM3}
+MEMORY_FILE = {"v3p": "memory_pruned.npz"}  # E6: the pruned count memory
 from ilm.visual_lm.ptlm_memory import RunMemory  # noqa: E402
 
 WORK = ROOT / "data/ptlm"
@@ -38,8 +39,8 @@ def letter_cells():
     return np.concatenate([np.zeros((1, 32, 32), np.float32), letters])
 
 
-def load():
-    memory = RunMemory.load(WORK / "memory.npz")
+def load(version="v1"):
+    memory = RunMemory.load(WORK / MEMORY_FILE.get(version, "memory.npz"))
     ex = dict(np.load(WORK / "examples_T.npz"))
     side = {k: np.load(WORK / f"{k}.npy") for k in ("log_spell", "idf", "letters", "lengths")}
     return memory, ex, side
@@ -62,7 +63,7 @@ class Batches(torch.utils.data.Dataset):
 def main(arm, version="v1"):
     assert arm in ("aware", "blind") and version in CLASSES
     torch.set_num_threads(THREADS)
-    memory, ex, side = load()
+    memory, ex, side = load(version)
     n = len(ex["seg"])
     rng = np.random.default_rng(SEED)
     order = []

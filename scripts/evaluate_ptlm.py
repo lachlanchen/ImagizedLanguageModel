@@ -26,7 +26,8 @@ sys.path.insert(0, str(ROOT))
 
 from ilm.visual_lm.ptlm import FIRST_TARGET, N_TARGET, P_PAGE, PTLM, PTLM2, PTLM2Token, PTLM3, S_SEG, build_batch, to_torch  # noqa: E402
 
-CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token}
+CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token, "v3p": PTLM3}
+MEMORY_FILE = {"v3p": "memory_pruned.npz"}  # E6: the pruned count memory
 from ilm.visual_lm.ptlm_memory import LETTERS, PAD, RunMemory, scan_text  # noqa: E402
 from scripts.train_ptlm import letter_cells  # noqa: E402
 
@@ -502,7 +503,7 @@ def main():
     if (EVID / "results.json").exists():
         raise SystemExit("Frozen PTLM results already present")
     EVID.mkdir(parents=True, exist_ok=True)
-    memory = RunMemory.load(WORK / "memory.npz")
+    memory = RunMemory.load(WORK / MEMORY_FILE.get(VERSION, "memory.npz"))
     side = Side()
     ex = dict(np.load(WORK / "examples_H.npz"))
     models = {arm: load_model(arm, side) for arm in ("aware", "blind")}

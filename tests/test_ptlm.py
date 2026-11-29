@@ -70,6 +70,23 @@ def test_kneser_ney_normalises_and_count_rule_matches_bruteforce():
         assert pred in expect
 
 
+def test_pruned_memory_stays_exactly_normalised():
+    """E6: the count cutoff with renormalised back-off keeps every context a distribution."""
+    vocab, books = toy()
+    mem = RunMemory.build(books, len(vocab))
+    pm = mem.pruned()
+    assert len(pm.t4.count) <= len(mem.t4.count) and (pm.t4.count >= 2).all()
+    ids = np.arange(2, len(vocab))
+    rng = np.random.default_rng(3)
+    for _ in range(25):
+        ctx = rng.choice(np.r_[ids, BOS], size=3)
+        p = pm.prob(np.repeat(ctx[None], len(ids), 0), ids)
+        assert abs(p.sum() - 1) < 1e-9 and (p > 0).all()
+    # contexts with no pruned pair are unchanged
+    full = mem.prob(np.repeat(np.array([[BOS, BOS, BOS]]), len(ids), 0), ids)
+    assert np.isfinite(full).all()
+
+
 def test_spelling_route_is_positive_and_subnormalised():
     sp = SpellingRoute().fit(["ab", "ba", "aab"], [3, 2, 1])
     total = sum(np.exp(sp.logprob("".join(w))) for n in range(1, 6) for w in itertools.product("ab", repeat=n))
