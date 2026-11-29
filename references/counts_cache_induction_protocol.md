@@ -49,3 +49,16 @@ On each script's 262,144 test targets:
 * The multiplier is reported as measured, as a bracket or a lower bound, for this quality level only.
 
 There is no other component, no retuning on test and no rerun.
+
+## Addendum E14b: how the count system grows with history length (registered 29 November 2026, before any code for it)
+
+E14 gave every target at most the 63 preceding symbols of its window, to match the transformers' information. The count system's cost per symbol grows only linearly with the history it searches, while a transformer's grows quadratically. This addendum measures what a longer history buys.
+
+* **History:** each target is predicted from the previous $L$ symbols of the stream, for $L\in\{64, 256, 1024, 4096\}$. The history may cross article or tablet boundaries, since everything in it precedes the target.
+* **Kneser–Ney context:** the true previous three symbols of the stream.
+* **Fitting:** as in E14. The seven weights, ε and ρ are fitted by EM and grid search on the development stream, separately for each $L$.
+* **Endpoints:** test bits per symbol against $L$ for both scripts, the paired difference between $L=4096$ and $L=64$ (article or tablet bootstrap), and the inference CPU-seconds per $L$.
+* **Reading:**
+  * If the bits keep falling with $L$, a growing page memory pays, as the power-law decay of mutual information in text predicts.
+  * A transformer given the same information would need a window $L/64$ times longer.
+* The $L=64$ row here differs from E14's main result. Here every target has a full 64-symbol history, while E14's window gives 0 to 63.
