@@ -161,3 +161,50 @@ def test_v2_pointer_base_is_causal_subprobability_and_tilt_preserves_it():
     c = model(to_torch(build_batch(alt, np.arange(4), mem, log_spell, idf, lengths)))
     t = j - FIRST_TARGET
     assert torch.allclose(out["log_q_target"][:, :t], c["log_q_target"][:, :t], atol=1e-5)
+
+
+def test_v3_induction_cache_is_causal_and_follows_a_renaming():
+    vocab, mem, ex, log_spell, idf, lengths, letters, lens = _batch()
+    b = build_batch(ex, np.arange(4), mem, log_spell, idf, lengths)
+    # every induction distribution sums to 1 where a match exists, 0 elsewhere
+    tot = b["ind"].sum(2)
+    assert np.allclose(tot[b["ind_k"] > 0], 1) and np.allclose(tot[b["ind_k"] == 0], 0)
+    # mass only on copyable history runs, strictly before each target
+    j = 12
+    alt = {k: v.copy() for k, v in ex.items()}
+    alt["seg"][:, j:] = alt["seg"][::-1, j:]
+    c = build_batch(alt, np.arange(4), mem, log_spell, idf, lengths)
+    t = j - FIRST_TARGET
+    for e in range(4):
+        for tt in range(t):
+            pa = {b["U"][e, u]: b["ind"][e, tt, u] for u in np.flatnonzero(b["ind"][e, tt])}
+            pc = {c["U"][e, u]: c["ind"][e, tt, u] for u in np.flatnonzero(c["ind"][e, tt])}
+            assert pa.keys() == pc.keys() and all(abs(pa[k] - pc[k]) < 1e-12 for k in pa)
+    # renaming a run everywhere moves its induction mass to the new name (induction_rebinds)
+    y = int(np.bincount(ex["page"][0]).argmax())
+    new = len(vocab)  # a fresh run id
+    ren = {k: v.copy() for k, v in ex.items()}
+    for key in ("page", "seg"):
+        ren[key][ren[key] == y] = new
+    lengths2 = np.r_[lengths, 3]
+    r = build_batch(ren, np.arange(4), mem, np.r_[log_spell, -8.0], np.r_[idf, 1.0], lengths2)
+    for tt in range(N_TARGET):
+        pa = {b["U"][0, u]: b["ind"][0, tt, u] for u in np.flatnonzero(b["ind"][0, tt])}
+        pr = {r["U"][0, u]: r["ind"][0, tt, u] for u in np.flatnonzero(r["ind"][0, tt])}
+        mapped = {(new if k == y else k): v for k, v in pa.items()}
+        assert mapped.keys() == pr.keys()
+
+
+def test_v3_and_token_twin_run_and_preserve_candidate_mass():
+    from ilm.visual_lm.ptlm import PTLM2Token, PTLM3
+
+    vocab, mem, ex, log_spell, idf, lengths, letters, lens = _batch()
+    tb = to_torch(build_batch(ex, np.arange(4), mem, log_spell, idf, lengths))
+    for cls in (PTLM3, PTLM2Token):
+        model = cls(np.random.default_rng(0).random((53, 32, 32)), letters, lens)
+        out = model(tb)
+        mass_q = torch.logsumexp(out["log_q_cand"].masked_fill(~tb["valid"], -torch.inf), 2)
+        assert torch.allclose(mass_q, torch.logsumexp(out["log_b_cand"], 2), atol=1e-4)
+        assert (torch.logsumexp(out["log_b_cand"], 2).exp() <= 1 + 1e-4).all()
+    tok = PTLM2Token(np.zeros((53, 32, 32)), letters, lens)
+    assert not hasattr(tok, "cnn") and not hasattr(tok, "runs")

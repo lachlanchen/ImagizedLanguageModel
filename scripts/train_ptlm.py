@@ -19,7 +19,9 @@ from safetensors.torch import save_file
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ilm.visual_lm.ptlm import PTLM, PTLM2, build_batch, to_torch  # noqa: E402
+from ilm.visual_lm.ptlm import PTLM, PTLM2, PTLM2Token, PTLM3, build_batch, to_torch  # noqa: E402
+
+CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token}
 from ilm.visual_lm.ptlm_memory import RunMemory  # noqa: E402
 
 WORK = ROOT / "data/ptlm"
@@ -58,7 +60,7 @@ class Batches(torch.utils.data.Dataset):
 
 
 def main(arm, version="v1"):
-    assert arm in ("aware", "blind") and version in ("v1", "v2")
+    assert arm in ("aware", "blind") and version in CLASSES
     torch.set_num_threads(THREADS)
     memory, ex, side = load()
     n = len(ex["seg"])
@@ -68,7 +70,7 @@ def main(arm, version="v1"):
         perm = rng.permutation(n)
         order += [perm[i : i + BATCH] for i in range(0, n - BATCH + 1, BATCH)]
     torch.manual_seed(SEED)
-    model = (PTLM if version == "v1" else PTLM2)(letter_cells(), side["letters"], side["lengths"])
+    model = CLASSES[version](letter_cells(), side["letters"], side["lengths"])
     params = sum(p.numel() for p in model.parameters())
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WD)
     total = len(order)

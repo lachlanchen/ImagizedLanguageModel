@@ -24,7 +24,9 @@ from safetensors.torch import load_file
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ilm.visual_lm.ptlm import FIRST_TARGET, N_TARGET, P_PAGE, PTLM, PTLM2, S_SEG, build_batch, to_torch  # noqa: E402
+from ilm.visual_lm.ptlm import FIRST_TARGET, N_TARGET, P_PAGE, PTLM, PTLM2, PTLM2Token, PTLM3, S_SEG, build_batch, to_torch  # noqa: E402
+
+CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token}
 from ilm.visual_lm.ptlm_memory import LETTERS, PAD, RunMemory, scan_text  # noqa: E402
 from scripts.train_ptlm import letter_cells  # noqa: E402
 
@@ -79,7 +81,7 @@ class Side:
 
 
 def load_model(arm, side, version=VERSION):
-    model = (PTLM if version == "v1" else PTLM2)(letter_cells(), side.letters, side.lengths)
+    model = CLASSES[version](letter_cells(), side.letters, side.lengths)
     state = load_file(str(MODELS / f"ptlm_{version}" / arm / "weights.safetensors"))
     for k in ("letters", "lengths"):
         state.pop(k, None)
@@ -89,6 +91,8 @@ def load_model(arm, side, version=VERSION):
 
 
 def sync_buffers(model, side):
+    if isinstance(model, PTLM2Token):
+        return  # the token twin maps new runs to its unknown row
     model.letters = torch.as_tensor(side.letters, dtype=torch.int64)
     model.lengths = torch.as_tensor(side.lengths, dtype=torch.int64)
 

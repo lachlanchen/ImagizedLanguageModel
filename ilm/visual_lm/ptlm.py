@@ -131,7 +131,35 @@ def build_batch(ex, idx, memory, log_spell, idf, run_lengths, page_source=None, 
             dst[ok] = np.searchsorted(U[b, :n], src[ok])
     tp = (true_page[:, :, None] == U[:, None, :]).any(1)  # (B,U)
     true_seg_cum = np.cumsum(seg[:, :, None] == U[:, None, :], 1)[:, rows, :] > 0
+    # v3 exact visual induction: continuations of earlier exact matches of the
+    # last k <= 3 runs (longest k with a match); contexts may include written
+    # runs, continuations must be copyable source runs, strictly before the target
+    hist = np.concatenate([page, seg], 1)  # (B, P+S) as read
+    huidx = np.concatenate([page_uidx, seg_uidx], 1)
+    L = hist.shape[1]
+    shifted = [np.concatenate([np.full((B, i), -9), hist[:, : L - i]], 1) for i in (1, 2, 3)]
+    ind = np.zeros((B, N_TARGET, umax))
+    ind_k = np.zeros((B, N_TARGET), np.int64)
+    qpos = np.arange(L)[None, :]
+    for t in range(N_TARGET):
+        jj = FIRST_TARGET + t
+        before = (qpos < P_PAGE + jj) & (huidx >= 0)
+        m = before.copy()
+        found = np.zeros(B, np.int64)
+        best = np.zeros((B, L), bool)
+        for k in (1, 2, 3):
+            ctx_run = seg[:, jj - k]
+            m = m & (shifted[k - 1] == ctx_run[:, None]) & (ctx_run[:, None] > PAD)
+            has = m.any(1)
+            best[has] = m[has]
+            found[has] = k
+        ind_k[:, t] = found
+        bb, qq = np.nonzero(best)
+        np.add.at(ind, (bb, np.full(len(bb), t), huidx[bb, qq]), 1.0)
+    tot = ind.sum(2, keepdims=True)
+    ind = np.where(tot > 0, ind / np.maximum(tot, 1), 0.0)
     return dict(
+        ind=ind, ind_k=ind_k,
         page=page, page_marks=page_marks, seg=seg, seg_marks=seg_marks, U=U, umask=umask,
         valid=valid, logb=logb, feat=feat, t_idx=t_idx, t_logb=t_logb, t_q0=t_q0,
         target=target, sep_target=seg_marks[:, FIRST_TARGET:], present=true_hist | seg_prev,
@@ -333,10 +361,12 @@ class PTLM2(PTLM):
         pi = torch.zeros(B, T, b["U"].shape[1])
         pi.scatter_add_(2, uidx.clamp_min(0)[:, None, :].expand(B, T, -1), alpha * ok)
         gamma = torch.sigmoid(self.gate(h)).squeeze(-1)  # (B, T)
+        eta, ind = self.extra_base(h, b)
         valid = b["valid"]
-        base = (1 - EPS_SPELL - gamma)[..., None] * b["q0"] + gamma[..., None] * pi + EPS_SPELL * b["s"][:, None, :]
+        local = 1 - EPS_SPELL - gamma - eta
+        base = local[..., None] * b["q0"] + gamma[..., None] * pi + eta[..., None] * ind + EPS_SPELL * b["s"][:, None, :]
         logb = torch.log(base.clamp_min(1e-30)).masked_fill(~valid, -torch.inf)
-        t_logb = torch.log(((1 - EPS_SPELL - gamma) * b["t_q0"] + EPS_SPELL * b["t_s"]).clamp_min(1e-30))
+        t_logb = torch.log((local * b["t_q0"] + EPS_SPELL * b["t_s"]).clamp_min(1e-30))
         if tilt:
             u = self.wu(h)
             v = self.wv(cand_code)
@@ -357,8 +387,47 @@ class PTLM2(PTLM):
         return dict(log_q_target=log_q_target, log_q_cand=log_q_cand, in_c=in_c, sep_logits=sep_logits, h=h,
                     gamma=gamma, log_b_cand=logb)
 
+    def extra_base(self, h, b):
+        """Additional base component (v3 overrides); v2 adds nothing."""
+        return torch.zeros(h.shape[:2]), torch.zeros(b["q0"].shape)
+
     def loss(self, b):
         out = self.forward(b)
         nll = -out["log_q_target"].mean()  # the pointer and gate also learn from targets outside C
         sep = F.cross_entropy(out["sep_logits"][out["in_c"]], b["sep_target"][out["in_c"]])
         return nll + 0.2 * sep, out
+
+
+class PTLM3(PTLM2):
+    """v3: an exact visual induction cache joins the base measure,
+    b = (1 - eps - gamma - eta) q0 + gamma pi + eta iota + eps s."""
+
+    def __init__(self, cells, letter_table, lengths, d=96, layers=2):
+        super().__init__(cells, letter_table, lengths, d, layers)
+        self.ind_gate = nn.Linear(d, 1)
+        self.ind_k = nn.Embedding(4, 1)
+        nn.init.zeros_(self.ind_gate.weight)
+        nn.init.constant_(self.ind_gate.bias, -2.2)
+        nn.init.zeros_(self.ind_k.weight)
+
+    def extra_base(self, h, b):
+        k = b["ind_k"]
+        eta = torch.sigmoid(self.ind_gate(h).squeeze(-1) + self.ind_k(k).squeeze(-1)) * (k > 0)
+        # stay inside the mass the pointer leaves, so the memory weight is never negative
+        eta = eta * 0.95 * (1 - EPS_SPELL - torch.sigmoid(self.gate(h)).squeeze(-1)).clamp_min(0)
+        return eta, b["ind"]
+
+
+class PTLM2Token(PTLM2):
+    """Token twin of v2 for the lexicon-as-table test: a learned embedding row per
+    vocabulary run (plus one unknown row) replaces the pixel run encoder."""
+
+    def __init__(self, cells, letter_table, lengths, d=96, layers=2):
+        super().__init__(cells, letter_table, lengths, d, layers)
+        del self.cnn, self.runs
+        self.vocab_rows = len(letter_table)
+        self.table = nn.Embedding(self.vocab_rows + 1, d)
+        nn.init.normal_(self.table.weight, std=0.02)
+
+    def encode_types(self, ids):
+        return self.table(torch.where(ids < self.vocab_rows, ids, torch.full_like(ids, self.vocab_rows)))
