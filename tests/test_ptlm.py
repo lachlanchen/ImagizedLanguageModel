@@ -102,6 +102,21 @@ def test_modified_kn_memory_stays_exactly_normalised():
         assert abs(p.sum() - 1) < 1e-9 and (p > 0).all()
 
 
+def test_chunked_memory_build_is_identical():
+    """E10: accumulating counts over book chunks gives exactly the one-shot memory."""
+    vocab, books = toy()
+    a = RunMemory.build(books, len(vocab))
+    b = RunMemory.build_chunked(books, len(vocab), chunk=2)
+    for o in (4, 3, 2):
+        ta, tb = getattr(a, f"t{o}"), getattr(b, f"t{o}")
+        for k in ("ctx", "total", "types", "pair", "count"):
+            assert np.array_equal(getattr(ta, k), getattr(tb, k)), (o, k)
+    assert np.array_equal(a.unigram, b.unigram) and np.array_equal(a.unigram_raw, b.unigram_raw)
+    for name in ("best4", "rule3", "rule2"):
+        for k in ("ctx", "count"):
+            assert np.array_equal(getattr(a, name)[k], getattr(b, name)[k])
+
+
 def test_spelling_route_is_positive_and_subnormalised():
     sp = SpellingRoute().fit(["ab", "ba", "aab"], [3, 2, 1])
     total = sum(np.exp(sp.logprob("".join(w))) for n in range(1, 6) for w in itertools.product("ab", repeat=n))

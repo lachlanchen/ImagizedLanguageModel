@@ -273,6 +273,61 @@ class RunMemory:
         m.top_unigram = np.argsort(-raw1)[:32].astype(np.int32)
         return m
 
+    @classmethod
+    def build_chunked(cls, books, vocab_size, discount=0.75, chunk=120):
+        """E10: identical counts to `build`, accumulated over book chunks to bound memory."""
+        parts4, parts3, parts2 = [], [], []
+        raw1 = np.zeros(vocab_size, np.int64)
+        tokens = 0
+        for k in range(0, len(books), chunk):
+            sub = books[k : k + chunk]
+            ps = [np.concatenate([np.full(3, BOS, np.int32), b.astype(np.int32)]) for b in sub]
+            st = np.concatenate(ps).astype(np.int64)
+            target = np.ones(len(st), bool)
+            offs = np.cumsum([0] + [len(x) for x in ps[:-1]])
+            for o in offs:
+                target[o : o + 3] = False
+            i = np.flatnonzero(target)
+            w0, w1, w2, y = st[i - 3], st[i - 2], st[i - 1], st[i]
+            tokens += len(i)
+            raw1 += np.bincount(y, minlength=vocab_size)
+            c, yy, n = _unique_pairs(_pack([w0, w1, w2]), y)
+            parts4.append((c, yy.astype(np.int32), n))
+            c, yy, n = _unique_pairs(_pack([w1, w2]), y)
+            parts3.append((c, yy.astype(np.int32), n))
+            c, yy, n = _unique_pairs(w2, y)
+            parts2.append((c, yy.astype(np.int32), n))
+            del st, target, i, w0, w1, w2, y
+
+        def merge(parts):
+            c = np.concatenate([x[0] for x in parts])
+            yy = np.concatenate([x[1] for x in parts])
+            n = np.concatenate([x[2] for x in parts]).astype(np.int64)
+            parts.clear()
+            return _unique_pairs(c, yy, weight=n)
+
+        m = cls(discount)
+        m.tokens, m.vocab_size = int(tokens), int(vocab_size)
+        r3c, r3y, rc3 = merge(parts3)
+        m.rule3 = m._best(_Table(r3c, r3y, rc3))
+        del r3c, r3y, rc3
+        r2c, r2y, rc2 = merge(parts2)
+        m.rule2 = m._best(_Table(r2c, r2y, rc2))
+        del r2c, r2y, rc2
+        u4c, u4y, c4 = merge(parts4)
+        m.t4 = _Table(u4c, u4y, c4)
+        m.best4 = m._best(m.t4)
+        m.unigram_raw = raw1
+        u3c, u3y, c3 = _unique_pairs(u4c & ((1 << (2 * SHIFT)) - 1), u4y)
+        del u4c, u4y, c4
+        m.t3 = _Table(u3c, u3y, c3)
+        u2c, u2y, c2 = _unique_pairs(u3c & MASK21, u3y)
+        m.t2 = _Table(u2c, u2y, c2)
+        cont1 = np.bincount(u2y, minlength=vocab_size).astype(np.int64)
+        m.unigram = cont1 / cont1.sum()
+        m.top_unigram = np.argsort(-raw1)[:32].astype(np.int32)
+        return m
+
     @staticmethod
     def _best(t):
         """Per-context most frequent continuation and its count."""

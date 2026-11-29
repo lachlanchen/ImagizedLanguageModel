@@ -22,8 +22,9 @@ sys.path.insert(0, str(ROOT))
 from ilm.visual_lm.ptlm import PTLM, PTLM2, PTLM2Token, PTLM3, build_batch, to_torch  # noqa: E402
 
 from ilm.visual_lm.ptlm_v4 import PTLM4  # noqa: E402  (E7)
-CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token, "v3p": PTLM3, "v4": PTLM4, "v3m": PTLM3}
-MEMORY_FILE = {"v3p": "memory_pruned.npz", "v3m": "memory_mkn.npz"}  # E6: the pruned count memory
+CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token, "v3p": PTLM3, "v4": PTLM4, "v3m": PTLM3, "v3x": PTLM3}
+MEMORY_FILE = {"v3p": "memory_pruned.npz", "v3m": "memory_mkn.npz", "v3x": "memory_x.npz"}  # E6, E9, E10
+SIDE_SUFFIX = {"v3x": "_x"}  # E10: extended vocabulary side arrays
 from ilm.visual_lm.ptlm_memory import RunMemory  # noqa: E402
 
 WORK = ROOT / "data/ptlm"
@@ -43,7 +44,7 @@ def letter_cells():
 def load(version="v1"):
     memory = RunMemory.load(WORK / MEMORY_FILE.get(version, "memory.npz"))
     ex = dict(np.load(WORK / "examples_T.npz"))
-    side = {k: np.load(WORK / f"{k}.npy") for k in ("log_spell", "idf", "letters", "lengths")}
+    side = {k: np.load(WORK / f"{k}{SIDE_SUFFIX.get(version, '')}.npy") for k in ("log_spell", "idf", "letters", "lengths")}
     return memory, ex, side
 
 

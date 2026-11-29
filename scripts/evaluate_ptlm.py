@@ -27,8 +27,9 @@ sys.path.insert(0, str(ROOT))
 from ilm.visual_lm.ptlm import FIRST_TARGET, N_TARGET, P_PAGE, PTLM, PTLM2, PTLM2Token, PTLM3, S_SEG, build_batch, to_torch  # noqa: E402
 
 from ilm.visual_lm.ptlm_v4 import PTLM4  # noqa: E402  (E7)
-CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token, "v3p": PTLM3, "v4": PTLM4, "v3m": PTLM3}
-MEMORY_FILE = {"v3p": "memory_pruned.npz", "v3m": "memory_mkn.npz"}  # E6: the pruned count memory
+CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token, "v3p": PTLM3, "v4": PTLM4, "v3m": PTLM3, "v3x": PTLM3}
+MEMORY_FILE = {"v3p": "memory_pruned.npz", "v3m": "memory_mkn.npz", "v3x": "memory_x.npz"}  # E6, E9, E10
+SIDE_SUFFIX = {"v3x": "_x"}  # E10: extended vocabulary side arrays
 from ilm.visual_lm.ptlm_memory import LETTERS, PAD, RunMemory, scan_text  # noqa: E402
 from scripts.train_ptlm import letter_cells  # noqa: E402
 
@@ -46,12 +47,13 @@ class Side:
     """Vocabulary-indexed side arrays, extensible for new runs at evaluation."""
 
     def __init__(self):
-        self.words = json.loads((WORK / "vocab.json").read_text())
+        sfx = SIDE_SUFFIX.get(VERSION, "")
+        self.words = json.loads((WORK / f"vocab{sfx}.json").read_text())
         self.index = {w: i for i, w in enumerate(self.words)}
-        self.log_spell = np.load(WORK / "log_spell.npy")
-        self.idf = np.load(WORK / "idf.npy")
-        self.letters = np.load(WORK / "letters.npy")
-        self.lengths = np.load(WORK / "lengths.npy")
+        self.log_spell = np.load(WORK / f"log_spell{sfx}.npy")
+        self.idf = np.load(WORK / f"idf{sfx}.npy")
+        self.letters = np.load(WORK / f"letters{sfx}.npy")
+        self.lengths = np.load(WORK / f"lengths{sfx}.npy")
         with open(WORK / "spelling.pkl", "rb") as f:
             self.spell = pickle.load(f)
         self.idf_new = float(self.idf.max())
