@@ -141,6 +141,34 @@ So the right statement is not that the reader discovers radicals. A pixel reader
 
 The co-gainers also follow **phonetic series**: 璜 lifts 墴, 熿, 曂, 磺 and 撗, all built on the sound component 黄. Semantic radicals and phonetic components are the two halves of how most Chinese characters were formed (形声). Both appear in the learning dynamics because both are shared image parts, which is exactly what makes the kernel non-diagonal.
 
+## 4b. Why counting is cheap and the gradient is slow on the tail
+
+Three machine-checked facts explain why a count memory reaches its quality so much sooner than a gradient learner (`Counts.lean`, `Sufficiency.lean`):
+
+* **Counts are a sufficient statistic, computed in one pass.** Two corpora with the same counts give every per-event model the same log-likelihood (`counts_sufficient`). Counts add across corpora and do not depend on the order of the data (`count_merge`, `count_order_free`), so a memory can be built in shards, extended with the corpus of another era at the cost of that corpus alone, and never forgets (`count_monotone`).
+* **The optimum is closed-form.** The relative frequencies maximise the likelihood exactly (`count_mle`). No iteration is needed.
+* **Plain gradient descent is slow on rare words.** A table's logit moves only by its own error (`table_local`). That error is at most max(p, q) (`error_le_max`). A logit that moves by at most η·f per step needs at least Δ/(η·f) steps to move by Δ (`steps_lower_bound`). The relaxation time of a word therefore grows like 1/f.
+
+**Measured on the E4 table transformer** (test bits per character, by how often the target was seen in training):
+
+| | ≥ 1000 | 100–999 | 10–99 | 1–9 |
+|---|---:|---:|---:|---:|
+| Transformer after 2²⁰ training characters | 8.77 | 14.07 | 17.51 | 21.40 |
+| Transformer after 2²³ (one pass) | 6.95 | 12.19 | 16.38 | 21.94 |
+| Count memory (one pass, 14 CPU-seconds) | 5.53 | 9.64 | 12.11 | 15.79 |
+| Gap of the transformer to the counts | 1.41 | 2.55 | 4.27 | 6.14 |
+
+Eight times more training lowered the transformer's loss by 1.8 bits on frequent characters and not at all on the rarest. Adam rescales each parameter's step, so the theorem describes plain gradient descent exactly and Adam only in tendency; the table is the measurement.
+
+**A learner with no gradient step** ([E14](counts_cache_induction_protocol.md)). A Kneser–Ney memory, a page cache and exact-match induction, mixed with seven weights fitted by EM (a concave problem, `mixture_loglik_concave`):
+
+| Script | Counts alone | Count system | Gain | Cost |
+|---|---:|---:|---|---:|
+| Chinese (bits per character) | 6.078 | **5.860** | −0.218 [−0.312, −0.152] | 77 CPU-s |
+| Sumerian cuneiform (bits per symbol) | 3.250 | **3.161** | −0.090 [−0.101, −0.079] | 67 CPU-s |
+
+The Chinese figure is below every mixture with a trained transformer measured here (5.988).
+
 ## 5. The efficiency ledger
 
 | Source | Cost type | Measured | Status |
