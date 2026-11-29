@@ -88,6 +88,13 @@ This is the mathematical content of the intuition that visual reading is faster:
 * **It is not more information.** By §1.1 there is none.
 * **It is more information per step.** For a quadratic-cost reader the saving can be quadratic in the chunk size.
 
+**People and machines differ.** For people, the information *rate* appears roughly conserved across languages:
+* speech carries about 39 bits per second whatever the language ([Coupé et al. 2019](https://www.cnrs.fr/en/press/similar-information-rates-across-languages-despite-divergent-speech-rates));
+* information-dense languages are spoken more slowly;
+* standardised reading-speed texts in 17 languages show similar rates ([IReST, Trauzettel-Klosinski & Dietz 2012](https://www.vision-research.eu/index.php?id=641)).
+
+So denser scripts are not read at a higher information rate by people. A machine's cost, however, scales with the *number of steps*, not with the bits per step. Denser visual units mean fewer steps for the same text, and `chunk_cost` turns that into a compute saving. The intuition that visual reading is faster is right for machines in this precise sense: fewer steps per bit, not more bits per second.
+
 **The limits are just as precise.**
 * *A table cannot chunk freely.* A table of $k$-sign units needs $|\Omega|^k$ rows: 22,298² ≈ 5×10⁸ for Chinese pairs. A pixel function of a $k$-sign patch costs the same as one for a single sign. Visual chunking needs no vocabulary of chunks.
 * *Writing is not chunked by reading.* Each output decision still ranges over Ω. Factorising $q(c_1,c_2)=q(c_1\mid h)\,q(c_2\mid h,c_1)$ keeps the output exact but does not reduce its cost.
@@ -146,3 +153,5 @@ The compute ratios are measured only as lower bounds at modest quality levels. B
 * Gong. [MiniMind](https://github.com/jingyaogong/minimind): small GPT bodies (RMSNorm, SwiGLU, RoPE) with a small vocabulary.
 * Clarke & Barron. Information-theoretic asymptotics of Bayes methods, IEEE Trans. Inf. Theory, 1990 (Bayes redundancy as mutual information).
 * Cover & Thomas. Elements of Information Theory, 2006.
+* Coupé, Oh, Dediu & Pellegrino. Different languages, similar encoding efficiency: comparable information rates across the human communicative niche. *Science Advances* (2019).
+* Trauzettel-Klosinski, Dietz et al. Standardized assessment of reading performance: the new International Reading Speed Texts IReST. *IOVS* (2012).
