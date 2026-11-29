@@ -823,6 +823,38 @@
    "doc": "**The gain of a prior over a uniform spread is a difference of KLs.** For positive `q₁, q₂`, `CE(p, q₁) − CE(p, q₂) = KL(p‖q₁) − KL(p‖q₂)`. With `q₁` uniform over unseen characters (all a table can do) and `q₂` a pixel prior, the gain is positive exactly when the prior is closer to the truth than uniform.",
    "statement": "theorem ce_gap_eq_kl_gap {ι : Type*} [Fintype ι] (p q₁ q₂ : ι → ℝ) (h₁ : ∀ i, 0 < q₁ i) (h₂ : ∀ i, 0 < q₂ i) : crossEntropy p q₁ - crossEntropy p q₂ = kl p q₁ - kl p q₂",
    "audited": true
+  },
+  {
+   "id": "kn_normalised",
+   "module": "Memory",
+   "kind": "theorem",
+   "doc": "One Kneser–Ney context is normalised whenever its masses add up to its total.",
+   "statement": "theorem kn_normalised (k l : Y → ℝ) (β N : ℝ) (hN : N ≠ 0) (hl : ∑ y, l y = 1) (hk : ∑ y, k y + β = N) : ∑ y, (k y + β * l y) / N = 1",
+   "audited": true
+  },
+  {
+   "id": "sum_pruneK",
+   "module": "Memory",
+   "kind": "lemma",
+   "doc": "",
+   "statement": "lemma sum_pruneK (k : Y → ℝ) (P : Finset Y) (d : ℝ) (hP : ∀ y ∈ P, k y = 1 - d) : ∑ y, pruneK k P y = ∑ y, k y - (1 - d) * P.card",
+   "audited": false
+  },
+  {
+   "id": "cutoff_normalised",
+   "module": "Memory",
+   "kind": "theorem",
+   "doc": "**A count cutoff with renormalised back-off stays an exact distribution.**",
+   "statement": "theorem cutoff_normalised (k l : Y → ℝ) (P : Finset Y) (d β N : ℝ) (hN : N ≠ 0) (hl : ∑ y, l y = 1) (hk : ∑ y, k y + β = N) (hP : ∀ y ∈ P, k y = 1 - d) : ∑ y, (pruneK k P y + (β + (1 - d) * P.card) * l y) / N = 1",
+   "audited": true
+  },
+  {
+   "id": "cutoff_tv",
+   "module": "Memory",
+   "kind": "theorem",
+   "doc": "**Pruning moves at most `2 (1 − d) |P| / N` of total variation.**",
+   "statement": "theorem cutoff_tv (k l : Y → ℝ) (P : Finset Y) (d β N : ℝ) (hd : d ≤ 1) (hN : 0 < N) (hl0 : ∀ y, 0 ≤ l y) (hl : ∑ y, l y = 1) (hP : ∀ y ∈ P, k y = 1 - d) : ∑ y, |(pruneK k P y + (β + (1 - d) * P.card) * l y) / N - (k y + β * l y) / N| ≤ 2 * (1 - d) * P.card / N",
+   "audited": true
   }
  ],
  "edges": [
@@ -1145,9 +1177,17 @@
   {
    "source": "logit_step",
    "target": "single_example_transfer"
+  },
+  {
+   "source": "kn_normalised",
+   "target": "cutoff_normalised"
+  },
+  {
+   "source": "sum_pruneK",
+   "target": "cutoff_normalised"
   }
  ],
- "audited": 66,
+ "audited": 69,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -1157,6 +1197,7 @@
   "Autonomy",
   "Intervention",
   "Induction",
-  "Dynamics"
+  "Dynamics",
+  "Memory"
  ]
 }

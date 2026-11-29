@@ -71,3 +71,6 @@ open IlmTheory
 #print axioms identical_glyphs_same_update
 #print axioms single_example_transfer
 #print axioms ce_gap_eq_kl_gap
+#print axioms kn_normalised
+#print axioms cutoff_normalised
+#print axioms cutoff_tv

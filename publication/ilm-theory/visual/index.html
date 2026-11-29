@@ -19,7 +19,7 @@
   --good: #1d7a4b;
   --fill-forward: rgba(31, 95, 191, 0.14);
   --fill-backward: rgba(207, 79, 27, 0.14);
-  --m1: #1f5fbf; --m2: #6a3fb5; --m3: #0f8a8a; --m4: #b8860b; --m5: #cf4f1b; --m6: #4a7d2a; --m7: #a83a72; --m8: #3b4a6b;
+  --m1: #1f5fbf; --m2: #6a3fb5; --m3: #0f8a8a; --m4: #b8860b; --m5: #cf4f1b; --m6: #4a7d2a; --m7: #a83a72; --m8: #3b4a6b; --m9: #7a5c2e;
   --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -30,7 +30,7 @@
     --paper: #0d121c; --surface: #141b28; --ink: #e5e9f1; --muted: #9aa3b6; --rule: #263146;
     --forward: #7aa9ff; --backward: #ff8b58; --lean: #b89af6; --good: #5ccf93;
     --fill-forward: rgba(122, 169, 255, 0.18); --fill-backward: rgba(255, 139, 88, 0.18);
-    --m1: #7aa9ff; --m2: #b89af6; --m3: #4fd1c5; --m4: #e3b341; --m5: #ff8b58; --m6: #8fcf5a; --m7: #f08bbf; --m8: #a9b6d3;
+    --m1: #7aa9ff; --m2: #b89af6; --m3: #4fd1c5; --m4: #e3b341; --m5: #ff8b58; --m6: #8fcf5a; --m7: #f08bbf; --m8: #a9b6d3; --m9: #d9b98a;
     color-scheme: dark;
   }
 }
@@ -38,7 +38,7 @@
   --paper: #0d121c; --surface: #141b28; --ink: #e5e9f1; --muted: #9aa3b6; --rule: #263146;
   --forward: #7aa9ff; --backward: #ff8b58; --lean: #b89af6; --good: #5ccf93;
   --fill-forward: rgba(122, 169, 255, 0.18); --fill-backward: rgba(255, 139, 88, 0.18);
-  --m1: #7aa9ff; --m2: #b89af6; --m3: #4fd1c5; --m4: #e3b341; --m5: #ff8b58; --m6: #8fcf5a; --m7: #f08bbf; --m8: #a9b6d3;
+  --m1: #7aa9ff; --m2: #b89af6; --m3: #4fd1c5; --m4: #e3b341; --m5: #ff8b58; --m6: #8fcf5a; --m7: #f08bbf; --m8: #a9b6d3; --m9: #d9b98a;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -624,6 +624,30 @@ nav.toc a:hover { color: var(--ink); }
       const f = el("div", { class: "figure" }); plate.appendChild(f);
       dotCI(f, rows, "token-table loss minus pixel-lexicon loss, nats per word (right of 0: pixels better)");
       plate.appendChild(el("p", { class: "caption" }, "Bins are each target's count in the 39.1 M-run memory. The advantage is concentrated on words used 10–999 times. Against the registered prediction, it is not on inflected forms of frequent lemmas (UniMorph): pixels do not help there."));
+    }
+    // E6
+    if (D.e6_memory) {
+      const plate = el("div", { class: "plate plate-grid" }); body.appendChild(plate);
+      const f = el("div", { class: "figure" }); plate.appendChild(f);
+      const M = D.e6_memory; const W = 460, H = 200, m = { l: 120, r: 70, t: 20, b: 30 };
+      const svg = d3.select(f).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Model memory bytes before and after pruning, against transformer weights");
+      const rows = [["v3 memory", M.model_bytes_full, "var(--muted)"], ["v3p memory", M.model_bytes_pruned, "var(--forward)"], ["transformer weights", 71008832, "var(--backward)"]];
+      const x = d3.scaleLinear().domain([0, M.model_bytes_full * 1.05]).range([m.l, W - m.r]);
+      rows.forEach(([k, v, c], i) => {
+        const y = m.t + i * 50;
+        svg.append("text").attr("x", m.l - 8).attr("y", y + 19).attr("text-anchor", "end").style("font-size", "12px").text(k);
+        svg.append("rect").attr("x", m.l).attr("y", y + 6).attr("height", 20).attr("width", Math.max(1, x(v) - m.l)).style("fill", c);
+        svg.append("text").attr("x", x(v) + 6).attr("y", y + 21).style("font-size", "11px").style("fill", "var(--muted)").text((v / 1e6).toFixed(0) + " MB");
+      });
+      const right = el("div", { style: "display:grid; gap:10px; min-width:0" }); plate.appendChild(right);
+      right.appendChild(el("h3", {}, "E6 · Pruning the count memory"));
+      const t4 = M.tables.t4, t3 = M.tables.t3;
+      let txt = `Dropping every n-gram seen once at orders 4 and 3, with the back-off renormalised so every context stays an exact distribution, keeps ${(t4.pairs_pruned / 1e6).toFixed(1)} M of ${(t4.pairs_full / 1e6).toFixed(1)} M order-4 pairs and ${(t3.pairs_pruned / 1e6).toFixed(1)} M of ${(t3.pairs_full / 1e6).toFixed(1)} M order-3 pairs. The model's memory shrinks ${M.ratio.toFixed(1)}×.`;
+      if (D.e6) {
+        const B = D.e6.paired_v3p_minus_v3.B.all;
+        txt += ` Retrained on it, v3p changes log-loss by ${sgn(B.logloss.mean, 3)} nats [${fmt(B.logloss.lo)}, ${fmt(B.logloss.hi)}] and top-1 by ${sgn(B.exact.mean * 100, 2)} points [${fmt(B.exact.lo * 100, 2)}, ${fmt(B.exact.hi * 100, 2)}]: ${D.e6.matched_quality ? "matched quality by the registered rule" : "outside the registered matched-quality rule"}.`;
+      } else { txt += " The retrained model's scores appear here when its evaluation finishes."; }
+      right.appendChild(el("p", { class: "caption", style: "color:var(--ink)" }, txt));
     }
     // E1-E3
     if (D.e1e3) {
