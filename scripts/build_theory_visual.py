@@ -86,6 +86,8 @@ def main():
         e6=read("ptlm_v3p/summary.json"),
         e11=read("e11_zh/summary.json"),
         e12=read("e12_zh/forms_structure.json"),
+        e12_controls=read("e12_zh/controls.json"),
+        e14=dict(zh=read("e14/zh.json"), cuneiform=read("e14/cuneiform.json")),
         e12c=read("e12_zh/chunk.json"),
         units=units(),
         e11b=read("e11b_zh/T_long.json"),

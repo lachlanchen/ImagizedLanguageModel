@@ -72,7 +72,7 @@ Let $G$ be the set of forms: typefaces, scripts and stages. Suppose the language
 * **Without invariance, the shared part still transfers.** By `single_example_transfer`, forms whose images share parts still exchange evidence through the tangent kernel.
 
 **Measured (E12a, frozen models):**
-* **Pixels link historical variants.** On 2,689 Simplified–Traditional pairs (语/語, 机/機), the pixel lexicon places pairs closer than random pairs with **AUC 0.73**. The table manages 0.43. Nothing told the model which characters are variants.
+* **Pixels link historical variants.** On 2,689 Simplified–Traditional pairs (语/語, 机/機), raw pixels place pairs closer than random pairs with **AUC 0.89**. The trained pixel lexicon keeps 0.73, and the table manages 0.43. The link is in the shapes; training on text weakens it a little, and a table has none.
 * **Invariance is not automatic.** Rendering the same test text in a serif face, with no retraining, costs **+4.8 bits per character** overall. The loss is concentrated on frequent characters (+5.4), whose exact sans-serif pixels the encoder memorised. Unseen and rare characters slightly *improve* (−0.6, −0.9).
 
   The encoder learned shape-specific features where data was plentiful and transferable ones where it was scarce. Form invariance must be trained, as Glyce did with historical scripts ([Meng et al. 2019](https://arxiv.org/abs/1901.10125)). The registered next step trains on several forms and tests on a held-out form.
@@ -103,20 +103,43 @@ So denser scripts are not read at a higher information rate by people. A machine
 
 E12c measures both effects: a model that reads two Chinese characters per position.
 
-## 4. Discovering structure from shapes
+## 4. Structure from shapes: what is in the pixels and what learning adds
 
 The learning dynamics are where shapes become structure. One gradient step on a pixel lexicon changes every sign's logit through the lexicon's tangent kernel, $\Delta s(c)=-\eta\sum_{c'}K(c,c')\,g(c')$ (`logit_step`). After one example of target $y$, sign $c$ gains $\eta K(c,y)$ (`single_example_transfer`). A table's kernel is diagonal (`table_kernel_diag`, `table_local`).
 
-**Measured on the trained Chinese models**, with no radical, component or variant labels anywhere in training:
+**The radical system is in the pixels.** No radical, component or variant label is used anywhere. Controls registered after the first measurement show where the structure comes from ([evidence](evidence/e12_zh/controls.json)):
+
+| Representation of 20,992 CJK characters | Radical from 10 nearest neighbours | Simplified–Traditional pairs closer than random (AUC) |
+|---|---:|---:|
+| Raw 32×32 pixels | **77.4 %** | **0.89** |
+| Glyph encoder before any training | 75.4 % | 0.86 |
+| Glyph lexicon after training on text | 66.0 % | 0.73 |
+| Table rows (seen characters) | 5.1 % | 0.43 |
+| Base rate | 5.1 % | 0.50 |
+
+* The structure is **visible in the input**: raw pixels already group characters by radical, because a radical is a shared set of strokes.
+* **Training on text does not discover it.** Training moves the vectors toward how characters *behave*, which lowers radical purity from 75 % to 66 %. That is what a language model should do.
+* **A table has none of it.** It sits at the base rate, because its rows carry no shape at all.
+
+So the right statement is not that the reader discovers radicals. A pixel reader *starts from* a representation in which etymological relatives are neighbours, and a table starts from none. That prior is the $I(\theta;S)$ of §1.2.
+
+**The same holds for cuneiform, and there is no transfer between scripts beyond the pixels** (E13c). For 1,023 signs in 148 families named by their base sign:
+
+| Representation | Sign family from 10 nearest neighbours |
+|---|---:|
+| Raw pixels | 57.8 % |
+| Untrained encoder | 56.8 % |
+| Encoder trained on Chinese text | 55.8 % |
+| Base rate | 7.4 % |
+
+**Learning dynamics on the trained Chinese model** (64 real test contexts):
 
 | Test | Pixel lexicon | Table | Chance |
 |---|---:|---:|---:|
-| Top-12 co-gainers after one step that share the target's radical (64 contexts) | **45.1 %** | 3.9 % | 2.1 % |
+| Top-12 co-gainers after one step that share the target's radical | **45.1 %** | 3.9 % | 2.1 % |
 | Contexts in which same-radical signs gain relative to others | **56 / 64** | 44 / 64 | — |
-| Radical predicted from the 10 nearest lexicon neighbours (20,992 CJK characters) | **66.0 %** | 5.1 % (seen only) | 5.1 % |
-| Simplified–Traditional variant pairs closer than random (AUC) | **0.73** | 0.43 | 0.50 |
 
-The co-gainers also follow **phonetic series**: 璜 lifts 墴, 熿, 曂, 磺 and 撗, all built on the sound component 黄. Semantic radicals and phonetic components are the two halves of how most Chinese characters were formed (形声), and both appear in the learning dynamics of a model that only ever saw pixels.
+The co-gainers also follow **phonetic series**: 璜 lifts 墴, 熿, 曂, 磺 and 撗, all built on the sound component 黄. Semantic radicals and phonetic components are the two halves of how most Chinese characters were formed (形声). Both appear in the learning dynamics because both are shared image parts, which is exactly what makes the kernel non-diagonal.
 
 ## 5. The efficiency ledger
 

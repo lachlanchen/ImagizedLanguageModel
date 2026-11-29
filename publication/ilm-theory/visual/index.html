@@ -180,7 +180,7 @@ nav.toc a:hover { color: var(--ink); }
     <div class="eyebrow">4 · Chinese characters, E4</div>
     <h2>How a glyph teaches its relatives</h2>
     <p>With a pixel lexicon, one gradient step changes every character's logit by <span class="math">−η Σ K(c,c′) g(c′)</span> (<span class="lean">logit_step</span>). Here <span class="math">K</span> is the tangent kernel of the glyph encoder. A table has a diagonal kernel, so no character learns from another (<span class="lean">table_local</span>). After one example of target <span class="math">y</span>, a character gains <span class="math">η K(c,y)</span> (<span class="lean">single_example_transfer</span>).</p>
-    <p>The question is whether the trained glyph encoder's kernel follows radicals, the semantic components of Chinese characters, which it was never told about.</p>
+    <p>The trained glyph encoder's kernel follows radicals, the semantic components of Chinese characters, which it was never told about. It does so because radicals are shared pixels, so the structure is in the input.</p>
   </div>
   <div id="kernel-body" style="display:grid; gap:22px"></div>
 </section>
@@ -631,10 +631,14 @@ nav.toc a:hover { color: var(--ink); }
       const plate = el("div", { class: "plate plate-grid" }); body.appendChild(plate);
       const f = el("div", { class: "figure" }); plate.appendChild(f);
       const W = 520, H = 220, m = { l: 190, r: 70, t: 14, b: 30 };
-      const rows = [["pixel lexicon, all CJK", E.knn.G.accuracy, "var(--forward)"], ["pixel lexicon, seen only", E.knn.G_on_seen.accuracy, "var(--forward)"],
-        ["table rows, seen only", E.knn.T.accuracy, "var(--muted)"], ["base rate", E.knn.base_rate_all, "var(--rule)"]];
-      if (E.knn.E) rows.splice(2, 0, ["IDS etymology (given radicals)", E.knn.E.accuracy, "var(--backward)"]);
-      if (E.knn.GT) rows.splice(1, 0, ["glyph + table, all CJK", E.knn.GT.accuracy, "var(--lean)"]);
+      const C = D.e12_controls ? D.e12_controls.zh : null;
+      const rows = [];
+      if (C) { rows.push(["raw 32×32 pixels", C.raw_pixels.knn_radical, "var(--ink)"]); rows.push(["encoder before training", C.untrained.knn_radical, "var(--muted)"]); }
+      rows.push(["pixel lexicon after training", E.knn.G.accuracy, "var(--forward)"]);
+      if (E.knn.GT) rows.push(["glyph + table lexicon", E.knn.GT.accuracy, "var(--lean)"]);
+      if (E.knn.E) rows.push(["IDS etymology (given radicals)", E.knn.E.accuracy, "var(--backward)"]);
+      rows.push(["table rows (seen characters)", E.knn.T.accuracy, "var(--muted)"]);
+      rows.push(["base rate", E.knn.base_rate_all, "var(--rule)"]);
       const svg = d3.select(f).append("svg").attr("viewBox", `0 0 ${W} ${m.t + rows.length * 34 + m.b}`).attr("role", "img").attr("aria-label", "Radical recovered from nearest neighbours");
       const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
       rows.forEach(([k, v, c], i) => {
@@ -645,9 +649,11 @@ nav.toc a:hover { color: var(--ink); }
       });
       svg.append("g").attr("class", "axis").attr("transform", `translate(0,${m.t + rows.length * 34})`).call(d3.axisBottom(x).ticks(5).tickFormat(d3.format(".0%")).tickSizeOuter(0));
       const r = el("div", { style: "display:grid; gap:10px; min-width:0" }); plate.appendChild(r);
-      r.appendChild(el("h3", {}, "The reader discovers the radical system"));
+      r.appendChild(el("h3", {}, "The radical system is in the pixels"));
       const v = E.variants;
-      let txt = `Each bar is how often a character's Kangxi radical is the majority among its 10 nearest lexicon neighbours. No radical, component or variant label is used anywhere in training. Simplified–Traditional variant pairs (${v.G.pairs.toLocaleString()}) lie closer than random pairs: AUC ${v.G.auc.toFixed(2)} for pixels, ${v.T.auc.toFixed(2)} for the table.`;
+      let txt = `Each bar is how often a character's Kangxi radical is the majority among its 10 nearest neighbours. No label is used anywhere. Raw pixels already group characters by radical, because a radical is a shared set of strokes. Training on text does not discover this structure. It moves characters toward how they behave and keeps most of it, while a table starts from none.`;
+      if (C) txt += ` Simplified–Traditional variant pairs (${v.G.pairs.toLocaleString()}) show the same pattern: AUC ${C.raw_pixels.variant_auc.toFixed(2)} from raw pixels, ${v.G.auc.toFixed(2)} after training, ${v.T.auc.toFixed(2)} for the table.`;
+      if (D.e12_controls) { const cu = D.e12_controls.cuneiform; txt += ` Cuneiform sign families behave alike (${(cu.raw_pixels.knn_family * 100).toFixed(0)}% from raw pixels, ${(cu.trained_on_chinese.knn_family * 100).toFixed(0)}% from the encoder trained on Chinese), so nothing transfers between scripts beyond the pixels.`; }
       if (E.forms && E.forms.G) {
         const fm = E.forms.G.serif_minus_face;
         txt += ` Form change is not free. The same text in a serif face costs ${sgn(fm.all.mean, 2)} bits per character, mostly on frequent characters (${sgn(fm[">=1000"].mean, 2)}), while unseen ones change by ${sgn(fm["0"].mean, 2)}. Historical forms need multi-form training.`;
@@ -720,6 +726,21 @@ nav.toc a:hover { color: var(--ink); }
         txt += r.passes ? ` E11b: the table transformer needs ${r.passes} passes to match the counts (${r.multiplier.toFixed(0)}× their build time).` : ` E11b: after 10 passes the table transformer still trails the counts, so the compute ratio at their quality is ${r.text}.`;
       }
       plate.appendChild(el("p", { class: "caption" }, txt));
+    }
+    // E14
+    if (D.e14 && D.e14.zh) {
+      const plate = el("div", { class: "plate" }); body.appendChild(plate);
+      plate.appendChild(el("h3", {}, "E14 · A learner with no gradient step: counts, a page cache and exact-match induction"));
+      const rows = [];
+      [["zh", "Chinese"], ["cuneiform", "Sumerian cuneiform"]].forEach(([k, name]) => {
+        const r = D.e14[k]; if (!r) return;
+        const d = r.paired_vs_kn.full.all;
+        rows.push(`<tr><td>${name}</td><td>${r.bits.kn_alone.all.toFixed(3)}</td><td>${r.bits.cache_only.all.toFixed(3)}</td><td>${r.bits.induction_only.all.toFixed(3)}</td><td><b>${r.bits.full.all.toFixed(3)}</b></td><td>${sgn(d.mean, 3)} [${fmt(d.lo)}, ${fmt(d.hi)}]</td><td>${r.cpu_seconds.total.toFixed(0)} CPU-s</td></tr>`);
+      });
+      const tw = el("div", { class: "tablewrap" }); plate.appendChild(tw);
+      tw.innerHTML = `<table><thead><tr><th>Script</th><th>counts alone</th><th>+ cache</th><th>+ induction</th><th>all three</th><th>gain over counts</th><th>total cost</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+      const z = D.e14.zh;
+      plate.appendChild(el("p", { class: "caption" }, `Test bits per symbol on 262,144 held symbols per script. Three exact distributions are mixed with seven weights fitted by EM on held text: a Kneser–Ney memory, a cache of the window's earlier symbols, and what followed the longest earlier match of the last one to three symbols. There is no neural network and no gradient step. In Chinese the system reaches ${z.bits.full.all.toFixed(2)} bits per character, below every transformer mixture measured here (5.99). Where the last three characters occurred earlier in the window (${(z.match_length_share["3"] * 100).toFixed(1)}% of positions), the loss falls from ${z.bits_by_match_length["3"].kn_alone.toFixed(2)} to ${z.bits_by_match_length["3"].full.toFixed(2)} bits. Counts merge exactly across corpora and do not depend on order (<span class="lean">count_merge</span>, <span class="lean">count_order_free</span>); a mixture loses at most log(1/w) to its best component (<span class="lean">mixture_regret</span>).`));
     }
     // E5
     if (D.e5) {
