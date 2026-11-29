@@ -1,0 +1,759 @@
+<meta charset="utf-8">
+<title>Imagized Language Theory</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a proof notebook. One reading column, full-width plates for the interactive figures.
+   Forward signals are drawn in ink blue, backward (gradient) signals in ember, machine-checked results in violet. */
+:root {
+  --paper: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #131b2c;
+  --muted: #5b6579;
+  --rule: #d6dce5;
+  --forward: #1f5fbf;
+  --backward: #cf4f1b;
+  --lean: #6a3fb5;
+  --good: #1d7a4b;
+  --fill-forward: rgba(31, 95, 191, 0.14);
+  --fill-backward: rgba(207, 79, 27, 0.14);
+  --m1: #1f5fbf; --m2: #6a3fb5; --m3: #0f8a8a; --m4: #b8860b; --m5: #cf4f1b; --m6: #4a7d2a; --m7: #a83a72; --m8: #3b4a6b;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --measure: 68ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d121c; --surface: #141b28; --ink: #e5e9f1; --muted: #9aa3b6; --rule: #263146;
+    --forward: #7aa9ff; --backward: #ff8b58; --lean: #b89af6; --good: #5ccf93;
+    --fill-forward: rgba(122, 169, 255, 0.18); --fill-backward: rgba(255, 139, 88, 0.18);
+    --m1: #7aa9ff; --m2: #b89af6; --m3: #4fd1c5; --m4: #e3b341; --m5: #ff8b58; --m6: #8fcf5a; --m7: #f08bbf; --m8: #a9b6d3;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0d121c; --surface: #141b28; --ink: #e5e9f1; --muted: #9aa3b6; --rule: #263146;
+  --forward: #7aa9ff; --backward: #ff8b58; --lean: #b89af6; --good: #5ccf93;
+  --fill-forward: rgba(122, 169, 255, 0.18); --fill-backward: rgba(255, 139, 88, 0.18);
+  --m1: #7aa9ff; --m2: #b89af6; --m3: #4fd1c5; --m4: #e3b341; --m5: #ff8b58; --m6: #8fcf5a; --m7: #f08bbf; --m8: #a9b6d3;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+main { max-width: 1080px; margin: 0 auto; display: grid; gap: 72px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 600; letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; max-width: var(--measure); }
+.prose { display: grid; gap: 14px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lean { color: var(--lean); font-family: var(--font-mono); font-size: 0.86em; }
+.fw { color: var(--forward); } .bw { color: var(--backward); }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+.math { font-family: var(--font-body); font-style: italic; white-space: nowrap; }
+a { color: var(--forward); }
+:focus-visible { outline: 2px solid var(--forward); outline-offset: 2px; }
+
+header.hero { padding-block: 56px 8px; display: grid; gap: 22px; }
+.hero .lede { font-size: 1.2rem; color: var(--ink); max-width: 60ch; }
+.cells { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; }
+.cellrow { display: flex; gap: 2px; align-items: center; }
+.cellrow img { width: 34px; height: 34px; image-rendering: pixelated; border: 1px solid var(--rule); background: #fff; }
+.cellcap { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 26px; font-family: var(--font-display); }
+.fact b { font-size: 1.35rem; font-weight: 600; display: block; font-variant-numeric: tabular-nums; }
+.fact span { color: var(--muted); font-size: 0.85rem; font-family: var(--font-body); }
+
+section { display: grid; gap: 22px; }
+.plate { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 20px; display: grid; gap: 16px; min-width: 0; }
+.plate-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; }
+.plate-grid.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 820px) { .plate-grid, .plate-grid.even { grid-template-columns: minmax(0, 1fr); } }
+.caption { font-size: 0.92rem; color: var(--muted); max-width: var(--measure); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--muted); font-family: var(--font-display); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+svg text { fill: var(--ink); font-family: var(--font-display); }
+svg .axis text { fill: var(--muted); font-size: 11px; }
+svg .axis path, svg .axis line { stroke: var(--rule); }
+svg .grid line { stroke: var(--rule); stroke-opacity: 0.7; }
+.figure { width: 100%; overflow-x: auto; }
+.figure svg { display: block; max-width: 100%; height: auto; }
+.figure svg.wide { max-width: none; width: 100%; min-width: 560px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-display); font-size: 0.82rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: currentColor; }
+button.act { font-family: var(--font-display); font-size: 0.9rem; border: 1px solid var(--forward); color: var(--forward); background: transparent; padding: 6px 14px; border-radius: 4px; cursor: pointer; }
+button.act:hover { background: var(--fill-forward); }
+.readout { font-family: var(--font-mono); font-size: 0.82rem; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-variant-numeric: tabular-nums; }
+.readout dt { color: var(--muted); } .readout dd { margin: 0; }
+.panel { border-left: 3px solid var(--lean); padding: 4px 0 4px 14px; display: grid; gap: 8px; min-width: 0; }
+.panel pre { font-family: var(--font-mono); font-size: 0.78rem; white-space: pre-wrap; word-break: break-word; margin: 0; color: var(--ink); background: var(--paper); padding: 10px; border-radius: 4px; overflow-x: auto; }
+.example { display: grid; gap: 8px; min-width: 0; }
+.ctx { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
+.ctx b { color: var(--ink); }
+.glyphs { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.glyphs img { width: 30px; height: 30px; image-rendering: pixelated; border: 2px solid transparent; border-radius: 3px; background: #fff; }
+.glyphs img.same { border-color: var(--backward); }
+.glyphs .tag { font-family: var(--font-display); font-size: 0.8rem; color: var(--muted); width: 74px; flex: none; }
+.pending { font-family: var(--font-display); color: var(--muted); border: 1px dashed var(--rule); padding: 18px; border-radius: 6px; }
+table { border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { font-family: var(--font-display); font-weight: 600; color: var(--muted); font-size: 0.8rem; }
+.tablewrap { overflow-x: auto; }
+ul.limits { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; max-width: var(--measure); }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-display); font-size: 0.9rem; }
+nav.toc a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--rule); }
+nav.toc a:hover { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Imagized Language Model · theory, dynamics and evidence · 29 November 2026</div>
+  <h1>Imagized Language Theory</h1>
+  <p class="lede">A language model that reads only ink. Here you can see what its theorems allow it to learn, how each gradient step teaches it, and what the registered experiments actually measured. Every formula below is machine-checked in Lean, and every chart is drawn from frozen experiment files.</p>
+  <div class="cells" id="hero-cells"></div>
+  <div class="facts" id="hero-facts"></div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#loop">The loop</a><a href="#flow">Gradient flow</a><a href="#gate">Two forces on one gate</a>
+    <a href="#kernel">How a glyph teaches its relatives</a><a href="#evidence">Evidence</a><a href="#proofs">Proof map</a><a href="#limits">What is not shown</a>
+  </nav>
+</header>
+
+<section id="loop">
+  <div class="prose">
+    <div class="eyebrow">1 · Forward and backward</div>
+    <h2>The loop</h2>
+    <p>The forward pass (<span class="fw">blue</span>) turns page pixels into a probability for every candidate next word. The backward pass (<span class="bw">ember</span>) sends each component an exact error signal, and each signal is a theorem in <span class="lean">Dynamics.lean</span>. Select a stage to see its formula and the result that licenses it.</p>
+  </div>
+  <div class="plate plate-grid">
+    <div class="figure" id="loop-fig"></div>
+    <div class="panel" id="loop-panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="prose">
+    <div class="eyebrow">2 · Exact dynamics, interactive</div>
+    <h2>Gradient flow on the simplex</h2>
+    <p>Three candidate words after <em>"…more cryptic answers"</em>. The count memory <span class="math">q₀</span> barely knows the name <em>daelin</em>. Drag the truth <span class="math">p</span> anywhere in the triangle.</p>
+    <p>The multiplicative tilt follows <span class="math">dr/dt = p − q</span>. Its loss falls at exactly <span class="math">‖p − q‖²</span> (<span class="lean">tilt_descent</span>), and it stops only at <span class="math">q = p</span> (<span class="lean">tilt_descent_rest</span>). A gated mixture with a pointer can only move along a straight segment. It reaches <span class="math">p</span> only when <span class="math">p</span> lies on that segment (<span class="lean">mixture_le_max</span>).</p>
+  </div>
+  <div class="plate plate-grid">
+    <div class="figure" id="simplex-fig"></div>
+    <div style="display:grid; gap:14px; min-width:0">
+      <div class="figure" id="kl-fig"></div>
+      <dl class="readout" id="flow-readout"></dl>
+      <div><button class="act" id="flow-play" type="button">Replay the flow</button></div>
+    </div>
+  </div>
+  <p class="caption">The three words are taken from a real held prediction. Their probabilities here are illustrative, and the dynamics are computed exactly. The readout's last row gives the replicator rates <span class="math">d log q_y/dt = (p_y − q_y) − Σ q (p − q)</span> (<span class="lean">replicator</span>).</p>
+</section>
+
+<section id="gate">
+  <div class="prose">
+    <div class="eyebrow">3 · Real gradients from the trained model</div>
+    <h2>Two forces on one gate</h2>
+    <p>PTLM v3 decides at every position how much to trust the page pointer. The slope of its loss with respect to that gate is <span class="math">−E[(π − q₀)/b]</span> (<span class="lean">gate_deriv</span>), and its curvature is never negative (<span class="lean">gate_curvature</span>). The histograms show the real backward signal on 5,568 held targets, computed by autograd through the trained model.</p>
+    <p>Words already on the page push the gate open, and new words push it shut. The two pulls nearly cancel, which is where a trained gate must sit. This is also why v3 still trails counts on new words: one dial serves two kinds of future.</p>
+  </div>
+  <div class="plate">
+    <div class="figure" id="gate-fig"></div>
+    <div class="legend"><span><span class="swatch" style="background:var(--forward)"></span>target already in the history (push open when left of 0)</span><span><span class="swatch" style="background:var(--backward)"></span>target new to the page</span></div>
+  </div>
+  <div class="plate plate-grid even" id="gate-examples"></div>
+</section>
+
+<section id="kernel">
+  <div class="prose">
+    <div class="eyebrow">4 · Chinese characters, E4</div>
+    <h2>How a glyph teaches its relatives</h2>
+    <p>With a pixel lexicon, one gradient step changes every character's logit by <span class="math">−η Σ K(c,c′) g(c′)</span> (<span class="lean">logit_step</span>). Here <span class="math">K</span> is the tangent kernel of the glyph encoder. A table has a diagonal kernel, so no character learns from another (<span class="lean">table_local</span>). After one example of target <span class="math">y</span>, a character gains <span class="math">η K(c,y)</span> (<span class="lean">single_example_transfer</span>).</p>
+    <p>The question is whether the trained glyph encoder's kernel follows radicals, the semantic components of Chinese characters, which it was never told about.</p>
+  </div>
+  <div id="kernel-body" style="display:grid; gap:22px"></div>
+</section>
+
+<section id="evidence">
+  <div class="prose">
+    <div class="eyebrow">5 · Registered results</div>
+    <h2>Evidence</h2>
+    <p>Each comparison was registered before fitting, with fixed endpoints and decision rules. Intervals are 95% bootstrap intervals over held books or articles.</p>
+  </div>
+  <div id="evidence-body" style="display:grid; gap:22px"></div>
+</section>
+
+<section id="proofs">
+  <div class="prose">
+    <div class="eyebrow">6 · Lean 4, Mathlib v4.12.0</div>
+    <h2>Proof map</h2>
+    <p id="proof-summary">Every result of the theory, with an edge wherever one proof cites another. Select a node to read its statement. Size shows how many later results build on it.</p>
+  </div>
+  <div class="plate">
+    <div class="chips" id="module-chips" role="group" aria-label="Highlight a module"></div>
+    <div class="plate-grid" style="padding:0; border:0">
+      <div class="figure" id="graph-fig"></div>
+      <div class="panel" id="graph-panel" aria-live="polite"><p class="caption">Select a result in the map.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="prose">
+    <div class="eyebrow">7 · Scope</div>
+    <h2>What is not shown</h2>
+  </div>
+  <ul class="limits">
+    <li><b>Meaning.</b> Balanced COPA, a premise-reversal test, stays at chance in every arm. Referent rebinding is 8 of 216 pairs, below the registered 10% bar.</li>
+    <li><b>A thousandfold.</b> No measurement here reaches 1,000× at matched quality. The lexical-parameter ratio reaches it only by formula, at about 690,000 types. The compute ratio is a lower bound above 16× at one quality level, paid for with 30× more stored bytes.</li>
+    <li><b>Information.</b> Clean print carries exactly the information of its transcription (<span class="lean">injective_no_excess</span>). Pixels can make learning cheaper but cannot add information.</li>
+    <li><b>First order.</b> The kernel statements are exact for logits linear in the parameters, and first-order for the nonlinear glyph encoder.</li>
+    <li><b>Grading.</b> All scores are automatic. No human judged meaning.</li>
+  </ul>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(function () {
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const fmt = (x, d = 3) => (x === null || x === undefined || Number.isNaN(x)) ? "–" : Number(x).toFixed(d);
+  const sgn = (x, d = 3) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(d);
+  const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; };
+  const safe = (name, fn) => { try { fn(); } catch (err) { console.error(name, err); } };
+
+  fetch("data.json").then(r => r.json()).then(D => {
+    safe("hero", () => hero(D));
+    safe("loop", () => loop());
+    safe("flow", () => flow());
+    safe("gate", () => gate(D));
+    safe("kernel", () => kernel(D));
+    safe("evidence", () => evidence(D));
+    safe("proofs", () => proofs(D));
+  }).catch(err => {
+    document.querySelector("main").prepend(el("p", { class: "pending" }, "The page could not load its data file (data.json). Reload to try again."));
+    console.error(err);
+  });
+
+  // ------------------------------------------------------------------ hero
+  function hero(D) {
+    const box = document.getElementById("hero-cells");
+    const add = (imgs, cap) => {
+      const w = el("div"); const row = el("div", { class: "cellrow" });
+      imgs.forEach(src => row.appendChild(el("img", { src, alt: "" })));
+      w.appendChild(row); w.appendChild(el("div", { class: "cellcap" }, cap)); box.appendChild(w);
+    };
+    if (D.images.english) add(D.images.english.daelin, "letter cells the English reader sees");
+    if (D.images.zh) add(["语", "言", "的", "意", "义"].map(c => D.images.zh[c]).filter(Boolean), "Noto Sans CJK cells the Chinese reader sees");
+    const f = document.getElementById("hero-facts");
+    const g = D.lean;
+    const facts = [
+      [g ? g.nodes.length : "–", "machine-checked results, 0 sorry"],
+      [D.e1e3 ? D.e1e3.ratio.toFixed(1) + "×" : "–", "fewer parameters than a token table, at better quality"],
+      [D.e1e3 ? "> 16×" : "–", "CPU compute for a transformer to match (lower bound)"],
+    ];
+    if (D.e4 && D.e4.paired && D.e4.paired["G-T"]) {
+      const u = D.e4.paired["G-T"]["0"].bpc;
+      facts.push([sgn(u.mean, 2) + " bits", "glyph minus table on unseen Chinese characters"]);
+    }
+    facts.forEach(([b, s]) => { const d = el("div", { class: "fact" }); d.innerHTML = `<b>${b}</b><span>${s}</span>`; f.appendChild(d); });
+  }
+
+  // ------------------------------------------------------------------ 1. loop diagram
+  function loop() {
+    const W = 640, H = 330;
+    const svg = d3.select("#loop-fig").append("svg").attr("class", "wide").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", "Forward and backward signals through the imagized language model");
+    const defs = svg.append("defs");
+    [["fwa", "var(--forward)"], ["bwa", "var(--backward)"]].forEach(([id, c]) => defs.append("marker").attr("id", id)
+      .attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7)
+      .attr("orient", "auto-start-reverse").append("path").attr("d", "M0,0 L10,5 L0,10 z").style("fill", c));
+    const N = {
+      ink:   { x: 20,  y: 140, w: 92,  t: "Page ink",        s: "32×32 cells" },
+      read:  { x: 140, y: 140, w: 100, t: "Glyph reader",    s: "e(c) = f_θ(img c)" },
+      mem:   { x: 270, y: 30,  w: 112, t: "Count memory",    s: "q₀, 39 M runs" },
+      ptr:   { x: 270, y: 100, w: 112, t: "Page pointer",    s: "π, gate γ" },
+      ind:   { x: 270, y: 170, w: 112, t: "Induction cache", s: "ι, gate η" },
+      spell: { x: 270, y: 240, w: 112, t: "Spelling route",  s: "s, weight ε" },
+      base:  { x: 412, y: 140, w: 92,  t: "Base b",          s: "mixture" },
+      tilt:  { x: 530, y: 140, w: 92,  t: "Tilt q",          s: "q ∝ b·eʳ" },
+    };
+    const info = {
+      ink: { h: "Page ink", f: "img(c) ∈ [0,1]^{32×32}", th: "injective_no_excess", d: "Clean print is an injective rendering of its text, so the pixels carry exactly the transcription's information. Every gain from reading pixels is a gain in learning, not in information." },
+      read: { h: "Glyph reader", f: "Δs(c) = −η Σ_{c′} K(c,c′) g(c′)", th: "logit_step · table_local · single_example_transfer", d: "The lexicon is a function of pixels. One gradient step moves every word's logit through the tangent kernel K. A table has a diagonal K, so its words never share evidence." },
+      mem: { h: "Count memory", f: "q₀ = Kneser–Ney over visual runs", th: "memorization_capacity", d: "Counting stores rote collocations in one pass. A model with B bits can reproduce at most 2ᴮ context-to-word tables, so the memory carries what parameters would struggle to." },
+      ptr: { h: "Page pointer and its gate", f: "∂L/∂γ = −E_p[(π − q₀)/b]", th: "gate_deriv · gate_curvature · gate_slope_zero", d: "The gate opens from zero exactly when the pointer's expected likelihood ratio E_p[π/q₀] exceeds one, and its loss has non-negative curvature." },
+      ind: { h: "Induction cache", f: "ind(σh) = σ(ind h)", th: "induction_equivariant · induction_rebinds", d: "An equality-only predictor commutes with every renaming of the page, so a correct copy of a referent becomes a correct copy of its rename. A fixed table cannot follow one (table_cannot_follow_rename)." },
+      spell: { h: "Spelling route", f: "b ≥ ε s > 0", th: "tilt_support · mixture_novel_bound", d: "A tilt cannot create support. Mixing in a positive spelling route keeps every spelling possible, at an explicit worst-case price." },
+      base: { h: "Base measure", f: "b = (1−ε−γ−η) q₀ + γπ + ηι + εs", th: "mixture_le_max", d: "A mixture can never give a word more probability than its best component. Sharpening needs a product." },
+      tilt: { h: "Tilt and its backward signal", f: "∂L/∂r_y = q_y − p_y,   dL/dt = −‖p − q‖²", th: "tilt_loss_deriv · tilt_descent · replicator", d: "The error at every candidate is q − p: local, signed and bounded. Under gradient flow, log-probabilities follow the replicator equation with fitness p − q, and the only rest point is q = p." },
+    };
+    const hgt = 46;
+    const cx = (n) => n.x + n.w / 2, cy = (n) => n.y + hgt / 2;
+    const edges = [["ink", "read"], ["read", "mem"], ["read", "ptr"], ["read", "ind"], ["read", "spell"], ["mem", "base"], ["ptr", "base"], ["ind", "base"], ["spell", "base"], ["base", "tilt"]];
+    const g = svg.append("g");
+    edges.forEach(([a, b]) => {
+      const A = N[a], B = N[b];
+      g.append("path").attr("d", `M${A.x + A.w},${cy(A)} C${A.x + A.w + 24},${cy(A)} ${B.x - 24},${cy(B)} ${B.x},${cy(B)}`)
+        .style("fill", "none").style("stroke", "var(--forward)").style("stroke-width", 1.6).attr("marker-end", "url(#fwa)");
+    });
+    // backward signals: drawn below, right to left
+    const back = [["tilt", "base", "q − p"], ["base", "ptr", "−E[(π−q₀)/b]"], ["read", "ink", ""]];
+    svg.append("path").attr("d", `M${cx(N.tilt)},${N.tilt.y + hgt} C${cx(N.tilt)},${305} ${cx(N.read)},${305} ${cx(N.read)},${N.read.y + hgt}`)
+      .style("fill", "none").style("stroke", "var(--backward)").style("stroke-width", 1.8).style("stroke-dasharray", "5 4").attr("marker-end", "url(#bwa)");
+    svg.append("text").attr("x", 380).attr("y", 322).attr("text-anchor", "middle").style("fill", "var(--backward)").style("font-size", "12px")
+      .text("backward: g = q − 1_y reaches every logit through K(c, c′)");
+    svg.append("path").attr("d", `M${N.tilt.x},${N.tilt.y + 10} C${N.tilt.x - 14},${N.tilt.y - 12} ${N.base.x + N.base.w + 14},${N.base.y - 12} ${N.base.x + N.base.w},${N.base.y + 10}`)
+      .style("fill", "none").style("stroke", "var(--backward)").style("stroke-width", 1.6).style("stroke-dasharray", "4 3").attr("marker-end", "url(#bwa)");
+    svg.append("text").attr("x", 518).attr("y", 118).attr("text-anchor", "middle").style("fill", "var(--backward)").style("font-size", "11px").text("q − p");
+    svg.append("path").attr("d", `M${N.base.x},${N.base.y + 6} C${N.base.x - 10},${N.ptr.y + 40} ${N.ptr.x + N.ptr.w + 18},${N.ptr.y + 46} ${N.ptr.x + N.ptr.w},${N.ptr.y + 34}`)
+      .style("fill", "none").style("stroke", "var(--backward)").style("stroke-width", 1.4).style("stroke-dasharray", "4 3").attr("marker-end", "url(#bwa)");
+    const nodes = svg.append("g").selectAll("g").data(Object.entries(N)).join("g")
+      .attr("transform", ([, n]) => `translate(${n.x},${n.y})`).attr("tabindex", 0).attr("role", "button")
+      .attr("aria-label", ([k]) => info[k].h).style("cursor", "pointer");
+    nodes.append("rect").attr("width", ([, n]) => n.w).attr("height", hgt).attr("rx", 5)
+      .style("fill", "var(--surface)").style("stroke", "var(--rule)").style("stroke-width", 1.4);
+    nodes.append("text").attr("x", ([, n]) => n.w / 2).attr("y", 19).attr("text-anchor", "middle").style("font-size", "12.5px").style("font-weight", 600).text(([, n]) => n.t);
+    nodes.append("text").attr("x", ([, n]) => n.w / 2).attr("y", 35).attr("text-anchor", "middle").style("font-size", "10.5px").style("fill", "var(--muted)").text(([, n]) => n.s);
+    const panel = document.getElementById("loop-panel");
+    const show = (k) => {
+      nodes.select("rect").style("stroke", ([kk]) => kk === k ? "var(--lean)" : "var(--rule)").style("stroke-width", ([kk]) => kk === k ? 2.4 : 1.4);
+      const i = info[k];
+      panel.innerHTML = `<h3>${i.h}</h3><pre>${i.f}</pre><div class="lean">${i.th}</div><p class="caption" style="color:var(--ink)">${i.d}</p>`;
+    };
+    nodes.on("click", (e, [k]) => show(k)).on("keydown", (e, [k]) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(k); } });
+    show("tilt");
+  }
+
+  // ------------------------------------------------------------------ 2. simplex flow
+  function flow() {
+    const words = ["daelin", "he", "that"];
+    const q0 = [0.02, 0.58, 0.40];
+    const ptrDist = [0.90, 0.05, 0.05];
+    let p = [0.52, 0.12, 0.36];
+    const W = 420, H = 380, pad = 34;
+    const V = [[W / 2, pad], [pad, H - pad - 10], [W - pad, H - pad - 10]];
+    const toXY = (q) => [q[0] * V[0][0] + q[1] * V[1][0] + q[2] * V[2][0], q[0] * V[0][1] + q[1] * V[1][1] + q[2] * V[2][1]];
+    const toBary = (x, y) => {
+      const [x1, y1] = V[0], [x2, y2] = V[1], [x3, y3] = V[2];
+      const det = (y2 - y3) * (x1 - x3) + (x3 - x2) * (y1 - y3);
+      let a = ((y2 - y3) * (x - x3) + (x3 - x2) * (y - y3)) / det;
+      let b = ((y3 - y1) * (x - x3) + (x1 - x3) * (y - y3)) / det;
+      let c = 1 - a - b;
+      const m = 0.01; a = Math.max(m, a); b = Math.max(m, b); c = Math.max(m, c);
+      const s = a + b + c; return [a / s, b / s, c / s];
+    };
+    const ce = (p, q) => -p.reduce((s, pi, i) => s + pi * Math.log(q[i]), 0);
+    const ent = (p) => -p.reduce((s, pi) => s + (pi > 0 ? pi * Math.log(pi) : 0), 0);
+    const softmax = (z) => { const m = Math.max(...z); const e = z.map(v => Math.exp(v - m)); const s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); };
+    const simulate = () => {
+      let r = [0, 0, 0]; const dt = 0.25; const traj = [];
+      for (let k = 0; k < 600; k++) {
+        const q = softmax(q0.map((v, i) => Math.log(v) + r[i]));
+        const rate = p.reduce((s, pi, i) => s + (pi - q[i]) ** 2, 0);
+        traj.push({ t: k * dt, q, kl: ce(p, q) - ent(p), rate });
+        if (ce(p, q) - ent(p) < 2e-5 && k > 8) break;
+        r = r.map((ri, i) => ri + dt * (p[i] - q[i]));
+      }
+      return traj;
+    };
+    const bestMix = () => {
+      let lo = 0, hi = 1;
+      const f = (g) => ce(p, q0.map((a, i) => (1 - g) * a + g * ptrDist[i]));
+      for (let k = 0; k < 80; k++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (f(m1) < f(m2)) hi = m2; else lo = m1; }
+      const g = (lo + hi) / 2; return { g, q: q0.map((a, i) => (1 - g) * a + g * ptrDist[i]), kl: f(g) - ent(p) };
+    };
+    const svg = d3.select("#simplex-fig").append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", "Probability simplex with the tilt's gradient-flow trajectory");
+    svg.append("path").attr("d", `M${V[0]}L${V[1]}L${V[2]}Z`).style("fill", "var(--paper)").style("stroke", "var(--rule)").style("stroke-width", 1.5);
+    // light grid of iso-lines
+    for (let k = 1; k < 5; k++) {
+      const t = k / 5;
+      [[0, 1, 2], [1, 2, 0], [2, 0, 1]].forEach(([i, j, l]) => {
+        const a = [0, 0, 0]; a[i] = t; a[j] = 1 - t; const b = [0, 0, 0]; b[i] = t; b[l] = 1 - t;
+        const A = toXY(a), B = toXY(b);
+        svg.append("line").attr("x1", A[0]).attr("y1", A[1]).attr("x2", B[0]).attr("y2", B[1]).style("stroke", "var(--rule)").style("stroke-width", 0.7);
+      });
+    }
+    const lab = [[V[0][0], V[0][1] - 12, "middle"], [V[1][0] - 4, V[1][1] + 20, "start"], [V[2][0] + 4, V[2][1] + 20, "end"]];
+    words.forEach((w, i) => svg.append("text").attr("x", lab[i][0]).attr("y", lab[i][1]).attr("text-anchor", lab[i][2]).style("font-size", "13px").style("font-weight", 600).text(w));
+    const seg = svg.append("line").style("stroke", "var(--muted)").style("stroke-width", 2).style("stroke-dasharray", "2 4");
+    const traj = svg.append("path").style("fill", "none").style("stroke", "var(--forward)").style("stroke-width", 2.4);
+    const mixPt = svg.append("circle").attr("r", 6).style("fill", "var(--surface)").style("stroke", "var(--muted)").style("stroke-width", 2);
+    const q0Pt = svg.append("circle").attr("r", 5).style("fill", "var(--muted)");
+    const ptrPt = svg.append("rect").attr("width", 9).attr("height", 9).style("fill", "var(--muted)");
+    const qPt = svg.append("circle").attr("r", 6).style("fill", "var(--forward)");
+    const pPt = svg.append("circle").attr("r", 9).style("fill", "var(--fill-backward)").style("stroke", "var(--backward)").style("stroke-width", 2.5).style("cursor", "grab")
+      .attr("tabindex", 0).attr("role", "slider").attr("aria-label", "Truth p; drag, or use arrow keys");
+    const tags = svg.append("g");
+    const kw = 330, kh = 170;
+    const ksvg = d3.select("#kl-fig").append("svg").attr("viewBox", `0 0 ${kw} ${kh}`).attr("role", "img").attr("aria-label", "KL divergence along the flow");
+    const km = { l: 40, r: 10, t: 12, b: 26 };
+    const kx = d3.scaleLinear().range([km.l, kw - km.r]), ky = d3.scaleLinear().range([kh - km.b, km.t]);
+    const kxa = ksvg.append("g").attr("class", "axis").attr("transform", `translate(0,${kh - km.b})`);
+    const kya = ksvg.append("g").attr("class", "axis").attr("transform", `translate(${km.l},0)`);
+    const kpath = ksvg.append("path").style("fill", "none").style("stroke", "var(--forward)").style("stroke-width", 2);
+    const kmix = ksvg.append("line").style("stroke", "var(--muted)").style("stroke-dasharray", "4 3").style("stroke-width", 1.5);
+    const ktan = ksvg.append("line").style("stroke", "var(--backward)").style("stroke-width", 2);
+    const kdot = ksvg.append("circle").attr("r", 4).style("fill", "var(--backward)");
+    ksvg.append("text").attr("x", km.l + 4).attr("y", km.t + 4).style("font-size", "11px").style("fill", "var(--muted)").text("KL(p‖q_t), nats");
+    ksvg.append("text").attr("x", kw - km.r).attr("y", km.t + 4).attr("text-anchor", "end").style("font-size", "11px").style("fill", "var(--muted)").text("against flow time t");
+    const readout = document.getElementById("flow-readout");
+    let anim = null;
+    const draw = (animate) => {
+      const T = simulate(); const M = bestMix();
+      const A = toXY(q0), B = toXY(ptrDist);
+      seg.attr("x1", A[0]).attr("y1", A[1]).attr("x2", B[0]).attr("y2", B[1]);
+      q0Pt.attr("cx", A[0]).attr("cy", A[1]);
+      ptrPt.attr("x", B[0] - 4.5).attr("y", B[1] - 4.5);
+      const mp = toXY(M.q); mixPt.attr("cx", mp[0]).attr("cy", mp[1]);
+      const pp = toXY(p); pPt.attr("cx", pp[0]).attr("cy", pp[1]);
+      tags.selectAll("*").remove();
+      [[A, "q₀ counts", 10, -8, "start"], [B, "pointer π", 10, 4, "start"], [mp, "best mixture", -10, 18, "end"], [pp, "truth p", 12, -10, "start"]].forEach(([xy, t, dx, dy, an]) =>
+        tags.append("text").attr("x", xy[0] + dx).attr("y", xy[1] + dy).attr("text-anchor", an).style("font-size", "11px").style("fill", t === "truth p" ? "var(--backward)" : "var(--muted)").text(t));
+      kx.domain([0, T[T.length - 1].t || 1]); ky.domain([0, Math.max(T[0].kl, M.kl) * 1.05 || 1]);
+      kxa.call(d3.axisBottom(kx).ticks(5).tickSizeOuter(0)); kya.call(d3.axisLeft(ky).ticks(4).tickSizeOuter(0));
+      kmix.attr("x1", kx.range()[0]).attr("x2", kx.range()[1]).attr("y1", ky(M.kl)).attr("y2", ky(M.kl));
+      const line = d3.line().x(d => kx(d.t)).y(d => ky(d.kl));
+      const gopen = 1 - p.reduce((s, pi, i) => s + pi * ptrDist[i] / q0[i], 0);
+      const frame = (k) => {
+        const s = T.slice(0, k + 1);
+        traj.attr("d", d3.line()(s.map(d => toXY(d.q))));
+        kpath.attr("d", line(s));
+        const cur = T[k]; const xy = toXY(cur.q); qPt.attr("cx", xy[0]).attr("cy", xy[1]);
+        const dtv = Math.min((kx.domain()[1]) * 0.12, kx.domain()[1] - cur.t);
+        ktan.attr("x1", kx(cur.t)).attr("y1", ky(cur.kl)).attr("x2", kx(cur.t + dtv)).attr("y2", ky(Math.max(0, cur.kl - cur.rate * dtv)));
+        kdot.attr("cx", kx(cur.t)).attr("cy", ky(cur.kl));
+        const fit = p.map((pi, i) => pi - cur.q[i]); const mean = cur.q.reduce((s, qi, i) => s + qi * fit[i], 0);
+        const rep = fit.map(f => f - mean);
+        readout.innerHTML = `
+          <dt>q_t</dt><dd>${cur.q.map(v => v.toFixed(3)).join("  ")}</dd>
+          <dt>KL(p‖q_t)</dt><dd>${cur.kl.toFixed(4)} nats</dd>
+          <dt>descent rate</dt><dd><span class="bw">‖p − q‖² = ${cur.rate.toFixed(4)}</span></dd>
+          <dt>best mixture</dt><dd>γ* = ${M.g.toFixed(3)}, KL = ${M.kl.toFixed(4)}</dd>
+          <dt>gate at γ = 0</dt><dd>slope 1 − E_p[π/q₀] = ${gopen.toFixed(2)} → ${gopen < 0 ? "opens" : "stays shut"}</dd>
+          <dt>replicator</dt><dd>${words.map((w, i) => `${w} ${sgn(rep[i], 3)}`).join(" · ")}</dd>`;
+      };
+      if (anim) anim.stop();
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!animate || reduce) { frame(T.length - 1); return; }
+      let k = 0; anim = d3.timer(() => { frame(k); k += 2; if (k >= T.length) { frame(T.length - 1); anim.stop(); } });
+    };
+    const drag = d3.drag().on("drag", (e) => { p = toBary(e.x, e.y); draw(false); }).on("end", () => draw(true));
+    pPt.call(drag);
+    pPt.on("keydown", (e) => {
+      const step = 0.03, map = { ArrowUp: [step, -step / 2, -step / 2], ArrowDown: [-step, step / 2, step / 2], ArrowLeft: [0, step, -step], ArrowRight: [0, -step, step] };
+      const d = map[e.key]; if (!d) return; e.preventDefault();
+      let q = p.map((v, i) => Math.max(0.01, v + d[i])); const s = q.reduce((a, b) => a + b, 0); p = q.map(v => v / s); draw(true);
+    });
+    document.getElementById("flow-play").addEventListener("click", () => draw(true));
+    draw(true);
+  }
+
+  // ------------------------------------------------------------------ 3. gate
+  function gate(D) {
+    const v = D.v3; if (!v) return;
+    const W = 960, H = 300, m = { l: 54, r: 16, t: 26, b: 40 };
+    const panels = [["Pointer gate γ", v.gate_grad], ["Induction gate η (positions with a match)", v.ind_grad]];
+    const svg = d3.select("#gate-fig").append("svg").attr("class", "wide").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Histograms of real gate gradients for present and absent targets");
+    const pw = (W - m.l - m.r - 40) / 2;
+    panels.forEach(([title, gg], k) => {
+      const x0 = m.l + k * (pw + 40);
+      const e = gg.hist_present.edges;
+      const x = d3.scaleLinear().domain([e[0], e[e.length - 1]]).range([x0, x0 + pw]);
+      const maxc = Math.max(d3.max(gg.hist_present.counts), d3.max(gg.hist_absent.counts));
+      const yTop = d3.scaleSqrt().domain([0, maxc]).range([0, (H - m.t - m.b) / 2 - 6]);
+      const mid = m.t + (H - m.t - m.b) / 2;
+      const g = svg.append("g");
+      g.append("text").attr("x", x0).attr("y", 12).style("font-size", "13px").style("font-weight", 600).text(title);
+      gg.hist_present.counts.forEach((c, i) => g.append("rect").attr("x", x(e[i]) + 0.5).attr("width", Math.max(0, x(e[i + 1]) - x(e[i]) - 1))
+        .attr("y", mid - yTop(c)).attr("height", yTop(c)).style("fill", "var(--forward)"));
+      gg.hist_absent.counts.forEach((c, i) => g.append("rect").attr("x", x(e[i]) + 0.5).attr("width", Math.max(0, x(e[i + 1]) - x(e[i]) - 1))
+        .attr("y", mid).attr("height", yTop(c)).style("fill", "var(--backward)"));
+      g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", H - m.b).style("stroke", "var(--ink)").style("stroke-width", 1);
+      g.append("line").attr("x1", x0).attr("x2", x0 + pw).attr("y1", mid).attr("y2", mid).style("stroke", "var(--rule)");
+      g.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickSizeOuter(0));
+      g.append("text").attr("x", x0 + pw / 2).attr("y", H - 6).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--muted)").text("∂ loss / ∂ gate logit  (negative = push open)");
+      [[gg.mean_present, "var(--forward)", m.t + 12, "in history: mean " + sgn(gg.mean_present, 3) + ` · ${(gg.frac_open_present * 100).toFixed(0)}% push open`],
+       [gg.mean_absent, "var(--backward)", H - m.b - 6, "new word: mean " + sgn(gg.mean_absent, 3) + ` · ${(gg.frac_open_absent * 100).toFixed(1)}% push open`]].forEach(([mu, c, yy, t]) => {
+        g.append("line").attr("x1", x(mu)).attr("x2", x(mu)).attr("y1", m.t + 4).attr("y2", H - m.b).style("stroke", c).style("stroke-dasharray", "3 3").style("stroke-width", 1.5);
+        g.append("text").attr("x", x0 + pw).attr("y", yy).attr("text-anchor", "end").style("font-size", "11px").style("fill", c).text(t);
+      });
+    });
+    const box = document.getElementById("gate-examples");
+    const ex = v.example || {};
+    [["copy", "A name copied from the page"], ["new", "A new word the gate over-trusted"]].forEach(([k, title]) => {
+      const e = ex[k]; if (!e) return;
+      const div = el("div", { class: "example" });
+      div.appendChild(el("h3", {}, title));
+      div.appendChild(el("div", { class: "ctx" }, `…${e.context.join(" ")} → <b>${e.target}</b>`));
+      div.appendChild(el("div", { class: "caption" }, `Trained gate γ = ${e.gamma.toFixed(2)}; its backward signal ${sgn(e.dgate_logit, 3)} ${e.dgate_logit < 0 ? "pushes it further open" : "pushes it shut"}. Target probability ${e.target_q.toFixed(3)}, rank ${e.target_rank} of ${e.candidates_in_set}.`));
+      const W2 = 440, rowH = 22, H2 = rowH * 7 + 26;
+      const s = d3.select(div).append("div").attr("class", "figure").append("svg").attr("viewBox", `0 0 ${W2} ${H2}`).attr("role", "img").attr("aria-label", "Candidate probabilities and their backward signals");
+      const cands = e.candidates.slice(0, 6);
+      if (!cands.some(c => c.is_target)) cands[5] = { word: e.target, q: e.target_q, backward: e.target_q - 1, is_target: true };
+      const xq = d3.scaleLinear().domain([0, Math.max(0.3, d3.max(cands, c => c.q))]).range([90, 250]);
+      const xb = d3.scaleLinear().domain([-1, 0.35]).range([270, W2 - 10]);
+      s.append("text").attr("x", 90).attr("y", 12).style("font-size", "11px").style("fill", "var(--forward)").text("forward: q");
+      s.append("text").attr("x", 270).attr("y", 12).style("font-size", "11px").style("fill", "var(--backward)").text("backward: q − 1[y = target]");
+      s.append("line").attr("x1", xb(0)).attr("x2", xb(0)).attr("y1", 18).attr("y2", H2 - 4).style("stroke", "var(--rule)");
+      cands.forEach((c, i) => {
+        const y = 22 + i * rowH;
+        s.append("text").attr("x", 84).attr("y", y + 14).attr("text-anchor", "end").style("font-size", "12px").style("font-weight", c.is_target ? 700 : 400).text(c.word);
+        s.append("rect").attr("x", 90).attr("y", y + 3).attr("height", 14).attr("width", Math.max(1, xq(c.q) - 90)).style("fill", c.is_target ? "var(--forward)" : "var(--fill-forward)").style("stroke", "var(--forward)").style("stroke-width", 0.8);
+        s.append("text").attr("x", xq(c.q) + 4).attr("y", y + 14).style("font-size", "10px").style("fill", "var(--muted)").text(c.q.toFixed(3));
+        const b = c.backward;
+        s.append("rect").attr("x", Math.min(xb(0), xb(b))).attr("y", y + 3).attr("height", 14).attr("width", Math.max(1, Math.abs(xb(b) - xb(0)))).style("fill", "var(--backward)").style("opacity", c.is_target ? 1 : 0.55);
+      });
+      if (D.images.english && D.images.english[e.target]) {
+        const row = el("div", { class: "glyphs" }); row.appendChild(el("span", { class: "tag" }, "target ink"));
+        D.images.english[e.target].forEach(src => row.appendChild(el("img", { src, alt: "" })));
+        div.appendChild(row);
+      }
+      box.appendChild(div);
+    });
+  }
+
+  // ------------------------------------------------------------------ 4. kernel
+  function kernel(D) {
+    const body = document.getElementById("kernel-body");
+    const K = D.kernel;
+    if (!K) { body.appendChild(el("p", { class: "pending" }, "The Chinese models are still training; this section fills in from their frozen weights.")); return; }
+    const plate = el("div", { class: "plate plate-grid" }); body.appendChild(plate);
+    const left = el("div", { class: "figure" }); plate.appendChild(left);
+    const n = K.kernel.chars.length, cell = 16, off = 46, W = off + n * cell + 8;
+    const svg = d3.select(left).append("svg").attr("viewBox", `0 0 ${W} ${W}`).attr("role", "img").attr("aria-label", "Tangent-kernel cosine between 30 characters of six radicals");
+    const col = d3.scaleLinear().domain([0, 1]).range([0, 1]);
+    const vmax = d3.max(K.kernel.cosine.flat().filter((v, i) => i % (n + 1) !== 0));
+    K.kernel.cosine.forEach((row, i) => row.forEach((v, j) => svg.append("rect").attr("x", off + j * cell).attr("y", off + i * cell).attr("width", cell - 1).attr("height", cell - 1)
+      .style("fill", i === j ? "var(--ink)" : "var(--forward)").style("opacity", i === j ? 0.85 : Math.max(0.04, Math.min(1, v / vmax)))));
+    K.kernel.images.forEach((src, i) => {
+      svg.append("image").attr("href", src).attr("x", off + i * cell).attr("y", off - cell - 2).attr("width", cell - 1).attr("height", cell - 1);
+      svg.append("image").attr("href", src).attr("x", off - cell - 2).attr("y", off + i * cell).attr("width", cell - 1).attr("height", cell - 1);
+    });
+    for (let b = 0; b < n / 5; b++) {
+      svg.append("rect").attr("x", off + b * 5 * cell - 0.5).attr("y", off + b * 5 * cell - 0.5).attr("width", 5 * cell).attr("height", 5 * cell).style("fill", "none").style("stroke", "var(--backward)").style("stroke-width", 1.5);
+      svg.append("text").attr("x", 4).attr("y", off + b * 5 * cell + 2.5 * cell + 4).style("font-size", "11px").style("fill", "var(--backward)").text(K.kernel.radical_names[b * 5]);
+    }
+    const right = el("div", { style: "display:grid; gap:12px; min-width:0" }); plate.appendChild(right);
+    right.appendChild(el("h3", {}, "Tangent kernel of the trained glyph encoder"));
+    right.appendChild(el("p", { class: "caption", style: "color:var(--ink)" }, `Cosine between the logit gradients <span class="math">∂s_c/∂θ</span> of 30 frequent left–right characters, averaged over 16 real contexts. Each outlined block is one radical (${K.kernel.radical_names.filter((_, i) => i % 5 === 0).join(" ")}). Mean cosine within a radical: <b>${K.kernel.within_radical.toFixed(3)}</b>; across radicals: <b>${K.kernel.across_radical.toFixed(3)}</b>. For the table lexicon the off-diagonal is exactly 0 (<span class="lean">table_kernel_diag</span>).`));
+    const t = K.top12_same_radical_share;
+    right.appendChild(el("dl", { class: "readout" }, `
+      <dt>contexts</dt><dd>${K.contexts} real test positions (target seen 1–999 times)</dd>
+      <dt>same-radical share, top 12 co-gainers</dt><dd>glyph ${(t.G * 100).toFixed(1)}% · table ${(t.T * 100).toFixed(1)}% · chance ${(t.chance * 100).toFixed(1)}%</dd>
+      <dt>relative gain of same-radical characters</dt><dd>glyph ${sgn(K.transfer_G.mean, 4)} (${K.transfer_G.positive}/${K.contexts} positive) · table ${sgn(K.transfer_T.mean, 4)} (${K.transfer_T.positive}/${K.contexts})</dd>`));
+    const ex = el("div", { class: "plate" }); body.appendChild(ex);
+    ex.appendChild(el("h3", {}, "One example, one step: who else moves up?"));
+    ex.appendChild(el("p", { class: "caption" }, "For a real context with target y, these are the characters whose log-probability rises most after one gradient step on that example, besides y itself. An outlined glyph shares y's radical. The table can only reshuffle by current probability, so its list is unrelated to the target's shape."));
+    (K.examples || []).slice(0, 6).forEach(r => {
+      const wrap = el("div", { style: "display:grid; gap:4px; min-width:0" });
+      const head = el("div", { class: "glyphs" }); head.appendChild(el("span", { class: "tag" }, "target"));
+      head.appendChild(el("img", { src: K.example_images[r.target], alt: r.target, class: "same" }));
+      head.appendChild(el("span", { class: "caption" }, `seen ${r.count} times in training`));
+      wrap.appendChild(head);
+      [["G", "glyph"], ["T", "table"]].forEach(([a, name]) => {
+        const row = el("div", { class: "glyphs" }); row.appendChild(el("span", { class: "tag" }, name));
+        r[a].top.forEach(([ch, , same]) => row.appendChild(el("img", { src: K.example_images[ch], alt: ch, class: same ? "same" : "" })));
+        wrap.appendChild(row);
+      });
+      ex.appendChild(wrap);
+    });
+  }
+
+  // ------------------------------------------------------------------ 5. evidence
+  function evidence(D) {
+    const body = document.getElementById("evidence-body");
+    const E4 = D.e4;
+    if (E4 && E4.curves) {
+      const plate = el("div", { class: "plate" }); body.appendChild(plate);
+      plate.appendChild(el("h3", {}, "E4 · Chinese characters: four lexicons, one transformer"));
+      plate.appendChild(el("p", { class: "caption" }, `Test bits per character against training characters seen, on ${(D.e4_data ? D.e4_data.test_chars - 1 : 262144).toLocaleString()} held characters from Chinese Wikipedia, with an exact softmax over ${(D.e4_data ? D.e4_data.omega : 22298).toLocaleString()} characters (all CJK Unified Ideographs plus every training character).`));
+      const grid = el("div", { class: "plate-grid", style: "padding:0;border:0" }); plate.appendChild(grid);
+      const f1 = el("div", { class: "figure" }); grid.appendChild(f1);
+      const W = 520, H = 300, m = { l: 46, r: 92, t: 12, b: 40 };
+      const svg = d3.select(f1).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Learning curves of the four lexicons");
+      const arms = Object.keys(E4.curves);
+      const all = arms.flatMap(a => E4.curves[a]);
+      const x = d3.scaleLog().base(2).domain(d3.extent(all, d => d[0])).range([m.l, W - m.r]);
+      const y = d3.scaleLinear().domain([d3.min(all, d => d[1]) - 0.2, d3.max(all, d => d[1]) + 0.2]).range([H - m.b, m.t]);
+      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(all.filter((d, i) => i < 6).map(d => d[0])).tickFormat(v => "2^" + Math.round(Math.log2(v))).tickSizeOuter(0));
+      svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSizeOuter(0));
+      svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 6).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--muted)").text("training characters seen");
+      svg.append("text").attr("x", m.l + 4).attr("y", m.t + 8).style("font-size", "11px").style("fill", "var(--muted)").text("bits per character (lower is better)");
+      const colors = { T: "var(--muted)", G: "var(--forward)", GT: "var(--lean)", E: "var(--backward)" };
+      const names = { T: "table", G: "glyph", GT: "glyph + table", E: "IDS etymology" };
+      const ends = [];
+      arms.forEach(a => {
+        svg.append("path").datum(E4.curves[a]).attr("d", d3.line().x(d => x(d[0])).y(d => y(d[1]))).style("fill", "none").style("stroke", colors[a]).style("stroke-width", 2.2);
+        E4.curves[a].forEach(d => svg.append("circle").attr("cx", x(d[0])).attr("cy", y(d[1])).attr("r", 2.6).style("fill", colors[a]));
+        const last = E4.curves[a][E4.curves[a].length - 1]; ends.push([a, y(last[1]), last[1]]);
+      });
+      ends.sort((a, b) => a[1] - b[1]); for (let i = 1; i < ends.length; i++) if (ends[i][1] - ends[i - 1][1] < 13) ends[i][1] = ends[i - 1][1] + 13;
+      ends.forEach(([a, yy, v]) => svg.append("text").attr("x", W - m.r + 6).attr("y", yy + 4).style("font-size", "11px").style("fill", colors[a]).text(`${names[a]} ${v.toFixed(2)}`));
+      const f2 = el("div", { class: "figure" }); grid.appendChild(f2);
+      diffChart(f2, E4.paired, "bpc", "paired difference against the table, bits per character, final checkpoint");
+      if (E4.paired) {
+        const f3 = el("div", { class: "figure" }); plate.appendChild(f3);
+        diffChart(f3, E4.paired, "radical", "radical log-loss difference against the table: does the model know the right family of the next character?");
+      }
+      const tw = el("div", { class: "tablewrap" }); plate.appendChild(tw);
+      const P = E4.parameters;
+      let rows = arms.map(a => `<tr><td>${names[a]}</td><td>${P[a].lexicon.toLocaleString()}</td><td>${P[a].total.toLocaleString()}</td><td>${(E4.multiplier[a] ? E4.multiplier[a].map(m => m.text).join(" · ") : "—")}</td></tr>`).join("");
+      tw.innerHTML = `<table><thead><tr><th>Lexicon</th><th>lexicon parameters</th><th>total</th><th>data multiplier vs table at 2^18 … 2^23</th></tr></thead><tbody>${rows}</tbody></table>`;
+    } else {
+      body.appendChild(el("p", { class: "pending" }, "E4 results appear here when all four Chinese arms finish training."));
+    }
+    // E5
+    if (D.e5) {
+      const plate = el("div", { class: "plate" }); body.appendChild(plate);
+      plate.appendChild(el("h3", {}, "E5 · English: where the pixel lexicon's advantage lives"));
+      const bins = ["1-9", "10-99", "100-999", "1000-9999", ">=10000"];
+      const rows = bins.map(b => ({ k: b + " uses", n: D.e5.bins[b].n, ...D.e5.bins[b].token_minus_glyph_nats }));
+      rows.push({ k: "rare & inflected", n: D.e5.inflected_within_1_99.inflected.n, ...D.e5.inflected_within_1_99.inflected.token_minus_glyph_nats });
+      rows.push({ k: "rare, not inflected", n: D.e5.inflected_within_1_99.not_inflected.n, ...D.e5.inflected_within_1_99.not_inflected.token_minus_glyph_nats });
+      const f = el("div", { class: "figure" }); plate.appendChild(f);
+      dotCI(f, rows, "token-table loss minus pixel-lexicon loss, nats per word (right of 0: pixels better)");
+      plate.appendChild(el("p", { class: "caption" }, "Bins are each target's count in the 39.1 M-run memory. The advantage is concentrated on words used 10–999 times. Against the registered prediction, it is not on inflected forms of frequent lemmas (UniMorph): pixels do not help there."));
+    }
+    // E1-E3
+    if (D.e1e3) {
+      const plate = el("div", { class: "plate plate-grid" }); body.appendChild(plate);
+      const f = el("div", { class: "figure" }); plate.appendChild(f);
+      const W = 460, H = 240, m = { l: 46, r: 16, t: 14, b: 38 };
+      const svg = d3.select(f).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Transformer top-1 accuracy against compute, with PTLM v2's level");
+      const x = d3.scaleLog().base(2).domain([0.8, 20]).range([m.l, W - m.r]);
+      const y = d3.scaleLinear().domain([0, 25]).range([H - m.b, m.t]);
+      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues([1, 4, 16]).tickFormat(v => v + "×").tickSizeOuter(0));
+      svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSizeOuter(0));
+      svg.append("line").attr("x1", x(0.8)).attr("x2", x(20)).attr("y1", y(D.e1e3.v2.exact_all * 100)).attr("y2", y(D.e1e3.v2.exact_all * 100)).style("stroke", "var(--forward)").style("stroke-width", 2.4);
+      svg.append("text").attr("x", x(0.85)).attr("y", y(D.e1e3.v2.exact_all * 100) - 6).style("font-size", "11px").style("fill", "var(--forward)").text(`PTLM v2 at 1×: ${(D.e1e3.v2.exact_all * 100).toFixed(2)}%`);
+      const pts = D.e1e3.transformer.map(t => [t.multiple, t.exact * 100]);
+      svg.append("path").datum(pts).attr("d", d3.line().x(d => x(d[0])).y(d => y(d[1]))).style("fill", "none").style("stroke", "var(--muted)").style("stroke-width", 2);
+      pts.forEach(d => { svg.append("circle").attr("cx", x(d[0])).attr("cy", y(d[1])).attr("r", 3.5).style("fill", "var(--muted)"); svg.append("text").attr("x", x(d[0]) + 6).attr("y", y(d[1]) + 14).style("font-size", "10px").style("fill", "var(--muted)").text(d[1].toFixed(2)); });
+      svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 6).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--muted)").text("CPU fitting time, multiples of v2's 224 s");
+      svg.append("text").attr("x", m.l + 4).attr("y", y(4)).style("font-size", "11px").style("fill", "var(--muted)").text("17.8 M-parameter token transformer");
+      const right = el("div", { style: "display:grid; gap:10px; min-width:0" }); plate.appendChild(right);
+      right.appendChild(el("h3", {}, "E1–E3 · English, registered"));
+      right.appendChild(el("dl", { class: "readout" }, `
+        <dt>E3 compute</dt><dd>${D.e1e3.verdict}; storage 2.15 GB counts vs 71 MB weights</dd>
+        <dt>E2 parameters</dt><dd>${D.e1e3.params.glyph.toLocaleString()} vs ${D.e1e3.params.token.toLocaleString()} (${D.e1e3.ratio.toFixed(1)}×)</dd>
+        <dt>E2 quality</dt><dd>token − glyph ${sgn(D.e1e3.e2_gap.mean, 3)} nats [${fmt(D.e1e3.e2_gap.lo)}, ${fmt(D.e1e3.e2_gap.hi)}]</dd>
+        <dt>E1 rebinding</dt><dd>${D.e1e3.referent[0]} of ${D.e1e3.referent[2]} pairs (blind twin ${D.e1e3.referent[1]}); bar 10%</dd>`));
+    }
+  }
+
+  function diffChart(container, paired, field, title) {
+    const keys = Object.keys(paired); const bins = ["all", "0", "1-9", "10-99", "100-999", ">=1000"];
+    const labels = { "all": "all", "0": "unseen", "1-9": "1–9", "10-99": "10–99", "100-999": "100–999", ">=1000": "≥ 1000" };
+    const colors = { "G-T": "var(--forward)", "GT-T": "var(--lean)", "E-T": "var(--backward)", "G-E": "var(--good)" };
+    const names = { "G-T": "glyph − table", "GT-T": "glyph+table − table", "E-T": "IDS − table", "G-E": "glyph − IDS" };
+    const use = keys.filter(k => k !== "G-E");
+    const vals = []; bins.forEach(b => use.forEach(k => { const v = paired[k][b] && paired[k][b][field]; if (v) vals.push(v.lo, v.hi); }));
+    if (!vals.length) return;
+    const W = 520, H = 40 + bins.length * 34, m = { l: 70, r: 14, t: 34, b: 26 };
+    const svg = d3.select(container).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", title);
+    const x = d3.scaleLinear().domain([Math.min(0, d3.min(vals)) * 1.05, Math.max(0, d3.max(vals)) * 1.05]).nice().range([m.l, W - m.r]);
+    svg.append("text").attr("x", m.l).attr("y", 12).style("font-size", "11px").style("fill", "var(--muted)").text(title.length > 80 ? title.slice(0, 80) + "…" : title);
+    use.forEach((k, i) => { svg.append("rect").attr("x", m.l + i * 130).attr("y", 18).attr("width", 10).attr("height", 10).style("fill", colors[k]); svg.append("text").attr("x", m.l + i * 130 + 14).attr("y", 27).style("font-size", "11px").text(names[k]); });
+    svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", H - m.b).style("stroke", "var(--ink)");
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
+    bins.forEach((b, bi) => {
+      const y0 = m.t + 10 + bi * 34;
+      svg.append("text").attr("x", m.l - 8).attr("y", y0 + 8).attr("text-anchor", "end").style("font-size", "11px").text(labels[b]);
+      use.forEach((k, i) => {
+        const v = paired[k][b] && paired[k][b][field]; if (!v) return;
+        const yy = y0 + i * 7;
+        svg.append("line").attr("x1", x(v.lo)).attr("x2", x(v.hi)).attr("y1", yy).attr("y2", yy).style("stroke", colors[k]).style("stroke-width", 2);
+        svg.append("circle").attr("cx", x(v.mean)).attr("cy", yy).attr("r", 3.2).style("fill", colors[k]);
+      });
+    });
+  }
+
+  function dotCI(container, rows, title) {
+    const W = 760, H = 34 + rows.length * 30, m = { l: 150, r: 70, t: 24, b: 26 };
+    const svg = d3.select(container).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", title);
+    const x = d3.scaleLinear().domain([Math.min(-0.1, d3.min(rows, r => r.lo)), d3.max(rows, r => r.hi) * 1.08]).nice().range([m.l, W - m.r]);
+    svg.append("text").attr("x", m.l).attr("y", 12).style("font-size", "11px").style("fill", "var(--muted)").text(title);
+    svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", H - m.b).style("stroke", "var(--ink)");
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
+    rows.forEach((r, i) => {
+      const y = m.t + 14 + i * 30; const c = i >= rows.length - 2 ? "var(--lean)" : "var(--forward)";
+      svg.append("text").attr("x", m.l - 10).attr("y", y + 4).attr("text-anchor", "end").style("font-size", "12px").text(r.k);
+      svg.append("line").attr("x1", x(r.lo)).attr("x2", x(r.hi)).attr("y1", y).attr("y2", y).style("stroke", c).style("stroke-width", 2.4);
+      svg.append("circle").attr("cx", x(r.mean)).attr("cy", y).attr("r", 4.5).style("fill", c);
+      svg.append("text").attr("x", W - m.r + 6).attr("y", y + 4).style("font-size", "10.5px").style("fill", "var(--muted)").text(`n = ${r.n.toLocaleString()}`);
+    });
+  }
+
+  // ------------------------------------------------------------------ 6. proof map
+  function proofs(D) {
+    const G = D.lean; if (!G) return;
+    document.getElementById("proof-summary").innerHTML = `All <b>${G.nodes.length}</b> theorems and lemmas of the theory, in ${G.modules.length} modules, with an edge wherever one proof cites another (${G.edges.length} citations). The <b>${G.audited}</b> central results pass the axiom audit with no <code>sorry</code> and no custom axiom. Select a node to read its statement; size shows how many later results build on it.`;
+    const mcol = {}; G.modules.forEach((m, i) => mcol[m] = `var(--m${i + 1})`);
+    const nodes = G.nodes.map(n => ({ ...n })); const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+    const links = G.edges.filter(e => byId[e.source] && byId[e.target]).map(e => ({ source: e.source, target: e.target }));
+    nodes.forEach(n => { n.out = links.filter(l => l.source === n.id).length; });
+    const W = 620, H = 520;
+    const sim = d3.forceSimulation(nodes)
+      .force("link", d3.forceLink(links).id(d => d.id).distance(34).strength(0.5))
+      .force("charge", d3.forceManyBody().strength(-46))
+      .force("x", d3.forceX(d => W * (0.12 + 0.76 * G.modules.indexOf(d.module) / (G.modules.length - 1))).strength(0.16))
+      .force("y", d3.forceY(H / 2).strength(0.06))
+      .force("collide", d3.forceCollide(d => 6 + Math.sqrt(d.out) * 3))
+      .stop();
+    for (let i = 0; i < 400; i++) sim.tick();
+    nodes.forEach(n => { n.x = Math.max(12, Math.min(W - 12, n.x)); n.y = Math.max(14, Math.min(H - 12, n.y)); });
+    const svg = d3.select("#graph-fig").append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Citation graph of the machine-checked theorems");
+    const defs = svg.append("defs");
+    defs.append("marker").attr("id", "garr").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 5).attr("markerHeight", 5).attr("orient", "auto")
+      .append("path").attr("d", "M0,0 L10,5 L0,10 z").style("fill", "var(--muted)");
+    const link = svg.append("g").selectAll("line").data(links).join("line")
+      .attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y)
+      .style("stroke", "var(--muted)").style("stroke-opacity", 0.35).style("stroke-width", 1).attr("marker-end", "url(#garr)");
+    const node = svg.append("g").selectAll("circle").data(nodes).join("circle")
+      .attr("cx", d => d.x).attr("cy", d => d.y).attr("r", d => 5 + Math.sqrt(d.out) * 2.8)
+      .style("fill", d => mcol[d.module]).style("stroke", d => d.audited ? "var(--ink)" : "var(--surface)").style("stroke-width", d => d.audited ? 1.4 : 1)
+      .attr("tabindex", 0).attr("role", "button").attr("aria-label", d => d.id).style("cursor", "pointer");
+    node.append("title").text(d => d.id);
+    G.modules.forEach((m, i) => {
+      const xs = nodes.filter(n => n.module === m).map(n => n.x);
+      svg.append("text").attr("x", Math.max(34, Math.min(W - 34, d3.mean(xs)))).attr("y", H - 2).attr("text-anchor", "middle").style("font-size", "10.5px").style("fill", mcol[m]).style("font-weight", 600).text(m);
+    });
+    const panel = document.getElementById("graph-panel");
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const select = (d, dim = true) => {
+      const uses = links.filter(l => l.target.id === d.id).map(l => l.source.id);
+      const usedBy = links.filter(l => l.source.id === d.id).map(l => l.target.id);
+      const near = new Set([d.id, ...uses, ...usedBy]);
+      node.style("opacity", n => !dim || near.has(n.id) ? 1 : 0.22);
+      link.style("stroke-opacity", l => (l.source.id === d.id || l.target.id === d.id) ? 0.9 : (dim ? 0.08 : 0.35)).style("stroke", l => l.target.id === d.id ? "var(--backward)" : (l.source.id === d.id ? "var(--forward)" : "var(--muted)"));
+      panel.innerHTML = `<div class="eyebrow">${d.module}.lean · ${d.kind}${d.audited ? " · audited" : ""}</div><h3 class="mono" style="font-size:1rem; overflow-wrap:anywhere">${esc(d.id)}</h3>${d.doc ? `<p class="caption" style="color:var(--ink)">${esc(d.doc).replace(/\*\*/g, "")}</p>` : ""}<pre>${esc(d.statement)}</pre>
+        <p class="caption"><span class="bw">uses</span> ${uses.length ? uses.map(esc).join(", ") : "only Mathlib"}<br><span class="fw">used by</span> ${usedBy.length ? usedBy.map(esc).join(", ") : "nothing yet"}</p>`;
+    };
+    node.on("click", (e, d) => select(d)).on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(d); } });
+    const chips = document.getElementById("module-chips");
+    G.modules.forEach(m => {
+      const b = el("button", { class: "chip", type: "button", "aria-pressed": "false" }, `<span class="swatch" style="background:${mcol[m]}"></span>${m} · ${nodes.filter(n => n.module === m).length}`);
+      b.addEventListener("click", () => {
+        const on = b.getAttribute("aria-pressed") !== "true";
+        chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        node.style("opacity", n => !on || n.module === m ? 1 : 0.15);
+        link.style("stroke-opacity", 0.35).style("stroke", "var(--muted)");
+      });
+      chips.appendChild(b);
+    });
+    select(byId["single_example_transfer"] || nodes[0], false);
+  }
+})();
+</script>
