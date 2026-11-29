@@ -131,8 +131,9 @@ class _Table:
 
     def arrays(self, prefix):
         out = {f"{prefix}_{k}": getattr(self, k) for k in self.FIELDS}
-        if hasattr(self, "bo"):
-            out[f"{prefix}_bo"] = self.bo
+        for extra in ("bo", "bom", "D"):
+            if hasattr(self, extra):
+                out[f"{prefix}_{extra}"] = getattr(self, extra)
         return out
 
     @classmethod
@@ -140,8 +141,9 @@ class _Table:
         t = cls.__new__(cls)
         for k in cls.FIELDS:
             setattr(t, k, d[f"{prefix}_{k}"])
-        if f"{prefix}_bo" in d:
-            t.bo = d[f"{prefix}_bo"]
+        for extra in ("bo", "bom", "D"):
+            if f"{prefix}_{extra}" in d:
+                setattr(t, extra, d[f"{prefix}_{extra}"])
         return t
 
     def backoff_types(self):
@@ -172,6 +174,41 @@ class _Table:
         t.by_count = np.lexsort((-t.count, r)).astype(np.int32)
         t.start = np.concatenate([[0], np.cumsum(t.types)[:-1]]).astype(np.int32)
         return t
+
+    def modified(self, D, prune):
+        """E9: modified Kneser-Ney discounts D = (D1, D2, D3+) by count, with the E6
+        cutoff when `prune`: a pruned singleton gives its whole count to the back-off.
+        The back-off mass is the sum of what the context discounts, so every
+        context stays normalised (`kn_normalised`)."""
+        rank = (self.pair >> SHIFT).astype(np.int64)
+        c = self.count.astype(np.float64)
+        disc = np.where(c >= 3, D[2], np.where(c == 2, D[1], D[0]))
+        keep = c >= 2 if prune else np.ones(len(c), bool)
+        bom = np.bincount(rank, weights=np.where(keep, disc, c), minlength=len(self.ctx))
+        kept_types = np.bincount(rank[keep], minlength=len(self.ctx))
+        alive = kept_types > 0
+        new_rank = np.cumsum(alive) - 1
+        t = _Table.__new__(_Table)
+        t.ctx = self.ctx[alive]
+        t.total = self.total[alive].astype(np.int32)
+        t.types = kept_types[alive].astype(np.int32)
+        t.bom = bom[alive].astype(np.float64)
+        t.D = np.asarray(D, np.float64)
+        r = new_rank[rank[keep]]
+        t.y = self.y[keep]
+        t.count = self.count[keep]
+        t.pair = (r.astype(np.int64) << SHIFT) | t.y.astype(np.int64)
+        t.by_count = np.lexsort((-t.count, r)).astype(np.int32)
+        t.start = np.concatenate([[0], np.cumsum(t.types)[:-1]]).astype(np.int32)
+        return t
+
+    def count_of_counts_discounts(self):
+        """Chen-Goodman estimates of D1, D2, D3+ from this table's count-of-counts."""
+        n = [int((self.count == r).sum()) for r in (1, 2, 3, 4)]
+        if min(n) == 0:  # too few counts to estimate (tiny tables): plain discount
+            return (0.75, 0.75, 0.75), n
+        y = n[0] / (n[0] + 2 * n[1])
+        return (1 - 2 * y * n[1] / n[0], 2 - 3 * y * n[2] / n[1], 3 - 4 * y * n[3] / n[2]), n
 
     def compact(self):
         """Same table with int32 index arrays."""
@@ -278,7 +315,11 @@ class RunMemory:
             r, found = t.find(keys[order])
             c = t.pair_count(r, found, np.where(inside, y, 0)) * inside
             tot = np.where(found, t.total[r], 1)
-            interp = (np.maximum(c - self.d, 0) + self.d * t.backoff_types()[r] * p) / tot
+            if hasattr(t, "bom"):  # E9: modified discounts
+                disc = np.where(c >= 3, t.D[2], np.where(c == 2, t.D[1], np.where(c == 1, t.D[0], 0.0)))
+                interp = (np.maximum(c - disc, 0) + t.bom[r] * p) / tot
+            else:
+                interp = (np.maximum(c - self.d, 0) + self.d * t.backoff_types()[r] * p) / tot
             p = np.where(found, interp, p)
         return p
 
@@ -319,6 +360,21 @@ class RunMemory:
         for o in (4, 3, 2):
             t = getattr(self, f"t{o}")
             setattr(m, f"t{o}", t.pruned(self.d, min_count) if o in orders else t.compact())
+        m.best4, m.rule3, m.rule2 = self.best4, self.rule3, self.rule2
+        return m
+
+    def modified_kn(self, prune_orders=(4, 3)):
+        """E9: modified Kneser-Ney discounts at every order, estimated from the full
+        tables' count-of-counts, with the E6 cutoff at `prune_orders`."""
+        m = RunMemory(self.d)
+        m.tokens, m.vocab_size = self.tokens, self.vocab_size
+        m.unigram, m.unigram_raw, m.top_unigram = self.unigram, self.unigram_raw, self.top_unigram
+        m.discounts = {}
+        for o in (4, 3, 2):
+            t = getattr(self, f"t{o}")
+            D, n = t.count_of_counts_discounts()
+            m.discounts[o] = dict(D=list(D), count_of_counts=n)
+            setattr(m, f"t{o}", t.modified(D, prune=o in prune_orders))
         m.best4, m.rule3, m.rule2 = self.best4, self.rule3, self.rule2
         return m
 

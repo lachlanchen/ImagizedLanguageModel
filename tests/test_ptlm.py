@@ -87,6 +87,21 @@ def test_pruned_memory_stays_exactly_normalised():
     assert np.isfinite(full).all()
 
 
+def test_modified_kn_memory_stays_exactly_normalised():
+    """E9: modified discounts with the singleton cutoff keep every context a distribution."""
+    vocab, books = toy()
+    mem = RunMemory.build(books, len(vocab))
+    mm = mem.modified_kn()
+    for o in (4, 3, 2):
+        assert all(0 < x < 3 for x in mm.discounts[o]["D"])
+    ids = np.arange(2, len(vocab))
+    rng = np.random.default_rng(5)
+    for _ in range(25):
+        ctx = rng.choice(np.r_[ids, BOS], size=3)
+        p = mm.prob(np.repeat(ctx[None], len(ids), 0), ids)
+        assert abs(p.sum() - 1) < 1e-9 and (p > 0).all()
+
+
 def test_spelling_route_is_positive_and_subnormalised():
     sp = SpellingRoute().fit(["ab", "ba", "aab"], [3, 2, 1])
     total = sum(np.exp(sp.logprob("".join(w))) for n in range(1, 6) for w in itertools.product("ab", repeat=n))
