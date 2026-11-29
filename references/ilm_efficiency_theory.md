@@ -41,7 +41,14 @@ The count memory stores each observed collocation at a few integer operations pe
 
 The visual system uses this split. It counts the bulk and learns only the residual. By `aware_gain_le`, everything the network must learn on top of the memory is bounded by the memory's local misfit plus the page information, $\mathrm{KL}(p(\cdot\mid L)\|q_0)+I(Y;D\mid L)$. The measured residual is small: 5.334 → 4.849 nats (v3), against roughly 11.7 nats from a uniform distribution to the memory. [Infini-gram](https://arxiv.org/abs/2401.17377) reports the same phenomenon at scale: interpolating an unbounded n-gram with a neural model cuts perplexity by up to 73 %.
 
-**The multiplier depends on Q.** A count memory plateaus, while a transformer keeps improving with compute. So M(Q) is large at quality levels the memory reaches cheaply and shrinks, or inverts, beyond them. A credible 1,000× must name its Q. E3 measures M at Q = v2's quality.
+**The multiplier depends on Q.** A count memory plateaus, while a transformer keeps improving with compute. So M(Q) is large at quality levels the memory reaches cheaply and shrinks, or inverts, beyond them. A credible 1,000× must name its Q.
+
+**Measured (E3), at Q = v2's quality:**
+* A standard 17.8 M-parameter token transformer was given 1×, 4× and 16× v2's 224 s CPU fitting time.
+* At 16× it reaches 17.09 % top-1 and 5.361 nats, against v2's 22.27 % and 4.870. **The compute multiplier is above 16×.**
+* Its deficit is widest on words absent from the history (5.06 % vs 8.95 %), the rote tail that H1′ says counting stores cheaply.
+* The saving is paid for in storage: 2.15 GB of counts against 71 MB of weights.
+* The transformer is still improving by about 0.5 nats per 4×, so the protocol licenses no number larger than 16×.
 
 ## Source 3: exact identity gives one-shot binding (samples)
 
@@ -62,10 +69,10 @@ Mutual information between distant parts of natural text decays as a power law (
 |---|---|---|
 | Lexical parameters | **173×** (V = 119,507), quality better | V ≳ 690,000 types at d = 96; quality must still match at that V |
 | Whole-model parameters | **31.9×**, quality better | lexicon-dominated models, for example large multilingual or historical vocabularies |
-| Training compute vs a standard transformer | see E3 in the result | the transformer must need 1,000× the compute for the same Q; plausible only at Q the memory reaches |
+| Training compute vs a standard transformer (CPU wall clock) | **> 16×** at Q = 22.27 % / 4.870 nats, with 30× more stored bytes (2.15 GB vs 71 MB) | the transformer must need 1,000× the compute for the same Q; plausible only at Q the memory reaches, and untested beyond 16× |
 | Information (clean print) | **none possible** (theorem) | lossy transcription: specimens, unseen glyphs, handwriting |
 
-On present evidence, a thousandfold is available in one well-defined sense: **lexical parameters, as the vocabulary grows into the hundreds of thousands of types.** That follows from treating the lexicon as a function of pixels, and it is measured at the smaller scale here. It is not available in information, and compute ratios depend on the quality level. Meaning, as tested by premise reversal (COPA), has not appeared in any arm.
+On present evidence, a thousandfold is available in one well-defined sense: **lexical parameters, as the vocabulary grows into the hundreds of thousands of types.** That follows from treating the lexicon as a function of pixels, and it is measured at the smaller scale here. It is not available in information. The compute ratio is measured only as a lower bound, above 16×, and it depends on the quality level and on paying for storage. Meaning, as tested by premise reversal (COPA), has not appeared in any arm.
 
 ## Insights from other fields used here
 
