@@ -53,3 +53,7 @@ open IlmTheory
 #print axioms both_correct_le_flips
 #print axioms memorization_capacity
 #print axioms unmemorizable_labeling
+#print axioms nextAfter_map
+#print axioms induction_equivariant
+#print axioms induction_rebinds
+#print axioms table_cannot_follow_rename
