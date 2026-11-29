@@ -50,7 +50,8 @@ def units():
         dict(unit="Chinese character", context=e11["bpc"]["KN+T"]["all"] if e11 else None, unigram=float(-(pz * np.log2(pz)).sum()), capacity=math.log2(22298)),
         dict(unit="English word shape", context=bits_word, unigram=float(-(pe * np.log2(pe)).sum()), capacity=math.log2(len(words))),
         dict(unit="English letter cell", context=bits_word / letters, unigram=None, capacity=math.log2(52)),
-    ]
+    ] + ([dict(unit="Sumerian cuneiform sign", context=cu["kn_test_bits_signs"], unigram=cu["unigram_entropy_signs"], capacity=cu["log2_inventory"])]
+         if (cu := read("e13_cuneiform/entropy.json")) else [])
 
 
 def main():

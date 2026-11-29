@@ -608,7 +608,7 @@ nav.toc a:hover { color: var(--ink); }
     if (D.units) {
       const plate = el("div", { class: "plate plate-grid" }); body.appendChild(plate);
       const f = el("div", { class: "figure" }); plate.appendChild(f);
-      const W = 520, H = 210, m = { l: 150, r: 60, t: 22, b: 30 };
+      const W = 520, H = 40 + D.units.length * 56, m = { l: 160, r: 60, t: 22, b: 30 };
       const svg = d3.select(f).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Information per visual unit");
       const x = d3.scaleLinear().domain([0, 18]).range([m.l, W - m.r]);
       svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0));
@@ -624,7 +624,7 @@ nav.toc a:hover { color: var(--ink); }
       });
       const r = el("div", { style: "display:grid; gap:10px; min-width:0" }); plate.appendChild(r);
       r.appendChild(el("h3", {}, "Information per visual unit"));
-      r.appendChild(el("p", { class: "caption", style: "color:var(--ink)" }, "Solid bars show bits in context (held-out log-loss of the best model here), light bars bits without context, and outlines the capacity, log₂ of the inventory. A Chinese glyph and an English word shape each carry about 6–7 bits per step, against 1.7 for an English letter cell. That is about 4× fewer reading steps for the same text. A 32×32 cell has 1,024 binary pixels for those bits, a redundancy margin that lets glyphs survive noise and changes of form."));
+      r.appendChild(el("p", { class: "caption", style: "color:var(--ink)" }, "Solid bars show bits in context (held-out log-loss of the best model here), light bars bits without context, and outlines the capacity, log₂ of the inventory. A Chinese glyph and an English word shape each carry about 6–7 bits per step, a Sumerian cuneiform sign about 4, and an English letter cell 1.7. That is about 4× fewer reading steps for the same text. A 32×32 cell has 1,024 binary pixels for those bits, a redundancy margin that lets glyphs survive noise and changes of form."));
     }
     const E = D.e12;
     if (E) {

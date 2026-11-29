@@ -55,8 +55,10 @@ Visual units carry different amounts of information per step. Measured on this r
 |---|---:|---:|---:|
 | Chinese character (one glyph, 32×32 cell) | **6.0** | 9.65 | 14.4 (22,298 signs) |
 | English word shape (one run) | **7.0** | 9.85 | 16.9 (119,507 runs) |
+| Sumerian cuneiform sign (SumTablets, E13) | **4.0** | 7.25 | 9.2 (591 signs in use) |
 | English letter cell | **1.7** | — | 5.7 (52 letters) |
 
+* **Cuneiform sits between the alphabet and Chinese.** A Sumerian sign carries 4.0 bits in context, measured on 262,144 test signs with a 4-gram modified Kneser–Ney memory ([E13](cuneiform_protocol.md), [evidence](evidence/e13_cuneiform/entropy.json)). That fits a logo-syllabic script whose signs often stand for syllables, in highly formulaic administrative texts. Of the 1,234 assigned cuneiform code points, 644 never occur in training, and only a pixel lexicon can give those any structured probability.
 * **Logographic scripts carry more information per sign.** A Chinese glyph carries about 3.5× the information of an English letter cell. The same holds, with larger inventories, for cuneiform (several hundred signs in common use) and Egyptian hieroglyphs (several hundred common signs, thousands in all). A larger inventory raises log₂ of the inventory. By §3 of the [efficiency theory](ilm_efficiency_theory.md), it also raises the lexical parameter ratio V·d / c_glyph that a pixel lexicon saves.
 * **Many signs have several readings.** A cuneiform sign can be a logogram or a syllable, and a Chinese character can have several readings. The shape then fixes the sign but not its reading, so I(reading; sign) < H(reading), and context must supply the rest. `excessRisk_eq_kl` gives the exact price of reading from the sign alone: the conditional mutual information it discards.
 * **The cell is highly redundant.** A 32×32 cell has 1,024 binary pixels and carries 6 bits of information in context. The redundancy is what makes a glyph decodable under noise and form change (`separated_decodes`: distinguishable exactly when the separation exceeds 2σ).
