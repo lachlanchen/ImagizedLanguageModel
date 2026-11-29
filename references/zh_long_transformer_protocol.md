@@ -48,3 +48,13 @@ If a level is never reached, report "multiplier > 950×" for it (40,960 × 0.278
 The memory is 307 MB. T's parameters take 8.3 MB in fp32. Every compute multiplier is reported together with this 37× storage ratio in the other direction.
 
 There is no other schedule, no checkpoint selection and no rerun.
+
+## Addendum, registered 29 November 2026 before any pass finished
+
+The first launch of this run was stopped before it completed a pass, and it left no result. The run was restarted from scratch with two additions. Neither changes the model, the data, the schedule or the registered endpoints.
+
+* **Checkpoints.** The run saves its state after every pass and resumes from the last finished pass after a machine restart. Each pass's window order depends only on its own seed, so a resumed run is identical to an uninterrupted one. The result records the number of resumes.
+* **A second compute accounting, in CPU-seconds.** The process's CPU time (user plus system, over all threads) spent in training is recorded for every pass. Evaluation is excluded. CPU-seconds are insensitive to other jobs sharing the machine, and they count all three threads.
+  * The count memory's cost in the same unit is measured by [E14](counts_cache_induction_protocol.md).
+  * The registered wall-clock endpoint above is unchanged.
+  * The CPU-second ratios are reported beside it, and are labelled as the second accounting.

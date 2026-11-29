@@ -1,0 +1,51 @@
+# E14: counts, a page cache and exact-match induction, with no gradient step (registered protocol)
+
+Registered 29 November 2026, before any code for this comparison was written.
+
+## Why
+
+Three results so far point at the same design:
+
+* **Counting stores rote statistics in one pass.** A character 4-gram memory built in seconds beats a transformer trained for 1,141 s on the same Chinese text: 6.08 against 7.67 bits per character ([E11](zh_counts_plus_pixels_protocol.md)).
+* **Exact identity binds without learning.** A predictor built only from equality tests follows a renaming exactly (`induction_rebinds`). In English, the induction cache lifted LAMBADA final words from 70 to 401 ([E1](ptlm_v3_efficiency_result.md)).
+* **A mixture never loses much to its best component.** For weights $w$ on distributions $q_i$, $-\log\sum_j w_jq_j(y)\le-\log w_i-\log q_i(y)$ for every $i$. (This is machine-checked alongside this protocol.)
+
+So a system of counts plus exact-match copying needs no gradient training at all. The question is how far it gets, and how much compute a transformer needs to follow.
+
+## The system
+
+Each test position is predicted from the same information the E4 transformers see: at most the 63 preceding symbols of its 64-symbol window. Three exact distributions over the event space Ω are mixed:
+
+* **$q_{\text{KN}}$:** modified Kneser–Ney of order 4 over the training stream, with a uniform floor ε, as in E11.
+* **$\pi$, the page cache:** the earlier symbols of the window, weighted by recency $\rho^{\text{distance}-1}$.
+* **$\iota_k$, exact-match induction:** take the longest $k\in\{3,2,1\}$ for which the last $k$ symbols occurred earlier in the window. $\iota_k$ is the empirical distribution of what followed those occurrences.
+
+The mixture is $q=(1-\gamma_k-\eta_k)\,q_{\text{KN}}+\gamma_k\,\pi+\eta_k\,\iota_k$. Its seven weights depend only on the match length $k\in\{0,1,2,3\}$, with $\eta_0=0$.
+
+**Fitting.** There is no gradient step and no neural network.
+* The weights are fitted by expectation–maximisation on the development stream, which is outside the counts.
+* ε is chosen from {10⁻⁶, 10⁻⁵, 10⁻⁴, 10⁻³} and ρ from {1, 0.98, 0.95, 0.9}, on the same development stream.
+
+## Data
+
+* **Chinese:** the E4/E11 streams (2²³ training characters, 2¹⁸ development, 2¹⁸ test; Ω of 22,298).
+* **Sumerian cuneiform:** the E13 streams (2²² training symbols, 2¹⁸ development, 2¹⁸ test; Ω of 1,242).
+
+## Endpoints
+
+On each script's 262,144 test targets:
+
+1. Bits per symbol of the full system, of $q_{\text{KN}}$ alone, and of the two ablations (cache only, induction only). Overall, and by training-count bin.
+2. Paired differences against $q_{\text{KN}}$ alone, with the article or tablet bootstrap.
+3. **Cost in CPU-seconds:** the memory build plus the weight fitting, as process CPU time.
+4. **Compute multiplier against a transformer, in CPU-seconds.**
+   * *Chinese:* the first pass of the ten-pass table transformer ([E11b](zh_long_transformer_protocol.md)) whose test bits per character are at or below this system's. The multiplier is that run's cumulative training CPU-seconds divided by this system's CPU-seconds. If no pass reaches it, report "> (all ten passes' CPU-seconds) / (this system's CPU-seconds)" and nothing larger.
+   * *Cuneiform:* the same, against the E13 table transformer at its registered checkpoints.
+5. Storage: the memory's bytes against the transformer's parameter bytes, reported beside every multiplier.
+
+## Decision
+
+* **Exact identity pays at the symbol level** if the full system minus $q_{\text{KN}}$ has an upper bound below 0 overall, in both scripts.
+* The multiplier is reported as measured, as a bracket or a lower bound, for this quality level only.
+
+There is no other component, no retuning on test and no rerun.

@@ -1,6 +1,11 @@
 """E11b (references/zh_long_transformer_protocol.md): the E4 table transformer for
 10 passes with cosine decay, evaluated after every pass. Compute is counted in
-updates (0.2785 s per update, T's measured rate).
+updates (0.2785 s per update, T's measured rate); the process's CPU-seconds of
+training are also recorded per pass (addendum to the protocol).
+
+The run checkpoints after every pass and resumes from the last finished pass,
+so a machine restart loses at most one pass. Each pass's window order depends
+only on its own seed, so a resumed run is identical to an uninterrupted one.
 Writes references/evidence/e11b_zh/T_long.json and models/e4_zh/T_long/.
 """
 
@@ -20,6 +25,7 @@ from train_zh_glyph import BATCH, CTX, LR, SEED, THREADS, WARMUP, build, evaluat
 
 EVID = ROOT / "references/evidence/e11b_zh"
 MODELS = ROOT / "models/e4_zh/T_long"
+CKPT = ROOT / "data/zh_glyph/T_long_ckpt.pt"
 PASSES, SEC_PER_UPDATE, KN_SECONDS = 10, 1140.7 / 4096, 12.0
 LEVELS = {"kn_alone": 6.078, "kn_plus_T": 5.988}
 
@@ -38,9 +44,16 @@ def main():
     per_pass = n_win // BATCH
     total = PASSES * per_pass
     opt = torch.optim.AdamW(model.parameters(), lr=LR, betas=(0.9, 0.98), weight_decay=0.01)
-    log, passes, step, t0 = [], [], 0, time.time()
-    for p in range(PASSES):
+    log, passes, step, start_pass, resumes = [], [], 0, 0, 0
+    if CKPT.exists():
+        ck = torch.load(CKPT, weights_only=False)
+        model.load_state_dict(ck["model"])
+        opt.load_state_dict(ck["opt"])
+        log, passes, step, start_pass, resumes = ck["log"], ck["passes"], ck["step"], ck["pass"], ck["resumes"] + 1
+        print(json.dumps({"resumed_after_pass": start_pass, "step": step}), flush=True)
+    for p in range(start_pass, PASSES):
         order = np.random.default_rng(SEED + p).permutation(n_win)
+        t0, c0 = time.time(), time.process_time()
         for b in range(per_pass):
             step += 1
             warm = min(1.0, step / WARMUP)
@@ -56,13 +69,18 @@ def main():
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             if step % 200 == 0:
-                log.append(dict(step=step, loss_bits=loss.item() / math.log(2), seconds=round(time.time() - t0, 1)))
+                log.append(dict(step=step, loss_bits=loss.item() / math.log(2)))
                 print(json.dumps(log[-1]), flush=True)
+        train_wall, train_cpu = time.time() - t0, time.process_time() - c0
         bits, rbits = evaluate(model, row, d, "T")
         s = summarize(bits, rbits, d)
-        passes.append(dict(passes=p + 1, updates=step, compute_seconds=round(step * SEC_PER_UPDATE, 1), **s))
-        print(json.dumps({"pass": p + 1, "all_bpc": s["all"]}), flush=True)
+        passes.append(dict(passes=p + 1, updates=step, compute_seconds=round(step * SEC_PER_UPDATE, 1),
+                           train_wall_seconds=round(train_wall, 1), train_cpu_seconds=round(train_cpu, 1), **s))
+        print(json.dumps({"pass": p + 1, "all_bpc": s["all"], "train_cpu_seconds": round(train_cpu, 1)}), flush=True)
         np.savez_compressed(EVID / f"pass{p + 1}_targets.npz", bits=bits.astype(np.float32), rbits=rbits.astype(np.float32))
+        tmp = CKPT.with_suffix(".tmp")
+        torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), log=log, passes=passes, step=step, resumes=resumes, **{"pass": p + 1}), tmp)
+        tmp.replace(CKPT)
     reached = {}
     for k, lvl in LEVELS.items():
         hit = [q for q in passes if q["all"] <= lvl]
@@ -77,8 +95,9 @@ def main():
     save_file({k: v.contiguous() for k, v in model.state_dict().items() if not k.endswith(("causal", "row", "unseen"))},
               MODELS / "weights.safetensors")
     res = dict(protocol="references/zh_long_transformer_protocol.md", passes=passes, reached=reached,
-               sec_per_update=SEC_PER_UPDATE, kn_seconds=KN_SECONDS, total_updates=total,
-               wall_seconds=round(time.time() - t0, 1), log=log)
+               sec_per_update=SEC_PER_UPDATE, kn_seconds=KN_SECONDS, total_updates=total, resumes=resumes,
+               cumulative_train_cpu_seconds=[round(float(x), 1) for x in np.cumsum([q["train_cpu_seconds"] for q in passes])],
+               log=log)
     out_path.write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(reached, indent=1))
 
