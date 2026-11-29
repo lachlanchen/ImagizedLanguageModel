@@ -24,13 +24,14 @@ from safetensors.torch import load_file
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ilm.visual_lm.ptlm import FIRST_TARGET, N_TARGET, P_PAGE, PTLM, S_SEG, build_batch, to_torch  # noqa: E402
+from ilm.visual_lm.ptlm import FIRST_TARGET, N_TARGET, P_PAGE, PTLM, PTLM2, S_SEG, build_batch, to_torch  # noqa: E402
 from ilm.visual_lm.ptlm_memory import LETTERS, PAD, RunMemory, scan_text  # noqa: E402
 from scripts.train_ptlm import letter_cells  # noqa: E402
 
 WORK = ROOT / "data/ptlm"
-EVID = ROOT / "references/evidence/ptlm_v1"
-MODELS = ROOT / "models/ptlm_v1"
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "v1"
+EVID = ROOT / f"references/evidence/ptlm_{VERSION}"
+MODELS = ROOT / "models"
 BATCH = 48
 GEN_START = 16
 BOOT = 2000
@@ -77,9 +78,9 @@ class Side:
         return np.array(out, np.int64)
 
 
-def load_model(arm, side):
-    model = PTLM(letter_cells(), side.letters, side.lengths)
-    state = load_file(str(MODELS / arm / "weights.safetensors"))
+def load_model(arm, side, version=VERSION):
+    model = (PTLM if version == "v1" else PTLM2)(letter_cells(), side.letters, side.lengths)
+    state = load_file(str(MODELS / f"ptlm_{version}" / arm / "weights.safetensors"))
     for k in ("letters", "lengths"):
         state.pop(k, None)
     model.load_state_dict(state, strict=False)
@@ -128,12 +129,13 @@ def boot_mean(values, books, mask=None, reps=BOOT, seed=7):
 def teacher_forced(models, ex, memory, side):
     n = len(ex["seg"])
     rec = {k: [] for k in ("lq_A", "lq_B", "lq_C", "pred_A", "pred_B", "pred_C", "inC_B", "inC_C",
-                           "present", "in_page", "target", "rule", "sep_B", "sep_C")}
+                           "present", "in_page", "target", "rule", "sep_B", "sep_C",
+                           "cond_A", "cond_B", "cond_C", "npred_A", "npred_B", "npred_C")}
     for s in range(0, n, BATCH):
         idx = np.arange(s, min(n, s + BATCH))
         b = batch_for(ex, idx, memory, side)
         tb = to_torch(b)
-        oA, pA = predict(models["aware"], tb, tilt=False)
+        oA, pA = predict(models["base"], tb, tilt=False)
         oB, pB = predict(models["aware"], tb)
         bc = batch_for(ex, idx, memory, side, page_source=ex["donor"])
         tc = to_torch(bc)
@@ -152,6 +154,14 @@ def teacher_forced(models, ex, memory, side):
         rec["rule"].append(memory.count_rule(b["ctx"].reshape(-1, 3)).reshape(len(idx), N_TARGET))
         rec["sep_B"].append(oB["sep_logits"].argmax(-1).numpy())
         rec["sep_C"].append(oC["sep_logits"].argmax(-1).numpy())
+        hist = tb["true_hist"] & tb["valid"]
+        for arm, o, t_ in (("A", oA, tb), ("B", oB, tb), ("C", oC, tc)):
+            h_ = t_["true_hist"] & t_["valid"]
+            mass_h = torch.logsumexp(o["log_q_cand"].masked_fill(~h_, -torch.inf), 2).exp().clamp_max(1 - 1e-7)
+            rec[f"cond_{arm}"].append((o["log_q_target"] - torch.log1p(-mass_h)).numpy())
+            outside = o["log_q_cand"].masked_fill(h_, -torch.inf)
+            rec[f"npred_{arm}"].append(t_["U"].gather(1, outside.argmax(2)).numpy())
+        del hist
         if s % (BATCH * 16) == 0:
             print(f"teacher forcing {s}/{n}", flush=True)
     return {k: np.concatenate(v) for k, v in rec.items()}
@@ -310,7 +320,7 @@ def eval_edits(models, memory, side, ex_all, chosen, orig, edit):
             idx = np.arange(s, min(len(data["seg"]), s + BATCH))
             b = batch_for(data, idx, memory, side)
             tb = to_torch(b)
-            preds["A"].append(predict(models["aware"], tb, tilt=False)[1].numpy())
+            preds["A"].append(predict(models["base"], tb, tilt=False)[1].numpy())
             preds["B"].append(predict(models["aware"], tb)[1].numpy())
             # the blind twin reads its usual donor page from the full held set
             dex = dict(data)
@@ -378,7 +388,7 @@ def copa(models, memory, side):
                 seqs.append((neut_ids, neut_m, [p for p in npos if p >= FIRST_TARGET]))
                 meta.append((a, iid, alt))
     res = {}
-    for arm, model, tilt in (("A", models["aware"], False), ("B", models["aware"], True), ("C", models["blind"], True)):
+    for arm, model, tilt in (("A", models["base"], False), ("B", models["aware"], True), ("C", models["blind"], True)):
         lq = sequences_logq(model, memory, side, seqs, tilt=tilt)
         score = {}
         for k, (pair, iid, alt) in enumerate(meta):
@@ -434,7 +444,7 @@ def lambada_test(models, memory, side):
             ex["seg_marks"][i, :n] = sm
             ex["seg"][i, n] = y
             tpos[i] = max(n, FIRST_TARGET) - FIRST_TARGET
-        for arm, model, tilt in (("A", models["aware"], False), ("B", models["aware"], True), ("C", models["blind"], True)):
+        for arm, model, tilt in (("A", models["base"], False), ("B", models["aware"], True), ("C", models["blind"], True)):
             sync_buffers(model, side)
             _, p = predict(model, to_torch(batch_for(ex, np.arange(B), memory, side)), tilt=tilt)
             preds[arm].append(p.numpy()[np.arange(B), tpos])
@@ -487,14 +497,16 @@ def main():
     torch.set_num_threads(4)
     if (EVID / "results.json").exists():
         raise SystemExit("Frozen PTLM results already present")
+    EVID.mkdir(parents=True, exist_ok=True)
     memory = RunMemory.load(WORK / "memory.npz")
     side = Side()
     ex = dict(np.load(WORK / "examples_H.npz"))
     models = {arm: load_model(arm, side) for arm in ("aware", "blind")}
+    models["base"] = load_model("aware", side, version="v1")  # arm A: the untrained static base (tilt off)
     books = np.repeat(ex["book"], N_TARGET)
     tf = teacher_forced(models, ex, memory, side)
     (WORK / "eval").mkdir(exist_ok=True)
-    np.savez_compressed(WORK / "eval/teacher_forced.npz", **tf)
+    np.savez_compressed(WORK / f"eval/teacher_forced_{VERSION}.npz", **tf)
     print(f"teacher forcing done ({time.time()-t0:.0f}s)", flush=True)
     flat = {k: v.reshape(-1) for k, v in tf.items()}
     absent = ~flat["present"]
@@ -505,6 +517,10 @@ def main():
     for arm in ("A", "B", "C"):
         res[f"logloss_{arm}"] = {k: boot_mean(-flat[f"lq_{arm}"], books, m) for k, m in (("all", None), ("absent", absent), ("present", ~absent))}
     res["logloss_A_minus_B_absent"] = boot_mean(flat["lq_B"] - flat["lq_A"], books, absent)
+    res["page_use_all_C_minus_B"] = boot_mean(flat["lq_B"] - flat["lq_C"], books)
+    res["absent_conditioned_C_minus_B"] = boot_mean(flat["cond_B"] - flat["cond_C"], books, absent)
+    res["absent_conditioned_logloss"] = {a: boot_mean(-flat[f"cond_{a}"], books, absent) for a in ("A", "B", "C")}
+    res["absent_exact_among_non_history"] = {a: int((flat[f"npred_{a}"] == flat["target"])[absent].sum()) for a in ("A", "B", "C")}
     # endpoint 2: exact top-1
     correct = {a: flat[f"pred_{a}"] == flat["target"] for a in ("A", "B", "C")}
     correct["rule"] = flat["rule"] == flat["target"]
@@ -528,7 +544,7 @@ def main():
     # endpoint 4: self-fed writing, 3 runs from position 16
     refs = ex["seg"][:, GEN_START : GEN_START + 3]
     gen = {}
-    for arm, model, tilt, src in (("A", models["aware"], False, None), ("B", models["aware"], True, None), ("C", models["blind"], True, ex["donor"])):
+    for arm, model, tilt, src in (("A", models["base"], False, None), ("B", models["aware"], True, None), ("C", models["blind"], True, ex["donor"])):
         ids, marks = [], []
         for s in range(0, len(ex["seg"]), BATCH):
             idx = np.arange(s, min(len(ex["seg"]), s + BATCH))
@@ -553,7 +569,7 @@ def main():
             d["separator_exact"] = int((marks == ex["seg_marks"][:, GEN_START : GEN_START + 3]).all(1).sum())
         res["self_fed"][a] = d
     res["self_fed_first_absent_prefixes"] = int(first_absent.sum())
-    np.savez_compressed(WORK / "eval/self_fed.npz", **{f"{a}_ids": v[0] for a, v in gen.items()})
+    np.savez_compressed(WORK / f"eval/self_fed_{VERSION}.npz", **{f"{a}_ids": v[0] for a, v in gen.items()})
 
     # released visual writer on the same 3-run prefixes (CPU budget 30 min)
     try:
@@ -576,7 +592,7 @@ def main():
     mark_cells = {0: face.blank, **{m: read_text(ch, DEFAULT_FONT)[0] for m, ch in MARK_CHAR.items()}}
     free = {}
     zf = zipfile.ZipFile(EVID / "outputs.zip", "w", zipfile.ZIP_DEFLATED)
-    for arm, model, tilt, src, mask in (("A", models["aware"], False, None, True), ("B", models["aware"], True, None, True),
+    for arm, model, tilt, src, mask in (("A", models["base"], False, None, True), ("B", models["aware"], True, None, True),
                                         ("C", models["blind"], True, ex["donor"], True), ("B_mask_off", models["aware"], True, None, False)):
         pg = ex["page"][first2] if src is None else ex["page"][src[first2]]
         pm = ex["page_marks"][first2] if src is None else ex["page_marks"][src[first2]]

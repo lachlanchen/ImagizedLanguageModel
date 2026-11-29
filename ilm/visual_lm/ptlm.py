@@ -119,11 +119,25 @@ def build_batch(ex, idx, memory, log_spell, idf, run_lengths, page_source=None, 
     for t in range(N_TARGET):
         jj = FIRST_TARGET + t
         seg_prev[:, t] = (seg[:, :jj] == target[:, t : t + 1]).any(1)
+    # v2 pointer support: candidate index of every copyable history position, the
+    # static parts of the base, and the true history of each target (for the
+    # absent-conditioned endpoint; the blind twin is scored against the true page too)
+    page_uidx = np.full(page.shape, -1, np.int64)
+    seg_uidx = np.full(seg.shape, -1, np.int64)
+    for b in range(B):
+        n = len(pools[b])
+        for src, dst in ((page_copy[b], page_uidx[b]), (seg_copy[b], seg_uidx[b])):
+            ok = src > PAD
+            dst[ok] = np.searchsorted(U[b, :n], src[ok])
+    tp = (true_page[:, :, None] == U[:, None, :]).any(1)  # (B,U)
+    true_seg_cum = np.cumsum(seg[:, :, None] == U[:, None, :], 1)[:, rows, :] > 0
     return dict(
         page=page, page_marks=page_marks, seg=seg, seg_marks=seg_marks, U=U, umask=umask,
         valid=valid, logb=logb, feat=feat, t_idx=t_idx, t_logb=t_logb, t_q0=t_q0,
         target=target, sep_target=seg_marks[:, FIRST_TARGET:], present=true_hist | seg_prev,
         in_page=true_hist, ctx=ctx,
+        q0=q0, s=np.exp(ls), t_s=np.exp(log_spell[target]), page_uidx=page_uidx, seg_uidx=seg_uidx,
+        true_hist=(tp[:, None, :] | true_seg_cum) & umask[:, None, :],
     )
 
 
@@ -271,5 +285,80 @@ class PTLM(nn.Module):
     def loss(self, b):
         out = self.forward(b)
         nll = -out["log_q_target"][out["in_c"]].mean()
+        sep = F.cross_entropy(out["sep_logits"][out["in_c"]], b["sep_target"][out["in_c"]])
+        return nll + 0.2 * sep, out
+
+
+class PTLM2(PTLM):
+    """v2: the base measure contains a learned page pointer,
+    b = (1 - eps - gamma) q0 + gamma pi + eps s, before the same restricted tilt."""
+
+    def __init__(self, cells, letter_table, lengths, d=96, layers=2):
+        super().__init__(cells, letter_table, lengths, d, layers)
+        self.pq = nn.Linear(d, d, bias=False)
+        self.pk = nn.Linear(d, d, bias=False)
+        self.gate = nn.Linear(d, 1)
+        self.sink = nn.Parameter(torch.zeros(1))
+        nn.init.zeros_(self.gate.weight)
+        nn.init.constant_(self.gate.bias, -2.2)  # gamma ~ 0.1 at start
+
+    def forward(self, b, tilt=True):
+        B = b["seg"].shape[0]
+        ids = torch.cat([b["page"].reshape(-1), b["seg"].reshape(-1), b["U"].reshape(-1)])
+        codes = self.encode_types(ids)
+        npg, nsg = b["page"].numel(), b["seg"].numel()
+        page_code = codes[:npg].view(B, P_PAGE, -1)
+        seg_code = codes[npg : npg + nsg].view(B, S_SEG, -1)
+        cand_code = codes[npg + nsg :].view(B, b["U"].shape[1], -1)
+        page_tok = page_code + self.mark(b["page_marks"]) + self.page_pos(torch.arange(P_PAGE))[None]
+        mem = torch.cat([self.null.expand(B, 1, -1), page_tok], 1)
+        mem_pad = torch.cat([torch.zeros(B, 1, dtype=torch.bool), b["page"] == PAD], 1)
+        seg_tok = seg_code + self.mark(b["seg_marks"]) + self.seg_pos(torch.arange(S_SEG))[None]
+        x = seg_tok
+        causal = torch.triu(torch.ones(S_SEG, S_SEG, dtype=torch.bool), 1)
+        for layer in self.layers:
+            x = layer(x, mem, mem_pad, causal)
+        h = self.norm(x)[:, FIRST_TARGET - 1 : S_SEG - 1]
+        T = h.shape[1]
+        # pointer over copyable history positions, strictly before each target
+        keys = self.pk(torch.cat([page_tok, seg_tok], 1))  # (B, P+S, d)
+        scores = torch.einsum("btd,bpd->btp", self.pq(h), keys) / math.sqrt(self.d)
+        uidx = torch.cat([b["page_uidx"], b["seg_uidx"]], 1)  # (B, P+S)
+        j = torch.arange(FIRST_TARGET, S_SEG)[:, None]
+        seg_ok = torch.arange(S_SEG)[None, :] < j  # (T, S)
+        ok = torch.cat([torch.ones(T, P_PAGE, dtype=torch.bool), seg_ok], 1)[None] & (uidx >= 0)[:, None, :]
+        scores = scores.masked_fill(~ok, -torch.inf)
+        scores = torch.cat([scores, self.sink.expand(B, T, 1)], 2)
+        alpha = torch.softmax(scores, 2)[..., :-1]
+        pi = torch.zeros(B, T, b["U"].shape[1])
+        pi.scatter_add_(2, uidx.clamp_min(0)[:, None, :].expand(B, T, -1), alpha * ok)
+        gamma = torch.sigmoid(self.gate(h)).squeeze(-1)  # (B, T)
+        valid = b["valid"]
+        base = (1 - EPS_SPELL - gamma)[..., None] * b["q0"] + gamma[..., None] * pi + EPS_SPELL * b["s"][:, None, :]
+        logb = torch.log(base.clamp_min(1e-30)).masked_fill(~valid, -torch.inf)
+        t_logb = torch.log(((1 - EPS_SPELL - gamma) * b["t_q0"] + EPS_SPELL * b["t_s"]).clamp_min(1e-30))
+        if tilt:
+            u = self.wu(h)
+            v = self.wv(cand_code)
+            r = torch.einsum("btd,bud->btu", u, v) / math.sqrt(self.d) + self.wf(b["feat"]).squeeze(-1)
+        else:
+            r = torch.zeros_like(logb)
+        r = r.masked_fill(~valid, 0.0)
+        logits = (logb + r).masked_fill(~valid, -torch.inf)
+        log_z = torch.logsumexp(logits, 2)
+        log_bc = torch.logsumexp(logb, 2)
+        log_q_cand = logits - log_z[..., None] + log_bc[..., None]
+        t_idx = b["t_idx"]
+        in_c = t_idx >= 0
+        gathered = log_q_cand.gather(2, t_idx.clamp_min(0)[..., None]).squeeze(-1)
+        log_q_target = torch.where(in_c, gathered, t_logb)
+        tgt_code = cand_code.gather(1, t_idx.clamp_min(0)[..., None].expand(-1, -1, cand_code.shape[-1]))
+        sep_logits = self.sep(torch.cat([h, tgt_code], -1))
+        return dict(log_q_target=log_q_target, log_q_cand=log_q_cand, in_c=in_c, sep_logits=sep_logits, h=h,
+                    gamma=gamma, log_b_cand=logb)
+
+    def loss(self, b):
+        out = self.forward(b)
+        nll = -out["log_q_target"].mean()  # the pointer and gate also learn from targets outside C
         sep = F.cross_entropy(out["sep_logits"][out["in_c"]], b["sep_target"][out["in_c"]])
         return nll + 0.2 * sep, out

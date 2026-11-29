@@ -1,0 +1,49 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+  \pgfplotsset{every axis/.append style={label style={font=\scriptsize},tick label style={font=\scriptsize},
+    legend style={font=\scriptsize,draw=none,fill=none},axis lines=left}}
+  % (a) exact next run on 64 fresh books
+  \begin{axis}[name=a,width=8.4cm,height=5.4cm,ybar,bar width=6pt,ymin=0,ymax=40,
+      ylabel={exact next run (\%)},symbolic x coords={all,absent,history},xtick=data,
+      xticklabels={all targets,absent from history,in history},enlarge x limits=0.25,
+      legend columns=2,legend style={at={(0.02,0.98)},anchor=north west},
+      title={\small\textbf{a}\enspace 89,088 targets on 64 fresh books (registered, CPU)}]
+    \addplot[fill=cnt,draw=cnt] coordinates {(all,19.45) (absent,9.43) (history,28.65)};
+    \addplot[fill=endp,draw=endp!70!black] coordinates {(all,21.67) (absent,8.00) (history,34.23)};
+    \addplot[fill=vis,draw=vis] coordinates {(all,22.27) (absent,8.95) (history,34.50)};
+    \addplot[fill=muted!40,draw=muted] coordinates {(all,21.74) (absent,10.15) (history,32.39)};
+    \legend{count rule,v1 tilt only,v2 pointer in base + tilt,v2 page-blind twin}
+  \end{axis}
+  \node[note,anchor=north west,text width=8.0cm] at ($(a.south west)+(0,-0.55)$) {The deployed visual memory plus a
+    multiplicative page correction beats counts overall (v2: $+2.8$ points, interval 2.5--3.1). Words absent from the page
+    are still written less often than by counts: the pointer gate bets on copying. Teacher-forced coherence
+    $\kappa$: counts 1.12, v1 1.04, v2 1.02.};
+
+  % (b) registered endpoints
+  \begin{axis}[name=b,at={($(a.east)+(3.4cm,0)$)},anchor=west,width=6.2cm,height=5.4cm,
+      xbar,bar width=7pt,xmin=-0.3,xmax=0.4,ytick=data,enlarge y limits=0.3,
+      yticklabel style={font=\scriptsize,align=right,text width=2.4cm},
+      symbolic y coords={absv1,cond,allv2},
+      yticklabels={{v1: absent outcomes},{v2: absent, conditioned},{v2: all targets}},
+      xlabel={blind $-$ aware log-loss (nats/target)},
+      title={\small\textbf{b}\enspace Does reading the page help?},
+      nodes near coords,every node near coord/.append style={font=\tiny},point meta=explicit symbolic]
+    \addplot[fill=vis!70,draw=vis,error bars/.cd,x dir=both,x explicit] coordinates {
+      (-0.145,absv1) +- (0.005,0) [{$-0.145$ (fails)}]
+      (0.027,cond) +- (0.003,0) [{$+0.027$}]
+      (0.275,allv2) +- (0.047,0) [{$+0.275$}]};
+    \draw[muted,shorten <=-10pt,shorten >=-10pt] (axis cs:0,absv1) -- (axis cs:0,allv2);
+  \end{axis}
+  \node[note,anchor=north west,text width=6.3cm] at ($(b.south west)+(0,-0.95)$) {v1's registered endpoint conditioned on
+    absent \emph{outcomes} and penalised correct copying; v2 conditions the prediction. 95\,\% book-bootstrap intervals.
+    Meaning probes fail in both: referent edits 0/216 both-correct; Balanced COPA at chance.};
+
+  % (c) original pixels
+  \node[anchor=north west,font=\small] at ($(a.south west)+(0,-2.6)$) {\textbf{c}\enspace Original output pixels, v2 aware writer, 30 free runs after the context (\texttt{free30/B\_003.png})};
+  \node[anchor=north west,inner sep=0] at ($(a.south west)+(0,-3.1)$) {\includegraphics[width=13.4cm]{ptlm_v2_free_B_003.png}};
+  \node[note,anchor=north west,text width=13.4cm] at ($(a.south west)+(0,-6.0)$) {Context before the \texttt{>} cell; generated
+    runs and predicted separators after it, printed by the deployed motor. Locally fluent, globally incoherent.};
+\end{tikzpicture}
+\end{document}

@@ -31,16 +31,16 @@
     {\color{good}Measured: +295 on page-present targets.}};
   \node[box,anchor=north west,text width=5.3cm,fill=binC!25] (s2) at ($(s1.north east)+(0.35,0)$) {\textbf{word order and phrases}\\
     an ordered stream keeps order (\leanname{rearrangement\_lossless}); summed ink does not.
-    {\color{bad}Signature not yet reached:} coherence $\kappa>1$ (visual 0.98, counts 1.71).};
+    Earlier writer: $\kappa=0.98$. {\color{good}PTLM v2: $\kappa=1.02$} teacher-forced; self-fed 0.93.};
   \node[box,anchor=north west,text width=5.3cm,fill=binC!25] (s3) at ($(s2.north east)+(0.35,0)$) {\textbf{context-dependent meaning}\\
     page information is extractable exactly up to $I(Y;D\mid L)$ (\leanname{optimal\_gap}); no local predictor passes mirrored
-    edits (\leanname{blind\_no\_both\_correct}). {\color{muted}Test: aware $-$ blind on absent words.}};
+    edits (\leanname{blind\_no\_both\_correct}). {\color{good}Measured: $+0.275$ nats overall, $+0.027$ on absent words.} {\color{bad}Referent rebinding 0/216.}};
   \node[box,anchor=north west,text width=5.3cm,fill=binC!25] (s4) at ($(s3.north east)+(0.35,0)$) {\textbf{new words and shapes}\\
     a positive spelling route and a pixel pointer give support to unseen spellings and specimens
     (\leanname{tilt\_support}, \leanname{mixture\_novel\_bound}). {\color{muted}Counts alone cannot.}};
-  \node[note,anchor=north west,text width=23.5cm] at ($(s1.south west)+(0,-0.25)$) {The theorems state conditions and ceilings.
-    They do not show that the current model has learned meaning: its page use is real for words already on the page, absent words
-    are still estimated worse than by three-word counts, and phrase structure ($\kappa>1$) has not appeared. The decisive
-    experiment measures the aware-minus-blind gap on absent words; a gap below 0.02 nats/word abandons the page tilt.};
+  \node[note,anchor=north west,text width=23.5cm] at ($(s1.west |- s3.south)+(0,-0.3)$) {The theorems state conditions and ceilings. The registered CPU
+    experiments (PTLM v1, v2; 64 fresh books) confirm their predictions. Memory plus page correction beats counts overall
+    (22.3\,\% vs 19.5\,\%), the page helps over all targets and in ranking absent words, and local phrase structure appears.
+    Absent-word top-1 still trails counts (8.9\,\% vs 9.4\,\%), and no meaning probe passes.};
 \end{tikzpicture}
 \end{document}

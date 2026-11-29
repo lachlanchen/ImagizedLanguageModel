@@ -12,7 +12,7 @@ The 759,351-parameter visual writer predicts the next published word better than
 4. **The correction should be multiplicative, and its page use must be measured against a page-blind twin.** Give the competent local predictor `q₀` a learned page correction `q ∝ q₀ e^{r}`. Any such correction gains at most `KL(p(·|L) ‖ q₀) + I(Y;D|L)` (`aware_gain_le`). A correction that ignores the page gains at most the first term (`blind_gain_le`). At the optimum the difference is exactly the information in the earlier page (`optimal_gap`). Replacing the page with a donor page only at test time overstates that information (`exchange_gap`). A presence-only bonus is worth at most a binary KL, about 0.01–0.12 nats per word here (`presence_gain`). Closing the absent-word gap therefore needs content evidence, not copying. An additive mixture, which is the present writer's form, can never assign a word more probability than its better component (`mixture_le_max`). A product can (`tilt_can_sharpen`).
 5. **The property the next model must acquire** is *page-conditional evidence that moves probability among words absent from the page, on top of a high-capacity local memory*. It is measured as a positive aware-minus-blind log-loss gap on absent targets, and confirmed by mirrored premise edits that no local predictor can pass (`blind_no_both_correct`, `both_correct_le_flips`). That is the minimum observable signature of having learned something about meaning rather than about spelling or copying.
 
-Section 7 gives one decisive experiment. If the aware-minus-blind gap on absent words is not positive, abandon the page tilt.
+Section 7 gives one decisive experiment. It has now been run twice on CPU, and §11 reports what it showed. A multiplicative tilt alone failed. Adding a page pointer to the base measure made page use positive overall and on absent-word ranking, but top-1 accuracy on absent words still trails counts and no meaning probe passes.
 
 ---
 
@@ -204,7 +204,7 @@ $$q_\theta(y\mid L,D)=\frac{q_0(y\mid L)\,e^{r_\theta(y,L,D)}}{\sum_{y'}q_0(y'\m
 
 Train a page-blind twin. It has the same architecture, data and compute, but its page is exchanged in both training and testing. By `optimal_gap`, at the optimum the aware-minus-blind log-loss gap equals $I(Y;D\mid L)$. The blind twin absorbs whatever the tilt gains by fixing $q_0$'s local misfit, so the remaining gap is attributable to the page.
 
-Exchanging the page *only at test time*, as the existing controls do, measures something else. For the Bayes predictor, `exchange_gap` shows the loss increase is $I(Y;D\mid L)+\mathbb E_{D'}\mathrm{KL}(p(\cdot\mid L)\|p(\cdot\mid L,D'))$, which over-states page use. For a copying model it also deletes the target. Restricting either comparison to **absent targets** removes the copy confound.
+Exchanging the page *only at test time*, as the existing controls do, measures something else. For the Bayes predictor, `exchange_gap` shows the loss increase is $I(Y;D\mid L)+\mathbb E_{D'}\mathrm{KL}(p(\cdot\mid L)\|p(\cdot\mid L,D'))$, which over-states page use. For a copying model it also deletes the target. **Correction after the v1 experiment:** restricting the comparison to absent *outcomes* does not remove the copy confound. It conditions on the outcome, so any predictor that correctly expects copying must lose on the targets that happen to be absent; v1 measured exactly this (−0.145 nats). The fair absent-word measure conditions the *prediction*: $-\log\big(q(y^\star)/(1-q(H))\big)$, the target's probability among words not in the history H.
 
 ### 4.4 Presence is worth at most a binary KL
 
@@ -413,7 +413,37 @@ Until one of these is demonstrated, the defensible claim is at most 10×, condit
 | `blind_no_both_correct`, `both_correct_le_flips` | local predictors score 0 on mirrored pairs | mirrored meaning test | mirrored construction |
 | `memorization_capacity`, `unmemorizable_labeling` | ≤ 2^B tables from B bits | deploy the count memory | arbitrary (rote) labels |
 
-## 11. Empirical hypotheses (not proved)
+## 11. Experimental test on CPU: PTLM v1 and v2
+
+Both experiments were registered before fitting ([v1](ptlm_v1_protocol.md), [v2](ptlm_v2_protocol.md)). They used 64 books of the pinned LAMBADA shard that no earlier experiment had touched (89,088 targets), a 39.1 M-run visual memory and about 160 s of CPU training per arm.
+
+| Measurement | Count rule | v1: tilt only | v2: pointer in base + tilt | v2 blind twin |
+|---|---:|---:|---:|---:|
+| Exact next run, all | 19.5 % | 21.7 % | **22.3 %** | 21.7 % |
+| Exact, absent from history | 9.4 % | 8.0 % | 8.9 % | 10.2 % |
+| Page use, all targets (blind − aware, nats) | — | +0.111 | **+0.275 [0.231, 0.324]** | 0 |
+| Absent-conditioned page evidence (nats) | — | not measured | **+0.027 [0.024, 0.030]** | 0 |
+| Teacher-forced coherence κ | 1.12 | 1.04 | 1.02 | 1.04 |
+| LAMBADA test exact (5,153) | 0 | 2 | **70** | 0 |
+| Referent edits, both-correct (216) | 0 | 0 | 0 | 0 |
+| Balanced COPA items (1,000) | — | 474 | 500 | 502 |
+
+What the theory predicted and the data confirmed:
+
+* **Mixtures cannot sharpen; products can.** Counts plus tilt beat counts overall in both runs.
+* **A tilt cannot create support.** In v1, rare page words stayed at base log-mass −8 to −19. Putting a pointer into the base lifted LAMBADA from 2 to 70.
+* **Page use is the blind-twin gap.** It is positive over all targets.
+* **Self-copy causes repetition.** The provenance mask halves repeated trigrams (v1: 18 % → 8 %).
+
+What remains open:
+
+* **Absent-word top-1 below counts.** The gate bets on copying when the next word is new. This is a calibration problem bounded by KL(π‖m).
+* **No meaning:** 0 both-correct referent rebindings, and chance on COPA.
+* **No long-range control:** self-fed κ is 0.93, and free writing loops.
+
+The caution therefore stands in revised form. The visual system now uses the page measurably, including for words absent from it, and it has local phrase structure. It has not shown meaning. [v1 result](ptlm_v1_result.md) · [v2 result](ptlm_v2_result.md)
+
+## 12. Empirical hypotheses (not proved)
 
 * **H1.** About 2 bits of memorised association per parameter for this architecture.
 * **H2.** The supported count table for 864 books needs 0.2–1.5 GB.
@@ -421,7 +451,7 @@ Until one of these is demonstrated, the defensible claim is at most 10×, condit
 * **H5.** A provenance-masked copy route reduces repeated trigrams in free writing.
 * **H7.** Constructed book premise edits are solvable by humans at ≥ 95 % and not by any 3-word local predictor; the latter holds by `blind_no_both_correct` when the edit lies outside the last 16 runs.
 
-## 12. Reproduce
+## 13. Reproduce
 
 ```bash
 # Lean 4.12.0 via elan; Mathlib v4.12.0 prebuilt cache

@@ -136,3 +136,28 @@ def test_page_blind_twin_reads_the_donor_page_only():
     assert (b["page"] == ex["page"][donor]).all()
     assert (b["seg"] == ex["seg"]).all()
     assert b["valid"].shape[1] == N_TARGET
+
+
+def test_v2_pointer_base_is_causal_subprobability_and_tilt_preserves_it():
+    from ilm.visual_lm.ptlm import PTLM2
+
+    vocab, mem, ex, log_spell, idf, lengths, letters, lens = _batch()
+    model = PTLM2(np.random.default_rng(0).random((53, 32, 32)), letters, lens)
+    with torch.no_grad():
+        model.wu.weight.normal_()
+        model.wf.weight.normal_()
+        model.pq.weight.normal_()
+    tb = to_torch(build_batch(ex, np.arange(4), mem, log_spell, idf, lengths))
+    out = model(tb)
+    # copy mass lives only on history runs; the whole base is a sub-probability
+    base_c = torch.logsumexp(out["log_b_cand"], 2).exp()
+    assert (base_c <= 1 + 1e-4).all()
+    mass_q = torch.logsumexp(out["log_q_cand"].masked_fill(~tb["valid"], -torch.inf), 2)
+    assert torch.allclose(mass_q, torch.logsumexp(out["log_b_cand"], 2), atol=1e-4)
+    # the pointer cannot see the future
+    j = 12
+    alt = {k: v.copy() for k, v in ex.items()}
+    alt["seg"][:, j:] = alt["seg"][::-1, j:]
+    c = model(to_torch(build_batch(alt, np.arange(4), mem, log_spell, idf, lengths)))
+    t = j - FIRST_TARGET
+    assert torch.allclose(out["log_q_target"][:, :t], c["log_q_target"][:, :t], atol=1e-5)

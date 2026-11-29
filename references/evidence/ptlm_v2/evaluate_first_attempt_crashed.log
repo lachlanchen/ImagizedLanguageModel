@@ -1,0 +1,20 @@
+teacher forcing 0/3072
+teacher forcing 768/3072
+teacher forcing 1536/3072
+teacher forcing 2304/3072
+teacher forcing done (43s)
+{"primary_absent_logloss_C_minus_B": {"mean": -0.13672062233391744, "lo": -0.13989673854977158, "hi": -0.13352342960311048, "n": 42650}, "exact_B_minus_A_absent": {"mean": -0.009542790152403283, "lo": -0.01110106064601517, "hi": -0.007856481427160637, "n": 42650}}
+self-fed A (82s)
+self-fed B (123s)
+self-fed C (164s)
+released writer (228s): {'prefixes': 3072, 'seconds': 62.9, 'first': 411, 'first_rate_same_prefixes_B': 0.21614583333333334, 'first_absent': 16, 'two': 25, 'three': 1}
+Traceback (most recent call last):
+  File "/home/user/ImagizedLanguageModel/scripts/evaluate_ptlm.py", line 654, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/ImagizedLanguageModel/scripts/evaluate_ptlm.py", line 593, in main
+    zf = zipfile.ZipFile(EVID / "outputs.zip", "w", zipfile.ZIP_DEFLATED)
+  File "/usr/local/lib/python3.13/zipfile/__init__.py", line 1414, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/ImagizedLanguageModel/references/evidence/ptlm_v2/outputs.zip'

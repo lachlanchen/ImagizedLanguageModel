@@ -3,7 +3,7 @@
 Both arms share the initial weights (seed 20261129), the batch order, the
 number of updates and the wall-clock ceiling. The blind arm reads, in place of
 each window's own page, the page of a fixed donor window from another book.
-Usage: python3 scripts/train_ptlm.py aware|blind
+Usage: python3 scripts/train_ptlm.py aware|blind [v1|v2]
 """
 
 import json
@@ -19,11 +19,11 @@ from safetensors.torch import save_file
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ilm.visual_lm.ptlm import PTLM, build_batch, to_torch  # noqa: E402
+from ilm.visual_lm.ptlm import PTLM, PTLM2, build_batch, to_torch  # noqa: E402
 from ilm.visual_lm.ptlm_memory import RunMemory  # noqa: E402
 
 WORK = ROOT / "data/ptlm"
-OUT = ROOT / "models/ptlm_v1"
+MODELS = ROOT / "models"
 SEED, EPOCHS, BATCH, LR, WD = 20261129, 2, 32, 2e-3, 0.01
 CEILING = 75 * 60
 THREADS = 3
@@ -57,8 +57,8 @@ class Batches(torch.utils.data.Dataset):
         return to_torch(b)
 
 
-def main(arm):
-    assert arm in ("aware", "blind")
+def main(arm, version="v1"):
+    assert arm in ("aware", "blind") and version in ("v1", "v2")
     torch.set_num_threads(THREADS)
     memory, ex, side = load()
     n = len(ex["seg"])
@@ -68,7 +68,7 @@ def main(arm):
         perm = rng.permutation(n)
         order += [perm[i : i + BATCH] for i in range(0, n - BATCH + 1, BATCH)]
     torch.manual_seed(SEED)
-    model = PTLM(letter_cells(), side["letters"], side["lengths"])
+    model = (PTLM if version == "v1" else PTLM2)(letter_cells(), side["letters"], side["lengths"])
     params = sum(p.numel() for p in model.parameters())
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WD)
     total = len(order)
@@ -78,7 +78,7 @@ def main(arm):
     loader = torch.utils.data.DataLoader(
         Batches(ex, memory, side, order, ex["donor"] if arm == "blind" else None),
         batch_size=None, shuffle=False, num_workers=1, prefetch_factor=4, persistent_workers=True)
-    out = OUT / arm
+    out = MODELS / f"ptlm_{version}" / arm
     out.mkdir(parents=True, exist_ok=True)
     log, t0, steps, exposures, in_c = [], time.time(), 0, 0, 0
     acc = dict(loss=0.0, gain=0.0, n=0)
@@ -110,7 +110,7 @@ def main(arm):
     # letters/lengths are buffers derived from the vocabulary; they are not saved
     state = {k: v.detach().contiguous() for k, v in model.state_dict().items() if k not in ("letters", "lengths")}
     save_file(state, str(out / "weights.safetensors"))
-    fit = dict(arm=arm, seed=SEED, parameters=params, planned_steps=total, steps=steps, batch=BATCH,
+    fit = dict(arm=arm, version=version, seed=SEED, parameters=params, planned_steps=total, steps=steps, batch=BATCH,
                epochs=EPOCHS, lr=LR, weight_decay=WD, threads=THREADS, exposures=exposures,
                exposures_in_candidates=in_c, seconds=round(time.time() - t0, 1),
                ceiling_seconds=CEILING, log=log)
@@ -119,4 +119,4 @@ def main(arm):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "v1")
