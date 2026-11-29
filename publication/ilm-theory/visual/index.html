@@ -747,7 +747,7 @@ nav.toc a:hover { color: var(--ink); }
     const nodes = G.nodes.map(n => ({ ...n })); const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
     const links = G.edges.filter(e => byId[e.source] && byId[e.target]).map(e => ({ source: e.source, target: e.target }));
     nodes.forEach(n => { n.out = links.filter(l => l.source === n.id).length; });
-    const W = 620, H = 520;
+    const W = 620, H = 540;
     const sim = d3.forceSimulation(nodes)
       .force("link", d3.forceLink(links).id(d => d.id).distance(34).strength(0.5))
       .force("charge", d3.forceManyBody().strength(-46))
@@ -771,7 +771,7 @@ nav.toc a:hover { color: var(--ink); }
     node.append("title").text(d => d.id);
     G.modules.forEach((m, i) => {
       const xs = nodes.filter(n => n.module === m).map(n => n.x);
-      svg.append("text").attr("x", Math.max(34, Math.min(W - 34, d3.mean(xs)))).attr("y", H - 2).attr("text-anchor", "middle").style("font-size", "10.5px").style("fill", mcol[m]).style("font-weight", 600).text(m);
+      svg.append("text").attr("x", Math.max(34, Math.min(W - 34, d3.mean(xs)))).attr("y", i % 2 ? H - 2 : H - 15).attr("text-anchor", "middle").style("font-size", "10.5px").style("fill", mcol[m]).style("font-weight", 600).text(m);
     });
     const panel = document.getElementById("graph-panel");
     const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -781,7 +781,7 @@ nav.toc a:hover { color: var(--ink); }
       const near = new Set([d.id, ...uses, ...usedBy]);
       node.style("opacity", n => !dim || near.has(n.id) ? 1 : 0.22);
       link.style("stroke-opacity", l => (l.source.id === d.id || l.target.id === d.id) ? 0.9 : (dim ? 0.08 : 0.35)).style("stroke", l => l.target.id === d.id ? "var(--backward)" : (l.source.id === d.id ? "var(--forward)" : "var(--muted)"));
-      panel.innerHTML = `<div class="eyebrow">${d.module}.lean · ${d.kind}${d.audited ? " · audited" : ""}</div><h3 class="mono" style="font-size:1rem; overflow-wrap:anywhere">${esc(d.id)}</h3>${d.doc ? `<p class="caption" style="color:var(--ink)">${esc(d.doc).replace(/\*\*/g, "")}</p>` : ""}<pre>${esc(d.statement)}</pre>
+      panel.innerHTML = `<div class="eyebrow">${d.module}.lean · ${d.kind}${d.audited ? " · audited" : ""}</div><h3 class="mono" style="font-size:1rem; overflow-wrap:anywhere">${esc(d.id)}</h3>${d.doc ? `<p class="caption" style="color:var(--ink)">${esc(d.doc).replace(/\*\*/g, "").replace(/`/g, "")}</p>` : ""}<pre>${esc(d.statement)}</pre>
         <p class="caption"><span class="bw">uses</span> ${uses.length ? uses.map(esc).join(", ") : "only Mathlib"}<br><span class="fw">used by</span> ${usedBy.length ? usedBy.map(esc).join(", ") : "nothing yet"}</p>`;
     };
     node.on("click", (e, d) => select(d)).on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(d); } });
