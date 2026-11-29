@@ -1,0 +1,65 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+  \pgfplotsset{every axis/.append style={label style={font=\scriptsize},tick label style={font=\scriptsize},
+    legend style={font=\scriptsize,draw=none,fill=none},axis lines=left}}
+  \tikzset{tok/.style={draw,minimum height=0.55cm,inner sep=2pt,font=\small},
+           ok/.style={tok,fill=good!20},no/.style={tok,fill=bad!20}}
+  \node[anchor=base west,font=\small] at (-2.6,0.7) {\textbf{a}\enspace Exposure bias cannot change an exact score unless the motor writes something the page did not show};
+
+  \node[anchor=east,font=\scriptsize] at (-0.2,0) {reference page};
+  \node[tok] (r0) at (0.6,0) {\dots};
+  \node[tok,right=0pt of r0] (r1) {Yes};
+  \node[tok,right=0pt of r1,fill=cnt!25] (r2) {,};
+  \node[tok,right=0pt of r2] (r3) {she};
+  \node[tok,right=0pt of r3] (r4) {said};
+
+  \node[anchor=east,font=\scriptsize] at (-0.2,-1.0) {teacher-forced};
+  \node[tok] (t0) at (0.6,-1.0) {\dots};
+  \node[tok,right=0pt of t0] (t1) {Yes};
+  \node[tok,right=0pt of t1,fill=cnt!25] (t2) {,};
+  \node[ok,right=0.35cm of t2] (t3) {she};
+  \draw[arr,muted] (t2.east) -- (t3.west);
+
+  \node[anchor=east,font=\scriptsize] at (-0.2,-2.0) {self-fed};
+  \node[tok] (s0) at (0.6,-2.0) {\dots};
+  \node[ok,right=0pt of s0] (s1) {Yes};
+  \node[tok,right=0pt of s1,fill=muted!15] (s2) {\phantom{,}\textvisiblespace};
+  \node[no,right=0.35cm of s2] (s3) {and};
+  \draw[arr,muted] (s2.east) -- (s3.west);
+  \node[note,anchor=west,text width=7.6cm] at (5.4,-1.0) {Same reader, same correct first word. The current evaluator
+    feeds every emitted word back with a blank separator, so the second step reads a different history.
+    A reader that is right at every teacher-forced step can then fail (\leanname{separator\_breaks\_identity}).};
+  \node[note,anchor=west,text width=7.6cm] at (5.4,-2.3) {If the motor writes each correct word exactly as the page shows it,
+    the self-fed writer is exact for $k$ words iff every teacher-forced step is correct
+    (\leanname{exact\_self\_fed\_iff}): $P(\text{exact }k)=\prod_{j<k}P(\text{step }j\text{ correct}\mid\text{reference})$.};
+
+  % (b) reliability
+  \begin{axis}[name=b,at={(0,-4.0cm)},anchor=north west,width=7.6cm,height=5.0cm,xmin=0,xmax=30,ymin=0,ymax=1.02,
+      xlabel={answer length $T$ (steps)},ylabel={guaranteed acceptable},
+      title={\small\textbf{b}\enspace Meaning-preserving answers: $(1-\varepsilon)^T\ge 1-T\varepsilon$},legend columns=2,legend style={at={(0.98,0.99)},anchor=north east}]
+    \addplot[domain=0:30,samples=61,thick,good] {(1-0.02)^x};
+    \addplot[domain=0:30,samples=61,thick,vis] {(1-0.05)^x};
+    \addplot[domain=0:30,samples=61,thick,cnt] {(1-0.10)^x};
+    \addplot[domain=0:20,samples=2,dashed,cnt] {1-0.10*x};
+    \legend{$\varepsilon=0.02$,$\varepsilon=0.05$,$\varepsilon=0.10$,$1-T\varepsilon$}
+  \end{axis}
+  \node[note,anchor=north west,text width=7.4cm] at ($(b.south west)+(0,-0.95)$) {Holds if \emph{every} acceptable history,
+    including the model's own, keeps the next step acceptable with probability $\ge 1-\varepsilon$
+    (\leanname{killed\_chain\_mass}, \leanname{reliability\_bound}). That closure is testable: grade the model's own
+    acceptable prefixes. If it holds only on reference histories, no bound follows (panel a).};
+
+  % (c) repetition loop
+  \begin{scope}[shift={(10.4,-4.6)}]
+    \node[anchor=base west,font=\small] at (-0.3,0.35) {\textbf{c}\enspace Why free writing repeats};
+    \node[box,fill=binC!50] (w) at (1.2,-0.8) {writer emits\\a phrase};
+    \node[box,fill=cnt!25] (v) at (5.0,-0.8) {phrase is now\\visible in window};
+    \node[box,fill=binB!50] (c) at (3.1,-2.6) {copy route gives it\\more mass};
+    \draw[arr] (w) -- (v); \draw[arr] (v) -- (c); \draw[arr] (c) -- (w);
+    \node[note,anchor=north west,text width=6.4cm] at (-0.3,-3.4) {Positive feedback: an attracting cycle of the
+      self-fed map. Design fix: a provenance mask so the copy route reads source pixels only, never the writer's
+      own cells (hypothesis H5, testable by counting repeated trigrams).};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

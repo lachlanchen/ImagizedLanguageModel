@@ -1,0 +1,68 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+  \pgfplotsset{every axis/.append style={label style={font=\scriptsize},tick label style={font=\scriptsize},
+    legend style={font=\scriptsize,draw=none,fill=none},axis lines=left}}
+
+  % (a) compensation identity as stacked bars (schematic lengths)
+  \node[anchor=base west,font=\small] at (-3.2,0.55) {\textbf{a}\enspace What reading the earlier page can buy (log-loss, schematic lengths)};
+  \def\H{3.6}\def\I{1.5}\def\K{1.1}\def\E{0.9}
+  \foreach \y/\lab in {0/local counts $q_0(y\mid L)$,-0.8/best page-blind tilt,-1.6/best page-aware tilt,-2.6/true page swapped at test}
+    \node[anchor=east,font=\scriptsize] at (-0.1,\y) {\lab};
+  % counts
+  \fill[muted!25] (0,-0.25) rectangle (\H,0.25); \node[font=\scriptsize] at (\H/2,0) {$H(Y\mid L,D)$};
+  \fill[good!35] (\H,-0.25) rectangle (\H+\I,0.25); \node[font=\scriptsize] at (\H+\I/2,0) {$I(Y;D\mid L)$};
+  \fill[cnt!35] (\H+\I,-0.25) rectangle (\H+\I+\K,0.25); \node[font=\scriptsize,align=center] at (\H+\I+\K/2,0) {local\\[-2pt]misfit};
+  % blind
+  \fill[muted!25] (0,-1.05) rectangle (\H,-0.55);
+  \fill[good!35] (\H,-1.05) rectangle (\H+\I,-0.55);
+  % aware
+  \fill[muted!25] (0,-1.85) rectangle (\H,-1.35);
+  % exchange
+  \fill[muted!25] (0,-2.85) rectangle (\H,-2.35);
+  \fill[good!35] (\H,-2.85) rectangle (\H+\I,-2.35);
+  \fill[bad!25] (\H+\I,-2.85) rectangle (\H+\I+\E,-2.35); \node[font=\scriptsize,align=center] at (\H+\I+\E/2,-2.6) {mismatch};
+  \draw[decorate,decoration={brace,amplitude=4pt},thick] (\H+\I+\K,0.32) -- (\H+\I+\K,-0.62)
+     node[midway,right=5pt,font=\scriptsize,align=left] {blind gain $\le$ misfit\\\leanname{blind\_gain\_le}};
+  \draw[decorate,decoration={brace,amplitude=4pt},thick,good] (\H+\I+0.05,-0.48) -- (\H+\I+0.05,-1.42)
+     node[midway,right=5pt,font=\scriptsize,align=left,text=good] {aware $-$ blind $=I(Y;D\mid L)$\\\leanname{optimal\_gap}};
+  \node[note,anchor=north west,text width=8.6cm] at (-3.2,-3.15) {The compensation identity
+    $\mathbb E_D\,\mathrm{KL}(p(\cdot\mid L,D)\|q_0)=\mathrm{KL}(p(\cdot\mid L)\|q_0)+I(Y;D\mid L)$ (\leanname{compensation})
+    splits the counts' excess loss into a part any recalibration can remove and a part only the page can remove.
+    Swapping the page only at test time adds a mismatch term, $\mathbb E_{D'}\mathrm{KL}(p(\cdot\mid L)\|p(\cdot\mid L,D'))$,
+    and so over-states page use (\leanname{exchange\_gap}).};
+
+  % (b) presence ceiling
+  \begin{axis}[name=b,at={(-3.0cm,-5.6cm)},anchor=north west,width=7.0cm,height=5.2cm,
+      xmin=0,xmax=0.6,ymin=0,ymax=0.6,xlabel={base mass on visible words $m$},ylabel={max gain (nats/word)},
+      title={\small\textbf{b}\enspace Presence alone is worth little},
+      declare function={kl(\x)=0.2705*ln(0.2705/\x)+(1-0.2705)*ln((1-0.2705)/(1-\x));}]
+    \addplot[domain=0.02:0.6,samples=120,thick,vis] {kl(x)};
+    \addplot[only marks,mark=*,mark size=1.6pt,cnt] coordinates {(0.1,0.116) (0.15,0.048) (0.2,0.0144)};
+    \node[font=\tiny,anchor=south west] at (axis cs:0.1,0.116) {0.116};
+    \node[font=\tiny,anchor=south west] at (axis cs:0.155,0.06) {0.048};
+    \node[font=\tiny,anchor=west] at (axis cs:0.205,0.014) {0.014};
+    \draw[dashed,muted] (axis cs:0.2705,0) -- (axis cs:0.2705,0.6) node[pos=0.92,right,font=\tiny] {$\pi=0.271$};
+  \end{axis}
+  \node[note,anchor=north west,text width=6.6cm] at ($(b.south west)+(0,-0.95)$) {One bonus for every word on the page gains
+    exactly $\mathrm{KL}(\pi\|m)-\mathrm{KL}(\pi\|m_\beta)\le\mathrm{KL}(\pi\|m)$ (\leanname{presence\_gain},
+    \leanname{presence\_optimal}). Absent-word log-loss is $\approx$10 nats: copying more cannot close it.};
+
+  % (c) mixture vs product
+  \begin{axis}[name=c,at={($(b.east)+(2.2cm,0)$)},anchor=west,width=7.2cm,height=5.2cm,ybar,bar width=5pt,
+      ymin=0,ymax=0.62,ylabel={probability},symbolic x coords={q0,page,mix,prod},xtick=data,
+      xticklabels={counts,page model,mixture,product},enlarge x limits=0.18,legend columns=4,
+      legend style={at={(0.5,1.02)},anchor=south},
+      title={\small\textbf{c}\enspace Mixtures cannot sharpen; products can},title style={yshift=10pt}]
+    \addplot[fill=muted!40,draw=muted] coordinates {(q0,0.50) (page,0.05) (mix,0.275) (prod,0.154)};
+    \addplot[fill=good,draw=good!70!black] coordinates {(q0,0.30) (page,0.30) (mix,0.30) (prod,0.554)};
+    \addplot[fill=muted!25,draw=muted] coordinates {(q0,0.15) (page,0.15) (mix,0.15) (prod,0.138)};
+    \addplot[fill=muted!60,draw=muted] coordinates {(q0,0.05) (page,0.50) (mix,0.275) (prod,0.154)};
+    \legend{word A,\textbf{target},word B,word C}
+  \end{axis}
+  \node[note,anchor=north west,text width=6.2cm] at ($(c.south west)+(0,-0.95)$) {Both experts give the target 0.30.
+    Any mixture gives at most 0.30 (\leanname{mixture\_le\_max}); the normalized product gives 0.55
+    (\leanname{tilt\_can\_sharpen}). Both now give it the top rank, yet only the product is confident.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,44 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+  % (a) original pixels of two different words
+  \node[anchor=base west,font=\bfseries] at (-2.3,0.55) {a};
+  \node[anchor=base west,font=\small] at (-1.9,0.55) {What the deployed English reader receives for two different words (original pixels)};
+  \node[anchor=north west,inner sep=0] (ca) at (0,0) {\includegraphics[width=7.2cm]{cells_sacred.png}};
+  \node[anchor=east,font=\small] at (-0.15,-0.6) {\textit{sacred}};
+  \node[anchor=north west,inner sep=0] (cb) at (0,-1.35) {\includegraphics[width=7.2cm]{cells_scared.png}};
+  \node[anchor=east,font=\small] at (-0.15,-1.95) {\textit{scared}};
+  \node[note,anchor=west] at (7.4,-1.0) {printed 32$\times$32 cells\\differ in positions 2 and 3};
+
+  \node[anchor=north west,inner sep=0] (da) at (0,-3.4) {\includegraphics[width=7.36cm]{desc_sacred.png}};
+  \node[anchor=east,font=\small] at (-0.15,-4.0) {\textit{sacred}};
+  \node[anchor=north west,inner sep=0] (db) at (0,-4.75) {\includegraphics[width=7.36cm]{desc_scared.png}};
+  \node[anchor=east,font=\small] at (-0.15,-5.35) {\textit{scared}};
+  \foreach \x/\t in {0.58/first,1.80/last,3.20/bin 1,4.42/bin 2,5.64/bin 3,6.86/bin 4}
+    \node[font=\scriptsize,text=muted] at (\x,-3.15) {\t};
+  \foreach \x/\t in {0.58/s,1.80/d,3.20/s,4.42/$\frac{a+c}{2}$,5.64/r,6.86/$\frac{e+d}{2}$}
+    \node[font=\scriptsize] at (\x,-6.15) {\t};
+  \draw[decorate,decoration={brace,amplitude=5pt,mirror},thick,good] (7.55,-5.95) -- (7.55,-3.4)
+    node[midway,right=7pt,align=left,font=\small,text=good] {385-number descriptor\\byte-identical\\(SHA-256 equal)};
+  \node[note,anchor=north west,text width=10.2cm] at (-2.2,-6.5) {Coarse 8$\times$8 ink of the first and last letters and the means over
+    four bins, exactly as computed by \texttt{Print.descriptor}. Averaging is commutative, so transposing \textit{a} and \textit{c}
+    inside bin 2 cannot change the input (\leanname{bin\_transposition\_invariant}). Likewise for \textit{silver/sliver} and
+    \textit{soldier/solider}: maximum descriptor difference 0.0. In the 73,694-word training vocabulary, 65 such pairs
+    carry 0.22\,\% of document-frequency mass.};
+
+  % (b) bin layout for all lengths
+  \begin{scope}[shift={(11.8,0.2)}]
+    \node[anchor=base west,font=\bfseries] at (-1.3,0.35) {b};
+    \node[anchor=base west,font=\small] at (-0.9,0.35) {Which letters each bin averages};
+    \node[font=\scriptsize,text=muted,rotate=90] at (-0.8,-4.0) {run length $n$};
+    \begin{scope}[yshift=-0.25cm]
+      \input{bin_layout.tex}
+    \end{scope}
+    \node[font=\scriptsize,text=muted] at (4.0,-8.55) {letter position $1\ldots n$};
+    \node[note,anchor=north west,text width=8.4cm] at (-0.6,-8.85) {Colours: bins 1--4. Outlined: interior letters that share a bin
+    with another interior letter, so their order is lost (first and last letters are stored separately).
+    Lengths 1--5: none (\leanname{short\_words\_resolved}). Every length 6--23: at least one (\leanname{long\_words\_merge}).};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

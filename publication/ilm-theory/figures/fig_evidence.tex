@@ -1,0 +1,51 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+  \pgfplotsset{every axis/.append style={label style={font=\scriptsize},tick label style={font=\scriptsize},
+    legend style={font=\scriptsize,draw=none,fill=none},axis lines=left}}
+  % (a) presence split
+  \begin{axis}[name=a,width=6.6cm,height=5.4cm,ybar,bar width=9pt,ymin=0,ymax=42,
+      ylabel={exact next word (\%)},symbolic x coords={present,absent},xtick=data,
+      enlarge x limits=0.5,legend pos=north east,
+      nodes near coords,every node near coord/.append style={font=\tiny},
+      title={\small\textbf{a}\enspace Who wins depends on presence},title style={align=left}]
+    \addplot[fill=vis,draw=vis] coordinates {(present,37.5) (absent,3.1)};
+    \addplot[fill=endp,draw=endp!70!black] coordinates {(present,30.7) (absent,2.0)};
+    \addplot[fill=cnt,draw=cnt] coordinates {(present,25.7) (absent,9.9)};
+    \legend{consecutive visual,endpoint visual,local counts}
+  \end{axis}
+  \node[note,anchor=north west,text width=6.0cm] at ($(a.south west)+(0,-0.55)$) {64 held books. Target on the page:
+    935 vs 640 of 2,493 (+295 for the visual writer). Absent: 210 vs 668 of 6,723 ($-458$). A router that knew
+    presence would reach 1,603 vs 1,308.};
+
+  % (b) conditional chain
+  \begin{axis}[name=b,at={($(a.east)+(1.9cm,0)$)},anchor=west,width=6.6cm,height=5.4cm,ybar,bar width=9pt,
+      ymin=0,ymax=0.30,ylabel={probability},
+      symbolic x coords={f,s,t},xtick=data,xticklabels={first,{second $\mid$ first},{third $\mid$ two}},enlarge x limits=0.3,legend pos=north west,
+      nodes near coords,every node near coord/.append style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=2},
+      title={\small\textbf{b}\enspace Counts store phrases; the visual writer does not}]
+    \addplot[fill=vis,draw=vis] coordinates {(f,0.124) (s,0.122) (t,0.102)};
+    \addplot[fill=cnt,draw=cnt] coordinates {(f,0.142) (s,0.243) (t,0.140)};
+    \legend{consecutive visual,local counts}
+  \end{axis}
+  \node[note,anchor=north west,text width=6.0cm] at ($(b.south west)+(0,-0.55)$) {Coherence
+    $\kappa = P(\text{2nd}\mid\text{1st})/P(\text{1st})$: visual 0.98 (independent steps), counts 1.71 (a correct
+    first word usually opens a stored collocation). By \leanname{exact\_self\_fed\_iff} these ratios are
+    teacher-forced conditionals (approximate: eligibility sets differ).};
+
+  % (c) error-source verdicts
+  \begin{scope}[shift={($(b.east)+(1.2cm,2.2cm)$)}]
+    \node[anchor=base west,font=\small] at (0,0.3) {\textbf{c}\enspace Which error is it?};
+    \node[box,anchor=north west,text width=5.4cm,fill=binC!60] (r) at (0,0) {\textbf{Representation} $I(Y;X\mid R)$\\
+      65 isomer pairs; $\le 0.22$ bits per window\\[-1pt]{\scriptsize\leanname{excessRisk\_eq\_kl}, \leanname{long\_words\_merge}}\\
+      {\color{muted}\scriptsize real but minor}};
+    \node[box,anchor=north west,text width=5.4cm,fill=cnt!25] (e) at ($(r.south west)+(0,-0.25)$) {\textbf{Estimation} $\mathrm{KL}(p\,\|\,q)$\\
+      8,070/8,071 misses: reference $<$ emitted under the true history; $\kappa=0.98$; 2$^B$ tables\\[-1pt]
+      {\scriptsize\leanname{memorization\_capacity}}\\{\color{bad}\scriptsize\textbf{dominant: fix first}}};
+    \node[box,anchor=north west,text width=5.4cm,fill=binB!60] (f) at ($(e.south west)+(0,-0.25)$) {\textbf{Feedback / exposure}\\
+      first word has no generated history; exact $k$ = teacher-forced chain\\[-1pt]
+      {\scriptsize\leanname{exact\_self\_fed\_iff}, \leanname{separator\_breaks\_identity}}\\{\color{muted}\scriptsize test separators on words 2--3}};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

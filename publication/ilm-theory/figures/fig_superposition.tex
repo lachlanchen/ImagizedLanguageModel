@@ -1,0 +1,55 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+  \node[anchor=base west,font=\bfseries] at (-0.4,0.5) {a};
+  \node[anchor=base west,font=\small] at (0,0.5) {Two ways to compress a glyph stream (original printed cells)};
+
+  % layers
+  \node[anchor=north west,inner sep=0] (L) at (0,0) {\includegraphics[width=2.6cm]{layers_on.png}};
+  \node[font=\scriptsize,text=muted,anchor=north] at (L.south) {layers \textit{o}, \textit{n}};
+
+  % tiled
+  \node[anchor=north west,inner sep=0] (T1) at (4.2,0.0) {\includegraphics[width=2.5cm]{tiled_on.png}};
+  \node[anchor=north west,inner sep=0] (T2) at (4.2,-1.6) {\includegraphics[width=2.5cm]{tiled_no.png}};
+  \node[font=\scriptsize,anchor=east] at (4.1,-0.6) {\textit{on}};
+  \node[font=\scriptsize,anchor=east] at (4.1,-2.2) {\textit{no}};
+  \node[font=\small,anchor=south] at (5.45,0.05) {tile (rearrange)};
+  \node[font=\scriptsize,text=good,align=center,anchor=north] at (5.45,-2.95) {different images:\\order kept\\\leanname{rearrangement\_lossless}};
+
+  % summed
+  \node[anchor=north west,inner sep=0] (P1) at (8.6,0.0) {\includegraphics[width=1.5cm]{plate_on.png}};
+  \node[anchor=north west,inner sep=0] (P2) at (8.6,-1.6) {\includegraphics[width=1.5cm]{plate_no.png}};
+  \node[font=\scriptsize,anchor=east] at (8.5,-0.6) {\textit{o}+\textit{n}};
+  \node[font=\scriptsize,anchor=east] at (8.5,-2.2) {\textit{n}+\textit{o}};
+  \node[font=\small,anchor=south] at (9.35,0.05) {sum ink};
+  \node[font=\scriptsize,text=bad,align=center,anchor=north] at (9.35,-2.95) {identical plates\\(SHA-256 equal):\\order destroyed\\\leanname{plate\_perm\_invariant}};
+  \draw[arr,muted] (L.east) ++(0.1,-0.3) -- (3.55,-0.6);
+  \draw[arr,muted] (L.east) ++(0.1,-0.3) -- (3.55,-2.2);
+  \draw[arr,muted] (6.8,-1.2) -- (8.4,-1.2) node[midway,above,font=\scriptsize,text=muted] {or};
+
+  \node[note,anchor=north west,text width=10.6cm] at (0,-4.6) {Tiling is a bijection: every task stays solvable, but no pixel is saved.
+    Summing halves the pixels and makes \textit{on} and \textit{no} the same input, so no reader of the plate answers an
+    order-sensitive question (\leanname{order\_task\_impossible}). For binary ink and $k\ge 2$ layers the sum also
+    loses content: $2^{kN} > (k+1)^N$ (\leanname{binary\_superposition\_not\_injective}).};
+
+  % (b) order code
+  \begin{scope}[shift={(12.2,-3.6)}]
+    \node[anchor=base west,font=\bfseries] at (-1.0,4.1) {b};
+    \node[anchor=base west,font=\small] at (-0.6,4.1) {Extra information needed to restore order};
+    \begin{axis}[width=6.4cm,height=4.6cm,ybar,bar width=7pt,
+      xlabel={glyphs superposed $k$},ylabel={bits beyond the plate},
+      xtick={1,...,8},ymin=0,ymax=17,axis lines=left,
+      label style={font=\scriptsize},tick label style={font=\scriptsize},
+      nodes near coords,every node near coord/.append style={font=\tiny},
+      point meta=explicit symbolic]
+      \addplot[fill=vis!70,draw=vis] coordinates {
+        (1,0) [0] (2,1) [1] (3,2.585) [2.6] (4,4.585) [4.6] (5,6.907) [6.9]
+        (6,9.492) [9.5] (7,12.30) [12.3] (8,15.30) [15.3]};
+    \end{axis}
+    \node[note,anchor=north west,text width=6.2cm] at (-0.3,-0.9) {$\log_2 k!$ bits for $k$ distinct glyphs
+      (\leanname{distinct\_order\_code}); a distinction survives noise $\sigma$ only if the plates are more than
+      $2\sigma$ apart (\leanname{separated\_decodes}, \leanname{close\_confusable}).};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

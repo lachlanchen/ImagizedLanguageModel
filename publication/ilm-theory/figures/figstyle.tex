@@ -1,0 +1,24 @@
+% Shared style for the ILM theory figures.
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing,shapes.geometric}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{vis}{HTML}{2166AC}
+\definecolor{endp}{HTML}{92C5DE}
+\definecolor{cnt}{HTML}{D6604D}
+\definecolor{good}{HTML}{1B7837}
+\definecolor{bad}{HTML}{B2182B}
+\definecolor{muted}{HTML}{6B6B6B}
+\definecolor{binA}{HTML}{FDE0C5}
+\definecolor{binB}{HTML}{C7E9C0}
+\definecolor{binC}{HTML}{C6DBEF}
+\definecolor{binD}{HTML}{E5D8F0}
+\definecolor{lean}{HTML}{5E3C99}
+\newcommand{\leanname}[1]{{\color{lean}\ttfamily\scriptsize #1}}
+\tikzset{
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,font=\small},
+  arr/.style={-{Latex[length=2.2mm]},thick},
+  note/.style={font=\scriptsize,align=left,text=muted},
+}

@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+  \node[anchor=base west,font=\small] at (-0.2,0.75) {\textbf{Meaning invariance and specimen fidelity need two different kinds of state}};
+  % page with two specimens
+  \node[draw,thick,minimum width=3.4cm,minimum height=3.6cm,anchor=north west,fill=binA!25] (page) at (0,0) {};
+  \node[font=\scriptsize,anchor=north] at (page.north) {dictionary page};
+  \node[draw,fill=white,minimum size=1.1cm,font=\scriptsize,align=center] (s1) at (0.95,-1.55) {form\\$s_1$};
+  \node[draw,fill=white,minimum size=1.1cm,font=\scriptsize,align=center] (s2) at (2.45,-1.55) {form\\$s_2$};
+  \node[font=\scriptsize,text=muted,align=center] at (1.7,-2.85) {two attested forms\\of the same character};
+
+  % invariant route
+  \node[box,fill=binC!50,text width=3.6cm] (mu) at (6.6,-0.7) {invariant meaning code\\$\mu(s_1)=\mu(s_2)$};
+  \node[box,fill=binB!50,text width=3.6cm] (pi) at (6.6,-2.5) {pointer into source pixels\\$\pi(s_1)\ne\pi(s_2)$, $\log_2(\#\text{cells})$ bits};
+  \draw[arr] (page.east |- mu) -- (mu.west);
+  \draw[arr] (page.east |- pi) -- (pi.west);
+
+  % tasks
+  \node[box,text width=4.2cm,fill=good!12] (tm) at (13.0,-0.7) {``What does it mean?''\\same answer for $s_1$, $s_2$};
+  \node[box,text width=4.2cm,fill=good!12] (ts) at (13.0,-2.5) {``Draw the form shown second''\\answer $=$ pixels at $\pi$};
+  \draw[arr,good] (mu) -- (tm);
+  \draw[arr,good] (pi) -- (ts);
+  \draw[arr,bad,dashed] (mu.south east) -- (ts.north west) node[pos=0.5,sloped,above,font=\scriptsize,text=bad] {$\ge\log 2$ nats per request};
+
+  \node[note,anchor=north west,text width=15.2cm] at (0,-4.0) {If one state is invariant across $s_1,s_2$ and the requests differ,
+    every decoder is wrong on one of them (\leanname{invariant\_state\_fails}); with both equally likely the loss is at least
+    $\log 2$ nats per request at any model size (\leanname{two\_answer\_logloss}). The pair (invariant code, pointer)
+    answers both exactly with no learned shape memory (\leanname{two\_part\_state}). A typeface change in modern print
+    should leave the meaning answer unchanged; that is invariance of $\mu$, which costs sample complexity, not risk.
+    Neuroscience: ventral ``what'' versus dorsal ``where''; hippocampal indexing stores a pointer, not the pattern.};
+\end{tikzpicture}
+\end{document}

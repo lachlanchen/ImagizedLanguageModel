@@ -1,0 +1,46 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[node distance=0.55cm]
+  \tikzset{stage/.style={box,text width=3.3cm,minimum height=1.35cm},
+           thm/.style={font=\tiny,text=lean,align=center,text width=3.3cm}}
+  \node[anchor=base west,font=\small] at (-0.2,1.75) {\textbf{How pictured text can become language structure, stage by stage, and the proof that licenses each stage}};
+
+  \node[stage,fill=binA!40] (px) at (1.65,0) {\textbf{page pixels}\\32$\times$32 cells, typed or photographed};
+  \node[stage,fill=binC!40,right=of px] (run) {\textbf{order-preserving run code}\\same pixels $\Rightarrow$ same word, no vocabulary};
+  \node[stage,fill=binC!40,right=of run] (rd) {\textbf{causal reader}\\last runs $L$ + addressable page $D$};
+  \node[stage,fill=binB!50,right=of rd] (src) {\textbf{three sources}\\local memory $q_0$ $\cdot$ copy pointer $\cdot$ spelling $s$};
+  \node[stage,fill=good!18,right=of src] (tilt) {\textbf{page tilt}\\$q\propto b\,e^{r(y,L,D)}$\\$b=(1-\varepsilon)q_0+\varepsilon s$};
+  \node[stage,fill=binA!40,right=of tilt] (out) {\textbf{motor}\\canonical glyphs, stop as a unit};
+
+  \foreach \a/\b in {px/run,run/rd,rd/src,src/tilt,tilt/out} \draw[arr] (\a) -- (\b);
+  \draw[arr,muted] (out.north) -- ++(0,0.4) -| node[pos=0.25,above,font=\scriptsize,text=muted]
+     {feedback, with the separator the page would show} (rd.north);
+
+  \node[thm,below=0.62cm of px] {\leanname{injective\_no\_excess}\\clean print loses nothing};
+  \node[thm,below=0.62cm of run] {\leanname{long\_words\_merge}\\fix: no bin averaging};
+  \node[thm,below=0.62cm of rd] {\leanname{excessRisk\_eq\_kl}\\keep what the task needs};
+  \node[thm,below=0.62cm of src] {\leanname{memorization\_capacity}\\\leanname{two\_part\_state}\\\leanname{mixture\_novel\_bound}};
+  \node[thm,below=0.62cm of tilt] {\leanname{gain\_le\_kl}, \leanname{optimal\_gap}\\\leanname{presence\_gain}\\\leanname{mixture\_le\_max}};
+  \node[thm,below=0.62cm of out] {\leanname{exact\_self\_fed\_iff}\\\leanname{reliability\_bound}};
+
+  % structure discovered
+  \node[anchor=north west,font=\small] (h) at (-0.2,-3.15) {\textbf{What structure each stage can discover from pixels alone, and how it is measured}};
+  \node[box,anchor=north west,text width=5.3cm,fill=binC!25] (s1) at (-0.2,-3.75) {\textbf{lexical identity and recurrence}\\
+    equal pixels $=$ equal word (injective print), so repetition and discourse reference are visible with no tokenizer.
+    {\color{good}Measured: +295 on page-present targets.}};
+  \node[box,anchor=north west,text width=5.3cm,fill=binC!25] (s2) at ($(s1.north east)+(0.35,0)$) {\textbf{word order and phrases}\\
+    an ordered stream keeps order (\leanname{rearrangement\_lossless}); summed ink does not.
+    {\color{bad}Signature not yet reached:} coherence $\kappa>1$ (visual 0.98, counts 1.71).};
+  \node[box,anchor=north west,text width=5.3cm,fill=binC!25] (s3) at ($(s2.north east)+(0.35,0)$) {\textbf{context-dependent meaning}\\
+    page information is extractable exactly up to $I(Y;D\mid L)$ (\leanname{optimal\_gap}); no local predictor passes mirrored
+    edits (\leanname{blind\_no\_both\_correct}). {\color{muted}Test: aware $-$ blind on absent words.}};
+  \node[box,anchor=north west,text width=5.3cm,fill=binC!25] (s4) at ($(s3.north east)+(0.35,0)$) {\textbf{new words and shapes}\\
+    a positive spelling route and a pixel pointer give support to unseen spellings and specimens
+    (\leanname{tilt\_support}, \leanname{mixture\_novel\_bound}). {\color{muted}Counts alone cannot.}};
+  \node[note,anchor=north west,text width=23.5cm] at ($(s1.south west)+(0,-0.25)$) {The theorems state conditions and ceilings.
+    They do not show that the current model has learned meaning: its page use is real for words already on the page, absent words
+    are still estimated worse than by three-word counts, and phrase structure ($\kappa>1$) has not appeared. The decisive
+    experiment measures the aware-minus-blind gap on absent words; a gap below 0.02 nats/word abandons the page tilt.};
+\end{tikzpicture}
+\end{document}
