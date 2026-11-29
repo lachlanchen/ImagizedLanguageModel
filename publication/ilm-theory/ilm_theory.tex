@@ -253,6 +253,11 @@ For positive $q_1,q_2$, $\mathrm{CE}(p,q_1)-\mathrm{CE}(p,q_2)=\KL(p\|q_1)-\KL(p
 \checked{ce\_gap\_eq\_kl\_gap}
 \end{proposition}
 
+\begin{proposition}[Pruning the count memory exactly]\label{prop:prune}
+One Kneser--Ney context assigns $p(y)=(k_y+\beta\,l_y)/N$, with discounted counts $k$, back-off mass $\beta$, lower-order distribution $l$ and total $N=\sum_y k_y+\beta$. Delete a set $P$ of pairs seen once, whose discounted counts are $1-d$, and give their mass to the back-off: $\beta'=\beta+(1-d)|P|$. The pruned context is still an exact distribution, and it moves at most $2(1-d)|P|/N$ of total variation.
+\checked{kn\_normalised, cutoff\_normalised, cutoff\_tv}
+\end{proposition}
+
 \paragraph{Measured: two forces on one gate.} Autograd through the trained PTLM v3 on 5,568 held targets gives the real backward signal on the pointer gate's logit. Targets already in the history push it open: mean $-0.065$, and 29\% of them push open. New words push it shut: $+0.068$, with 0.4\% pushing open. The net is $+0.0001$, as \cref{thm:gate} requires at a trained, stationary gate. One scalar gate serves two kinds of future, and its value differs only slightly between them (0.106 against 0.074). This locates v3's absent-word top-1 deficit (\cref{sec:test}) in the gate's discrimination, not in the memory or the tilt.
 
 %======================================================================

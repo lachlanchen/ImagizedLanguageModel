@@ -22,3 +22,15 @@ SKIP_PIXELS=1 ./build.sh   # TeX only, reusing the PNG panels
 ```
 
 The theorems state conditions and ceilings. They do not show that the current model has learned meaning. The figures and the text say what is measured and what remains hypothesis.
+
+## Interactive page
+
+`visual/index.html` with `visual/data.json` is an interactive version of the theory. It contains:
+* the forward and backward loop, with the theorem behind each signal;
+* an exact gradient-flow simulation on the simplex;
+* the trained model's real gate gradients;
+* the tangent kernel of the Chinese glyph lexicon;
+* the registered results;
+* a clickable map of every Lean result and its citations.
+
+Rebuild its data with `python3 scripts/build_theory_visual.py`. The page reads only frozen evidence files.
