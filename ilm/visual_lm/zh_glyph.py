@@ -135,3 +135,44 @@ class Body(nn.Module):
         h = E[x_rows, :-1] + self.pos(torch.arange(L))[None]
         h = self.norm(self.body(h, mask=self.causal[:L, :L], is_causal=True))
         return h @ E[:, :-1].T + E[:, -1]
+
+
+class ChunkBody(nn.Module):
+    """E12c: read two characters per position (a 32x64 patch), predict the next
+    two with q(c1 | h) q(c2 | h, c1); both factors use the tied glyph lexicon."""
+
+    def __init__(self, glyphs, d=D):
+        super().__init__()
+        self.lex = GlyphLex(glyphs)
+        self.pair_lin = nn.Linear(32 * 4 * 8, d)
+        nn.init.normal_(self.pair_lin.weight, std=0.02)
+        nn.init.zeros_(self.pair_lin.bias)
+        self.second = nn.Linear(d, d, bias=False)
+        nn.init.normal_(self.second.weight, std=0.02)
+        self.pos = nn.Embedding(CTX // 2, d)
+        layer = nn.TransformerEncoderLayer(d, HEADS, FF, dropout=0.0, batch_first=True, norm_first=True)
+        self.body = nn.TransformerEncoder(layer, LAYERS)
+        self.norm = nn.LayerNorm(d)
+        self.norm2 = nn.LayerNorm(d)
+        self.register_buffer("causal", torch.triu(torch.ones(CTX // 2, CTX // 2, dtype=torch.bool), 1))
+
+    def read_pairs(self, ids):
+        """ids: (B, P, 2) character ids -> (B, P, d) from the 32x64 patch images."""
+        img = self.lex.img[ids.reshape(-1)].view(-1, 2, 1, 32, 32)
+        patch = torch.cat([img[:, 0], img[:, 1]], dim=-1)  # (N, 1, 32, 64)
+        enc = self.lex.enc
+        h = enc.act(enc.c1(patch))
+        h = enc.act(enc.c2(h))
+        return self.pair_lin(h.flatten(1)).view(ids.shape[0], ids.shape[1], -1)
+
+    def forward(self, pairs, first):
+        """pairs: (B, P, 2) input pairs; first: (B, P) the true next first character.
+        Returns logits for the next first and second characters, each (B, P, |Omega|)."""
+        E = self.lex()
+        P = pairs.shape[1]
+        h = self.read_pairs(pairs) + self.pos(torch.arange(P))[None]
+        h = self.norm(self.body(h, mask=self.causal[:P, :P], is_causal=True))
+        l1 = h @ E[:, :-1].T + E[:, -1]
+        h2 = self.norm2(h + self.second(E[first, :-1]))
+        l2 = h2 @ E[:, :-1].T + E[:, -1]
+        return l1, l2
