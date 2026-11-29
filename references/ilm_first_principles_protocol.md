@@ -62,3 +62,19 @@ The same two controls are computed for the Simplified–Traditional variant AUC.
 * **Family labels:** from the Unicode names, as in [E13](cuneiform_protocol.md). Signs whose family has at least 2 members are scored.
 * **Endpoint:** k-NN family accuracy (k = 10, cosine, leave-one-out), against raw pixels, the untrained encoder and the family base rate.
 * **Reading:** an accuracy above raw pixels and above the untrained encoder would mean that the shape code learned from Chinese text transfers to a script 4,500 years older. Otherwise the family structure is in the pixels alone.
+
+## E12e: canonicalise, then count (registered 29 November 2026, before any code for it)
+
+**Observed failure.** The glyph transformer loses 4.8 bits per character when the test text is re-rendered in a serif face (E12a). A count memory keyed on exact pixels would fail completely, since no serif cell equals a training cell.
+
+**Theory.** If the language does not depend on the form, an encoder that maps every form of a sign to one code is sufficient (`sufficient_no_excess`). A reader can then keep two things apart: a recogniser that maps a cell to a canonical sign, and a language memory over canonical signs (`two_part_state`).
+
+**Test, with no training at all.**
+* **Recogniser:** each serif cell is mapped to the training-face character whose cell is nearest in raw pixels (cosine), among all 22,298 characters of Ω.
+* **Reader:** the frozen E14 count system reads the *recognised* history and is scored on the true next character, with its E14 weights unchanged.
+
+**Endpoints**, on the same 262,144 Chinese test targets:
+1. Recognition accuracy over character types, and over the characters of the test text.
+2. Bits per character of the count system reading serif text through the recogniser, against its 5.860 on the training face, and against the glyph transformer's 13.82 on serif text.
+
+**Reading.** A loss below 0.5 bits per character means a nearest-shape recogniser is enough to carry a count memory across this change of form. Otherwise the recogniser must be learned.
