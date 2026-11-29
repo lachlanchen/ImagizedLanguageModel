@@ -887,6 +887,70 @@
    "doc": "**Reading k symbols per position.** A cost `a n + b n²` falls by a factor between `k` and `k²`.",
    "statement": "theorem chunk_cost (a b n k : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hn : 0 ≤ n) (hk : 1 ≤ k) : (a * n + b * n ^ 2) / k ^ 2 ≤ a * (n / k) + b * (n / k) ^ 2 ∧ a * (n / k) + b * (n / k) ^ 2 ≤ (a * n + b * n ^ 2) / k",
    "audited": true
+  },
+  {
+   "id": "count_merge",
+   "module": "Counts",
+   "kind": "theorem",
+   "doc": "**Counts merge.**",
+   "statement": "theorem count_merge (events : List α → List β) (b₁ b₂ : List (List α)) (x : β) : corpusCount events (b₁ ++ b₂) x = corpusCount events b₁ x + corpusCount events b₂ x",
+   "audited": true
+  },
+  {
+   "id": "count_order_free",
+   "module": "Counts",
+   "kind": "theorem",
+   "doc": "**Counts do not depend on the order of the books.**",
+   "statement": "theorem count_order_free (events : List α → List β) (b₁ b₂ : List (List α)) (h : b₁.Perm b₂) (x : β) : corpusCount events b₁ x = corpusCount events b₂ x",
+   "audited": true
+  },
+  {
+   "id": "count_monotone",
+   "module": "Counts",
+   "kind": "theorem",
+   "doc": "Adding a new corpus never lowers an earlier count: nothing is forgotten.",
+   "statement": "theorem count_monotone (events : List α → List β) (b₁ b₂ : List (List α)) (x : β) : corpusCount events b₁ x ≤ corpusCount events (b₁ ++ b₂) x",
+   "audited": true
+  },
+  {
+   "id": "mixture_normalised",
+   "module": "Counts",
+   "kind": "theorem",
+   "doc": "A convex mixture of distributions is a distribution.",
+   "statement": "theorem mixture_normalised {Y : Type*} [Fintype Y] (w : ι → ℝ) (q : ι → Y → ℝ) (hw : ∑ j, w j = 1) (hq : ∀ j, ∑ y, q j y = 1) : ∑ y, ∑ j, w j * q j y = 1",
+   "audited": true
+  },
+  {
+   "id": "mixture_regret",
+   "module": "Counts",
+   "kind": "theorem",
+   "doc": "**A mixture loses at most `log (1 / w i)` to its component `i`.**",
+   "statement": "theorem mixture_regret (w q : ι → ℝ) (hw : ∀ j, 0 ≤ w j) (hq : ∀ j, 0 ≤ q j) (i : ι) (hwi : 0 < w i) (hqi : 0 < q i) : -Real.log (∑ j, w j * q j) ≤ -Real.log (w i) - Real.log (q i)",
+   "audited": true
+  },
+  {
+   "id": "mixture_loglik_concave",
+   "module": "Counts",
+   "kind": "theorem",
+   "doc": "**The weight fit is concave.** For component likelihoods `a` at one position, the log-likelihood of the weights is concave along every segment.",
+   "statement": "theorem mixture_loglik_concave (a w w' : ι → ℝ) (t : ℝ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hx : 0 < ∑ j, w j * a j) (hy : 0 < ∑ j, w' j * a j) : (1 - t) * Real.log (∑ j, w j * a j) + t * Real.log (∑ j, w' j * a j) ≤ Real.log (∑ j, ((1 - t) * w j + t * w' j) * a j)",
+   "audited": true
+  },
+  {
+   "id": "chunk_steps_lower",
+   "module": "Counts",
+   "kind": "theorem",
+   "doc": "**A reader with capacity `C` per step needs at least `H / C` steps.**",
+   "statement": "theorem chunk_steps_lower {m : ℕ} (h : Fin m → ℝ) (C H : ℝ) (hC : 0 < C) (hcap : ∀ i, h i ≤ C) (hsum : ∑ i, h i = H) : H / C ≤ m",
+   "audited": true
+  },
+  {
+   "id": "chunk_steps_full",
+   "module": "Counts",
+   "kind": "theorem",
+   "doc": "The bound is met exactly when every step is full.",
+   "statement": "theorem chunk_steps_full {m : ℕ} (h : Fin m → ℝ) (C H : ℝ) (hC : 0 < C) (hfull : ∀ i, h i = C) (hsum : ∑ i, h i = H) : H / C = m",
+   "audited": true
   }
  ],
  "edges": [
@@ -1229,9 +1293,13 @@
   {
    "source": "kl_channel_le",
    "target": "shape_information_bound"
+  },
+  {
+   "source": "count_merge",
+   "target": "count_monotone"
   }
  ],
- "audited": 73,
+ "audited": 81,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -1243,6 +1311,7 @@
   "Induction",
   "Dynamics",
   "Memory",
-  "SideInformation"
+  "SideInformation",
+  "Counts"
  ]
 }

@@ -78,3 +78,11 @@ open IlmTheory
 #print axioms kl_channel_le
 #print axioms shape_information_bound
 #print axioms chunk_cost
+#print axioms count_merge
+#print axioms count_order_free
+#print axioms count_monotone
+#print axioms mixture_normalised
+#print axioms mixture_regret
+#print axioms mixture_loglik_concave
+#print axioms chunk_steps_lower
+#print axioms chunk_steps_full
