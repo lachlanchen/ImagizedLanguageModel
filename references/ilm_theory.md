@@ -484,6 +484,12 @@ Two efficiency comparisons used the same data and the same endpoint ([result](pt
 * **E2: the lexicon as a table.** v2 with an embedding row per run in place of the pixel encoder has 11,775,958 parameters against 369,494. It is worse: +0.033 nats [0.029, 0.037], and 47 against 70 LAMBADA words. The pixel lexicon is **173×** smaller, and the whole model **31.9×** smaller, at better quality.
 * **E3: compute against a standard transformer.** A 17.8 M-parameter causal token transformer trained for 1×, 4× and 16× v2's 224 s fitting time reached 9.8 %, 12.9 % and 17.1 % top-1 (6.35, 5.87 and 5.36 nats). It never reached v2's 22.27 % or 4.870, so the compute ratio at this quality is **above 16×**. It is paid for with 2.15 GB of counts against 71 MB of weights, and the transformer is still improving.
 
+* **E5: where the English pixel advantage lives** ([diagnostic](evidence/e5_morphology/summary.json), registered in [ilm_etymology_protocol.md](ilm_etymology_protocol.md)).
+  * Paired token − glyph log-loss is concentrated on rare targets: +0.187 nats [0.120, 0.260] for words seen 10–99 times in the memory, and +0.197 [0.167, 0.227] for 100–999.
+  * It is −0.003 [−0.016, 0.010] for 1,000–9,999 and +0.017 for ≥ 10,000.
+  * Against the registered prediction, it is **not** on inflected forms of frequent lemmas: −0.001 [−0.060, 0.049] for 144 such targets (UniMorph), against +0.174 [0.111, 0.240] for the other 2,402 rare targets.
+  * So the pixel lexicon helps rare words through shared letter structure in general, not through inflection.
+
 What the theory predicted and the data confirmed:
 
 * **Mixtures cannot sharpen; products can.** Counts plus tilt beat counts overall in every run.
