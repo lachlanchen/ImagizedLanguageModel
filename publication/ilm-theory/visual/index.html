@@ -664,7 +664,7 @@ nav.toc a:hover { color: var(--ink); }
       const t4 = M.tables.t4, t3 = M.tables.t3;
       let txt = `Dropping every n-gram seen once at orders 4 and 3, with the back-off renormalised so every context stays an exact distribution, keeps ${(t4.pairs_pruned / 1e6).toFixed(1)} M of ${(t4.pairs_full / 1e6).toFixed(1)} M order-4 pairs and ${(t3.pairs_pruned / 1e6).toFixed(1)} M of ${(t3.pairs_full / 1e6).toFixed(1)} M order-3 pairs. The model's memory shrinks ${M.ratio.toFixed(1)}×.`;
       if (D.e6) {
-        const B = D.e6.paired_v3p_minus_v3.B.all;
+        const B = D.e6.paired.B.all;
         txt += ` Retrained on it, v3p changes log-loss by ${sgn(B.logloss.mean, 3)} nats [${fmt(B.logloss.lo)}, ${fmt(B.logloss.hi)}] and top-1 by ${sgn(B.exact.mean * 100, 2)} points [${fmt(B.exact.lo * 100, 2)}, ${fmt(B.exact.hi * 100, 2)}]: ${D.e6.matched_quality ? "matched quality by the registered rule" : "outside the registered matched-quality rule"}.`;
       } else { txt += " The retrained model's scores appear here when its evaluation finishes."; }
       right.appendChild(el("p", { class: "caption", style: "color:var(--ink)" }, txt));

@@ -1,6 +1,8 @@
-"""Registered decision for E6 (references/ptlm_memory_pruning_protocol.md):
-paired v3p - v3 differences with the 64-book bootstrap, from frozen arrays.
-Writes references/evidence/ptlm_v3p/summary.json.
+"""Registered decisions for the memory experiments, from frozen arrays:
+E6 (v3p vs v3), E9 (v3m vs v3p), E10 (v3x vs v3p) and E7 (v4 vs v3), as paired
+differences with the 64-book bootstrap.
+Usage: python3 scripts/summarize_e6.py NEW BASELINE   (default v3p v3)
+Writes references/evidence/ptlm_NEW/summary.json.
 """
 
 import json
@@ -16,10 +18,10 @@ from summarize_ptlm_efficiency import boot_mean  # noqa: E402
 EV = ROOT / "references/evidence"
 
 
-def main():
+def main(new="v3p", base="v3"):
     books = np.repeat(np.load(ROOT / "data/ptlm/examples_H.npz")["book"], 29)
-    a = dict(np.load(EV / "ptlm_v3p/teacher_forced.npz"))
-    b = dict(np.load(EV / "ptlm_v3/teacher_forced.npz"))
+    a = dict(np.load(EV / f"ptlm_{new}/teacher_forced.npz"))
+    b = dict(np.load(EV / f"ptlm_{base}/teacher_forced.npz"))
     assert (a["target"] == b["target"]).all()
     y = a["target"].reshape(-1)
     pres = b["present"].reshape(-1)
@@ -29,23 +31,25 @@ def main():
         dk = (a[f"pred_{arm}"].reshape(-1) == y).astype(float) - (b[f"pred_{arm}"].reshape(-1) == y).astype(float)
         out[arm] = {k: dict(logloss=boot_mean(dl, books, m), exact=boot_mean(dk, books, m))
                     for k, m in (("all", None), ("absent", ~pres), ("present", pres))}
-    mem = json.loads((EV / "ptlm_v3p/memory.json").read_text())
-    rp, r3 = (json.loads((EV / f"ptlm_{v}/results.json").read_text()) for v in ("v3p", "v3"))
+    mp = EV / f"ptlm_{new}/memory.json"
+    mem = json.loads(mp.read_text()) if mp.exists() else None
+    rp, r3 = (json.loads((EV / f"ptlm_{v}/results.json").read_text()) for v in (new, base))
     B = out["B"]["all"]
     matched = B["logloss"]["hi"] <= 0.02 and B["exact"]["lo"] >= -0.003
-    res = dict(paired_v3p_minus_v3=out, memory=mem, matched_quality=bool(matched),
-               storage_ratio_at_matched_quality=mem["ratio"] if matched else None,
-               v3p=dict(logloss=rp["logloss_B"]["all"]["mean"], exact=rp["exact"]["B"]["all"]["mean"],
+    res = dict(new=new, baseline=base, paired=out, memory=mem, matched_quality=bool(matched),
+               storage_ratio_at_matched_quality=(mem or {}).get("ratio") if matched else None,
+               adopt_rule=dict(logloss_upper_below_0=B["logloss"]["hi"] < 0, exact_lower_above_0=B["exact"]["lo"] > 0),
+               new_scores=dict(logloss=rp["logloss_B"]["all"]["mean"], exact=rp["exact"]["B"]["all"]["mean"],
                         exact_absent=rp["exact"]["B"]["absent"]["mean"],
                         page_use=rp["page_use_all_C_minus_B"], absent_conditioned=rp["absent_conditioned_C_minus_B"],
                         kappa=rp["coherence_teacher_forced"]["B"]["kappa"], lambada=rp["lambada_test"]["B"]["correct"],
                         referent=rp["referent_edits"]["B"]["both_correct"], copa=rp["balanced_copa"]["B"]["items_correct"]),
-               v3=dict(logloss=r3["logloss_B"]["all"]["mean"], exact=r3["exact"]["B"]["all"]["mean"],
+               baseline_scores=dict(logloss=r3["logloss_B"]["all"]["mean"], exact=r3["exact"]["B"]["all"]["mean"],
                        exact_absent=r3["exact"]["B"]["absent"]["mean"], lambada=r3["lambada_test"]["B"]["correct"],
                        referent=r3["referent_edits"]["B"]["both_correct"]),
                count_rule=dict(exact=rp["exact"]["rule"]["all"]["mean"], exact_absent=rp["exact"]["rule"]["absent"]["mean"]))
-    (EV / "ptlm_v3p/summary.json").write_text(json.dumps(res, indent=1) + "\n")
-    print(json.dumps({k: v for k, v in res.items() if k != "paired_v3p_minus_v3"}, indent=1))
+    (EV / f"ptlm_{new}/summary.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in res.items() if k != "paired"}, indent=1))
     for arm in ("A", "B"):
         for k, v in out[arm].items():
             print(arm, k, "dlogloss %+.4f [%+.4f, %+.4f]" % (v["logloss"]["mean"], v["logloss"]["lo"], v["logloss"]["hi"]),
@@ -53,4 +57,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:3])
