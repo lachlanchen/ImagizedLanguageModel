@@ -1,0 +1,18 @@
+teacher forcing 0/3072
+teacher forcing 768/3072
+teacher forcing 1536/3072
+teacher forcing 2304/3072
+teacher forcing done (40s)
+{"primary_absent_logloss_C_minus_B": {"mean": -0.145086165862147, "lo": -0.15010641703193378, "hi": -0.13992102054448732, "n": 42650}, "exact_B_minus_A_absent": {"mean": -0.01903868698710434, "lo": -0.02091951958842415, "hi": -0.017071389585550757, "n": 42650}}
+self-fed A (76s)
+self-fed B (113s)
+self-fed C (151s)
+released writer (215s): {'prefixes': 3072, 'seconds': 62.9, 'first': 411, 'first_rate_same_prefixes_B': 0.21516927083333334, 'first_absent': 16, 'two': 25, 'three': 1}
+free writing A: {'prefixes': 128, 'copied': 0.5361979166666667, 'from_memory_only': 0.46380208333333334, 'spelled': 0.0, 'repeated_trigram_rate': 0.263671875, 'distinct_run_rate': 0.6002604166666667} (236s)
+free writing B: {'prefixes': 128, 'copied': 0.7552083333333334, 'from_memory_only': 0.24479166666666666, 'spelled': 0.0, 'repeated_trigram_rate': 0.080078125, 'distinct_run_rate': 0.6838541666666667} (256s)
+free writing C: {'prefixes': 128, 'copied': 0.6276041666666666, 'from_memory_only': 0.3723958333333333, 'spelled': 0.0, 'repeated_trigram_rate': 0.0859375, 'distinct_run_rate': 0.70390625} (275s)
+free writing B_mask_off: {'prefixes': 128, 'copied': 0.75703125, 'from_memory_only': 0.24296875, 'spelled': 0.0, 'repeated_trigram_rate': 0.1810825892857143, 'distinct_run_rate': 0.5822916666666667} (295s)
+referent edits: {'pairs': 216, 'A': {'original_correct': 0, 'edited_correct': 0, 'both_correct': 0, 'flips': 0}, 'B': {'original_correct': 0, 'edited_correct': 0, 'both_correct': 0, 'flips': 4}, 'C': {'original_correct': 0, 'edited_correct': 0, 'both_correct': 0, 'flips': 0}, 'rule': {'original_correct': 0, 'edited_correct': 0, 'both_correct': 0, 'flips': 0}} (302s)
+COPA: {'A': {'pairs': 500, 'both_correct': 25, 'items_correct': 349, 'items': 1000}, 'B': {'pairs': 500, 'both_correct': 50, 'items_correct': 474, 'items': 1000}, 'C': {'pairs': 500, 'both_correct': 55, 'items_correct': 488, 'items': 1000}} (324s)
+LAMBADA: {'A': {'correct': 0, 'present_correct': 0, 'absent_correct': 0}, 'B': {'correct': 2, 'present_correct': 1, 'absent_correct': 1}, 'C': {'correct': 0, 'present_correct': 0, 'absent_correct': 0}, 'rule': {'correct': 0, 'present_correct': 0, 'absent_correct': 0}, 'passages': 5153, 'present': 4269} (382s)
+done (382s)
