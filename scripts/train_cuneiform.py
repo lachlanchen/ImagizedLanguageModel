@@ -36,6 +36,7 @@ def main(arm):
     order = np.concatenate([np.random.default_rng(tz.SEED + k).permutation(n_win) for k in range(3)])
     opt = torch.optim.AdamW(model.parameters(), lr=tz.LR, betas=(0.9, 0.98), weight_decay=0.01)
     log, evals, t0 = [], {}, time.time()
+    cpu, c0 = 0.0, time.process_time()  # training CPU-seconds, evaluation excluded (E14 accounting)
     for step in range(1, tz.STEPS + 1):
         for g in opt.param_groups:
             g["lr"] = tz.LR * min(1.0, step / tz.WARMUP)
@@ -51,9 +52,11 @@ def main(arm):
             log.append(dict(step=step, loss_bits=loss.item() / np.log(2), seconds=round(time.time() - t0, 1)))
             print(json.dumps(log[-1]), flush=True)
         if step in tz.CHECKPOINTS:
+            cpu += time.process_time() - c0
             bits, rbits = tz.evaluate(model, row, d, arm)
-            evals[step] = dict(targets_seen=step * tz.BATCH * tz.CTX, **tz.summarize(bits, rbits, d))
-            print(json.dumps({"checkpoint": step, "all_bpc": evals[step]["all"]}), flush=True)
+            evals[step] = dict(targets_seen=step * tz.BATCH * tz.CTX, train_cpu_seconds=round(cpu, 1), **tz.summarize(bits, rbits, d))
+            print(json.dumps({"checkpoint": step, "all_bpc": evals[step]["all"], "train_cpu_seconds": round(cpu, 1)}), flush=True)
+            c0 = time.process_time()
     EVID.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(EVID / f"{arm}_final_targets.npz", bits=bits.astype(np.float32))
     (MODELS / arm).mkdir(parents=True, exist_ok=True)
