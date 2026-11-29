@@ -74,3 +74,7 @@ open IlmTheory
 #print axioms kn_normalised
 #print axioms cutoff_normalised
 #print axioms cutoff_tv
+#print axioms log_sum
+#print axioms kl_channel_le
+#print axioms shape_information_bound
+#print axioms chunk_cost

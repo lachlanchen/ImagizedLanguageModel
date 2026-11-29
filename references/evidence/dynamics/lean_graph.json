@@ -855,6 +855,38 @@
    "doc": "**Pruning moves at most `2 (1 − d) |P| / N` of total variation.**",
    "statement": "theorem cutoff_tv (k l : Y → ℝ) (P : Finset Y) (d β N : ℝ) (hd : d ≤ 1) (hN : 0 < N) (hl0 : ∀ y, 0 ≤ l y) (hl : ∑ y, l y = 1) (hP : ∀ y ∈ P, k y = 1 - d) : ∑ y, |(pruneK k P y + (β + (1 - d) * P.card) * l y) / N - (k y + β * l y) / N| ≤ 2 * (1 - d) * P.card / N",
    "audited": true
+  },
+  {
+   "id": "log_sum",
+   "module": "SideInformation",
+   "kind": "theorem",
+   "doc": "**Log-sum inequality.**",
+   "statement": "theorem log_sum (u v : ι → ℝ) (hu : ∀ i, 0 ≤ u i) (hv : ∀ i, 0 ≤ v i) (hs : ∀ i, 0 < u i → 0 < v i) : (∑ i, u i) * Real.log ((∑ i, u i) / ∑ i, v i) ≤ ∑ i, u i * Real.log (u i / v i)",
+   "audited": true
+  },
+  {
+   "id": "kl_channel_le",
+   "module": "SideInformation",
+   "kind": "theorem",
+   "doc": "**Data processing for relative entropy.**",
+   "statement": "theorem kl_channel_le {Y : Type*} [Fintype Y] (a b : ι → ℝ) (β : ι → Y → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i) (hs : ∀ i, 0 < a i → 0 < b i) (hβ : ∀ i y, 0 ≤ β i y) (hβ1 : ∀ i, ∑ y, β i y = 1) : kl (fun y => ∑ i, a i * β i y) (fun y => ∑ i, b i * β i y) ≤ kl a b",
+   "audited": true
+  },
+  {
+   "id": "shape_information_bound",
+   "module": "SideInformation",
+   "kind": "theorem",
+   "doc": "**The shape tells the learner no more about the data than about the parameters.** With `w s = p(s)`, `post s = p(θ | s)`, `π = p(θ)` and a channel `β θ = p(y | θ)` that does not depend on `s` (the Markov chain `S → θ → Y`), the left side is `I(Y; S)` and the right side is `I(θ; S)`.",
+   "statement": "theorem shape_information_bound {S Y : Type*} [Fintype S] [Fintype Y] (w : S → ℝ) (post : S → ι → ℝ) (π : ι → ℝ) (β : ι → Y → ℝ) (hw : ∀ s, 0 ≤ w s) (hpost : ∀ s i, 0 ≤ post s i) (hπ : ∀ i, 0 < π i) (hβ : ∀ i y, 0 ≤ β i y) (hβ1 : ∀ i, ∑ y, β i y = 1) : ∑ s, w s * kl (fun y => ∑ i, post s i * β i y) (fun y => ∑ i, π i * β i y) ≤ ∑ s, w s * kl (post s) π",
+   "audited": true
+  },
+  {
+   "id": "chunk_cost",
+   "module": "SideInformation",
+   "kind": "theorem",
+   "doc": "**Reading k symbols per position.** A cost `a n + b n²` falls by a factor between `k` and `k²`.",
+   "statement": "theorem chunk_cost (a b n k : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hn : 0 ≤ n) (hk : 1 ≤ k) : (a * n + b * n ^ 2) / k ^ 2 ≤ a * (n / k) + b * (n / k) ^ 2 ∧ a * (n / k) + b * (n / k) ^ 2 ≤ (a * n + b * n ^ 2) / k",
+   "audited": true
   }
  ],
  "edges": [
@@ -1185,9 +1217,21 @@
   {
    "source": "sum_pruneK",
    "target": "cutoff_normalised"
+  },
+  {
+   "source": "gibbs_term",
+   "target": "log_sum"
+  },
+  {
+   "source": "log_sum",
+   "target": "kl_channel_le"
+  },
+  {
+   "source": "kl_channel_le",
+   "target": "shape_information_bound"
   }
  ],
- "audited": 69,
+ "audited": 73,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -1198,6 +1242,7 @@
   "Intervention",
   "Induction",
   "Dynamics",
-  "Memory"
+  "Memory",
+  "SideInformation"
  ]
 }
