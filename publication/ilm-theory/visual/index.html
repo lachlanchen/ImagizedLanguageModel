@@ -94,6 +94,8 @@ button.act { font-family: var(--font-display); font-size: 0.9rem; border: 1px so
 button.act:hover { background: var(--fill-forward); }
 .readout { font-family: var(--font-mono); font-size: 0.82rem; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-variant-numeric: tabular-nums; }
 .readout dt { color: var(--muted); } .readout dd { margin: 0; }
+@media (max-width: 560px) { .readout { grid-template-columns: minmax(0, 1fr); } .readout dd { margin-bottom: 6px; } }
+.readout dt, .readout dd { min-width: 0; overflow-wrap: anywhere; }
 .panel { border-left: 3px solid var(--lean); padding: 4px 0 4px 14px; display: grid; gap: 8px; min-width: 0; }
 .panel pre { font-family: var(--font-mono); font-size: 0.78rem; white-space: pre-wrap; word-break: break-word; margin: 0; color: var(--ink); background: var(--paper); padding: 10px; border-radius: 4px; overflow-x: auto; }
 .example { display: grid; gap: 8px; min-width: 0; }
@@ -574,7 +576,7 @@ nav.toc a:hover { color: var(--ink); }
       <dt>relative gain of same-radical characters</dt><dd>glyph ${sgn(K.transfer_G.mean, 4)} (${K.transfer_G.positive}/${K.contexts} positive) · table ${sgn(K.transfer_T.mean, 4)} (${K.transfer_T.positive}/${K.contexts})</dd>`));
     const ex = el("div", { class: "plate" }); body.appendChild(ex);
     ex.appendChild(el("h3", {}, "One example, one step: who else moves up?"));
-    ex.appendChild(el("p", { class: "caption" }, "For a real context with target y, these are the characters whose log-probability rises most after one gradient step on that example, besides y itself. An outlined glyph shares y's radical. The table can only reshuffle by current probability, so its list is unrelated to the target's shape."));
+    ex.appendChild(el("p", { class: "caption" }, "For a real context with target y, these are the characters whose log-probability rises most after one gradient step on that example, besides y itself. An outlined glyph shares y's Kangxi radical. Many of the others share its sound component instead, such as 璜 → 墴 熿 曂 磺 撗, all built on 黄, and 萧 → 箫 肃, built on 肃. The table can only reshuffle by current probability, so its list has nothing to do with the target's shape."));
     (K.examples || []).slice(0, 6).forEach(r => {
       const wrap = el("div", { style: "display:grid; gap:4px; min-width:0" });
       const head = el("div", { class: "glyphs" }); head.appendChild(el("span", { class: "tag" }, "target"));
@@ -632,6 +634,24 @@ nav.toc a:hover { color: var(--ink); }
       tw.innerHTML = `<table><thead><tr><th>Lexicon</th><th>lexicon parameters</th><th>total</th><th>data multiplier vs table at 2^18 … 2^23</th></tr></thead><tbody>${rows}</tbody></table>`;
     } else {
       body.appendChild(el("p", { class: "pending" }, "E4 results appear here when all four Chinese arms finish training."));
+    }
+    // E11
+    if (D.e11) {
+      const plate = el("div", { class: "plate" }); body.appendChild(plate);
+      plate.appendChild(el("h3", {}, "E11 · Counts plus pixels for Chinese"));
+      const B = D.e11.bpc, T = D.e11.train_seconds;
+      const rows = [["4-gram modified Kneser–Ney counts", B.KN, `${D.e11.build_seconds} s to build`],
+        ["table transformer (T)", B.T, `${T.T} s training`], ["glyph transformer (G)", B.G, `${T.G} s training`],
+        ["counts + table", B["KN+T"], `λ = ${D.e11.choice["KN+T"].lam}`], ["counts + glyph", B["KN+G"], `λ = ${D.e11.choice["KN+G"].lam}`]];
+      if (B["KN+GT"]) rows.push(["counts + glyph + table", B["KN+GT"], `λ = ${D.e11.choice["KN+GT"].lam}`]);
+      const tw = el("div", { class: "tablewrap" }); plate.appendChild(tw);
+      tw.innerHTML = `<table><thead><tr><th>Model</th><th>all</th><th>unseen</th><th>seen 1–9</th><th>≥ 1000</th><th>cost</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1].all.toFixed(3)}</td><td>${r[1]["0"].toFixed(2)}</td><td>${r[1]["1-9"].toFixed(2)}</td><td>${r[1][">=1000"].toFixed(3)}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
+      let txt = "Test bits per character on the same 262,144 held characters; mixture weights chosen on a separate development set. Counting, built in seconds, beats the trained transformers at equal data. Pixels add the tail: counts + glyph beats counts + table on unseen and rarely seen characters.";
+      if (D.e11b && D.e11b.reached) {
+        const r = D.e11b.reached.kn_alone;
+        txt += r.passes ? ` E11b: the table transformer needs ${r.passes} passes to match the counts (${r.multiplier.toFixed(0)}× their build time).` : ` E11b: after 10 passes the table transformer still trails the counts, so the compute ratio at their quality is ${r.text}.`;
+      }
+      plate.appendChild(el("p", { class: "caption" }, txt));
     }
     // E5
     if (D.e5) {

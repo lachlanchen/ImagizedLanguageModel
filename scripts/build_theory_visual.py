@@ -63,6 +63,8 @@ def main():
         e4_data=read("e4_zh/data.json"),
         kernel=read("e4_zh/kernel_transfer.json"),
         e6=read("ptlm_v3p/summary.json"),
+        e11=read("e11_zh/summary.json"),
+        e11b=read("e11b_zh/T_long.json"),
         e6_memory=read("ptlm_v3p/memory.json"),
         images=dict(english=english, zh=zh),
     )
