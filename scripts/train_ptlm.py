@@ -21,7 +21,8 @@ sys.path.insert(0, str(ROOT))
 
 from ilm.visual_lm.ptlm import PTLM, PTLM2, PTLM2Token, PTLM3, build_batch, to_torch  # noqa: E402
 
-CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token, "v3p": PTLM3}
+from ilm.visual_lm.ptlm_v4 import PTLM4  # noqa: E402  (E7)
+CLASSES = {"v1": PTLM, "v2": PTLM2, "v3": PTLM3, "v2tok": PTLM2Token, "v3p": PTLM3, "v4": PTLM4}
 MEMORY_FILE = {"v3p": "memory_pruned.npz"}  # E6: the pruned count memory
 from ilm.visual_lm.ptlm_memory import RunMemory  # noqa: E402
 

@@ -225,3 +225,24 @@ def test_v3_and_token_twin_run_and_preserve_candidate_mass():
         assert (torch.logsumexp(out["log_b_cand"], 2).exp() <= 1 + 1e-4).all()
     tok = PTLM2Token(np.zeros((53, 32, 32)), letters, lens)
     assert not hasattr(tok, "cnn") and not hasattr(tok, "runs")
+
+
+def test_v4_gate_features_start_at_zero_and_reproduce_v3():
+    """E7: with its new gate weights at zero, v4 is exactly v3; with them set, it differs."""
+    from ilm.visual_lm.ptlm import PTLM3
+    from ilm.visual_lm.ptlm_v4 import PTLM4
+
+    vocab, mem, ex, log_spell, idf, lengths, letters, lens = _batch()
+    tb = to_torch(build_batch(ex, np.arange(4), mem, log_spell, idf, lengths))
+    cells = np.random.default_rng(0).random((53, 32, 32))
+    torch.manual_seed(0)
+    m3 = PTLM3(cells, letters, lens)
+    m4 = PTLM4(cells, letters, lens)
+    m4.load_state_dict(m3.state_dict(), strict=False)
+    with torch.no_grad():
+        assert torch.equal(m3(tb)["log_q_target"], m4(tb)["log_q_target"])
+        m4.gate_feat.weight.fill_(0.3)
+        out = m4(tb)
+    assert not torch.equal(m3(tb)["log_q_target"], out["log_q_target"])
+    mass_q = torch.logsumexp(out["log_q_cand"].masked_fill(~tb["valid"], -torch.inf), 2)
+    assert torch.allclose(mass_q, torch.logsumexp(out["log_b_cand"], 2), atol=1e-4)
