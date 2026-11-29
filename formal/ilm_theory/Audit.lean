@@ -57,3 +57,17 @@ open IlmTheory
 #print axioms induction_equivariant
 #print axioms induction_rebinds
 #print axioms table_cannot_follow_rename
+#print axioms tilt_loss_deriv
+#print axioms tilt_descent
+#print axioms tilt_descent_rest
+#print axioms replicator
+#print axioms gate_deriv
+#print axioms gate_curvature
+#print axioms gate_slope_zero
+#print axioms softmax_grad
+#print axioms logit_step
+#print axioms table_local
+#print axioms table_kernel_diag
+#print axioms identical_glyphs_same_update
+#print axioms single_example_transfer
+#print axioms ce_gap_eq_kl_gap
