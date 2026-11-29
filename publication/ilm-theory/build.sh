@@ -11,7 +11,7 @@ if [ "${SKIP_PIXELS:-0}" != "1" ]; then
   (cd "$ROOT" && python3 publication/ilm-theory/make_glyph_figures.py > /dev/null)
 fi
 cd "$HERE/figures"
-for f in fig_pipeline fig_isomers fig_superposition fig_evidence fig_page_information fig_autonomy fig_specimen fig_ptlm fig_efficiency fig_etymology; do
+for f in fig_pipeline fig_isomers fig_superposition fig_evidence fig_page_information fig_autonomy fig_specimen fig_ptlm fig_efficiency fig_etymology fig_ilmu; do
   pdflatex -interaction=nonstopmode -halt-on-error "$f.tex" > "$f.build.log"
 done
 cd "$HERE"

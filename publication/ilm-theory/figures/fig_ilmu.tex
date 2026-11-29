@@ -1,0 +1,43 @@
+\documentclass[tikz,border=6pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[node distance=0.5cm]
+  \tikzset{stage/.style={box,text width=3.5cm,minimum height=1.9cm},
+           thm/.style={font=\tiny,text=lean,align=center,text width=3.6cm},
+           num/.style={font=\scriptsize,align=center,text width=3.6cm}}
+  \node[anchor=base west,font=\small] at (-0.3,2.2) {\textbf{The architecture the results select: exact experts that need no gradient step, corrected by a small pixel reader}};
+
+  % stage 1: units
+  \node[stage,fill=binA!40] (u) at (1.75,0) {\textbf{visual units}\\one glyph, one word shape or a few signs per step};
+  \node[stage,fill=binB!50,right=of u] (kn) {\textbf{count memory $q_{\mathrm{KN}}$}\\one pass over the corpus; merges across shards and eras};
+  \node[stage,fill=binB!50,right=of kn] (ci) {\textbf{page cache $\pi$ and exact-match induction $\iota$}\\identity tests on the window's own pixels};
+  \node[stage,fill=binC!40,right=of ci] (mix) {\textbf{mixture base}\\$b=\sum_k w_k q_k$\\weights by EM on held text};
+  \node[stage,fill=good!18,right=of mix] (tilt) {\textbf{pixel correction}\\$q\propto b\,e^{r}$\\$r=\langle h,f_\theta(\mathrm{img}\,y)\rangle$};
+  \node[stage,fill=binA!40,right=of tilt] (w) {\textbf{writer}\\copy source pixels, or spell};
+  \foreach \a/\b in {u/kn,kn/ci,ci/mix,mix/tilt,tilt/w} \draw[arr] (\a) -- (\b);
+
+  \node[thm,below=0.3cm of u] {\leanname{chunk\_steps\_lower}\\\leanname{chunk\_cost}\\\leanname{injective\_no\_excess}};
+  \node[thm,below=0.3cm of kn] {\leanname{count\_merge}\\\leanname{count\_order\_free}\\\leanname{cutoff\_normalised}};
+  \node[thm,below=0.3cm of ci] {\leanname{induction\_rebinds}\\\leanname{table\_cannot\_follow\_rename}};
+  \node[thm,below=0.3cm of mix] {\leanname{mixture\_normalised}\\\leanname{mixture\_regret}\\\leanname{mixture\_loglik\_concave}};
+  \node[thm,below=0.3cm of tilt] {\leanname{tilt\_descent}\\\leanname{single\_example\_transfer}\\\leanname{shape\_information\_bound}};
+  \node[thm,below=0.3cm of w] {\leanname{two\_part\_state}\\\leanname{exact\_self\_fed\_iff}};
+
+  % brace: no gradient
+  \draw[decorate,decoration={brace,amplitude=5pt},muted] ($(kn.north west)+(0,0.25)$) -- ($(mix.north east)+(0,0.25)$)
+    node[midway,above=6pt,font=\scriptsize,text=muted] {no gradient step: 77 CPU-seconds for Chinese, 67 for cuneiform};
+  \draw[decorate,decoration={brace,amplitude=5pt},muted] ($(tilt.north west)+(0,0.25)$) -- ($(tilt.north east)+(0,0.25)$)
+    node[midway,above=6pt,font=\scriptsize,text=muted] {the only learned part};
+
+  % units row with the models' own pixels
+  \node[anchor=north west,font=\small] at (-0.3,-2.75) {\textbf{One step of reading, in three scripts (the models' own input cells) and the information it carries in context}};
+  \node[anchor=north west,inner sep=0] (zh) at (-0.3,-3.45) {\includegraphics[height=0.95cm]{units/zh.png}};
+  \node[num,anchor=north west,text width=5.2cm,align=left] at ($(zh.south west)+(0,-0.12)$) {Chinese character: \textbf{6.0 bits} per glyph\\(9.65 without context; 22,298 signs)};
+  \node[anchor=north west,inner sep=0] (en) at (6.4,-3.45) {\includegraphics[height=0.95cm]{units/en.png}};
+  \node[num,anchor=north west,text width=5.6cm,align=left] at ($(en.south west)+(0,-0.12)$) {English word shape: \textbf{7.0 bits} per word,\\\textbf{1.7 bits} per letter cell};
+  \node[anchor=north west,inner sep=0] (cu) at (13.1,-3.45) {\includegraphics[height=0.95cm]{units/cuneiform.png}};
+  \node[num,anchor=north west,text width=5.6cm,align=left] at ($(cu.south west)+(0,-0.12)$) {Sumerian cuneiform sign: \textbf{4.0 bits}\\(7.25 without context; 591 signs in use)};
+  \node[box,anchor=north west,text width=5.4cm,fill=binC!25,font=\scriptsize,align=left] at (19.2,-3.35) {A reader whose step carries at most $C$ bits needs at least $H/C$ steps
+    for a text of $H$ bits, with equality when every step is full. Reading $k$ symbols per step cuts a cost $an+bn^2$ by a factor between $k$ and $k^2$.};
+\end{tikzpicture}
+\end{document}
