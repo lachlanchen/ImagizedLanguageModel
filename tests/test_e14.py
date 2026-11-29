@@ -53,3 +53,28 @@ def test_em_weights_are_a_distribution_and_do_not_lose_to_a_component():
     fitted = -np.log(A @ w).mean()
     for i in range(3):
         assert fitted <= -np.log(A[:, i]).mean() + 1e-9  # no worse than any single component
+
+
+def test_dense_count_base_reproduces_e14_target_probabilities():
+    """E15: the dense base over the whole event space is a distribution at every
+    position and agrees with E14's target probabilities."""
+    from ilm.visual_lm.ptlm_memory import RunMemory
+    from ilm.visual_lm.zh_hybrid import CountBase, dense_kn
+
+    rng = np.random.default_rng(2)
+    n_omega = 40
+    train = rng.zipf(1.4, size=30000).clip(1, n_omega - 1).astype(np.int64)
+    mem = RunMemory.build([train + 2], n_omega + 2).modified_kn(prune_orders=())
+    stream = rng.zipf(1.4, size=e14.CTX * 6 + 1).clip(1, n_omega - 1).astype(np.int64)
+    feat = e14.features(mem, stream)
+    par = e14.fit(feat, n_omega)
+    W = e14.windows(stream)
+    B = CountBase(mem, n_omega, par).dense(W)
+    assert np.allclose(B.sum(1), 1.0, atol=1e-4)
+    at_target = B[np.arange(len(B)), W[:, 1:].reshape(-1)]
+    assert np.allclose(-np.log2(at_target), e14.apply(feat, par, n_omega), atol=1e-3)
+    # the dense Kneser-Ney part alone equals the memory's own probabilities
+    ctx = np.stack([W[:, 0], W[:, 1], W[:, 2]], 1) + 2
+    P = dense_kn(mem, ctx, n_omega)
+    for y in range(n_omega):
+        assert np.allclose(P[:, y], mem.prob(ctx, np.full(len(ctx), y + 2)), atol=1e-6)

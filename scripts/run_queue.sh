@@ -14,6 +14,10 @@ note() { echo "$(date -u +%H:%M:%S) $*" >> "$LOG"; }
 # stage <result file> <log file> <command...>
 stage() {
   local result="$1" log="$2"; shift 2
+  # a copy of this command that is already running (started before a restart of
+  # this script) is waited for, never duplicated
+  local pattern; pattern="$(echo "$*" | sed 's/^python3 -W ignore //')"
+  while pgrep -f -- "${pattern}\$" > /dev/null; do sleep 30; done
   if [ -e "$result" ]; then note "skip  $result"; return 0; fi
   note "start $result"
   if "$@" > "$log" 2>&1; then note "done  $result"; else note "FAIL  $result (see $log)"; fi
@@ -27,6 +31,8 @@ lane_a() {  # Chinese and cuneiform
   wait_legacy "data/zh_glyph/run_rest.sh"
   stage references/evidence/e4_zh/GT.json data/zh_glyph/train_GT.log python3 -W ignore scripts/train_zh_glyph.py GT
   stage references/evidence/e4_zh/E.json data/zh_glyph/train_E.log python3 -W ignore scripts/train_zh_glyph.py E
+  stage references/evidence/e15_zh/KT.json data/zh_glyph/train_KT.log python3 -W ignore scripts/train_zh_hybrid.py KT
+  stage references/evidence/e15_zh/KG.json data/zh_glyph/train_KG.log python3 -W ignore scripts/train_zh_hybrid.py KG
   stage references/evidence/e12_zh/multiform.json data/zh_glyph/train_GM.log python3 -W ignore scripts/train_zh_multiform.py
   stage references/evidence/e12_zh/chunk.json data/zh_glyph/train_C2.log python3 -W ignore scripts/train_zh_chunk.py
   stage references/evidence/e13_cuneiform/T.json data/cuneiform/train_T.log python3 -W ignore scripts/train_cuneiform.py T
