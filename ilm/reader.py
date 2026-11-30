@@ -288,8 +288,8 @@ class Reader:
         if self._eye is None:
             from ilm.eye import Eye
 
-            eye = Eye()
-            self._eye = (eye, eye.describe(self.cells()))
+            eye = Eye(pose_weight=1.0)  # the design E40 confirmed: shape in ink coordinates, and where the ink sits
+            self._eye = (eye, eye.look(self.cells()))
         return self._eye
 
     def read_page(self, path, cols=None, layer="eye", beta=4.0, context=True):
@@ -317,7 +317,7 @@ class Reader:
                 from ilm.eye import nearest
 
                 eye, known = self.eye()
-                cand, sim = nearest(eye.describe(seen), known)
+                cand, sim = nearest(eye.look(seen), known, match=eye.match)
             else:
                 if not isinstance(layer, FormLayer):
                     layer = FormLayer(layer, self.cells())
