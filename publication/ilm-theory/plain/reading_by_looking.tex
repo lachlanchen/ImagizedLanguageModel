@@ -5,6 +5,7 @@
 \usepackage[a4paper,margin=24mm]{geometry}
 \usepackage{graphicx,xcolor,parskip,microtype,enumitem,booktabs,pgfplots,tcolorbox,hyperref}
 \pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,arrows.meta}
 \definecolor{ink}{HTML}{14213D}\definecolor{blue}{HTML}{08306B}\definecolor{soft}{HTML}{EEF3FA}\definecolor{warm}{HTML}{C9541A}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
 \input{../nature/numbers.tex}
@@ -22,6 +23,26 @@
 \begin{key}
 \textbf{The idea in four sentences.} Computer programs that handle language are usually given text as a list of numbers, one number per character. This model is given a picture of the page and has to read it, as a person does. To read, it uses an \emph{eye} that has nothing to learn, and to understand what it reads it uses four kinds of memory that are built by counting, not by the long trial-and-error training that today's language models need. On the task we measured, it reaches a better score in about a minute on an ordinary processor than a small neural network reaches in two and a half hours.
 \end{key}
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm, every node/.style={font=\small, align=center},
+  box/.style={draw=blue!60!black, rounded corners=2mm, fill=soft, inner sep=2.2mm, text width=27mm, minimum height=15mm},
+  arr/.style={-{Latex[length=2.2mm]}, thick, blue!60!black}]
+\node[box] (page) {\textbf{A page}\\as a picture};
+\node[box, right=of page] (eye) {\textbf{The eye}\\nothing trained;\\offers 16 guesses per character};
+\node[box, right=of eye] (sense) {\textbf{Sense}\\which guess fits what has been read?};
+\node[box, right=of sense] (text) {\textbf{The text}\\read from any typeface, a hand, an old script};
+\node[box, below=9mm of text, text width=27mm] (next) {\textbf{What comes next}\\the model's bets};
+\node[box, left=of next, text width=91mm, minimum height=15mm] (mem) {\textbf{Four memories built by counting}\\what follows three characters \,\textbullet\, what this page has said \,\textbullet\, where these words were seen before \,\textbullet\, what the page is about};
+\draw[arr] (page) -- (eye);
+\draw[arr] (eye) -- (sense);
+\draw[arr] (sense) -- (text);
+\draw[arr] (text) -- (next);
+\draw[arr] (mem) -- (next);
+\draw[arr] (mem.north) ++(28mm,0) -- ++(0,4mm) -| (sense.south);
+\end{tikzpicture}
+\end{center}
+{\small\textbf{The whole model on one line.} A picture of a page goes in. The eye proposes characters, sense chooses among them, and the same memories that supply the sense also say what is likely to come next. No part is trained by trial and error.}
 
 \head{1. Why give a language model pictures?}
 People read with their eyes. A written character is a shape, and the shape carries things that a bare number does not: which characters are related, how one was written three thousand years ago, whether a page is printed or written by hand. A model that reads shapes can, in principle, read any of these. A model that is handed numbers cannot even be shown them.
