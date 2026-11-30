@@ -457,6 +457,27 @@ def main():
         num("FreshBetter", sum(v["readers"]["eye"]["tokens_recognised"] > v["readers"]["e39_eye"]["tokens_recognised"] for v in Fa), "{:d}")
         num("FreshWorst", 100 * min(v["readers"]["eye_with_context"]["tokens_recognised"] for v in Fa), "{:.0f}")
         num("FreshNinety", sum(v["readers"]["eye_with_context"]["tokens_recognised"] >= 0.9 for v in Fa), "{:d}")
+    e42 = load("e42_eye_consistency/result.json")
+    if e42:
+        S = e42["summary"]
+        num("PoolMedianBefore", 100 * S["median_tokens"]["e40"], "{:.1f}")
+        num("PoolMedian", 100 * S["median_tokens"]["pooled"], "{:.1f}")
+        num("PoolBetter", S["faces_read_better"], "{:d}")
+        num("PoolWorse", S["faces_read_worse_by_more_than_a_point"], "{:d}")
+        num("PoolWithin", S["faces_within_0p20_bits"], "{:d}")
+        num("PoolNinetySeven", S["faces_at_97_or_more"], "{:d}")
+        best = max(e42["faces"].values(), key=lambda v: v["pooled"]["tokens_recognised"])
+        num("PoolBest", 100 * best["pooled"]["tokens_recognised"], "{:.1f}")
+    e44 = load("e44_eye_selfcheck2/result.json")
+    if e44:
+        S = e44["summary"]
+        num("CheckFaces", S["faces"], "{:d}")
+        num("CheckMedianBefore", 100 * S["median_tokens"]["first"], "{:.1f}")
+        num("CheckMedian", 100 * S["median_tokens"]["checked"], "{:.1f}")
+        num("CheckWorse", S["checked_worse_than_first_by_more_than_a_point"], "{:d}")
+        num("CheckBetter", S["checked_better_than_first"], "{:d}")
+        num("CheckWithin", S["faces_within_0p20_bits"]["checked"], "{:d}")
+        num("CheckDecision", "yes" if e44["decisions"]["gets_used_to_a_typeface_safely"] else "no")
     if e33:
         for name, tag in tags:
             R = e33["forms"].get(name)

@@ -57,6 +57,12 @@ Some shapes cannot be told apart by looking. The letter \texttt{o} and the Greek
 
 People do not notice the problem, because they read for sense. So does the model. For every cell the eye offers its sixteen best guesses, and the model picks the guess that fits both the shape and what it has read so far.
 
+\ifdefined\nPoolMedian
+People do one more thing: they get used to a typeface. If an odd-looking mark turns up fifty times on a page, it is the same character every time, and fifty places to see what would make sense there. The model does this too. After a first reading it gathers, for every shape on the page, the evidence from all the places where that shape occurs, decides once what the shape is, and reads the page again. On \nFreshFaces{} typefaces it had never seen, this raised the typical share of characters read from \nPoolMedianBefore\% to \nPoolMedian\%, and for the easiest typefaces to \nPoolBest\%.
+
+Getting the arithmetic of this right took two attempts, and the first one is instructive. If one simply adds up how likely each candidate is at each place, a very common character wins every time, only because it is common. The right thing to add up is how much \emph{more} likely the candidate is at that place than it is in general. We proved which is right, and the wrong version made the model worse while the right one made it better. The method still backfires when the first reading is mostly wrong: then the evidence it gathers is mostly wrong too.
+\fi
+
 \ifdefined\nEyeHandExamplesImages
 \head{4. Learning a hand, or a script three thousand years old, from examples}
 Someone who reads print cannot read a doctor's handwriting at once, and nobody can read oracle-bone script without having learned it. These are not new typefaces; they are new shapes, and they have to be learned. The question is how much effort the learning takes.
@@ -152,11 +158,12 @@ An old script is not a different typeface. It is a different set of shapes, and 
 \end{itemize}
 
 \head{9. What is proved, in plain words}
-The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 185 such results. Among them:
+The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 187 such results. Among them:
 \begin{itemize}[leftmargin=1.4em]
 \item Measuring position in ink ignores every stretching of the page. Stroke direction ignores how heavy the ink is.
 \item An eye with these properties needs \emph{one} example of each character. A reader that only memorises pictures needs one example for every character in every variation: the saving is the number of variations.
 \item If two characters share a shape, no reader can be exact from shape alone; shape and context together are never worse than either.
+\item When a shape occurs many times on a page, the evidence from each place is how much more likely a character is there than in general. Adding up plain likelihoods instead counts each character's commonness over and over.
 \item Counts can be added up in any order and split across machines with exactly the same result.
 \item Tilting a prediction towards what the page is about, in the way the model does, is the best possible way to combine what each character of the page suggests.
 \item How much more text a better score costs follows a simple law, and an advantage that lasts has to come from that law's exponent, not from a head start.
