@@ -1073,6 +1073,14 @@
    "audited": true
   },
   {
+   "id": "lower_floor_wins",
+   "module": "Efficiency",
+   "kind": "theorem",
+   "doc": "A lower floor beats any exponent: for a quality strictly between the two floors, the learner with the lower floor reaches it with a finite amount of data, and the other stays above it however much data it is given.",
+   "statement": "theorem lower_floor_wins {h₁ h₂ A₁ A₂ γ₁ γ₂ Q : ℝ} (hA₁ : 0 ≤ A₁) (hA₂ : 0 < A₂) (hγ₂ : 0 < γ₂) (hQ₂ : h₂ < Q) (hQ₁ : Q < h₁) : (∀ n, 0 ≤ n → Q < curve h₁ A₁ γ₁ n) ∧ ∃ m, 0 < m ∧ curve h₂ A₂ γ₂ m = Q",
+   "audited": true
+  },
+  {
    "id": "ends_least_similar",
    "module": "Chronology",
    "kind": "theorem",
@@ -1607,6 +1615,14 @@
    "target": "data_for_quality"
   },
   {
+   "source": "curve_above_floor",
+   "target": "lower_floor_wins"
+  },
+  {
+   "source": "data_for_quality",
+   "target": "lower_floor_wins"
+  },
+  {
    "source": "order_recovered",
    "target": "later_iff_less_similar"
   },
@@ -1623,7 +1639,7 @@
    "target": "softmax_weight_lower"
   }
  ],
- "audited": 116,
+ "audited": 117,
  "sorry_free": true,
  "modules": [
   "Information",

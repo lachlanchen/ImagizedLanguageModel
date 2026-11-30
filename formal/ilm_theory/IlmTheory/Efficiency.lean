@@ -79,4 +79,15 @@ theorem curve_above_floor {h A γ n : ℝ} (hA : 0 ≤ A) (hn : 0 ≤ n) : h ≤
   have : 0 ≤ n ^ (-γ) := Real.rpow_nonneg hn _
   nlinarith
 
+/-- A lower floor beats any exponent: for a quality strictly between the two floors,
+the learner with the lower floor reaches it with a finite amount of data, and the
+other stays above it however much data it is given. -/
+theorem lower_floor_wins {h₁ h₂ A₁ A₂ γ₁ γ₂ Q : ℝ} (hA₁ : 0 ≤ A₁) (hA₂ : 0 < A₂) (hγ₂ : 0 < γ₂)
+    (hQ₂ : h₂ < Q) (hQ₁ : Q < h₁) :
+    (∀ n, 0 ≤ n → Q < curve h₁ A₁ γ₁ n) ∧ ∃ m, 0 < m ∧ curve h₂ A₂ γ₂ m = Q := by
+  refine ⟨fun n hn => lt_of_lt_of_le hQ₁ (curve_above_floor hA₁ hn), ⟨(A₂ / (Q - h₂)) ^ (1 / γ₂), ?_, ?_⟩⟩
+  · exact Real.rpow_pos_of_pos (div_pos hA₂ (sub_pos.mpr hQ₂)) _
+  · rw [data_for_quality hA₂ hγ₂ (sub_pos.mpr hQ₂)]
+    ring
+
 end IlmTheory

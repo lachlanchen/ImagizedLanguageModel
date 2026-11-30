@@ -121,3 +121,4 @@ open IlmTheory
 #print axioms readout_exact
 #print axioms softmax_margin
 #print axioms softmax_weight_lower
+#print axioms lower_floor_wins
