@@ -38,12 +38,13 @@ def main():
              ("seal script,\nabout 200 BC", tc[te == 2], tl[te == 2].astype(np.int64), tr[te == 2])]
     protos, labels = [eye.describe(canonical)], [np.arange(len(omega))]
     for _, cells, lab, role in kinds:  # one stored mean per sign per kind of writing, from the training images
-        m = role == e33.TRAIN
-        feats, l = eye.describe(cells[m]).numpy(), lab[m]
-        order = np.argsort(l, kind="stable")
-        cut = np.flatnonzero(np.r_[True, l[order][1:] != l[order][:-1]])
-        protos.append(F.normalize(torch.from_numpy(np.add.reduceat(feats[order], cut, axis=0)), dim=-1))
-        labels.append(l[order][cut])
+        idx = np.flatnonzero(role == e33.TRAIN)
+        signs, slot = np.unique(lab[idx], return_inverse=True)
+        sums = torch.zeros(len(signs), 512)
+        for a in range(0, len(idx), 8192):  # a few thousand images at a time: little memory
+            sums.index_add_(0, torch.from_numpy(slot[a : a + 8192]), eye.describe(cells[idx[a : a + 8192]]))
+        protos.append(F.normalize(sums, dim=-1))
+        labels.append(signs)
     memory, memory_label = torch.cat(protos), np.concatenate(labels)
     tile = 32 * S
     big, small = ImageFont.truetype(FONT, 44, index=2), ImageFont.truetype(FONT, 17, index=2)

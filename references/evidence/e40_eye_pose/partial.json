@@ -1474,5 +1474,347 @@
    "seconds": 33
   }
  },
- "e39_forms": {}
+ "e39_forms": {
+  "Noto Serif Regular": {
+   "kind": "held-out print",
+   "test_images": 21749,
+   "share_of_test_tokens_in_form": 0.959381103515625,
+   "readers": {
+    "eye": {
+     "images_recognised": 0.940870844636535,
+     "tokens_recognised": 0.9001852912173554,
+     "bits": 6.543137555467862,
+     "minus_canonical": {
+      "mean": 0.6830691640908497,
+      "lo": 0.6137268374539795,
+      "hi": 0.7543289952322104,
+      "n": 262144
+     }
+    },
+    "eye_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.9806481481481482,
+     "bits": 6.0617395779694885,
+     "minus_canonical": {
+      "mean": 0.0981192831516739,
+      "lo": 0.09811928315167422,
+      "hi": 0.09811928315167422,
+      "n": 32768
+     }
+    }
+   }
+  },
+  "ZCOOL QingKe HuangYou": {
+   "kind": "held-out display",
+   "test_images": 9351,
+   "share_of_test_tokens_in_form": 0.9396705627441406,
+   "readers": {
+    "eye": {
+     "images_recognised": 0.41984814458346703,
+     "tokens_recognised": 0.4073332819115898,
+     "bits": 8.898537623763948,
+     "minus_canonical": {
+      "mean": 3.0384692323869356,
+      "lo": 2.7311872712158074,
+      "hi": 3.3064056719127564,
+      "n": 262144
+     }
+    },
+    "eye_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.5322796845288195,
+     "bits": 8.829101920345954,
+     "minus_canonical": {
+      "mean": 2.865481625528138,
+      "lo": 2.865481625528149,
+      "hi": 2.865481625528149,
+      "n": 32768
+     }
+    }
+   }
+  },
+  "Zhi Mang Xing": {
+   "kind": "held-out cursive",
+   "test_images": 6938,
+   "share_of_test_tokens_in_form": 0.8198432922363281,
+   "readers": {
+    "eye": {
+     "images_recognised": 0.05606803113289132,
+     "tokens_recognised": 0.09332439965195867,
+     "bits": 9.705549776422492,
+     "minus_canonical": {
+      "mean": 3.8454813850454785,
+      "lo": 3.36694068788735,
+      "hi": 4.254338258068643,
+      "n": 262144
+     }
+    },
+    "eye_with_context": {
+     "beta": 1.0,
+     "tokens_recognised": 0.14884862963700313,
+     "bits": 10.654808888612772,
+     "minus_canonical": {
+      "mean": 4.691188593794956,
+      "lo": 4.691188593794949,
+      "hi": 4.691188593794949,
+      "n": 32768
+     }
+    }
+   }
+  },
+  "Liu Jian Mao Cao": {
+   "kind": "held-out cursive",
+   "test_images": 6938,
+   "share_of_test_tokens_in_form": 0.8198432922363281,
+   "readers": {
+    "eye": {
+     "images_recognised": 0.014845776880945518,
+     "tokens_recognised": 0.037298119739248174,
+     "bits": 9.937779644228165,
+     "minus_canonical": {
+      "mean": 4.077711252851152,
+      "lo": 3.5946866220848137,
+      "hi": 4.481532275747625,
+      "n": 262144
+     }
+    },
+    "eye_with_context": {
+     "beta": 2.0,
+     "tokens_recognised": 0.07694604817837945,
+     "bits": 10.963496127912425,
+     "minus_canonical": {
+      "mean": 4.99987583309461,
+      "lo": 4.999875833094546,
+      "hi": 4.999875833094546,
+      "n": 32768
+     }
+    }
+   }
+  },
+  "handwriting": {
+   "kind": "handwriting",
+   "test_images": 39608,
+   "share_of_test_tokens_in_form": 0.6538429260253906,
+   "readers": {
+    "eye": {
+     "images_recognised": 0.15981619874772773,
+     "tokens_recognised": 0.17858705608485365,
+     "bits": 8.615169275998817,
+     "minus_canonical": {
+      "mean": 2.7551008846218026,
+      "lo": 2.473474647422299,
+      "hi": 2.9790116758234158,
+      "n": 262144
+     }
+    },
+    "eye_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.40395787944807554,
+     "bits": 8.556533798659467,
+     "minus_canonical": {
+      "mean": 2.592913503841652,
+      "lo": 2.5929135038416478,
+      "hi": 2.5929135038416478,
+      "n": 32768
+     }
+    },
+    "eye_examples": {
+     "images_recognised": 0.808119571803676,
+     "tokens_recognised": 0.8132858034667242,
+     "bits": 6.683058185519992,
+     "minus_canonical": {
+      "mean": 0.8229897941429798,
+      "lo": 0.7360026721193017,
+      "hi": 0.8864574747463918,
+      "n": 262144
+     }
+    },
+    "eye_examples_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.8944262890341321,
+     "bits": 6.490747306213991,
+     "minus_canonical": {
+      "mean": 0.5271270113961763,
+      "lo": 0.5271270113961748,
+      "hi": 0.5271270113961748,
+      "n": 32768
+     }
+    }
+   }
+  },
+  "oracle bone": {
+   "kind": "historic",
+   "test_images": 14266,
+   "share_of_test_tokens_in_form": 0.3488502502441406,
+   "readers": {
+    "eye_examples": {
+     "images_recognised": 0.5883218842001963,
+     "tokens_recognised": 0.6097606316088748,
+     "bits": 6.714377428259573,
+     "minus_canonical": {
+      "mean": 0.854309036882561,
+      "lo": 0.7303946103106636,
+      "hi": 0.971535520847683,
+      "n": 262144
+     }
+    },
+    "eye_examples_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.7498761763249133,
+     "bits": 6.733278203943584,
+     "minus_canonical": {
+      "mean": 0.7696579091257691,
+      "lo": 0.7696579091257726,
+      "hi": 0.7696579091257726,
+      "n": 32768
+     }
+    }
+   }
+  },
+  "bronze": {
+   "kind": "historic",
+   "test_images": 8770,
+   "share_of_test_tokens_in_form": 0.4684638977050781,
+   "readers": {
+    "eye_examples": {
+     "images_recognised": 0.5379703534777651,
+     "tokens_recognised": 0.5572574406579537,
+     "bits": 7.078160539885906,
+     "minus_canonical": {
+      "mean": 1.2180921485088927,
+      "lo": 1.062722124473273,
+      "hi": 1.3613421084668602,
+      "n": 262144
+     }
+    },
+    "eye_examples_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.7117991727941176,
+     "bits": 7.0562628856529095,
+     "minus_canonical": {
+      "mean": 1.0926425908350947,
+      "lo": 1.0926425908350945,
+      "hi": 1.0926425908350945,
+      "n": 32768
+     }
+    }
+   }
+  },
+  "seal": {
+   "kind": "historic",
+   "test_images": 3440,
+   "share_of_test_tokens_in_form": 0.679962158203125,
+   "readers": {
+    "eye_examples": {
+     "images_recognised": 0.4938953488372093,
+     "tokens_recognised": 0.5695828284188322,
+     "bits": 7.292885609222009,
+     "minus_canonical": {
+      "mean": 1.4328172178449965,
+      "lo": 1.2187209696875299,
+      "hi": 1.6108098632408103,
+      "n": 262144
+     }
+    },
+    "eye_examples_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.6600861032463251,
+     "bits": 7.2320035861872025,
+     "minus_canonical": {
+      "mean": 1.2683832913693873,
+      "lo": 1.268383291369402,
+      "hi": 1.268383291369402,
+      "n": 32768
+     }
+    }
+   }
+  },
+  "Spring and Autumn": {
+   "kind": "historic",
+   "test_images": 1782,
+   "share_of_test_tokens_in_form": 0.353912353515625,
+   "readers": {
+    "eye_examples": {
+     "images_recognised": 0.2850729517396184,
+     "tokens_recognised": 0.3279511942743813,
+     "bits": 7.242987396498356,
+     "minus_canonical": {
+      "mean": 1.3829190051213438,
+      "lo": 1.1624803391917913,
+      "hi": 1.6062118469111588,
+      "n": 262144
+     }
+    },
+    "eye_examples_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.40198423867154515,
+     "bits": 7.781414828341836,
+     "minus_canonical": {
+      "mean": 1.8177945335240209,
+      "lo": 1.8177945335240286,
+      "hi": 1.8177945335240286,
+      "n": 32768
+     }
+    }
+   }
+  },
+  "Warring States": {
+   "kind": "historic",
+   "test_images": 14873,
+   "share_of_test_tokens_in_form": 0.5580596923828125,
+   "readers": {
+    "eye_examples": {
+     "images_recognised": 0.46661736031735357,
+     "tokens_recognised": 0.4476594755694091,
+     "bits": 7.71001010700041,
+     "minus_canonical": {
+      "mean": 1.8499417156233973,
+      "lo": 1.6201680953920397,
+      "hi": 2.0407089095964674,
+      "n": 262144
+     }
+    },
+    "eye_examples_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.5660489251297257,
+     "bits": 7.861757125751634,
+     "minus_canonical": {
+      "mean": 1.8981368309338187,
+      "lo": 1.898136830933821,
+      "hi": 1.898136830933821,
+      "n": 32768
+     }
+    }
+   }
+  },
+  "clerical": {
+   "kind": "historic",
+   "test_images": 549,
+   "share_of_test_tokens_in_form": 0.20370101928710938,
+   "readers": {
+    "eye_examples": {
+     "images_recognised": 0.29690346083788705,
+     "tokens_recognised": 0.3610179965916965,
+     "bits": 6.536144518195887,
+     "minus_canonical": {
+      "mean": 0.6760761268188754,
+      "lo": 0.564956043241447,
+      "hi": 0.772882039645892,
+      "n": 262144
+     }
+    },
+    "eye_examples_with_context": {
+     "beta": 0.25,
+     "tokens_recognised": 0.6009887005649718,
+     "bits": 6.497567253289404,
+     "minus_canonical": {
+      "mean": 0.5339469584715881,
+      "lo": 0.5339469584715856,
+      "hi": 0.5339469584715856,
+      "n": 32768
+     }
+    }
+   }
+  }
+ }
 }
