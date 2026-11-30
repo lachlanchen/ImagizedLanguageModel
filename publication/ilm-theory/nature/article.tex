@@ -146,6 +146,41 @@ What the tests do establish is that form is not a decoration on language. It car
 \textbf{Proofs.} Lean~4.12 with Mathlib; the axiom audit is committed with the proofs.
 \par}
 
+
+\begin{table*}[t]
+\centering
+\sffamily\fontsize{7.2}{8.8}\selectfont
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Test} & \textbf{Question registered before the test} & \textbf{Outcome} \\
+\midrule
+E3 & Does a transformer given 16 times the count reader's training budget match it on English? & No: 17.1\% of next words against 22.3\% \\
+E5 & Is the pixel advantage in English on inflected forms? & No: $-$0.001 nats ($-$0.060 to 0.049); the gain is on words seen 10 to 999 times \\
+E6 & Can the count memory be pruned at matched quality? & Yes: 7.3 times smaller; loss $-$0.0002 nats ($-$0.0039 to $+$0.0035) \\
+E7 & Does a copy gate that sees page statistics help? & No: no score moved beyond its interval \\
+E4 & Does a pixel lexicon beat a table for Chinese? & No overall ($+$1.32 bits); yes on unseen characters ($-$19.8 bits) \\
+E11 & Does a pixel model add more to counts than a table model does? & No overall ($+$0.062 bits; 0.044 to 0.083); yes on unseen characters ($-$6.7 bits) \\
+E12a & Does the pixel reader survive a change of typeface? & No: $+$4.8 bits in a serif face \\
+E12b & Does training on text discover radicals? & No: nearest-neighbour radical accuracy is 77\% for raw pixels, 75\% untrained, 66\% trained \\
+E12e & Is nearest-shape recognition enough for a two-part reader? & No: $+$1.41 bits against a bar of 0.5 \\
+E14 & Do a page cache and exact-match copying pay at the level of the sign? & Yes: $-$0.218 bits in Chinese, $-$0.090 in cuneiform \\
+E14d & Does longest-match copying add more? & No: $-$0.000 bits; not adopted \\
+E17 & Is the change of form learnable for unseen characters? & Yes: 25.6 times raw pixels for seal, 5.6 for clerical \\
+E17 & Does the modern memory read a seal page within 1 bit? & No: $+$3.45 bits \\
+E18 & Can word boundaries be found from counts of letters alone? & Yes: boundary F1 0.78 against 0.39 for the best baseline \\
+\ifhaveread
+E19 & Does context read what shape alone cannot, on both pages? & \nReadDecisionContext: seal \nReadSealBoth\% against \nReadSealShape\% and \nReadSealContext\%; clerical \nReadClericalBoth\% against \nReadClericalShape\% and \nReadClericalContext\% \\
+E19 & Is the seal page then read within 1 bit? & \nReadDecisionSeal: $+$\nReadSealAbove{} bits \\
+\fi
+E20 & Does the phonetic part of a character carry its sound? & Yes: \nSoundMandarinBits{} bits of the Mandarin syllable \\
+E20 & Is the hint sharper for older stages of the language? & No: the share of uncertainty removed is \nSoundOldMinusMandarin{} points lower for Old Chinese than for Mandarin \\
+E21 & Can the order of seven stages be recovered from shape? & Partly: exact for the six historical stages; rank \nChronoSevenRank{} of \nChronoSevenOrders{} with print added \\
+E22 & Does a power law fixed in advance predict larger count memories? & Within 0.06 bits at three sizes; the fourth exceeded the memory ceiling \\
+\bottomrule
+\end{tabularx}
+\caption*{\textbf{Extended Data Table 1 $|$ Registered tests and their outcomes.} Every test was written down with its decision rule before its code. Intervals are 95\%. Protocols and frozen results are in the repository under \texttt{references/}.}
+\end{table*}
+
 \head{Data and code availability}
 {\small Code, protocols, frozen results, proofs, trained weights and the open part of the dataset are in the project repository, \repo{datasets/ilm_etym}{datasets/ilm\_etym}, \repo{references}{references} and \repo{formal/ilm_theory}{formal/ilm\_theory}. The numbers and figures of this article are generated from the frozen result files by \repo{publication/ilm-theory/nature/make_figures.py}{make\_figures.py}.\par}
 

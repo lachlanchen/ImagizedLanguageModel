@@ -120,11 +120,11 @@ def main():
 \addlegendentry{count memory, new sizes}
 \addplot[%(grey)s, dashed, thick] coordinates {%(law)s};
 \addlegendentry{power law fixed in advance}
-\nextgroupplot[width=62mm, title={b}, xmode=log, xlabel={training CPU-seconds}, ylabel={bits per character}, ymin=5, ymax=8.2, xmin=0.15, xmax=120000,
-  legend pos=south west]
+\nextgroupplot[width=62mm, title={b}, xmode=log, xlabel={training CPU-seconds}, ylabel={bits per character}, ymin=5, ymax=8.7, xmin=0.15, xmax=120000,
+  legend style={at={(0.52,0.99)}, anchor=north, font=\sffamily\tiny, draw=none, fill=none}]
 \addplot[%(blue)s, mark=*, mark size=1.4pt, thick] coordinates {%(count_cpu)s};
 \addlegendentry{count memory}
-\addplot[%(blue)s, only marks, mark=o, mark size=1.9pt, thick] coordinates {%(ext_cpu)s};
+\addplot[%(blue)s, only marks, mark=o, mark size=1.9pt, thick, forget plot] coordinates {%(ext_cpu)s};
 \addplot[%(green)s, only marks, mark=diamond*, mark size=2.4pt] coordinates {(%(sys_cpu)s,%(sys_bits)s)};
 \addlegendentry{count system}
 \addplot[%(orange)s, mark=square*, mark size=1.4pt, thick] coordinates {%(t_cpu)s};
