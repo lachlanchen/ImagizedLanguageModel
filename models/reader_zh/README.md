@@ -52,7 +52,7 @@ python3 -m ilm.reader build --stream data/zh_glyph/train_extended.npy --omega da
 
 Raw output, temperature 0.7, seed 1, after 40 held-out characters ending "…朝核六方會談第一輪在北京舉行（27日":
 
-> ，劉撰写的《共產黨宣言》中概述了这一輪在北京舉行。　五四運動的的《共产党中央委员会总书记。他在1949年8月8日——中国重要的生物学家，包括让·迪厄多内容包括：　删除了诸多内容。　2011年
+> ，政府改組為國民政府行政院，1990年代起，中國大陸地區的東正教會：聖十字架。　在陆地上，通过了中央委员会。　1980年代以來，原子的共同體　1993年：克里斯托弗·哥伦比亚大学校长（1997年
 
 The phrases are well formed and the passage has no thread. Counts of four characters, a page cache and copied phrases predict well and write locally; they do not plan.
 
