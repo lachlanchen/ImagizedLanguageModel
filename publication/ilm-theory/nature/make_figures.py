@@ -196,7 +196,9 @@ def main():
     num("EraSealBitsAbove", e17["reading"]["seal"]["learned"]["minus_modern"]["mean"], "{:.2f}")
     S = np.array(e21["measures"]["blurred_pixels"]["similarity"])
     cells = "\n".join(f"{j} {6 - i} {(S[i, j] if i != j else 0.59):.3f}" + ("\n" if j == 6 else "") for i in range(7) for j in range(7))
-    labels = "\n".join(r"\node[font=\sffamily\tiny, text=%s] at (axis cs:%d,%d) {%.2f};" % ("white" if S[i, j] > 0.74 else "black", j, 6 - i, S[i, j])
+    shade = lambda v: int(round(8 + 88 * min(1.0, max(0.0, (v - 0.59) / (0.77 - 0.59)))))  # noqa: E731
+    labels = "\n".join(r"\fill[ilmblue!%d!white] (axis cs:%.1f,%.1f) rectangle (axis cs:%.1f,%.1f);" % (shade(S[i, j]), j - 0.48, 6 - i - 0.48, j + 0.48, 6 - i + 0.48)
+                       + "\n" + r"\node[font=\sffamily\tiny, text=%s] at (axis cs:%d,%d) {%.2f};" % ("white" if shade(S[i, j]) > 55 else "black", j, 6 - i, S[i, j])
                        for i in range(7) for j in range(7) if i != j)
     six, seven = e21["measures"]["blurred_pixels"]["six_historical_stages"], e21["measures"]["blurred_pixels"]["seven_stages"]
     num("ChronoChars", e21["characters"], "{:d}")
@@ -244,10 +246,9 @@ def main():
 \addplot[fill=%(green)s!20, draw=%(green)s] coordinates {%(top10)s};
 \addlegendentry{learned, top 10}
 \nextgroupplot[width=58mm, height=58mm, title={b}, view={0}{90}, colormap={ilm}{rgb255=(247,251,255) rgb255=(107,174,214) rgb255=(8,48,107)}, point meta min=0.59,
-  point meta max=0.78, xtick={0,...,6}, ytick={0,...,6}, xticklabels={O,B,SA,WS,S,C,M}, yticklabels={M,C,S,WS,SA,B,O}, enlargelimits=false,
+  point meta max=0.78, xtick={0,...,6}, ytick={0,...,6}, xticklabels={O,B,SA,WS,S,C,M}, yticklabels={M,C,S,WS,SA,B,O}, enlargelimits=false, xmin=-0.5, xmax=6.5, ymin=-0.5, ymax=6.5,
   axis on top, xlabel={O oracle, B bronze, SA, WS, S seal, C clerical, M modern}, xlabel style={font=\sffamily\tiny}]
-\addplot[matrix plot*, mesh/cols=7, point meta=explicit] table[meta index=2] {
-%(cells)s};
+\addplot[draw=none, forget plot] coordinates {(0,0) (6,6)};
 %(labels)s
 \nextgroupplot[width=50mm, title={c}, axis lines=left, ybar=0.6pt, bar width=6pt, ymin=0, ymax=%(readmax)s, ylabel={re-rendered characters read (\%%)}, xtick={0,1},
   xticklabels={seal page,clerical page}, enlarge x limits=0.5, legend style={at={(0.02,1.0)}, anchor=north west, font=\sffamily\tiny, draw=none, fill=none}]
