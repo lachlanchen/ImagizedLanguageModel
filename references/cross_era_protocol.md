@@ -25,7 +25,7 @@ E12e showed that a nearest-shape recogniser with no training does not even survi
 * **Modern form:** each character's Noto Sans CJK SC cell, as in E4.
 * **Preprocessing, identical for every image:**
   * grayscale, with transparency composited on white;
-  * polarity set so that ink is bright, decided by the border pixels;
+  * polarity set so that ink is bright, decided by the border pixels, and flipped when the cropped block is more than half ink (amendment below);
   * contrast stretched; cropped to the ink's bounding box; padded to a square;
   * resized to 28×28 and centred in a 32×32 cell.
 
@@ -62,3 +62,7 @@ Two encoders are trained, one per half, and each is tested on the other half (cr
 * Each can fail independently, and both outcomes are reported with the measured numbers. Oracle bone and bronze accuracies are reported without a threshold.
 
 There is no checkpoint selection, no change of criteria and no rerun.
+
+## Amendment before any training (29 November 2026)
+
+A visual check of the preprocessed cells, made before any model was trained, showed that rubbings with a paper margin were inverted: the border is white, so the black rubbing block was taken as ink and the sign itself came out dark. The polarity rule now has a second step: if more than half of the cropped block is ink, the block is inverted and cropped again. No model had been trained and no result existed when this was changed.
