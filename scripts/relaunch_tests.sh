@@ -19,5 +19,6 @@ start e40 references/evidence/e40_eye_pose/result.json "python3 -W ignore script
 [ -f references/evidence/e40_eye_pose/result.json ] && start e41 references/evidence/e41_eye_adaptation/result.json "python3 -W ignore scripts/e41_eye_adaptation.py"
 # E36 runs in two processes (counts, then the suffix array) and waits by itself for free memory
 [ -f references/evidence/e40_eye_pose/result.json ] && start e42 references/evidence/e42_eye_consistency/result.json "python3 -W ignore scripts/e42_eye_consistency.py"
+start e43 references/evidence/e43_eye_selfcheck/result.json "python3 -W ignore scripts/e43_eye_selfcheck.py"
 # E36 needs 9.5 GB to itself; it is held back while the eye tests (E40, E41) are running
-pgrep -f "scripts/e4[012]_" > /dev/null || start e36 references/evidence/e36_suffix_memory_2p27/result.json "bash -c 'for i in 1 2; do python3 -W ignore scripts/e36_suffix_memory_2p27.py; done'"
+pgrep -f "scripts/e4[0123]_" > /dev/null || start e36 references/evidence/e36_suffix_memory_2p27/result.json "bash -c 'for i in 1 2; do python3 -W ignore scripts/e36_suffix_memory_2p27.py; done'"
