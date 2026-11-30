@@ -386,7 +386,37 @@ class Reader:
             cur = nxt
         return cur
 
-    def read_page(self, path, cols=None, layer="eye", beta=4.0, context=True, rounds=2, memory=None):
+    def _decide(self, shape, inst, ids, rounds):
+        """Getting used to the page (E49, `ilm.settle`): every distinct picture on
+        the page is given the sign the whole page supports, from the text on both
+        sides of each occurrence, each distinct context once, any sign allowed, no
+        two forms the same sign; a round is kept only if the page as read becomes
+        more probable. shape: (forms, signs) shape scores; inst: the form in each cell."""
+        from ilm import settle
+
+        n, eps = len(self.vocab), self.par["eps"]
+        shown = np.flatnonzero(inst >= 0)
+
+        def left(hist):
+            for a in range(0, len(shown), 128):
+                pos = shown[a : a + 128]
+                yield pos, np.stack([self.next_distribution([int(v) for v in hist[:t]]) for t in pos]).astype(np.float32)
+
+        right = lambda hist, t, C: settle.right_log_probs(self.mem, eps, n, hist, t, C)
+        out, done = settle.settle(np.asarray(ids, np.int64), inst, left, n, shape, right, settle.joint_score(self.mem, eps, n, inst, shape), rounds=rounds)
+        return [int(v) for v in out], done
+
+    def reference_slant(self):
+        """The slant of the reader's own printed cells, each weighted by how often its character occurs."""
+        if getattr(self, "_reference_slant", None) is None:
+            from ilm.eye import slant, slant_moments
+
+            cells = self.cells()
+            w = np.maximum(self.mem.unigram[2 : 2 + len(self.vocab)].astype(np.float64), 0) * (cells.reshape(len(cells), -1).max(1) > 0)
+            self._reference_slant = slant(slant_moments(cells), w)
+        return self._reference_slant
+
+    def read_page(self, path, cols=None, layer="eye", beta=4.0, context=True, rounds=3, memory=None, rule="page", slant=True):
         """Read a page image cell by cell, in any typeface. Empty cells are spaces.
 
         layer="eye" (the default): each cell is described by the reading eye
@@ -398,10 +428,13 @@ class Reader:
         layer=None: each cell is read as the printed character whose pixels are
         nearest. layer=a `FormLayer` or a path to one: a trained layer proposes
         the candidates (experiments E30, E33).
-        rounds: after the first reading the reader gets used to the page (E42):
-        cells that are the same form are one sign, chosen by adding up, over all
-        the form's occurrences, how much more probable each candidate is in that
-        context than in general; the page is then read again. 0 turns it off.
+        rounds: after the first reading the reader gets used to the page. Cells
+        with the same picture are one form and are given one sign. rule="page"
+        (E49, with the eye): the sign the whole page supports, any sign allowed
+        (`_decide`). rule="e45": the best of the eye's candidates by what stands
+        before each occurrence (`_settle`). 0 rounds turns it off.
+        slant: the page's slant is measured from its ink and taken out inside the
+        eye's frame (not with stored examples, whose slant is their writers').
         memory: a directory of stored examples for the eye (`scripts/build_eye_memory.py`):
         mean descriptions of signs in handwriting and old scripts, so that those are read too."""
         from PIL import Image
@@ -416,11 +449,14 @@ class Reader:
             if isinstance(layer, str) and layer == "eye":
                 from ilm.eye import nearest
 
+                from ilm.eye import by_sign, page_slant
+
                 eye, known = self.eye()
                 labels = None
                 if memory is not None:
                     known, labels = self._with_examples(known, memory)
-                cand, sim = nearest(eye.look(seen), known, labels=labels, match=eye.match)
+                looked = eye.look(seen, page_slant(seen, self.reference_slant()) if slant and memory is None else 0.0)
+                cand, sim = nearest(looked, known, labels=labels, match=eye.match)
             else:
                 if not isinstance(layer, FormLayer):
                     layer = FormLayer(layer, self.cells())
@@ -436,7 +472,16 @@ class Reader:
                     score = score + np.log(np.maximum(self.next_distribution(ids)[cand[t]], 1e-30))
                 ids.append(int(cand[t, int(score.argmax())]))
                 out.append(self.vocab[ids[-1]])
-            if context and rounds:
+            if context and rounds and rule == "page" and isinstance(layer, str) and layer == "eye":
+                inked = np.flatnonzero(x.max(1) >= 32)
+                if len(inked):
+                    _, rep, form = np.unique(seen[inked].reshape(len(inked), -1), axis=0, return_index=True, return_inverse=True)
+                    inst = -np.ones(len(x), np.int64)
+                    inst[inked] = form.reshape(-1)
+                    shape = (beta / TAU) * by_sign(looked[inked[rep]], known, len(self.vocab), labels=labels, match=eye.match)
+                    ids, _ = self._decide(shape, inst, ids, rounds)
+                out = [" " if x[t].max() < 32 else self.vocab[i] for t, i in enumerate(ids)]
+            elif context and rounds:
                 ids = self._settle(seen, x, cand, sim, ids, beta / TAU, rounds)
                 out = [" " if x[t].max() < 32 else self.vocab[i] for t, i in enumerate(ids)]
             return "".join(out).rstrip()
@@ -480,6 +525,9 @@ def main():
                 p.add_argument("--layer", default="eye", help='"eye" (default; nothing trained), "pixels" (nearest printed character), or a directory with a trained layer')
                 p.add_argument("--beta", type=float, default=4.0, help="weight of shape against context")
                 p.add_argument("--memory", help="stored examples for the eye (a directory with memory.npz): handwriting and old scripts")
+                p.add_argument("--rule", default="page", choices=("page", "e45"), help="how the reader gets used to the page: the page decides (E49) or the rule of E45")
+                p.add_argument("--rounds", type=int, default=3, help="rounds of getting used to the page (0: first reading only)")
+                p.add_argument("--cols", type=int, help="cells per row (default: the image width over 32)")
             p.add_argument("--prompt" if name == "write" else "--image", required=True)
     a = ap.parse_args()
     if a.cmd == "build":
@@ -503,7 +551,7 @@ def main():
     if a.cmd == "score":
         print(json.dumps(r.score(Path(a.text).read_text(encoding="utf-8"))))
         return
-    prompt = a.prompt if a.cmd == "write" else r.read_page(a.image, layer=None if a.layer == "pixels" else a.layer, beta=a.beta, memory=a.memory)
+    prompt = a.prompt if a.cmd == "write" else r.read_page(a.image, cols=a.cols, layer=None if a.layer == "pixels" else a.layer, beta=a.beta, memory=a.memory, rule=a.rule, rounds=a.rounds)
     out = r.write(prompt, a.chars, a.temperature, a.top_p, a.seed, max_copy=a.max_copy)
     if a.cmd == "read":
         print("read:   ", prompt)

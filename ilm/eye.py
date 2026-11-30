@@ -274,3 +274,25 @@ def deslant(cells, t, chunk=4096):
         take = start[:, None] + torch.arange(w)[None]
         out[a : a + chunk] = (torch.gather(y, 2, take[:, None, :].expand(n, h, w)) * 255).round().clamp(0, 255).numpy().astype(cells.dtype)
     return out
+
+
+def by_sign(queries, prototypes, n_signs, labels=None, match=None, chunk=1024):
+    """The similarity of each query to every sign, (N, n_signs): to the sign's
+    prototype or, with labels, to the best of its prototypes (-2 for a sign with none)."""
+    out = np.full((len(queries), n_signs), -2.0, np.float32)
+    if labels is not None:
+        order = np.argsort(labels, kind="stable")
+        cut = np.flatnonzero(np.r_[True, labels[order][1:] != labels[order][:-1]])
+    for a in range(0, len(queries), chunk):
+        S = (queries[a : a + chunk] @ prototypes.T if match is None else match(queries[a : a + chunk], prototypes)).numpy()
+        if labels is None:
+            out[a : a + chunk] = S
+        else:
+            out[a : a + chunk, labels[order][cut]] = np.maximum.reduceat(S[:, order], cut, axis=1)
+    return out
+
+
+def page_slant(cells, reference=0.0):
+    """The slant of a page from its inked cells, less the reader's reference."""
+    inked = cells.reshape(len(cells), -1).max(1) > 0
+    return slant(slant_moments(cells[inked])) - reference if inked.any() else 0.0
