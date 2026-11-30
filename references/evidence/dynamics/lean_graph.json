@@ -1007,6 +1007,182 @@
    "doc": "**Reading through a recogniser.** With a probability floor `f ≤ 1` on every target, the recognised reader loses at most `δ * (-log f)` more than the true one.",
    "statement": "theorem canonical_reader_bound {ι : Type*} [Fintype ι] [DecidableEq ι] (p q q' : ι → ℝ) (G : Finset ι) (f δ : ℝ) (hp : ∀ i, 0 ≤ p i) (hf : 0 < f) (hf1 : f ≤ 1) (hq1 : ∀ i, q i ≤ 1) (hq : ∀ i, f ≤ q i) (hq' : ∀ i, f ≤ q' i) (hsame : ∀ i ∈ G, q' i = q i) (hbad : ∑ i ∈ Gᶜ, p i ≤ δ) : ∑ i, p i * (-Real.log (q' i)) ≤ ∑ i, p i * (-Real.log (q i)) + δ * (-Real.log f)",
    "audited": true
+  },
+  {
+   "id": "rpow_scale",
+   "module": "Efficiency",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem rpow_scale {c n γ : ℝ} (hc : 0 < c) (hn : 0 < n) (hγ : γ ≠ 0) : (c ^ (1 / γ) * n) ^ (-γ) = c⁻¹ * n ^ (-γ)",
+   "audited": true
+  },
+  {
+   "id": "constant_multiplier",
+   "module": "Efficiency",
+   "kind": "theorem",
+   "doc": "Equal exponents: the second learner needs the same constant multiple of the first learner's data at every quality.",
+   "statement": "theorem constant_multiplier {h A₁ A₂ γ n : ℝ} (hA₁ : 0 < A₁) (hA₂ : 0 < A₂) (hγ : 0 < γ) (hn : 0 < n) : curve h A₂ γ ((A₂ / A₁) ^ (1 / γ) * n) = curve h A₁ γ n",
+   "audited": true
+  },
+  {
+   "id": "multiplier_unequal_exponents",
+   "module": "Efficiency",
+   "kind": "theorem",
+   "doc": "Unequal exponents: the data the second learner needs to match the first at `n`.",
+   "statement": "theorem multiplier_unequal_exponents {h A₁ A₂ γ₁ γ₂ n : ℝ} (hA₁ : 0 < A₁) (hA₂ : 0 < A₂) (hγ₂ : 0 < γ₂) (hn : 0 < n) : curve h A₂ γ₂ ((A₂ / A₁) ^ (1 / γ₂) * n ^ (γ₁ / γ₂)) = curve h A₁ γ₁ n",
+   "audited": true
+  },
+  {
+   "id": "multiplier_grows",
+   "module": "Efficiency",
+   "kind": "theorem",
+   "doc": "With a larger exponent the first learner's advantage grows without bound: the multiplier `n ^ (γ₁ / γ₂ - 1)` increases with `n`.",
+   "statement": "theorem multiplier_grows {γ₁ γ₂ n m : ℝ} (hγ₂ : 0 < γ₂) (h12 : γ₂ < γ₁) (hn : 0 < n) (hnm : n < m) : n ^ (γ₁ / γ₂ - 1) < m ^ (γ₁ / γ₂ - 1)",
+   "audited": true
+  },
+  {
+   "id": "halving_cost",
+   "module": "Efficiency",
+   "kind": "theorem",
+   "doc": "Halving the excess loss costs the factor `2 ^ (1 / γ)` in data.",
+   "statement": "theorem halving_cost {h A γ n : ℝ} (hγ : 0 < γ) (hn : 0 < n) : curve h A γ ((2 : ℝ) ^ (1 / γ) * n) - h = (curve h A γ n - h) / 2",
+   "audited": true
+  },
+  {
+   "id": "data_for_quality",
+   "module": "Efficiency",
+   "kind": "theorem",
+   "doc": "The data that reaches an excess loss `ε`.",
+   "statement": "theorem data_for_quality {h A γ ε : ℝ} (hA : 0 < A) (hγ : 0 < γ) (hε : 0 < ε) : curve h A γ ((A / ε) ^ (1 / γ)) = h + ε",
+   "audited": true
+  },
+  {
+   "id": "curve_antitone",
+   "module": "Efficiency",
+   "kind": "theorem",
+   "doc": "More data never hurts a power-law learner.",
+   "statement": "theorem curve_antitone {h A γ n m : ℝ} (hA : 0 ≤ A) (hγ : 0 ≤ γ) (hn : 0 < n) (hnm : n ≤ m) : curve h A γ m ≤ curve h A γ n",
+   "audited": true
+  },
+  {
+   "id": "curve_above_floor",
+   "module": "Efficiency",
+   "kind": "theorem",
+   "doc": "The limit `h` is a floor: no amount of data takes the curve below it.",
+   "statement": "theorem curve_above_floor {h A γ n : ℝ} (hA : 0 ≤ A) (hn : 0 ≤ n) : h ≤ curve h A γ n",
+   "audited": true
+  },
+  {
+   "id": "ends_least_similar",
+   "module": "Chronology",
+   "kind": "theorem",
+   "doc": "The first and the last stage are the least similar pair.",
+   "statement": "theorem ends_least_similar {s : ℕ → ℕ → ℝ} (hs : ChainMonotone s) {i j n : ℕ} (hij : i ≤ j) (hjn : j ≤ n) : s 0 n ≤ s i j",
+   "audited": true
+  },
+  {
+   "id": "similarity_to_end_falls",
+   "module": "Chronology",
+   "kind": "theorem",
+   "doc": "Similarity to the first stage falls with distance along the chain.",
+   "statement": "theorem similarity_to_end_falls {s : ℕ → ℕ → ℝ} (hs : ChainMonotone s) {j k : ℕ} (hjk : j ≤ k) : s 0 k ≤ s 0 j",
+   "audited": true
+  },
+  {
+   "id": "order_recovered",
+   "module": "Chronology",
+   "kind": "theorem",
+   "doc": "Sorting by similarity to the first stage recovers the order of the chain.",
+   "statement": "theorem order_recovered {s : ℕ → ℕ → ℝ} (hs : StrictChain s) : StrictAnti fun j => s 0 j",
+   "audited": true
+  },
+  {
+   "id": "later_iff_less_similar",
+   "module": "Chronology",
+   "kind": "theorem",
+   "doc": "A stage's place in the chain is read off its similarity to the first stage.",
+   "statement": "theorem later_iff_less_similar {s : ℕ → ℕ → ℝ} (hs : StrictChain s) (j k : ℕ) : s 0 k < s 0 j ↔ j < k",
+   "audited": true
+  },
+  {
+   "id": "stage_identified",
+   "module": "Chronology",
+   "kind": "theorem",
+   "doc": "No two stages are confused.",
+   "statement": "theorem stage_identified {s : ℕ → ℕ → ℝ} (hs : StrictChain s) {j k : ℕ} (h : s 0 j = s 0 k) : j = k",
+   "audited": true
+  },
+  {
+   "id": "shape_and_context_ge_shape",
+   "module": "Decoding",
+   "kind": "theorem",
+   "doc": "Shape and context together are at least as accurate as shape alone. `p c x h` is the joint probability of sign `c`, image `x` and context `h`; `b` picks a most probable sign given both; `d` is any rule that sees the image only.",
+   "statement": "theorem shape_and_context_ge_shape (p : C → X → H → ℝ) (d : X → C) (b : X → H → C) (hb : ∀ x h c, p c x h ≤ p (b x h) x h) : ∑ x, ∑ h, p (d x) x h ≤ ∑ x, ∑ h, p (b x h) x h",
+   "audited": true
+  },
+  {
+   "id": "shape_and_context_ge_context",
+   "module": "Decoding",
+   "kind": "theorem",
+   "doc": "Shape and context together are at least as accurate as context alone.",
+   "statement": "theorem shape_and_context_ge_context (p : C → X → H → ℝ) (d : H → C) (b : X → H → C) (hb : ∀ x h c, p c x h ≤ p (b x h) x h) : ∑ x, ∑ h, p (d h) x h ≤ ∑ x, ∑ h, p (b x h) x h",
+   "audited": true
+  },
+  {
+   "id": "reading_stays_below",
+   "module": "Decoding",
+   "kind": "theorem",
+   "doc": "A reader that starts at or below a fixed point of the feedback map never rises above it.",
+   "statement": "theorem reading_stays_below {F : ℝ → ℝ} (hF : Monotone F) {a u : ℝ} (hu : F u = u) (ha : a ≤ u) (n : ℕ) : F^[n] a ≤ u",
+   "audited": true
+  },
+  {
+   "id": "reading_stays_above",
+   "module": "Decoding",
+   "kind": "theorem",
+   "doc": "A reader that starts at or above a fixed point never falls below it.",
+   "statement": "theorem reading_stays_above {F : ℝ → ℝ} (hF : Monotone F) {a u : ℝ} (hu : F u = u) (ha : u ≤ a) (n : ℕ) : u ≤ F^[n] a",
+   "audited": true
+  },
+  {
+   "id": "reading_rises",
+   "module": "Decoding",
+   "kind": "theorem",
+   "doc": "Once context helps (`a ≤ F a`), each further pass helps at least as much.",
+   "statement": "theorem reading_rises {F : ℝ → ℝ} (hF : Monotone F) {a : ℝ} (ha : a ≤ F a) (n : ℕ) : F^[n] a ≤ F^[n + 1] a",
+   "audited": true
+  },
+  {
+   "id": "reading_falls",
+   "module": "Decoding",
+   "kind": "theorem",
+   "doc": "Once context hurts (`F a ≤ a`), each further pass hurts at least as much.",
+   "statement": "theorem reading_falls {F : ℝ → ℝ} (hF : Monotone F) {a : ℝ} (ha : F a ≤ a) (n : ℕ) : F^[n + 1] a ≤ F^[n] a",
+   "audited": true
+  },
+  {
+   "id": "part_predictors_dim",
+   "module": "Composition",
+   "kind": "theorem",
+   "doc": "Predictors that are linear in `K` part values span at most `K` dimensions, whatever the number `N` of signs.",
+   "statement": "theorem part_predictors_dim {K N : ℕ} (φ : (Fin K → ℝ) →ₗ[ℝ] (Fin N → ℝ)) : FiniteDimensional.finrank ℝ (LinearMap.range φ) ≤ K",
+   "audited": true
+  },
+  {
+   "id": "parts_determine_signs",
+   "module": "Composition",
+   "kind": "theorem",
+   "doc": "Two part-based readers that agree on every part agree on every sign, including signs neither has met.",
+   "statement": "theorem parts_determine_signs {P S : Type*} [Fintype P] (uses : S → P → ℝ) {g g' : P → ℝ} (h : ∀ k, g k = g' k) (c : S) : partSum uses g c = partSum uses g' c",
+   "audited": true
+  },
+  {
+   "id": "part_update_transfers",
+   "module": "Composition",
+   "kind": "theorem",
+   "doc": "Changing the value of one part moves every sign that uses it, by the amount of its use, and no other sign.",
+   "statement": "theorem part_update_transfers {P S : Type*} [Fintype P] [DecidableEq P] (uses : S → P → ℝ) (g : P → ℝ) (k : P) (δ : ℝ) (c : S) : partSum uses (Function.update g k (g k + δ)) c = partSum uses g c + uses c k * δ",
+   "audited": true
   }
  ],
  "edges": [
@@ -1365,9 +1541,33 @@
   {
    "source": "recognition_degradation",
    "target": "canonical_reader_bound"
+  },
+  {
+   "source": "rpow_scale",
+   "target": "constant_multiplier"
+  },
+  {
+   "source": "rpow_scale",
+   "target": "multiplier_unequal_exponents"
+  },
+  {
+   "source": "rpow_scale",
+   "target": "halving_cost"
+  },
+  {
+   "source": "rpow_scale",
+   "target": "data_for_quality"
+  },
+  {
+   "source": "order_recovered",
+   "target": "later_iff_less_similar"
+  },
+  {
+   "source": "order_recovered",
+   "target": "stage_identified"
   }
  ],
- "audited": 88,
+ "audited": 110,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -1382,6 +1582,10 @@
   "SideInformation",
   "Counts",
   "Sufficiency",
-  "Recognition"
+  "Recognition",
+  "Efficiency",
+  "Chronology",
+  "Decoding",
+  "Composition"
  ]
 }

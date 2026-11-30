@@ -11,3 +11,7 @@ import IlmTheory.SideInformation
 import IlmTheory.Counts
 import IlmTheory.Sufficiency
 import IlmTheory.Recognition
+import IlmTheory.Efficiency
+import IlmTheory.Chronology
+import IlmTheory.Decoding
+import IlmTheory.Composition
