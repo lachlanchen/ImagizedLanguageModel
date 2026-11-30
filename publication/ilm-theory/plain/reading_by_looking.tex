@@ -115,6 +115,16 @@ We wrote the rule down, fixed our predictions, and only then tried it on \nDecFa
 \item \textbf{Handwriting-like, typewriter, blackletter and other display typefaces:} from \nDecScriptBefore\% to \nDecScript\%. A connected cursive that the first reading got \nDecCursiveFirst\% right ended at \nDecCursive\%. We had predicted that a blackletter typeface (the ``Gothic'' letters of old German books) would defeat it; it read \nDecBlack\%, so that prediction failed.
 \item \textbf{Chinese:} on \nDecChineseFaces{} typefaces never read with this rule, from \nDecChineseBefore\% to \nDecChinese\%.
 \end{itemize}
+\ifdefined\nLenLine
+\textbf{How much does it need to read before it has got used to a typeface?} We measured that on \nLenFaces{} more typefaces it had never seen, on pages from one line long to thirty-two, without giving it a single labelled example of any of them. For an ordinary typeface, upright or italic, \emph{one line is enough}: from 64 characters it read \nLenLine\% of them on average, and \nLenLineShare\% of such one-line pages at 98\% or better. Odd typefaces need more to go on. The handwriting-like, blackletter and display typefaces were read at \nLenScriptFirst\% at first sight; from one line the typical page reached \nLenScriptLine\%, from four lines \nLenScriptFour\%, from sixteen \nLenScriptSixteen\%. All five of our predictions for this test held.
+
+\begin{center}
+\input{../nature/figures/fig_length.tex}
+\end{center}
+{\small\textbf{The longer the page, the more the model has to go on.} Average share of characters read on \nLenPages{} pages in \nLenFaces{} typefaces never seen. Dashed lines: at first sight. Solid lines: after getting used to the page.}
+
+\medskip
+\fi
 Not everything worked. A typeface that has only capital letters was read at \nDecCaps\%: its \texttt{A} and \texttt{a} are the same picture, and one picture can only be one character. We had also tried to straighten slanted writing before reading it; our first way of doing that damaged Chinese punctuation and was rejected by its own test, and once the page is allowed to decide, the slant matters only for the writing that is hardest to read at first sight.
 \fi
 
@@ -137,6 +147,14 @@ The model learns them the way one keeps a notebook: for each character it stores
 \medskip
 \textbf{And with no examples at all.} The surprise came when we took the stored examples away. Knowing only print, the eye can name about one handwritten character in six. We gave the model pages on which every character the handwriting collection has was written by hand (the same picture each time the character occurs) and the rest stood in print, and let the page decide (section 3a). At first reading it got \nPrintFirst\% of the handwritten characters right. After working the page out, \nPrintDecides\% (the typical page of \nPrintPages; the worst was \nPrintLowest\%). It had never been shown a single handwritten character. With the stored examples it reached \nStoredDecides\%, only a little more: once the page is allowed to decide, the examples matter mainly for the first glance.
 
+\ifdefined\nHandprintAfter
+\begin{center}
+\includegraphics[width=\linewidth]{../nature/figures/handprint.png}
+\end{center}
+{\small\textbf{Handwriting read by a model that has only ever seen print.} The first three lines of a long page. Top of each band: the page as the model sees it (handwritten wherever the collection has the character; the grey characters were in print). Middle: its first reading. Bottom: after it has worked the page out. Blue is right, orange is wrong. Over the whole page: \nHandprintFirst\% right at first, \nHandprintAfter\% after.}
+
+\medskip
+\fi
 \ifdefined\nFormsOnce
 \begin{center}
 \input{../nature/figures/fig_forms.tex}

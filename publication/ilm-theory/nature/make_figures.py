@@ -619,6 +619,56 @@ def main():
 \end{tikzpicture}
 """.replace("\\\\", "\\") % (len(R) - 1, ",".join(str(i) for i in range(len(R))), ",".join(lab(r) for r in R), plots,
                               series[0][3][0] + 1, series[0][3][0], series[2][3][0] - 1, series[2][3][0], series[0][3][3] + 1.5, series[0][3][3]))
+    e50 = load("e50_page_length/result.json")
+    if e50:
+        S = e50["summary"]
+        T, I, IC, SD, F1, F2 = S["text"]["D"], S["italic"]["D"], S["italic"]["C"], S["script_or_display"]["D"], S["first_reading"]["text"], S["first_reading"]["script_or_display"]
+        num("LenFaces", len(e50["faces"]), "{:d}")
+        num("LenPages", S["pages"], "{:,d}")
+        num("LenFirst", 100 * F1["64"]["mean"], "{:.1f}")
+        num("LenLineMedian", 100 * T["64"]["median"], "{:.0f}")
+        num("LenLine", 100 * T["64"]["mean"], "{:.1f}")
+        num("LenLineShare", 100 * T["64"]["share_at_98_or_more"], "{:.0f}")
+        num("LenFour", 100 * T["256"]["mean"], "{:.1f}")
+        num("LenFourShare", 100 * T["256"]["share_at_98_or_more"], "{:.0f}")
+        num("LenItalicWith", 100 * I["256"]["mean"], "{:.1f}")
+        num("LenItalicWithout", 100 * IC["256"]["mean"], "{:.1f}")
+        num("LenScriptFirst", 100 * F2["64"]["mean"], "{:.0f}")
+        num("LenScriptLine", 100 * SD["64"]["median"], "{:.0f}")
+        num("LenScriptFour", 100 * SD["256"]["median"], "{:.1f}")
+        num("LenScriptSixteen", 100 * SD["1024"]["median"], "{:.1f}")
+        num("LenScriptSixteenMean", 100 * SD["1024"]["mean"], "{:.1f}")
+        num("LenFalls", round(S["share_falling_a_point_below_first"] * S["pages"]), "{:d}")
+        cs = [str(c) for c in e50["characters"]]
+        line = lambda tab, key: coords((i, round(100 * tab[c][key], 1)) for i, c in enumerate(cs))
+        (FIG / "fig_length.tex").write_text(r"""\definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}
+\begin{tikzpicture}
+\begin{axis}[width=92mm, height=52mm, ymin=50, ymax=100, xmin=-0.3, xmax=%d.3, axis lines=left, axis line style={draw=black!25}, tick style={draw=none},
+  ymajorgrids, grid style={draw=black!10}, tick label style={font=\sffamily\scriptsize}, label style={font=\sffamily\scriptsize},
+  xlabel={characters on the page (64 is one line)}, ylabel={characters read, mean (\%%)}, xtick={%s}, xticklabels={%s},
+  legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.5,-0.3)}, anchor=north, legend cell align=left, legend columns=2, column sep=6pt}]
+\addplot[vizblue, line width=1.1pt, mark=*, mark size=2.1pt, mark options={draw=white, line width=0.5pt, fill=vizblue}] coordinates {%s};
+\addlegendentry{text faces, after the page decides}
+\addplot[vizblue, line width=1.1pt, densely dashed, mark=o, mark size=1.8pt, mark options={solid}] coordinates {%s};
+\addlegendentry{text faces, first reading}
+\addplot[vizorange, line width=1.1pt, mark=square*, mark size=2.1pt, mark options={draw=white, line width=0.5pt, fill=vizorange}] coordinates {%s};
+\addlegendentry{script and display faces, after}
+\addplot[vizorange, line width=1.1pt, densely dashed, mark=square, mark size=1.8pt, mark options={solid}] coordinates {%s};
+\addlegendentry{script and display faces, first reading}
+\node[font=\sffamily\tiny, anchor=north west] at (axis cs:0,%.1f) {%.1f\%%};
+\node[font=\sffamily\tiny, anchor=north west] at (axis cs:0,%.1f) {%.1f\%%};
+\end{axis}
+\end{tikzpicture}
+""".replace("\\\\", "\\") % (len(cs) - 1, ",".join(str(i) for i in range(len(cs))), ",".join(f"{int(c):,}".replace(",", "{,}") for c in cs), line(T, "mean"), line(F1, "mean"), line(SD, "mean"), line(F2, "mean"),
+                              100 * T["64"]["mean"] - 1.0, 100 * T["64"]["mean"], 100 * SD["64"]["mean"] - 1.5, 100 * SD["64"]["mean"]))
+    hp = HERE / "figures/handprint.json"
+    if hp.exists():
+        H = json.loads(hp.read_text())
+        num("HandprintFirst", 100 * H["first"], "{:.0f}")
+        num("HandprintAfter", 100 * H["after"], "{:.1f}")
+        num("HandprintShown", H["shown"]["handwritten"], "{:d}")
+        num("HandprintShownFirst", H["shown"]["first_right"], "{:d}")
+        num("HandprintShownAfter", H["shown"]["after_right"], "{:d}")
     shown = HERE / "figures/decides.json"
     if shown.exists():
         D = json.loads(shown.read_text())

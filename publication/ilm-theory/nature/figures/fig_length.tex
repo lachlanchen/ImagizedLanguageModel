@@ -1,0 +1,18 @@
+\definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}
+\begin{tikzpicture}
+\begin{axis}[width=92mm, height=52mm, ymin=50, ymax=100, xmin=-0.3, xmax=5.3, axis lines=left, axis line style={draw=black!25}, tick style={draw=none},
+  ymajorgrids, grid style={draw=black!10}, tick label style={font=\sffamily\scriptsize}, label style={font=\sffamily\scriptsize},
+  xlabel={characters on the page (64 is one line)}, ylabel={characters read, mean (\%)}, xtick={0,1,2,3,4,5}, xticklabels={64,128,256,512,1{,}024,2{,}048},
+  legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.5,-0.3)}, anchor=north, legend cell align=left, legend columns=2, column sep=6pt}]
+\addplot[vizblue, line width=1.1pt, mark=*, mark size=2.1pt, mark options={draw=white, line width=0.5pt, fill=vizblue}] coordinates {(0,99.3) (1,99.4) (2,99.5) (3,99.5) (4,99.7) (5,99.7)};
+\addlegendentry{text faces, after the page decides}
+\addplot[vizblue, line width=1.1pt, densely dashed, mark=o, mark size=1.8pt, mark options={solid}] coordinates {(0,93.3) (1,93.2) (2,93.4) (3,93.3) (4,93.1) (5,93.1)};
+\addlegendentry{text faces, first reading}
+\addplot[vizorange, line width=1.1pt, mark=square*, mark size=2.1pt, mark options={draw=white, line width=0.5pt, fill=vizorange}] coordinates {(0,73.6) (1,81.2) (2,88.0) (3,90.8) (4,95.7) (5,97.3)};
+\addlegendentry{script and display faces, after}
+\addplot[vizorange, line width=1.1pt, densely dashed, mark=square, mark size=1.8pt, mark options={solid}] coordinates {(0,58.9) (1,58.3) (2,58.5) (3,58.4) (4,58.4) (5,58.2)};
+\addlegendentry{script and display faces, first reading}
+\node[font=\sffamily\tiny, anchor=north west] at (axis cs:0,98.3) {99.3\%};
+\node[font=\sffamily\tiny, anchor=north west] at (axis cs:0,72.1) {73.6\%};
+\end{axis}
+\end{tikzpicture}
