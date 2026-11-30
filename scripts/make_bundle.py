@@ -25,7 +25,7 @@ EVIDENCE = ["e4_zh", "e11b_zh", "e11_zh", "e12_zh", "e13_cuneiform", "e14", "e15
             "e20_sound_in_shape", "e21_chronology", "e22_learning_curve_law", "e23_shape_classes", "e24_type_consistent_reading", "e25_meaning_in_shape",
             "e26_meaning_classes", "e27_soft_decipherment", "e28_soft_context", "e29_corpus_induction", "e30_font_independent_layer", "e31_suffix_memory",
             "e32_emotion_image", "e33_one_layer", "e34_page_image", "e35_font_coverage", "e36_suffix_memory_2p27", "e37_combined_experts",
-            "e38_meaning_composition", "e39_reading_eye", "e40_eye_pose", "e41_eye_adaptation", "dynamics",
+            "e38_meaning_composition", "e39_reading_eye", "e40_eye_pose", "e41_eye_adaptation", "e42_eye_consistency", "e43_eye_selfcheck", "e44_eye_selfcheck2", "e45_eye_page_rate", "dynamics",
             "ptlm_efficiency", "ptlm_v1", "ptlm_v2", "ptlm_v3", "ptlm_v3p", "ptlm_v4", "frontier.json", "ilm_theory_axioms.txt"]
 
 
@@ -69,6 +69,7 @@ def main():
         add(ROOT / "tests" / name, f"6_code/tests/{name}")
     tree(ROOT / "models/reader_zh", "7_model/reader_zh", lambda p: p.name != "suffix_cache.npy")  # rebuilt on first use
     tree(ROOT / "models/e17_cross_era", "7_model/e17_cross_era")
+    tree(ROOT / "models/eye_memory_zh", "7_model/eye_memory_zh")
     tree(ROOT / "models/e30_font_layer", "7_model/e30_font_layer")
     tree(ROOT / "models/e33_one_layer", "7_model/e33_one_layer")
     tree(ROOT / "datasets/ilm_etym", "8_dataset_ilm_etym")
