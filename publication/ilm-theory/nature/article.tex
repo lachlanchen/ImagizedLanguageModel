@@ -27,7 +27,7 @@ Language models learn from the identities of symbols and discard the form in whi
 
 \noindent Writing is the one form of language that is made to be looked at. A reader of Chinese meets a horse as \zh{99AC}, a shape whose legs and mane can still be traced through three thousand years of use (Fig.~\ref{fig:lineage}a). A language model meets it as an index into a table. Models that read rendered text have shown that the pixels are enough to learn from\cite{rust,tai,chai}; what the form adds beyond the index, and what it costs, is less clear.
 
-We took the question apart into claims that can fail. Each of the twenty-two tests behind this paper was written down, with its decision rule, before any code for it existed; outputs were frozen; intervals come from resampling books, articles or characters; and the mathematical claims are machine-checked. Several tests failed, and the failures shaped the result as much as the successes did.
+We took the question apart into claims that can fail. Each of the tests behind this paper was written down, with its decision rule, before any code for it existed; outputs were frozen; intervals come from resampling books, articles or characters; and the mathematical claims are machine-checked. Several tests failed, and the failures shaped the result as much as the successes did.
 
 Three findings survive. First, most of what a small neural model spends its early training on can be had in seconds by counting and copying visual units, and the cost of further quality follows a law simple enough to predict in advance. Second, shape pays where identity has no evidence: on the unseen and the rare, and in the sound a character's parts record. Third, shape is what connects a sign to its own past, and a reader that combines shape with context can begin to read a script it was never taught.
 
@@ -176,6 +176,8 @@ E20 & Does the phonetic part of a character carry its sound? & Yes: \nSoundManda
 E20 & Is the hint sharper for older stages of the language? & No: the share of uncertainty removed is \nSoundOldMinusMandarin{} points lower for Old Chinese than for Mandarin \\
 E21 & Can the order of seven stages be recovered from shape? & Partly: exact for the six historical stages; rank \nChronoSevenRank{} of \nChronoSevenOrders{} with print added \\
 E22 & Does a power law fixed in advance predict larger count memories? & Within 0.06 bits at three sizes; the fourth exceeded the memory ceiling \\
+E23 & Do radical classes help a learner that only counts? & Yes by the rule, by 0.003 bits ($-$0.005 to $-$0.002): too small to matter \\
+E15 & Does a learned table correction add to the count system? & No after 1,024 updates: 5.8605 bits against 5.8601 (the pixel correction is still running) \\
 \bottomrule
 \end{tabularx}
 \caption*{\textbf{Extended Data Table 1 $|$ Registered tests and their outcomes.} Every test was written down with its decision rule before its code. Intervals are 95\%. Protocols and frozen results are in the repository under \texttt{references/}.}
