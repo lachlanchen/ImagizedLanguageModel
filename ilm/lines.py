@@ -90,7 +90,27 @@ def space_gap(gaps):
     return cut
 
 
-def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, max_atoms=4, max_width=40, k=8, beam=24):
+def upright(line, slant):
+    """The line sheared back by its slant about the baseline (row UP), so that letters
+    that lean over one another stand apart in columns."""
+    if abs(slant) < 1e-3:
+        return line
+    import torch
+    from torch.nn import functional as F
+
+    h, w = line.shape
+    pad = int(np.ceil(abs(slant) * h)) + 1
+    x = torch.from_numpy(np.ascontiguousarray(line)).float()[None, None] / 255
+    x = F.pad(x, (pad, pad))
+    W = w + 2 * pad
+    rows = torch.arange(h, dtype=torch.float32) + 0.5
+    src = torch.arange(W, dtype=torch.float32)[None, :] + 0.5 + slant * (rows[:, None] - UP)
+    grid = torch.stack([src * 2 / W - 1, (rows * 2 / h - 1)[:, None].expand(h, W)], -1)[None]
+    y = F.grid_sample(x, grid, mode="bilinear", padding_mode="zeros", align_corners=False)[0, 0]
+    return (y * 255).round().clamp(0, 255).numpy().astype(np.uint8)
+
+
+def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, max_atoms=4, max_width=40, k=8, beam=24, labels=None):
     """Read one line. Returns (signs, pieces): the signs in order (spaces included) and,
     for every sign that is not a space, the cell it was read from.
     weight: shape weight per unit of similarity; ink_mean: the ink of an average printed character."""
@@ -108,7 +128,12 @@ def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap,
             cells.append(centred(line[:, A[i][0] : A[j][1]]))
     cells = np.stack(cells)
     seen = eye.look(cells)
-    S = eye.match(seen, known).numpy()
+    if labels is None:
+        S = eye.match(seen, known).numpy()
+    else:  # several examples per sign: a sign is as like the piece as its best example
+        from ilm.eye import by_sign
+
+        S = by_sign(seen, known, n_vocab, labels=labels, match=eye.match)
     top = np.argsort(-S, axis=1)[:, :k]
     sim = np.take_along_axis(S, top, 1)
     ink = cells.reshape(len(cells), -1).sum(1) / 255.0 / ink_mean
@@ -170,46 +195,83 @@ def same_form(eye, cells, alike):
     return np.asarray(rep, np.int64), form
 
 
-def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97):
-    """Read a page given as line images, with no cell given: first each line by
-    `read_line`, then the page decides what each of its pieces is (`ilm.settle`):
-    pieces that look alike are one form (`same_form`). Returns (first, after): the signs
-    of every line at first reading and after the page has decided."""
+def line_slant(images, narrow=22):
+    """The slant of a page of lines from the ink of its atoms (as `ilm.eye.slant`).
+    Only atoms no wider than `narrow` columns are used: wider ones are letters joined
+    together, whose ink says little about how a letter leans."""
+    from ilm.eye import slant, slant_moments
+
+    cells = [centred(im[:, a:b]) for im in images for a, b in atoms(im, wide=10 ** 9) if b - a <= narrow]
+    return slant(slant_moments(np.stack(cells))) if cells else 0.0
+
+
+def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2):
+    """Read a page given as line images, with no cell given. Each line is read by
+    `read_line`; then the page decides what each of its pieces is (`ilm.settle`):
+    pieces that look alike are one form (`same_form`). With passes=2 the reader then
+    takes the page's own forms as examples of their signs (their mean description, as
+    the eye stores examples of a hand) and reads the lines again, so that letters it
+    could not cut apart at first sight are cut with the face's own letters in mind;
+    and the page decides once more. reference: `line_slant` of lines in the reader's own print; if given, the
+    page's slant is measured and the lines are stood upright before they are cut.
+    Returns (first, after): the signs of every line at first reading and at the end."""
+    import torch
+
     from ilm import settle
 
+    if reference is not None:
+        t = line_slant(images) - reference
+        if abs(t) >= 0.05:  # below this the measure cannot tell a slant from none (E48: upright faces measure up to 0.03)
+            images = [upright(im, t) for im in images]
     gaps = []
     for im in images:
         A = atoms(im)
         gaps += [A[t + 1][0] - A[t][1] for t in range(len(A) - 1)]
     gap = space_gap(gaps)
-    first, cells, where = [], [], []
-    for li, im in enumerate(images):
-        signs, pieces = read_line(im, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap)
-        first.append(signs)
-        k = 0
-        for pos, s in enumerate(signs):
-            if s != space:
-                cells.append(pieces[k])
-                where.append((li, pos))
-                k += 1
-    if not cells:
-        return first, first
-    cells = np.stack(cells)
-    rep, form = same_form(eye, cells, alike)
-    hist, inst, at = [space], [-1], {}
-    for li, signs in enumerate(first):  # the page as one stream, lines joined by a space
-        for pos, s in enumerate(signs):
-            at[(li, pos)] = len(hist)
-            hist.append(s)
+    protos, labels, first, after = known, None, None, None
+    for _ in range(passes):
+        read, cells, where = [], [], []
+        for li, im in enumerate(images):
+            signs, pieces = read_line(im, eye, protos, mem, eps, n_vocab, space, weight, ink_mean, gap, labels=labels)
+            read.append(signs)
+            k = 0
+            for pos, s in enumerate(signs):
+                if s != space:
+                    cells.append(pieces[k])
+                    where.append((li, pos))
+                    k += 1
+        if first is None:
+            first = read
+        if not cells:
+            return first, read
+        cells = np.stack(cells)
+        rep, form = same_form(eye, cells, alike)
+        hist, inst, at = [space], [-1], {}
+        for li, signs in enumerate(read):  # the page as one stream, lines joined by a space
+            for pos, s in enumerate(signs):
+                at[(li, pos)] = len(hist)
+                hist.append(s)
+                inst.append(-1)
+            hist.append(space)
             inst.append(-1)
-        hist.append(space)
-        inst.append(-1)
-    hist, inst = np.asarray(hist, np.int64), np.asarray(inst, np.int64)
-    for t, key in enumerate(where):
-        inst[at[key]] = form[t]
-    full = (weight * eye.match(eye.look(cells[rep]), known).numpy()).astype(np.float32)
-    full[:, ~printed] = -1e4
-    right = lambda h, t, C: settle.right_log_probs(mem, eps, n_vocab, h, t, C)
-    out, _ = settle.settle(hist, inst, settle.kn_left(mem, eps, n_vocab, inst), n_vocab, full, right, settle.joint_score(mem, eps, n_vocab, inst, full), rounds=rounds, injective=False)  # a letter may fall into more than one group, so two forms may share a sign
-    after = [[int(out[at[(li, pos)]]) for pos in range(len(signs))] for li, signs in enumerate(first)]
+        hist, inst = np.asarray(hist, np.int64), np.asarray(inst, np.int64)
+        for i, key in enumerate(where):
+            inst[at[key]] = form[i]
+        seen = eye.look(cells)
+        full = (weight * eye.match(seen[torch.as_tensor(rep)], known).numpy()).astype(np.float32)
+        full[:, ~printed] = -1e4
+        right = lambda h, tt, C: settle.right_log_probs(mem, eps, n_vocab, h, tt, C)
+        out, _ = settle.settle(hist, inst, settle.kn_left(mem, eps, n_vocab, inst), n_vocab, full, right, settle.joint_score(mem, eps, n_vocab, inst, full), rounds=rounds,
+                               injective=False)  # a letter may fall into more than one group, so two forms may share a sign
+        after = [[int(out[at[(li, pos)]]) for pos in range(len(signs))] for li, signs in enumerate(read)]
+        # the page's own forms become examples of their signs
+        sign_of = np.array([int(out[at[key]]) for key in where])
+        extra, lab = [], []
+        for c in np.unique(sign_of):
+            m = seen[torch.as_tensor(np.flatnonzero(sign_of == c))]
+            shape = torch.nn.functional.normalize(m[:, :-6].mean(0), dim=0)
+            extra.append(torch.cat([shape, m[:, -6:].mean(0)]))
+            lab.append(int(c))
+        protos = torch.cat([known, torch.stack(extra)])
+        labels = np.concatenate([np.arange(n_vocab), np.asarray(lab, np.int64)])
     return first, after
