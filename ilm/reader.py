@@ -410,6 +410,41 @@ class Reader:
             out, done = settle.settle(np.asarray(ids, np.int64), inst, left, n, shape, right, joint, rounds=rounds)
         return [int(v) for v in out], done
 
+    def read_lines(self, path):
+        """Read a page image of printed lines, at any size, with no cells given
+        (`ilm.lines`; experiments E53 to E55, tested on Latin print drawn clean and
+        level). The reader finds the lines, their frame and the size of the letters,
+        cuts each line into pieces and reads it, lets the page decide what its pieces
+        are, and reads once more with the page's own letters as examples. Returns the
+        text, one line per line of the page."""
+        from PIL import Image, ImageFont
+
+        from ilm import lines
+
+        ink = 255 - np.asarray(Image.open(path).convert("L"))
+        eye, _ = self.eye()
+        own = ImageFont.truetype(FONT, 28, index=FONT_INDEX)
+        n = len(self.vocab)
+        protos = lines.prototype_cells(self.vocab, own)
+        known = eye.look(protos)
+        printed = protos.reshape(n, -1).max(1) > 0
+        uni = np.maximum(self.mem.unigram[2 : 2 + n].astype(np.float64), 0) * printed
+        ink_mean = float((protos.reshape(n, -1).sum(1) / 255.0 * uni).sum() / uni.sum())
+        if self.text is not None:  # lines of the reader's own print, for its slant and letter height
+            sample = self.decode(self.text[: 64 * 60]).replace("\n", " ")
+        else:
+            order = np.argsort(-uni)[:40]
+            sample = " ".join("".join(self.vocab[i] for i in np.random.default_rng(0).permutation(order)[:6]) for _ in range(400))
+        own_lines = [t for t in (" ".join(sample[i : i + 64].split()) for i in range(0, len(sample), 64)) if t.strip()]
+        reference = lines.line_slant([lines.render_line(t, own) for t in own_lines])
+        own_height = float(np.median([lines.own_letter_height(own, t) for t in own_lines]))
+        images = lines.page_to_lines(ink, own_height, eye, known)
+        if not images:
+            return ""
+        _, after = lines.read_lines(images, eye, known, self.mem, self.par["eps"], n, self.index.get(" ", 0), 4 / 0.07, ink_mean, printed, reference=reference,
+                                    sense_for_gaps="mixture", always=True, depth=0.8, max_atoms=6)
+        return "\n".join("".join(self.vocab[x] for x in line) for line in after)
+
     def reference_slant(self):
         """The slant of the reader's own printed cells, each weighted by how often its character occurs."""
         if getattr(self, "_reference_slant", None) is None:
@@ -537,6 +572,7 @@ def main():
                 p.add_argument("--rule", default="page", choices=("page", "both", "e45"), help="how the reader gets used to the page: the page decides (E49, E50); both ways, for pages the eye can hardly read (E52); or the rule of E45")
                 p.add_argument("--rounds", type=int, default=3, help="rounds of getting used to the page (0: first reading only)")
                 p.add_argument("--cols", type=int, help="cells per row (default: the image width over 32)")
+                p.add_argument("--lines", action="store_true", help="the image is a page of printed lines at any size, not cut into cells (E53 to E55; Latin print)")
             p.add_argument("--prompt" if name == "write" else "--image", required=True)
     a = ap.parse_args()
     if a.cmd == "build":
@@ -559,6 +595,9 @@ def main():
     r = Reader.load(a.model)
     if a.cmd == "score":
         print(json.dumps(r.score(Path(a.text).read_text(encoding="utf-8"))))
+        return
+    if a.cmd == "read" and a.lines:
+        print(r.read_lines(a.image))
         return
     prompt = a.prompt if a.cmd == "write" else r.read_page(a.image, cols=a.cols, layer=None if a.layer == "pixels" else a.layer, beta=a.beta, memory=a.memory, rule=a.rule, rounds=a.rounds)
     out = r.write(prompt, a.chars, a.temperature, a.top_p, a.seed, max_copy=a.max_copy)
