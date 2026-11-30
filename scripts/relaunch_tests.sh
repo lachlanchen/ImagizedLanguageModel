@@ -16,5 +16,6 @@ start e34 references/evidence/e34_page_image/result.json "python3 -W ignore scri
 # E35 (training on 41 font families) was withdrawn on 30 November 2026 before any scoring: see references/font_coverage_protocol.md
 start e39 references/evidence/e39_reading_eye/result.json "python3 -W ignore scripts/e39_reading_eye.py"
 start e40 references/evidence/e40_eye_pose/result.json "python3 -W ignore scripts/e40_eye_pose.py"
+[ -f references/evidence/e40_eye_pose/result.json ] && start e41 references/evidence/e41_eye_adaptation/result.json "python3 -W ignore scripts/e41_eye_adaptation.py"
 # E36 runs in two processes (counts, then the suffix array) and waits by itself for free memory
 start e36 references/evidence/e36_suffix_memory_2p27/result.json "bash -c 'for i in 1 2; do python3 -W ignore scripts/e36_suffix_memory_2p27.py; done'"
