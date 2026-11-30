@@ -475,6 +475,22 @@ def main():
         num("PoolNinetySeven", S["faces_at_97_or_more"], "{:d}")
         best = max(e42["faces"].values(), key=lambda v: v["pooled"]["tokens_recognised"])
         num("PoolBest", 100 * best["pooled"]["tokens_recognised"], "{:.1f}")
+    e45 = load("e45_eye_page_rate/result.json")
+    if e45:
+        S = e45["summary"]
+        num("RateFaces", S["faces"], "{:d}")
+        num("RateWorse", S["pooled_worse_than_first_by_more_than_a_point"], "{:d}")
+        num("RateBetter", S["pooled_better_than_first"], "{:d}")
+        num("RateMedianBefore", 100 * S["earlier_median_tokens"]["first"], "{:.1f}")
+        num("RateMedian", 100 * S["earlier_median_tokens"]["pooled"], "{:.1f}")
+        num("RateWithin", S["earlier_within_0p20_bits"]["pooled"], "{:d}")
+        num("RateNinetySeven", S["earlier_at_97_or_more"]["pooled"], "{:d}")
+        num("RateFreshBefore", 100 * S["fresh_median_tokens"]["first"], "{:.1f}")
+        num("RateFresh", 100 * S["fresh_median_tokens"]["pooled"], "{:.1f}")
+        D = e45["earlier"]["DelaGothicOne-Regular.ttf"]
+        num("RateDelaBefore", 100 * D["first"]["tokens_recognised"], "{:.0f}")
+        num("RateDela", 100 * D["pooled"]["tokens_recognised"], "{:.0f}")
+        num("RateDecision", "yes" if e45["decisions"]["the_base_rate_was_the_fault"] else "no")
     e44 = load("e44_eye_selfcheck2/result.json")
     if e44:
         S = e44["summary"]
