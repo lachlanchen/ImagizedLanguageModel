@@ -77,7 +77,7 @@ How much text does a given quality cost? The count memory's loss at six sizes fr
 \ifdefined\nCorpusGain
 One change to the learner did better than the law. The page cache copies what followed an earlier occurrence of the last few characters on the page; the same can be done against the whole training text. Proposing what followed the longest exact match of 4 to 12 characters anywhere in that text lowers the loss by \nCorpusGain{} bits at $2^{23}$ characters (\nCorpusGainLo--\nCorpusGainHi) and by \nCorpusGainSmall{} bits at $2^{18}$: its value grows with data, where classes of similar meaning or shape gave gains that shrank\ifdefined\nClassGain{} (\nClassGainSmall{} to \nClassGain{} bits)\fi. The fitted curve has a lower floor, and a learner with a lower floor reaches qualities the other never does (Methods).
 \ifdefined\nSuffixGainD
-A suffix array of the training text searches every length from 4 to 24 characters at once and lets the text grow. We registered that the gain would keep growing up to $2^{26}$ characters and reach at least 0.15 bits there. It was \nSuffixGainA, \nSuffixGainB, \nSuffixGainC{} and \nSuffixGainD{} bits at $2^{23}$, $2^{24}$, $2^{25}$ and $2^{26}$ characters (\nSuffixGainLo--\nSuffixGainHi{} at the largest), where the system scores \nSuffixBits{} bits per character against \nSuffixBase{} in \nSuffixCPU{} CPU-seconds. More text gives more and longer matches: \nSuffixMatchedSmall\% of test characters had one at $2^{23}$ and \nSuffixMatched\% at $2^{26}$, and after a match of 24 characters the next character costs \nSuffixLongBits{} bits in place of \nSuffixLongBase.
+A suffix array of the training text searches every length from 4 to 24 characters at once and lets the text grow. We registered that the gain would keep growing up to $2^{26}$ characters and reach at least 0.15 bits there. It was \nSuffixGainA, \nSuffixGainB, \nSuffixGainC{} and \nSuffixGainD{} bits at $2^{23}$, $2^{24}$, $2^{25}$ and $2^{26}$ characters (\nSuffixGainLo--\nSuffixGainHi{} at the largest), where the system scores \nSuffixBits{} bits per character against \nSuffixBase{} in \nSuffixCPU{} CPU-seconds. More text gives more and longer matches: \nSuffixMatchedSmall\% of test characters had one at $2^{23}$ and \nSuffixMatched\% at $2^{26}$, and after a match of 24 characters the next character costs \nSuffixLongBits{} bits in place of \nSuffixLongBase.\ifdefined\nSuffixTwiceBits{} The count tables for twice that text did not fit the machine; the copy memory, which needs eight bytes per character and no tables, did. Given $2^{27}$ characters beside the counts of $2^{26}$, the system reached \nSuffixTwiceBits{} bits (registered: at most 5.04), \nSuffixTwiceGain{} below the counts, with a match for \nSuffixTwiceShare\% of test characters.\fi
 \fi
 \fi
 
@@ -296,8 +296,14 @@ E29 & Does copying from the whole training text at any length raise the exponent
 \fi
 \ifdefined\nSuffixGainD
 E31 & Does copying at every length keep its lead as the text grows to $2^{26}$ characters? & \nSuffixDecision: gains of \nSuffixGainA, \nSuffixGainB, \nSuffixGainC{} and \nSuffixGainD{} bits; \nSuffixBits{} against \nSuffixBase{} bits per character \\
+\ifdefined\nSuffixTwiceBits
+E36 & Does the lead still grow with the copy memory over $2^{27}$ characters? & Yes: \nSuffixTwiceBits{} bits per character (predicted at most 5.04), \nSuffixTwiceGain{} below the count system and \nSuffixTwiceOverHalf{} below E31 \\
+\fi
 \fi
 \ifdefined\nEyeSerifContextTokens
+\ifdefined\nMultiGap
+E12c & Does training the pixel lexicon on several faces make it independent of the face? & No: \nMultiGap{} bits lost in an unseen serif face (one training face: \nMultiGapOne; bar 0.5) after \nMultiHours{} hours of training \\
+\fi
 E30 & Does a layer trained on seven faces read unseen faces? & Print with context, yes (99.1\% of tokens); by the registered bars no; cursive faces no \\
 E33 & Does one trained layer read print, handwriting and old scripts? & No: handwriting \nNetHandContextTokens\% of tokens with context (bar missed); one of six historic stages \\
 E39 & Does an eye with no trained weight replace it? & By the bars no (serif \nEyeSerifContextAbove{} bits; bar 0.10). From stored means it names \nEyeHandExamplesImages\% of handwritten and \nEyeOracleExamplesImages\% of oracle-bone characters (the trained network \nNetHandAloneImages\% and \nNetOracleAloneImages\%) \\

@@ -524,6 +524,18 @@ def main():
                     num(f"Net{tag}{rt}Images", 100 * v["images_recognised"], "{:.1f}")
         if "fit" in e33:
             num("NetCPU", e33["fit"]["train_cpu_seconds"] + (e30["fit"]["train_cpu_seconds"] if e30 else 0), "{:,.0f}")
+    e36 = load("e36_suffix_memory_2p27/result.json")
+    if e36:
+        num("SuffixTwiceBits", e36["bits"], "{:.3f}")
+        num("SuffixTwiceGain", -e36["minus_e14"]["mean"], "{:.3f}")
+        num("SuffixTwiceOverHalf", -e36["minus_e31"]["mean"], "{:.3f}")
+        num("SuffixTwiceShare", 100 * e36["matched_share"], "{:.0f}")
+        num("SuffixTwiceSeconds", e36["suffix_array_build_cpu_seconds"] + e36["query_cpu_seconds"], "{:.0f}")
+    mf = load("e12_zh/multiform.json")
+    if mf:
+        num("MultiGap", mf["serif_minus_face"]["all"]["mean"], "{:.2f}")
+        num("MultiGapOne", mf["g_reference"]["gap"], "{:.2f}")
+        num("MultiHours", mf["train_seconds"] / 3600, "{:.1f}")
     e47 = load("e47_english/result.json")
     if e47:
         L, S = e47["language"], e47["summary"]
