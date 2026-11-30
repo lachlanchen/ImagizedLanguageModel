@@ -143,6 +143,8 @@ So the right statement is not that the reader discovers radicals. A pixel reader
 
 The co-gainers also follow **phonetic series**: 璜 lifts 墴, 熿, 曂, 磺 and 撗, all built on the sound component 黄. Semantic radicals and phonetic components are the two halves of how most Chinese characters were formed (形声). Both appear in the learning dynamics because both are shared image parts, which is exactly what makes the kernel non-diagonal.
 
+**Words from transitional statistics (E18).** Chinese and cuneiform do not mark word boundaries, so a visual reader must find its own units. Harris (1955) placed boundaries where the variety of possible next symbols rises, and 8-month-old infants segment speech from the same statistics (Saffran, Aslin & Newport 1996). A count memory holds exactly those statistics. On English novels with all spaces and punctuation removed, branching entropy from letter n-gram counts alone finds word boundaries at **F1 0.78** with one tuned threshold and **0.71** with a parameter-free peak rule, against 0.39 for a boundary at every gap and 0.24 for random boundaries ([protocol](word_discovery_protocol.md), [evidence](evidence/e18_word_discovery/result.json)). The test stream covers two held books, so the interval is weak.
+
 ## 4b. Why counting is cheap and the gradient is slow on the tail
 
 Three machine-checked facts explain why a count memory reaches its quality so much sooner than a gradient learner (`Counts.lean`, `Sufficiency.lean`):
