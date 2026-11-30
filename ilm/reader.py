@@ -282,14 +282,38 @@ class Reader:
         Image.fromarray(255 - sheet).save(path)
         return sheet.shape
 
-    def read_page(self, path, cols=None):
-        """Recognise a page image cell by cell: each cell is read as the printed
-        character it is nearest to (cosine similarity of ink). Empty cells are spaces."""
+    def read_page(self, path, cols=None, layer=None, beta=1.0, context=True):
+        """Recognise a page image cell by cell. Empty cells are spaces.
+
+        Without a layer each cell is read as the printed character it is nearest to
+        (cosine similarity of ink), which is exact for pages this tool wrote. With a
+        font-independent layer (`ilm.form_layer.FormLayer`, or a path to one) the
+        page may be in any face or hand: the layer proposes 16 signs per cell and the
+        reader picks, left to right, the one with the largest
+        beta * similarity / tau + log p(sign | what it has read so far)."""
         from PIL import Image
 
         ink = 255 - np.asarray(Image.open(path).convert("L"), np.float32)
         rows, cols = ink.shape[0] // CELL, cols or ink.shape[1] // CELL
         x = ink[: rows * CELL, : cols * CELL].reshape(rows, CELL, cols, CELL).transpose(0, 2, 1, 3).reshape(-1, CELL * CELL)
+        if layer is not None:
+            from ilm.form_layer import TAU, FormLayer
+
+            if not isinstance(layer, FormLayer):
+                layer = FormLayer(layer, self.cells())
+            cand, sim = layer.candidates(np.clip(x, 0, 255).astype(np.uint8).reshape(-1, CELL, CELL))
+            space, ids, out = self.index.get(" ", 0), [], []
+            for t in range(len(x)):
+                if x[t].max() < 32:  # an empty cell
+                    ids.append(space)
+                    out.append(" ")
+                    continue
+                score = (beta / TAU) * sim[t].astype(np.float64)
+                if context:
+                    score = score + np.log(np.maximum(self.next_distribution(ids)[cand[t]], 1e-30))
+                ids.append(int(cand[t, int(score.argmax())]))
+                out.append(self.vocab[ids[-1]])
+            return "".join(out).rstrip()
         g = self.cells().reshape(len(self.vocab), -1).astype(np.float32)
         gn = g / np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6)
         out = []
@@ -325,6 +349,9 @@ def main():
             p.add_argument("--chars", type=int, default=120), p.add_argument("--temperature", type=float, default=0.8)
             p.add_argument("--top-p", type=float, default=0.9), p.add_argument("--seed", type=int, default=0), p.add_argument("--png")
             p.add_argument("--max-copy", type=int, default=12, help="longest run that may be taken from the training text (0: no limit)")
+            if name == "read":
+                p.add_argument("--layer", help="a font-independent layer (directory with encoder.safetensors): read a page in any face or hand")
+                p.add_argument("--beta", type=float, default=1.0, help="weight of shape against context when reading through the layer")
             p.add_argument("--prompt" if name == "write" else "--image", required=True)
     a = ap.parse_args()
     if a.cmd == "build":
@@ -348,7 +375,7 @@ def main():
     if a.cmd == "score":
         print(json.dumps(r.score(Path(a.text).read_text(encoding="utf-8"))))
         return
-    prompt = a.prompt if a.cmd == "write" else r.read_page(a.image)
+    prompt = a.prompt if a.cmd == "write" else r.read_page(a.image, layer=a.layer, beta=a.beta)
     out = r.write(prompt, a.chars, a.temperature, a.top_p, a.seed, max_copy=a.max_copy)
     if a.cmd == "read":
         print("read:   ", prompt)

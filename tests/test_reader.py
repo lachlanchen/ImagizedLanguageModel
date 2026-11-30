@@ -82,3 +82,30 @@ def test_writing_does_not_recite_the_training_text():
     ids, mem = r.encode("the cat sat " + out), r.suffix()
     for i in range(12 + 7, len(ids) + 1):  # every run of 7 that ends in the written part
         assert mem.propose(ids[i - 7 : i][::-1], 7)[0] == 0
+
+
+def test_a_page_in_an_unseen_face_is_read_through_the_layer(tmp_path):
+    from pathlib import Path
+
+    import pytest
+    from PIL import Image, ImageDraw, ImageFont
+
+    serif, weights = Path("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc"), Path(__file__).resolve().parents[1] / "models/e30_font_layer"
+    if not serif.exists() or not (weights / "encoder.safetensors").exists():
+        pytest.skip("serif face or layer weights not present")
+    zh = "天地玄黃宇宙洪荒日月盈昃辰宿列張寒來暑往秋收冬藏閏餘成歲律呂調陽雲騰致雨露結為霜金生麗水玉出崑岡" * 30
+    vocab = vocabulary(zh)
+    index = {c: i for i, c in enumerate(vocab)}
+    ids = np.array([index[c] for c in zh], np.int64)
+    r = Reader.build(ids[:-300], vocab, ids[-300:], log=lambda *_: None)
+    text = zh[7:55]
+    font = ImageFont.truetype(str(serif), 28, index=2)
+    sheet = Image.new("L", (16 * 32, 3 * 32), 255)
+    for k, c in enumerate(text):
+        im = Image.new("L", (32, 32), 0)
+        d = ImageDraw.Draw(im)
+        l, t, rr, b = d.textbbox((0, 0), c, font=font)
+        d.text(((32 - (rr - l)) / 2 - l, (32 - (b - t)) / 2 - t), c, font=font, fill=255)
+        sheet.paste(Image.eval(im, lambda v: 255 - v), ((k % 16) * 32, (k // 16) * 32))
+    sheet.save(tmp_path / "serif.png")
+    assert r.read_page(tmp_path / "serif.png", layer=weights) == text
