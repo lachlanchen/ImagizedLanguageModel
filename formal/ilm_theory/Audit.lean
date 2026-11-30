@@ -170,3 +170,14 @@ open IlmTheory
 #print axioms Slant.canonical_form_invariant
 #print axioms Slant.reading_after_undoing_invariant
 #print axioms Slant.undoing_twice
+#print axioms PageDecides.left_mul_right
+#print axioms PageDecides.both_sides_posterior
+#print axioms PageDecides.both_sides_ratio
+#print axioms PageDecides.once_per_context
+#print axioms PageDecides.once_bounds_bias
+#print axioms PageDecides.contexts_overcome_shape
+#print axioms PageDecides.small_bias_keeps_the_eye
+#print axioms PageDecides.surer_form_keeps_the_sign
+#print axioms PageDecides.kept_not_lower
+#print axioms PageDecides.kept_rounds_never_lower
+#print axioms PageDecides.refused_round_changes_nothing

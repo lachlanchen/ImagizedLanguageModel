@@ -1631,6 +1631,94 @@
    "doc": "The undone form is a fixed point of undoing, when the measurement of a thing with nothing to undo is zero for it: measuring again finds nothing.",
    "statement": "theorem undoing_twice {G X : Type*} [AddGroup G] (act : G → X → X) (est : X → G) (hest : ∀ t x, est (act t x) = t + est x) (x : X) : est (act (-(est x)) x) = 0",
    "audited": false
+  },
+  {
+   "id": "left_mul_right",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "The two factors multiply back to the joint share.",
+   "statement": "theorem left_mul_right (hP : ∀ l c r, 0 < P l c r) [Nonempty R] (l : L) (c : C) (r : R) : left P l c * right P l c r = P l c r / ∑ c', ∑ r', P l c' r'",
+   "audited": false
+  },
+  {
+   "id": "both_sides_posterior",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "**Both sides.** The probability of a sign given the text on both sides is the product of its probability given what stands before and the probability of what stands after, made to sum to one. Using only what stands before leaves the second factor out.",
+   "statement": "theorem both_sides_posterior (hP : ∀ l c r, 0 < P l c r) [Nonempty R] [Nonempty C] (l : L) (c : C) (r : R) : P l c r / ∑ c', P l c' r = left P l c * right P l c r / ∑ c', left P l c' * right P l c' r",
+   "audited": false
+  },
+  {
+   "id": "both_sides_ratio",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "For two signs, the odds given both sides are the odds given what stands before times the ratio of how well each explains what stands after.",
+   "statement": "theorem both_sides_ratio (hP : ∀ l c r, 0 < P l c r) [Nonempty R] (l : L) (c c' : C) (r : R) : P l c r / P l c' r = (left P l c / left P l c') * (right P l c r / right P l c' r)",
+   "audited": false
+  },
+  {
+   "id": "once_per_context",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "**A repeated phrase counts once.** Weight each occurrence by one over the number of occurrences that have the same context. Then the sum over occurrences of anything that depends on the context alone is its sum over the distinct contexts.",
+   "statement": "theorem once_per_context (s : Finset ι) (ctx : ι → κ) (g : κ → ℝ) : ∑ t in s, g (ctx t) / ((s.filter (fun u => ctx u = ctx t)).card : ℝ) = ∑ y in s.image ctx, g y",
+   "audited": false
+  },
+  {
+   "id": "once_bounds_bias",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "So a bias of at most `b` in the reader's memory for each context adds at most `b` times the number of distinct contexts, however often the page repeats them.",
+   "statement": "theorem once_bounds_bias (s : Finset ι) (ctx : ι → κ) (g : κ → ℝ) (b : ℝ) (hg : ∀ y, g y ≤ b) : ∑ t in s, g (ctx t) / ((s.filter (fun u => ctx u = ctx t)).card : ℝ) ≤ (s.image ctx).card * b",
+   "audited": false
+  },
+  {
+   "id": "contexts_overcome_shape",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "**A form the eye does not know.** Let the eye prefer a wrong sign by `G`, and let every distinct context favour the right sign by at least `d`. With more than `G / d` distinct contexts the right sign has the greater evidence.",
+   "statement": "theorem contexts_overcome_shape (T : Finset κ) (right wrong : κ → ℝ) (sr sw G d : ℝ) (hG : sw - sr ≤ G) (hd : ∀ y ∈ T, d ≤ right y - wrong y) (hn : G < T.card * d) : sw + ∑ y in T, wrong y < sr + ∑ y in T, right y",
+   "audited": false
+  },
+  {
+   "id": "small_bias_keeps_the_eye",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "**A small bias does not overturn the eye.** If the eye prefers its sign by `G` and each distinct context favours another sign by at most `b`, the eye's sign keeps the greater evidence as long as the page has fewer than `G / b` distinct contexts.",
+   "statement": "theorem small_bias_keeps_the_eye (T : Finset κ) (eye other : κ → ℝ) (se so G b : ℝ) (hG : G ≤ se - so) (hb : ∀ y ∈ T, other y - eye y ≤ b) (hn : T.card * b < G) : so + ∑ y in T, other y < se + ∑ y in T, eye y",
+   "audited": false
+  },
+  {
+   "id": "surer_form_keeps_the_sign",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "**One sign per form.** Two forms want the same sign. The first has evidence `a₁` for it and `a₂` for its next choice, the second `b₁` and `b₂`. Letting the form with the larger gap keep the sign gives the larger total.",
+   "statement": "theorem surer_form_keeps_the_sign (a₁ a₂ b₁ b₂ : ℝ) (h : b₁ - b₂ ≤ a₁ - a₂) : a₂ + b₁ ≤ a₁ + b₂",
+   "audited": false
+  },
+  {
+   "id": "kept_not_lower",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem kept_not_lower (J : X → ℝ) (step : X → X) (x : X) : J x ≤ J (kept J step x)",
+   "audited": false
+  },
+  {
+   "id": "kept_rounds_never_lower",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "**The check.** Whatever the rule proposes, the page as read is never less probable after any number of rounds than at the first reading.",
+   "statement": "theorem kept_rounds_never_lower (J : X → ℝ) (step : X → X) (x : X) (k : ℕ) : J x ≤ J (after J step x k)",
+   "audited": false
+  },
+  {
+   "id": "refused_round_changes_nothing",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "And once a round is refused the reading stays: a refused proposal changes nothing.",
+   "statement": "theorem refused_round_changes_nothing (J : X → ℝ) (step : X → X) (x : X) (h : ¬ J x < J (step x)) : kept J step x = x",
+   "audited": false
   }
  ],
  "edges": [
@@ -2137,9 +2225,21 @@
   {
    "source": "canonical_form_invariant",
    "target": "reading_after_undoing_invariant"
+  },
+  {
+   "source": "left_mul_right",
+   "target": "both_sides_posterior"
+  },
+  {
+   "source": "once_per_context",
+   "target": "once_bounds_bias"
+  },
+  {
+   "source": "kept_not_lower",
+   "target": "kept_rounds_never_lower"
   }
  ],
- "audited": 165,
+ "audited": 176,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -2164,6 +2264,7 @@
   "PageImage",
   "Eye",
   "Line",
-  "Slant"
+  "Slant",
+  "PageDecides"
  ]
 }

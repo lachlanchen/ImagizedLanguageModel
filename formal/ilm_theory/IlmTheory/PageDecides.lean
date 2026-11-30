@@ -1,0 +1,192 @@
+/-
+The page decides.
+
+After a first reading, every distinct form on a page is given the sign that the
+whole page supports. These are the facts behind the rule of experiment E49:
+
+* what stands after a sign is evidence about it just as what stands before is, and
+  the two multiply (`both_sides_posterior`, `both_sides_ratio`);
+* a phrase the page repeats is counted once: with each occurrence weighted by one
+  over the number of occurrences of its context, the sum over occurrences is the sum
+  over distinct contexts (`once_per_context`);
+* however far the eye is from the right sign, enough distinct contexts bring it
+  back, and a small bias in the reader's memory cannot overturn the eye until there
+  are many (`contexts_overcome_shape`, `small_bias_keeps_the_eye`);
+* when two forms claim one sign, giving it to the surer one is the better of the two
+  ways (`surer_form_keeps_the_sign`);
+* a round is kept only if the page as read becomes more probable, so the reading
+  never gets less probable than the first (`kept_rounds_never_lower`).
+-/
+import Mathlib.Algebra.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic
+
+namespace IlmTheory.PageDecides
+
+open Finset
+
+section BothSides
+
+variable {L C R : Type*} [Fintype C] [Fintype R]
+
+-- `P l c r`: how often the text `l`, then the sign `c`, then the text `r` occurs.
+variable (P : L → C → R → ℝ)
+
+/-- The sign given what stands before it. -/
+noncomputable def left (l : L) (c : C) : ℝ := (∑ r, P l c r) / ∑ c', ∑ r, P l c' r
+
+/-- What stands after, given what stands before and the sign. -/
+noncomputable def right (l : L) (c : C) (r : R) : ℝ := P l c r / ∑ r', P l c r'
+
+/-- The two factors multiply back to the joint share. -/
+theorem left_mul_right (hP : ∀ l c r, 0 < P l c r) [Nonempty R] (l : L) (c : C) (r : R) :
+    left P l c * right P l c r = P l c r / ∑ c', ∑ r', P l c' r' := by
+  unfold left right
+  have h : 0 < ∑ r', P l c r' := Finset.sum_pos (fun r' _ => hP l c r') Finset.univ_nonempty
+  rw [div_mul_div_comm, mul_comm (∑ r', P l c r') (P l c r), mul_div_mul_right _ _ h.ne']
+
+/-- **Both sides.** The probability of a sign given the text on both sides is the
+product of its probability given what stands before and the probability of what
+stands after, made to sum to one. Using only what stands before leaves the second
+factor out. -/
+theorem both_sides_posterior (hP : ∀ l c r, 0 < P l c r) [Nonempty R] [Nonempty C]
+    (l : L) (c : C) (r : R) :
+    P l c r / ∑ c', P l c' r
+      = left P l c * right P l c r / ∑ c', left P l c' * right P l c' r := by
+  have hz : 0 < ∑ c', ∑ r', P l c' r' :=
+    Finset.sum_pos (fun c' _ => Finset.sum_pos (fun r' _ => hP l c' r') Finset.univ_nonempty)
+      Finset.univ_nonempty
+  have hs : 0 < ∑ c', P l c' r := Finset.sum_pos (fun c' _ => hP l c' r) Finset.univ_nonempty
+  simp only [left_mul_right P hP]
+  rw [← Finset.sum_div]
+  field_simp
+
+/-- For two signs, the odds given both sides are the odds given what stands before
+times the ratio of how well each explains what stands after. -/
+theorem both_sides_ratio (hP : ∀ l c r, 0 < P l c r) [Nonempty R] (l : L) (c c' : C) (r : R) :
+    P l c r / P l c' r = (left P l c / left P l c') * (right P l c r / right P l c' r) := by
+  have hz : 0 < ∑ a, ∑ r', P l a r' :=
+    Finset.sum_pos (fun a _ => Finset.sum_pos (fun r' _ => hP l a r') Finset.univ_nonempty)
+      ⟨c, Finset.mem_univ c⟩
+  have h1 : 0 < ∑ r', P l c r' := Finset.sum_pos (fun r' _ => hP l c r') Finset.univ_nonempty
+  have h2 : 0 < ∑ r', P l c' r' := Finset.sum_pos (fun r' _ => hP l c' r') Finset.univ_nonempty
+  have h3 := hP l c' r
+  unfold left right
+  field_simp
+  ring
+
+end BothSides
+
+section Once
+
+variable {ι κ : Type*} [DecidableEq κ]
+
+/-- **A repeated phrase counts once.** Weight each occurrence by one over the number
+of occurrences that have the same context. Then the sum over occurrences of anything
+that depends on the context alone is its sum over the distinct contexts. -/
+theorem once_per_context (s : Finset ι) (ctx : ι → κ) (g : κ → ℝ) :
+    ∑ t in s, g (ctx t) / ((s.filter (fun u => ctx u = ctx t)).card : ℝ)
+      = ∑ y in s.image ctx, g y := by
+  rw [← Finset.sum_fiberwise_of_maps_to (g := ctx) (t := s.image ctx)
+    (fun x hx => Finset.mem_image_of_mem ctx hx)]
+  refine Finset.sum_congr rfl (fun y hy => ?_)
+  obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy
+  have hne : (s.filter (fun u => ctx u = ctx x)).Nonempty :=
+    ⟨x, Finset.mem_filter.mpr ⟨hx, rfl⟩⟩
+  have hc : ((s.filter (fun u => ctx u = ctx x)).card : ℝ) ≠ 0 := by
+    exact_mod_cast hne.card_pos.ne'
+  have : ∀ t ∈ s.filter (fun u => ctx u = ctx x),
+      g (ctx t) / ((s.filter (fun u => ctx u = ctx t)).card : ℝ)
+        = g (ctx x) / ((s.filter (fun u => ctx u = ctx x)).card : ℝ) := by
+    intro t ht
+    rw [(Finset.mem_filter.mp ht).2]
+  rw [Finset.sum_congr rfl this, Finset.sum_const, nsmul_eq_mul]
+  field_simp
+
+/-- So a bias of at most `b` in the reader's memory for each context adds at most `b`
+times the number of distinct contexts, however often the page repeats them. -/
+theorem once_bounds_bias (s : Finset ι) (ctx : ι → κ) (g : κ → ℝ) (b : ℝ)
+    (hg : ∀ y, g y ≤ b) :
+    ∑ t in s, g (ctx t) / ((s.filter (fun u => ctx u = ctx t)).card : ℝ)
+      ≤ (s.image ctx).card * b := by
+  rw [once_per_context]
+  calc ∑ y in s.image ctx, g y ≤ ∑ _y in s.image ctx, b := Finset.sum_le_sum (fun y _ => hg y)
+    _ = (s.image ctx).card * b := by rw [Finset.sum_const, nsmul_eq_mul]
+
+end Once
+
+section Enough
+
+variable {κ : Type*}
+
+/-- **A form the eye does not know.** Let the eye prefer a wrong sign by `G`, and let
+every distinct context favour the right sign by at least `d`. With more than `G / d`
+distinct contexts the right sign has the greater evidence. -/
+theorem contexts_overcome_shape (T : Finset κ) (right wrong : κ → ℝ) (sr sw G d : ℝ)
+    (hG : sw - sr ≤ G) (hd : ∀ y ∈ T, d ≤ right y - wrong y) (hn : G < T.card * d) :
+    sw + ∑ y in T, wrong y < sr + ∑ y in T, right y := by
+  have h : (T.card : ℝ) * d ≤ ∑ y in T, (right y - wrong y) := by
+    calc (T.card : ℝ) * d = ∑ _y in T, d := by rw [Finset.sum_const, nsmul_eq_mul]
+      _ ≤ ∑ y in T, (right y - wrong y) := Finset.sum_le_sum hd
+  rw [Finset.sum_sub_distrib] at h
+  linarith
+
+/-- **A small bias does not overturn the eye.** If the eye prefers its sign by `G`
+and each distinct context favours another sign by at most `b`, the eye's sign keeps
+the greater evidence as long as the page has fewer than `G / b` distinct contexts. -/
+theorem small_bias_keeps_the_eye (T : Finset κ) (eye other : κ → ℝ) (se so G b : ℝ)
+    (hG : G ≤ se - so) (hb : ∀ y ∈ T, other y - eye y ≤ b) (hn : T.card * b < G) :
+    so + ∑ y in T, other y < se + ∑ y in T, eye y := by
+  have h : ∑ y in T, (other y - eye y) ≤ (T.card : ℝ) * b := by
+    calc ∑ y in T, (other y - eye y) ≤ ∑ _y in T, b := Finset.sum_le_sum hb
+      _ = (T.card : ℝ) * b := by rw [Finset.sum_const, nsmul_eq_mul]
+  rw [Finset.sum_sub_distrib] at h
+  linarith
+
+end Enough
+
+/-- **One sign per form.** Two forms want the same sign. The first has evidence `a₁`
+for it and `a₂` for its next choice, the second `b₁` and `b₂`. Letting the form with
+the larger gap keep the sign gives the larger total. -/
+theorem surer_form_keeps_the_sign (a₁ a₂ b₁ b₂ : ℝ) (h : b₁ - b₂ ≤ a₁ - a₂) :
+    a₂ + b₁ ≤ a₁ + b₂ := by linarith
+
+section Veto
+
+variable {X : Type*}
+
+/-- One round with the check: the new reading is kept only if the page as read
+becomes more probable. -/
+noncomputable def kept (J : X → ℝ) (step : X → X) (x : X) : X :=
+  if J x < J (step x) then step x else x
+
+/-- The reading after `k` rounds. -/
+noncomputable def after (J : X → ℝ) (step : X → X) (x : X) : ℕ → X
+  | 0 => x
+  | k + 1 => kept J step (after J step x k)
+
+theorem kept_not_lower (J : X → ℝ) (step : X → X) (x : X) : J x ≤ J (kept J step x) := by
+  unfold kept
+  split_ifs with h
+  · exact h.le
+  · exact le_refl _
+
+/-- **The check.** Whatever the rule proposes, the page as read is never less
+probable after any number of rounds than at the first reading. -/
+theorem kept_rounds_never_lower (J : X → ℝ) (step : X → X) (x : X) (k : ℕ) :
+    J x ≤ J (after J step x k) := by
+  induction k with
+  | zero => exact le_refl _
+  | succ k ih => exact ih.trans (kept_not_lower J step _)
+
+/-- And once a round is refused the reading stays: a refused proposal changes nothing. -/
+theorem refused_round_changes_nothing (J : X → ℝ) (step : X → X) (x : X)
+    (h : ¬ J x < J (step x)) : kept J step x = x := by
+  unfold kept
+  rw [if_neg h]
+
+end Veto
+
+end IlmTheory.PageDecides
