@@ -335,6 +335,17 @@ def main():
         num("CorpusGamma", e29["power_law"]["corpus_induction"]["gamma"], "{:.3f}")
         num("CorpusExponent", "yes" if e29["decision"]["exponent_rises"] else "no")
         num("CorpusMatched", 100 * (1 - e29["by_corpus_match"]["none"]["share"]), "{:.0f}")
+    e38 = load("e38_meaning_composition/result.json")
+    if e38:
+        c = e38["compositions"]
+        num("ComposeWords", e38["words"], "{:,d}")
+        num("ComposeSum", 100 * c["sum"]["first"], "{:.1f}")
+        num("ComposeSingle", 100 * c[e38["sum_minus_better_single"]["single"]]["first"], "{:.1f}")
+        num("ComposeProduct", 100 * c["product"]["first"], "{:.1f}")
+        num("ComposeChance", 100 * e38["chance"], "{:.2f}")
+        num("ComposeSumTen", 100 * c["sum"]["first_ten"], "{:.0f}")
+        num("ComposeGainLo", 100 * e38["sum_minus_better_single"]["lo"], "{:.1f}")
+        num("ComposeGainHi", 100 * e38["sum_minus_better_single"]["hi"], "{:.1f}")
     e15 = load("e15_zh/summary.json")
     if e15:
         num("TiltTable", e15["bits"]["KT"], "{:.4f}")
