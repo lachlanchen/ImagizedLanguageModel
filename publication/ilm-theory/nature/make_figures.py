@@ -457,6 +457,13 @@ def main():
         num("FreshBetter", sum(v["readers"]["eye"]["tokens_recognised"] > v["readers"]["e39_eye"]["tokens_recognised"] for v in Fa), "{:d}")
         num("FreshWorst", 100 * min(v["readers"]["eye_with_context"]["tokens_recognised"] for v in Fa), "{:.0f}")
         num("FreshNinety", sum(v["readers"]["eye_with_context"]["tokens_recognised"] >= 0.9 for v in Fa), "{:d}")
+    hp = HERE / "figures/handpage.json"
+    if hp.exists():
+        H = json.loads(hp.read_text())
+        num("HandPageChars", H["characters"], "{:d}")
+        num("HandPageCells", H["handwritten_cells"], "{:d}")
+        num("HandPageRight", 100 * H["read_right_with_stored_examples"], "{:.0f}")
+        num("HandPagePrint", 100 * H["read_right_from_print_alone"], "{:.0f}")
     e42 = load("e42_eye_consistency/result.json")
     if e42:
         S = e42["summary"]

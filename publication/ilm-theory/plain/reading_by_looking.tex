@@ -77,9 +77,14 @@ The model learns them the way one keeps a notebook: for each character it stores
 \end{itemize}
 
 \begin{center}
+\includegraphics[width=\linewidth]{../nature/figures/handpage.png}
+\end{center}
+{\small\textbf{Figure 2. A handwritten page, read by the model.} The text is from an article the model never saw. \nHandPageCells{} of its \nHandPageChars{} characters were written by hand, by different people, and none of these particular samples was among the model's examples. Under each line is what the model reads. Blue is right; orange is wrong, with the right character in small grey beside it. It reads \nHandPageRight\% of the page. Knowing only print it would read \nHandPagePrint\%.}
+
+\begin{center}
 \includegraphics[width=\linewidth]{../nature/figures/reads.png}
 \end{center}
-{\small\textbf{Figure 2. What the model reads, on images it has never seen.} Fourteen handwritten characters, fourteen oracle-bone characters and fourteen seal-script characters, picked by lot and not by how they turned out. Under each is the character the eye names by itself, without using the surrounding text. Blue is right. Orange is wrong, with the right answer beside it in grey. Many of the misses are near-misses a person could make, and several of the seal-script ``misses'' are the old and the simplified spelling of the same character, which have one and the same seal form.}
+{\small\textbf{Figure 3. What the model reads, one character at a time.} Fourteen handwritten characters, fourteen oracle-bone characters and fourteen seal-script characters, picked by lot and not by how they turned out. Under each is the character the eye names by itself, without using the surrounding text. Blue is right. Orange is wrong, with the right answer beside it in grey. Many of the misses are near-misses a person could make, and several of the seal-script ``misses'' are the old and the simplified spelling of the same character, which have one and the same seal form.}
 \fi
 
 \head{5. Understanding what was read: four memories, none of them trained}
@@ -89,7 +94,7 @@ To understand text is, to a first approximation, to know what is likely to come 
 \item \textbf{What usually follows the last three characters?} It has counted this in a large text.
 \item \textbf{What has this page already said?} Words that have appeared tend to appear again.
 \item \textbf{Where have I seen these last few words before, and what came next there?} It keeps the text it learned from and looks the phrase up.
-\item \textbf{What is this page about?} It makes one picture of the whole page and compares it with a picture kept for each character (Figure 3).
+\item \textbf{What is this page about?} It makes one picture of the whole page and compares it with a picture kept for each character (Figure 4).
 \end{enumerate}
 
 All four are made by \emph{counting}. Nothing is adjusted by trial and error, which is how neural networks learn and why they need so much computation.
@@ -97,7 +102,7 @@ All four are made by \emph{counting}. Nothing is adjusted by trial and error, wh
 \begin{center}
 \includegraphics[width=0.86\linewidth]{../nature/figures/page_images.png}
 \end{center}
-{\small\textbf{Figure 3. The page as one picture.} Left: three short passages the model had never seen. Middle: the picture of each page; every dot is one common character that the passage uses. Right: the ten characters the picture most strongly ``calls for'' that the passage has \emph{not} used yet. After a passage about the legendary kings Yao and Shun, the first character called for is \zh{79B9}, Yu, the king who came after them. After a passage about forests come \emph{shrub}, \emph{wet} and \emph{warm}. After a list of actors born in 1986 come \emph{male}, \emph{actor}, \emph{idol}, and two sports.}
+{\small\textbf{Figure 4. The page as one picture.} Left: three short passages the model had never seen. Middle: the picture of each page; every dot is one common character that the passage uses. Right: the ten characters the picture most strongly ``calls for'' that the passage has \emph{not} used yet. After a passage about the legendary kings Yao and Shun, the first character called for is \zh{79B9}, Yu, the king who came after them. After a passage about forests come \emph{shrub}, \emph{wet} and \emph{warm}. After a list of actors born in 1986 come \emph{male}, \emph{actor}, \emph{idol}, and two sports.}
 
 \head{6. How well does it work?}
 We score a model by a guessing game. Before each character of a text it has never seen, the model spreads its bets over all \nChoicesNone{} characters it knows. The score says how unsure it was: ``as unsure as if it had to choose among $N$ equally likely characters''. Smaller is better. A model that knew nothing would be at $N=\nChoicesNone$.
@@ -114,7 +119,7 @@ We score a model by a guessing game. Before each character of a text it has neve
 \end{axis}
 \end{tikzpicture}
 \end{center}
-{\small\textbf{Figure 4. The guessing game on Chinese Wikipedia.} Blue: the counting model with more and more of its memories. Orange: a small neural network (a transformer with two million adjustable numbers) given the same text. All times are on one ordinary processor without a graphics card.}
+{\small\textbf{Figure 5. The guessing game on Chinese Wikipedia.} Blue: the counting model with more and more of its memories. Orange: a small neural network (a transformer with two million adjustable numbers) given the same text. All times are on one ordinary processor without a graphics card.}
 
 \begin{itemize}[leftmargin=1.4em]
 \item Counting what follows three characters brings the model from \nChoicesNone{} choices to \nChoicesCounts{} in 14 seconds.
@@ -134,7 +139,7 @@ The model also keeps a small picture for the \emph{meaning} of each character: a
 \begin{center}
 \includegraphics[width=0.5\linewidth]{../nature/figures/meaning_images.png}
 \end{center}
-{\small\textbf{Figure 5. Meaning pictures.} Each row holds four characters of one kind: waters, metals, ways of using words, illnesses, animals, directions. Pictures in the same row look alike.}
+{\small\textbf{Figure 6. Meaning pictures.} Each row holds four characters of one kind: waters, metals, ways of using words, illnesses, animals, directions. Pictures in the same row look alike.}
 
 Three things we found, and how sure we are:
 \begin{itemize}[leftmargin=1.4em]
@@ -149,7 +154,7 @@ We assembled a collection of Chinese characters as they were written at seven st
 \begin{center}
 \includegraphics[width=0.9\linewidth]{../nature/figures/lineage.png}
 \end{center}
-{\small\textbf{Figure 6. The same characters through time.} Each row is one character, from its oldest surviving form on the left to modern print on the right.}
+{\small\textbf{Figure 7. The same characters through time.} Each row is one character, from its oldest surviving form on the left to modern print on the right.}
 
 An old script is not a different typeface. It is a different set of shapes, and a person has to learn it; so does the model. Two honest results:
 \begin{itemize}[leftmargin=1.4em]
