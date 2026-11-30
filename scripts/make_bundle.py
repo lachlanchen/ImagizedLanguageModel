@@ -67,7 +67,7 @@ def main():
             add(p, f"6_code/scripts/{p.relative_to(ROOT / 'scripts').as_posix()}")
     for name in ("test_reader.py", "test_suffix_memory.py", "test_ptlm.py", "test_e14.py"):
         add(ROOT / "tests" / name, f"6_code/tests/{name}")
-    tree(ROOT / "models/reader_zh", "7_model/reader_zh")
+    tree(ROOT / "models/reader_zh", "7_model/reader_zh", lambda p: p.name != "suffix_cache.npy")  # rebuilt on first use
     tree(ROOT / "models/e17_cross_era", "7_model/e17_cross_era")
     tree(ROOT / "models/e30_font_layer", "7_model/e30_font_layer")
     tree(ROOT / "models/e33_one_layer", "7_model/e33_one_layer")
