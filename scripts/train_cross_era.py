@@ -101,11 +101,28 @@ def train(half, D):
                      train_cpu_seconds=round(time.process_time() - c0, 1), log=log)
 
 
-def topk(zq, zg, target):
-    sim = zq @ zg.T
-    true = sim[torch.arange(len(zq)), target]
-    rank = (sim > true[:, None]).sum(1)
+def topk(zq, zg, target, chunk=4096):
+    """Rank of the true gallery item for every query, in chunks of queries so the
+    similarity matrix never exceeds chunk x gallery (the unchunked form was killed
+    by the kernel for memory after both encoders had been trained)."""
+    rank = torch.empty(len(zq), dtype=torch.long)
+    for a in range(0, len(zq), chunk):
+        sim = zq[a : a + chunk] @ zg.T
+        true = sim[torch.arange(len(sim)), target[a : a + chunk]]
+        rank[a : a + chunk] = (sim > true[:, None]).sum(1)
     return (rank == 0).numpy(), (rank < 10).numpy()
+
+
+def recovered_fit(half, D):
+    """The fit record of an encoder whose training finished before the process was
+    killed: the weights were already on disk and the loss log is in the kept log."""
+    killed = DATA / "train_killed_exit137.log"
+    rows = [json.loads(line) for line in killed.read_text().splitlines() if line.startswith("{")]
+    rows = [r for r in rows if r.get("half") == half]
+    pool = np.flatnonzero((D["fold"][D["char"]] == half) & D["ok"][D["char"]] & D["nonempty"])
+    return dict(train_images=int(len(pool)), train_wall_seconds=rows[-1]["seconds"], train_cpu_seconds=None,
+                log=[dict(step=r["step"], loss=r["loss"]) for r in rows],
+                note="trained in the run killed during evaluation (exit 137); weights reloaded from disk, CPU seconds not recorded")
 
 
 def main():
@@ -126,10 +143,16 @@ def main():
     untrained = EraEncoder().eval()
     trained, fits = {}, {}
     MODELS.mkdir(parents=True, exist_ok=True)
-    from safetensors.torch import save_file
+    from safetensors.torch import load_file, save_file
     for half in (0, 1):
+        saved = MODELS / f"trained_on_half{half}.safetensors"
+        if saved.exists():
+            trained[half] = EraEncoder().eval()
+            trained[half].load_state_dict(load_file(saved))
+            fits[half] = recovered_fit(half, D)
+            continue
         trained[half], fits[half] = train(half, D)
-        save_file({k: v.contiguous() for k, v in trained[half].state_dict().items()}, MODELS / f"trained_on_half{half}.safetensors")
+        save_file({k: v.contiguous() for k, v in trained[half].state_dict().items()}, saved)
     res = dict(protocol="references/cross_era_protocol.md", fits={str(k): v for k, v in fits.items()}, held_out={}, open_set={}, reading={})
     # ---- endpoints 1 and 2: held-out characters, per era
     per = {name: {e: dict(top1=[], top10=[], o1=[], o10=[], chars=[], ochars=[]) for e in range(6)} for name in ("raw_pixels", "untrained", "learned")}
