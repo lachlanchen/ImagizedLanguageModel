@@ -1,6 +1,6 @@
 # E35: how many faces until an unseen face is read? (registered protocol)
 
-Registered 30 November 2026, before any code for this test was written. Counted beforehand: each face's coverage of the inventory. The held-out families and the order in which families are added were drawn by a recorded seed before anything was trained (`data/fonts/more/families.json`, seed 20261135).
+Registered 30 November 2026, before any code for this test was written. Counted beforehand: each face's coverage of the inventory. The held-out families and the order in which families are added were drawn by a recorded seed before anything was trained (`references/evidence/e35_font_coverage/families.json`, seed 20261135).
 
 ## Observed failure
 

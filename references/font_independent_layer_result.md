@@ -40,7 +40,7 @@ The layer misreads 740 of the serif face's characters, 4.0% of the page's tokens
 
 A third of the page's Latin letters are misread, 5.5% of its digits and 2.5% of its Chinese characters. Most of these are pairs of signs in the 22,298-sign inventory that share a form, or nearly do. This is the case of `canonical_layer_iff_legible`: when two signs have one form, no reader of shape alone can be exact.
 
-The inventory is not legible even in its own canonical face. 605 signs have a canonical cell identical to another sign's (`大` and the Kangxi radical `⼤`, `日` and `⽇`, the kinds of space); they are 5.1% of test tokens. Reading the *canonical* page through the layer, or through raw pixels, already gets 1.6% of tokens wrong and costs 0.087 bits. So 0.09 of the serif page's 0.37 bits is owed to the inventory, not to the serif face, and the 0.10-bit bar was not reachable by any shape-only reader with this inventory by a margin of only 0.01. With context the serif page costs 0.07 bits, less than the canonical page read by shape alone.
+The inventory is not legible even in its own canonical face. 605 signs have a canonical cell identical to another sign's (`大` and the Kangxi radical `⼤`, `日` and `⽇`, the kinds of space); they are 5.1% of test tokens. Reading the *canonical* page through the layer, or through raw pixels, already gets 1.6% of tokens wrong and costs 0.087 bits. So 0.09 of the serif page's 0.37 bits is owed to the inventory, not to the serif face, and a reader of shape alone could have met the 0.10-bit bar with at most 0.013 bits to spare. With context the serif page costs 0.07 bits, less than the canonical page read by shape alone.
 
 ## Reading
 
