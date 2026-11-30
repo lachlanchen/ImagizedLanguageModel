@@ -350,45 +350,40 @@ class Reader:
         return np.log((1 - self.base.eps) * uni / uni.sum() + self.base.eps / n)
 
     def _settle(self, seen, x, cand, sim, ids, weight, rounds):
-        """Getting used to the page (E42, E44). Identical cells are one form. Each
-        form's evidence for a sign is its shape and base rate once, and at every
-        occurrence log p(sign | context) - log P(sign). A pass over the page gives
-        that total for the reading in hand and the reading the evidence proposes;
-        the proposal is adopted only if its own total is higher."""
+        """Getting used to the page (E42, E45). Identical cells are one form. A pass
+        over the page as read gives the reader's probability of every character at
+        every cell and, from those, its own average for each character on this page.
+        A form's evidence for a candidate is its shape and that average once, and at
+        every occurrence log p(candidate | context) - log(average): how much more
+        probable the candidate is there than anywhere on the page. Each form takes
+        its best candidate and the page is read again."""
         _, form = np.unique(seen.reshape(len(seen), -1), axis=0, return_inverse=True)
         form = form.reshape(-1)
         inked = np.flatnonzero(x.max(1) >= 32)
-        log_prior = self._log_base_rate()
+        if not len(inked):
+            return list(ids)
         first = {}
         for t in inked:
             first.setdefault(int(form[t]), int(t))
-
-        def sweep(reading):
-            acc = {f: np.zeros(cand.shape[1]) for f in first}
-            own, fit, seen_n = 0.0, {f: 0.0 for f in first}, {f: 0 for f in first}
+        cur = list(ids)
+        for _ in range(rounds):
+            rate, logs = np.zeros(len(self.vocab)), {}
+            for t in inked:
+                p = self.next_distribution(cur[:t])
+                rate += p
+                logs[int(t)] = np.log(np.maximum(p[cand[first[int(form[t])]]], 1e-30))
+            log_rate = np.log(np.maximum(rate / len(inked), 1e-30))
+            acc = {f: weight * sim[t0].astype(np.float64) + log_rate[cand[t0]] for f, t0 in first.items()}
             for t in inked:
                 f = int(form[t])
-                c = cand[first[f]]
-                p = self.next_distribution(reading[:t])
-                acc[f] += np.log(np.maximum(p[c], 1e-30)) - log_prior[c]
-                own += float(np.log(max(p[reading[t]], 1e-30)) - log_prior[reading[t]])
-                k = np.flatnonzero(c == reading[t])
-                fit[f] += (weight * sim[first[f], k[0]] if len(k) else weight * sim[first[f]].min()) + log_prior[reading[t]]
-                seen_n[f] += 1
-            total = own + sum(fit[f] / seen_n[f] for f in first)
-            choice = {f: int(cand[t0, int((weight * sim[t0] + log_prior[cand[t0]] + acc[f]).argmax())]) for f, t0 in first.items()}
-            proposal = list(reading)
+                acc[f] = acc[f] + logs[int(t)] - log_rate[cand[first[f]]]
+            choice = {f: int(cand[t0, int(acc[f].argmax())]) for f, t0 in first.items()}
+            nxt = list(cur)
             for t in inked:
-                proposal[t] = choice[int(form[t])]
-            return total, proposal
-
-        cur = list(ids)
-        j_cur, proposal = sweep(cur)
-        for _ in range(rounds):
-            j_new, following = sweep(proposal)
-            if j_new <= j_cur:
+                nxt[t] = choice[int(form[t])]
+            if nxt == cur:
                 break
-            cur, j_cur, proposal = proposal, j_new, following
+            cur = nxt
         return cur
 
     def read_page(self, path, cols=None, layer="eye", beta=4.0, context=True, rounds=2, memory=None):
