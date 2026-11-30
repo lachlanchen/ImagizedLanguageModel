@@ -181,3 +181,5 @@ open IlmTheory
 #print axioms PageDecides.kept_not_lower
 #print axioms PageDecides.kept_rounds_never_lower
 #print axioms PageDecides.refused_round_changes_nothing
+#print axioms PageDecides.same_contexts_same_evidence
+#print axioms PageDecides.enough_contexts

@@ -1689,6 +1689,22 @@
    "audited": false
   },
   {
+   "id": "same_contexts_same_evidence",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "**What context cannot tell apart.** If two signs are equally likely in every context that occurs on the page, the contexts give them the same evidence, however many there are: the choice between them rests on shape alone. (Digits standing in the same places are the case met in practice.)",
+   "statement": "theorem same_contexts_same_evidence {κ : Type*} (T : Finset κ) (a b : κ → ℝ) (sa sb : ℝ) (h : ∀ y ∈ T, a y = b y) : (sa + ∑ y in T, a y) - (sb + ∑ y in T, b y) = sa - sb",
+   "audited": false
+  },
+  {
+   "id": "enough_contexts",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "**How many occurrences a form needs.** If each distinct context favours the right sign by at least `d > 0` and the eye prefers a wrong sign by at most `G`, any number of distinct contexts above `G / d` is enough.",
+   "statement": "theorem enough_contexts (G d : ℝ) (hd : 0 < d) (n : ℕ) (hn : G / d < n) : G < n * d",
+   "audited": false
+  },
+  {
    "id": "surer_form_keeps_the_sign",
    "module": "PageDecides",
    "kind": "theorem",
@@ -2239,7 +2255,7 @@
    "target": "kept_rounds_never_lower"
   }
  ],
- "audited": 176,
+ "audited": 178,
  "sorry_free": true,
  "modules": [
   "Information",

@@ -147,6 +147,23 @@ theorem small_bias_keeps_the_eye (T : Finset κ) (eye other : κ → ℝ) (se so
 
 end Enough
 
+/-- **What context cannot tell apart.** If two signs are equally likely in every
+context that occurs on the page, the contexts give them the same evidence, however
+many there are: the choice between them rests on shape alone. (Digits standing in
+the same places are the case met in practice.) -/
+theorem same_contexts_same_evidence {κ : Type*} (T : Finset κ) (a b : κ → ℝ) (sa sb : ℝ)
+    (h : ∀ y ∈ T, a y = b y) :
+    (sa + ∑ y in T, a y) - (sb + ∑ y in T, b y) = sa - sb := by
+  rw [Finset.sum_congr rfl h]
+  ring
+
+/-- **How many occurrences a form needs.** If each distinct context favours the right
+sign by at least `d > 0` and the eye prefers a wrong sign by at most `G`, any number
+of distinct contexts above `G / d` is enough. -/
+theorem enough_contexts (G d : ℝ) (hd : 0 < d) (n : ℕ) (hn : G / d < n) : G < n * d := by
+  have := (div_lt_iff hd).mp hn
+  linarith
+
 /-- **One sign per form.** Two forms want the same sign. The first has evidence `a₁`
 for it and `a₂` for its next choice, the second `b₁` and `b₂`. Letting the form with
 the larger gap keep the sign gives the larger total. -/
