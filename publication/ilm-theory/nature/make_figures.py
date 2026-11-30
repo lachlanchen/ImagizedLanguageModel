@@ -705,6 +705,19 @@ def main():
         num("LineItalicFirst", 100 * S["italic"]["first_median"], "{:.1f}")
         num("LineItalic", 100 * S["italic"]["after_median"], "{:.1f}")
         num("LineBetter", 100 * S["share_of_pages_better_at_the_end"], "{:.0f}")
+    e54 = load("e54_line_cuts/result.json")
+    if e54:
+        U, I = e54["summary"]["upright"], e54["summary"]["italic"]
+        num("CutFaces", len(e54["faces"]), "{:d}")
+        num("CutPages", U["pages"] + I["pages"], "{:d}")
+        num("CutUprightFirst", 100 * U["first_median"], "{:.1f}")
+        num("CutUpright", 100 * U["median"], "{:.1f}")
+        num("CutUprightShare", 100 * U["share_at_95_or_more"], "{:.0f}")
+        num("CutItalicFirst", 100 * I["first_median"], "{:.1f}")
+        num("CutItalic", 100 * I["median"], "{:.1f}")
+        num("CutGainUpright", 100 * (U["same_pages"]["changed_mean"] - U["same_pages"]["e53_reader_mean"]), "{:.1f}")
+        num("CutGainItalic", 100 * (I["same_pages"]["changed_mean"] - I["same_pages"]["e53_reader_mean"]), "{:.1f}")
+        num("CutLowest", 100 * min(U["lowest_page"], I["lowest_page"]), "{:.0f}")
     lj = HERE / "figures/lines.json"
     if lj.exists():
         J = json.loads(lj.read_text())

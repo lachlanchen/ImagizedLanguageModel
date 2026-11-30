@@ -270,8 +270,8 @@ The mathematical claims are checked line by line by a computer program (the proo
 \end{itemize}
 
 \ifdefined\nLineShowUpright
-\head{9a. Whole lines, as they are printed (work in progress)}
-Everything so far gave the model its page already cut into boxes, one character in each. Print is not like that: an \texttt{i} is narrow, an \texttt{m} is wide, and letters touch. So we have begun giving the model whole lines and nothing else. It now has to \emph{find} the letters as well as read them. It does this by trying many ways of cutting the line at once and keeping the one that makes the best sense, both as shapes and as text.
+\head{9a. Whole lines, as they are printed}
+Everything so far gave the model its page already cut into boxes, one character in each. Print is not like that: an \texttt{i} is narrow, an \texttt{m} is wide, and letters touch. So we gave the model whole lines and nothing else. It now has to \emph{find} the letters as well as read them. It does this by trying many ways of cutting the line at once and keeping the one that makes the best sense, both as shapes and as text; then, as before, the page settles what each of its letter shapes is.
 
 \begin{center}
 \includegraphics[width=0.92\linewidth]{../nature/figures/lines.png}
@@ -279,7 +279,7 @@ Everything so far gave the model its page already cut into boxes, one character 
 {\small\textbf{Three lines of a page, as given to the model, in a typeface it had never seen and in its italic.} Under each line: what the model read at first, and at the end. Blue matches the text; orange does not.}
 
 \medskip
-On \nLineFaces{} typefaces it had never seen, the model got \nLineUpright\% of the characters of a typical upright page right and \nLineItalic\% in italics. We had asked for 98\%, and for nine pages in ten above 95\%; it reached that on only \nLineUprightShare\% of pages, so by our own bar this test failed. Wide and tightly spaced typefaces were cut in the wrong places. We are working on it.
+Our first attempt missed its bar: on \nLineFaces{} typefaces never seen it read \nLineUpright\% of the characters of a typical upright page, where we had asked for 98\%, and only \nLineUprightShare\% of pages reached 95\%. Wide and tightly spaced typefaces were being cut in the wrong places.\ifdefined\nCutUpright{} The repair was to offer the model \emph{more} places where a line might be cut and let shape and sense choose among them (we proved this can only help, because a needless cut earns nothing), and to judge the gaps between words more carefully. On \nCutFaces{} further typefaces never seen, the typical upright page was then read at \nCutUpright\% and the typical italic page at \nCutItalic\%, and \nCutUprightShare\% of upright pages reached 95\%. This time the bars we had set were met. (A typeface with hair-thin strokes was still read badly, at \nCutLowest\%; and these lines were drawn cleanly by the computer, not photographed.)\fi
 \fi
 
 \head{10. What did not work}
@@ -291,7 +291,7 @@ Every experiment was written down, with its pass mark, before it was run, and fa
 \item Several of our own predictions about meaning pictures were too optimistic, as noted above.
 \item Straightening slanted writing, as first built, failed its test: it helped every italic typeface a little and damaged Chinese punctuation. Our prediction that a blackletter typeface could not be read was also wrong, in the other direction.
 \item Getting used to a page took five rules to get right (sections 3 and 3a). The four that failed are kept with their numbers.
-\ifdefined\nLineUpright\item Reading whole lines, where the model has to find the letters itself, missed its bar (section 9a).\fi
+\ifdefined\nLineUpright\item Reading whole lines, where the model has to find the letters itself, missed its bar at the first attempt (section 9a).\fi
 \end{itemize}
 
 \head{11. What this is not}
