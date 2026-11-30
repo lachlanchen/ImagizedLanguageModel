@@ -15,7 +15,7 @@ SCRIPTS = ["e1*.py", "e2*.py", "e3*.py", "e4*.py", "etym/*.py", "prepare_hand.py
            "evaluate_ptlm.py", "prepare_zh_glyph.py", "prepare_evobc.py", "prepare_cuneiform.py", "prepare_ptlm*.py", "summarize_e4.py",
            "summarize_e6.py", "summarize_ptlm_efficiency.py", "summarize_frontier.py", "gate_auc.py", "prune_ptlm_memory.py", "build_mkn_memory.py",
            "analyze_morphology_e5.py", "extract_dynamics_v3.py", "lean_graph.py", "build_theory_visual.py", "build_eras_block.py",
-           "write_e19_result.py", "make_bundle.py", "run_queue.sh"]
+           "write_e19_result.py", "make_bundle.py", "run_queue.sh", "build_reader_en.py", "build_eye_memory.py", "test_chain.sh"]
 DOCS = ["ptlm_*", "ilm_*theory*", "ilm_etymology_protocol*", "ilm_first_principles_*", "ilm_multiform_protocol*", "ilm_u_protocol*", "zh_*",
         "cuneiform_protocol*", "counts_cache_induction_*", "cross_era_*", "word_discovery_protocol*", "contextual_reading_*", "sound_in_shape_*",
         "chronology_from_shape_*", "learning_curve_law_*", "shape_classes_*", "type_consistent_reading_*", "word_origin_ilm_dataset_plan*",
