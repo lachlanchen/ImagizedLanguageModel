@@ -64,6 +64,34 @@ Every target now gets the previous L symbols of the stream, and the Kneser–Ney
 * **Cuneiform:** the best history is 256 symbols, and 4,096 is worse than 64 (+0.038 [+0.027, +0.047]). Tablets average about 110 symbols, so a longer history mostly reaches into other tablets, and this induction weighs all matches equally.
 * **Registered reading:** a growing page memory pays in Chinese up to the length of a section, not without limit. The cost of searching the history grew linearly with L, as designed.
 
+## E14c: the count memory's learning curve
+
+Count memories built from the first 2¹⁸ to 2²³ training characters, against the table transformer's own checkpoints after the same amounts of text (one pass). Test bits per character, Chinese ([evidence](evidence/e14/zh_learning_curve.json)):
+
+| Training characters | 2¹⁸ | 2¹⁹ | 2²⁰ | 2²¹ | 2²² | 2²³ |
+|---|---:|---:|---:|---:|---:|---:|
+| Count memory | 8.42 | 7.72 | 7.25 | 6.79 | 6.40 | 6.08 |
+| Count memory, build CPU-seconds | 0.24 | 0.57 | 1.17 | 2.84 | 4.91 | 8.74 |
+| Table transformer, one pass | 9.84 | 9.85 | 9.48 | 8.96 | 8.52 | 7.67 |
+
+* **Data multiplier at the transformer's one-pass quality: 8×.** The memory built from 2²⁰ characters (7.25 bits) is the smallest one at or below the transformer's 7.67 after 2²³ characters.
+* **Compute multiplier at that quality: pending.** The registered figure is in CPU-seconds and needs the ten-pass run's measurement of the transformer's CPU-seconds per update. For orientation only: the transformer's pass took 1,141 s of wall clock on three threads, evaluations included, and the 2²⁰ memory took 1.2 CPU-seconds to build.
+* This holds at the quality of a small transformer after one pass. The transformer keeps improving with more passes and the count memory does not, so the ratio falls as the quality level rises.
+* The same build measured 13.9 CPU-seconds in E14 and 8.7 here, under different machine load.
+
+Cuneiform count memories reach 3.94 bits from 2¹⁷ symbols and 3.25 from 2²² ([evidence](evidence/e14/cuneiform_learning_curve.json)); the cuneiform transformer is still to run.
+
+## E14d: longest-match induction (null result)
+
+The induction expert was given matches of up to 12 symbols, weights by match-length class, and a recency weight among the longest matches. Test bits per symbol ([Chinese](evidence/e14/zh_longest_match.json), [cuneiform](evidence/e14/cuneiform_longest_match.json)):
+
+| Setting | Chinese: E14d | Chinese: E14 | Cuneiform: E14d | Cuneiform: E14 |
+|---|---:|---:|---:|---:|
+| Window (the transformers' information) | 5.860 | 5.860 | 3.159 | 3.161 |
+| Sliding history of 1,024 | 5.506 | 5.506 | 3.052 | 3.065 |
+
+In the window setting the paired difference is −0.000 [−0.000, +0.000] for Chinese and −0.001 [−0.002, −0.000] for cuneiform. **Registered decision: not adopted**, because the Chinese upper bound is not below 0. Longer matches are sharper (Chinese: 4.83 bits at a 3-symbol match, about 3.5 at 7 or more), but they cover under 2 % of positions in a window, and E14's single weight for matches of three or more symbols already captured nearly all of the gain.
+
 ## What this does and does not show
 
 * It shows that the statistics a small transformer spends its first passes on can be had in seconds by counting and copying, in two unrelated scripts.
