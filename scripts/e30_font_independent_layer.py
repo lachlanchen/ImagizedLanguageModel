@@ -186,10 +186,13 @@ def main():
     truth = np.arange(n)
     res = dict(protocol="references/font_independent_layer_protocol.md", fit={k: v for k, v in fit.items() if k != "log"}, faces={},
                coverage={name: int(has[name].sum()) for name in FACES})
+    partial = EVID / "partial.json"
+    if partial.exists():  # a restart during evaluation: keep the faces already scored
+        res["faces"] = json.loads(partial.read_text())["faces"]
     readers = {"raw_pixels": None, "untrained": untrained, "layer": enc}
     gallery = {k: embed(e, canonical) for k, e in readers.items()}
     for name, (_, _, role) in FACES.items():
-        if not role.startswith("held-out"):
+        if not role.startswith("held-out") or name in res["faces"]:
             continue
         row = dict(role=role, characters=int(has[name].sum()), share_of_test_tokens_in_face=float(has[name][y].mean()))
         for k, e in readers.items():
@@ -221,7 +224,7 @@ def main():
                                              minus_canonical=boot(bits - modern[: len(bits)], art[: len(bits)], np.ones(len(bits), bool)))
         res["faces"][name] = row
         print(name, json.dumps({k: (v if not isinstance(v, dict) else {a: (round(b, 4) if isinstance(b, float) else b) for a, b in v.items() if a != "minus_canonical"} | {"above": round(v["minus_canonical"]["mean"], 3)}) for k, v in row.items()}), flush=True)
-        (EVID / "partial.json").write_text(json.dumps(res, indent=1) + "\n")
+        partial.write_text(json.dumps(res, indent=1) + "\n")
     F_ = res["faces"]
     res["decisions"] = dict(
         font_independent_for_print=bool(F_["Noto Serif Regular"]["within_bar"]),
