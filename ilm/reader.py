@@ -350,25 +350,46 @@ class Reader:
         return np.log((1 - self.base.eps) * uni / uni.sum() + self.base.eps / n)
 
     def _settle(self, seen, x, cand, sim, ids, weight, rounds):
-        """Page consistency: identical cells are one form; each form takes the
-        candidate with the most evidence over all its occurrences (shape and base
-        rate once, and at every occurrence log p(candidate | context) - log P(candidate))."""
+        """Getting used to the page (E42, E44). Identical cells are one form. Each
+        form's evidence for a sign is its shape and base rate once, and at every
+        occurrence log p(sign | context) - log P(sign). A pass over the page gives
+        that total for the reading in hand and the reading the evidence proposes;
+        the proposal is adopted only if its own total is higher."""
         _, form = np.unique(seen.reshape(len(seen), -1), axis=0, return_inverse=True)
         form = form.reshape(-1)
-        inked = x.max(1) >= 32
+        inked = np.flatnonzero(x.max(1) >= 32)
         log_prior = self._log_base_rate()
         first = {}
-        for t in np.flatnonzero(inked):
+        for t in inked:
             first.setdefault(int(form[t]), int(t))
-        ids = list(ids)
-        for _ in range(rounds):
+
+        def sweep(reading):
             acc = {f: np.zeros(cand.shape[1]) for f in first}
-            for t in np.flatnonzero(inked):
-                c = cand[first[int(form[t])]]
-                acc[int(form[t])] += np.log(np.maximum(self.next_distribution(ids[:t])[c], 1e-30)) - log_prior[c]
+            own, fit, seen_n = 0.0, {f: 0.0 for f in first}, {f: 0 for f in first}
+            for t in inked:
+                f = int(form[t])
+                c = cand[first[f]]
+                p = self.next_distribution(reading[:t])
+                acc[f] += np.log(np.maximum(p[c], 1e-30)) - log_prior[c]
+                own += float(np.log(max(p[reading[t]], 1e-30)) - log_prior[reading[t]])
+                k = np.flatnonzero(c == reading[t])
+                fit[f] += (weight * sim[first[f], k[0]] if len(k) else weight * sim[first[f]].min()) + log_prior[reading[t]]
+                seen_n[f] += 1
+            total = own + sum(fit[f] / seen_n[f] for f in first)
             choice = {f: int(cand[t0, int((weight * sim[t0] + log_prior[cand[t0]] + acc[f]).argmax())]) for f, t0 in first.items()}
-            ids = [choice[int(form[t])] if inked[t] else ids[t] for t in range(len(ids))]
-        return ids
+            proposal = list(reading)
+            for t in inked:
+                proposal[t] = choice[int(form[t])]
+            return total, proposal
+
+        cur = list(ids)
+        j_cur, proposal = sweep(cur)
+        for _ in range(rounds):
+            j_new, following = sweep(proposal)
+            if j_new <= j_cur:
+                break
+            cur, j_cur, proposal = proposal, j_new, following
+        return cur
 
     def read_page(self, path, cols=None, layer="eye", beta=4.0, context=True, rounds=2, memory=None):
         """Read a page image cell by cell, in any typeface. Empty cells are spaces.
