@@ -182,12 +182,22 @@ def main():
         raise SystemExit("Frozen result present")
     EVID.mkdir(parents=True, exist_ok=True)
     res = json.loads(partial.read_text()) if partial.exists() else dict(protocol="references/page_decides_protocol.md", latin={}, chinese={})
-    save = lambda: partial.write_text(json.dumps(res, indent=1) + "\n")
+
+    def save():  # the two halves may run as two processes: each adds its own faces to what is on disk
+        if partial.exists():
+            disk = json.loads(partial.read_text())
+            for half in ("latin", "chinese"):
+                res[half] = {**disk.get(half, {}), **res[half]}
+        tmp = partial.with_suffix(".tmp")
+        tmp.write_text(json.dumps(res, indent=1) + "\n")
+        tmp.replace(partial)
+
     part = sys.argv[1] if len(sys.argv) > 1 else "both"
     if part in ("latin", "both"):
         latin(res, save)
     if part in ("chinese", "both"):
         chinese(res, save)
+    save()
     L, C = res["latin"], res["chinese"]
     if len(L) < sum((FONTS / f).exists() for f in {**LATIN, **SCRIPT}.values()) or len(C) < 11 or any("without_once" not in v for v in C.values()):
         return

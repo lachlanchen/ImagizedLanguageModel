@@ -20,12 +20,12 @@ DOCS = ["ptlm_*", "ilm_*theory*", "ilm_etymology_protocol*", "ilm_first_principl
         "cuneiform_protocol*", "counts_cache_induction_*", "cross_era_*", "word_discovery_protocol*", "contextual_reading_*", "sound_in_shape_*",
         "chronology_from_shape_*", "learning_curve_law_*", "shape_classes_*", "type_consistent_reading_*", "word_origin_ilm_dataset_plan*",
         "meaning_*", "soft_*", "corpus_induction_*", "suffix_memory_*", "emotion_image_*", "font_*", "one_layer_*", "page_image_*", "combined_experts_*",
-        "reading_eye_*", "eye_*"]
+        "reading_eye_*", "eye_*", "english_reading_*", "page_slant_*", "page_decides_*"]
 EVIDENCE = ["e4_zh", "e11b_zh", "e11_zh", "e12_zh", "e13_cuneiform", "e14", "e15_zh", "e17_cross_era", "e18_word_discovery", "e19_contextual_reading",
             "e20_sound_in_shape", "e21_chronology", "e22_learning_curve_law", "e23_shape_classes", "e24_type_consistent_reading", "e25_meaning_in_shape",
             "e26_meaning_classes", "e27_soft_decipherment", "e28_soft_context", "e29_corpus_induction", "e30_font_independent_layer", "e31_suffix_memory",
             "e32_emotion_image", "e33_one_layer", "e34_page_image", "e35_font_coverage", "e36_suffix_memory_2p27", "e37_combined_experts",
-            "e38_meaning_composition", "e39_reading_eye", "e40_eye_pose", "e41_eye_adaptation", "e42_eye_consistency", "e43_eye_selfcheck", "e44_eye_selfcheck2", "e45_eye_page_rate", "dynamics",
+            "e38_meaning_composition", "e39_reading_eye", "e40_eye_pose", "e41_eye_adaptation", "e42_eye_consistency", "e43_eye_selfcheck", "e44_eye_selfcheck2", "e45_eye_page_rate", "e46_eye_one_hand", "e47_english", "e48_page_slant", "e49_page_decides", "dynamics",
             "ptlm_efficiency", "ptlm_v1", "ptlm_v2", "ptlm_v3", "ptlm_v3p", "ptlm_v4", "frontier.json", "ilm_theory_axioms.txt"]
 
 
@@ -68,6 +68,7 @@ def main():
     for name in ("test_reader.py", "test_suffix_memory.py", "test_ptlm.py", "test_e14.py"):
         add(ROOT / "tests" / name, f"6_code/tests/{name}")
     tree(ROOT / "models/reader_zh", "7_model/reader_zh", lambda p: p.name != "suffix_cache.npy")  # rebuilt on first use
+    tree(ROOT / "models/reader_en", "7_model/reader_en", lambda p: p.name != "suffix_cache.npy")
     tree(ROOT / "models/e17_cross_era", "7_model/e17_cross_era")
     tree(ROOT / "models/eye_memory_zh", "7_model/eye_memory_zh")
     tree(ROOT / "models/e30_font_layer", "7_model/e30_font_layer")

@@ -89,6 +89,35 @@ Getting the arithmetic of this right took three attempts, and the failures are i
 \end{itemize}
 \fi
 
+\ifdefined\nDecUpright
+\head{3a. Letting the page decide}
+That version still had a blind spot, and English showed it to us. We gave the model English text (nothing in it was changed for English) and \nEnFaces{} ordinary upright typefaces it had never seen. It read the typical one at \nEnUpright\% of its characters. But in nearly every typeface it misread every single \texttt{g}. The reason is simple once seen: the one \texttt{g} the model knows has two loops, like the \texttt{g} of a printed book, and most typefaces draw a \texttt{g} with one loop and a tail. The right answer was not among the eye's sixteen guesses, so no amount of sense could pick it. Italic typefaces were worse (\nEnItalicLow\% to \nEnItalicHigh\%), because their \texttt{a} is drawn the handwritten way.
+
+A person is not stopped by this. Faced with an odd letter in \emph{lan\_ua\_e}, \emph{\_ood} and \emph{bi\_}, anyone can say what it is. So we let the model do what people do when they puzzle out an unfamiliar hand. For every distinct shape on the page it now asks which character the \emph{whole page} supports:
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{It looks on both sides.} What comes after a letter says as much about it as what comes before. (A capital at the start of a word has almost nothing before it.)
+\item \textbf{A repeated phrase is one clue, not a hundred.} A page about one person repeats the name. Counting the same clue a hundred times had let a likely-sounding name overrule what the eye plainly saw.
+\item \textbf{Any character may be the answer}, not only the eye's sixteen guesses. This is what reads the one-loop \texttt{g}.
+\item \textbf{Two different shapes on one page are two different characters.} The shape that is surer of its claim keeps the character.
+\item \textbf{A second thought is kept only if the page as a whole makes more sense with it.}
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=\linewidth]{../nature/figures/decides.png}
+\end{center}
+{\small\textbf{The model getting used to three kinds of writing it had never seen.} Each block shows the first two lines of a short page (\nShowChars{} characters) as the model sees it, its first reading, and its reading after getting used to the page. Blue is right, orange is wrong. Nothing was trained and no example of these typefaces was given: the model works each one out from the page itself. The pages in the registered test are forty times longer, and there the connected cursive is read at \nDecCursive\%.}
+
+\medskip
+We wrote the rule down, fixed our predictions, and only then tried it on \nDecFaces{} typefaces and a page that had played no part in making it.
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Ordinary upright typefaces:} the typical one went from \nDecUprightBefore\% of characters read (the previous rule) to \nDecUpright\%.
+\item \textbf{Italics:} from \nDecItalicBefore\% to \nDecItalic\%.
+\item \textbf{Handwriting-like, typewriter, blackletter and other display typefaces:} from \nDecScriptBefore\% to \nDecScript\%. A connected cursive that the first reading got \nDecCursiveFirst\% right ended at \nDecCursive\%. We had predicted that a blackletter typeface (the ``Gothic'' letters of old German books) would defeat it; it read \nDecBlack\%, so that prediction failed.
+\item \textbf{Chinese:} on \nDecChineseFaces{} typefaces never read with this rule, from \nDecChineseBefore\% to \nDecChinese\%.
+\end{itemize}
+Not everything worked. A typeface that has only capital letters was read at \nDecCaps\%: its \texttt{A} and \texttt{a} are the same picture, and one picture can only be one character. We had also tried to straighten slanted writing before reading it; our first way of doing that damaged Chinese punctuation and was rejected by its own test, and once the page is allowed to decide, the slant matters only for the writing that is hardest to read at first sight.
+\fi
+
 \ifdefined\nEyeHandExamplesImages
 \head{4. Learning a hand, or a script three thousand years old, from examples}
 Someone who reads print cannot read a doctor's handwriting at once, and nobody can read oracle-bone script without having learned it. These are not new typefaces; they are new shapes, and they have to be learned. The question is how much effort the learning takes.
@@ -192,12 +221,14 @@ An old script is not a different typeface. It is a different set of shapes, and 
 \end{itemize}
 
 \head{9. What is proved, in plain words}
-The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 188 such results. Among them:
+The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 215 such results. Among them:
 \begin{itemize}[leftmargin=1.4em]
 \item Measuring position in ink ignores every stretching of the page. Stroke direction ignores how heavy the ink is.
 \item An eye with these properties needs \emph{one} example of each character. A reader that only memorises pictures needs one example for every character in every variation: the saving is the number of variations.
 \item If two characters share a shape, no reader can be exact from shape alone; shape and context together are never worse than either.
 \item When a shape occurs many times on a page, the evidence from each place is how much more likely a character is there than in general, and ``in general'' has to be measured with the same yardstick, on the same page. Then no character gains merely by being common or over-guessed.
+\item What comes after a character is evidence about it just as what comes before is, and the two multiply. A phrase repeated a hundred times, counted once per distinct setting, can mislead by no more than its distinct settings. Enough different settings will always bring back a character the eye got wrong, and a small bias cannot overturn the eye until there are many.
+\item A second reading that is kept only when the page makes more sense can never leave the page making less sense than the first reading did.
 \item Counts can be added up in any order and split across machines with exactly the same result.
 \item Tilting a prediction towards what the page is about, in the way the model does, is the best possible way to combine what each character of the page suggests.
 \item How much more text a better score costs follows a simple law, and an advantage that lasts has to come from that law's exponent, not from a head start.
@@ -210,6 +241,8 @@ Every experiment was written down, with its pass mark, before it was run, and fa
 \item A neural network added on top of the counting model improved it by one thousandth of a point, for 87 times the computation.
 \item A network trained on seven typefaces did not learn to read cursive faces it had not seen, and trained further on handwriting and old scripts it read them poorly. That failure is why the eye in section 2 exists. The eye, in turn, does not read running handwriting from print alone, and our prediction that it would read half of ordinary handwriting without any example was wrong: it read about one character in seven.
 \item Several of our own predictions about meaning pictures were too optimistic, as noted above.
+\item Straightening slanted writing, as first built, failed its test: it helped every italic typeface a little and damaged Chinese punctuation. Our prediction that a blackletter typeface could not be read was also wrong, in the other direction.
+\item Getting used to a page took five rules to get right (sections 3 and 3a). The four that failed are kept with their numbers.
 \end{itemize}
 
 \head{11. What this is not}
