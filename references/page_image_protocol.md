@@ -1,49 +1,44 @@
-# E34: the page as one image (registered protocol)
+# E55: a page image at any size (registered protocol)
 
-Registered 30 November 2026, before any code for this test was written.
+Registered 30 November 2026, before any of the faces or the passage named below was rendered or read. (The test script was drafted alongside this protocol and is committed after it; it had not been run.)
 
-## Observed failure
+## Observed limit
 
-Meaning images built from a character's neighbours within two positions were used as classes to widen the count memory's contexts (E26, E28). They paid 0.006 bits and less with more text: a field of near neighbours repeats what a four-character memory already holds. What that memory and the page cache do not hold is what the page is about: a character that has not yet appeared on the page but belongs to its subject.
+In [E54](line_cuts_result.md) the reader was handed each line as its own image, drawn at one size with the baseline at a known row. A page is one image, at whatever size it was printed or photographed. In development, bringing a page to the reader's size by the height of its runs of ink failed (E53's outlook): joined letters mislead that measure.
 
-## One change
+## The one addition
 
-The count memory's prediction is tilted by how well each candidate character fits an image of the whole page.
+`ilm.lines.page_to_lines`: from one page image, the lines in the reader's frame.
 
-* **Anchors:** the 4,096 most frequent characters of the training text, laid out as a 64×64 grid.
-* **Topic image of a character c:** for each anchor h, T_c[h] = log( (n(h,c) + κ·p(c)) / ((n(h) + κ)·p(c)) ), where n(h,c) counts the training targets c that have h among the characters 4 to 64 positions before them in the same 64-character window, n(h) = Σ_c n(h,c), and p(c) is c's share of targets. Counting only. Characters outside the anchors get a zero image.
-* **Page image at a target:** the histogram of the anchors among the characters 4 or more positions before it in its window, normalised to sum to one. The nearest three characters are left to the count memory.
-* **Fit of a candidate:** s(c) = ⟨page image, T_c⟩, zero when the page image is empty.
-* **Tilt:** q(c) = q_KN(c | last three characters) · exp(λ·s(c)) / Z, with Z the sum over all characters (the form of `tilt` in `formal/ilm_theory/IlmTheory/Tilt.lean`).
-* The tilted probability takes the place of the count memory's in the E14 system; the floor, the cache decay and the mixture weights are refitted on development text as in E14.
-* **Chosen on development text only:** λ from {0.5, 1, 2, 4} and κ from {30, 300}.
+* **Lines** are runs of inked rows.
+* **The frame of a line** (top of the small letters, baseline) is found from its ink per row in two ways: as the longest run of rows with at least half the ink of a well-inked row, and as the rows of the steepest rise and fall. The page's letter height is the median over its lines.
+* **The eye chooses.** The page is cut both ways, each resized so that its letter height is that of the reader's own print; the way under which the page's runs of ink look more like print the reader knows (mean best similarity) is kept.
+* The lines are then read by the reader of E54, unchanged.
 
-Nothing else changes; no gradient step is taken.
+## Development (disclosed; not evidence)
 
-## Controls
+On 18 faces of E53 and E54 and one of E54's passages, pages of 24 lines drawn at 18, 28, 36 and 48 pixels: medians of about 98.2%, 99.3%, 99.3% and 99.4% of characters right; the two lowest pages, 86% and 91%, were fine serif faces at 18 pixels.
 
-* **Shuffled images:** the same pipeline with the topic images permuted among characters by a fixed seed. Its gain should be nil.
-* **Mixture form (secondary):** the page-image distribution p(c)·exp(λ·s(c))/Z added as one more expert in the EM mixture, without tilting the count memory.
+## Material, none of it used before
 
-## Endpoints
+* **Faces** from the Google Fonts repository (fetched before this protocol by a fixed list; not opened): upright and italic of Atkinson Hyperlegible, Be Vietnam Pro, IBM Plex Sans Condensed, Jost, Rokkitt, Urbanist, Yrsa, Plus Jakarta Sans, Red Hat Text, B612, B612 Mono, Epilogue, Unna; upright only of Lusitana, Martel, Oswald, Pridi, Varela, Hind, Prata, Alice, Average, Signika (23 upright, 13 italic). Libre Caslon Text was on the list and could not be fetched.
+* **Passage:** windows 15,000 onward of the English test text, 24 lines of 64 characters.
+* **Pages:** one image per face and size (18, 28, 36, 48 pixels), the lines one under another at 1.5 times the size, drawn by the face with its own spacing. The reader is given the image and nothing else. If it does not find 24 lines the page scores zero.
 
-On the 262,144 test targets, for training texts of 2¹⁹, 2²¹ and 2²³ characters (table and count memory from the same text):
-1. bits per character of the E14 system and of the tilted system; the paired difference at 2²³ with an article-bootstrap interval;
-2. the same for the shuffled control and the mixture form at 2²³;
-3. the gain separately for targets that already appeared earlier in their window and for those that did not;
-4. CPU-seconds and bytes of the topic table.
+## Predictions, fixed now
+
+1. **Any of these sizes:** the median over the 36 faces is at least 98.5% at 28, 36 and 48 pixels, and at least 96% at 18.
+2. **Size does not matter above small print:** the medians at 28, 36 and 48 pixels are within one point of each other.
+3. **A predicted shortfall:** the mean at 18 pixels is below the mean at each larger size.
 
 ## Decision
 
-* **It pays** if the interval of the paired difference at 2²³ lies below zero.
-* **It is worth having** if the gain at 2²³ is at least 0.02 bits.
-* **It grows with text** if the gain at 2²³ exceeds the gain at 2²¹, which exceeds the gain at 2¹⁹.
-* If the shuffled control gains more than a quarter of the real gain, the result is reported as not attributable to the images.
+* **The reader reads a page image at any of these sizes** if prediction 1 holds.
 
-## Prediction, fixed now
+## What this is not
 
-It pays and is worth having. Most of the gain falls on targets that had not yet appeared in their window. No prediction is made about growth.
+The pages are drawn clean and level by the computer. A photograph is skewed, unevenly lit and noisy; none of that is tested here.
 
 ## Resources
 
-CPU only, 2 threads, 6 GB, 90 minutes. Each size is saved when finished.
+CPU only, two processes of 2 threads, under 2 GB each. No training by gradient.
