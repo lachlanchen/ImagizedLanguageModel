@@ -77,3 +77,21 @@ E14 and E11b ask how much compute a transformer needs to reach the count system'
 * The cuneiform analogue uses the E13 streams (2¹⁷ to 2²² symbols) against the E13 table transformer's checkpoints.
 
 These multipliers hold at the *transformer's* quality level. Together with the E14 multipliers at the count system's level they bracket how the ratio depends on quality.
+
+## Addendum E14d: longest-match induction (registered 30 November 2026, before any code for it)
+
+**Observed.** In E14 the gain grows with the length of the exact match (3 symbols: 5.53 → 4.28 bits in Chinese), but all matches of three or more symbols share one weight. In E14b a longer history stopped helping, and on cuneiform it hurt; that induction weighs every earlier match equally, however old.
+
+**One bounded change to the induction expert:**
+* **Match length up to 12.** The expert uses the longest earlier occurrence of the last $k$ symbols, for $k$ up to 12. The mixture weights depend on the match-length class: 0, 1, 2, 3, 4, 5–6, 7–9 or 10–12.
+* **Recency.** Among the longest matches, the $r$-th most recent gets weight $\lambda^{r}$, with $\lambda\in\{1, 0.5, 0\}$ chosen on the development stream. $\lambda=0$ uses the most recent match only.
+
+Everything else is E14: the Kneser–Ney memory, the cache, EM for the weights, the grids for ε and ρ, and no gradient step.
+
+**Two settings:**
+* the E14 setting, where each target sees at most the 63 preceding symbols of its window (the transformers' information);
+* a sliding history of 1,024 symbols, as in E14b.
+
+**Endpoints:** test bits per symbol in both scripts and both settings; paired differences against E14 (window) and against E14b at $L=1024$ (sliding), with the article or tablet bootstrap; the weight-fitting and inference CPU-seconds.
+
+**Decision:** adopt longest-match induction if its paired difference from E14 has an upper bound below 0 in the window setting, in both scripts. Otherwise keep E14.
