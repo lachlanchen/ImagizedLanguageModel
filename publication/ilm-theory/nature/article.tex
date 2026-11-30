@@ -176,6 +176,24 @@ E20 & Does the phonetic part of a character carry its sound? & Yes: \nSoundManda
 E20 & Is the hint sharper for older stages of the language? & No: the share of uncertainty removed is \nSoundOldMinusMandarin{} points lower for Old Chinese than for Mandarin \\
 E21 & Can the order of seven stages be recovered from shape? & Partly: exact for the six historical stages; rank \nChronoSevenRank{} of \nChronoSevenOrders{} with print added \\
 E22 & Does a power law fixed in advance predict larger count memories? & Within 0.06 bits at three sizes; the fourth exceeded the memory ceiling \\
+\ifdefined\nHardSeal
+E24 & Does pooling a sign's occurrences by hard votes help reading? & No: the seal page falls to \nHardSeal\% and the clerical page to \nHardClerical\% \\
+\fi
+\ifdefined\nDecipherSeal
+E27 & Does decipherment by expectation--maximization with a shape prior help? & \nDecipherDecision: seal \nDecipherSeal\% and clerical \nDecipherClerical\% read; seal page within 1 bit: \nDecipherSealBar{} ($+$\nDecipherSealAbove) \\
+\fi
+\ifdefined\nMeaningVote
+E25 & Do meaning images built by counting agree with the meaning part of a shape? & No by the registered measure (\nMeaningBits{} bits); neighbours name the part for \nMeaningVote\% against \nMeaningMajority\% by chance \\
+\fi
+\ifdefined\nClassGain
+E26 & Do classes of similar meaning help a learner that only counts? & Yes, by \nClassGain{} bits (\nClassGainSmall{} with $2^{18}$ characters): too small, and shrinking with data \\
+\fi
+\ifdefined\nSoftGain
+E28 & Does reading contexts by meaning class raise the learning exponent? & \nSoftExponent: a gain of \nSoftGain{} bits at full data \\
+\fi
+\ifdefined\nCorpusGain
+E29 & Does copying from the whole training text at any length raise the exponent? & \nCorpusExponent: a gain of \nCorpusGain{} bits at $2^{23}$ characters against \nCorpusGainSmall{} at $2^{18}$; exponent \nCorpusGamma{} against \nCorpusGammaBase \\
+\fi
 E23 & Do radical classes help a learner that only counts? & Yes by the rule, by 0.003 bits ($-$0.005 to $-$0.002): too small to matter \\
 E15 & Does a learned table correction add to the count system? & No after 1,024 updates: 5.8605 bits against 5.8601 (the pixel correction is still running) \\
 \bottomrule
