@@ -442,6 +442,21 @@ def main():
         if "describe_canonical_cpu_seconds" in e39:
             num("EyeCPU", e39["describe_canonical_cpu_seconds"] + e39["store_examples_cpu_seconds"], "{:.0f}")
             num("EyeLength", e39["description_length"], "{:d}")
+    e40 = load("e40_eye_pose/result.json") or load("e40_eye_pose/partial.json")
+    if e40 and e40.get("faces"):
+        Fa = list(e40["faces"].values())
+        med = lambda key, what: 100 * float(np.median([v["readers"][key][what] for v in Fa]))
+        num("FreshFaces", len(Fa), "{:d}")
+        num("FreshRaw", med("raw_pixels", "tokens_recognised"), "{:.0f}")
+        num("FreshEye", med("eye", "tokens_recognised"), "{:.0f}")
+        num("FreshEyeChars", med("eye", "characters_recognised"), "{:.0f}")
+        num("FreshContext", med("eye_with_context", "tokens_recognised"), "{:.1f}")
+        above = np.array([v["readers"]["eye_with_context"]["minus_canonical"]["mean"] for v in Fa])
+        num("FreshWithin", int((above <= 0.20).sum()), "{:d}")
+        num("FreshAboveMedian", float(np.median(above)), "{:.2f}")
+        num("FreshBetter", sum(v["readers"]["eye"]["tokens_recognised"] > v["readers"]["e39_eye"]["tokens_recognised"] for v in Fa), "{:d}")
+        num("FreshWorst", 100 * min(v["readers"]["eye_with_context"]["tokens_recognised"] for v in Fa), "{:.0f}")
+        num("FreshNinety", sum(v["readers"]["eye_with_context"]["tokens_recognised"] >= 0.9 for v in Fa), "{:d}")
     if e33:
         for name, tag in tags:
             R = e33["forms"].get(name)
