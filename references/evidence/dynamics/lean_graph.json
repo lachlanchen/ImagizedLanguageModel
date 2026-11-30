@@ -1313,6 +1313,14 @@
    "audited": true
   },
   {
+   "id": "covered_face_read_exactly",
+   "module": "Invariance",
+   "kind": "theorem",
+   "doc": "**How many faces are enough.** If the layer fits every training face to within `r₀` and a new face stays within `ρ` of some training face on every sign, with `L * ρ < r - r₀`, then every sign of the new face is read exactly. The faces needed to read a whole family of styles are a covering of it at radius `(r - r₀) / L`.",
+   "statement": "theorem covered_face_read_exactly [PseudoMetricSpace X] {F : Type*} (render : F → S → X) (emb : X → E) (μ : S → E) (L r r₀ ρ : ℝ) (hL0 : 0 ≤ L) (hL : ∀ x y, dist (emb x) (emb y) ≤ L * dist x y) (hsep : ∀ s s', s ≠ s' → 2 * r ≤ dist (μ s) (μ s')) (train : Set F) (hfit : ∀ f ∈ train, ∀ s, dist (emb (render f s)) (μ s) ≤ r₀) (hρ : L * ρ < r - r₀) (f' : F) (hcov : ∃ f ∈ train, ∀ s, dist (render f' s) (render f s) ≤ ρ) (s s' : S) (hs : s' ≠ s) : dist (emb (render f' s)) (μ s) < dist (emb (render f' s)) (μ s')",
+   "audited": true
+  },
+  {
    "id": "nearest_is_most_similar",
    "module": "Invariance",
    "kind": "theorem",
@@ -1779,6 +1787,10 @@
    "target": "nearby_face_read_exactly"
   },
   {
+   "source": "nearby_face_read_exactly",
+   "target": "covered_face_read_exactly"
+  },
+  {
    "source": "partition_pos",
    "target": "log_pool_identity"
   },
@@ -1823,7 +1835,7 @@
    "target": "log_pool_attains"
   }
  ],
- "audited": 133,
+ "audited": 134,
  "sorry_free": true,
  "modules": [
   "Information",

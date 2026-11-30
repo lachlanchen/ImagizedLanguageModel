@@ -27,6 +27,8 @@ what it costs when it is only nearly possible.
 * `nearest_prototype_exact`, `nearby_face_read_exactly`, `nearest_is_most_similar` :
   a face never seen in training is read exactly as long as its forms land inside
   the margin between prototypes.
+* `covered_face_read_exactly` : so the training faces needed to read a family of
+  styles are a covering of that family, at a radius set by the margin.
 -/
 
 open Finset Real
@@ -161,6 +163,24 @@ theorem nearby_face_read_exactly [PseudoMetricSpace X] (emb : X → E) (μ : S �
   refine nearest_prototype_exact μ r hsep (emb x') s ?_ s' hs
   have h1 : dist (emb x') (μ s) ≤ dist (emb x') (emb x) + dist (emb x) (μ s) := dist_triangle _ _ _
   have h2 := hL x' x
+  linarith
+
+/-- **How many faces are enough.** If the layer fits every training face to within
+`r₀` and a new face stays within `ρ` of some training face on every sign, with
+`L * ρ < r - r₀`, then every sign of the new face is read exactly. The faces needed
+to read a whole family of styles are a covering of it at radius `(r - r₀) / L`. -/
+theorem covered_face_read_exactly [PseudoMetricSpace X] {F : Type*} (render : F → S → X)
+    (emb : X → E) (μ : S → E) (L r r₀ ρ : ℝ) (hL0 : 0 ≤ L)
+    (hL : ∀ x y, dist (emb x) (emb y) ≤ L * dist x y)
+    (hsep : ∀ s s', s ≠ s' → 2 * r ≤ dist (μ s) (μ s'))
+    (train : Set F) (hfit : ∀ f ∈ train, ∀ s, dist (emb (render f s)) (μ s) ≤ r₀)
+    (hρ : L * ρ < r - r₀) (f' : F)
+    (hcov : ∃ f ∈ train, ∀ s, dist (render f' s) (render f s) ≤ ρ)
+    (s s' : S) (hs : s' ≠ s) :
+    dist (emb (render f' s)) (μ s) < dist (emb (render f' s)) (μ s') := by
+  obtain ⟨f, hf, hnear⟩ := hcov
+  refine nearby_face_read_exactly emb μ L r r₀ hL hsep (render f s) (render f' s) s (hfit f hf s) ?_ s' hs
+  have := mul_le_mul_of_nonneg_left (hnear s) hL0
   linarith
 
 end Margin

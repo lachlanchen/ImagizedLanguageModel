@@ -138,3 +138,4 @@ open IlmTheory
 #print axioms log_pool_identity
 #print axioms log_pool_optimal
 #print axioms log_pool_attains
+#print axioms covered_face_read_exactly
