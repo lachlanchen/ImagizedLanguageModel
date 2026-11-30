@@ -335,6 +335,18 @@ def main():
         num("CorpusGamma", e29["power_law"]["corpus_induction"]["gamma"], "{:.3f}")
         num("CorpusExponent", "yes" if e29["decision"]["exponent_rises"] else "no")
         num("CorpusMatched", 100 * (1 - e29["by_corpus_match"]["none"]["share"]), "{:.0f}")
+    e15 = load("e15_zh/summary.json")
+    if e15:
+        num("TiltTable", e15["bits"]["KT"], "{:.4f}")
+        num("TiltPixel", e15["bits"]["KG"], "{:.4f}")
+        num("TiltBase", e15["bits"]["e14"], "{:.4f}")
+        g = e15["paired"]["KG_minus_E14"]["all"]
+        num("TiltPixelGain", -g["mean"], "{:.4f}")
+        num("TiltPixelGainLo", -g["hi"], "{:.4f}")
+        num("TiltPixelGainHi", -g["lo"], "{:.4f}")
+        num("TiltUnseen", -e15["paired"]["KG_minus_KT"]["0"]["mean"], "{:.1f}")
+        num("TiltRare", -e15["paired"]["KG_minus_KT"]["1-9"]["mean"], "{:.1f}")
+        num("TiltCPU", e15["cpu_seconds"]["KG"], "{:,.0f}")
     if e31:
         S = e31["sizes"]
         num("SuffixBits", S["26"]["suffix_memory"])

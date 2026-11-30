@@ -224,7 +224,11 @@ E31 & Does copying at every length keep its lead as the text grows to $2^{26}$ c
 E32 & Is feeling readable from meaning images built by counting? & Yes at this size: area under the curve \nValenceAUC{} (\nValenceLo--\nValenceHi) on \nValenceHeld{} held-out characters; \nValenceShuffled{} with the images shuffled \\
 \fi
 E23 & Do radical classes help a learner that only counts? & Yes by the rule, by 0.003 bits ($-$0.005 to $-$0.002): too small to matter \\
-E15 & Does a learned table correction add to the count system? & No after 1,024 updates: 5.8605 bits against 5.8601 (the pixel correction is still running) \\
+\ifdefined\nTiltPixel
+E15 & Does a learned correction add to the count system? & Table: no (\nTiltTable{} bits against \nTiltBase). Pixels: yes by the rule, by \nTiltPixelGain{} bits (\nTiltPixelGainLo--\nTiltPixelGainHi) for \nTiltCPU{} CPU-seconds; inside the hybrid pixels beat the table by \nTiltUnseen{} bits on unseen characters and \nTiltRare{} on rare ones \\
+\else
+E15 & Does a learned table correction add to the count system? & No after 1,024 updates: 5.8605 bits against 5.8601 \\
+\fi
 \bottomrule
 \end{tabularx}
 \caption*{\textbf{Extended Data Table 1 $|$ Registered tests and their outcomes.} Every test was written down with its decision rule before its code. Intervals are 95\%. Protocols and frozen results are in the repository under \texttt{references/}.}
