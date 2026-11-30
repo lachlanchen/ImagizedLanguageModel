@@ -51,10 +51,26 @@ def main():
         opt.load_state_dict(ck["opt"])
         log, passes, step, start_pass, resumes = ck["log"], ck["passes"], ck["step"], ck["pass"], ck["resumes"] + 1
         print(json.dumps({"resumed_after_pass": start_pass, "step": step}), flush=True)
+    # the machine restarts about once an hour, which is shorter than a pass under load:
+    # the exact state is also kept every 256 updates inside a pass
+    mid, first_b, wall_done, cpu_done = CKPT.with_name("T_long_mid.pt"), 0, 0.0, 0.0
+    if mid.exists():
+        mk = torch.load(mid, weights_only=False)
+        if mk["pass"] == start_pass:
+            model.load_state_dict(mk["model"])
+            opt.load_state_dict(mk["opt"])
+            torch.set_rng_state(mk["rng"])
+            log, step, first_b, wall_done, cpu_done, resumes = mk["log"], mk["step"], mk["b"], mk["wall"], mk["cpu"], resumes + 1
+            print(json.dumps({"resumed_inside_pass": start_pass + 1, "step": step}), flush=True)
     for p in range(start_pass, PASSES):
         order = np.random.default_rng(SEED + p).permutation(n_win)
-        t0, c0 = time.time(), time.process_time()
-        for b in range(per_pass):
+        t0, c0 = time.time() - wall_done, time.process_time() - cpu_done
+        for b in range(first_b, per_pass):
+            if b % 256 == 0 and b > first_b:
+                tmp = mid.with_suffix(".tmp")
+                torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), rng=torch.get_rng_state(), log=log, step=step, b=b,
+                                wall=time.time() - t0, cpu=time.process_time() - c0, **{"pass": p}), tmp)
+                tmp.replace(mid)
             step += 1
             warm = min(1.0, step / WARMUP)
             cos = 0.5 * (1 + math.cos(math.pi * min(1.0, step / total)))
@@ -72,6 +88,7 @@ def main():
                 log.append(dict(step=step, loss_bits=loss.item() / math.log(2)))
                 print(json.dumps(log[-1]), flush=True)
         train_wall, train_cpu = time.time() - t0, time.process_time() - c0
+        first_b, wall_done, cpu_done = 0, 0.0, 0.0
         bits, rbits = evaluate(model, row, d, "T")
         s = summarize(bits, rbits, d)
         passes.append(dict(passes=p + 1, updates=step, compute_seconds=round(step * SEC_PER_UPDATE, 1),

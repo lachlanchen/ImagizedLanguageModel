@@ -1,0 +1,187 @@
+{
+ "protocol": "references/contextual_reading_protocol.md",
+ "tau": 0.07,
+ "betas": [
+  0.25,
+  0.5,
+  1.0,
+  2.0,
+  4.0
+ ],
+ "prior_check_max_abs_bits": 1.9073486328125e-06,
+ "dev_targets_for_beta": 65536,
+ "pages": {
+  "seal": {
+   "characters_rerendered": 9091,
+   "dev": {
+    "0.25": {
+     "accuracy": 0.0735,
+     "passes": 4,
+     "carried_still_changing": 19
+    },
+    "0.5": {
+     "accuracy": 0.1186,
+     "passes": 4,
+     "carried_still_changing": 13
+    },
+    "1.0": {
+     "accuracy": 0.2049,
+     "passes": 4,
+     "carried_still_changing": 5
+    },
+    "2.0": {
+     "accuracy": 0.2274,
+     "passes": 3,
+     "carried_still_changing": 0
+    },
+    "4.0": {
+     "accuracy": 0.1502,
+     "passes": 3,
+     "carried_still_changing": 0
+    }
+   },
+   "beta": 2.0,
+   "shape_and_context": {
+    "accuracy": 0.22088024673102516,
+    "passes": 4,
+    "carried_still_changing": 1,
+    "bits": 9.172946750023362,
+    "minus_modern": {
+     "mean": 3.3128783586463495,
+     "lo": 2.936873029949143,
+     "hi": 3.6599513544817923,
+     "n": 262144
+    }
+   },
+   "context_alone": {
+    "accuracy": 0.02880817085278523,
+    "passes": 4,
+    "carried_still_changing": 179,
+    "bits": 11.45820908122828,
+    "minus_modern": {
+     "mean": 5.598140689851267,
+     "lo": 5.076846667251161,
+     "hi": 6.069867670259859,
+     "n": 262144
+    }
+   },
+   "shape_and_context_true_history": {
+    "accuracy": 0.4385284860263208,
+    "passes": 1,
+    "carried_still_changing": 2632
+   },
+   "shape_alone": {
+    "accuracy": 0.032034897230613237,
+    "bits": 9.313368497725861,
+    "minus_modern": {
+     "mean": 3.4533001063488484,
+     "lo": 3.024925039968394,
+     "hi": 3.8132995856664293,
+     "n": 262144
+    }
+   },
+   "share_of_test_tokens_rerendered": 0.7223358154296875,
+   "shape_and_context_minus_shape_alone": {
+    "mean": 0.18884534950041193,
+    "lo": 0.17701421599833236,
+    "hi": 0.20476769030012457,
+    "n": 189356
+   },
+   "shape_and_context_minus_context_alone": {
+    "mean": 0.19207207587823993,
+    "lo": 0.1830834809069117,
+    "hi": 0.20346506154552405,
+    "n": 189356
+   },
+   "modern_page_bits": 5.860068391377013
+  },
+  "clerical": {
+   "characters_rerendered": 2890,
+   "dev": {
+    "0.25": {
+     "accuracy": 0.10484786400509427,
+     "passes": 4,
+     "carried_still_changing": 2
+    },
+    "0.5": {
+     "accuracy": 0.15116697582989563,
+     "passes": 4,
+     "carried_still_changing": 3
+    },
+    "1.0": {
+     "accuracy": 0.233035244608101,
+     "passes": 4,
+     "carried_still_changing": 1
+    },
+    "2.0": {
+     "accuracy": 0.2271380713751765,
+     "passes": 3,
+     "carried_still_changing": 0
+    },
+    "4.0": {
+     "accuracy": 0.16348736122262522,
+     "passes": 3,
+     "carried_still_changing": 0
+    }
+   },
+   "beta": 1.0,
+   "shape_and_context": {
+    "accuracy": 0.1995253039074626,
+    "passes": 4,
+    "carried_still_changing": 3,
+    "bits": 9.347542137676186,
+    "minus_modern": {
+     "mean": 3.487473746299175,
+     "lo": 3.1133296963996444,
+     "hi": 3.8106767870098905,
+     "n": 262144
+    }
+   },
+   "context_alone": {
+    "accuracy": 0.045668256539816696,
+    "passes": 4,
+    "carried_still_changing": 65,
+    "bits": 10.748016735726134,
+    "minus_modern": {
+     "mean": 4.887948344349122,
+     "lo": 4.355704686776482,
+     "hi": 5.333978016513713,
+     "n": 262144
+    }
+   },
+   "shape_and_context_true_history": {
+    "accuracy": 0.4947488868999739,
+    "passes": 1,
+    "carried_still_changing": 2533
+   },
+   "shape_alone": {
+    "accuracy": 0.04388956235059535,
+    "bits": 9.047726005287316,
+    "minus_modern": {
+     "mean": 3.1876576139103037,
+     "lo": 2.774503691292539,
+     "hi": 3.5341058351716916,
+     "n": 262144
+    }
+   },
+   "share_of_test_tokens_rerendered": 0.6734237670898438,
+   "shape_and_context_minus_shape_alone": {
+    "mean": 0.15563574155686724,
+    "lo": 0.14332595176062501,
+    "hi": 0.17207410351747907,
+    "n": 176534
+   },
+   "shape_and_context_minus_context_alone": {
+    "mean": 0.15385704736764588,
+    "lo": 0.1440676077064228,
+    "hi": 0.16236927847763824,
+    "n": 176534
+   },
+   "modern_page_bits": 5.860068391377013
+  }
+ },
+ "decisions": {
+  "context_reads_what_shape_cannot": true,
+  "modern_memory_reads_seal_page": false
+ }
+}
