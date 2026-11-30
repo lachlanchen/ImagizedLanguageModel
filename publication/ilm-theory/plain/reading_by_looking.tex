@@ -133,6 +133,18 @@ The model learns them the way one keeps a notebook: for each character it stores
 \item \textbf{Getting used to one person's hand.} A page by a single writer shows each character the same way every time, so the model can get used to it exactly as it gets used to a typeface (section 3). On \nHandPages{} such pages it read \nHandFirst\% of the handwritten characters at first and \nHandSettled\% after getting used to the page. Every page improved.
 \fi
 \end{itemize}
+\ifdefined\nPrintDecides
+\medskip
+\textbf{And with no examples at all.} The surprise came when we took the stored examples away. Knowing only print, the eye can name about one handwritten character in six. We gave the model pages on which every character the handwriting collection has was written by hand (the same picture each time the character occurs) and the rest stood in print, and let the page decide (section 3a). At first reading it got \nPrintFirst\% of the handwritten characters right. After working the page out, \nPrintDecides\% (the typical page of \nPrintPages; the worst was \nPrintLowest\%). It had never been shown a single handwritten character. With the stored examples it reached \nStoredDecides\%, only a little more: once the page is allowed to decide, the examples matter mainly for the first glance.
+
+\ifdefined\nFormsOnce
+\begin{center}
+\input{../nature/figures/fig_forms.tex}
+\end{center}
+{\small\textbf{How many times does the model need to see a handwritten character before it knows it?} One page, read from print alone. A character that turns up only once is still read \nFormsOnce\% of the time (\nFormsOnceFirst\% at first glance). One that turns up five to eight times is read \nFormsFive\% of the time, and almost as often (\nFormsFiveUnknown\%) when the right answer was not even among the eye's sixteen guesses.}
+\fi
+\fi
+
 
 \begin{center}
 \includegraphics[width=\linewidth]{../nature/figures/handpage.png}

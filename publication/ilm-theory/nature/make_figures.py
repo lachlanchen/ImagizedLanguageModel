@@ -579,6 +579,46 @@ def main():
             num(f"Dec{tag}", 100 * L[name]["page_decides_slant"], "{:.2f}" if L[name]["page_decides_slant"] >= 0.995 else "{:.1f}")
         num("DecWorstFall", 100 * max(max(v["first"] - v["page_decides"], v["first_slant"] - v["page_decides_slant"]) for v in [*L.values(), *C.values()]), "{:.1f}")
         num("DecSeconds", float(np.median([v["cpu_seconds_slant"]["page_decides"] for v in L.values()])), "{:.0f}")
+    e51 = load("e51_hand_from_print/result.json")
+    if e51:
+        S, P = e51["summary"], e51["pages"]
+        num("PrintFirst", 100 * S["print_alone"]["first"], "{:.1f}")
+        num("PrintBefore", 100 * S["print_alone"]["e45"], "{:.1f}")
+        num("PrintDecides", 100 * S["print_alone"]["page_decides"], "{:.1f}")
+        num("PrintLowest", 100 * S["print_alone"]["lowest_page"], "{:.1f}")
+        num("PrintPages", len(P), "{:d}")
+        num("PrintEye", 100 * float(np.median([v["print_alone"]["forms_named_by_the_eye"] for v in P.values()])), "{:.0f}")
+        num("StoredFirst", 100 * S["stored_examples"]["first"], "{:.1f}")
+        num("StoredBefore", 100 * S["stored_examples"]["e45"], "{:.1f}")
+        num("StoredDecides", 100 * S["stored_examples"]["page_decides"], "{:.1f}")
+    forms = load("e51_hand_from_print/forms_analysis.json")
+    if forms:
+        R = forms["by_occurrences"]
+        lab = lambda r: str(r["occurrences"][0]) if r["occurrences"][0] == r["occurrences"][1] else (f"{r['occurrences'][0]}--{r['occurrences'][1]}" if r["occurrences"][0] < 65 else "65+")
+        series = [("after the page decides", "vizblue", "*", [100 * r["share_of_forms_read"] for r in R]),
+                  ("after, where the right character was not among the eye's sixteen", "vizaqua", "square*", [100 * (r["share_read_where_truth_was_not_among_16"] or 0) for r in R]),
+                  ("at first reading", "vizorange", "diamond*", [100 * r["share_of_tokens_read_at_first"] for r in R])]
+        num("FormsOnce", series[0][3][0], "{:.0f}")
+        num("FormsOnceFirst", series[2][3][0], "{:.0f}")
+        num("FormsFive", series[0][3][3], "{:.0f}")
+        num("FormsFiveUnknown", series[1][3][3], "{:.0f}")
+        num("FormsCount", forms["forms"], "{:,d}")
+        plots = "\n".join("\\addplot[%s, line width=1.1pt, mark=%s, mark size=2.1pt, mark options={draw=white, line width=0.5pt, fill=%s}] coordinates {%s};\n\\addlegendentry{%s}"
+                           % (c, m, c, coords(enumerate([round(v, 1) for v in y])), name) for name, c, m, y in series)
+        (FIG / "fig_forms.tex").write_text(r"""\definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}\definecolor{vizaqua}{HTML}{00B894}
+\begin{tikzpicture}
+\begin{axis}[width=92mm, height=52mm, ymin=0, ymax=100, xmin=-0.4, xmax=%d.4, axis lines=left, axis line style={draw=black!25}, tick style={draw=none},
+  ymajorgrids, grid style={draw=black!10}, tick label style={font=\sffamily\scriptsize}, label style={font=\sffamily\scriptsize},
+  xlabel={times the form occurs on the page}, ylabel={handwritten forms read (\%%)}, xtick={%s}, xticklabels={%s},
+  legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.5,-0.3)}, anchor=north, legend cell align=left}]
+%s
+\node[font=\sffamily\tiny, anchor=south east] at (axis cs:0.05,%.1f) {%.0f\%%};
+\node[font=\sffamily\tiny, anchor=north east] at (axis cs:0.05,%.1f) {%.0f\%%};
+\node[font=\sffamily\tiny, anchor=south] at (axis cs:3,%.1f) {%.0f\%%};
+\end{axis}
+\end{tikzpicture}
+""".replace("\\\\", "\\") % (len(R) - 1, ",".join(str(i) for i in range(len(R))), ",".join(lab(r) for r in R), plots,
+                              series[0][3][0] + 1, series[0][3][0], series[2][3][0] - 1, series[2][3][0], series[0][3][3] + 1.5, series[0][3][3]))
     shown = HERE / "figures/decides.json"
     if shown.exists():
         D = json.loads(shown.read_text())
