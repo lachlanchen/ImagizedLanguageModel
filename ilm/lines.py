@@ -502,17 +502,46 @@ def level(ink, tilt):
     return ink if abs(tilt) < 0.05 else np.asarray(Image.fromarray(ink).rotate(tilt, resample=Image.BICUBIC))
 
 
-def photograph_to_lines(gray, own_height, eye, known, floors=(0.15, 0.3, None)):
+def photograph_to_lines(gray, own_height, eye, known, sense, floors=(0.15, 0.3, None)):
     """A grey photograph of a page as lines in the reader's frame (E56). The page is
     cleaned (`clean_page`) at several levels for parting ground from print (None: the
     page's own best level), turned level by its tilt (`page_tilt`, measured once), and
-    cut into lines (`page_to_lines`); the level under which the page's runs of ink
-    look most like print the reader knows is kept. A sharp page keeps its fine
-    strokes; a blurred or noisy one is parted harder."""
+    cut into lines (`page_to_lines`). Which level to keep is judged by sense:
+    `sense(images)` is the mean log-probability per sign of a first reading of the
+    page's first lines, and the level under which the page reads most sensibly is
+    kept. A sharp page keeps its fine strokes; a blurred or noisy one is parted harder."""
     tilt = page_tilt(clean_page(gray))
     best = None
     for floor in floors:
-        got = page_to_lines(level(clean_page(gray, floor=floor), tilt), own_height, eye, known, likeness=True)
-        if got and (best is None or got[0] > best[0]):
-            best = got
+        got = page_to_lines(level(clean_page(gray, floor=floor), tilt), own_height, eye, known)
+        if got:
+            score = sense(got)
+            if best is None or score > best[0]:
+                best = (score, got)
     return best[1] if best else []
+
+
+def sense_of_first_lines(eye, known, mem, eps, n_vocab, space, weight, ink_mean, count=6):
+    """sense(images) for `photograph_to_lines`: the first `count` lines are read once
+    (`read_line`, with the page's own word gaps) and the mean log-probability per sign
+    under the count memory of order four is returned."""
+
+    def sense(images):
+        images = images[:count]
+        gaps = []
+        for im in images:
+            A = atoms(im)
+            gaps += [A[t + 1][0] - A[t][1] for t in range(len(A) - 1)]
+        gap = space_gap_mixture(gaps) if gaps else np.inf
+        total, signs_read = 0.0, 0
+        for im in images:
+            signs, _ = read_line(im, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, always=True, depth=0.8, max_atoms=6)
+            if not signs:
+                continue
+            S = np.asarray([1, 1, 1] + [v + 2 for v in signs], np.int64)
+            ctx = np.stack([S[:-3], S[1:-2], S[2:-1]], 1)
+            total += float(np.log((1 - eps) * mem.prob(ctx, S[3:]) + eps / n_vocab).sum())
+            signs_read += len(signs)
+        return total / max(signs_read, 1) if signs_read else -np.inf
+
+    return sense
