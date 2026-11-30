@@ -130,7 +130,7 @@ A reader of images has to see through typefaces. The direct approach is to train
 
 A person who knows a character in one typeface reads it in a typeface never seen. That ability cannot be a memory of typefaces; it has to be a description of shape that does not change when the typeface does. We built one with no trained weight (Fig.~\ref{fig:eye}). Along each axis a position is re-expressed as the share of ink lying before it, which is unchanged by every monotone stretching of the axis: position, size, width and uneven proportions all drop out. The gradient is then split by direction, which does not depend on the weight of the ink, and each direction is pooled locally. Each sign is known in one form, its canonical printed cell; a cell is read as the sign whose description is nearest, with the sixteen nearest as candidates for the reader's context to choose among. The design was fixed on six development faces, where it read \nEyeDevMean\% of characters against \nEyeDevRaw\% for raw pixels.
 
-On the unseen serif face the eye read \nEyeSerifAloneImages\% of the face's characters (raw pixels \nEyeSerifRawImages\%) and, with context, \nEyeSerifContextTokens\% of the page's tokens at \nEyeSerifContextAbove{} bits above the canonical page; the registered bar of 0.10 bits was missed and the trained layer's figure is \nNetSerifContextAbove. \ifdefined\nEyeDisplayAloneImages On an unseen condensed display face it read \nEyeDisplayAloneImages\% of characters, more than the trained layer; unseen cursive faces it did not read (\nEyeCursiveAAloneImages\% and \nEyeCursiveBAloneImages\%), as a person who knows only print would not. \fi\ifdefined\nEyeHandExamplesContextTokens A hand or an old script cannot be derived from print and has to be learned. The eye learns by storing, for each sign, the mean description of its examples, with no gradient step: from one stored mean per sign it read real handwriting at \nEyeHandExamplesContextTokens\% of tokens with context (\nEyeHandExamplesContextAbove{} bits above canonical; the trained network \nNetHandContextAbove). \fi\ifdefined\nFreshFaces The eye's mistakes on print were marks that share a shape and differ in place or size, which the ink coordinates had removed; keeping six numbers for where the ink sits and how large it is, we then scored \nFreshFaces{} further typefaces that nothing had been evaluated on. With context the median face was read at \nFreshContext\% of its tokens (raw pixels \nFreshRaw\%; the eye alone \nFreshEye\%), \nFreshNinety{} of \nFreshFaces{} above 90\%, and \nFreshWithin{} within 0.20 bits of the canonical text.\fi
+On the unseen serif face the eye read \nEyeSerifAloneImages\% of the face's characters (raw pixels \nEyeSerifRawImages\%) and, with context, \nEyeSerifContextTokens\% of the page's tokens at \nEyeSerifContextAbove{} bits above the canonical page; the registered bar of 0.10 bits was missed and the trained layer's figure is \nNetSerifContextAbove. \ifdefined\nEyeDisplayAloneImages On an unseen condensed display face it read \nEyeDisplayAloneImages\% of characters, more than the trained layer; unseen cursive faces it did not read (\nEyeCursiveAAloneImages\% and \nEyeCursiveBAloneImages\%), as a person who knows only print would not. \fi\ifdefined\nEyeHandExamplesContextTokens A hand or an old script cannot be derived from print and has to be learned. The eye learns by storing, for each sign, the mean description of its examples, with no gradient step: from one stored mean per sign (Fig.~\ref{fig:reads}) it read real handwriting at \nEyeHandExamplesContextTokens\% of tokens with context (\nEyeHandExamplesContextAbove{} bits above canonical; the trained network \nNetHandContextAbove). \fi\ifdefined\nFreshFaces The eye's mistakes on print were marks that share a shape and differ in place or size, which the ink coordinates had removed; keeping six numbers for where the ink sits and how large it is, we then scored \nFreshFaces{} further typefaces that nothing had been evaluated on. With context the median face was read at \nFreshContext\% of its tokens (raw pixels \nFreshRaw\%; the eye alone \nFreshEye\%), \nFreshNinety{} of \nFreshFaces{} above 90\%, and \nFreshWithin{} within 0.20 bits of the canonical text.\fi
 
 \ifdefined\nPoolMedian
 A person also gets used to a typeface within a page: a form met many times is one sign, and every occurrence is evidence about which. For a form with candidate sign $c$ seen in contexts $x_1,\dots,x_n$, Bayes' rule gives $P(c\mid\text{shape},x_{1..n})\propto P(\text{shape}\mid c)\,P(c)\prod_i P(c\mid x_i)/P(c)$: each occurrence contributes the ratio of the sign's probability in that context to its base rate, and the base rate enters once. Adding up the probabilities themselves, our first attempt, counts the base rate at every occurrence and lowered the two best faces from 98\% to 94\%. With the ratio, three rounds of re-reading raised the median of the \nFreshFaces{} faces from \nPoolMedianBefore\% to \nPoolMedian\% of tokens, improved \nPoolBetter{} of them, the best to \nPoolBest\%, and brought \nPoolWithin{} within 0.20 bits. It made \nPoolWorse{} worse, among them the three display faces that were hardly read to begin with, which collapsed: when most contexts of a form are misread, their sum is wrong and every occurrence follows it (Methods).\ifdefined\nCheckMedian{} A check the reader can compute without the answer, the same evidence added up for the reading it would adopt, kept only if it rises, was then tested on \nCheckFaces{} faces: no face read worse by more than a point, \nCheckDecision; \nCheckWorse{} were; the median rose from \nCheckMedianBefore\% to \nCheckMedian\%.\fi
@@ -138,19 +138,30 @@ A person also gets used to a typeface within a page: a form met many times is on
 
 \begin{figure*}[t]
 \centering
-\textbf{a}\hfill\mbox{}\\[-4pt]
-\includegraphics[width=0.74\linewidth]{figures/eye.png}\\[4pt]
-\textbf{b}\hfill\mbox{}\\[-4pt]
-\includegraphics[width=0.9\linewidth]{figures/reads.png}
-\\[4pt]\textbf{c}\hfill\mbox{}\\[-4pt]
-\includegraphics[width=0.9\linewidth]{figures/handpage.png}
-\caption{\textbf{An eye with nothing to train.} \textbf{a}, Two characters in eight forms: print (the one form the model knows), bold, serif, regular script, rounded, condensed, brush, and a person's handwriting. Top, as written. Middle, in cumulative-ink coordinates, where narrow and small forms fill the frame like the rest. Bottom, stroke directions (hue). Numbers give each form's similarity to the print form in raw pixels and in the eye's description. \textbf{b}, Fourteen test images each of real handwriting, oracle-bone script and seal script, drawn by a fixed seed and not chosen by outcome, with the character the eye names from one stored mean per sign, without context. Blue, right; orange, wrong, with the true character in grey. Several seal misses are the traditional and simplified codes of one character, which share one seal form. \textbf{c}, A page of held-out text in which \nHandPageCells{} of \nHandPageChars{} characters are real handwritten test samples by different people, and beneath each line what the working tool reads from stored means with context: \nHandPageRight\% right (\nHandPagePrint\% knowing only print).}
+\includegraphics[width=0.72\linewidth]{figures/eye.png}
+\caption{\textbf{An eye with nothing to train.} Two characters in eight forms: print (the one form the model knows), bold, serif, regular script, rounded, condensed, brush, and a person's handwriting. Top, as written. Middle, in cumulative-ink coordinates, where narrow and small forms fill the frame like the rest. Bottom, stroke directions (hue). Numbers give each form's similarity to the print form in raw pixels and in the eye's description.}
 \label{fig:eye}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\textbf{a}\hfill\mbox{}\\[-4pt]
+\includegraphics[width=0.88\linewidth]{figures/handpage.png}\\[4pt]
+\textbf{b}\hfill\mbox{}\\[-4pt]
+\includegraphics[width=0.88\linewidth]{figures/reads.png}
+\caption{\textbf{What the model reads.} \textbf{a}, A page of held-out text in which \nHandPageCells{} of \nHandPageChars{} characters are real handwritten test samples by different people, and beneath each line what the working tool reads from one stored mean per sign, with context: \nHandPageRight\% right (\nHandPagePrint\% knowing only print). Blue, right; orange, wrong, with the true character in grey. \textbf{b}, Fourteen test images each of real handwriting, oracle-bone script and seal script, drawn by a fixed seed and not chosen by outcome, with the character the eye names by itself, without context. Several seal misses are the traditional and simplified codes of one character, which share one seal form.}
+\label{fig:reads}
 \end{figure*}
 \fi
 
 \ifdefined\nValenceAUC
 \head{Meaning as an image}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/meaning_images.png}
+\caption{\textbf{Meaning images built by counting.} Each tile is one character's field of association with the 1,024 most frequent characters; darker is stronger. Rows hold characters of one kind. Fields within a row are more alike than fields across rows.}
+\label{fig:meaning}
+\end{figure}
 If form is an image, meaning can be one too, and it need not be learned by gradient. For each character we count its neighbours within two positions in the training text and keep its positive pointwise mutual information with the 1,024 most frequent characters, laid out as a 32$\times$32 field (Fig.~\ref{fig:meaning}). Nothing is fitted. Characters of one kind have similar fields: rivers and seas, metals, verbs of speech, illnesses, the four directions. \ifdefined\nMeaningVote The fields do not line up with the meaning part of the written shape by the measure we registered (\nMeaningBits{} bits), although a character's nearest fields name its meaning part \nMeaningVote\% of the time against \nMeaningMajority\% for the commonest part. \fi Feeling is a direction in the same space. The difference between the mean field of \nValenceSeeds{} seed characters, half good and half bad, separates \nValenceHeld{} further characters with an area under the curve of \nValenceAUC{} (\nValenceLo--\nValenceHi; \nValenceShuffled{} with the fields shuffled). The fields were built from an encyclopaedia and were never told about feeling. \ifdefined\nComposeSum Fields also compose. For \nComposeWords{} two-character words, the sum of the two characters' fields, each rebuilt without the word, ranks the word's own field first among all of them for \nComposeSum\% of words, against \nComposeSingle\% for the better single character and \nComposeChance\% by chance; keeping only what the two fields share, their product, gives \nComposeProduct\%. The words that compose worst are transliterations and names, whose characters stand for sounds.\fi{} As predictors of the next character they add little: classes of similar field lowered the loss by \ifdefined\nClassGain\nClassGain\else 0.006\fi{} bits.
 
 \ifdefined\nPageGain
@@ -164,12 +175,7 @@ What does move prediction is an image of the whole page. For each character we c
 \end{figure*}
 \fi
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.92\linewidth]{figures/meaning_images.png}
-\caption{\textbf{Meaning images built by counting.} Each tile is one character's field of association with the 1,024 most frequent characters; darker is stronger. Rows hold characters of one kind. Fields within a row are more alike than fields across rows.}
-\label{fig:meaning}
-\end{figure}
+
 \fi
 
 \head{What is proved}
