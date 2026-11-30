@@ -98,7 +98,11 @@ def main():
                 continue
             temps = d.get("etymology_templates") or []
             text = (d.get("etymology_text") or "").strip()
-            rec = dict(word=word, etymology_number=d.get("etymology_number") or 1, pos=[pos])
+            try:
+                number = int(d.get("etymology_number") or 1)
+            except (TypeError, ValueError):
+                number = 1
+            rec = dict(word=word, etymology_number=number, pos=[pos])
             for t in temps:
                 name, a = t["name"], t.get("args", {})
                 if name in MORPH and "morphemes" not in rec:
