@@ -24,3 +24,11 @@ python3 -m ilm.reader score --model models/reader_en --text held.txt
 ```
 
 `read` expects one character per 32×32 cell (`--cols` cells per row), dark ink on a light page. `--rule e45` gives the earlier rule, `--rounds 0` the first reading alone.
+
+With `--lines` the image is an ordinary page of printed lines, at any size, with nothing cut out:
+
+```
+python3 -m ilm.reader read --model models/reader_en --image printed_page.png --lines
+```
+
+The reader finds the lines, their baseline and the size of the letters, cuts each line into pieces and reads it, lets the page decide what its pieces are, and reads once more with the page's own letters as examples ([E53](../../references/line_reading_result.md), [E54](../../references/line_cuts_result.md): 99.4% of an upright page's characters on 46 typefaces never seen, 99.3% in italics; [E55](../../references/page_image_result.md) for page images at several sizes). Tested on Latin print drawn clean and level, not on photographs.
