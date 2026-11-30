@@ -278,6 +278,7 @@ Every experiment was written down, with its pass mark, before it was run, and fa
 \item Several of our own predictions about meaning pictures were too optimistic, as noted above.
 \item Straightening slanted writing, as first built, failed its test: it helped every italic typeface a little and damaged Chinese punctuation. Our prediction that a blackletter typeface could not be read was also wrong, in the other direction.
 \item Getting used to a page took five rules to get right (sections 3 and 3a). The four that failed are kept with their numbers.
+\ifdefined\nLineUpright\item Everything above gave the model its page already cut into boxes, one character each. Real print is not cut up. Given whole lines, with letters of different widths that sometimes touch, the model has to find the letters as well as read them. On \nLineFaces{} typefaces never seen it read \nLineUpright\% of the characters of a typical upright page (\nLineItalic\% in italics). We had set the bar at 98\%, with nine pages in ten above 95\%, and it missed both: wide and tightly spaced typefaces were cut in the wrong places. This is the part of reading we are working on now.\fi
 \end{itemize}
 
 \head{11. What this is not}

@@ -694,6 +694,17 @@ def main():
         num("HandTwo", 100 * S["hand"]["median_with_the_change"], "{:.1f}")
         num("OldLatinLoss", 100 * S["latin_largest_loss"], "{:.2f}")
         num("OldLatinHolds", "held" if e52["predictions"]["latin_no_harm"] else "failed")
+    e53 = load("e53_line_reading/result.json")
+    if e53:
+        S = e53["summary"]
+        num("LineFaces", len(e53["faces"]), "{:d}")
+        num("LinePages", S["upright"]["pages"] + S["italic"]["pages"], "{:d}")
+        num("LineUprightFirst", 100 * S["upright"]["first_median"], "{:.1f}")
+        num("LineUpright", 100 * S["upright"]["after_median"], "{:.1f}")
+        num("LineUprightShare", 100 * S["upright"]["share_at_95_or_more"], "{:.0f}")
+        num("LineItalicFirst", 100 * S["italic"]["first_median"], "{:.1f}")
+        num("LineItalic", 100 * S["italic"]["after_median"], "{:.1f}")
+        num("LineBetter", 100 * S["share_of_pages_better_at_the_end"], "{:.0f}")
     hp = HERE / "figures/handprint.json"
     if hp.exists():
         H = json.loads(hp.read_text())

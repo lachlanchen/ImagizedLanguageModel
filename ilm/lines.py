@@ -51,11 +51,12 @@ def centred(piece):
     return out
 
 
-def atoms(line, threshold=24, wide=13, depth=0.45):
+def atoms(line, threshold=24, wide=13, depth=0.45, always=False):
     """Runs of inked columns: (start, end) pairs, end exclusive. A run wider than
     `wide` columns is also cut where its ink thins out: at each lowest point of its
     column profile that is below `depth` times the profile's mean in the run (letters
-    that touch are joined by little ink)."""
+    that touch are joined by little ink). With always=True a wide run that has no such
+    point is still cut once, at its thinnest column."""
     on = line.max(0) > threshold
     edges = np.flatnonzero(np.diff(np.r_[0, on.astype(np.int8), 0]))
     out = []
@@ -69,6 +70,8 @@ def atoms(line, threshold=24, wide=13, depth=0.45):
             for x in range(3, len(p) - 3):
                 if p[x] <= low and p[x] <= p[x - 1] and p[x] < p[x + 1] and (not cuts or x - cuts[-1] >= 4):
                     cuts.append(x)
+            if always and not cuts:  # E54: a wide run with no thin place is still offered one cut, at its thinnest column; shape and sense decide whether to take it
+                cuts.append(3 + int(np.argmin(p[3 : len(p) - 3])))
         pos = [a] + [a + x + 1 for x in cuts] + [b]
         out += [(pos[t], pos[t + 1]) for t in range(len(pos) - 1)]
     return out
@@ -88,6 +91,17 @@ def space_gap(gaps):
         if v > best:
             best, cut = v, (a[-1] + b[0]) / 2
     return cut
+
+
+def gap_range(gaps):
+    """(low, high): gaps up to `low` are between letters, gaps from `high` are between
+    words, and a gap in between could be either. They are the means of the two groups
+    of gap widths that `space_gap` separates."""
+    g = np.sort(np.asarray(gaps, np.float64))
+    cut = space_gap(g)
+    if not np.isfinite(cut):
+        return np.inf, np.inf
+    return float(g[g < cut].mean()), float(g[g > cut].mean())
 
 
 def upright(line, slant):
@@ -110,11 +124,14 @@ def upright(line, slant):
     return (y * 255).round().clamp(0, 255).numpy().astype(np.uint8)
 
 
-def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, max_atoms=4, max_width=40, k=8, beam=24, labels=None):
+def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, max_atoms=4, max_width=40, k=8, beam=24, labels=None, always=False):
     """Read one line. Returns (signs, pieces): the signs in order (spaces included) and,
     for every sign that is not a space, the cell it was read from.
-    weight: shape weight per unit of similarity; ink_mean: the ink of an average printed character."""
-    A = atoms(line)
+    weight: shape weight per unit of similarity; ink_mean: the ink of an average printed character.
+    gap: the width above which a gap is a space, or (low, high): up to `low` no space,
+    from `high` a space, and in between both are tried and the sense decides (E54)."""
+    low, high = gap if isinstance(gap, tuple) else (gap, gap)
+    A = atoms(line, always=always)
     if not A:
         return [], []
     segs, cells = [], []
@@ -122,7 +139,7 @@ def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap,
         for j in range(i, min(i + max_atoms, len(A))):
             if A[j][1] - A[i][0] > max_width:
                 break
-            if j > i and any(A[t + 1][0] - A[t][1] > gap for t in range(i, j)):
+            if j > i and any(A[t + 1][0] - A[t][1] >= high and A[t + 1][0] - A[t][1] > low for t in range(i, j)):
                 break  # a piece does not span a space
             segs.append((i, j + 1))
             cells.append(centred(line[:, A[i][0] : A[j][1]]))
@@ -140,33 +157,34 @@ def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap,
     by_start = {}
     for s, (i, j) in enumerate(segs):
         by_start.setdefault(i, []).append(s)
+    logp = lambda ctxs, ys: np.log((1 - eps) * mem.prob(np.asarray(ctxs, np.int64), np.asarray(ys, np.int64)) + eps / n_vocab)
+    h3 = lambda signs: ([1, 1, 1] + [v + 2 for v in signs])[-3:]
     # beam over atoms: a state is (score, signs so far, pieces so far)
     beams = {0: [(0.0, (), ())]}
     for i in range(len(A)):
         if i not in beams:
             continue
         states = sorted(beams.pop(i), key=lambda z: -z[0])[:beam]
-        spaced = i > 0 and A[i][0] - A[i - 1][1] > gap
+        g = A[i][0] - A[i - 1][1] if i > 0 else 0
+        options = [False] if (i == 0 or g <= low) and not (i > 0 and g >= high and g > low) else ([True] if g >= high else [False, True])
+        starts = []
+        for spaced in options:
+            if spaced:
+                cost = logp([h3(signs) for _, signs, _ in states], [space + 2] * len(states))
+                starts += [(score + float(c), signs + (space,), pieces) for (score, signs, pieces), c in zip(states, cost)]
+            else:
+                starts += states
         for s in by_start.get(i, []):
             j = segs[s][1]
             ctxs, ys, meta = [], [], []
-            for score, signs, pieces in states:
-                hist = signs + ((space,) if spaced else ())
-                h3 = ([1, 1, 1] + [v + 2 for v in hist])[-3:]
+            for score, signs, pieces in starts:
+                ctx = h3(signs)
                 for c, sm in zip(top[s], sim[s]):
-                    ctxs.append(h3)
+                    ctxs.append(ctx)
                     ys.append(int(c) + 2)
-                    meta.append((score, hist, pieces, int(c), float(sm)))
-            p = mem.prob(np.asarray(ctxs, np.int64), np.asarray(ys, np.int64))
-            lp = np.log((1 - eps) * p + eps / n_vocab)
-            if spaced:  # the space itself costs its probability after what was read
-                sp = {}
-                for score, signs, pieces in states:
-                    h3 = ([1, 1, 1] + [v + 2 for v in signs])[-3:]
-                    sp[signs] = float(np.log((1 - eps) * mem.prob(np.asarray([h3], np.int64), np.asarray([space + 2], np.int64))[0] + eps / n_vocab))
-            for (score, hist, pieces, c, sm), l in zip(meta, lp):
-                total = score + weight * sm * ink[s] + float(l) + (sp[hist[:-1]] if spaced else 0.0)
-                beams.setdefault(j, []).append((total, hist + (c,), pieces + (s,)))
+                    meta.append((score, signs, pieces, int(c), float(sm)))
+            for (score, signs, pieces, c, sm), l in zip(meta, logp(ctxs, ys)):
+                beams.setdefault(j, []).append((score + weight * sm * ink[s] + float(l), signs + (c,), pieces + (s,)))
     final = max(beams.get(len(A), [(0.0, (), ())]), key=lambda z: z[0])
     pieces = [cells[s] for s in final[2]]
     return list(final[1]), pieces
@@ -230,7 +248,7 @@ def to_size(line, scale):
     return out
 
 
-def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2, own_height=None):
+def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2, own_height=None, sense_for_gaps=False, always=False):
     """Read a page given as line images, with no cell given. Each line is read by
     `read_line`; then the page decides what each of its pieces is (`ilm.settle`):
     pieces that look alike are one form (`same_form`). With passes=2 the reader then
@@ -258,12 +276,12 @@ def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, p
     for im in images:
         A = atoms(im)
         gaps += [A[t + 1][0] - A[t][1] for t in range(len(A) - 1)]
-    gap = space_gap(gaps)
+    gap = gap_range(gaps) if sense_for_gaps else space_gap(gaps)
     protos, labels, first, after = known, None, None, None
     for _ in range(passes):
         read, cells, where = [], [], []
         for li, im in enumerate(images):
-            signs, pieces = read_line(im, eye, protos, mem, eps, n_vocab, space, weight, ink_mean, gap, labels=labels)
+            signs, pieces = read_line(im, eye, protos, mem, eps, n_vocab, space, weight, ink_mean, gap, labels=labels, always=always)
             read.append(signs)
             k = 0
             for pos, s in enumerate(signs):
