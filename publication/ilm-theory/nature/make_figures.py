@@ -718,6 +718,14 @@ def main():
         num("CutGainUpright", 100 * (U["same_pages"]["changed_mean"] - U["same_pages"]["e53_reader_mean"]), "{:.1f}")
         num("CutGainItalic", 100 * (I["same_pages"]["changed_mean"] - I["same_pages"]["e53_reader_mean"]), "{:.1f}")
         num("CutLowest", 100 * min(U["lowest_page"], I["lowest_page"]), "{:.0f}")
+    e55 = load("e55_page_image/result.json")
+    if e55:
+        A = e55["summary"]["all"]
+        num("PageFaces", len(e55["faces"]), "{:d}")
+        for tag, size in (("Small", "18"), ("A", "28"), ("B", "36"), ("C", "48")):
+            num(f"Page{tag}", 100 * A[size]["median"], "{:.1f}")
+        num("PageSmallMean", 100 * A["18"]["mean"], "{:.1f}")
+        num("PageDecision", "yes" if e55["decisions"]["reads_a_page_image_at_any_size"] else "no")
     lj = HERE / "figures/lines.json"
     if lj.exists():
         J = json.loads(lj.read_text())

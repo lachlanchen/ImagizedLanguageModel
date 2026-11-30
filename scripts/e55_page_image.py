@@ -1,4 +1,4 @@
-"""E55 (references/page_image_protocol.md): a page image at any size. A page is one
+"""E55 (references/whole_page_protocol.md): a page image at any size. A page is one
 image: 24 lines drawn by a face at 18, 28, 36 or 48 pixels. The reader finds the lines,
 their frame and the size of the letters (`ilm.lines.page_to_lines`) and reads them with
 the line reader of E54. 36 faces never seen, one passage never read.
@@ -114,7 +114,7 @@ def main():
     P = dict(every_size=bool(all(S["all"][str(s)]["median"] >= 0.985 for s in (28, 36, 48)) and S["all"]["18"]["median"] >= 0.96),
              sizes_agree=bool(max(S["all"][str(s)]["median"] for s in (28, 36, 48)) - min(S["all"][str(s)]["median"] for s in (28, 36, 48)) <= 0.01),
              small_print_is_worse=bool(S["all"]["18"]["mean"] < min(S["all"][str(s)]["mean"] for s in (28, 36, 48))))
-    res = dict(protocol="references/page_image_protocol.md", start=START, lines=LINES, width=WIDTH, sizes=SIZES, faces=F, summary=S, predictions=P, decisions=dict(reads_a_page_image_at_any_size=P["every_size"]))
+    res = dict(protocol="references/whole_page_protocol.md", start=START, lines=LINES, width=WIDTH, sizes=SIZES, faces=F, summary=S, predictions=P, decisions=dict(reads_a_page_image_at_any_size=P["every_size"]))
     out.write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(dict(medians=dict(zip(SIZES, med)), summary=S["all"], predictions=P, decisions=res["decisions"])))
 
