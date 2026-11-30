@@ -139,3 +139,12 @@ open IlmTheory
 #print axioms log_pool_optimal
 #print axioms log_pool_attains
 #print axioms covered_face_read_exactly
+#print axioms cumInk_strictMono_invariant
+#print axioms cumInk_affine_invariant
+#print axioms description_stretch_invariant
+#print axioms cumInk_share_ink_invariant
+#print axioms direction_weight_invariant
+#print axioms window_sum_shift
+#print axioms pool_shift_le
+#print axioms one_example_per_sign
+#print axioms table_needs_every_form

@@ -38,7 +38,7 @@ def pack(feat):
 
 
 def unpack(z):
-    return dict(kn=z["kn"], ind=z["ind"], klen=z["klen"], cache={float(k[6:]): z[k] for k in z.files if k.startswith("cache_")})
+    return dict(kn=z["kn"], ind=z["ind"], klen=z["klen"], cache={float(k[6:]): z[k] for k in z if k.startswith("cache_")})
 
 
 def main():

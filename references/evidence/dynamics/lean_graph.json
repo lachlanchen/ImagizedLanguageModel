@@ -1375,6 +1375,86 @@
    "doc": "**The tilted base rate attains it.**",
    "statement": "theorem log_pool_attains (p₀ : Y → ℝ) (q : ι → Y → ℝ) (w : ι → ℝ) (hp₀ : ∀ y, 0 < p₀ y) (hp₀1 : ∑ y, p₀ y = 1) (hq : ∀ h y, 0 < q h y) (hw1 : ∑ h, w h = 1) : ∑ h, w h * kl (tilt p₀ (pageScore w fun h y => Real.log (q h y / p₀ y))) (q h) = -Real.log (partition p₀ (pageScore w fun h y => Real.log (q h y / p₀ y)))",
    "audited": true
+  },
+  {
+   "id": "cumInk_strictMono_invariant",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**Any monotone stretch of the axis leaves the coordinate unchanged.**",
+   "statement": "theorem cumInk_strictMono_invariant (x w : ι → ℝ) (φ : ℝ → ℝ) (hφ : StrictMono φ) (i : ι) : cumInk (fun j => φ (x j)) w i = cumInk x w i",
+   "audited": true
+  },
+  {
+   "id": "cumInk_affine_invariant",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "Moving and resizing are such stretches.",
+   "statement": "theorem cumInk_affine_invariant (x w : ι → ℝ) (a b : ℝ) (ha : 0 < a) (i : ι) : cumInk (fun j => a * x j + b) w i = cumInk x w i",
+   "audited": true
+  },
+  {
+   "id": "description_stretch_invariant",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**A description computed in cumulative-ink coordinates ignores every monotone stretch of either axis.** `x`, `y` are the positions of the ink along the two axes.",
+   "statement": "theorem description_stretch_invariant {β : Type*} (describe : (ι → ℝ) → (ι → ℝ) → β) (x y w : ι → ℝ) (φ ψ : ℝ → ℝ) (hφ : StrictMono φ) (hψ : StrictMono ψ) : describe (cumInk (fun j => φ (x j)) w) (cumInk (fun j => ψ (y j)) w) = describe (cumInk x w) (cumInk y w)",
+   "audited": true
+  },
+  {
+   "id": "cumInk_scale",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "Darkening all the ink by a factor scales the coordinate by that factor.",
+   "statement": "theorem cumInk_scale (x w : ι → ℝ) (c : ℝ) (i : ι) : cumInk x (fun j => c * w j) i = c * cumInk x w i",
+   "audited": false
+  },
+  {
+   "id": "cumInk_share_ink_invariant",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**As a share of all the ink, the coordinate does not depend on how dark the ink is.**",
+   "statement": "theorem cumInk_share_ink_invariant (x w : ι → ℝ) (c : ℝ) (hc : c ≠ 0) (i : ι) : cumInk x (fun j => c * w j) i / ∑ j, c * w j = cumInk x w i / ∑ j, w j",
+   "audited": true
+  },
+  {
+   "id": "direction_weight_invariant",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**The direction of a gradient does not change with its strength.** A heavier or darker stroke gives a larger gradient in the same direction.",
+   "statement": "theorem direction_weight_invariant (v : E) {c : ℝ} (hc : 0 < c) : (‖c • v‖)⁻¹ • (c • v) = (‖v‖)⁻¹ • v",
+   "audited": true
+  },
+  {
+   "id": "window_sum_shift",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "A window sum and the same window one step along differ by its two ends.",
+   "statement": "theorem window_sum_shift (a : ℕ → ℝ) (n : ℕ) : ∑ i ∈ range n, a (i + 1) - ∑ i ∈ range n, a i = a n - a 0",
+   "audited": true
+  },
+  {
+   "id": "pool_shift_le",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**Pooling tolerates displacement.** If no sample exceeds `M` in size, the mean over `n` samples moves by at most `2 M / n` when the pattern shifts by one.",
+   "statement": "theorem pool_shift_le (a : ℕ → ℝ) (n : ℕ) (hn : 0 < n) (M : ℝ) (hM : ∀ i, |a i| ≤ M) : |(∑ i ∈ range n, a (i + 1)) / n - (∑ i ∈ range n, a i) / n| ≤ 2 * M / n",
+   "audited": true
+  },
+  {
+   "id": "one_example_per_sign",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**One example per sign.** If the description `κ` does not change under the transformations `act g`, and the examples `p s` have distinct descriptions, then every transformed example matches its own sign and no other.",
+   "statement": "theorem one_example_per_sign (act : G → X → X) (κ : X → K) (p : S → X) (hinv : ∀ g x, κ (act g x) = κ x) (hsep : Function.Injective (κ ∘ p)) (g : G) (s s' : S) : κ (act g (p s)) = κ (p s') ↔ s = s'",
+   "audited": true
+  },
+  {
+   "id": "table_needs_every_form",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**A lookup table needs every form.** A reader that can only look forms up, and that answers for every transformed example, must store all of them: if they are all distinct, at least `|G| * |S|`. An invariant description needs `|S|`.",
+   "statement": "theorem table_needs_every_form [Fintype G] [Fintype S] [DecidableEq X] (act : G → X → X) (p : S → X) (T : Finset X) (hT : ∀ g s, act g (p s) ∈ T) (hinj : Function.Injective fun gs : G × S => act gs.1 (p gs.2)) : Fintype.card G * Fintype.card S ≤ T.card",
+   "audited": true
   }
  ],
  "edges": [
@@ -1833,9 +1913,25 @@
   {
    "source": "tilt_sum",
    "target": "log_pool_attains"
+  },
+  {
+   "source": "cumInk_strictMono_invariant",
+   "target": "cumInk_affine_invariant"
+  },
+  {
+   "source": "cumInk_strictMono_invariant",
+   "target": "description_stretch_invariant"
+  },
+  {
+   "source": "cumInk_scale",
+   "target": "cumInk_share_ink_invariant"
+  },
+  {
+   "source": "window_sum_shift",
+   "target": "pool_shift_le"
   }
  ],
- "audited": 134,
+ "audited": 143,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -1857,6 +1953,7 @@
   "Composition",
   "Associative",
   "Invariance",
-  "PageImage"
+  "PageImage",
+  "Eye"
  ]
 }

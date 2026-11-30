@@ -3,9 +3,9 @@
 # test that has no frozen result yet. Safe to run at any time; a test that is already
 # running is left alone. Each test resumes from its own files.
 cd "$(dirname "$0")/.."
-start() {  # name, result file, command
+start() {  # name, result file, command; a test counts as running while its script is
   [ -f "$2" ] && return
-  pgrep -f "$3" > /dev/null && return
+  pgrep -f "scripts/$1_" > /dev/null && return
   mkdir -p "data/$1"
   (setsid nohup bash -c "$3 >> data/$1/run.log 2>&1; echo \"exit \$?\" >> data/$1/run.log" > /dev/null 2>&1 < /dev/null &)
   echo "started $1"

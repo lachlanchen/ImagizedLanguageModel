@@ -18,3 +18,4 @@ import IlmTheory.Composition
 import IlmTheory.Associative
 import IlmTheory.Invariance
 import IlmTheory.PageImage
+import IlmTheory.Eye
