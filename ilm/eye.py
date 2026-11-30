@@ -107,9 +107,9 @@ def nearest(queries, prototypes, labels=None, k=16, chunk=4096):
             S, ids = best, None
         else:
             ids = labels
-        part = np.argpartition(-S, k, axis=1)[:, :k]
+        part = np.sort(np.argpartition(-S, k, axis=1)[:, :k], axis=1)
         ps = np.take_along_axis(S, part, 1)
-        o = np.argsort(-ps, axis=1)
+        o = np.argsort(-ps, axis=1, kind="stable")  # equal similarities: the sign listed first, as argmax does
         top = np.take_along_axis(part, o, 1)
         cand[a : a + chunk], sim[a : a + chunk] = (top if ids is None else ids[top]), np.take_along_axis(ps, o, 1)
     return cand, sim

@@ -1,0 +1,121 @@
+{
+ "protocol": "references/one_layer_protocol.md",
+ "fit": {
+  "updates": 4000,
+  "batch": [
+   96,
+   80,
+   80
+  ],
+  "started_from": "models/e30_font_layer/encoder.safetensors",
+  "handwritten_training_images": 191938,
+  "historic_training_images": 159566,
+  "printed_training_images": 87588,
+  "train_cpu_seconds": 4709.8,
+  "train_wall_seconds": 4267.7
+ },
+ "candidates": 16,
+ "passes": 2,
+ "forms": {
+  "Noto Serif Regular": {
+   "kind": "held-out print",
+   "test_images": 21749,
+   "characters": 21749,
+   "share_of_test_tokens_in_form": 0.959381103515625,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.7479884132603798,
+     "tokens_recognised": 0.740556509845087,
+     "page_tokens_recognised": 0.7510948181152344,
+     "bits": 7.331542921427603,
+     "minus_canonical": {
+      "mean": 1.4714745300505907,
+      "lo": 1.3105233072709597,
+      "hi": 1.6126465565857797,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.9660214262724723,
+     "tokens_recognised": 0.9411760027992493,
+     "page_tokens_recognised": 0.9435653686523438,
+     "bits": 6.268317867303157,
+     "minus_canonical": {
+      "mean": 0.40824947592614447,
+      "lo": 0.33335481786414267,
+      "hi": 0.5189481385674046,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.9632166996183733,
+     "tokens_recognised": 0.954031078029074,
+     "page_tokens_recognised": 0.9558982849121094,
+     "bits": 6.1749288227089405,
+     "minus_canonical": {
+      "mean": 0.31486043133192854,
+      "lo": 0.2622180183007223,
+      "hi": 0.3922926243223813,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 4.0,
+     "development_tokens_recognised": 0.9949698189134809,
+     "tokens_recognised": 0.9921231351592074,
+     "page_tokens_recognised": 0.9924430847167969,
+     "bits": 5.904862081693415,
+     "minus_canonical": {
+      "mean": 0.044793690316402034,
+      "lo": 0.029524703958464026,
+      "hi": 0.06709186435708796,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.9985746471102119,
+   "bar_bits": 0.1,
+   "within_bar": true,
+   "seconds": 246
+  }
+ },
+ "split": {
+  "handwriting": {
+   "train": 191938,
+   "development": 19147,
+   "test": 39608
+  },
+  "historic": {
+   "oracle bone": {
+    "train": 55299,
+    "development": 1431,
+    "test": 14266
+   },
+   "bronze": {
+    "train": 32190,
+    "development": 1783,
+    "test": 8770
+   },
+   "seal": {
+    "train": 9243,
+    "development": 694,
+    "test": 3440
+   },
+   "Spring and Autumn": {
+    "train": 5485,
+    "development": 735,
+    "test": 1782
+   },
+   "Warring States": {
+    "train": 54446,
+    "development": 3272,
+    "test": 14873
+   },
+   "clerical": {
+    "train": 2903,
+    "development": 116,
+    "test": 549
+   }
+  }
+ }
+}
