@@ -110,3 +110,24 @@ def test_a_page_in_an_unseen_face_is_read_through_the_layer(tmp_path):
     sheet.save(tmp_path / "serif.png")
     assert r.read_page(tmp_path / "serif.png", layer=weights, beta=1.0) == text
     assert r.read_page(tmp_path / "serif.png") == text  # the eye: nothing trained
+
+
+TOPICAL = ("".join("the river runs to the sea and the water is deep. " for _ in range(30)) + "".join("gold and iron and copper are metals from the mine. " for _ in range(30))) * 4
+
+
+def test_page_image_keeps_step_and_batch_scoring_in_agreement_and_survives_saving(tmp_path):
+    vocab = vocabulary(TOPICAL)
+    index = {c: i for i, c in enumerate(vocab)}
+    ids = np.array([index[c] for c in TOPICAL], np.int64)
+    r = Reader.build(ids[:-900], vocab, ids[-900:], page=True, copy=True, log=lambda *_: None)
+    if r.topic is None:  # the page image is kept only when it reads development text better
+        return
+    text = TOPICAL[500 : 500 + 129]
+    q = r.encode(text)
+    step = [-np.log2(r.next_distribution(q[w * 64 : w * 64 + j])[q[w * 64 + j]]) for w in range(2) for j in range(1, 65)]
+    assert abs(np.mean(step) - r.score(text)["bits_per_character"]) < 1e-6
+    p = r.next_distribution(q[:40])
+    assert abs(p.sum() - 1) < 1e-9
+    r.save(tmp_path / "m")
+    again = Reader.load(tmp_path / "m")
+    assert np.allclose(p, again.next_distribution(q[:40]))

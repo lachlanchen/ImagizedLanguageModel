@@ -12,7 +12,8 @@ The model is the system of experiment E14: modified Kneser-Ney counts of orders
 one to four over characters, a recency-weighted cache of the page, and exact-match
 copying of what followed the longest earlier occurrence of the last one to three
 characters, mixed with seven weights fitted by EM. No gradient step is taken.
-With `build --copy` the model also keeps its training text and proposes what
+With `build --page-image` the counts are tilted by a picture of what the page is
+about (experiment E34). With `build --copy` the model also keeps its training text and proposes what
 followed the longest match (4 to 24 characters) of the recent text anywhere in it
 (experiment E31), found through a suffix array that is rebuilt when first needed.
 `read` cuts a page image into cells, reads them in any typeface with the reading
@@ -33,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 import e14_counts_cache_induction as e14  # noqa: E402
+from ilm import page_image  # noqa: E402
 from ilm.suffix_memory import EDGES, SuffixMemory, window_contexts  # noqa: E402
 from ilm.visual_lm.ptlm_memory import BOS, RunMemory, _Table  # noqa: E402
 from ilm.visual_lm.zh_hybrid import CountBase, dense_kn  # noqa: E402
@@ -43,16 +45,20 @@ COPY_MIN, COPY_MAX = 4, 24
 
 
 class Reader:
-    def __init__(self, vocab, mem, par, info=None, text=None, copy=None, cache=None):
+    def __init__(self, vocab, mem, par, info=None, text=None, copy=None, cache=None, page=None):
         self.vocab, self.mem, self.par, self.info = vocab, mem, par, info or {}
         self.index = {c: i for i, c in enumerate(vocab)}
         self.base = CountBase(mem, len(vocab), par)
         self.text, self.copy, self._suffix, self._cache = text, copy, None, cache  # the copy memory (E31), if kept
         self._cells, self._eye = None, None
+        self.topic = page  # the page image (E34): dict(anchor, table, lam), if kept
+        if page is not None:
+            self._aidx = -np.ones(len(vocab), np.int64)
+            self._aidx[page["anchor"]] = np.arange(len(page["anchor"]))
 
     # ---------------------------------------------------------------- building
     @classmethod
-    def build(cls, ids, vocab, dev_ids, prune=False, copy=False, log=print):
+    def build(cls, ids, vocab, dev_ids, prune=False, copy=False, page=False, log=print):
         t0, c0 = time.time(), time.process_time()
         books = [np.asarray(ids[a : a + PIECE]).astype(np.int64) + 2 for a in range(0, len(ids), PIECE)]
         mem = RunMemory.build_chunked(books, len(vocab) + 2, chunk=1).modified_kn(prune_orders=(4, 3) if prune else ())
@@ -63,17 +69,39 @@ class Reader:
                     build_cpu_seconds=round(build_cpu, 1), fit_cpu_seconds=round(time.process_time() - c0 - build_cpu, 1),
                     development_bits=float(par["dev_bits"]) if "dev_bits" in par else None, wall_seconds=round(time.time() - t0, 1))
         r = cls(vocab, mem, par, info)
+        dev = np.asarray(dev_ids).astype(np.int64)
+        if page:
+            c1 = time.process_time()
+            whole = np.asarray(ids).astype(np.int64)
+            anchor, T = page_image.topic_table(e14.windows(whole), len(vocab))
+            T = np.clip(np.round(T / 0.05), -127, 127).astype(np.int8).astype(np.float32) * 0.05  # as it will be stored
+            feat = e14.features(mem, dev)
+            _, tilts = page_image.tilted(mem, e14.windows(dev), len(vocab), anchor, T, page_image.LAMBDAS)
+            fits = {lam: e14.fit(dict(feat, kn=tilts[lam]), len(vocab)) for lam in page_image.LAMBDAS}
+            lam = min(fits, key=lambda k: fits[k]["dev_bits"])
+            if fits[lam]["dev_bits"] < par["dev_bits"]:  # kept only if it reads development text better
+                r = cls(vocab, mem, fits[lam], info, page=dict(anchor=anchor, table=T, lam=float(lam)))
+                info.update(page_image_lambda=float(lam), page_image_anchors=int(len(anchor)), development_bits_with_page_image=float(fits[lam]["dev_bits"]),
+                            page_image_cpu_seconds=round(time.process_time() - c1, 1), wall_seconds=round(time.time() - t0, 1))
+                log(f"page image: lambda {lam:g}, development bits {fits[lam]['dev_bits']:.3f}")
         if copy:
             c1 = time.process_time()
             r.text = np.asarray(ids).astype(np.int32)
-            dev = np.asarray(dev_ids).astype(np.int64)
-            feat = e14.features(mem, dev)
+            feat = r._features(dev)
             prob, kind = r._copy_features(dev)
             r.copy = r._copy_fit(feat, prob, kind)
             info.update(copy_memory_bytes=int(r.suffix().nbytes()), copy_cpu_seconds=round(time.process_time() - c1, 1),
                         development_bits_with_copy=float(r._bits(feat, prob, kind).mean()), wall_seconds=round(time.time() - t0, 1))
             log(f"copy memory: {info['copy_memory_bytes'] / 2 ** 20:.0f} MB, development bits {info['development_bits_with_copy']:.3f}")
         return r
+
+    def _features(self, ids):
+        """E14's features of a stream, with the count memory's probabilities tilted by the page image if the model has one."""
+        feat = e14.features(self.mem, ids)
+        if self.topic is not None:
+            _, tilts = page_image.tilted(self.mem, e14.windows(ids), len(self.vocab), self.topic["anchor"], self.topic["table"], (self.topic["lam"],))
+            feat["kn"] = tilts[self.topic["lam"]]
+        return feat
 
     # ---------------------------------------------------------------- copy memory
     def suffix(self):
@@ -146,6 +174,9 @@ class Reader:
             dtype = "<u2" if len(self.vocab) <= 65536 else "<u4"
             (out / "text.xz").write_bytes(lzma.compress(self.text.astype(dtype).tobytes(), preset=6))
             meta["text_dtype"] = dtype
+        if self.topic is not None:
+            meta["page_image"] = dict(lam=self.topic["lam"], step=0.05)
+            np.savez_compressed(out / "page.npz", anchor=self.topic["anchor"].astype(np.int32), table=np.round(self.topic["table"] / 0.05).astype(np.int8))
         (out / "params.json").write_text(json.dumps(meta, indent=1) + "\n")
 
     @classmethod
@@ -162,7 +193,11 @@ class Reader:
         text = None
         if "copy" in meta:
             text = np.frombuffer(lzma.decompress((path / "text.xz").read_bytes()), meta["text_dtype"]).astype(np.int32)
-        return cls(json.loads((path / "vocab.json").read_text()), m, par, meta["info"], text, meta.get("copy"), path / "suffix_cache.npy")
+        page = None
+        if "page_image" in meta:
+            z = np.load(path / "page.npz")
+            page = dict(anchor=z["anchor"].astype(np.int64), table=z["table"].astype(np.float32) * meta["page_image"]["step"], lam=meta["page_image"]["lam"])
+        return cls(json.loads((path / "vocab.json").read_text()), m, par, meta["info"], text, meta.get("copy"), path / "suffix_cache.npy", page)
 
     # ---------------------------------------------------------------- language
     def encode(self, text):
@@ -179,6 +214,8 @@ class Reader:
         S = h + 2
         ctx = np.array([[S[j - k] if j - k >= 0 else BOS for k in (3, 2, 1)]])
         B = dense_kn(base.mem, ctx, base.n)[0].astype(np.float64)
+        if self.topic is not None and j >= page_image.NEAR:
+            B = page_image.tilt_one(B, h[: j - page_image.NEAR + 1], self.topic["anchor"], self._aidx, self.topic["table"], self.topic["lam"])
         B = (1 - base.eps) * B + base.eps / base.n
         k, match = 0, np.zeros(0, np.int64)
         for length in (1, 2, 3):
@@ -214,7 +251,7 @@ class Reader:
 
     def score(self, text):
         ids = self.encode(text)
-        feat = e14.features(self.mem, ids)
+        feat = self._features(ids)
         bits = e14.apply(feat, self.par, len(self.vocab)) if self.copy is None else self._bits(feat, *self._copy_features(ids))
         return dict(characters=int(bits.size), bits_per_character=float(bits.mean()), unknown_characters=int((ids == 0).sum()))
 
@@ -359,6 +396,7 @@ def main():
     b.add_argument("--text"), b.add_argument("--stream"), b.add_argument("--omega"), b.add_argument("--dev")
     b.add_argument("--chars", type=int), b.add_argument("--vocab", type=int), b.add_argument("--prune", action="store_true")
     b.add_argument("--copy", action="store_true", help="keep the training text and copy from it (E31)")
+    b.add_argument("--page-image", action="store_true", help="tilt the counts by an image of what the page is about (E34)")
     b.add_argument("--out", required=True)
     for name in ("score", "write", "read"):
         p = sub.add_parser(name)
@@ -387,7 +425,7 @@ def main():
             ids, dev = np.load(a.stream, mmap_mode="r"), np.load(a.dev)
         if a.chars:
             ids = ids[: a.chars]
-        r = Reader.build(ids, vocab, dev, prune=a.prune, copy=a.copy)
+        r = Reader.build(ids, vocab, dev, prune=a.prune, copy=a.copy, page=a.page_image)
         r.save(a.out)
         print(json.dumps(r.info))
         return
