@@ -693,7 +693,9 @@ Clerical & 30.2\% & 33.5\% & 0.458 & 0.425 & 1.0 \\
 \end{center}
 The eye and its memory cost 320 CPU-seconds and 51\,MB; the network's training cost 7{,}978 CPU-seconds. Three of the six historic stages are within one bit (the network: one); the handwriting bar is missed by both.
 
-%%EYE-TESTS-2%%
+\emph{Test of the pose (E40).} The pose that the frame removes, six numbers for where the ink sits and how large it is, was added beside the shape with one weight chosen on development faces (\lean{shape\_and\_pose\_lose\_nothing}). The confirmatory test used 47 typefaces that nothing had been scored on. The eye with pose reads more tokens than the eye without on 45 of them (predicted: at least 40). With context the median face is read at 94.1\% of its tokens (raw pixels 38\%), thirty faces above 90\% and nine above 97\%; the predictions of a median of 97\% and of 35 faces within 0.20 bits failed (11 are). The seventeen best, ordinary text faces of several designers, are read at 95--99\%. The misses have three causes: faces that follow another region's conventions and misplace the same mark every time, display faces whose strokes are outlines or solid blocks, and brush faces whose shapes are redrawn. Thinning strokes to one pixel, so that ink is measured by length, lowered the reading on development faces and was not adopted.
+
+%%EYE-TESTS-3%%
 
 %======================================================================
 \section{Insights from other fields that change a design}
