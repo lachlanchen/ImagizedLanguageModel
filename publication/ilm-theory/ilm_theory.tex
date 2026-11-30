@@ -455,7 +455,25 @@ Against counts alone, the count system gains $-0.218$ bits per character [$-0.31
 \end{itemize}
 In English the full design is PTLM v3 (\cref{sec:test}). For Chinese, the correction on the E14 base is registered as E15 and is running. Learning a neural residual on an $n$-gram model was proposed for text by Li et al.\ (2022). The contribution here is the pixel lexicon, the identity experts, and machine-checked statements of what each part can and cannot do.
 
-\paragraph{How much compute a transformer needs to follow.} The registered measure is the training compute a standard transformer needs to reach the count system's quality. For English, a 17.8\,M-parameter transformer at 16 times PTLM's fitting time still trails it (\cref{fig:eff}). For Chinese, a ten-pass run of the table transformer is in progress (E11b); the one-pass model trails the 14-second count memory by 1.6 bits per character. Until that run finishes, no multiplier is claimed for Chinese.
+\paragraph{The ratio depends on the quality level, in both directions.} A multiplier is a ratio of costs at one quality $Q$ (\cref{fig:eff}). Two registered readings bracket how it depends on $Q$.
+
+\emph{At the transformer's quality.} Count memories were built from the first $2^{18}$ to $2^{23}$ training characters (E14c):
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Training characters & $2^{18}$ & $2^{19}$ & $2^{20}$ & $2^{21}$ & $2^{22}$ & $2^{23}$ \\
+\midrule
+Count memory, test bits per character & 8.42 & 7.72 & 7.25 & 6.79 & 6.40 & 6.08 \\
+Count memory, build CPU-seconds & 0.24 & 0.57 & 1.17 & 2.84 & 4.91 & 8.74 \\
+Table transformer T (one pass), test bits & 9.84 & 9.85 & 9.48 & 8.96 & 8.52 & 7.67 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The memory built from $2^{20}$ characters in 1.2 CPU-seconds is already below the transformer's result after $2^{23}$ characters. At that quality the count memory needs 8 times less data. The transformer's pass took 1,141\,s of wall clock on three threads; the registered compute ratio in CPU-seconds waits for the ten-pass run (E11b), which records them. This is a ratio at the quality of a small transformer after one pass, and nothing more general.
+
+\emph{At the count system's quality.} The reverse reading asks how much compute the transformer needs to reach 6.08 bits (counts) or 5.86 (the count system). The one-pass model trails by 1.6 bits; the ten-pass run decides. For English, a 17.8\,M-parameter transformer at 16 times PTLM's fitting time still trails it (\cref{fig:eff}).
+
+A count memory plateaus and a transformer keeps improving, so the ratio must fall as $Q$ rises, and no single number describes it. The storage runs the other way throughout: 307\,MB of counts against 8.3\,MB of transformer weights for Chinese.
 
 %======================================================================
 \section{Insights from other fields that change a design}

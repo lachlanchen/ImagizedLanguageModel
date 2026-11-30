@@ -5,12 +5,16 @@
 \begin{tikzpicture}
 \pgfplotsset{every axis/.append style={label style={font=\scriptsize},tick label style={font=\scriptsize},legend style={font=\scriptsize,draw=none,fill=none},axis lines=left}}
 \begin{axis}[name=a0,width=10.2cm,height=6.4cm,xmode=log,xlabel={training cost (CPU-seconds)},ylabel={test bits per character},title={\small\textbf{a}\enspace Chinese Wikipedia},legend style={at={(0.98,0.98)},anchor=north east}]
-\addplot[cnt,only marks,mark=square*,mark size=2.4pt] coordinates {(13.85,6.0783) (76.78,5.8601)};
-\addlegendentry{count systems, no gradient step}
+\addplot[cnt,thick,mark=square,mark size=1.8pt] coordinates {(0.242,8.4158) (0.569,7.7222) (1.167,7.2476) (2.843,6.7856) (4.912,6.4039) (8.742,6.0783)};
+\addlegendentry{count memory on $2^{k}$ training symbols}
+\addplot[cnt,only marks,mark=square*,mark size=2.4pt] coordinates {(76.78,5.8601)};
+\addlegendentry{counts + cache + induction}
 \end{axis}
 \begin{axis}[name=a1,at={($(a0.east)+(2.4cm,0)$)},anchor=west,width=10.2cm,height=6.4cm,xmode=log,xlabel={training cost (CPU-seconds)},ylabel={test bits per symbol},title={\small\textbf{b}\enspace Sumerian cuneiform},legend style={at={(0.98,0.98)},anchor=north east}]
-\addplot[cnt,only marks,mark=square*,mark size=2.4pt] coordinates {(3.29,3.2504) (66.55,3.1605)};
-\addlegendentry{count systems, no gradient step}
+\addplot[cnt,thick,mark=square,mark size=1.8pt] coordinates {(0.066,3.9389) (0.128,3.7665) (0.274,3.5778) (0.588,3.4407) (1.222,3.3410) (2.463,3.2504)};
+\addlegendentry{count memory on $2^{k}$ training symbols}
+\addplot[cnt,only marks,mark=square*,mark size=2.4pt] coordinates {(66.55,3.1605)};
+\addlegendentry{counts + cache + induction}
 \end{axis}
 \end{tikzpicture}
 \end{document}
