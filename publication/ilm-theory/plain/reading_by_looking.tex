@@ -163,6 +163,11 @@ The model learns them the way one keeps a notebook: for each character it stores
 \fi
 \fi
 
+\ifdefined\nOldPrint
+\medskip
+\textbf{And the oldest writing?} We tried the same with the six ancient stages of Chinese writing, of which the eye, knowing only modern print, can name almost nothing (\nOldFirst\% right at first sight). Here the rule that trusts the first reading breaks down whenever the old script fills half the page or more, because nearly everything it starts from is wrong. So we gave the model a second way to work a page out, the way one does a crossword: trust nothing at first but the print on the page; settle the old characters you are surest of; use those to settle the next. It then keeps whichever of the two readings makes more sense of the page. Across the six stages it read \nOldPrint\% of the old characters (the typical stage; the worst \nOldLowest\%), where the first way alone managed \nOldBefore\%. We had predicted 85\%, so by our own bar this test failed, narrowly. And these were modern sentences with old characters put in, not real inscriptions, whose language the model does not know.
+\fi
+
 
 \begin{center}
 \includegraphics[width=\linewidth]{../nature/figures/handpage.png}

@@ -673,6 +673,27 @@ def main():
 \end{tikzpicture}
 """.replace("\\\\", "\\") % (len(cs) - 1, ",".join(str(i) for i in range(len(cs))), ",".join(f"{int(c):,}".replace(",", "{,}") for c in cs), line(T, "mean"), line(F1, "mean"), line(SD, "mean"), line(F2, "mean"),
                               100 * T["64"]["mean"] - 1.0, 100 * T["64"]["mean"], 100 * SD["64"]["mean"] - 1.5, 100 * SD["64"]["mean"]))
+    e52 = load("e52_old_scripts/result.json")
+    if e52:
+        S, O = e52["summary"], e52["old"]
+        sp, ss = S["old"]["print_alone"], S["old"]["stored_examples"]
+        num("OldFirst", 100 * sp["median_first"], "{:.0f}")
+        num("OldBefore", 100 * sp["median_e50_rule"], "{:.1f}")
+        num("OldPrint", 100 * sp["median_with_the_change"], "{:.1f}")
+        num("OldLowest", 100 * sp["lowest_with_the_change"], "{:.1f}")
+        num("OldStoredBefore", 100 * ss["median_e50_rule"], "{:.1f}")
+        num("OldStored", 100 * ss["median_with_the_change"], "{:.1f}")
+        hard = [v["print_alone"] for v in O.values() if v["share_of_page"] >= 0.45]
+        num("OldHardStages", len(hard), "{:d}")
+        num("OldHardBeforeLow", 100 * min(v["e50_rule"] for v in hard), "{:.0f}")
+        num("OldHardBeforeHigh", 100 * max(v["e50_rule"] for v in hard), "{:.0f}")
+        num("OldHardLow", 100 * min(v["with_the_change"] for v in hard), "{:.0f}")
+        num("OldHardHigh", 100 * max(v["with_the_change"] for v in hard), "{:.0f}")
+        num("OldWorstLoss", 100 * sp["largest_loss"], "{:.1f}")
+        num("HandTwoBefore", 100 * S["hand"]["median_e50_rule"], "{:.1f}")
+        num("HandTwo", 100 * S["hand"]["median_with_the_change"], "{:.1f}")
+        num("OldLatinLoss", 100 * S["latin_largest_loss"], "{:.2f}")
+        num("OldLatinHolds", "held" if e52["predictions"]["latin_no_harm"] else "failed")
     hp = HERE / "figures/handprint.json"
     if hp.exists():
         H = json.loads(hp.read_text())

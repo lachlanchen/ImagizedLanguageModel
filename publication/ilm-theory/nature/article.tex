@@ -163,6 +163,10 @@ A person puzzles out an unfamiliar letter from the words it stands in. We let th
 \ifdefined\nPrintDecides
 The same rule reads handwriting it has been shown no example of. Knowing only print, the eye names \nPrintEye\% of real handwritten characters\cite{hand}. On \nPrintPages{} pages of text not read before, in which every character the handwriting set has is one handwritten image and the rest is print, the reader read \nPrintFirst\% of the handwritten tokens at first sight, \nPrintBefore\% by the earlier rule and \nPrintDecides\% with the page deciding (median; lowest page \nPrintLowest\%), as registered. With one stored mean per sign from other samples the figure is \nStoredDecides\%, below the 97\% we predicted and little above print alone: the examples buy the first reading (\nStoredFirst\%), not the last. \ifdefined\nFormsOnce Sorting one page's \nFormsCount{} forms by how often they occur (an analysis made afterwards, Fig.~\ref{fig:forms}), a form met once is read \nFormsOnce\% of the time and one met five to eight times \nFormsFive\%, and \nFormsFiveUnknown\% where the right sign was not among the eye's candidates at all.\fi
 
+\ifdefined\nOldPrint
+Where the eye reads almost nothing, trusting its first reading poisons the contexts. On pages in which the characters that have an image in one of the six historical stages are shown in that stage (19--64\% of the page) and the rest in print, the eye, knowing only modern print, read \nOldFirst\% of the old forms at first sight, and the rule above a median of \nOldBefore\% over the stages: \nOldHardBeforeLow--\nOldHardBeforeHigh\% on the \nOldHardStages{} stages that fill about half the page or more. We added a second way of working a page out: nothing the eye read is trusted at the start, unknown positions make the count memory back off, and the forms are given their signs a quarter at a time, the surest first; of the two readings the one under which the page is more probable is kept. The same \nOldHardStages{} stages were then read at \nOldHardLow--\nOldHardHigh\% and the median stage at \nOldPrint\% (lowest \nOldLowest\%). We had predicted 85\%, so the registered decision failed, as did three other bars: one stage was \nOldWorstLoss{} points lower than without the change, stored examples gave \nOldStored\% where 95\% was predicted, and on a second handwriting page, more of it handwritten, the change raised the median from \nHandTwoBefore\% to \nHandTwo\% where 93\% was predicted. The no-harm prediction on the \nLenPages{} Latin pages \nOldLatinHolds. These pages are modern sentences with old forms put in; they are not inscriptions.
+\fi
+
 \fi
 
 \begin{figure*}[t]
@@ -329,6 +333,9 @@ E50 & How much page does the reader need, and does the slant belong in the rule?
 \fi
 \ifdefined\nPrintDecides
 E51 & Does the page deciding read handwriting from print alone? & Yes: \nPrintFirst\% at first reading, \nPrintDecides\% after (median of \nPrintPages{} pages; lowest \nPrintLowest\%). Failed: from stored examples \nStoredDecides\% against 97\%; the earlier rule passed 50\% on three pages \\
+\fi
+\ifdefined\nOldPrint
+E52 & Are old scripts read from modern print by working the page out from what is certain? & By the bars no: median of six stages \nOldBefore\% to \nOldPrint\% (predicted 85\%); the stages filling half the page \nOldHardBeforeLow--\nOldHardBeforeHigh\% to \nOldHardLow--\nOldHardHigh\%; one stage \nOldWorstLoss{} points lower; stored examples \nOldStored\% (predicted 95\%) \\
 \fi
 \fi
 \fi
