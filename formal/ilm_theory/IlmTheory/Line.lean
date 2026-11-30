@@ -95,6 +95,26 @@ theorem table_is_best (w : ℕ → ℕ → ℝ) (n : ℕ) :
   · rintro _ ⟨s, rfl⟩
     exact no_reading_beats_table (table_filled w) s
 
+/-- A reading scores no less when every piece scores no less. -/
+theorem score_mono {w w' : ℕ → ℕ → ℝ} (h : ∀ i j, w i j ≤ w' i j) :
+    ∀ {n : ℕ} (s : Cuts n), score w s ≤ score w' s
+  | _, .start => le_refl _
+  | j, @Cuts.cut i _ s _ => by
+      have := score_mono h s
+      have := h i j
+      simp only [score]
+      linarith
+
+/-- **More places to cut can only help.** Offering the reader more pieces (a piece
+that was not allowed scores as low as one likes; allowing it raises its score) never
+lowers the best total: the best reading with the larger choice is at least as good. -/
+theorem table_mono {w w' : ℕ → ℕ → ℝ} (h : ∀ i j, w i j ≤ w' i j) (n : ℕ) :
+    table w n ≤ table w' n := by
+  obtain ⟨s, hs⟩ := table_is_a_reading (table_filled w) n
+  calc table w n = score w s := hs.symm
+    _ ≤ score w' s := score_mono h s
+    _ ≤ table w' n := no_reading_beats_table (table_filled w') s
+
 /-- A reading has at most as many signs as the line has columns. -/
 theorem signs_le : ∀ {n : ℕ} (s : Cuts n), signs s ≤ n
   | _, .start => le_refl 0

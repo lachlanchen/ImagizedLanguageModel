@@ -1537,6 +1537,22 @@
    "audited": false
   },
   {
+   "id": "score_mono",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "A reading scores no less when every piece scores no less.",
+   "statement": "theorem score_mono {w w' : ℕ → ℕ → ℝ} (h : ∀ i j, w i j ≤ w' i j) : ∀ {n : ℕ} (s : Cuts n), score w s ≤ score w' s | _, .start => le_refl _ | j, @Cuts.cut i _ s _ => by have",
+   "audited": false
+  },
+  {
+   "id": "table_mono",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "**More places to cut can only help.** Offering the reader more pieces (a piece that was not allowed scores as low as one likes; allowing it raises its score) never lowers the best total: the best reading with the larger choice is at least as good.",
+   "statement": "theorem table_mono {w w' : ℕ → ℕ → ℝ} (h : ∀ i j, w i j ≤ w' i j) (n : ℕ) : table w n ≤ table w' n",
+   "audited": false
+  },
+  {
    "id": "signs_le",
    "module": "Line",
    "kind": "theorem",
@@ -2251,6 +2267,22 @@
    "target": "table_is_best"
   },
   {
+   "source": "no_reading_beats_table",
+   "target": "table_mono"
+  },
+  {
+   "source": "score_mono",
+   "target": "table_mono"
+  },
+  {
+   "source": "table_filled",
+   "target": "table_mono"
+  },
+  {
+   "source": "table_is_a_reading",
+   "target": "table_mono"
+  },
+  {
    "source": "pooled_slant_equivariant",
    "target": "deslanted_page_has_reference_slant"
   },
@@ -2279,7 +2311,7 @@
    "target": "kept_rounds_never_lower"
   }
  ],
- "audited": 181,
+ "audited": 183,
  "sorry_free": true,
  "modules": [
   "Information",

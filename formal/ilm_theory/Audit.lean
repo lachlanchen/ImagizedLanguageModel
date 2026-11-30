@@ -186,3 +186,5 @@ open IlmTheory
 #print axioms PageDecides.unread_decays_geometrically
 #print axioms PageDecides.gap_protects
 #print axioms PageDecides.kept_is_no_less_probable
+#print axioms Line.score_mono
+#print axioms Line.table_mono
