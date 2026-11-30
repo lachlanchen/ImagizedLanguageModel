@@ -335,6 +335,22 @@ def main():
         num("CorpusGamma", e29["power_law"]["corpus_induction"]["gamma"], "{:.3f}")
         num("CorpusExponent", "yes" if e29["decision"]["exponent_rises"] else "no")
         num("CorpusMatched", 100 * (1 - e29["by_corpus_match"]["none"]["share"]), "{:.0f}")
+    e34 = load("e34_page_image/result.json")
+    if e34:
+        S = e34["sizes"]
+        top = S["23"]
+        num("PageBits", top["real"]["bits"])
+        num("PageGain", top["real"]["gain"], "{:.3f}")
+        num("PageGainLo", -top["real"]["paired"]["hi"], "{:.3f}")
+        num("PageGainHi", -top["real"]["paired"]["lo"], "{:.3f}")
+        num("PageGainSmall", S["19"]["real"]["gain"], "{:.3f}")
+        num("PageGainMid", S["21"]["real"]["gain"], "{:.3f}")
+        num("PageShuffled", -top["shuffled"]["gain"], "{:.3f}")
+        num("PageMixture", top["mixture_form"]["gain"], "{:.3f}")
+        num("PageNew", top["real"]["gain_target_new_in_window"], "{:.3f}")
+        num("PageNewShare", 100 * top["real"]["share_new"], "{:.0f}")
+        num("PageCountCPU", top["topic_count_cpu_seconds"], "{:.0f}")
+        num("PageDecision", "yes" if all(e34["decision"].values()) else "partly")
     e38 = load("e38_meaning_composition/result.json")
     if e38:
         c = e38["compositions"]
