@@ -1,0 +1,258 @@
+"""The count reader as one tool: build it from text in any script, score held text,
+write a continuation, and go from a page image to a page image.
+
+    python3 -m ilm.reader build --text corpus.txt --out models/reader_x
+    python3 -m ilm.reader build --stream data/zh_glyph/train_extended.npy --omega data/zh_glyph/omega.json \
+                                --dev data/zh_glyph/dev.npy --chars 67108864 --out data/reader_zh_2p26
+    python3 -m ilm.reader score --model models/reader_zh --text held.txt
+    python3 -m ilm.reader write --model models/reader_zh --prompt "..." --chars 120 --png page.png
+    python3 -m ilm.reader read  --model models/reader_zh --image page.png --chars 120 --png next.png
+
+The model is the system of experiment E14: modified Kneser-Ney counts of orders
+one to four over characters, a recency-weighted cache of the page, and exact-match
+copying of what followed the longest earlier occurrence of the last one to three
+characters, mixed with seven weights fitted by EM. No gradient step is taken.
+`read` cuts a page image into cells, recognises each cell as the printed character
+it is nearest to, and continues the page in pixels.
+"""
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+import e14_counts_cache_induction as e14  # noqa: E402
+from ilm.visual_lm.ptlm_memory import BOS, RunMemory, _Table  # noqa: E402
+from ilm.visual_lm.zh_hybrid import CountBase, dense_kn  # noqa: E402
+
+FONT, FONT_INDEX, CELL, CTX, PIECE = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 2, 32, 64, 2 ** 21
+OTHER = "￼"
+
+
+class Reader:
+    def __init__(self, vocab, mem, par, info=None):
+        self.vocab, self.mem, self.par, self.info = vocab, mem, par, info or {}
+        self.index = {c: i for i, c in enumerate(vocab)}
+        self.base = CountBase(mem, len(vocab), par)
+        self._cells = None
+
+    # ---------------------------------------------------------------- building
+    @classmethod
+    def build(cls, ids, vocab, dev_ids, prune=False, log=print):
+        t0, c0 = time.time(), time.process_time()
+        books = [np.asarray(ids[a : a + PIECE]).astype(np.int64) + 2 for a in range(0, len(ids), PIECE)]
+        mem = RunMemory.build_chunked(books, len(vocab) + 2, chunk=1).modified_kn(prune_orders=(4, 3) if prune else ())
+        build_cpu = time.process_time() - c0
+        log(f"memory: {len(ids):,} characters, {mem.model_nbytes() / 2 ** 20:.0f} MB, {build_cpu:.0f} CPU-s")
+        par = e14.fit(e14.features(mem, np.asarray(dev_ids).astype(np.int64)), len(vocab))
+        info = dict(training_characters=int(len(ids)), vocabulary=len(vocab), pruned=bool(prune), memory_bytes=int(mem.model_nbytes()),
+                    build_cpu_seconds=round(build_cpu, 1), fit_cpu_seconds=round(time.process_time() - c0 - build_cpu, 1),
+                    development_bits=float(par["dev_bits"]) if "dev_bits" in par else None, wall_seconds=round(time.time() - t0, 1))
+        return cls(vocab, mem, par, info)
+
+    def save(self, out):
+        out = Path(out)
+        out.mkdir(parents=True, exist_ok=True)
+        m = self.mem  # only what prediction needs: the three count tables and the unigram
+        d = dict(discount=np.array(m.d), tokens=np.array(m.tokens), vocab_size=np.array(m.vocab_size), unigram=m.unigram,
+                 top_unigram=m.top_unigram)
+        for name in ("t4", "t3", "t2"):
+            d.update(getattr(m, name).arrays(name))
+        np.savez_compressed(out / "memory.npz", **d)
+        (out / "vocab.json").write_text(json.dumps(self.vocab, ensure_ascii=False))
+        par = dict(self.par, weights={str(k): list(map(float, v)) for k, v in self.par["weights"].items()})
+        (out / "params.json").write_text(json.dumps(dict(mixture=par, info=self.info), indent=1) + "\n")
+
+    @classmethod
+    def load(cls, path):
+        path = Path(path)
+        meta = json.loads((path / "params.json").read_text())
+        par = meta["mixture"]
+        par["weights"] = {int(k): v for k, v in par["weights"].items()}
+        d = np.load(path / "memory.npz")
+        m = RunMemory(float(d["discount"]))
+        m.tokens, m.vocab_size, m.unigram, m.top_unigram = int(d["tokens"]), int(d["vocab_size"]), d["unigram"], d["top_unigram"]
+        for name in ("t4", "t3", "t2"):
+            setattr(m, name, _Table.from_arrays(d, name))
+        return cls(json.loads((path / "vocab.json").read_text()), m, par, meta["info"])
+
+    # ---------------------------------------------------------------- language
+    def encode(self, text):
+        return np.array([self.index.get(c, 0) for c in text], np.int64)
+
+    def decode(self, ids):
+        return "".join(self.vocab[i] if self.vocab[i] != OTHER else "�" for i in ids)
+
+    def next_distribution(self, history):
+        """Probability of every character after `history` (ids); the last 64 are used."""
+        h = np.asarray(history[-CTX:], np.int64)
+        j, n = len(h), 1
+        base = self.base
+        S = h + 2
+        ctx = np.array([[S[j - k] if j - k >= 0 else BOS for k in (3, 2, 1)]])
+        B = dense_kn(base.mem, ctx, base.n)[0].astype(np.float64)
+        B = (1 - base.eps) * B + base.eps / base.n
+        k, match = 0, np.zeros(0, np.int64)
+        for length in (1, 2, 3):
+            if j < length + 1:
+                break
+            tail = h[j - length :]
+            pos = [i for i in range(length, j) if (h[i - length : i] == tail).all()]
+            if not pos:
+                break
+            k, match = length, np.array(pos)
+        w = np.pad(np.asarray(base.w[k], np.float64), (0, 3 - len(base.w[k])))
+        B *= w[0]
+        if j:
+            wts = base.rho ** (j - 1 - np.arange(j)).astype(np.float64)
+            np.add.at(B, h, w[1] * wts / wts.sum())
+        else:
+            B /= max(w[0], 1e-12)
+        if len(match):
+            np.add.at(B, h[match], w[2] / len(match))
+        return B / B.sum()
+
+    def score(self, text):
+        ids = self.encode(text)
+        bits = e14.apply(e14.features(self.mem, ids), self.par, len(self.vocab))
+        return dict(characters=int(bits.size), bits_per_character=float(bits.mean()), unknown_characters=int((ids == 0).sum()))
+
+    def write(self, prompt, n, temperature=0.8, top_p=0.9, seed=0, no_repeat=4):
+        """Continue `prompt` by n characters. Copying from the page can lock free
+        writing into a loop, so no run of `no_repeat` characters is written twice
+        (the usual decoding rule; 0 turns it off)."""
+        rng = np.random.default_rng(seed)
+        ids = list(self.encode(prompt))
+        start, seen = len(ids), {}
+        for _ in range(n):
+            p = self.next_distribution(ids)
+            p[0] = 0.0  # never write the unknown mark
+            if no_repeat and len(ids) - start >= no_repeat - 1:
+                for banned in seen.get(tuple(ids[len(ids) - no_repeat + 1 :]), ()):
+                    p[banned] = 0.0
+            if temperature <= 0:
+                nxt = int(p.argmax())
+            else:
+                p = p ** (1.0 / temperature)
+                order = np.argsort(-p)
+                keep = order[: int(np.searchsorted(np.cumsum(p[order]) / p.sum(), top_p)) + 1]
+                nxt = int(rng.choice(keep, p=p[keep] / p[keep].sum()))
+            ids.append(nxt)
+            if no_repeat and len(ids) - start >= no_repeat:
+                seen.setdefault(tuple(ids[-no_repeat:-1]), set()).add(nxt)
+        return self.decode(ids[start:])
+
+    # ---------------------------------------------------------------- pixels
+    def cells(self):
+        """The printed 32x32 cell of every character in the vocabulary."""
+        if self._cells is None:
+            from PIL import Image, ImageDraw, ImageFont
+
+            font = ImageFont.truetype(FONT, 28, index=FONT_INDEX)
+            out = np.zeros((len(self.vocab), CELL, CELL), np.uint8)
+            for i, c in enumerate(self.vocab):
+                if c in (OTHER, "\n", " ") or len(c) != 1:
+                    continue
+                im = Image.new("L", (CELL, CELL), 0)
+                d = ImageDraw.Draw(im)
+                l, t, r, b = d.textbbox((0, 0), c, font=font)
+                d.text(((CELL - (r - l)) / 2 - l, (CELL - (b - t)) / 2 - t), c, font=font, fill=255)
+                out[i] = np.asarray(im)
+            self._cells = out
+        return self._cells
+
+    def page(self, text, path, cols=32):
+        """Write `text` as a page image: a grid of 32x32 cells, ink dark on white."""
+        from PIL import Image
+
+        ids = self.encode(text.replace("\n", " "))
+        rows = int(np.ceil(len(ids) / cols))
+        sheet = np.zeros((rows * CELL, cols * CELL), np.uint8)
+        cells = self.cells()
+        for k, i in enumerate(ids):
+            r, c = divmod(k, cols)
+            sheet[r * CELL : (r + 1) * CELL, c * CELL : (c + 1) * CELL] = cells[i]
+        Image.fromarray(255 - sheet).save(path)
+        return sheet.shape
+
+    def read_page(self, path, cols=None):
+        """Recognise a page image cell by cell: each cell is read as the printed
+        character it is nearest to (cosine similarity of ink). Empty cells are spaces."""
+        from PIL import Image
+
+        ink = 255 - np.asarray(Image.open(path).convert("L"), np.float32)
+        rows, cols = ink.shape[0] // CELL, cols or ink.shape[1] // CELL
+        x = ink[: rows * CELL, : cols * CELL].reshape(rows, CELL, cols, CELL).transpose(0, 2, 1, 3).reshape(-1, CELL * CELL)
+        g = self.cells().reshape(len(self.vocab), -1).astype(np.float32)
+        gn = g / np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6)
+        out = []
+        for a in range(0, len(x), 256):
+            xb = x[a : a + 256]
+            norm = np.linalg.norm(xb, axis=1, keepdims=True)
+            best = ((xb / np.maximum(norm, 1e-6)) @ gn.T).argmax(1)
+            out += [self.vocab[b] if n > 1e-3 else " " for b, n in zip(best, norm[:, 0])]
+        return "".join(out).rstrip()
+
+
+def vocabulary(text, limit=None):
+    chars, counts = np.unique(list(text), return_counts=True)
+    order = np.argsort(-counts, kind="stable")
+    keep = [str(chars[i]) for i in order[: limit - 1 if limit else None]]
+    return [OTHER] + keep
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("--text"), b.add_argument("--stream"), b.add_argument("--omega"), b.add_argument("--dev")
+    b.add_argument("--chars", type=int), b.add_argument("--vocab", type=int), b.add_argument("--prune", action="store_true")
+    b.add_argument("--out", required=True)
+    for name in ("score", "write", "read"):
+        p = sub.add_parser(name)
+        p.add_argument("--model", required=True)
+        if name == "score":
+            p.add_argument("--text", required=True)
+        else:
+            p.add_argument("--chars", type=int, default=120), p.add_argument("--temperature", type=float, default=0.8)
+            p.add_argument("--top-p", type=float, default=0.9), p.add_argument("--seed", type=int, default=0), p.add_argument("--png")
+            p.add_argument("--prompt" if name == "write" else "--image", required=True)
+    a = ap.parse_args()
+    if a.cmd == "build":
+        if a.text:
+            text = Path(a.text).read_text(encoding="utf-8")
+            vocab = vocabulary(text, a.vocab)
+            index = {c: i for i, c in enumerate(vocab)}
+            ids = np.array([index.get(c, 0) for c in text], np.int64)
+            cut = max(len(ids) - min(2 ** 18, len(ids) // 10), 65)
+            ids, dev = ids[:cut], ids[cut:]  # the last tenth (at most 2^18 characters) fits the seven weights
+        else:
+            vocab = json.loads(Path(a.omega).read_text(encoding="utf-8"))["omega"]
+            ids, dev = np.load(a.stream, mmap_mode="r"), np.load(a.dev)
+        if a.chars:
+            ids = ids[: a.chars]
+        r = Reader.build(ids, vocab, dev, prune=a.prune)
+        r.save(a.out)
+        print(json.dumps(r.info))
+        return
+    r = Reader.load(a.model)
+    if a.cmd == "score":
+        print(json.dumps(r.score(Path(a.text).read_text(encoding="utf-8"))))
+        return
+    prompt = a.prompt if a.cmd == "write" else r.read_page(a.image)
+    out = r.write(prompt, a.chars, a.temperature, a.top_p, a.seed)
+    if a.cmd == "read":
+        print("read:   ", prompt)
+    print("written:", out)
+    if a.png:
+        r.page(out, a.png)
+
+
+if __name__ == "__main__":
+    main()
