@@ -402,12 +402,17 @@ def line_frame(profile, by="band"):
     return int(top), int(end) - 1
 
 
-def lines_of_page(ink, threshold=24, share=0.04):
+def lines_of_page(ink, threshold=24, share=None):
     """The lines of a page of ink (uint8, ink high): (first row, last row + 1) of each
-    run of inked rows. A row is inked if it holds more than `share` of the ink of a
-    well-inked row (the 95th percentile). Runs closer together than a quarter of a
-    typical run are one line (a descender's rows hold little ink), and runs shorter
-    than two fifths of a typical run are specks."""
+    run of inked rows. On a clean page (share=None, as in E55) a row is inked if it
+    holds any ink. On a photographed page (E56) a row is inked if it holds more than
+    `share` of the ink of a well-inked row (the 95th percentile); runs closer together
+    than a quarter of a typical run are one line (a descender's rows hold little ink),
+    and runs shorter than two fifths of a typical run are specks."""
+    if share is None:
+        on = (ink > threshold).sum(1) > 0
+        edges = np.flatnonzero(np.diff(np.r_[0, on.astype(np.int8), 0]))
+        return [(int(a), int(b)) for a, b in zip(edges[::2], edges[1::2])]
     rows = (ink > threshold).sum(1).astype(np.float64)
     rows = np.convolve(rows, np.ones(3) / 3, mode="same")
     on = rows > share * max(np.percentile(rows, 95), 1.0)
@@ -426,7 +431,7 @@ def lines_of_page(ink, threshold=24, share=0.04):
     return [(a, b) for a, b in merged if b - a >= 0.4 * typical]
 
 
-def page_to_lines(ink, own_height, eye=None, known=None, likeness=False):
+def page_to_lines(ink, own_height, eye=None, known=None, likeness=False, share=None):
     """A page image of any size as lines in the reader's frame. The lines are runs of
     inked rows; the height of the small letters is the median over the lines of
     baseline minus top (`line_frame`); the page is resized so that this height is the
@@ -434,7 +439,7 @@ def page_to_lines(ink, own_height, eye=None, known=None, likeness=False):
     each line is cut out with its baseline at row UP. With an eye and the reader's
     prototypes, both ways of finding the frame are tried and the one under which the
     page's runs of ink look most like print the reader knows is kept. Returns the line images."""
-    runs = [r for r in lines_of_page(ink) if r[1] - r[0] >= 4]
+    runs = [r for r in lines_of_page(ink, share=share) if r[1] - r[0] >= 4]
     if not runs:
         return (-1.0, []) if likeness else []
 
@@ -524,7 +529,7 @@ def level(ink, tilt):
     return ink if abs(tilt) < 0.05 else np.asarray(Image.fromarray(ink).rotate(tilt, resample=Image.BICUBIC))
 
 
-def photograph_to_lines(gray, own_height, eye, known, sense, floors=(0.15, 0.3, None)):
+def photograph_to_lines(gray, own_height, eye, known, sense, floors=(0.15, 0.3, 0.45, None)):
     """A grey photograph of a page as lines in the reader's frame (E56). The page is
     cleaned (`clean_page`) at several levels for parting ground from print (None: the
     page's own best level), turned level by its tilt (`page_tilt`, measured once), and
@@ -535,7 +540,7 @@ def photograph_to_lines(gray, own_height, eye, known, sense, floors=(0.15, 0.3, 
     tilt = page_tilt(clean_page(gray))
     best = None
     for floor in floors:
-        got = page_to_lines(level(clean_page(gray, floor=floor), tilt), own_height, eye, known)
+        got = page_to_lines(level(clean_page(gray, floor=floor), tilt), own_height, eye, known, share=0.04)
         if got:
             score = sense(got)
             if best is None or score > best[0]:
