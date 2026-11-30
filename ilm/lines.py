@@ -380,14 +380,31 @@ def line_frame(profile, by="band"):
     return int(top), int(end) - 1
 
 
-def lines_of_page(ink, threshold=24):
-    """The lines of a page of ink (uint8, ink high): (first row, last row + 1) of each run of inked rows."""
-    on = (ink > threshold).sum(1) > 0
+def lines_of_page(ink, threshold=24, share=0.04):
+    """The lines of a page of ink (uint8, ink high): (first row, last row + 1) of each
+    run of inked rows. A row is inked if it holds more than `share` of the ink of a
+    well-inked row (the 95th percentile). Runs closer together than a quarter of a
+    typical run are one line (a descender's rows hold little ink), and runs shorter
+    than two fifths of a typical run are specks."""
+    rows = (ink > threshold).sum(1).astype(np.float64)
+    rows = np.convolve(rows, np.ones(3) / 3, mode="same")
+    on = rows > share * max(np.percentile(rows, 95), 1.0)
     edges = np.flatnonzero(np.diff(np.r_[0, on.astype(np.int8), 0]))
-    return [(int(a), int(b)) for a, b in zip(edges[::2], edges[1::2])]
+    runs = [[int(a), int(b)] for a, b in zip(edges[::2], edges[1::2])]
+    if not runs:
+        return []
+    typical = float(np.median([b - a for a, b in runs]))
+    merged = [runs[0]]
+    for a, b in runs[1:]:
+        if a - merged[-1][1] < 0.25 * typical:
+            merged[-1][1] = b
+        else:
+            merged.append([a, b])
+    typical = float(np.median([b - a for a, b in merged]))
+    return [(a, b) for a, b in merged if b - a >= 0.4 * typical]
 
 
-def page_to_lines(ink, own_height, eye=None, known=None):
+def page_to_lines(ink, own_height, eye=None, known=None, likeness=False):
     """A page image of any size as lines in the reader's frame. The lines are runs of
     inked rows; the height of the small letters is the median over the lines of
     baseline minus top (`line_frame`); the page is resized so that this height is the
@@ -397,7 +414,7 @@ def page_to_lines(ink, own_height, eye=None, known=None):
     page's runs of ink look most like print the reader knows is kept. Returns the line images."""
     runs = [r for r in lines_of_page(ink) if r[1] - r[0] >= 4]
     if not runs:
-        return []
+        return (-1.0, []) if likeness else []
 
     def cut(by):
         frames = [line_frame((ink[a:b] > 24).sum(1), by) for a, b in runs]
@@ -428,10 +445,74 @@ def page_to_lines(ink, own_height, eye=None, known=None):
         like = float(eye.match(eye.look(np.stack(cells)), known).max(1).values.mean()) if cells else -1.0
         if best is None or like > best[0]:
             best = (like, got)
-    return best[1]
+    return best if likeness else best[1]
 
 
 def own_letter_height(font, text):
     """`line_frame`'s height of the small letters on a line of the reader's own print."""
     top, base = line_frame((render_line(text, font) > 24).sum(1))
     return base - top + 1
+
+
+def clean_page(gray, spread=None, floor=None):
+    """Ink from a grey page as a camera gives it (dark print on a lighter ground that
+    may be unevenly lit): the ground is the page itself with the print spread away (a
+    running maximum, then a blur, over about four lines), and ink is how much darker
+    than its ground a pixel is, as a share of the ground. Returns uint8, ink high."""
+    from PIL import ImageFilter
+
+    g = np.asarray(gray, np.float32)
+    im = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8))
+    k = spread or max(15, (min(g.shape) // 12) | 1)
+    k = k | 1
+    ground = np.asarray(im.filter(ImageFilter.MaxFilter(min(k, 31))).filter(ImageFilter.GaussianBlur(k)), np.float32)
+    ink = np.clip((ground - g) / np.maximum(ground, 1.0), 0, 1)
+    top = np.percentile(ink, 99.5)
+    ink = np.clip(ink / max(top, 1e-3), 0, 1)
+    if floor is None:  # the level that best parts ground from print on this page (Otsu), so that blur does not fatten the strokes nor noise speckle the ground
+        hist, edges = np.histogram(ink, bins=64, range=(0, 1))
+        w = np.cumsum(hist) / hist.sum()
+        m = np.cumsum(hist * (edges[:-1] + edges[1:]) / 2) / hist.sum()
+        between = (m[-1] * w - m) ** 2 / np.maximum(w * (1 - w), 1e-9)
+        floor = float(edges[int(np.argmax(between[:-1])) + 1])
+    return (np.clip((ink - floor) / max(1 - floor, 1e-3), 0, 1) * 255).astype(np.uint8)  # what is only a little darker than its ground is ground
+
+
+def page_tilt(ink, limit=5.0, step=0.25):
+    """The tilt of a page in degrees: the turn under which its rows of print are most
+    distinct (the squared change of ink from row to row, summed, is greatest). One
+    number for the page, found from its own ink; searched within `limit` degrees."""
+    small = Image.fromarray(ink)
+    if max(ink.shape) > 900:
+        f = 900 / max(ink.shape)
+        small = small.resize((int(ink.shape[1] * f), int(ink.shape[0] * f)), Image.BILINEAR)
+
+    def sharp(angle):
+        p = np.asarray(small.rotate(angle, resample=Image.BILINEAR), np.float64).sum(1)
+        return float(((p[1:] - p[:-1]) ** 2).sum())
+
+    angles = np.arange(-limit, limit + 1e-9, step)
+    best = float(angles[int(np.argmax([sharp(a) for a in angles]))])
+    fine = np.arange(best - step, best + step + 1e-9, step / 5)
+    return float(fine[int(np.argmax([sharp(a) for a in fine]))])
+
+
+def level(ink, tilt):
+    """The page turned back by its tilt."""
+    return ink if abs(tilt) < 0.05 else np.asarray(Image.fromarray(ink).rotate(tilt, resample=Image.BICUBIC))
+
+
+def photograph_to_lines(gray, own_height, eye, known, floors=(0.15, 0.3, None)):
+    """A grey photograph of a page as lines in the reader's frame (E56). The page is
+    cleaned (`clean_page`) at several levels for parting ground from print (None: the
+    page's own best level), turned level by its tilt (`page_tilt`, measured once), and
+    cut into lines (`page_to_lines`); the level under which the page's runs of ink
+    look most like print the reader knows is kept. A sharp page keeps its fine
+    strokes; a blurred or noisy one is parted harder."""
+    tilt = page_tilt(clean_page(gray))
+    best = None
+    for floor in floors:
+        got = page_to_lines(level(clean_page(gray, floor=floor), tilt), own_height, eye, known, likeness=True)
+        if got and (best is None or got[0] > best[0]):
+            best = got
+    return best[1] if best else []
