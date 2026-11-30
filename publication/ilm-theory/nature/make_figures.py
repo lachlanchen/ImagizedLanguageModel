@@ -15,7 +15,7 @@ EV = ROOT / "references/evidence"
 FIG = HERE / "figures"
 BLUE, ORANGE, GREEN, PURPLE, GREY, RED = "ilmblue", "ilmorange", "ilmgreen", "ilmpurple", "ilmgrey", "ilmred"
 BINS = ["0", "1-9", "10-99", "100-999", ">=1000"]
-BIN_LABEL = ["never", "1--9", "10--99", "100--999", "$\\geq$1,000"]
+BIN_LABEL = ["never", "1--9", "10--99", "100--999", "{$\\geq$1,000}"]
 
 
 def load(path):
@@ -158,6 +158,7 @@ def main():
     num("SoundMandarinRef", e20["own"]["mandarin"]["syllable"]["reference_bits"], "{:.1f}")
     num("SoundChars", e20["own"]["mandarin"]["syllable"]["characters"], "{:,d}")
     num("SoundSeries", e20["own"]["mandarin"]["syllable"]["series"], "{:,d}")
+    num("SoundCommon", e20["common_characters"], "{:,d}")
     num("SoundOldMinusMandarin", 100 * e20["old_minus_mandarin_rime_share"]["mean"], "{:+.0f}")
     sound = coords([(i, round(e20["common"][k]["rime"]["bits"], 2)) for i, (k, _) in enumerate(stage_names)])
     share = coords([(i, round(100 * e20["common"][k]["rime"]["share_removed"], 1)) for i, (k, _) in enumerate(stage_names)])
@@ -192,7 +193,7 @@ def main():
         num(f"Era{tag}Ten", 100 * e17["held_out"][e]["learned"]["top10"], "{:.0f}")
     num("EraSealBitsAbove", e17["reading"]["seal"]["learned"]["minus_modern"]["mean"], "{:.2f}")
     S = np.array(e21["measures"]["blurred_pixels"]["similarity"])
-    cells = "\n".join(f"{j} {6 - i} {S[i, j]:.3f}" + ("\n" if j == 6 else "") for i in range(7) for j in range(7))
+    cells = "\n".join(f"{j} {6 - i} {(S[i, j] if i != j else 0.59):.3f}" + ("\n" if j == 6 else "") for i in range(7) for j in range(7))
     labels = "\n".join(r"\node[font=\sffamily\tiny, text=%s] at (axis cs:%d,%d) {%.2f};" % ("white" if S[i, j] > 0.74 else "black", j, 6 - i, S[i, j])
                        for i in range(7) for j in range(7) if i != j)
     six, seven = e21["measures"]["blurred_pixels"]["six_historical_stages"], e21["measures"]["blurred_pixels"]["seven_stages"]

@@ -3,7 +3,7 @@
   label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, at={(0,1.02)}, anchor=south west},
   legend style={font=\sffamily\tiny, draw=none, fill=none}, axis lines=left, tick align=outside]
 \nextgroupplot[width=84mm, title={a}, ybar=0.6pt, bar width=5.2pt, ymin=0, ymax=37, ylabel={bits per character}, xlabel={times the target was seen in training},
-  xtick={0,1,2,3,4}, xticklabels={never,1--9,10--99,100--999,$\geq$1,000}, enlarge x limits=0.14, legend pos=north east, legend columns=2]
+  xtick={0,1,2,3,4}, xticklabels={never,1--9,10--99,100--999,{$\geq$1,000}}, enlarge x limits=0.14, legend pos=north east, legend columns=2]
 \addplot[fill=ilmblue!60, draw=ilmblue] coordinates {(0,34.49) (1,21.94) (2,16.38) (3,12.19) (4,6.95)};
 \addlegendentry{table}
 \addplot[fill=ilmgreen!60, draw=ilmgreen] coordinates {(0,14.73) (1,18.08) (2,17.71) (3,15.98) (4,8.03)};
