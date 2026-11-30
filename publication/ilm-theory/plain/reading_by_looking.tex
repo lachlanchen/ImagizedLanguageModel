@@ -269,6 +269,19 @@ The mathematical claims are checked line by line by a computer program (the proo
 \item How much more text a better score costs follows a simple law, and an advantage that lasts has to come from that law's exponent, not from a head start.
 \end{itemize}
 
+\ifdefined\nLineShowUpright
+\head{9a. Whole lines, as they are printed (work in progress)}
+Everything so far gave the model its page already cut into boxes, one character in each. Print is not like that: an \texttt{i} is narrow, an \texttt{m} is wide, and letters touch. So we have begun giving the model whole lines and nothing else. It now has to \emph{find} the letters as well as read them. It does this by trying many ways of cutting the line at once and keeping the one that makes the best sense, both as shapes and as text.
+
+\begin{center}
+\includegraphics[width=0.92\linewidth]{../nature/figures/lines.png}
+\end{center}
+{\small\textbf{Three lines of a page, as given to the model, in a typeface it had never seen and in its italic.} Under each line: what the model read at first, and at the end. Blue matches the text; orange does not.}
+
+\medskip
+On \nLineFaces{} typefaces it had never seen, the model got \nLineUpright\% of the characters of a typical upright page right and \nLineItalic\% in italics. We had asked for 98\%, and for nine pages in ten above 95\%; it reached that on only \nLineUprightShare\% of pages, so by our own bar this test failed. Wide and tightly spaced typefaces were cut in the wrong places. We are working on it.
+\fi
+
 \head{10. What did not work}
 Every experiment was written down, with its pass mark, before it was run, and failures were kept. Some of them:
 \begin{itemize}[leftmargin=1.4em]
@@ -278,7 +291,7 @@ Every experiment was written down, with its pass mark, before it was run, and fa
 \item Several of our own predictions about meaning pictures were too optimistic, as noted above.
 \item Straightening slanted writing, as first built, failed its test: it helped every italic typeface a little and damaged Chinese punctuation. Our prediction that a blackletter typeface could not be read was also wrong, in the other direction.
 \item Getting used to a page took five rules to get right (sections 3 and 3a). The four that failed are kept with their numbers.
-\ifdefined\nLineUpright\item Everything above gave the model its page already cut into boxes, one character each. Real print is not cut up. Given whole lines, with letters of different widths that sometimes touch, the model has to find the letters as well as read them. On \nLineFaces{} typefaces never seen it read \nLineUpright\% of the characters of a typical upright page (\nLineItalic\% in italics). We had set the bar at 98\%, with nine pages in ten above 95\%, and it missed both: wide and tightly spaced typefaces were cut in the wrong places. This is the part of reading we are working on now.\fi
+\ifdefined\nLineUpright\item Reading whole lines, where the model has to find the letters itself, missed its bar (section 9a).\fi
 \end{itemize}
 
 \head{11. What this is not}

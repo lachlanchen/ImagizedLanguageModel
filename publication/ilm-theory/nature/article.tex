@@ -171,6 +171,15 @@ Where the eye reads almost nothing, trusting its first reading poisons the conte
 All of this gave the eye one sign per cell. Print does not come that way: letters have their own widths and touch. Given only the line images, the reader cuts each line into runs of ink, cuts wide runs again where the ink thins, and chooses the cut and the signs together by a search whose shape term is weighted by ink, so that cutting a piece in two earns nothing (Methods); pieces that look alike are then one form for the page to decide, and the page's own forms serve as examples for a second pass. On \nLinePages{} pages of 24 lines in \nLineFaces{} further faces, it got a median of \nLineUpright\% of an upright page's characters right (\nLineUprightFirst\% at first reading) and \nLineItalic\% of an italic page's (\nLineItalicFirst\%). The registered bar for upright faces was 98\%, with nine pages in ten at 95\% or better; \nLineUprightShare\% were. That test failed: the cutting used widths measured in the reader's own print, and wide or tightly set faces were cut and spaced wrongly.
 \fi
 
+\ifdefined\nLineShowUpright
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/lines.png}
+\caption{\textbf{Lines that are not cut into cells.} The first three lines of a test page of 24, drawn by a face with its own letter widths (upright and italic of the first family of the test), as given to the reader; beneath each, its first reading and its reading at the end. Blue, as in the text; orange, not. The reader finds the letters as well as reading them. This is the reader of the registered test, which missed its bar for upright faces.}
+\label{fig:lines}
+\end{figure*}
+\fi
+
 \fi
 
 \begin{figure*}[t]

@@ -705,6 +705,12 @@ def main():
         num("LineItalicFirst", 100 * S["italic"]["first_median"], "{:.1f}")
         num("LineItalic", 100 * S["italic"]["after_median"], "{:.1f}")
         num("LineBetter", 100 * S["share_of_pages_better_at_the_end"], "{:.0f}")
+    lj = HERE / "figures/lines.json"
+    if lj.exists():
+        J = json.loads(lj.read_text())
+        for tag, v in zip(("Upright", "Italic"), J.values()):
+            num(f"LineShow{tag}First", 100 * v["first"], "{:.1f}")
+            num(f"LineShow{tag}", 100 * v["after"], "{:.1f}")
     hp = HERE / "figures/handprint.json"
     if hp.exists():
         H = json.loads(hp.read_text())
