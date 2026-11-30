@@ -1,0 +1,1259 @@
+{
+ "protocol": "references/eye_consistency_protocol.md",
+ "design": {
+  "alpha": 0.25,
+  "directions": 8,
+  "power": 0.5,
+  "sigma": 1.5,
+  "pose_weight": 1.0,
+  "thin": false
+ },
+ "rounds": 3,
+ "context_windows": 512,
+ "faces": {
+  "BIZUDGothic-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9834745613726662,
+    "bits": 6.062475522787038,
+    "minus_canonical": {
+     "mean": 0.09885522796922326,
+     "lo": 0.09885522796922364,
+     "hi": 0.09885522796922364,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.989135403115221,
+    "bits": 6.041784823625923,
+    "minus_canonical": {
+     "mean": 0.07816452880810763,
+     "lo": 0.07816452880810848,
+     "hi": 0.07816452880810848,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1831,
+   "tokens_shown": 28441,
+   "beta": 4.0,
+   "seconds": 45
+  },
+  "BIZUDMincho-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.985827325479163,
+    "bits": 6.032756562022817,
+    "minus_canonical": {
+     "mean": 0.06913626720500182,
+     "lo": 0.06913626720500249,
+     "hi": 0.06913626720500249,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9953226657288553,
+    "bits": 5.987099994725711,
+    "minus_canonical": {
+     "mean": 0.02347969990789602,
+     "lo": 0.023479699907895998,
+     "hi": 0.023479699907895998,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1830,
+   "tokens_shown": 28435,
+   "beta": 4.0,
+   "seconds": 46
+  },
+  "CactusClassicalSerif-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8608024691358025,
+    "bits": 6.641545747822352,
+    "minus_canonical": {
+     "mean": 0.6779254530045371,
+     "lo": 0.6779254530045394,
+     "hi": 0.6779254530045394,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9299074074074074,
+    "bits": 6.309993674719145,
+    "minus_canonical": {
+     "mean": 0.34637337990132955,
+     "lo": 0.34637337990132827,
+     "hi": 0.34637337990132827,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 2342,
+   "tokens_shown": 32400,
+   "beta": 4.0,
+   "seconds": 62
+  },
+  "ChocolateClassicalSans-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9334876543209877,
+    "bits": 6.3019623004863305,
+    "minus_canonical": {
+     "mean": 0.3383420056685154,
+     "lo": 0.3383420056685138,
+     "hi": 0.3383420056685138,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9487962962962962,
+    "bits": 6.186382970333813,
+    "minus_canonical": {
+     "mean": 0.22276267551599777,
+     "lo": 0.22276267551599746,
+     "hi": 0.22276267551599746,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 2342,
+   "tokens_shown": 32400,
+   "beta": 2.0,
+   "seconds": 70
+  },
+  "DelaGothicOne-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.34773997312018107,
+    "bits": 9.372882352286883,
+    "minus_canonical": {
+     "mean": 3.4092620574690677,
+     "lo": 3.4092620574690433,
+     "hi": 3.4092620574690433,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.04399801938176417,
+    "bits": 10.579592107706777,
+    "minus_canonical": {
+     "mean": 4.6159718128889615,
+     "lo": 4.61597181288891,
+     "hi": 4.61597181288891,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1802,
+   "tokens_shown": 28274,
+   "beta": 2.0,
+   "seconds": 31
+  },
+  "DotGothic16-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9624001141552512,
+    "bits": 6.175059377646614,
+    "minus_canonical": {
+     "mean": 0.211439082828798,
+     "lo": 0.21143908282879761,
+     "hi": 0.21143908282879761,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9741723744292238,
+    "bits": 6.10915455335812,
+    "minus_canonical": {
+     "mean": 0.145534258540305,
+     "lo": 0.14553425854030483,
+     "hi": 0.14553425854030483,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1743,
+   "tokens_shown": 28032,
+   "beta": 4.0,
+   "seconds": 41
+  },
+  "HachiMaruPop-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8395903218899436,
+    "bits": 6.838378432325442,
+    "minus_canonical": {
+     "mean": 0.8747581375076263,
+     "lo": 0.87475813750763,
+     "hi": 0.87475813750763,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.8462636499892942,
+    "bits": 6.661406186393108,
+    "minus_canonical": {
+     "mean": 0.697785891575293,
+     "lo": 0.6977858915752927,
+     "hi": 0.6977858915752927,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1738,
+   "tokens_shown": 28022,
+   "beta": 4.0,
+   "seconds": 38
+  },
+  "HinaMincho-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.958389836556991,
+    "bits": 6.188799022006142,
+    "minus_canonical": {
+     "mean": 0.22517872718832618,
+     "lo": 0.22517872718832688,
+     "hi": 0.22517872718832688,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9829776604096782,
+    "bits": 6.05949629055846,
+    "minus_canonical": {
+     "mean": 0.09587599574064518,
+     "lo": 0.09587599574064531,
+     "hi": 0.09587599574064531,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1738,
+   "tokens_shown": 28022,
+   "beta": 4.0,
+   "seconds": 48
+  },
+  "Huninn-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.874156355455568,
+    "bits": 6.4848023251259015,
+    "minus_canonical": {
+     "mean": 0.5211820303080857,
+     "lo": 0.521182030308085,
+     "hi": 0.521182030308085,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.8612907761529809,
+    "bits": 6.529166701463214,
+    "minus_canonical": {
+     "mean": 0.5655464066453985,
+     "lo": 0.565546406645399,
+     "hi": 0.565546406645399,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1852,
+   "tokens_shown": 28448,
+   "beta": 4.0,
+   "seconds": 43
+  },
+  "IBMPlexSansJP-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9826789016929862,
+    "bits": 6.036727024085562,
+    "minus_canonical": {
+     "mean": 0.07310672926774621,
+     "lo": 0.07310672926774694,
+     "hi": 0.07310672926774694,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9958031014369042,
+    "bits": 5.983727776835279,
+    "minus_canonical": {
+     "mean": 0.020107482017463547,
+     "lo": 0.02010748201746362,
+     "hi": 0.02010748201746362,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1757,
+   "tokens_shown": 28116,
+   "beta": 4.0,
+   "seconds": 49
+  },
+  "Iansui-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8955830326806543,
+    "bits": 6.45542688753031,
+    "minus_canonical": {
+     "mean": 0.49180659271249405,
+     "lo": 0.4918065927124939,
+     "hi": 0.4918065927124939,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9464079302252268,
+    "bits": 6.2213635450074385,
+    "minus_canonical": {
+     "mean": 0.2577432501896237,
+     "lo": 0.2577432501896237,
+     "hi": 0.2577432501896237,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1858,
+   "tokens_shown": 28549,
+   "beta": 2.0,
+   "seconds": 49
+  },
+  "KaiseiDecol-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9417094748858448,
+    "bits": 6.27484923550866,
+    "minus_canonical": {
+     "mean": 0.31122894069084533,
+     "lo": 0.3112289406908451,
+     "hi": 0.3112289406908451,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9677868150684932,
+    "bits": 6.147593896467386,
+    "minus_canonical": {
+     "mean": 0.18397360164957083,
+     "lo": 0.18397360164957033,
+     "hi": 0.18397360164957033,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1743,
+   "tokens_shown": 28032,
+   "beta": 4.0,
+   "seconds": 44
+  },
+  "KaiseiHarunoUmi-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9417094748858448,
+    "bits": 6.27484923550866,
+    "minus_canonical": {
+     "mean": 0.31122894069084533,
+     "lo": 0.3112289406908451,
+     "hi": 0.3112289406908451,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9677868150684932,
+    "bits": 6.147593896467386,
+    "minus_canonical": {
+     "mean": 0.18397360164957083,
+     "lo": 0.18397360164957033,
+     "hi": 0.18397360164957033,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1743,
+   "tokens_shown": 28032,
+   "beta": 4.0,
+   "seconds": 44
+  },
+  "KaiseiOpti-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9417094748858448,
+    "bits": 6.27484923550866,
+    "minus_canonical": {
+     "mean": 0.31122894069084533,
+     "lo": 0.3112289406908451,
+     "hi": 0.3112289406908451,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9677868150684932,
+    "bits": 6.147593896467386,
+    "minus_canonical": {
+     "mean": 0.18397360164957083,
+     "lo": 0.18397360164957033,
+     "hi": 0.18397360164957033,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1743,
+   "tokens_shown": 28032,
+   "beta": 4.0,
+   "seconds": 43
+  },
+  "KaiseiTokumin-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9413170662100456,
+    "bits": 6.275156908482723,
+    "minus_canonical": {
+     "mean": 0.3115366136649072,
+     "lo": 0.3115366136649071,
+     "hi": 0.3115366136649071,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9683932648401826,
+    "bits": 6.14472571845498,
+    "minus_canonical": {
+     "mean": 0.1811054236371652,
+     "lo": 0.1811054236371643,
+     "hi": 0.1811054236371643,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1743,
+   "tokens_shown": 28032,
+   "beta": 4.0,
+   "seconds": 40
+  },
+  "KiwiMaru-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9781974676340873,
+    "bits": 6.06374888168294,
+    "minus_canonical": {
+     "mean": 0.10012858686512521,
+     "lo": 0.10012858686512534,
+     "hi": 0.10012858686512534,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9895788874662114,
+    "bits": 6.007811936003234,
+    "minus_canonical": {
+     "mean": 0.04419164118541867,
+     "lo": 0.044191641185419205,
+     "hi": 0.044191641185419205,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1757,
+   "tokens_shown": 28116,
+   "beta": 4.0,
+   "seconds": 42
+  },
+  "KleeOne-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9688489968321014,
+    "bits": 6.143264256136365,
+    "minus_canonical": {
+     "mean": 0.17964396131854948,
+     "lo": 0.1796439613185488,
+     "hi": 0.1796439613185488,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9861316437873988,
+    "bits": 6.050389467863479,
+    "minus_canonical": {
+     "mean": 0.08676917304566295,
+     "lo": 0.08676917304566376,
+     "hi": 0.08676917304566376,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1815,
+   "tokens_shown": 28410,
+   "beta": 4.0,
+   "seconds": 44
+  },
+  "KleeOne-SemiBold.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9702569517775431,
+    "bits": 6.1386580313962025,
+    "minus_canonical": {
+     "mean": 0.1750377365783872,
+     "lo": 0.17503773657838687,
+     "hi": 0.17503773657838687,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9869060190073917,
+    "bits": 6.045470520626087,
+    "minus_canonical": {
+     "mean": 0.08185022580827188,
+     "lo": 0.08185022580827256,
+     "hi": 0.08185022580827256,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1815,
+   "tokens_shown": 28410,
+   "beta": 4.0,
+   "seconds": 46
+  },
+  "LXGWMarkerGothic-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8764086572601809,
+    "bits": 6.598924527426536,
+    "minus_canonical": {
+     "mean": 0.6353042326087202,
+     "lo": 0.635304232608719,
+     "hi": 0.635304232608719,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.8041001574608664,
+    "bits": 6.899367093219607,
+    "minus_canonical": {
+     "mean": 0.9357467984017919,
+     "lo": 0.9357467984017915,
+     "hi": 0.9357467984017915,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 2335,
+   "tokens_shown": 32389,
+   "beta": 4.0,
+   "seconds": 48
+  },
+  "LXGWWenKaiMonoTC-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8999135589034329,
+    "bits": 6.451900334883682,
+    "minus_canonical": {
+     "mean": 0.48828004006586684,
+     "lo": 0.4882800400658653,
+     "hi": 0.4882800400658653,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9494319585082737,
+    "bits": 6.182814042423688,
+    "minus_canonical": {
+     "mean": 0.2191937476058736,
+     "lo": 0.2191937476058737,
+     "hi": 0.2191937476058737,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 2338,
+   "tokens_shown": 32392,
+   "beta": 2.0,
+   "seconds": 60
+  },
+  "MPLUS1p-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.974387729262381,
+    "bits": 6.103214935266358,
+    "minus_canonical": {
+     "mean": 0.1395946404485423,
+     "lo": 0.13959464044854175,
+     "hi": 0.13959464044854175,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9786926165756249,
+    "bits": 6.060083696725007,
+    "minus_canonical": {
+     "mean": 0.09646340190719202,
+     "lo": 0.09646340190719187,
+     "hi": 0.09646340190719187,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1628,
+   "tokens_shown": 27643,
+   "beta": 4.0,
+   "seconds": 41
+  },
+  "MPLUSRounded1c-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9746393925080842,
+    "bits": 6.106583312653907,
+    "minus_canonical": {
+     "mean": 0.14296301783609078,
+     "lo": 0.14296301783609033,
+     "hi": 0.14296301783609033,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.981143043999564,
+    "bits": 6.051749897162275,
+    "minus_canonical": {
+     "mean": 0.08812960234445937,
+     "lo": 0.08812960234445981,
+     "hi": 0.08812960234445981,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1605,
+   "tokens_shown": 27523,
+   "beta": 4.0,
+   "seconds": 42
+  },
+  "MochiyPopOne-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.908539108842599,
+    "bits": 6.336464341364991,
+    "minus_canonical": {
+     "mean": 0.3728440465471764,
+     "lo": 0.3728440465471776,
+     "hi": 0.3728440465471776,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.8422196164988274,
+    "bits": 6.590148617796514,
+    "minus_canonical": {
+     "mean": 0.6265283229786982,
+     "lo": 0.6265283229786986,
+     "hi": 0.6265283229786986,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1890,
+   "tokens_shown": 28996,
+   "beta": 4.0,
+   "seconds": 47
+  },
+  "Murecho[wght].ttf": {
+   "e40": {
+    "tokens_recognised": 0.919089245781663,
+    "bits": 6.427393253088484,
+    "minus_canonical": {
+     "mean": 0.4637729582706691,
+     "lo": 0.46377295827066845,
+     "hi": 0.46377295827066845,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9392966050010164,
+    "bits": 6.2782932144731145,
+    "minus_canonical": {
+     "mean": 0.31467291965529964,
+     "lo": 0.3146729196552996,
+     "hi": 0.3146729196552996,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1201,
+   "tokens_shown": 24595,
+   "beta": 4.0,
+   "seconds": 32
+  },
+  "NewTegomin-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9520251671254424,
+    "bits": 6.220047091678053,
+    "minus_canonical": {
+     "mean": 0.2564267968602376,
+     "lo": 0.2564267968602387,
+     "hi": 0.2564267968602387,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9857004969077324,
+    "bits": 6.02178581084324,
+    "minus_canonical": {
+     "mean": 0.05816551602542412,
+     "lo": 0.05816551602542481,
+     "hi": 0.05816551602542481,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1728,
+   "tokens_shown": 27973,
+   "beta": 2.0,
+   "seconds": 40
+  },
+  "PottaOne-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8718049547778215,
+    "bits": 6.694672429282007,
+    "minus_canonical": {
+     "mean": 0.7310521344641914,
+     "lo": 0.7310521344641955,
+     "hi": 0.7310521344641955,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9274657705644729,
+    "bits": 6.4216043242640595,
+    "minus_canonical": {
+     "mean": 0.45798402944624417,
+     "lo": 0.4579840294462418,
+     "hi": 0.4579840294462418,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1728,
+   "tokens_shown": 27973,
+   "beta": 2.0,
+   "seconds": 41
+  },
+  "RampartOne-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.1717679794520548,
+    "bits": 10.098574001274173,
+    "minus_canonical": {
+     "mean": 4.134953706456358,
+     "lo": 4.134953706456425,
+     "hi": 4.134953706456425,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.006100171232876712,
+    "bits": 10.551573952725706,
+    "minus_canonical": {
+     "mean": 4.587953657907889,
+     "lo": 4.587953657907866,
+     "hi": 4.587953657907866,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1743,
+   "tokens_shown": 28032,
+   "beta": 1.0,
+   "seconds": 28
+  },
+  "ReggaeOne-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8850599315068494,
+    "bits": 6.516824846650447,
+    "minus_canonical": {
+     "mean": 0.5532045518326321,
+     "lo": 0.5532045518326308,
+     "hi": 0.5532045518326308,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9596532534246576,
+    "bits": 6.173570714724989,
+    "minus_canonical": {
+     "mean": 0.20995041990717386,
+     "lo": 0.20995041990717364,
+     "hi": 0.20995041990717364,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1743,
+   "tokens_shown": 28032,
+   "beta": 2.0,
+   "seconds": 41
+  },
+  "RocknRollOne-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9589397831050228,
+    "bits": 6.164303871136914,
+    "minus_canonical": {
+     "mean": 0.20068357631909894,
+     "lo": 0.20068357631909833,
+     "hi": 0.20068357631909833,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9840539383561644,
+    "bits": 6.064525186870471,
+    "minus_canonical": {
+     "mean": 0.10090489205265532,
+     "lo": 0.10090489205265549,
+     "hi": 0.10090489205265549,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1743,
+   "tokens_shown": 28032,
+   "beta": 4.0,
+   "seconds": 40
+  },
+  "SawarabiGothic-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9558112267331086,
+    "bits": 6.194939957390396,
+    "minus_canonical": {
+     "mean": 0.231319662572581,
+     "lo": 0.23131966257258096,
+     "hi": 0.23131966257258096,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9810933606917778,
+    "bits": 6.064066969617381,
+    "minus_canonical": {
+     "mean": 0.10044667479956441,
+     "lo": 0.10044667479956436,
+     "hi": 0.10044667479956436,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1534,
+   "tokens_shown": 27292,
+   "beta": 2.0,
+   "seconds": 34
+  },
+  "SawarabiMincho-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9158519420245749,
+    "bits": 6.335591042010457,
+    "minus_canonical": {
+     "mean": 0.37197074719264184,
+     "lo": 0.3719707471926413,
+     "hi": 0.3719707471926413,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9762620306615437,
+    "bits": 6.087007451014395,
+    "minus_canonical": {
+     "mean": 0.12338715619658029,
+     "lo": 0.12338715619658032,
+     "hi": 0.12338715619658032,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1376,
+   "tokens_shown": 26287,
+   "beta": 2.0,
+   "seconds": 32
+  },
+  "ShipporiMincho-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9442835470969522,
+    "bits": 6.238952652747143,
+    "minus_canonical": {
+     "mean": 0.27533235792932786,
+     "lo": 0.2753323579293283,
+     "hi": 0.2753323579293283,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9792097641704592,
+    "bits": 6.049946748980263,
+    "minus_canonical": {
+     "mean": 0.08632645416244725,
+     "lo": 0.0863264541624475,
+     "hi": 0.0863264541624475,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1893,
+   "tokens_shown": 29004,
+   "beta": 2.0,
+   "seconds": 49
+  },
+  "ShipporiAntique-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9425636075294767,
+    "bits": 6.261166125689075,
+    "minus_canonical": {
+     "mean": 0.2975458308712602,
+     "lo": 0.2975458308712599,
+     "hi": 0.2975458308712599,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9622836654485278,
+    "bits": 6.143348861379594,
+    "minus_canonical": {
+     "mean": 0.179728566561779,
+     "lo": 0.17972856656177913,
+     "hi": 0.17972856656177913,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1894,
+   "tokens_shown": 29006,
+   "beta": 2.0,
+   "seconds": 47
+  },
+  "Stick-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9492722602739726,
+    "bits": 6.283035696247489,
+    "minus_canonical": {
+     "mean": 0.319415401429674,
+     "lo": 0.31941540142967234,
+     "hi": 0.31941540142967234,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9642194634703196,
+    "bits": 6.2034978141922625,
+    "minus_canonical": {
+     "mean": 0.2398775193744467,
+     "lo": 0.2398775193744466,
+     "hi": 0.2398775193744466,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1743,
+   "tokens_shown": 28032,
+   "beta": 4.0,
+   "seconds": 36
+  },
+  "TrainOne-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.7837952761993119,
+    "bits": 6.915006952667968,
+    "minus_canonical": {
+     "mean": 0.9513866578501518,
+     "lo": 0.9513866578501546,
+     "hi": 0.9513866578501546,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.907263520043295,
+    "bits": 6.480724595598517,
+    "minus_canonical": {
+     "mean": 0.517104300780702,
+     "lo": 0.5171043007807,
+     "hi": 0.5171043007807,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1328,
+   "tokens_shown": 25869,
+   "beta": 4.0,
+   "seconds": 29
+  },
+  "WDXLLubrifontTC-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.5553770582965183,
+    "bits": 8.80283845524307,
+    "minus_canonical": {
+     "mean": 2.8392181604252533,
+     "lo": 2.8392181604252613,
+     "hi": 2.8392181604252613,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.31934875961568165,
+    "bits": 9.685637245674483,
+    "minus_canonical": {
+     "mean": 3.722016950856668,
+     "lo": 3.7220169508566303,
+     "hi": 3.7220169508566303,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 2324,
+   "tokens_shown": 32369,
+   "beta": 4.0,
+   "seconds": 38
+  },
+  "Yomogi-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9468988651773607,
+    "bits": 6.258816733899463,
+    "minus_canonical": {
+     "mean": 0.2951964390816481,
+     "lo": 0.29519643908164617,
+     "hi": 0.29519643908164617,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9825851116979516,
+    "bits": 6.071890435083504,
+    "minus_canonical": {
+     "mean": 0.1082701402656888,
+     "lo": 0.10827014026568914,
+     "hi": 0.10827014026568914,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1738,
+   "tokens_shown": 28022,
+   "beta": 2.0,
+   "seconds": 36
+  },
+  "YujiBoku-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8832337459098022,
+    "bits": 6.635064587744421,
+    "minus_canonical": {
+     "mean": 0.6714442929266057,
+     "lo": 0.6714442929266065,
+     "hi": 0.6714442929266065,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9250248968558827,
+    "bits": 6.421942414555791,
+    "minus_canonical": {
+     "mean": 0.45832211973797554,
+     "lo": 0.45832211973797343,
+     "hi": 0.45832211973797343,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1757,
+   "tokens_shown": 28116,
+   "beta": 2.0,
+   "seconds": 36
+  },
+  "YujiMai-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8991321667378005,
+    "bits": 6.5273392484934964,
+    "minus_canonical": {
+     "mean": 0.5637189536756807,
+     "lo": 0.5637189536756801,
+     "hi": 0.5637189536756801,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9417057902973396,
+    "bits": 6.272711080627438,
+    "minus_canonical": {
+     "mean": 0.30909078580962257,
+     "lo": 0.3090907858096205,
+     "hi": 0.3090907858096205,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1757,
+   "tokens_shown": 28116,
+   "beta": 2.0,
+   "seconds": 36
+  },
+  "YujiSyuku-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.90183525394793,
+    "bits": 6.523909613910327,
+    "minus_canonical": {
+     "mean": 0.5602893190925122,
+     "lo": 0.5602893190925101,
+     "hi": 0.5602893190925101,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9451202162469768,
+    "bits": 6.2712674430013315,
+    "minus_canonical": {
+     "mean": 0.3076471481835167,
+     "lo": 0.3076471481835147,
+     "hi": 0.3076471481835147,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1757,
+   "tokens_shown": 28116,
+   "beta": 2.0,
+   "seconds": 37
+  },
+  "YuseiMagic-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8952965527085861,
+    "bits": 6.5955488406164875,
+    "minus_canonical": {
+     "mean": 0.6319285457986727,
+     "lo": 0.6319285457986717,
+     "hi": 0.6319285457986717,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9182071229748056,
+    "bits": 6.4907303394058005,
+    "minus_canonical": {
+     "mean": 0.5271100445879848,
+     "lo": 0.527110044587983,
+     "hi": 0.527110044587983,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1738,
+   "tokens_shown": 28022,
+   "beta": 2.0,
+   "seconds": 35
+  },
+  "ZenAntique-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8413253829399793,
+    "bits": 6.916560341552328,
+    "minus_canonical": {
+     "mean": 0.9529400467345126,
+     "lo": 0.952940046734509,
+     "hi": 0.952940046734509,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.8951690648766379,
+    "bits": 6.593146724450988,
+    "minus_canonical": {
+     "mean": 0.6295264296331726,
+     "lo": 0.6295264296331705,
+     "hi": 0.6295264296331705,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1735,
+   "tokens_shown": 28007,
+   "beta": 4.0,
+   "seconds": 34
+  },
+  "ZenAntiqueSoft-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.8512514728460742,
+    "bits": 6.849564860324339,
+    "minus_canonical": {
+     "mean": 0.8859445655065241,
+     "lo": 0.8859445655065237,
+     "hi": 0.8859445655065237,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.8996322347984432,
+    "bits": 6.563912086484484,
+    "minus_canonical": {
+     "mean": 0.6002917916666692,
+     "lo": 0.6002917916666678,
+     "hi": 0.6002917916666678,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1735,
+   "tokens_shown": 28007,
+   "beta": 4.0,
+   "seconds": 34
+  },
+  "ZenKakuGothicNew-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9770861588978513,
+    "bits": 6.085484878156056,
+    "minus_canonical": {
+     "mean": 0.12186458333824107,
+     "lo": 0.12186458333824117,
+     "hi": 0.12186458333824117,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9792276393746877,
+    "bits": 6.05388521681652,
+    "minus_canonical": {
+     "mean": 0.09026492199870462,
+     "lo": 0.0902649219987051,
+     "hi": 0.0902649219987051,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1737,
+   "tokens_shown": 28018,
+   "beta": 4.0,
+   "seconds": 35
+  },
+  "ZenKurenaido-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9165179527446642,
+    "bits": 6.418269444848308,
+    "minus_canonical": {
+     "mean": 0.4546491500304932,
+     "lo": 0.45464915003048967,
+     "hi": 0.45464915003048967,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9537083303590549,
+    "bits": 6.201759680741546,
+    "minus_canonical": {
+     "mean": 0.23813938592373113,
+     "lo": 0.2381393859237317,
+     "hi": 0.2381393859237317,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1737,
+   "tokens_shown": 28018,
+   "beta": 4.0,
+   "seconds": 36
+  },
+  "ZenMaruGothic-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9753015918338211,
+    "bits": 6.099858835307568,
+    "minus_canonical": {
+     "mean": 0.13623854048975237,
+     "lo": 0.13623854048975237,
+     "hi": 0.13623854048975237,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9837961310586052,
+    "bits": 6.04271692730568,
+    "minus_canonical": {
+     "mean": 0.07909663248786492,
+     "lo": 0.07909663248786576,
+     "hi": 0.07909663248786576,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1737,
+   "tokens_shown": 28018,
+   "beta": 4.0,
+   "seconds": 37
+  },
+  "ZenOldMincho-Regular.ttf": {
+   "e40": {
+    "tokens_recognised": 0.9652943906880422,
+    "bits": 6.133698323754861,
+    "minus_canonical": {
+     "mean": 0.17007802893704593,
+     "lo": 0.17007802893704582,
+     "hi": 0.17007802893704582,
+     "n": 32768
+    }
+   },
+   "pooled": {
+    "tokens_recognised": 0.9856464455314743,
+    "bits": 6.035129952345121,
+    "minus_canonical": {
+     "mean": 0.07150965752730595,
+     "lo": 0.0715096575273067,
+     "hi": 0.0715096575273067,
+     "n": 32768
+    }
+   },
+   "forms_on_page": 1735,
+   "tokens_shown": 28007,
+   "beta": 4.0,
+   "seconds": 37
+  }
+ },
+ "summary": {
+  "faces": 47,
+  "median_tokens": {
+   "e40": 0.9413170662100456,
+   "pooled": 0.9642194634703196
+  },
+  "faces_read_worse_by_more_than_a_point": 6,
+  "faces_read_better": 41,
+  "faces_e40_read_under_93": 22,
+  "mean_gain_on_those": -0.0025679595720303106,
+  "faces_within_0p20_bits": 24,
+  "faces_at_97_or_more": 19,
+  "faces_at_90_or_more": 38
+ },
+ "predictions": {
+  "no_face_worse_by_more_than_a_point": false,
+  "five_points_where_e40_was_worst": false,
+  "median_at_least_96": true
+ },
+ "decisions": {
+  "reader_gets_used_to_a_typeface": false
+ }
+}
