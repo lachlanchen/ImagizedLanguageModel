@@ -132,3 +132,9 @@ open IlmTheory
 #print axioms nearest_prototype_exact
 #print axioms nearby_face_read_exactly
 #print axioms nearest_is_most_similar
+#print axioms pageScore_add
+#print axioms pageScore_smul
+#print axioms pageScore_le
+#print axioms log_pool_identity
+#print axioms log_pool_optimal
+#print axioms log_pool_attains

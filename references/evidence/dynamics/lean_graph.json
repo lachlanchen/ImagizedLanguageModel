@@ -1319,6 +1319,54 @@
    "doc": "For prototypes of one length, nearest in distance is highest in inner product: the rule the recogniser actually applies.",
    "statement": "theorem nearest_is_most_similar (a b c : E) (hbc : ‖b‖ = ‖c‖) : dist a b < dist a c ↔ (inner (a) (c) : ℝ) < (inner (a) (b) : ℝ)",
    "audited": true
+  },
+  {
+   "id": "pageScore_add",
+   "module": "PageImage",
+   "kind": "theorem",
+   "doc": "Two page images add, and so do their fits.",
+   "statement": "theorem pageScore_add (w w' : ι → ℝ) (T : ι → Y → ℝ) (y : Y) : pageScore (fun h => w h + w' h) T y = pageScore w T y + pageScore w' T y",
+   "audited": true
+  },
+  {
+   "id": "pageScore_smul",
+   "module": "PageImage",
+   "kind": "theorem",
+   "doc": "Scaling the page image scales the fit.",
+   "statement": "theorem pageScore_smul (a : ℝ) (w : ι → ℝ) (T : ι → Y → ℝ) (y : Y) : pageScore (fun h => a * w h) T y = a * pageScore w T y",
+   "audited": true
+  },
+  {
+   "id": "pageScore_le",
+   "module": "PageImage",
+   "kind": "theorem",
+   "doc": "A normalised page image never fits a candidate better than its strongest single association.",
+   "statement": "theorem pageScore_le (w : ι → ℝ) (T : ι → Y → ℝ) (y : Y) (M : ℝ) (hw : ∀ h, 0 ≤ w h) (hw1 : ∑ h, w h = 1) (hT : ∀ h, T h y ≤ M) : pageScore w T y ≤ M",
+   "audited": true
+  },
+  {
+   "id": "log_pool_identity",
+   "module": "PageImage",
+   "kind": "theorem",
+   "doc": "**Identity of the log pool.** `w` is a normalised page image, `q h` what character `h` predicts, `p₀` the base rate. For every distribution `p`, the average divergence from the page's characters is the divergence from the tilted base rate minus `log Z`.",
+   "statement": "theorem log_pool_identity (p p₀ : Y → ℝ) (q : ι → Y → ℝ) (w : ι → ℝ) (hp : ∀ y, 0 ≤ p y) (hp1 : ∑ y, p y = 1) (hp₀ : ∀ y, 0 < p₀ y) (hp₀1 : ∑ y, p₀ y = 1) (hq : ∀ h y, 0 < q h y) (hw1 : ∑ h, w h = 1) : ∑ h, w h * kl p (q h) = kl p (tilt p₀ (pageScore w fun h y => Real.log (q h y / p₀ y))) - Real.log (partition p₀ (pageScore w fun h y => Real.log (q h y / p₀ y)))",
+   "audited": true
+  },
+  {
+   "id": "log_pool_optimal",
+   "module": "PageImage",
+   "kind": "theorem",
+   "doc": "**No distribution is closer, on average, to what the page's characters predict** than the tilted base rate: every `p` pays at least `-log Z`.",
+   "statement": "theorem log_pool_optimal (p p₀ : Y → ℝ) (q : ι → Y → ℝ) (w : ι → ℝ) (hp : ∀ y, 0 ≤ p y) (hp1 : ∑ y, p y = 1) (hp₀ : ∀ y, 0 < p₀ y) (hp₀1 : ∑ y, p₀ y = 1) (hq : ∀ h y, 0 < q h y) (hw1 : ∑ h, w h = 1) : -Real.log (partition p₀ (pageScore w fun h y => Real.log (q h y / p₀ y))) ≤ ∑ h, w h * kl p (q h)",
+   "audited": true
+  },
+  {
+   "id": "log_pool_attains",
+   "module": "PageImage",
+   "kind": "theorem",
+   "doc": "**The tilted base rate attains it.**",
+   "statement": "theorem log_pool_attains (p₀ : Y → ℝ) (q : ι → Y → ℝ) (w : ι → ℝ) (hp₀ : ∀ y, 0 < p₀ y) (hp₀1 : ∑ y, p₀ y = 1) (hq : ∀ h y, 0 < q h y) (hw1 : ∑ h, w h = 1) : ∑ h, w h * kl (tilt p₀ (pageScore w fun h y => Real.log (q h y / p₀ y))) (q h) = -Real.log (partition p₀ (pageScore w fun h y => Real.log (q h y / p₀ y)))",
+   "audited": true
   }
  ],
  "edges": [
@@ -1729,9 +1777,53 @@
   {
    "source": "nearest_prototype_exact",
    "target": "nearby_face_read_exactly"
+  },
+  {
+   "source": "partition_pos",
+   "target": "log_pool_identity"
+  },
+  {
+   "source": "tilt_pos",
+   "target": "log_pool_identity"
+  },
+  {
+   "source": "gibbs",
+   "target": "log_pool_optimal"
+  },
+  {
+   "source": "log_pool_identity",
+   "target": "log_pool_optimal"
+  },
+  {
+   "source": "tilt_nonneg",
+   "target": "log_pool_optimal"
+  },
+  {
+   "source": "tilt_pos",
+   "target": "log_pool_optimal"
+  },
+  {
+   "source": "tilt_sum",
+   "target": "log_pool_optimal"
+  },
+  {
+   "source": "log_pool_identity",
+   "target": "log_pool_attains"
+  },
+  {
+   "source": "tilt_nonneg",
+   "target": "log_pool_attains"
+  },
+  {
+   "source": "tilt_pos",
+   "target": "log_pool_attains"
+  },
+  {
+   "source": "tilt_sum",
+   "target": "log_pool_attains"
   }
  ],
- "audited": 127,
+ "audited": 133,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -1752,6 +1844,7 @@
   "Decoding",
   "Composition",
   "Associative",
-  "Invariance"
+  "Invariance",
+  "PageImage"
  ]
 }
