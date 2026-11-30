@@ -136,6 +136,24 @@ On the unseen serif face the eye read \nEyeSerifAloneImages\% of the face's char
 A person also gets used to a typeface within a page: a form met many times is one sign, and every occurrence is evidence about which. For a form with candidate sign $c$ seen in contexts $x_1,\dots,x_n$, Bayes' rule gives $P(c\mid\text{shape},x_{1..n})\propto P(\text{shape}\mid c)\,P(c)\prod_i P(c\mid x_i)/P(c)$: each occurrence contributes the ratio of the sign's probability in that context to its base rate, and the base rate enters once. Adding up the probabilities themselves, our first attempt, counts the base rate at every occurrence and lowered the two best faces from 98\% to 94\%. With the ratio, three rounds of re-reading raised the median of the \nFreshFaces{} faces from \nPoolMedianBefore\% to \nPoolMedian\% of tokens, improved \nPoolBetter{} of them, the best to \nPoolBest\%, and brought \nPoolWithin{} within 0.20 bits. It made \nPoolWorse{} worse, among them the three display faces that were hardly read to begin with, which collapsed: when most contexts of a form are misread, their sum is wrong and every occurrence follows it (Methods).\ifdefined\nRateMedian{} The fault was in the base rate. The count memory gives a rare sign more probability at unseen contexts than its frequency in the text, so a ratio to that frequency rewards the rare sign wherever a form occurs; the theorem needs the marginal of the same distribution whose conditionals are used. Taking the base rate as the reader's own average probability for the sign over the page, measured in the same pass, a sign's log-ratios over a page sum to at most zero (Methods). With that rule three rounds raised the median of the \nFreshFaces{} faces from \nRateMedianBefore\% to \nRateMedian\% of tokens and \nRateBetter{} of \nRateFaces{} faces were read better; \nRateWorse{} were read worse by more than a point, and the display face that had collapsed from \nRateDelaBefore\% rose to \nRateDela\%.\ifdefined\nHandSettled{} A person's hand is consistent in the same way. On \nHandPages{} pages each written in one sample of the handwriting set, read from stored means of other samples, the share of handwritten tokens read rose from \nHandFirst\% to \nHandSettled\% at the median, every page gaining at least \nHandGainMin{} points, and all \nHandWithin{} came within 0.50 bits of the canonical text (median \nHandAboveSettled), the bar that the trained network and mixed samples had missed.\fi\fi
 \fi
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/eye.png}
+\caption{\textbf{An eye with nothing to train.} Two characters in eight forms: print (the one form the model knows), bold, serif, regular script, rounded, condensed, brush, and a person's handwriting. Top, as written. Middle, in cumulative-ink coordinates, where narrow and small forms fill the frame like the rest. Bottom, stroke directions (hue). Numbers give each form's similarity to the print form in raw pixels and in the eye's description.}
+\label{fig:eye}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\textbf{a}\hfill\mbox{}\\[-4pt]
+\includegraphics[width=0.88\linewidth]{figures/handpage.png}\\[4pt]
+\textbf{b}\hfill\mbox{}\\[-4pt]
+\includegraphics[width=0.88\linewidth]{figures/reads.png}
+\caption{\textbf{What the model reads.} \textbf{a}, A page of held-out text in which \nHandPageCells{} of \nHandPageChars{} characters are real handwritten test samples by different people, and beneath each line what the working tool reads from one stored mean per sign, with context: \nHandPageRight\% right (\nHandPagePrint\% knowing only print). Blue, right; orange, wrong, with the true character in grey. \textbf{b}, Fourteen test images each of real handwriting, oracle-bone script and seal script, drawn by a fixed seed and not chosen by outcome, with the character the eye names by itself, without context. Several seal misses are the traditional and simplified codes of one character, which share one seal form.}
+\label{fig:reads}
+\end{figure*}
+\fi
+
 \ifdefined\nDecUpright
 \head{The page decides}
 Nothing in the eye or the memories was made for Chinese. Built from \nEnChars{} million characters of English\cite{wikitext} with every setting as it was, the count system reached \nEnCounts{} bits per character and \nEnBits{} with the copy memory (a gain of \nEnCopyGain; the page image, whose anchors are single signs, gave \nEnPageGain), and the eye, with the rule above, read the median of \nEnFaces{} upright Latin faces at \nEnUpright\% of its characters against a registered 98\%. The misses were instructive. In most faces every \texttt{g} was misread: the reader's one example of the letter has two storeys, most faces draw one, and the right sign was not among the eye's sixteen candidates, so context could not choose it. Italic faces, whose \texttt{a} has one storey, were read at \nEnItalicLow--\nEnItalicHigh\%. And the rule made errors of its own: on a page about the poet Du Fu it turned every \texttt{F} into \texttt{P}, because it weighs only what stands before a sign and counted the same weak preference at each of a hundred repetitions of the name. Removing the slant measured from the page's ink helped each italic face but not enough (median \nSlantItalicBefore\% to \nSlantItalicAfter\%), and our way of doing it moved punctuation and harmed Chinese (\nSlantChineseBefore\% to \nSlantChineseAfter\%); that test failed.
@@ -161,24 +179,6 @@ The same rule reads handwriting it has been shown no example of. Knowing only pr
 \label{fig:forms}
 \end{figure}
 \fi
-\fi
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.72\linewidth]{figures/eye.png}
-\caption{\textbf{An eye with nothing to train.} Two characters in eight forms: print (the one form the model knows), bold, serif, regular script, rounded, condensed, brush, and a person's handwriting. Top, as written. Middle, in cumulative-ink coordinates, where narrow and small forms fill the frame like the rest. Bottom, stroke directions (hue). Numbers give each form's similarity to the print form in raw pixels and in the eye's description.}
-\label{fig:eye}
-\end{figure*}
-
-\begin{figure*}[t]
-\centering
-\textbf{a}\hfill\mbox{}\\[-4pt]
-\includegraphics[width=0.88\linewidth]{figures/handpage.png}\\[4pt]
-\textbf{b}\hfill\mbox{}\\[-4pt]
-\includegraphics[width=0.88\linewidth]{figures/reads.png}
-\caption{\textbf{What the model reads.} \textbf{a}, A page of held-out text in which \nHandPageCells{} of \nHandPageChars{} characters are real handwritten test samples by different people, and beneath each line what the working tool reads from one stored mean per sign, with context: \nHandPageRight\% right (\nHandPagePrint\% knowing only print). Blue, right; orange, wrong, with the true character in grey. \textbf{b}, Fourteen test images each of real handwriting, oracle-bone script and seal script, drawn by a fixed seed and not chosen by outcome, with the character the eye names by itself, without context. Several seal misses are the traditional and simplified codes of one character, which share one seal form.}
-\label{fig:reads}
-\end{figure*}
 \fi
 
 \ifdefined\nValenceAUC
