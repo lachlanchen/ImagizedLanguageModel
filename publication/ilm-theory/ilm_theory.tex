@@ -40,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-An imagized language model reads printed language as pixels and writes its answer as pixels. We ask what such a reader must preserve about a page to predict meaning, and what training signal makes it use that information when it writes. Every finite claim below is proved in Lean~4 (v4.12.0, Mathlib v4.12.0): 148 theorems and lemmas, no \texttt{sorry}, no custom axiom. Five results organise the theory. (i)~Clean print carries exactly the information of its transcription, so a visual reader on clean print can be more efficient only through computation or inductive bias, never through information. (ii)~The deployed English reader is not sufficient. Its four-bin descriptor maps \emph{sacred} and \emph{scared} to byte-identical inputs; we prove this for every run length from 6 to 23 and find 65 such pairs in the training vocabulary. (iii)~A learned page correction to a local predictor gains at most local misfit plus page information. At the optimum, the page-aware minus page-blind gain is exactly $I(Y;D\given L)$, which gives an operational test of page use. (iv)~A bonus for page presence alone is worth at most a binary relative entropy, about 0.01--0.12 nats per word on the held books, and an additive mixture can never sharpen beyond its best component. (v)~Exposure bias cannot change exact-prefix scores when the motor writes exactly what the page shows; the current evaluator violates this in one place. Against measurements on 64 held books, the theory locates the failure: the visual writer beats three-word counts on words already on the page (935 vs.\ 640) and loses on absent words (210 vs.\ 668). The cause is estimation of the local language distribution, not loss in the pixels and not feedback. The property the next model must acquire is page-conditional evidence that moves probability among \emph{absent} words. We then ran the decisive experiment on CPU in three registered versions on 64 fresh books (89,088 targets). A multiplicative tilt alone beat counts overall (21.7\% vs.\ 19.5\%) but failed its absent-word endpoint, because a tilt cannot lift rare page words whose base mass is near zero. Putting a learned page pointer into the base measure gave a page-use gain of $+0.275$ nats per target and a small positive absent-word gain of $+0.027$ nats, and lifted LAMBADA from 2 to 70 of 5,153. An exact-pixel induction cache, which provably commutes with renaming, produced the first referent rebindings (8 of 216, below the registered 10\% bar) and 401 LAMBADA words. Two registered efficiency comparisons followed at this quality. Replacing the pixel lexicon by an embedding table makes the model $31.9\times$ larger (lexicon $173\times$) and worse. A standard transformer given $16\times$ the CPU fitting time still falls short (17.1\% vs.\ 22.3\%), so the compute ratio exceeds $16\times$; it is paid for with 2.15\,GB of stored counts. Absent-word top-1 still trails counts, and Balanced COPA stays at chance: no meaning is shown. Three further tests on Chinese characters and Sumerian cuneiform complete the picture. The radical system is visible in raw glyph pixels (77\% nearest-neighbour radical accuracy against a 5\% base rate, and 66\% after training on text), so a pixel lexicon starts from structure a table lacks. Its gain over a table is 20 bits on characters never seen in training but fades with data, as a machine-checked bound on shape information predicts. A count memory with a page cache and exact-match induction, fitted with no gradient step in 77 CPU-seconds, reaches 5.86 bits per Chinese character, where a transformer trained for one pass reaches 7.67.
+An imagized language model reads printed language as pixels and writes its answer as pixels. We ask what such a reader must preserve about a page to predict meaning, and what training signal makes it use that information when it writes. Every finite claim below is proved in Lean~4 (v4.12.0, Mathlib v4.12.0): 171 theorems and lemmas, no \texttt{sorry}, no custom axiom. Five results organise the theory. (i)~Clean print carries exactly the information of its transcription, so a visual reader on clean print can be more efficient only through computation or inductive bias, never through information. (ii)~The deployed English reader is not sufficient. Its four-bin descriptor maps \emph{sacred} and \emph{scared} to byte-identical inputs; we prove this for every run length from 6 to 23 and find 65 such pairs in the training vocabulary. (iii)~A learned page correction to a local predictor gains at most local misfit plus page information. At the optimum, the page-aware minus page-blind gain is exactly $I(Y;D\given L)$, which gives an operational test of page use. (iv)~A bonus for page presence alone is worth at most a binary relative entropy, about 0.01--0.12 nats per word on the held books, and an additive mixture can never sharpen beyond its best component. (v)~Exposure bias cannot change exact-prefix scores when the motor writes exactly what the page shows; the current evaluator violates this in one place. Against measurements on 64 held books, the theory locates the failure: the visual writer beats three-word counts on words already on the page (935 vs.\ 640) and loses on absent words (210 vs.\ 668). The cause is estimation of the local language distribution, not loss in the pixels and not feedback. The property the next model must acquire is page-conditional evidence that moves probability among \emph{absent} words. We then ran the decisive experiment on CPU in three registered versions on 64 fresh books (89,088 targets). A multiplicative tilt alone beat counts overall (21.7\% vs.\ 19.5\%) but failed its absent-word endpoint, because a tilt cannot lift rare page words whose base mass is near zero. Putting a learned page pointer into the base measure gave a page-use gain of $+0.275$ nats per target and a small positive absent-word gain of $+0.027$ nats, and lifted LAMBADA from 2 to 70 of 5,153. An exact-pixel induction cache, which provably commutes with renaming, produced the first referent rebindings (8 of 216, below the registered 10\% bar) and 401 LAMBADA words. Two registered efficiency comparisons followed at this quality. Replacing the pixel lexicon by an embedding table makes the model $31.9\times$ larger (lexicon $173\times$) and worse. A standard transformer given $16\times$ the CPU fitting time still falls short (17.1\% vs.\ 22.3\%), so the compute ratio exceeds $16\times$; it is paid for with 2.15\,GB of stored counts. Absent-word top-1 still trails counts, and Balanced COPA stays at chance: no meaning is shown. Three further tests on Chinese characters and Sumerian cuneiform complete the picture. The radical system is visible in raw glyph pixels (77\% nearest-neighbour radical accuracy against a 5\% base rate, and 66\% after training on text), so a pixel lexicon starts from structure a table lacks. Its gain over a table is 20 bits on characters never seen in training but fades with data, as a machine-checked bound on shape information predicts. A count memory with a page cache and exact-match induction, fitted with no gradient step in 77 CPU-seconds, reaches 5.86 bits per Chinese character, where a transformer trained for one pass reaches 7.67.
 \end{abstract}
 
 \tableofcontents
@@ -537,6 +537,88 @@ Predictors that are linear in $K$ part values span at most $K$ dimensions, whate
 \end{theorem}
 
 \emph{Test (E20).} Predicted leave-one-out from the other characters that share its phonetic part, a character's Mandarin syllable is given 4.87 bits by that part (4.76--4.98; 13{,}407 characters), 60\% of its uncertainty. The registered prediction that the hint is sharper for older stages of the language failed: the part gives more bits of the Old Chinese rime than of the Mandarin one (4.0 against 2.9) but removes a smaller share (53\% against 64\%).
+
+%======================================================================
+\section{Deciphering a page, meaning as an image, and copying at scale}\label{sec:forms}
+%======================================================================
+
+Nine further registered tests (E23--E32) and three groups of theorems. Failed outcomes are kept as registered.
+
+\subsection{An old page is a cipher}
+Reading each position by itself wastes what a page offers: the same sign occurs many times. Two ways of making its occurrences agree were tested.
+
+\emph{Tests (E24, E27).} Pooling a sign's contexts by hard votes and re-reading made matters worse: the seal page fell from 22.1\% to 2.2\% of characters read and the clerical page from 20.0\% to 2.5\%. With most of the earlier text wrong, the pooled evidence of a frequent sign is large and misleading, the unstable side of \cref{thm:feedback}. The soft version works. In a hidden Markov model whose transitions are the frozen count memory and whose emissions are re-estimated by expectation--maximization from a shape prior, the reader gets 43.7\% of the seal page and 48.4\% of the clerical page, 21.6 and 28.5 points above reading each position alone and close to the 49.1\% and 52.8\% that its candidate lists allow. The pages are still scored 2.40 and 1.99 bits worse than their modern forms; the registered bar of one bit failed.
+
+\subsection{Meaning as an image}
+\begin{definition}[Superposed field]
+For keys $k_i$ in an inner-product space and values $v_i\in\mathbb{R}$, the field is $M=\sum_i v_i k_i$; an item is read back by the inner product $\langle k_i,M\rangle$.
+\end{definition}
+\begin{theorem}[A field merges, forgets order, and reads back with bounded crosstalk]\label{thm:field}
+The field of two memories is the sum of their fields, and the field does not depend on the order in which items arrived. If $\langle k_i,k_i\rangle=1$ and $|\langle k_i,k_j\rangle|\le\varepsilon$ for $j\neq i$, then $|\langle k_i,M\rangle-v_i|\le\varepsilon\sum_{j\ne i}|v_j|$; with orthogonal keys the readout is exact. \checked{superpose\_merge, superpose\_order\_free, readout\_crosstalk, readout\_exact}
+\end{theorem}
+\begin{theorem}[Retrieval by softmax concentrates]\label{thm:softmax}
+If the best of $N$ stored items is more similar than every other by at least $\Delta$, softmax retrieval at sharpness $\beta\ge0$ gives it weight at least $1/(1+(N-1)e^{-\beta\Delta})$. \checked{softmax\_margin, softmax\_weight\_lower}
+\end{theorem}
+
+A character's \emph{meaning image} is built without any fitting: its positive pointwise mutual information with the 1{,}024 most frequent characters within two positions, laid out as a $32\times32$ field (4{,}742 characters have one).
+
+\emph{Tests (E25, E26, E28, E32).} The fields of characters of one kind are alike: within rows such as rivers, metals or the four directions the mean cosine is 0.23--0.54 against 0.16 across rows. By the measure that was registered, the fields do not agree with the meaning part of the written shape ($-0.76$ bits against a prior), although a character's nearest fields name its meaning part for 14.0\% of characters against 4.3\% for the commonest part and 1.9\% with the fields shuffled. Feeling is a direction in the same space: the difference of the mean fields of ten good and ten bad seed characters separates 39 further characters with an area under the curve of 0.99 (0.96--1.00; 0.53 with the fields shuffled). As predictors of the next character the fields add little: classes of similar field lower the loss by 0.006 bits at $2^{23}$ characters and by 0.027 at $2^{18}$, and reading contexts through the classes by 0.006. Radical classes give 0.003 (E23). A field of near neighbours repeats what a four-character memory already holds.
+
+\subsection{Copying from the whole text}
+\begin{theorem}[A lower floor wins]\label{thm:floor}
+Let two learners follow $L_i(n)=h_i+A_i n^{-\gamma_i}$ with $h_2<h_1$. For every quality $Q$ with $h_2<Q<h_1$, the first learner stays above $Q$ at every $n$, whatever its exponent, and the second reaches $Q$ at a finite $n$. \checked{lower\_floor\_wins}
+\end{theorem}
+
+The page cache copies what followed an earlier occurrence of the last few characters on the page. The same can be done against the whole training text: propose what followed the longest exact match of the recent text anywhere in it.
+
+\emph{Tests (E29, E31).} With hash tables for six match lengths the gain over the count system was 0.004, 0.017, 0.030, 0.040, 0.064 and 0.099 bits at $2^{18},\dots,2^{23}$ characters: the only change so far whose value grows with data. The registered rule that the fitted exponent would rise failed as written (0.204 against 0.232); the fitted floor fell from 4.24 to 3.73 bits, which is the case of \cref{thm:floor}. A suffix array of the text then searched every length from 4 to 24 at once, with the prediction registered that the gain would keep growing to $2^{26}$ characters and reach at least 0.15 bits there:
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Training characters & $2^{23}$ & $2^{24}$ & $2^{25}$ & $2^{26}$ \\
+\midrule
+Count system (E14), bits & 5.860 & 5.597 & 5.384 & 5.270 \\
+With the copy memory, bits & 5.761 & 5.455 & 5.211 & 5.067 \\
+Gain & 0.099 & 0.143 & 0.173 & 0.203 \\
+Targets with a match of 4 or more & 36\% & 42\% & 48\% & 54\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both predictions held. After a match of 24 characters the next character costs 0.4 bits in place of 3.0, and nothing is lost where there is no match. The whole system at $2^{26}$ characters takes 290 CPU-seconds and no gradient step. Read along the count system's own curve, the copy memory is worth 1.3 and 1.6 times the text at $2^{23}$ and $2^{24}$ characters and, by extrapolation with the last measured gain per doubling, about three times at $2^{25}$ and $2^{26}$: a multiplier that grows, as in \cref{thm:growmult}.
+
+\begin{design}
+The working reader keeps its training text. A committed model of 45\,MB (pruned counts and $2^{24}$ characters of text) scores 5.53 bits per character, below the 292\,MB unpruned count system on half the text (5.86). When it writes, it is forbidden to take more than 12 characters in a row from that text.
+\end{design}
+
+%======================================================================
+\section{One reading for every form}\label{sec:fontfree}
+%======================================================================
+
+A sign can be printed, brushed, or cut in stone. Understanding should not change with the form.
+
+\begin{definition}
+Let $\mathrm{render}(f,s)$ be the form of sign $s$ in face $f$. A function $u$ of forms is \emph{font-independent} if $u(\mathrm{render}(f,s))=u(\mathrm{render}(f',s))$ for all $f,f',s$. A \emph{canonical layer} is a map $c$ from forms to signs with $c(\mathrm{render}(f,s))=s$. The script is \emph{legible} if no form is shared by two signs: $\mathrm{render}(f,s)=\mathrm{render}(f',s')$ implies $s=s'$.
+\end{definition}
+\begin{theorem}[Font-independent means: a function of the sign]\label{thm:factors}
+A function of forms is font-independent if and only if it equals some function of the sign on every rendered form. Whatever is computed behind a canonical layer is font-independent. \checked{font\_independent\_iff\_factors, through\_layer\_font\_independent}
+\end{theorem}
+\begin{theorem}[When an exact layer exists]\label{thm:legible}
+A canonical layer exists if and only if the script is legible. \checked{canonical\_layer\_iff\_legible}
+\end{theorem}
+\begin{theorem}[What the layer buys]\label{thm:pool}
+Behind a canonical layer, a page whose signs are each written in their own face is read as its signs, so every statistic of a corpus is the same in every mixture of faces. Without the layer, a sign seen $n_f$ times in face $f$ among $k$ faces has some face with $n_f\le\frac1k\sum_f n_f$: the evidence is split. \checked{page\_read\_exactly, statistic\_font\_free, some\_face\_starved}
+\end{theorem}
+\begin{theorem}[A soft layer costs at most its own surprise]\label{thm:softlayer}
+Let the layer give sign $t$ the weight $q_i(t)$ at position $i$ and let the reader then predict the target with probability $p_i(t)$. With true signs $s_i$ and position weights $w_i\ge0$,
+\[\sum_i w_i\Bigl(-\log\sum_t q_i(t)\,p_i(t)\Bigr)\;\le\;\sum_i w_i\bigl(-\log p_i(s_i)\bigr)+\sum_i w_i\bigl(-\log q_i(s_i)\bigr).\]
+The bits lost to an unfamiliar form are at most the layer's cross-entropy on the true signs. \checked{soft\_layer\_cost}
+\end{theorem}
+\begin{theorem}[A face never seen]\label{thm:margin}
+Let prototypes $\mu_s$ be at least $2r$ apart. A form whose embedding is within $r$ of its own prototype is strictly nearer to it than to any other. If the embedding moves by at most $L$ times the change in the form, a known form sits within $r_0$ of its prototype, and a new form of the same sign differs from it by less than $(r-r_0)/L$, the new form is read as the same sign. For prototypes of one length, nearest in distance is highest in inner product. \checked{nearest\_prototype\_exact, nearby\_face\_read\_exactly, nearest\_is\_most\_similar}
+\end{theorem}
+\begin{design}
+Font-independent understanding has one architecture: a layer that maps forms to canonical signs, with everything above it unaware of the form (\cref{thm:factors}). Where forms collide, as they do within a large inventory and across old scripts, the layer must return weighted candidates and leave the choice to context (\cref{thm:legible,thm:softlayer}).
+\end{design}
 
 %======================================================================
 \section{Insights from other fields that change a design}
