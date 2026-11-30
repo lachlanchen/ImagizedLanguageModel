@@ -329,7 +329,48 @@ class Reader:
             self._eye = (eye, eye.look(self.cells()))
         return self._eye
 
-    def read_page(self, path, cols=None, layer="eye", beta=4.0, context=True):
+    def _with_examples(self, known, memory):
+        """The printed prototypes followed by the stored examples, and the sign of each."""
+        import torch
+
+        z = np.load(Path(memory) / "memory.npz")
+        idx = np.array([self.index.get(chr(int(c)), -1) for c in z["codepoint"]])
+        keep = idx >= 0
+        extra = torch.from_numpy(np.concatenate([z["shape"][keep], z["pose"][keep]], 1).astype(np.float32))
+        return torch.cat([known, extra]), np.concatenate([np.arange(len(self.vocab)), idx[keep]])
+
+    def _log_base_rate(self):
+        """log P(character) with the same floor the predictions have, so that the
+        ratio p(c | context) / P(c) never rewards a character for being unknown."""
+        n = len(self.vocab)
+        if self.text is not None:
+            counts = np.bincount(self.text, minlength=n).astype(np.float64)
+            return np.log((counts + 1) / (counts.sum() + n))
+        uni = np.maximum(self.mem.unigram[2 : 2 + n].astype(np.float64), 0)
+        return np.log((1 - self.base.eps) * uni / uni.sum() + self.base.eps / n)
+
+    def _settle(self, seen, x, cand, sim, ids, weight, rounds):
+        """Page consistency: identical cells are one form; each form takes the
+        candidate with the most evidence over all its occurrences (shape and base
+        rate once, and at every occurrence log p(candidate | context) - log P(candidate))."""
+        _, form = np.unique(seen.reshape(len(seen), -1), axis=0, return_inverse=True)
+        form = form.reshape(-1)
+        inked = x.max(1) >= 32
+        log_prior = self._log_base_rate()
+        first = {}
+        for t in np.flatnonzero(inked):
+            first.setdefault(int(form[t]), int(t))
+        ids = list(ids)
+        for _ in range(rounds):
+            acc = {f: np.zeros(cand.shape[1]) for f in first}
+            for t in np.flatnonzero(inked):
+                c = cand[first[int(form[t])]]
+                acc[int(form[t])] += np.log(np.maximum(self.next_distribution(ids[:t])[c], 1e-30)) - log_prior[c]
+            choice = {f: int(cand[t0, int((weight * sim[t0] + log_prior[cand[t0]] + acc[f]).argmax())]) for f, t0 in first.items()}
+            ids = [choice[int(form[t])] if inked[t] else ids[t] for t in range(len(ids))]
+        return ids
+
+    def read_page(self, path, cols=None, layer="eye", beta=4.0, context=True, rounds=2, memory=None):
         """Read a page image cell by cell, in any typeface. Empty cells are spaces.
 
         layer="eye" (the default): each cell is described by the reading eye
@@ -340,7 +381,13 @@ class Reader:
         beta * similarity / tau + log p(character | what it has read so far).
         layer=None: each cell is read as the printed character whose pixels are
         nearest. layer=a `FormLayer` or a path to one: a trained layer proposes
-        the candidates (experiments E30, E33)."""
+        the candidates (experiments E30, E33).
+        rounds: after the first reading the reader gets used to the page (E42):
+        cells that are the same form are one sign, chosen by adding up, over all
+        the form's occurrences, how much more probable each candidate is in that
+        context than in general; the page is then read again. 0 turns it off.
+        memory: a directory of stored examples for the eye (`scripts/build_eye_memory.py`):
+        mean descriptions of signs in handwriting and old scripts, so that those are read too."""
         from PIL import Image
 
         ink = 255 - np.asarray(Image.open(path).convert("L"), np.float32)
@@ -354,7 +401,10 @@ class Reader:
                 from ilm.eye import nearest
 
                 eye, known = self.eye()
-                cand, sim = nearest(eye.look(seen), known, match=eye.match)
+                labels = None
+                if memory is not None:
+                    known, labels = self._with_examples(known, memory)
+                cand, sim = nearest(eye.look(seen), known, labels=labels, match=eye.match)
             else:
                 if not isinstance(layer, FormLayer):
                     layer = FormLayer(layer, self.cells())
@@ -370,6 +420,9 @@ class Reader:
                     score = score + np.log(np.maximum(self.next_distribution(ids)[cand[t]], 1e-30))
                 ids.append(int(cand[t, int(score.argmax())]))
                 out.append(self.vocab[ids[-1]])
+            if context and rounds:
+                ids = self._settle(seen, x, cand, sim, ids, beta / TAU, rounds)
+                out = [" " if x[t].max() < 32 else self.vocab[i] for t, i in enumerate(ids)]
             return "".join(out).rstrip()
         g = self.cells().reshape(len(self.vocab), -1).astype(np.float32)
         gn = g / np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6)
@@ -410,6 +463,7 @@ def main():
             if name == "read":
                 p.add_argument("--layer", default="eye", help='"eye" (default; nothing trained), "pixels" (nearest printed character), or a directory with a trained layer')
                 p.add_argument("--beta", type=float, default=4.0, help="weight of shape against context")
+                p.add_argument("--memory", help="stored examples for the eye (a directory with memory.npz): handwriting and old scripts")
             p.add_argument("--prompt" if name == "write" else "--image", required=True)
     a = ap.parse_args()
     if a.cmd == "build":
@@ -433,7 +487,7 @@ def main():
     if a.cmd == "score":
         print(json.dumps(r.score(Path(a.text).read_text(encoding="utf-8"))))
         return
-    prompt = a.prompt if a.cmd == "write" else r.read_page(a.image, layer=None if a.layer == "pixels" else a.layer, beta=a.beta)
+    prompt = a.prompt if a.cmd == "write" else r.read_page(a.image, layer=None if a.layer == "pixels" else a.layer, beta=a.beta, memory=a.memory)
     out = r.write(prompt, a.chars, a.temperature, a.top_p, a.seed, max_copy=a.max_copy)
     if a.cmd == "read":
         print("read:   ", prompt)
