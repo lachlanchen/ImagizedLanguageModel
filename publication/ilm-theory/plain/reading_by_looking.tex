@@ -46,9 +46,9 @@ The model's eye is such a description. It has three steps, and no part of it is 
 
 Each character is known to the model in \emph{one} form only, plain print. To read a cell it describes the cell with the eye and looks for the known character whose description is closest.
 
-\ifdefined\nEyeSerifAloneTokens
+\ifdefined\nEyeSerifAloneImages
 \begin{key}
-\textbf{How well the eye reads typefaces it was never shown.} On a page of 262,144 characters set in a serif typeface, comparing raw pixels reads \nEyeSerifRawTokens\% of the characters. The eye reads \nEyeSerifAloneTokens\%. Reading with context as well (next section) reads \nEyeSerifContextTokens\%.\ifdefined\nNetSerifContextTokens{} A neural network trained on seven typefaces for an hour of processor time reads \nNetSerifAloneTokens\% alone and \nNetSerifContextTokens\% with context. The eye was trained on nothing.\fi
+\textbf{How well the eye reads typefaces it was never shown.} Take a serif typeface the model has never met, with 21,749 different characters. Comparing raw pixels names \nEyeSerifRawImages\% of them correctly. The eye names \nEyeSerifAloneImages\%, having been trained on nothing. On a real page, where common punctuation and digits come in look-alike variants, the eye alone reads \nEyeSerifAloneTokens\% of the characters, and with context (next section) \nEyeSerifContextTokens\%.\ifdefined\nNetSerifContextTokens{} For comparison, a neural network trained on seven typefaces for about an hour of processor time reads \nNetSerifContextTokens\% with context.\fi\ifdefined\nFreshFaces{} We then tried \nFreshFaces{} more typefaces that had never been used for anything: with context the eye read \nFreshContext\% of the characters on the typical one, against \nFreshRaw\% for raw pixels. It reads plain print best. Very heavy or playful display faces and running handwriting are still hard for it, as they are for a person seeing them for the first time.\fi
 \end{key}
 \fi
 
@@ -57,7 +57,21 @@ Some shapes cannot be told apart by looking. The letter \texttt{o} and the Greek
 
 People do not notice the problem, because they read for sense. So does the model. For every cell the eye offers its sixteen best guesses, and the model picks the guess that fits both the shape and what it has read so far.
 
-\head{4. Understanding what was read: four memories, none of them trained}
+\ifdefined\nEyeHandExamplesImages
+\head{4. Learning a hand, or a script three thousand years old, from examples}
+Someone who reads print cannot read a doctor's handwriting at once, and nobody can read oracle-bone script without having learned it. These are not new typefaces; they are new shapes, and they have to be learned. The question is how much effort the learning takes.
+
+The model learns them the way one keeps a notebook: for each character it stores the \emph{average} of what the eye saw in the examples it was shown. One stored average per character. There is no training run.
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Real handwriting} (\,250,712 handwritten characters by many people; tested on samples kept aside). Knowing only print, the eye names \nEyeHandAloneImages\% of handwritten characters. After storing one average per character it names \nEyeHandExamplesImages\%, and reads \nEyeHandExamplesContextTokens\% of a handwritten page with context.\ifdefined\nNetHandAloneImages{} A neural network trained on the same examples names \nNetHandAloneImages\% and reads \nNetHandContextTokens\% of the page with context.\fi
+\ifdefined\nEyeOracleExamplesImages
+\item \textbf{Oracle-bone script}, the oldest Chinese writing, scratched on bone and shell about 3,200 years ago. From one stored average per character the eye names \nEyeOracleExamplesImages\% of characters on inscriptions it has not seen\ifdefined\nNetOracleAloneImages; the trained network names \nNetOracleAloneImages\%\fi.
+\fi
+\end{itemize}
+\fi
+
+\head{5. Understanding what was read: four memories, none of them trained}
 To understand text is, to a first approximation, to know what is likely to come next. The model answers four plain questions about the next character.
 
 \begin{enumerate}[leftmargin=1.4em]
@@ -74,7 +88,7 @@ All four are made by \emph{counting}. Nothing is adjusted by trial and error, wh
 \end{center}
 {\small\textbf{Figure 2. The page as one picture.} Left: three short passages the model had never seen. Middle: the picture of each page; every dot is one common character that the passage uses. Right: the ten characters the picture most strongly ``calls for'' that the passage has \emph{not} used yet. After a passage about the legendary kings Yao and Shun, the first character called for is \zh{79B9}, Yu, the king who came after them. After a passage about forests come \emph{shrub}, \emph{wet} and \emph{warm}. After a list of actors born in 1986 come \emph{male}, \emph{actor}, \emph{idol}, and two sports.}
 
-\head{5. How well does it work?}
+\head{6. How well does it work?}
 We score a model by a guessing game. Before each character of a text it has never seen, the model spreads its bets over all \nChoicesNone{} characters it knows. The score says how unsure it was: ``as unsure as if it had to choose among $N$ equally likely characters''. Smaller is better. A model that knew nothing would be at $N=\nChoicesNone$.
 
 \begin{center}
@@ -103,7 +117,7 @@ We score a model by a guessing game. Before each character of a text it has neve
 \textbf{A caution we owe the reader.} The neural network here is small, and it is still improving as it trains. A large modern language model, trained for months on thousands of graphics processors, is far better than anything in this paper. What the comparison shows is that the first, large part of learning a language can be done by counting, hundreds to thousands of times more cheaply, and that a model can do so while reading pictures.
 \end{key}
 
-\head{6. Meaning as a picture}
+\head{7. Meaning as a picture}
 The model also keeps a small picture for the \emph{meaning} of each character: a record of which common characters tend to stand near it. Nobody tells it what anything means.
 
 \begin{center}
@@ -118,7 +132,7 @@ Three things we found, and how sure we are:
 \item \textbf{Where it fails is informative.} The words whose meaning is \emph{not} the sum of their characters are names borrowed from other languages by sound, such as \emph{Jerusalem}. That is exactly where it should fail.
 \end{itemize}
 
-\head{7. Old writing}
+\head{8. Old writing}
 We assembled a collection of Chinese characters as they were written at seven stages over three thousand years, from oracle bones to modern print: \nDataImages{} images of real inscriptions.
 
 \begin{center}
@@ -132,8 +146,8 @@ An old script is not a different typeface. It is a different set of shapes, and 
 \item Using sense as well as shape, and treating an old page as a code to be cracked, the model read \ifdefined\nDecipherSeal\nDecipherSeal\%\else nearly half\fi{} of a page in 2,200-year-old seal script. That is far from fluent.
 \end{itemize}
 
-\head{8. What is proved, in plain words}
-The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 182 such results. Among them:
+\head{9. What is proved, in plain words}
+The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 185 such results. Among them:
 \begin{itemize}[leftmargin=1.4em]
 \item Measuring position in ink ignores every stretching of the page. Stroke direction ignores how heavy the ink is.
 \item An eye with these properties needs \emph{one} example of each character. A reader that only memorises pictures needs one example for every character in every variation: the saving is the number of variations.
@@ -143,17 +157,17 @@ The mathematical claims are checked line by line by a computer program (the proo
 \item How much more text a better score costs follows a simple law, and an advantage that lasts has to come from that law's exponent, not from a head start.
 \end{itemize}
 
-\head{9. What did not work}
+\head{10. What did not work}
 Every experiment was written down, with its pass mark, before it was run, and failures were kept. Some of them:
 \begin{itemize}[leftmargin=1.4em]
 \item Reading characters as pictures did not beat a plain list of numbers on average. Pictures help on rare and never-seen characters, by a wide margin, and cost a little on common ones.
 \item A neural network added on top of the counting model improved it by one thousandth of a point, for 87 times the computation.
-\item A network trained on seven typefaces did not learn to read cursive faces it had not seen. That failure is why the eye in section 2 exists.
+\item A network trained on seven typefaces did not learn to read cursive faces it had not seen, and trained further on handwriting and old scripts it read them poorly. That failure is why the eye in section 2 exists. The eye, in turn, does not read running handwriting from print alone, and our prediction that it would read half of ordinary handwriting without any example was wrong: it read about one character in seven.
 \item Several of our own predictions about meaning pictures were too optimistic, as noted above.
 \end{itemize}
 
-\head{10. What this is not}
-It is not a chatbot. It predicts and reads; it does not plan what to say, and text it writes freely has sensible phrases and no thread. It was built and tested on one processor, on Chinese Wikipedia and a collection of historical inscriptions. It does not yet find the characters on a photograph of a page; it is shown them cell by cell. These are the next things to do.
+\head{11. What this is not}
+It is not a chatbot. It predicts and reads; it does not plan what to say, and text it writes freely has sensible phrases and no thread. It was built and tested on one processor, on Chinese Wikipedia and a collection of historical inscriptions. It does not yet find the characters on a photograph of a page; it is shown them cell by cell, at one size. These are the next things to do.
 
 \vfill
 {\small\color{gray} All numbers come from result files frozen before this text was written and are regenerated from them when the paper is built. Version of \today.}

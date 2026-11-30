@@ -466,6 +466,8 @@ def main():
                 v = R["readers"][reader]
                 num(f"Net{tag}{rt}Tokens", 100 * v["tokens_recognised"], "{:.1f}")
                 num(f"Net{tag}{rt}Above", v["minus_canonical"]["mean"], "{:.2f}")
+                if "images_recognised" in v:
+                    num(f"Net{tag}{rt}Images", 100 * v["images_recognised"], "{:.1f}")
         if "fit" in e33:
             num("NetCPU", e33["fit"]["train_cpu_seconds"] + (e30["fit"]["train_cpu_seconds"] if e30 else 0), "{:,.0f}")
     with open(HERE / "numbers.tex", "w") as f:
