@@ -404,3 +404,15 @@ git commit -m "docs(ilm): add imagized-language-model design draft"
 git push
 ```
 
+
+## Theory, count reader and etymology dataset
+
+This line of work is separate from the GPU experiments above and from `publication/ilm-nature/manuscript.tex`.
+
+- **Article:** `publication/ilm-theory/nature/article.tex` (Nature layout). Its numbers and figures are generated from frozen result files by `make_figures.py` in the same folder; rerun it after any result lands, then `pdflatex article.tex` twice.
+- **Long theory paper:** `publication/ilm-theory/ilm_theory.tex`.
+- **Proofs:** `formal/ilm_theory` (Lean 4.12, Mathlib). `lake build`, then `lake env lean Audit.lean > references/evidence/ilm_theory_axioms.txt`; every theorem must stay free of `sorryAx`.
+- **Dataset:** `datasets/ilm_etym` (card in its README), rebuilt by `scripts/etym/`. Each source keeps its own file and licence. Text parsed from copyrighted books stays in `data/etym/private` and the owner's Drive, never in the repository. hanziyuan.net asks not to be crawled; do not fetch it.
+- **Working model:** `python3 -m ilm.reader build|score|write|read`; committed Chinese model in `models/reader_zh`.
+- **Tests E1 to E22:** each has a protocol in `references/` committed before its code, and a result document beside it. Register a protocol before writing code for a new test, keep failed outcomes, and do not retune after seeing test numbers.
+- **Queue:** `scripts/run_queue.sh` is restart-safe; relaunch it after a machine restart. Long trainers must checkpoint, because the cloud machine restarts without notice.
