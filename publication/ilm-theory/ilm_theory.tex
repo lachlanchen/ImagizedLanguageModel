@@ -40,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-An imagized language model reads printed language as pixels and writes its answer as pixels. We ask what such a reader must preserve about a page to predict meaning, and what training signal makes it use that information when it writes. Every finite claim below is proved in Lean~4 (v4.12.0, Mathlib v4.12.0): 126 theorems and lemmas, no \texttt{sorry}, no custom axiom. Five results organise the theory. (i)~Clean print carries exactly the information of its transcription, so a visual reader on clean print can be more efficient only through computation or inductive bias, never through information. (ii)~The deployed English reader is not sufficient. Its four-bin descriptor maps \emph{sacred} and \emph{scared} to byte-identical inputs; we prove this for every run length from 6 to 23 and find 65 such pairs in the training vocabulary. (iii)~A learned page correction to a local predictor gains at most local misfit plus page information. At the optimum, the page-aware minus page-blind gain is exactly $I(Y;D\given L)$, which gives an operational test of page use. (iv)~A bonus for page presence alone is worth at most a binary relative entropy, about 0.01--0.12 nats per word on the held books, and an additive mixture can never sharpen beyond its best component. (v)~Exposure bias cannot change exact-prefix scores when the motor writes exactly what the page shows; the current evaluator violates this in one place. Against measurements on 64 held books, the theory locates the failure: the visual writer beats three-word counts on words already on the page (935 vs.\ 640) and loses on absent words (210 vs.\ 668). The cause is estimation of the local language distribution, not loss in the pixels and not feedback. The property the next model must acquire is page-conditional evidence that moves probability among \emph{absent} words. We then ran the decisive experiment on CPU in three registered versions on 64 fresh books (89,088 targets). A multiplicative tilt alone beat counts overall (21.7\% vs.\ 19.5\%) but failed its absent-word endpoint, because a tilt cannot lift rare page words whose base mass is near zero. Putting a learned page pointer into the base measure gave a page-use gain of $+0.275$ nats per target and a small positive absent-word gain of $+0.027$ nats, and lifted LAMBADA from 2 to 70 of 5,153. An exact-pixel induction cache, which provably commutes with renaming, produced the first referent rebindings (8 of 216, below the registered 10\% bar) and 401 LAMBADA words. Two registered efficiency comparisons followed at this quality. Replacing the pixel lexicon by an embedding table makes the model $31.9\times$ larger (lexicon $173\times$) and worse. A standard transformer given $16\times$ the CPU fitting time still falls short (17.1\% vs.\ 22.3\%), so the compute ratio exceeds $16\times$; it is paid for with 2.15\,GB of stored counts. Absent-word top-1 still trails counts, and Balanced COPA stays at chance: no meaning is shown. Three further tests on Chinese characters and Sumerian cuneiform complete the picture. The radical system is visible in raw glyph pixels (77\% nearest-neighbour radical accuracy against a 5\% base rate, and 66\% after training on text), so a pixel lexicon starts from structure a table lacks. Its gain over a table is 20 bits on characters never seen in training but fades with data, as a machine-checked bound on shape information predicts. A count memory with a page cache and exact-match induction, fitted with no gradient step in 77 CPU-seconds, reaches 5.86 bits per Chinese character, where a transformer trained for one pass reaches 7.67.
+An imagized language model reads printed language as pixels and writes its answer as pixels. We ask what such a reader must preserve about a page to predict meaning, and what training signal makes it use that information when it writes. Every finite claim below is proved in Lean~4 (v4.12.0, Mathlib v4.12.0): 148 theorems and lemmas, no \texttt{sorry}, no custom axiom. Five results organise the theory. (i)~Clean print carries exactly the information of its transcription, so a visual reader on clean print can be more efficient only through computation or inductive bias, never through information. (ii)~The deployed English reader is not sufficient. Its four-bin descriptor maps \emph{sacred} and \emph{scared} to byte-identical inputs; we prove this for every run length from 6 to 23 and find 65 such pairs in the training vocabulary. (iii)~A learned page correction to a local predictor gains at most local misfit plus page information. At the optimum, the page-aware minus page-blind gain is exactly $I(Y;D\given L)$, which gives an operational test of page use. (iv)~A bonus for page presence alone is worth at most a binary relative entropy, about 0.01--0.12 nats per word on the held books, and an additive mixture can never sharpen beyond its best component. (v)~Exposure bias cannot change exact-prefix scores when the motor writes exactly what the page shows; the current evaluator violates this in one place. Against measurements on 64 held books, the theory locates the failure: the visual writer beats three-word counts on words already on the page (935 vs.\ 640) and loses on absent words (210 vs.\ 668). The cause is estimation of the local language distribution, not loss in the pixels and not feedback. The property the next model must acquire is page-conditional evidence that moves probability among \emph{absent} words. We then ran the decisive experiment on CPU in three registered versions on 64 fresh books (89,088 targets). A multiplicative tilt alone beat counts overall (21.7\% vs.\ 19.5\%) but failed its absent-word endpoint, because a tilt cannot lift rare page words whose base mass is near zero. Putting a learned page pointer into the base measure gave a page-use gain of $+0.275$ nats per target and a small positive absent-word gain of $+0.027$ nats, and lifted LAMBADA from 2 to 70 of 5,153. An exact-pixel induction cache, which provably commutes with renaming, produced the first referent rebindings (8 of 216, below the registered 10\% bar) and 401 LAMBADA words. Two registered efficiency comparisons followed at this quality. Replacing the pixel lexicon by an embedding table makes the model $31.9\times$ larger (lexicon $173\times$) and worse. A standard transformer given $16\times$ the CPU fitting time still falls short (17.1\% vs.\ 22.3\%), so the compute ratio exceeds $16\times$; it is paid for with 2.15\,GB of stored counts. Absent-word top-1 still trails counts, and Balanced COPA stays at chance: no meaning is shown. Three further tests on Chinese characters and Sumerian cuneiform complete the picture. The radical system is visible in raw glyph pixels (77\% nearest-neighbour radical accuracy against a 5\% base rate, and 66\% after training on text), so a pixel lexicon starts from structure a table lacks. Its gain over a table is 20 bits on characters never seen in training but fades with data, as a machine-checked bound on shape information predicts. A count memory with a page cache and exact-match induction, fitted with no gradient step in 77 CPU-seconds, reaches 5.86 bits per Chinese character, where a transformer trained for one pass reaches 7.67.
 \end{abstract}
 
 \tableofcontents
@@ -476,6 +476,67 @@ The memory built from $2^{20}$ characters in 1.2 CPU-seconds is already below th
 \emph{At the count system's quality.} The reverse reading asks how much compute the transformer needs to reach 6.08 bits (counts) or 5.86 (the count system). The one-pass model trails by 1.6 bits; the ten-pass run decides. For English, a 17.8\,M-parameter transformer at 16 times PTLM's fitting time still trails it (\cref{fig:eff}).
 
 A count memory plateaus and a transformer keeps improving, so the ratio must fall as $Q$ rises, and no single number describes it. The storage runs the other way throughout: 307\,MB of counts against 8.3\,MB of transformer weights for Chinese.
+
+%======================================================================
+\section{A law for the cost of quality, and one sign across eras}\label{sec:eras}
+
+Four registered tests on the etymology dataset (\S\ref{sec:etym}, \texttt{datasets/ilm\_etym}) and four groups of theorems extend the picture. Each test's protocol was committed before its code.
+
+\subsection{The cost of quality}
+\begin{definition}[Power-law learning curve]
+$L(n)=h+A\,n^{-\gamma}$ is the loss after $n$ training symbols, with floor $h$, amplitude $A>0$ and exponent $\gamma>0$.
+\end{definition}
+\begin{theorem}[Constant multiplier]\label{thm:constmult}
+If two learners follow such curves with the same floor and exponent and amplitudes $A_1,A_2$, then for every $n>0$ the second reaches at $(A_2/A_1)^{1/\gamma}\,n$ symbols the loss the first reaches at $n$. \checked{constant\_multiplier}
+\end{theorem}
+\begin{theorem}[Unequal exponents]\label{thm:growmult}
+With exponents $\gamma_1,\gamma_2$ the second learner needs $(A_2/A_1)^{1/\gamma_2}\,n^{\gamma_1/\gamma_2}$ symbols, so the ratio of data is $(A_2/A_1)^{1/\gamma_2}\,n^{\gamma_1/\gamma_2-1}$, which increases without bound in $n$ when $\gamma_1>\gamma_2$. \checked{multiplier\_unequal\_exponents, multiplier\_grows}
+\end{theorem}
+\begin{theorem}[The price of halving]\label{thm:halving}
+Halving the excess loss $L(n)-h$ costs the factor $2^{1/\gamma}$ in data, and the data that reaches an excess $\varepsilon$ is $(A/\varepsilon)^{1/\gamma}$. \checked{halving\_cost, data\_for\_quality}
+\end{theorem}
+\begin{design}
+A lasting advantage in data has to come from a larger exponent. A better constant buys a fixed factor at every quality, and a thousandfold factor needs $A_2/A_1=1000^{\gamma}$, which for $\gamma=0.25$ is 5.6.
+\end{design}
+
+\emph{Test (E22).} The Chinese count memory's loss at $2^{18},\dots,2^{23}$ characters is fitted by $h=4.447$, $A=3.953$, $\gamma=0.254$. The predictions for larger memories were registered, then the memories were built:
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Training characters & $2^{24}$ & $2^{25}$ & $2^{26}$ & $2^{27}$ \\
+\midrule
+Predicted bits & 5.821 & 5.599 & 5.413 & 5.257 \\
+Measured bits & 5.777 & 5.543 & 5.419 & not built \\
+Error & $-0.044$ & $-0.056$ & $+0.006$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The three sizes that fitted the registered 9\,GB ceiling are within 0.06 bits. Halving the excess costs about 15 times the text. With the page cache and exact-match copying, the $2^{26}$ memory scores 5.270 bits per character.
+
+\subsection{Order in time from likeness}
+\begin{definition}A similarity $s$ on stages $0,1,2,\dots$ is \emph{chain-monotone} if $s(i,k)\le s(i,j)$ and $s(i,k)\le s(j,k)$ whenever $i\le j\le k$. This is what the data-processing inequality gives when each stage is copied from the one before.\end{definition}
+\begin{theorem}[Ends and order]\label{thm:chrono}
+For a chain-monotone similarity, $s(0,n)\le s(i,j)$ for all $i\le j\le n$: the two ends are the least similar pair. If the loss is strict, $j\mapsto s(0,j)$ is strictly decreasing, so sorting the stages by similarity to an end recovers their order and no two stages are confused. \checked{ends\_least\_similar, order\_recovered, stage\_identified}
+\end{theorem}
+
+\emph{Test (E21).} For the 516 characters attested in all six historical stages, the stage-to-stage similarity of their images puts the stages in exactly the historical order (the one order of 360 with fewest violated chain inequalities; 92\% of resamples). With modern print as a seventh stage the historical order ranks 8 of 2{,}520, because clerical images are most like Warring States writing: the registered outcome is ``partly recoverable''.
+
+\subsection{Reading with shape and context}
+\begin{theorem}[More evidence is never worse]\label{thm:bayes}
+Let $p(c,x,h)$ be the joint probability of a sign, its image and its context, and let $b(x,h)$ maximize $p(\cdot,x,h)$. For every rule $d$ that sees only the image, and every rule that sees only the context, the reader $b$ is right at least as often. \checked{shape\_and\_context\_ge\_shape, shape\_and\_context\_ge\_context}
+\end{theorem}
+\begin{theorem}[Accuracy feeds back]\label{thm:feedback}
+Let $F$ be a monotone map from the accuracy of the context to the accuracy of the reading, and let $F(u)=u$. A reader that starts at $a\le u$ stays at or below $u$ under iteration, and one that starts at $a\ge u$ stays at or above it. If $a\le F(a)$ the iterates never decrease. \checked{reading\_stays\_below, reading\_stays\_above, reading\_rises}
+\end{theorem}
+
+\emph{Tests (E17, E19).} An encoder trained on half of the characters matches seal-script images of the other half to their modern form 11.5\% of the time among about 5{,}400 candidates (raw pixels 0.4\%). Read alone, those decisions give a page the modern memory scores 3.45 bits worse than the modern page. Combined with the memory's own prediction by Bayes' rule, with the reader's earlier output as context, the share of characters read rises from 3\% to 22\% on the seal page; context alone reads 3\%. With the true earlier text it is 44\%.
+
+\subsection{Signs built from parts, and the sound they record}
+\begin{theorem}[Parts determine signs]\label{thm:parts}
+Predictors that are linear in $K$ part values span at most $K$ dimensions, whatever the number of signs. Two part-based readers that agree on every part agree on every sign, seen or not, and changing one part's value moves each sign by its use of that part. \checked{part\_predictors\_dim, parts\_determine\_signs, part\_update\_transfers}
+\end{theorem}
+
+\emph{Test (E20).} Predicted leave-one-out from the other characters that share its phonetic part, a character's Mandarin syllable is given 4.87 bits by that part (4.76--4.98; 13{,}407 characters), 60\% of its uncertainty. The registered prediction that the hint is sharper for older stages of the language failed: the part gives more bits of the Old Chinese rime than of the Mandarin one (4.0 against 2.9) but removes a smaller share (53\% against 64\%).
 
 %======================================================================
 \section{Insights from other fields that change a design}
