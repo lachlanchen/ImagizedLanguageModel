@@ -280,7 +280,7 @@ def to_size(line, scale):
     return out
 
 
-def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2, own_height=None, sense_for_gaps=False, always=False, depth=0.45, max_atoms=4):
+def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2, own_height=None, sense_for_gaps=False, always=False, depth=0.45, max_atoms=4, letter=None):
     """Read a page given as line images, with no cell given. Each line is read by
     `read_line`; then the page decides what each of its pieces is (`ilm.settle`):
     pieces that look alike are one form (`same_form`). With passes=2 the reader then
@@ -309,6 +309,8 @@ def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, p
         A = atoms(im)
         gaps += [A[t + 1][0] - A[t][1] for t in range(len(A) - 1)]
     gap = gap_model(gaps) if sense_for_gaps == True else (space_gap_mixture(gaps) if sense_for_gaps == "mixture" else space_gap(gaps))
+    if letter and not callable(gap):  # E56: a word gap is between a quarter and three fifths of the height of a small letter; outside that the page's gaps have misled
+        gap = float(np.clip(gap, 0.25 * letter, 0.6 * letter)) if np.isfinite(gap) else 0.4 * letter
     protos, labels, first, after = known, None, None, None
     for _ in range(passes):
         read, cells, where = [], [], []
