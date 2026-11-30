@@ -166,8 +166,9 @@ def main():
         grid = [(name, lam) for name in tables for lam in LAMBDAS]
         c0 = time.process_time()
         knd, tilt_d, page_d = cached(CACHE / f"dev_{q}.npz", lambda: passes(mem, Wd, n_omega, aidx, anchors, tables, uni, grid, [g for g in grid if g[0].startswith("real")], log=f"2^{q} dev"))
-        drift = float(np.abs(np.log2(knd) - np.log2(fd["kn"])).max())
-        assert drift < 1e-3, drift  # the dense count memory is the one E14 scores
+        pos = fd["kn"] > 0  # a small memory gives some targets no probability at all; the floor covers them
+        drift = float(np.abs(np.log2(knd[pos]) - np.log2(fd["kn"][pos])).max())
+        assert drift < 1e-3 and float(knd[~pos].max(initial=0.0)) < 1e-12, drift  # the dense count memory is the one E14 scores
         dev_bits = {}
         for g in grid:
             dev_bits[g] = quick(dict(fd, kn=tilt_d[g]), n_omega, best["eps"], best["rho"])[0]
