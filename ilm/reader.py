@@ -434,7 +434,7 @@ class Reader:
         (`_decide`). rule="e45": the best of the eye's candidates by what stands
         before each occurrence (`_settle`). 0 rounds turns it off.
         slant: the page's slant is measured from its ink and taken out inside the
-        eye's frame (not with stored examples, whose slant is their writers').
+        eye's frame (E50; not with stored examples, whose slant is their writers').
         memory: a directory of stored examples for the eye (`scripts/build_eye_memory.py`):
         mean descriptions of signs in handwriting and old scripts, so that those are read too."""
         from PIL import Image
@@ -479,6 +479,8 @@ class Reader:
                     inst = -np.ones(len(x), np.int64)
                     inst[inked] = form.reshape(-1)
                     shape = (beta / TAU) * by_sign(looked[inked[rep]], known, len(self.vocab), labels=labels, match=eye.match)
+                    cells = self.cells()
+                    shape[:, cells.reshape(len(cells), -1).max(1) == 0] = -1e4  # a sign with no printed form cannot be the reading of an inked cell (E50)
                     ids, _ = self._decide(shape, inst, ids, rounds)
                 out = [" " if x[t].max() < 32 else self.vocab[i] for t, i in enumerate(ids)]
             elif context and rounds:
