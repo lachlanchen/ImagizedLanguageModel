@@ -91,8 +91,17 @@ def main(arm):
     order = np.random.default_rng(SEED).permutation(n_win)
     opt = torch.optim.AdamW(model.parameters(), lr=LR, betas=(0.9, 0.98), weight_decay=0.01)
     log, checks, cpu, wall = [], {}, 0.0, 0.0
+    # the machine restarts without notice: keep the exact training state every 32 updates
+    ck, start = ROOT / f"data/zh_glyph/hybrid_{arm}_ckpt.pt", 0
+    if ck.exists():
+        state = torch.load(ck, weights_only=False)
+        model.load_state_dict(state["model"])
+        opt.load_state_dict(state["opt"])
+        torch.set_rng_state(state["rng"])
+        log, checks, cpu, wall, start = state["log"], state["checks"], state["cpu"], state["wall"], state["step"]
+        print(json.dumps({"resumed_at": start}), flush=True)
     c0, t0 = time.process_time(), time.time()
-    for step in range(1, STEPS + 1):
+    for step in range(start + 1, STEPS + 1):
         for g in opt.param_groups:
             g["lr"] = LR * min(1.0, step / WARMUP)
         idx = order[(step - 1) * BATCH : step * BATCH]
@@ -115,6 +124,13 @@ def main(arm):
                                 train_wall_seconds=round(wall, 1), bits=by_bin(bits, d))
             print(json.dumps({"checkpoint": step, "all_bpc": checks[step]["bits"]["all"], "train_cpu_seconds": round(cpu, 1)}), flush=True)
             np.savez_compressed(EVID / f"{arm}_targets_{step}.npz", bits=bits.astype(np.float32))
+            c0, t0 = time.process_time(), time.time()
+        if step % 32 == 0:
+            cpu += time.process_time() - c0
+            wall += time.time() - t0
+            torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), rng=torch.get_rng_state(), log=log, checks=checks,
+                            cpu=cpu, wall=wall, step=step), str(ck) + ".tmp")
+            Path(str(ck) + ".tmp").replace(ck)
             c0, t0 = time.process_time(), time.time()
     (MODELS / arm).mkdir(parents=True, exist_ok=True)
     from safetensors.torch import save_file

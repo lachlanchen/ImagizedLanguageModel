@@ -1,6 +1,6 @@
 # ILM-Etym: writing and its history, as data for an imagized language model
 
-Version 0.1.0 · built 30 November 2026 · 38 files, 80 MB · rebuilt by `scripts/etym/`
+Version 0.1.0 · built 30 November 2026 · 39 files, 80 MB · rebuilt by `scripts/etym/`
 
 ILM-Etym joins what is known about where written forms come from with the forms themselves:
 
@@ -35,12 +35,12 @@ Each source keeps its own file and its own licence. The joined record of a chara
 | `makemeahanzi.jsonl.gz` | 9,574 | decomposition, formation type, semantic and phonetic component, hint | LGPL-3.0-or-later |
 | `wiktionary_glyph_origin.jsonl.gz` | 16,876 | formation type (六書), components with roles and glosses, simplification source, glyph-origin prose, Middle and Old Chinese readings | CC BY-SA 4.0 |
 | `shuowen.jsonl.gz` | 9,833 | Xu Shen's entry: text, radical (540 system), fanqie, ancient and Zhou variants, and his analysis parsed into semantic and phonetic parts | Apache-2.0 (data); text public domain |
-| `shuowen_duan_notes.jsonl.gz` | 9,831 | Duan Yucai's commentary (1815) by entry | Apache-2.0 (data); text public domain |
+| `shuowen_duan_notes.jsonl.gz` | 9,355 | Duan Yucai's commentary (1815) by entry | Apache-2.0 (data); text public domain |
 | `phonetic_series.jsonl.gz` | 2,490 | each phonetic component with the characters that carry it and their readings | derived |
-| `components.tsv` | 11,611 | each component: uses as semantic part, as phonetic part, in decompositions | derived |
+| `components.tsv` | 4,233 | each component: uses as semantic part, as phonetic part, in decompositions | derived |
 | `frequency.tsv` | 9,851 | counts and ranks in 8.4 million characters of Chinese Wikipedia | derived |
 | `stages.tsv` | 8 | the stages in order, with dates and medium | this project |
-| `lineage.tsv` | 26,311 | character × stage × store: number of images | derived |
+| `lineage.tsv` | 28,101 | character × stage × store: number of images | derived |
 | `oracle_corpus.jsonl.gz` | 10,077 | oracle-bone pieces: groups of signs in reading order, each with its label, modern character where deciphered, and glyph id | CC BY 4.0 (OBIMD) |
 
 Formation types, where at least one source gives one (15,652 characters): 13,217 phono-semantic compounds, 1,466 ideogrammic compounds, 327 pictograms, 7 ideograms; 634 where the sources disagree. Where Xu Shen and a modern source both name a phonetic component, they name the same one for 88 % of characters.
