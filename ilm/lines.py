@@ -356,3 +356,82 @@ def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, p
         protos = torch.cat([known, torch.stack(extra)])
         labels = np.concatenate([np.arange(n_vocab), np.asarray(lab, np.int64)])
     return first, after
+
+
+def line_frame(profile, by="band"):
+    """Where a line of print sits, from its ink per row: (top of the small letters,
+    baseline). by="band": the rows of the small letters hold most of a line's ink, so
+    the band is the longest run of rows with at least half the ink of a well-inked row
+    (the 90th percentile). by="edges": the baseline is the row after which the ink
+    falls most, the top the row at which it rises most. Neither is right for every
+    face; `page_to_lines` lets the eye choose."""
+    p = np.asarray(profile, np.float64)
+    if len(p) < 4 or p.max() <= 0:
+        return 0, len(p) - 1
+    if by == "edges":
+        fall = p[:-1] - p[1:]
+        base = int(np.argmax(fall[len(p) // 3 :]) + len(p) // 3)
+        rise = p[1:] - p[:-1]
+        top = int(np.argmax(rise[: max(base - 1, 1)]) + 1) if base > 1 else 0
+        return top, base
+    dense = p >= 0.5 * np.percentile(p, 90)
+    edges = np.flatnonzero(np.diff(np.r_[0, dense.astype(np.int8), 0]))
+    top, end = max(zip(edges[::2], edges[1::2]), key=lambda r: r[1] - r[0])
+    return int(top), int(end) - 1
+
+
+def lines_of_page(ink, threshold=24):
+    """The lines of a page of ink (uint8, ink high): (first row, last row + 1) of each run of inked rows."""
+    on = (ink > threshold).sum(1) > 0
+    edges = np.flatnonzero(np.diff(np.r_[0, on.astype(np.int8), 0]))
+    return [(int(a), int(b)) for a, b in zip(edges[::2], edges[1::2])]
+
+
+def page_to_lines(ink, own_height, eye=None, known=None):
+    """A page image of any size as lines in the reader's frame. The lines are runs of
+    inked rows; the height of the small letters is the median over the lines of
+    baseline minus top (`line_frame`); the page is resized so that this height is the
+    reader's own (`own_height`: the same measure on lines of the reader's print), and
+    each line is cut out with its baseline at row UP. With an eye and the reader's
+    prototypes, both ways of finding the frame are tried and the one under which the
+    page's runs of ink look most like print the reader knows is kept. Returns the line images."""
+    runs = [r for r in lines_of_page(ink) if r[1] - r[0] >= 4]
+    if not runs:
+        return []
+
+    def cut(by):
+        frames = [line_frame((ink[a:b] > 24).sum(1), by) for a, b in runs]
+        height = float(np.median([base - top + 1 for top, base in frames]))
+        scale = own_height / max(height, 1.0)
+        out = []
+        for (a, b), (top, base) in zip(runs, frames):
+            strip = ink[a:b]
+            cols = np.flatnonzero(strip.max(0) > 24)
+            strip = strip[:, max(cols[0] - 2, 0) : cols[-1] + 3]
+            h, w = strip.shape
+            big = np.asarray(Image.fromarray(strip).resize((max(1, int(round(w * scale))), max(1, int(round(h * scale)))), Image.LANCZOS)) if abs(scale - 1) > 0.02 else strip
+            row = int(round((base + 1) * scale)) - 1  # the baseline row in the resized strip: the last row of the small letters
+            line = np.zeros((CELL, big.shape[1]), np.uint8)
+            top_row = row - (UP - 1)  # the strip row that lands on row 0, so that the baseline row lands on row UP - 1
+            r0, r1 = max(top_row, 0), min(top_row + CELL, big.shape[0])
+            if r1 > r0:
+                line[r0 - top_row : r1 - top_row] = big[r0:r1]
+            out.append(line)
+        return out
+
+    if eye is None:
+        return cut("band")
+    best = None
+    for by in ("band", "edges"):
+        got = cut(by)
+        cells = [centred(im[:, a:b]) for im in got[:8] for a, b in atoms(im, wide=10 ** 9) if b - a <= 22]
+        like = float(eye.match(eye.look(np.stack(cells)), known).max(1).values.mean()) if cells else -1.0
+        if best is None or like > best[0]:
+            best = (like, got)
+    return best[1]
+
+
+def own_letter_height(font, text):
+    """`line_frame`'s height of the small letters on a line of the reader's own print."""
+    top, base = line_frame((render_line(text, font) > 24).sum(1))
+    return base - top + 1
