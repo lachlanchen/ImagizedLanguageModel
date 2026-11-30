@@ -491,6 +491,16 @@ def main():
         num("RateDelaBefore", 100 * D["first"]["tokens_recognised"], "{:.0f}")
         num("RateDela", 100 * D["pooled"]["tokens_recognised"], "{:.0f}")
         num("RateDecision", "yes" if e45["decisions"]["the_base_rate_was_the_fault"] else "no")
+    e46 = load("e46_eye_one_hand/result.json")
+    if e46:
+        S = e46["summary"]
+        num("HandFirst", 100 * S["median_tokens"]["first"], "{:.1f}")
+        num("HandSettled", 100 * S["median_tokens"]["settled"], "{:.1f}")
+        num("HandGainMin", 100 * S["smallest_change"], "{:.1f}")
+        num("HandAboveFirst", S["median_bits_above"]["first"], "{:.2f}")
+        num("HandAboveSettled", S["median_bits_above"]["settled"], "{:.2f}")
+        num("HandPages", S["pages"], "{:d}")
+        num("HandWithin", S["pages_within_half_a_bit"], "{:d}")
     e44 = load("e44_eye_selfcheck2/result.json")
     if e44:
         S = e44["summary"]
