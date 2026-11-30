@@ -81,6 +81,10 @@ def main():
         tmp = CKPT.with_suffix(".tmp")
         torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), log=log, passes=passes, step=step, resumes=resumes, **{"pass": p + 1}), tmp)
         tmp.replace(CKPT)
+        # progress after every pass, so the frontier can be read before the run ends
+        (EVID / "T_long_partial.json").write_text(json.dumps(dict(
+            passes=passes, total_updates=total, resumes=resumes,
+            cumulative_train_cpu_seconds=[round(float(x), 1) for x in np.cumsum([q["train_cpu_seconds"] for q in passes])]), indent=1) + "\n")
     reached = {}
     for k, lvl in LEVELS.items():
         hit = [q for q in passes if q["all"] <= lvl]

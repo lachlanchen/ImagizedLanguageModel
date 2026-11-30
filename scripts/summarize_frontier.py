@@ -39,13 +39,17 @@ def main():
     out = dict(missing=[])
     # ---------------- Chinese
     e14, long_run = read("e14/zh.json"), read("e11b_zh/T_long.json")
+    partial = long_run is None and read("e11b_zh/T_long_partial.json") is not None
+    if partial:
+        long_run = read("e11b_zh/T_long_partial.json")
+        out["missing"].append(f"e11b_zh/T_long.json is partial: {len(long_run['passes'])} of 10 passes")
     zh = dict(systems=[], transformer=[])
     curve = []
     if long_run:
         cum = long_run["cumulative_train_cpu_seconds"]
         curve = [(c, p["all"]) for c, p in zip(cum, long_run["passes"])]
         zh["transformer"] = [dict(passes=p["passes"], cpu_seconds=c, bits=p["all"]) for c, p in zip(cum, long_run["passes"])]
-        zh["registered_wall_clock"] = long_run["reached"]
+        zh["registered_wall_clock"] = long_run.get("reached", "pending the full ten passes")
     else:
         out["missing"].append("e11b_zh/T_long.json (ten-pass Chinese transformer)")
     if e14:
@@ -62,6 +66,8 @@ def main():
                                       cpu_seconds=r["base"]["cpu_seconds"] + c["train_cpu_seconds"]))
     for s in zh["systems"]:
         s["against_transformer"] = multiplier(curve, s["bits"], s["cpu_seconds"])
+        if partial and not s["against_transformer"].get("reached"):
+            s["against_transformer"]["text"] += f" so far ({len(long_run['passes'])} of 10 passes)"
     # E14c: the count memory's learning curve, and the multipliers at the transformer's one-pass quality
     lc, e4 = read("e14/zh_learning_curve.json"), read("e4_zh/T.json")
     if lc and e4:
