@@ -1,4 +1,6 @@
-# E35: how many faces until an unseen face is read? (registered protocol)
+# E35: how many faces until an unseen face is read? (registered protocol, withdrawn)
+
+> **Withdrawn on 30 November 2026, before any layer was scored.** The first of the three trainings had reached update 1,300 of 4,000; no held-out face was evaluated and no number from this test exists. Reason: the owner asked that font independence be solved by a light input layer and not by training on ever more faces. A person reads a new typeface without being trained on it; the test that replaces this one is [E39](reading_eye_protocol.md), an eye with nothing to train. The protocol, the recorded draw of families and the code are kept so that the test can be run later as a comparison.
 
 Registered 30 November 2026, before any code for this test was written. Counted beforehand: each face's coverage of the inventory. The held-out families and the order in which families are added were drawn by a recorded seed before anything was trained (`references/evidence/e35_font_coverage/families.json`, seed 20261135).
 
