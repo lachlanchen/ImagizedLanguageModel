@@ -183,3 +183,4 @@ open IlmTheory
 #print axioms PageDecides.refused_round_changes_nothing
 #print axioms PageDecides.same_contexts_same_evidence
 #print axioms PageDecides.enough_contexts
+#print axioms PageDecides.unread_decays_geometrically

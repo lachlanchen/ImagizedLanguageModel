@@ -1705,6 +1705,14 @@
    "audited": false
   },
   {
+   "id": "unread_decays_geometrically",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "**Each new occurrence helps by a factor.** Suppose each of a form's occurrences fails to settle its sign with a chance at most `ρ`, independently, so that the chance that none does is the product of those chances. That product is at most `ρ ^ k` for `k` occurrences: the share of forms left unread falls geometrically with the number of times they occur. (The measured shares after E51 are 47%, 33%, 19%, 9%.)",
+   "statement": "theorem unread_decays_geometrically {κ : Type*} (T : Finset κ) (fail : κ → ℝ) (ρ : ℝ) (h0 : ∀ y ∈ T, 0 ≤ fail y) (h1 : ∀ y ∈ T, fail y ≤ ρ) : ∏ y in T, fail y ≤ ρ ^ T.card",
+   "audited": false
+  },
+  {
    "id": "surer_form_keeps_the_sign",
    "module": "PageDecides",
    "kind": "theorem",
@@ -2255,7 +2263,7 @@
    "target": "kept_rounds_never_lower"
   }
  ],
- "audited": 178,
+ "audited": 179,
  "sorry_free": true,
  "modules": [
   "Information",

@@ -20,6 +20,7 @@ whole page supports. These are the facts behind the rule of experiment E49:
 import Mathlib.Algebra.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
@@ -163,6 +164,17 @@ of distinct contexts above `G / d` is enough. -/
 theorem enough_contexts (G d : ℝ) (hd : 0 < d) (n : ℕ) (hn : G / d < n) : G < n * d := by
   have := (div_lt_iff hd).mp hn
   linarith
+
+/-- **Each new occurrence helps by a factor.** Suppose each of a form's occurrences
+fails to settle its sign with a chance at most `ρ`, independently, so that the chance
+that none does is the product of those chances. That product is at most `ρ ^ k` for
+`k` occurrences: the share of forms left unread falls geometrically with the number
+of times they occur. (The measured shares after E51 are 47%, 33%, 19%, 9%.) -/
+theorem unread_decays_geometrically {κ : Type*} (T : Finset κ) (fail : κ → ℝ) (ρ : ℝ)
+    (h0 : ∀ y ∈ T, 0 ≤ fail y) (h1 : ∀ y ∈ T, fail y ≤ ρ) :
+    ∏ y in T, fail y ≤ ρ ^ T.card := by
+  calc ∏ y in T, fail y ≤ ∏ _y in T, ρ := Finset.prod_le_prod h0 h1
+    _ = ρ ^ T.card := by rw [Finset.prod_const]
 
 /-- **One sign per form.** Two forms want the same sign. The first has evidence `a₁`
 for it and `a₂` for its next choice, the second `b₁` and `b₂`. Letting the form with
