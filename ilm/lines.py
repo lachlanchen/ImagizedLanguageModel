@@ -205,20 +205,51 @@ def line_slant(images, narrow=22):
     return slant(slant_moments(np.stack(cells))) if cells else 0.0
 
 
-def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2):
+def letter_height(images):
+    """The height of a typical letter on a page of lines: the median height of the ink of its atoms."""
+    hs = []
+    for im in images:
+        for a, b in atoms(im, wide=10 ** 9):
+            rows = np.flatnonzero(im[:, a:b].max(1) > 24)
+            if len(rows):
+                hs.append(rows[-1] - rows[0] + 1)
+    return float(np.median(hs)) if hs else 0.0
+
+
+def to_size(line, scale):
+    """The line made `scale` times as large about its baseline (row UP), in a line of the usual height."""
+    if abs(scale - 1) < 0.03:
+        return line
+    h, w = line.shape
+    big = np.asarray(Image.fromarray(line).resize((max(1, int(round(w * scale))), max(1, int(round(h * scale)))), Image.LANCZOS))
+    base = int(round(UP * scale))
+    out = np.zeros((CELL, big.shape[1]), np.uint8)
+    top = base - UP  # the row of the resized line that lands on row 0
+    r0, r1 = max(top, 0), min(top + CELL, big.shape[0])
+    out[r0 - top : r1 - top] = big[r0:r1]
+    return out
+
+
+def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2, own_height=None):
     """Read a page given as line images, with no cell given. Each line is read by
     `read_line`; then the page decides what each of its pieces is (`ilm.settle`):
     pieces that look alike are one form (`same_form`). With passes=2 the reader then
     takes the page's own forms as examples of their signs (their mean description, as
     the eye stores examples of a hand) and reads the lines again, so that letters it
     could not cut apart at first sight are cut with the face's own letters in mind;
-    and the page decides once more. reference: `line_slant` of lines in the reader's own print; if given, the
+    and the page decides once more. own_height: `letter_height` of lines in the reader's
+    own print; if given, the page is first resized so that its typical letter has that
+    height. reference: `line_slant` of lines in the reader's own print; if given, the
     page's slant is measured and the lines are stood upright before they are cut.
     Returns (first, after): the signs of every line at first reading and at the end."""
     import torch
 
     from ilm import settle
 
+    if own_height:  # E54: the page is first brought to the reader's own size, so that every measure below is in the reader's units
+        h = letter_height(images)
+        if h > 0:
+            images = [to_size(im, own_height / h) for im in images]
     if reference is not None:
         t = line_slant(images) - reference
         if abs(t) >= 0.05:  # below this the measure cannot tell a slant from none (E48: upright faces measure up to 0.03)
