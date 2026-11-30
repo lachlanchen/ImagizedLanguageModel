@@ -1,0 +1,148 @@
+{
+ "protocol": "references/reading_eye_protocol.md",
+ "design": {
+  "alpha": 0.25,
+  "directions": 8,
+  "power": 0.5,
+  "sigma": 1.5
+ },
+ "trained_weights": 0,
+ "description_length": 512,
+ "describe_canonical_cpu_seconds": 20.0,
+ "store_examples_cpu_seconds": 298.9,
+ "stored": {
+  "handwriting": {
+   "training_images": 191938,
+   "signs": 4803
+  },
+  "oracle bone": {
+   "training_images": 55299,
+   "signs": 1549
+  },
+  "bronze": {
+   "training_images": 32190,
+   "signs": 2586
+  },
+  "seal": {
+   "training_images": 9243,
+   "signs": 9091
+  },
+  "Spring and Autumn": {
+   "training_images": 5485,
+   "signs": 1425
+  },
+  "Warring States": {
+   "training_images": 54446,
+   "signs": 4804
+  },
+  "clerical": {
+   "training_images": 2903,
+   "signs": 2890
+  }
+ },
+ "prototypes": {
+  "canonical": 22298,
+  "examples": 27148,
+  "bytes_as_float16": 50632704
+ },
+ "forms": {
+  "Noto Serif Regular": {
+   "kind": "held-out print",
+   "test_images": 21749,
+   "characters": 21749,
+   "share_of_test_tokens_in_form": 0.959381103515625,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.7480343923858568,
+     "tokens_recognised": 0.7615985940134237,
+     "page_tokens_recognised": 0.7712821960449219,
+     "bits": 7.188686517455475,
+     "minus_canonical": {
+      "mean": 1.3286181260784626,
+      "lo": 1.1703311649003263,
+      "hi": 1.4624526094704675,
+      "n": 262144
+     }
+    },
+    "eye": {
+     "images_recognised": 0.9372844728493264,
+     "right_sign_among_candidates": 0.9983447514828268,
+     "tokens_recognised": 0.8450710945700926,
+     "page_tokens_recognised": 0.8513641357421875,
+     "bits": 6.746969376371653,
+     "minus_canonical": {
+      "mean": 0.8869009849946403,
+      "lo": 0.7937889916508025,
+      "hi": 0.9677249141249067,
+      "n": 262144
+     }
+    },
+    "eye_with_context": {
+     "beta": 4.0,
+     "development_tokens_recognised": 0.9719567404426559,
+     "tokens_recognised": 0.9744170881445431,
+     "page_tokens_recognised": 0.9754562377929688,
+     "bits": 6.015957786295414,
+     "minus_canonical": {
+      "mean": 0.15588939491840106,
+      "lo": 0.14064022471661344,
+      "hi": 0.17694788505911127,
+      "n": 262144
+     }
+    }
+   },
+   "bar_bits": 0.1,
+   "within_bar": false,
+   "seconds": 216
+  },
+  "ZCOOL QingKe HuangYou": {
+   "kind": "held-out display",
+   "test_images": 9351,
+   "characters": 9351,
+   "share_of_test_tokens_in_form": 0.9396705627441406,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.025344882900224575,
+     "tokens_recognised": 0.08111509404089652,
+     "page_tokens_recognised": 0.1365509033203125,
+     "bits": 10.367286895432564,
+     "minus_canonical": {
+      "mean": 4.507218504055551,
+      "lo": 4.143897968154083,
+      "hi": 4.804617237166095,
+      "n": 262144
+     }
+    },
+    "eye": {
+     "images_recognised": 0.415249705913806,
+     "right_sign_among_candidates": 0.757566035718105,
+     "tokens_recognised": 0.3711377872682469,
+     "page_tokens_recognised": 0.4090766906738281,
+     "bits": 8.98601709823849,
+     "minus_canonical": {
+      "mean": 3.125948706861477,
+      "lo": 2.8321121591444314,
+      "hi": 3.3747250165327247,
+      "n": 262144
+     }
+    },
+    "eye_with_context": {
+     "beta": 4.0,
+     "development_tokens_recognised": 0.5098165848617928,
+     "tokens_recognised": 0.5776461561570095,
+     "page_tokens_recognised": 0.6031265258789062,
+     "bits": 8.217233739219825,
+     "minus_canonical": {
+      "mean": 2.357165347842813,
+      "lo": 2.070154537626497,
+      "hi": 2.6270410844151892,
+      "n": 262144
+     }
+    }
+   },
+   "bar_bits": null,
+   "within_bar": null,
+   "seconds": 137
+  }
+ }
+}
