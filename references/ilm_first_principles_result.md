@@ -5,7 +5,7 @@
 * A change of typeface breaks the glyph transformer (+4.8 bits per character), and nearest-shape recognition with no training is not enough to carry a count memory across it (+1.4 bits).
 * A Sumerian cuneiform sign carries 4.0 bits in context, between an English letter cell (1.7) and a Chinese character (6.0).
 
-Still running: reading two characters per step (E12c), multi-form training (E12d), the cuneiform glyph-against-table comparison (E13 part 2) and the cross-era test on historical forms ([E17](cross_era_protocol.md)).
+Finished since: reading two characters per step ([E12c](visual_chunking_result.md): 0.200 bits better than G with half the body positions) and multi-form training ([E12d](ilm_multiform_result.md): the serif gap halves to 2.71 bits and does not close).
 
 Protocols, each registered before its code: [E12](ilm_first_principles_protocol.md) · [E13](cuneiform_protocol.md). Theory: [ilm_first_principles_theory.md](ilm_first_principles_theory.md).
 

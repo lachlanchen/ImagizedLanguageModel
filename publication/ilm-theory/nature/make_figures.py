@@ -531,6 +531,9 @@ def main():
         num("SuffixTwiceOverHalf", -e36["minus_e31"]["mean"], "{:.3f}")
         num("SuffixTwiceShare", 100 * e36["matched_share"], "{:.0f}")
         num("SuffixTwiceSeconds", e36["suffix_array_build_cpu_seconds"] + e36["query_cpu_seconds"], "{:.0f}")
+    ch = load("e12_zh/chunk.json")
+    if ch:
+        num("ChunkGain", -ch["chunk_minus_G"]["all"]["mean"], "{:.3f}")
     mf = load("e12_zh/multiform.json")
     if mf:
         num("MultiGap", mf["serif_minus_face"]["all"]["mean"], "{:.2f}")

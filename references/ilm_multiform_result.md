@@ -1,4 +1,4 @@
-# E12c result: does training on several faces make the pixel reader independent of the face?
+# E12d result: does training on several faces make the pixel reader independent of the face?
 
 Protocol: [ilm_multiform_protocol.md](ilm_multiform_protocol.md), registered before the code. Evidence: `references/evidence/e12_zh/multiform.json`. Script: `scripts/train_zh_multiform.py`. The run was queued behind other tests and finished after the eye (E39 onward) had answered the question another way.
 

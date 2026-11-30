@@ -20,7 +20,7 @@ DOCS = ["ptlm_*", "ilm_*theory*", "ilm_etymology_protocol*", "ilm_first_principl
         "cuneiform_protocol*", "counts_cache_induction_*", "cross_era_*", "word_discovery_protocol*", "contextual_reading_*", "sound_in_shape_*",
         "chronology_from_shape_*", "learning_curve_law_*", "shape_classes_*", "type_consistent_reading_*", "word_origin_ilm_dataset_plan*",
         "meaning_*", "soft_*", "corpus_induction_*", "suffix_memory_*", "emotion_image_*", "font_*", "one_layer_*", "page_image_*", "combined_experts_*",
-        "reading_eye_*", "eye_*", "english_reading_*", "page_slant_*", "page_decides_*", "page_length_*", "hand_from_print_*", "old_scripts_*", "suffix_memory_2p27_*", "ilm_multiform_*", "line_reading_*", "line_cuts_*", "whole_page_*"]
+        "reading_eye_*", "eye_*", "english_reading_*", "page_slant_*", "page_decides_*", "page_length_*", "hand_from_print_*", "old_scripts_*", "suffix_memory_2p27_*", "ilm_multiform_*", "line_reading_*", "line_cuts_*", "whole_page_*", "visual_chunking_*"]
 EVIDENCE = ["e4_zh", "e11b_zh", "e11_zh", "e12_zh", "e13_cuneiform", "e14", "e15_zh", "e17_cross_era", "e18_word_discovery", "e19_contextual_reading",
             "e20_sound_in_shape", "e21_chronology", "e22_learning_curve_law", "e23_shape_classes", "e24_type_consistent_reading", "e25_meaning_in_shape",
             "e26_meaning_classes", "e27_soft_decipherment", "e28_soft_context", "e29_corpus_induction", "e30_font_independent_layer", "e31_suffix_memory",

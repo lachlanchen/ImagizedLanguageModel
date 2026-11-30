@@ -322,8 +322,11 @@ E36 & Does the lead still grow with the copy memory over $2^{27}$ characters? & 
 \fi
 \fi
 \ifdefined\nEyeSerifContextTokens
+\ifdefined\nChunkGain
+E12c & Does a reader of two characters per position stay within 0.2 bits of the one-character reader? & Yes: \nChunkGain{} bits better with half the body positions per character \\
+\fi
 \ifdefined\nMultiGap
-E12c & Does training the pixel lexicon on several faces make it independent of the face? & No: \nMultiGap{} bits lost in an unseen serif face (one training face: \nMultiGapOne; bar 0.5) after \nMultiHours{} hours of training \\
+E12d & Does training the pixel lexicon on several faces make it independent of the face? & No: \nMultiGap{} bits lost in an unseen serif face (one training face: \nMultiGapOne; bar 0.5) after \nMultiHours{} hours of training \\
 \fi
 E30 & Does a layer trained on seven faces read unseen faces? & Print with context, yes (99.1\% of tokens); by the registered bars no; cursive faces no \\
 E33 & Does one trained layer read print, handwriting and old scripts? & No: handwriting \nNetHandContextTokens\% of tokens with context (bar missed); one of six historic stages \\
