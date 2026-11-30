@@ -10,3 +10,4 @@ import IlmTheory.Memory
 import IlmTheory.SideInformation
 import IlmTheory.Counts
 import IlmTheory.Sufficiency
+import IlmTheory.Recognition

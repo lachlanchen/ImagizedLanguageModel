@@ -983,6 +983,30 @@
    "doc": "**Relaxation time of a rare word.** If every step moves a logit by at most `η · f`, then after `n` steps it has moved by at most `n · η · f`.",
    "statement": "theorem steps_lower_bound (r : ℕ → ℝ) (η f : ℝ) (n : ℕ) (hstep : ∀ k, k < n → |r (k + 1) - r k| ≤ η * f) : |r n - r 0| ≤ n * (η * f)",
    "audited": true
+  },
+  {
+   "id": "floor_loss_le",
+   "module": "Recognition",
+   "kind": "theorem",
+   "doc": "A floor on the target's probability caps the loss.",
+   "statement": "theorem floor_loss_le (q f : ℝ) (hf : 0 < f) (hq : f ≤ q) : -Real.log q ≤ -Real.log f",
+   "audited": true
+  },
+  {
+   "id": "recognition_degradation",
+   "module": "Recognition",
+   "kind": "theorem",
+   "doc": "**Graceful degradation.** `ℓ` is the loss with the true history, `ℓ'` with the recognised one; they agree on `G`, whose complement has probability at most `δ`.",
+   "statement": "theorem recognition_degradation {ι : Type*} [Fintype ι] [DecidableEq ι] (p ℓ ℓ' : ι → ℝ) (G : Finset ι) (Lmax δ : ℝ) (hp : ∀ i, 0 ≤ p i) (hℓ : ∀ i, 0 ≤ ℓ i) (hsame : ∀ i ∈ G, ℓ' i = ℓ i) (hmax : ∀ i, ℓ' i ≤ Lmax) (hL : 0 ≤ Lmax) (hbad : ∑ i ∈ Gᶜ, p i ≤ δ) : ∑ i, p i * ℓ' i ≤ ∑ i, p i * ℓ i + δ * Lmax",
+   "audited": true
+  },
+  {
+   "id": "canonical_reader_bound",
+   "module": "Recognition",
+   "kind": "theorem",
+   "doc": "**Reading through a recogniser.** With a probability floor `f ≤ 1` on every target, the recognised reader loses at most `δ * (-log f)` more than the true one.",
+   "statement": "theorem canonical_reader_bound {ι : Type*} [Fintype ι] [DecidableEq ι] (p q q' : ι → ℝ) (G : Finset ι) (f δ : ℝ) (hp : ∀ i, 0 ≤ p i) (hf : 0 < f) (hf1 : f ≤ 1) (hq1 : ∀ i, q i ≤ 1) (hq : ∀ i, f ≤ q i) (hq' : ∀ i, f ≤ q' i) (hsame : ∀ i ∈ G, q' i = q i) (hbad : ∑ i ∈ Gᶜ, p i ≤ δ) : ∑ i, p i * (-Real.log (q' i)) ≤ ∑ i, p i * (-Real.log (q i)) + δ * (-Real.log f)",
+   "audited": true
   }
  ],
  "edges": [
@@ -1333,9 +1357,17 @@
   {
    "source": "gibbs",
    "target": "count_mle"
+  },
+  {
+   "source": "floor_loss_le",
+   "target": "canonical_reader_bound"
+  },
+  {
+   "source": "recognition_degradation",
+   "target": "canonical_reader_bound"
   }
  ],
- "audited": 85,
+ "audited": 88,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -1349,6 +1381,7 @@
   "Memory",
   "SideInformation",
   "Counts",
-  "Sufficiency"
+  "Sufficiency",
+  "Recognition"
  ]
 }

@@ -90,3 +90,6 @@ open IlmTheory
 #print axioms count_mle
 #print axioms error_le_max
 #print axioms steps_lower_bound
+#print axioms floor_loss_le
+#print axioms recognition_degradation
+#print axioms canonical_reader_bound
