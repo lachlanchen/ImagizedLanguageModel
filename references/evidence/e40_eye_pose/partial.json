@@ -1,0 +1,145 @@
+{
+ "protocol": "references/eye_pose_protocol.md",
+ "design": {
+  "alpha": 0.25,
+  "directions": 8,
+  "power": 0.5,
+  "sigma": 1.5,
+  "pose_weight": 1.0,
+  "thin": false
+ },
+ "e39_design": {
+  "alpha": 0.25,
+  "directions": 8,
+  "power": 0.5,
+  "sigma": 1.5
+ },
+ "context_windows": 512,
+ "faces": {
+  "BIZUDGothic-Regular.ttf": {
+   "characters": 10179,
+   "share_of_test_tokens_in_face": 0.8918266296386719,
+   "readers": {
+    "raw_pixels": {
+     "characters_recognised": 0.5928873170252481,
+     "tokens_recognised": 0.5911791502521526
+    },
+    "e39_eye": {
+     "characters_recognised": 0.9472443265546714,
+     "tokens_recognised": 0.8867901123672403
+    },
+    "eye": {
+     "characters_recognised": 0.9499950879261224,
+     "tokens_recognised": 0.8941472365871499,
+     "right_sign_among_candidates": 0.9886039886039886
+    },
+    "eye_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.9834745613726662,
+     "bits": 6.062475522787038,
+     "minus_canonical": {
+      "mean": 0.09885522796922326,
+      "lo": 0.09885522796922364,
+      "hi": 0.09885522796922364,
+      "n": 32768
+     }
+    }
+   },
+   "seconds": 52
+  },
+  "BIZUDMincho-Regular.ttf": {
+   "characters": 10177,
+   "share_of_test_tokens_in_face": 0.8901748657226562,
+   "readers": {
+    "raw_pixels": {
+     "characters_recognised": 0.6559889947921784,
+     "tokens_recognised": 0.6288728712599742
+    },
+    "e39_eye": {
+     "characters_recognised": 0.9321017981723494,
+     "tokens_recognised": 0.8576111830095049
+    },
+    "eye": {
+     "characters_recognised": 0.9356391864007074,
+     "tokens_recognised": 0.8722541717733572,
+     "right_sign_among_candidates": 0.9888965313943205
+    },
+    "eye_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.985827325479163,
+     "bits": 6.032756562022817,
+     "minus_canonical": {
+      "mean": 0.06913626720500182,
+      "lo": 0.06913626720500249,
+      "hi": 0.06913626720500249,
+      "n": 32768
+     }
+    }
+   },
+   "seconds": 54
+  },
+  "CactusClassicalSerif-Regular.ttf": {
+   "characters": 21751,
+   "share_of_test_tokens_in_face": 0.9594345092773438,
+   "readers": {
+    "raw_pixels": {
+     "characters_recognised": 0.5227805618132499,
+     "tokens_recognised": 0.5073754522682995
+    },
+    "e39_eye": {
+     "characters_recognised": 0.8219392211852329,
+     "tokens_recognised": 0.7349489085921037
+    },
+    "eye": {
+     "characters_recognised": 0.8280079076824054,
+     "tokens_recognised": 0.7570752653970021,
+     "right_sign_among_candidates": 0.9770585260447795
+    },
+    "eye_with_context": {
+     "beta": 4.0,
+     "tokens_recognised": 0.8608024691358025,
+     "bits": 6.641545747822352,
+     "minus_canonical": {
+      "mean": 0.6779254530045371,
+      "lo": 0.6779254530045394,
+      "hi": 0.6779254530045394,
+      "n": 32768
+     }
+    }
+   },
+   "seconds": 90
+  },
+  "ChocolateClassicalSans-Regular.ttf": {
+   "characters": 21819,
+   "share_of_test_tokens_in_face": 0.959442138671875,
+   "readers": {
+    "raw_pixels": {
+     "characters_recognised": 0.7509051743892937,
+     "tokens_recognised": 0.7229555647444257
+    },
+    "e39_eye": {
+     "characters_recognised": 0.9562766396260141,
+     "tokens_recognised": 0.9150935144247591
+    },
+    "eye": {
+     "characters_recognised": 0.9572391035336175,
+     "tokens_recognised": 0.8725667164986164,
+     "right_sign_among_candidates": 0.9893670654017142
+    },
+    "eye_with_context": {
+     "beta": 2.0,
+     "tokens_recognised": 0.9334876543209877,
+     "bits": 6.3019623004863305,
+     "minus_canonical": {
+      "mean": 0.3383420056685154,
+      "lo": 0.3383420056685138,
+      "hi": 0.3383420056685138,
+      "n": 32768
+     }
+    }
+   },
+   "seconds": 87
+  }
+ },
+ "e39_forms": {}
+}
