@@ -151,3 +151,5 @@ open IlmTheory
 #print axioms shape_and_pose_lose_nothing
 #print axioms pooled_right_above_threshold
 #print axioms pooled_right_by_majority
+#print axioms pooled_posterior
+#print axioms naive_pooling_overcounts

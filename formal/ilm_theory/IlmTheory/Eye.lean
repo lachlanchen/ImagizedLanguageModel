@@ -32,6 +32,10 @@ three steps of that description, and what they are worth in examples.
   up the evidence of all occurrences of a form reads it rightly once enough of
   their contexts are read rightly; below that share pooling can fail (E24), above
   it pooling corrects the occurrences that single reading gets wrong (E41).
+* `pooled_posterior`, `naive_pooling_overcounts` : the evidence one occurrence
+  gives about a form's sign is the ratio of the sign's probability in that context
+  to its base rate; adding up the probabilities themselves counts the base rate
+  once per occurrence and hands frequent signs every common form (E41, E42).
 -/
 
 open Finset
@@ -189,6 +193,34 @@ theorem pooled_right_by_majority (m : ι → ℝ) (G : Finset ι) (a : ℝ) (ha 
   refine pooled_right_above_threshold m G a a hgood hbad ?_
   have : (Gᶜ.card : ℝ) < G.card := by exact_mod_cast hmaj
   exact mul_lt_mul_of_pos_right this ha
+
+/-- **The evidence of one occurrence is a ratio.** A form's sign `c` has base rate
+`prior c`; occurrence `i` has context likelihood `L i c` and total `Z i`, so that
+`q i c = L i c * prior c / Z i` is the sign's probability in that context. Then the
+joint weight `prior c * ∏ L i c` equals a constant times
+`prior c * ∏ (q i c / prior c)`: the base rate enters once and each occurrence
+contributes the ratio of the probability in context to the base rate. -/
+theorem pooled_posterior {C : Type*} (prior : C → ℝ) (L q : ι → C → ℝ) (Z : ι → ℝ)
+    (hprior : ∀ c, 0 < prior c) (hZ : ∀ i, Z i ≠ 0)
+    (hq : ∀ i c, q i c = L i c * prior c / Z i) (c : C) :
+    prior c * ∏ i, L i c = (∏ i, Z i) * (prior c * ∏ i, (q i c / prior c)) := by
+  have hZp : ∏ i, Z i ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => hZ i
+  have h : ∀ i, q i c / prior c = L i c / Z i := fun i => by
+    rw [hq, div_div, mul_div_mul_right _ _ (hprior c).ne']
+  simp_rw [h]
+  rw [Finset.prod_div_distrib]
+  field_simp
+
+/-- **Adding up probabilities in context counts the base rate once per
+occurrence.** The product of the in-context probabilities is the joint weight
+times `prior c ^ (n - 1)`, here written with `n` and one factor moved: a frequent
+sign gains a factor of its base rate at every occurrence, whatever its shape. -/
+theorem naive_pooling_overcounts {C : Type*} (prior : C → ℝ) (L q : ι → C → ℝ) (Z : ι → ℝ)
+    (hq : ∀ i c, q i c = L i c * prior c / Z i) (c : C) :
+    ∏ i, q i c = prior c ^ Fintype.card ι * (∏ i, L i c) / ∏ i, Z i := by
+  simp_rw [hq]
+  rw [Finset.prod_div_distrib, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
+  ring
 
 end Adaptation
 

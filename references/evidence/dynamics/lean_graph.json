@@ -1479,6 +1479,22 @@
    "doc": "With equal stakes (`a = b`) the threshold is a majority: pooling is right as soon as more than half of a form's occurrences have a rightly read context.",
    "statement": "theorem pooled_right_by_majority (m : ι → ℝ) (G : Finset ι) (a : ℝ) (ha : 0 < a) (hgood : ∀ i ∈ G, a ≤ m i) (hbad : ∀ i ∈ Gᶜ, -a ≤ m i) (hmaj : Gᶜ.card < G.card) : 0 < ∑ i, m i",
    "audited": true
+  },
+  {
+   "id": "pooled_posterior",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**The evidence of one occurrence is a ratio.** A form's sign `c` has base rate `prior c`; occurrence `i` has context likelihood `L i c` and total `Z i`, so that `q i c = L i c * prior c / Z i` is the sign's probability in that context. Then the joint weight `prior c * ∏ L i c` equals a constant times `prior c * ∏ (q i c / prior c)`: the base rate enters once and each occurrence contributes the ratio of the probability in context to the base rate.",
+   "statement": "theorem pooled_posterior {C : Type*} (prior : C → ℝ) (L q : ι → C → ℝ) (Z : ι → ℝ) (hprior : ∀ c, 0 < prior c) (hZ : ∀ i, Z i ≠ 0) (hq : ∀ i c, q i c = L i c * prior c / Z i) (c : C) : prior c * ∏ i, L i c = (∏ i, Z i) * (prior c * ∏ i, (q i c / prior c))",
+   "audited": true
+  },
+  {
+   "id": "naive_pooling_overcounts",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**Adding up probabilities in context counts the base rate once per occurrence.** The product of the in-context probabilities is the joint weight times `prior c ^ (n - 1)`, here written with `n` and one factor moved: a frequent sign gains a factor of its base rate at every occurrence, whatever its shape.",
+   "statement": "theorem naive_pooling_overcounts {C : Type*} (prior : C → ℝ) (L q : ι → C → ℝ) (Z : ι → ℝ) (hq : ∀ i c, q i c = L i c * prior c / Z i) (c : C) : ∏ i, q i c = prior c ^ Fintype.card ι * (∏ i, L i c) / ∏ i, Z i",
+   "audited": true
   }
  ],
  "edges": [
@@ -1959,7 +1975,7 @@
    "target": "pooled_right_by_majority"
   }
  ],
- "audited": 146,
+ "audited": 148,
  "sorry_free": true,
  "modules": [
   "Information",
