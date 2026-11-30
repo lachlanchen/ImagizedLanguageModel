@@ -1183,6 +1183,54 @@
    "doc": "Changing the value of one part moves every sign that uses it, by the amount of its use, and no other sign.",
    "statement": "theorem part_update_transfers {P S : Type*} [Fintype P] [DecidableEq P] (uses : S → P → ℝ) (g : P → ℝ) (k : P) (δ : ℝ) (c : S) : partSum uses (Function.update g k (g k + δ)) c = partSum uses g c + uses c k * δ",
    "audited": true
+  },
+  {
+   "id": "superpose_merge",
+   "module": "Associative",
+   "kind": "theorem",
+   "doc": "Two memories merge by adding their fields.",
+   "statement": "theorem superpose_merge (a b : List (E × ℝ)) : superpose (a ++ b) = superpose a + superpose b",
+   "audited": true
+  },
+  {
+   "id": "superpose_order_free",
+   "module": "Associative",
+   "kind": "theorem",
+   "doc": "The field does not depend on the order in which the items arrived.",
+   "statement": "theorem superpose_order_free {a b : List (E × ℝ)} (h : a.Perm b) : superpose a = superpose b",
+   "audited": true
+  },
+  {
+   "id": "readout_crosstalk",
+   "module": "Associative",
+   "kind": "theorem",
+   "doc": "Reading the field with a unit key returns its value up to crosstalk: at most `ε` times the total size of the other values, when every other key is within `ε` of orthogonal to it.",
+   "statement": "theorem readout_crosstalk [Fintype ι] [DecidableEq ι] (k : ι → E) (v : ι → ℝ) (i : ι) {ε : ℝ} (hunit : (inner (k i) (k i) : ℝ) = 1) (hε : ∀ j, j ≠ i → |(inner (k i) (k j) : ℝ)| ≤ ε) : |(inner (k i) (∑ j, v j • k j) : ℝ) - v i| ≤ ε * ∑ j ∈ univ.erase i, |v j|",
+   "audited": true
+  },
+  {
+   "id": "readout_exact",
+   "module": "Associative",
+   "kind": "theorem",
+   "doc": "Orthogonal keys give exact lookup: the superposition memory is then a table.",
+   "statement": "theorem readout_exact [Fintype ι] [DecidableEq ι] (k : ι → E) (v : ι → ℝ) (i : ι) (hunit : (inner (k i) (k i) : ℝ) = 1) (horth : ∀ j, j ≠ i → (inner (k i) (k j) : ℝ) = 0) : (inner (k i) (∑ j, v j • k j) : ℝ) = v i",
+   "audited": true
+  },
+  {
+   "id": "softmax_margin",
+   "module": "Associative",
+   "kind": "theorem",
+   "doc": "Retrieval by softmax concentrates on the best match: if every other stored item is less similar by at least `Δ`, the total weight is at most the best match's weight times `1 + (N - 1) e^{-βΔ}`.",
+   "statement": "theorem softmax_margin [Fintype ι] [DecidableEq ι] (s : ι → ℝ) (k : ι) {β Δ : ℝ} (hβ : 0 ≤ β) (h : ∀ j, j ≠ k → s j ≤ s k - Δ) : ∑ j, Real.exp (β * s j) ≤ Real.exp (β * s k) * (1 + (Fintype.card ι - 1) * Real.exp (-(β * Δ)))",
+   "audited": true
+  },
+  {
+   "id": "softmax_weight_lower",
+   "module": "Associative",
+   "kind": "theorem",
+   "doc": "Hence the weight softmax retrieval puts on the best match is at least `1 / (1 + (N - 1) e^{-βΔ})`, which tends to 1 as the sharpness `β` grows.",
+   "statement": "theorem softmax_weight_lower [Fintype ι] [DecidableEq ι] (s : ι → ℝ) (k : ι) {β Δ : ℝ} (hβ : 0 ≤ β) (h : ∀ j, j ≠ k → s j ≤ s k - Δ) : 1 / (1 + (Fintype.card ι - 1) * Real.exp (-(β * Δ))) ≤ Real.exp (β * s k) / ∑ j, Real.exp (β * s j)",
+   "audited": true
   }
  ],
  "edges": [
@@ -1565,9 +1613,17 @@
   {
    "source": "order_recovered",
    "target": "stage_identified"
+  },
+  {
+   "source": "readout_crosstalk",
+   "target": "readout_exact"
+  },
+  {
+   "source": "softmax_margin",
+   "target": "softmax_weight_lower"
   }
  ],
- "audited": 110,
+ "audited": 116,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -1586,6 +1642,7 @@
   "Efficiency",
   "Chronology",
   "Decoding",
-  "Composition"
+  "Composition",
+  "Associative"
  ]
 }

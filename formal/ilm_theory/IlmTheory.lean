@@ -15,3 +15,4 @@ import IlmTheory.Efficiency
 import IlmTheory.Chronology
 import IlmTheory.Decoding
 import IlmTheory.Composition
+import IlmTheory.Associative

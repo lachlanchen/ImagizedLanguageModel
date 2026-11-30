@@ -115,3 +115,9 @@ open IlmTheory
 #print axioms part_predictors_dim
 #print axioms parts_determine_signs
 #print axioms part_update_transfers
+#print axioms superpose_merge
+#print axioms superpose_order_free
+#print axioms readout_crosstalk
+#print axioms readout_exact
+#print axioms softmax_margin
+#print axioms softmax_weight_lower
