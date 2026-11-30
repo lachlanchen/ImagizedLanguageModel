@@ -670,7 +670,30 @@ Let a set $G$ of transformations act on forms and let the description $\kappa$ s
 The eye is three fixed steps: cumulative-ink coordinates on both axes (the monotone rearrangement that sends the ink's distribution along an axis to the uniform one, which is also the response function that codes a signal most efficiently), stroke directions, and local pooling. It has no trained weight and knows each sign in one form. Forms that cannot be derived from print, a hand or an old script, are learned by storing the mean description of a sign's examples, with no gradient step. Where the frame removes what a few signs need, position and size, six numbers of pose are kept beside the shape.
 \end{design}
 
-%%EYE-TESTS%%
+\emph{Tests of the trained route (E30, E33).} A convolutional layer of half a million weights trained on seven faces for 3{,}268 CPU-seconds reads an unseen serif face at 94.5\% of tokens alone and 99.1\% with the reader's context (0.07 bits above the canonical page), an unseen display face at 35\% of its characters, and unseen cursive faces at 22\% and 5\%; both registered decisions failed. Half of its serif errors are ten signs that share a form with another sign of the 22{,}298-sign inventory (7 and its full-width form, o and omicron), the case of \cref{thm:legible}: 605 signs have a canonical cell identical to another sign's, and reading the canonical page by shape alone already costs 0.087 bits. Trained on for 4{,}710 further CPU-seconds with 192{,}000 handwritten and 160{,}000 historic images, the layer keeps print (99.2\%, 0.045 bits), reads real handwriting at 86.9\% of tokens with context (0.571 bits; bar 0.50, missed) and one of six historic stages within its bar of one bit.
+
+\emph{Test of the eye (E39).} With no trained weight and one printed example per sign, the eye of this section names 93.7\% of the characters of the unseen serif face (raw pixels 74.8\%, the trained layer 96.3\%) and 41.5\% of the display face's (the trained layer 34.7\%). Counted in tokens of a page it reads 84.5\% alone and 97.4\% with context, 0.156 bits above canonical; the registered bars (92.5\% alone, 0.10 bits) are missed. The lost tokens are marks that share a shape and differ in place or size, a comma read as a closing quotation mark, which the frame removes by design. Cursive faces are not read from print alone (5\%, 2\%), and neither is real handwriting (15.0\% of images; half had been predicted).
+
+Given one stored mean description per sign and no gradient step, in one memory for every kind of writing, the eye names several times more characters than the network trained on the same images:
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{2}{c}{characters named, alone} & \multicolumn{2}{c}{bits above canonical, with context} & bar \\
+Form (new instances) & eye, stored means & trained network & eye & network & \\
+\midrule
+Real handwriting & 80.3\% & 56.5\% & 0.658 & 0.571 & 0.50 \\
+Oracle bone & 58.1\% & 2.5\% & 0.653 & 1.88 & 1.0 \\
+Bronze & 53.6\% & 6.7\% & 0.961 & 2.25 & 1.0 \\
+Seal & 49.4\% & 26.3\% & 1.117 & 1.78 & 1.0 \\
+Spring and Autumn & 29.1\% & 4.2\% & 1.328 & 1.80 & 1.0 \\
+Warring States & 46.5\% & 7.8\% & 1.675 & 2.64 & 1.0 \\
+Clerical & 30.2\% & 33.5\% & 0.458 & 0.425 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The eye and its memory cost 320 CPU-seconds and 51\,MB; the network's training cost 7{,}978 CPU-seconds. Three of the six historic stages are within one bit (the network: one); the handwriting bar is missed by both.
+
+%%EYE-TESTS-2%%
 
 %======================================================================
 \section{Insights from other fields that change a design}
