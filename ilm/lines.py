@@ -205,17 +205,18 @@ def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap,
         if between >= inside - margin:  # not clearly inside a word: a space may stand here, at its cost under the memory
             cost = logp([h3(signs) for _, signs, _ in states], [space + 2] * len(states))
             starts += [(score + between + float(c), signs + (space,), pieces) for (score, signs, pieces), c in zip(states, cost)]
-        for s in by_start.get(i, []):
+        here = by_start.get(i, [])
+        if not here or not starts:
+            continue
+        cand = np.concatenate([top[s] for s in here])  # every sign offered by a piece that starts here
+        ctx = np.asarray([h3(signs) for _, signs, _ in starts], np.int64)
+        lp = logp(np.repeat(ctx, len(cand), 0), np.tile(cand + 2, len(starts))).reshape(len(starts), len(cand))  # one call to the memory for this atom
+        for a, s in enumerate(here):
             j = segs[s][1]
-            ctxs, ys, meta = [], [], []
-            for score, signs, pieces in starts:
-                ctx = h3(signs)
-                for c, sm in zip(top[s], sim[s]):
-                    ctxs.append(ctx)
-                    ys.append(int(c) + 2)
-                    meta.append((score, signs, pieces, int(c), float(sm)))
-            for (score, signs, pieces, c, sm), l in zip(meta, logp(ctxs, ys)):
-                beams.setdefault(j, []).append((score + weight * sm * ink[s] + float(l), signs + (c,), pieces + (s,)))
+            shape = weight * sim[s] * ink[s]
+            for b, (score, signs, pieces) in enumerate(starts):
+                for m in range(k):
+                    beams.setdefault(j, []).append((score + float(shape[m]) + float(lp[b, a * k + m]), signs + (int(top[s, m]),), pieces + (s,)))
     final = max(beams.get(len(A), [(0.0, (), ())]), key=lambda z: z[0])
     pieces = [cells[s] for s in final[2]]
     return list(final[1]), pieces
