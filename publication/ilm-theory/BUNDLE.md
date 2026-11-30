@@ -1,47 +1,56 @@
-# Imagized Language Model: article, proofs, dataset, model and results in one bundle
+# Imagized Language Model: papers, proofs, model, dataset and results in one bundle
 
-Built 30 November 2026 from branch `claude/repo-review-o8tuzn`.
+Built 30 November 2026 from branch `claude/repo-review-o8tuzn` of `lachlanchen/ImagizedLanguageModel`.
 
 | Folder | What it is | Start with |
 |---|---|---|
-| `1_article_nature/` | The research article in Nature layout: LaTeX source, PDF, figures. Numbers and figures are generated from the frozen result files. | `article.pdf` |
-| `2_theory_paper/` | The long theory paper: every theorem with its test (29 pages). | `ilm_theory.pdf` |
-| `3_interactive_page/` | The interactive theory page with the new section on one sign across eras. | `python3 -m http.server` in the folder, then open `index.html` |
-| `4_proofs_lean/` | 148 results in Lean 4.12 with Mathlib, none with an unproved step; the axiom audit of 110 of them. | `IlmTheory/*.lean`, `ilm_theory_axioms.txt` |
-| `5_results/` | Every test's protocol (written before its code) and result, with the frozen evidence files. | `references/*_result.md` |
-| `6_code/` | The package `ilm`, the test and dataset scripts, the unit tests. | `ilm/reader.py`, `scripts/etym/` |
-| `7_model/` | The working Chinese count reader (18 MB) and the two cross-era encoders. | `reader_zh/README.md` |
+| `0_plain_language_paper/` | **Reading by looking**: the work explained for a reader with no background, with pictures and plain numbers (8 pages). | `reading_by_looking.pdf` |
+| `1_article_nature/` | The research article in Nature layout: LaTeX source, PDF, figures. Every number and figure is generated from the frozen result files. | `article.pdf` |
+| `2_theory_paper/` | The long theory paper: every theorem with its test (34 pages). | `ilm_theory.pdf` |
+| `3_interactive_page/` | The interactive theory page. | `python3 -m http.server` in the folder, then open `index.html` |
+| `4_proofs_lean/` | 185 results in Lean 4.12 with Mathlib, none with an unproved step; the axiom audit of 146 of them. | `IlmTheory/*.lean`, `ilm_theory_axioms.txt` |
+| `5_results/` | Every test's protocol (committed before its code) and result, with the frozen evidence files. Failed predictions are kept. | `references/*_result.md` |
+| `6_code/` | The package `ilm` (the reader, the eye, the copy memory), the test and dataset scripts, the unit tests. | `ilm/reader.py`, `ilm/eye.py` |
+| `7_model/` | The working Chinese reader (45 MB: counts and copy memory) and the small trained layers used as comparisons. | `reader_zh/README.md` |
 | `8_dataset_ilm_etym/` | ILM-Etym 0.1.0: 28,274 Chinese characters with etymology, 333,323 historical glyph images in six stages, the oracle-bone corpus, English morphology and ancestry, Egyptian and Sumerian tables. `private/` holds the three parsed books; it is for your own use and is not in the public repository. | `README.md` |
+
+## What the model is
+
+It reads a page as an image and predicts what comes next, with no gradient training in its main path.
+
+1. **An eye with nothing to train** (`ilm/eye.py`). Position measured in ink (unchanged by any monotone stretch of the page), stroke directions (unchanged by ink weight), a little blur. One printed example per character. A hand or an old script is learned by storing the mean of what the eye saw in a few examples.
+2. **Sense.** The eye offers 16 candidates per cell; the reader picks the one that fits both shape and what it has read.
+3. **Four memories built by counting:** what follows three characters; what the page has said; where the last words were seen in the training text and what followed; and one image of what the page is about.
 
 ## What was found
 
 | Question | Result |
 |---|---|
-| Can a learner with no gradient step compete? | Counts, a page cache and exact-match copying reach 5.860 bits per Chinese character in 77 CPU-seconds. A small transformer is at 6.885 after two passes and 9,055 CPU-seconds; at that quality the count memory needs about 3,000 times less computation. The ratio falls as the quality demanded rises. |
-| What does more text buy? | A power law fixed in advance predicted the count memory at 2, 4 and 8 times the text to within 0.06 bits. Halving the excess loss costs about 15 times the text. With 67 million characters the count system scores 5.270 bits. |
-| Does shape beat a table? | Not overall after one pass (8.99 against 7.67 bits). On characters never seen it gives 14.7 against 34.5 bits. |
-| Does shape carry sound? | Yes: 4.87 bits of the Mandarin syllable, 60 % of its uncertainty. Not more sharply for older stages, against the prediction. |
-| Can one sign be followed across eras? | An encoder matches unseen seal characters to their modern form 11.5 % of the time among 5,400 (raw pixels 0.4 %). The six historical stages sort into their historical order from shape alone. |
-| Can an old page be read? | Shape alone reads 3 % of a seal page, context alone 3 %, both together 22 %. The page is still 3.3 bits per character worse than its modern form; the 1-bit bar failed. |
-| Do radical classes help a count learner? | By 0.003 bits: real by the registered rule, too small to matter. |
-| Does a neural correction on the count system help? | Not with a table lexicon after 1,024 updates (5.8605 against 5.8601). The pixel version is still running. |
+| Can a learner with no gradient step compete? | Counts, a page cache and page copying: 5.860 bits per Chinese character in 77 CPU-seconds. A small transformer is at 6.885 after 9,055 CPU-seconds; at that quality the counting model needs about 3,000 times less computation. The ratio falls as the quality demanded rises. |
+| Copying from the training text | Gains 0.099, 0.143, 0.173, 0.203 bits at 2²³ to 2²⁶ characters (predicted in advance to keep growing): 5.067 bits at 2²⁶. |
+| The page as one image | Tilting the counts by a 64×64 image of the page gains 0.117 bits at 2²³ characters and grows with text; with shuffled images it loses 0.116. With the copy memory: 5.658 bits (the two gains add, 93%). |
+| An eye with nothing to train | Names 93.7% of the characters of an unseen serif face (raw pixels 74.8%). On 47 typefaces never scored before, with context: 94.1% of tokens at the median (raw pixels 38%), thirty faces above 90%. Display faces made of outlines or blocks and running script are not read. Two of the three registered bars were missed. |
+| Learning a hand or an old script without training | From one stored mean per character: 80% of real handwritten characters (a trained network: 57%), 58% of oracle-bone characters (network: 2.5%), 54% bronze, 49% seal. 320 CPU-seconds against 7,978 of training. |
+| Meaning as an image | Characters of one kind have similar images; good and bad are separated with an area under the curve of 0.99; the sum of two characters' images predicts the word's (3.9% exact among 4,817, against 2.4%; predicted sizes not reached). |
+| Does shape beat a table? | Not on average after one pass. On characters never seen it wins by a wide margin, also inside the hybrid (2.4 bits). |
+| One sign across eras | The six historical stages sort into their historical order from shape alone; an old page read as a cipher: 44% of a seal page. |
 
-Failed predictions are kept in the ledger at the end of the article.
+Failed predictions are in the ledger at the end of the article and in each result file.
 
 ## Run the model
 
 ```
 cd 6_code
 python3 -m ilm.reader write --model ../7_model/reader_zh --prompt "中國歷史上" --chars 120 --png page.png
-python3 -m ilm.reader read  --model ../7_model/reader_zh --image page.png --chars 120 --png next.png
-python3 -m ilm.reader build --text any_utf8_text.txt --out my_reader      # any script
+python3 -m ilm.reader read  --model ../7_model/reader_zh --image page.png --chars 120 --png next.png   # any typeface: the eye is the default
+python3 -m ilm.reader build --text any_utf8_text.txt --copy --out my_reader                          # any script
 ```
 
-Needs Python 3 with numpy and Pillow, and the Noto Sans CJK font for page images.
+Needs Python 3 with numpy, Pillow and PyTorch (for the eye's convolutions), and the Noto Sans CJK font for page images.
 
 ## Not in the bundle
 
-* Raw training text and the EVOBC image archive (5 GB); the scripts fetch them from pinned sources.
+* Raw training text, the EVOBC image archive (5 GB), the handwriting set and the extra typefaces; the scripts fetch them from pinned sources with their licences.
 * Richard Sears' collection (hanziyuan.net): the site asks not to be crawled, so it was not fetched.
 * Your two scanned books, which exceed the Drive connector's 10 MB limit and have no text layer.
-* Tests still running when the bundle was made: the pixel correction on the count system, the ten-pass transformer, and the decipherment-style reading test (E24).
+* Tests still running when the bundle was made: E41 (the reader adapting to a page), E36 (copy memory over 2²⁷ characters), the ten-pass transformer.
