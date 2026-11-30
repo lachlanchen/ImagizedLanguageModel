@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{graphicx,xcolor,parskip,microtype,enumitem,booktabs,pgfplots,tcolorbox,hyperref}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{14213D}\definecolor{blue}{HTML}{08306B}\definecolor{soft}{HTML}{EEF3FA}\definecolor{warm}{HTML}{C9541A}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\input{../nature/numbers.tex}
+\newcommand{\zh}[1]{\raisebox{-0.18em}{\includegraphics[height=1.05em]{figures/zh/#1.png}}}
+\newtcolorbox{key}{colback=soft,colframe=soft,boxrule=0pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+\newcommand{\head}[1]{\vspace{0.8em}{\Large\bfseries\color{blue}#1}\par\vspace{0.2em}}
+\setlist{itemsep=0.25em,topsep=0.3em}
+\color{ink}
+\begin{document}
+
+{\Huge\bfseries\color{blue} Reading by looking}\\[0.5em]
+{\Large A language model that sees its text. A plain account of what it is, how it works and how well.}\\[0.3em]
+{\small The full paper, the proofs and all code are in the same repository: \texttt{publication/ilm-theory/nature/article.pdf}, \texttt{formal/ilm\_theory}.}
+
+\begin{key}
+\textbf{The idea in four sentences.} Computer programs that handle language are usually given text as a list of numbers, one number per character. This model is given a picture of the page and has to read it, as a person does. To read, it uses an \emph{eye} that has nothing to learn, and to understand what it reads it uses four kinds of memory that are built by counting, not by the long trial-and-error training that today's language models need. On the task we measured, it reaches a better score in about a minute on an ordinary processor than a small neural network reaches in two and a half hours.
+\end{key}
+
+\head{1. Why give a language model pictures?}
+People read with their eyes. A written character is a shape, and the shape carries things that a bare number does not: which characters are related, how one was written three thousand years ago, whether a page is printed or written by hand. A model that reads shapes can, in principle, read any of these. A model that is handed numbers cannot even be shown them.
+
+The price is that shapes vary. The same character looks different in every typeface, in bold, in a narrow face, in handwriting. A reader has to see through that. The next section is about how.
+
+\head{2. The eye: how the model sees a character}
+A person who has learned a character in one typeface reads it in a typeface they have never seen. Nobody trains them on the new typeface. So the ability cannot be a memory of typefaces. It has to be a way of describing a shape that simply does not change when the typeface does.
+
+The model's eye is such a description. It has three steps, and no part of it is trained.
+
+\begin{enumerate}[leftmargin=1.4em]
+\item \textbf{Measure position in ink, not in millimetres.} Instead of asking ``how far from the left edge is this point?'', the eye asks ``how much of the character's ink lies to the left of this point?'', and the same from top to bottom. A character that is moved, enlarged, squeezed narrow or stretched wide gives the same answers. We prove this: \emph{any} stretching of the page that keeps left to the left of right leaves the description unchanged.
+\item \textbf{Note the direction of each stroke.} A stroke runs in the same direction whether it is thin or bold, grey or black. We prove that too.
+\item \textbf{Blur slightly.} What is left are small wobbles, and a little blurring makes the eye indifferent to them.
+\end{enumerate}
+
+\begin{center}
+\includegraphics[width=0.98\linewidth]{../nature/figures/eye.png}
+\end{center}
+{\small\textbf{Figure 1. One character, eight forms, as the eye sees them.} Top row: two characters (\emph{bright} and \emph{tall}) as written in print, bold, a serif face, regular script, a rounded face, a narrow face, a brush face and one person's handwriting. Middle row: the same cells measured in ink. The narrow face and the small handwriting now fill the frame like the rest. Bottom row: stroke directions, one colour per direction. The numbers say how similar each form is to plain print (1 is identical), first comparing raw pixels and then comparing what the eye reports.}
+
+Each character is known to the model in \emph{one} form only, plain print. To read a cell it describes the cell with the eye and looks for the known character whose description is closest.
+
+\ifdefined\nEyeSerifAloneTokens
+\begin{key}
+\textbf{How well the eye reads typefaces it was never shown.} On a page of 262,144 characters set in a serif typeface, comparing raw pixels reads \nEyeSerifRawTokens\% of the characters. The eye reads \nEyeSerifAloneTokens\%. Reading with context as well (next section) reads \nEyeSerifContextTokens\%.\ifdefined\nNetSerifContextTokens{} A neural network trained on seven typefaces for an hour of processor time reads \nNetSerifAloneTokens\% alone and \nNetSerifContextTokens\% with context. The eye was trained on nothing.\fi
+\end{key}
+\fi
+
+\head{3. Reading like a person: shape and sense together}
+Some shapes cannot be told apart by looking. The letter \texttt{o} and the Greek letter omicron are the same shape. So are the digit 7 and its wide form used in East Asian text, and \zh{5929} (sky) is one small stroke away from \zh{592D} (to die young). No eye, human or mechanical, can settle these from the shape alone, and we prove that as well: if two characters share a shape, shape alone cannot always be right.
+
+People do not notice the problem, because they read for sense. So does the model. For every cell the eye offers its sixteen best guesses, and the model picks the guess that fits both the shape and what it has read so far.
+
+\head{4. Understanding what was read: four memories, none of them trained}
+To understand text is, to a first approximation, to know what is likely to come next. The model answers four plain questions about the next character.
+
+\begin{enumerate}[leftmargin=1.4em]
+\item \textbf{What usually follows the last three characters?} It has counted this in a large text.
+\item \textbf{What has this page already said?} Words that have appeared tend to appear again.
+\item \textbf{Where have I seen these last few words before, and what came next there?} It keeps the text it learned from and looks the phrase up.
+\item \textbf{What is this page about?} It makes one picture of the whole page and compares it with a picture kept for each character (Figure 2).
+\end{enumerate}
+
+All four are made by \emph{counting}. Nothing is adjusted by trial and error, which is how neural networks learn and why they need so much computation.
+
+\begin{center}
+\includegraphics[width=0.86\linewidth]{../nature/figures/page_images.png}
+\end{center}
+{\small\textbf{Figure 2. The page as one picture.} Left: three short passages the model had never seen. Middle: the picture of each page; every dot is one common character that the passage uses. Right: the ten characters the picture most strongly ``calls for'' that the passage has \emph{not} used yet. After a passage about the legendary kings Yao and Shun, the first character called for is \zh{79B9}, Yu, the king who came after them. After a passage about forests come \emph{shrub}, \emph{wet} and \emph{warm}. After a list of actors born in 1986 come \emph{male}, \emph{actor}, \emph{idol}, and two sports.}
+
+\head{5. How well does it work?}
+We score a model by a guessing game. Before each character of a text it has never seen, the model spreads its bets over all \nChoicesNone{} characters it knows. The score says how unsure it was: ``as unsure as if it had to choose among $N$ equally likely characters''. Smaller is better. A model that knew nothing would be at $N=\nChoicesNone$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xbar, bar shift=0pt, width=0.62\linewidth, height=6.4cm, xmode=log, xmin=20, xmax=90000, bar width=11pt,
+  ytick={0,1,2,3,4,5}, yticklabels={{more text (67 million characters), 5 minutes},{all four memories, about 2 minutes},{counting and page memory, 77 seconds},{counting alone, 14 seconds},{small neural network, 2.5 hours},{knows nothing}},
+  yticklabel style={font=\small, align=right}, xlabel={as unsure as choosing among this many characters (smaller is better)}, xlabel style={font=\small},
+  nodes near coords, nodes near coords align={horizontal}, nodes near coords style={font=\small, anchor=west}, point meta=explicit symbolic, axis lines*=left, xtick={30,100,1000,10000}, xticklabels={30,100,{1,000},{10,000}}, enlarge y limits=0.12]
+\addplot[fill=blue!70!black, draw=none] coordinates {(\nChoicesBig,0)[\nChoicesBig] (\nChoicesBoth,1)[\nChoicesBoth] (\nChoicesCount,2)[\nChoicesCount] (\nChoicesCounts,3)[\nChoicesCounts]};
+\addplot[fill=warm, draw=none] coordinates {(\nChoicesNeural,4)[\nChoicesNeural]};
+\addplot[fill=gray!50, draw=none] coordinates {(22298,5)[{\nChoicesNone}]};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 3. The guessing game on Chinese Wikipedia.} Blue: the counting model with more and more of its memories. Orange: a small neural network (a transformer with two million adjustable numbers) given the same text. All times are on one ordinary processor without a graphics card.}
+
+\begin{itemize}[leftmargin=1.4em]
+\item Counting what follows three characters brings the model from \nChoicesNone{} choices to \nChoicesCounts{} in 14 seconds.
+\item Adding the memory of the page brings it to \nChoicesCount{} in \nCountSystemCPU{} seconds.
+\item Adding the two memories in questions 3 and 4 brings it to \nChoicesBoth.
+\item With eight times more text it reaches \nChoicesBig.
+\item The small neural network, after \nTPasses{} passes over the text and two and a half hours, stands at \nChoicesNeural. To reach that level the counting model needs about three seconds: roughly \nComputeMultiplier{} times less computation.
+\end{itemize}
+
+\begin{key}
+\textbf{A caution we owe the reader.} The neural network here is small, and it is still improving as it trains. A large modern language model, trained for months on thousands of graphics processors, is far better than anything in this paper. What the comparison shows is that the first, large part of learning a language can be done by counting, hundreds to thousands of times more cheaply, and that a model can do so while reading pictures.
+\end{key}
+
+\head{6. Meaning as a picture}
+The model also keeps a small picture for the \emph{meaning} of each character: a record of which common characters tend to stand near it. Nobody tells it what anything means.
+
+\begin{center}
+\includegraphics[width=0.5\linewidth]{../nature/figures/meaning_images.png}
+\end{center}
+{\small\textbf{Figure 4. Meaning pictures.} Each row holds four characters of one kind: waters, metals, ways of using words, illnesses, animals, directions. Pictures in the same row look alike.}
+
+Three things we found, and how sure we are:
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Feeling shows up as a direction.} From ten ``good'' and ten ``bad'' example characters the model sorts 39 others into good and bad almost perfectly\ifdefined\nValenceAUC{} (\nValenceAUC{} on a scale where 0.5 is chance and 1 is perfect)\fi.
+\item \textbf{Meanings add up, modestly.} Adding the pictures of two characters gives something close to the picture of the two-character word they form, more often than either character alone\ifdefined\nComposeSum{} (\nComposeSum\% exact hits among \nComposeWords{} words against \nComposeSingle\%; pure chance would be \nComposeChance\%)\fi. We had predicted a much stronger effect and were wrong.
+\item \textbf{Where it fails is informative.} The words whose meaning is \emph{not} the sum of their characters are names borrowed from other languages by sound, such as \emph{Jerusalem}. That is exactly where it should fail.
+\end{itemize}
+
+\head{7. Old writing}
+We assembled a collection of Chinese characters as they were written at seven stages over three thousand years, from oracle bones to modern print: \nDataImages{} images of real inscriptions.
+
+\begin{center}
+\includegraphics[width=0.9\linewidth]{../nature/figures/lineage.png}
+\end{center}
+{\small\textbf{Figure 5. The same characters through time.} Each row is one character, from its oldest surviving form on the left to modern print on the right.}
+
+An old script is not a different typeface. It is a different set of shapes, and a person has to learn it; so does the model. Two honest results:
+\begin{itemize}[leftmargin=1.4em]
+\item Shown only how \emph{half} of the characters changed over time, a small network could match never-seen ancient characters to their modern forms about 25 times better than comparing pixels, though still only one time in nine.
+\item Using sense as well as shape, and treating an old page as a code to be cracked, the model read \ifdefined\nDecipherSeal\nDecipherSeal\%\else nearly half\fi{} of a page in 2,200-year-old seal script. That is far from fluent.
+\end{itemize}
+
+\head{8. What is proved, in plain words}
+The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 182 such results. Among them:
+\begin{itemize}[leftmargin=1.4em]
+\item Measuring position in ink ignores every stretching of the page. Stroke direction ignores how heavy the ink is.
+\item An eye with these properties needs \emph{one} example of each character. A reader that only memorises pictures needs one example for every character in every variation: the saving is the number of variations.
+\item If two characters share a shape, no reader can be exact from shape alone; shape and context together are never worse than either.
+\item Counts can be added up in any order and split across machines with exactly the same result.
+\item Tilting a prediction towards what the page is about, in the way the model does, is the best possible way to combine what each character of the page suggests.
+\item How much more text a better score costs follows a simple law, and an advantage that lasts has to come from that law's exponent, not from a head start.
+\end{itemize}
+
+\head{9. What did not work}
+Every experiment was written down, with its pass mark, before it was run, and failures were kept. Some of them:
+\begin{itemize}[leftmargin=1.4em]
+\item Reading characters as pictures did not beat a plain list of numbers on average. Pictures help on rare and never-seen characters, by a wide margin, and cost a little on common ones.
+\item A neural network added on top of the counting model improved it by one thousandth of a point, for 87 times the computation.
+\item A network trained on seven typefaces did not learn to read cursive faces it had not seen. That failure is why the eye in section 2 exists.
+\item Several of our own predictions about meaning pictures were too optimistic, as noted above.
+\end{itemize}
+
+\head{10. What this is not}
+It is not a chatbot. It predicts and reads; it does not plan what to say, and text it writes freely has sensible phrases and no thread. It was built and tested on one processor, on Chinese Wikipedia and a collection of historical inscriptions. It does not yet find the characters on a photograph of a page; it is shown them cell by cell. These are the next things to do.
+
+\vfill
+{\small\color{gray} All numbers come from result files frozen before this text was written and are regenerated from them when the paper is built. Version of \today.}
+\end{document}

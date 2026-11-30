@@ -26,7 +26,7 @@ FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 CHARS = "明高"
 FORMS = [("Noto Sans Regular", "print (the form\nthe model knows)"), ("Noto Sans Bold", "bold"), ("Noto Serif Regular", "serif"), ("LXGW WenKai", "regular script"),
          ("ZCOOL KuaiLe", "rounded"), ("ZCOOL QingKe HuangYou", "condensed"), ("Ma Shan Zheng", "brush"), ("hand", "a person's hand")]
-S, PAD, LAB = 4, 12, 92
+S, PAD, LAB = 4, 12, 112
 
 
 def main():
@@ -38,9 +38,9 @@ def main():
     eye = Eye(**design)
     hc, hl, hs = np.load(ROOT / "data/hand/cells.npy"), np.load(ROOT / "data/hand/char.npy"), np.load(ROOT / "data/hand/sample.npy")
     tile = 32 * S
-    small = ImageFont.truetype(FONT, 13, index=2)
+    small = ImageFont.truetype(FONT, 17, index=2)
     W = PAD + LAB + len(FORMS) * (tile + PAD)
-    block = 3 * (tile + 4) + 58
+    block = 3 * (tile + 4) + 72
     sheet = Image.new("RGB", (W, PAD + len(CHARS) * (block + PAD)), (255, 255, 255))
     d = ImageDraw.Draw(sheet)
     hues = np.array([colorsys.hsv_to_rgb(k / 8, 0.85, 1.0) for k in range(8)], np.float32)
