@@ -184,3 +184,5 @@ open IlmTheory
 #print axioms PageDecides.same_contexts_same_evidence
 #print axioms PageDecides.enough_contexts
 #print axioms PageDecides.unread_decays_geometrically
+#print axioms PageDecides.gap_protects
+#print axioms PageDecides.kept_is_no_less_probable

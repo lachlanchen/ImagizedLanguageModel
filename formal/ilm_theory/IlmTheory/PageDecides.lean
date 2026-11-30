@@ -176,6 +176,28 @@ theorem unread_decays_geometrically {κ : Type*} (T : Finset κ) (fail : κ → 
   calc ∏ y in T, fail y ≤ ∏ _y in T, ρ := Finset.prod_le_prod h0 h1
     _ = ρ ^ T.card := by rw [Finset.prod_const]
 
+/-- **The surest first.** Let the evidence the reader measures for each sign differ
+from the true evidence by at most `δ` (some of the contexts it used were misread). If
+the measured evidence of one sign exceeds every other by more than `2 * δ`, that sign
+has the greatest true evidence as well. A form with a large gap can be committed
+before the rest of the page is read. -/
+theorem gap_protects {ι : Type*} (measured true_ : ι → ℝ) (δ : ℝ) (i : ι)
+    (h : ∀ j, |measured j - true_ j| ≤ δ) (hgap : ∀ j, j ≠ i → measured j + 2 * δ < measured i) :
+    ∀ j, j ≠ i → true_ j < true_ i := by
+  intro j hj
+  have hj' := abs_le.mp (h j)
+  have hi' := abs_le.mp (h i)
+  have := hgap j hj
+  linarith [hj'.1, hi'.2]
+
+/-- **Two ways, one judge.** Keeping, of two readings, the one under which the page
+is more probable gives a page at least as probable as either. -/
+theorem kept_is_no_less_probable {X : Type*} (J : X → ℝ) (a b : X) :
+    J a ≤ J (if J a < J b then b else a) ∧ J b ≤ J (if J a < J b then b else a) := by
+  split_ifs with h
+  · exact ⟨h.le, le_refl _⟩
+  · exact ⟨le_refl _, not_lt.mp h⟩
+
 /-- **One sign per form.** Two forms want the same sign. The first has evidence `a₁`
 for it and `a₂` for its next choice, the second `b₁` and `b₂`. Letting the form with
 the larger gap keep the sign gives the larger total. -/

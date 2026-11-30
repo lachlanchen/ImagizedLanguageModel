@@ -1713,6 +1713,22 @@
    "audited": false
   },
   {
+   "id": "gap_protects",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "**The surest first.** Let the evidence the reader measures for each sign differ from the true evidence by at most `δ` (some of the contexts it used were misread). If the measured evidence of one sign exceeds every other by more than `2 * δ`, that sign has the greatest true evidence as well. A form with a large gap can be committed before the rest of the page is read.",
+   "statement": "theorem gap_protects {ι : Type*} (measured true_ : ι → ℝ) (δ : ℝ) (i : ι) (h : ∀ j, |measured j - true_ j| ≤ δ) (hgap : ∀ j, j ≠ i → measured j + 2 * δ < measured i) : ∀ j, j ≠ i → true_ j < true_ i",
+   "audited": false
+  },
+  {
+   "id": "kept_is_no_less_probable",
+   "module": "PageDecides",
+   "kind": "theorem",
+   "doc": "**Two ways, one judge.** Keeping, of two readings, the one under which the page is more probable gives a page at least as probable as either.",
+   "statement": "theorem kept_is_no_less_probable {X : Type*} (J : X → ℝ) (a b : X) : J a ≤ J (if J a < J b then b else a) ∧ J b ≤ J (if J a < J b then b else a)",
+   "audited": false
+  },
+  {
    "id": "surer_form_keeps_the_sign",
    "module": "PageDecides",
    "kind": "theorem",
@@ -2263,7 +2279,7 @@
    "target": "kept_rounds_never_lower"
   }
  ],
- "audited": 179,
+ "audited": 181,
  "sorry_free": true,
  "modules": [
   "Information",
