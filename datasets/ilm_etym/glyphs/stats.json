@@ -1,0 +1,87 @@
+{
+ "format": {
+  "bitmap": "64x64, one bit per pixel, ink = 1, row-major, most significant bit first (numpy packbits)",
+  "inner_box": "the glyph is scaled to fit 60x60 and centred",
+  "bytes_per_glyph": 512
+ },
+ "evobc": {
+  "licence": "CC BY-NC-SA 4.0",
+  "source": "HaisuGuan/EVOBC (Data-EN.zip)",
+  "zip_sha256": "c241a53b4409be003d85a1ad6685a5bed64402a5d79f23d44f219d2869cb3c72",
+  "per_stage": {
+   "oracle": {
+    "images": 75681,
+    "characters": 1762,
+    "unreadable_or_empty": 0,
+    "bytes": 9238902
+   },
+   "bronze": {
+    "images": 47314,
+    "characters": 3452,
+    "unreadable_or_empty": 0,
+    "bytes": 6249067
+   },
+   "seal": {
+    "images": 13432,
+    "characters": 9147,
+    "unreadable_or_empty": 2,
+    "bytes": 1895477
+   },
+   "spring_autumn": {
+    "images": 9118,
+    "characters": 1905,
+    "unreadable_or_empty": 13,
+    "bytes": 1108934
+   },
+   "warring_states": {
+    "images": 80042,
+    "characters": 7222,
+    "unreadable_or_empty": 0,
+    "bytes": 12338025
+   },
+   "clerical": {
+    "images": 3568,
+    "characters": 2890,
+    "unreadable_or_empty": 0,
+    "bytes": 390571
+   }
+  },
+  "images": 229155
+ },
+ "obimd": {
+  "licence": "CC BY 4.0",
+  "source": "KLOBIP/OBIMD (data.json, Main-character.json, facsimile.zip)",
+  "pieces": 10077,
+  "groups": 21941,
+  "signs": 115319,
+  "signs_with_modern_character": 91392,
+  "distinct_labels": 1731,
+  "distinct_modern_characters": 1723,
+  "glyph_images": 104168,
+  "not_stored": {
+   "empty_crop": 11151
+  },
+  "bytes": 10908813
+ },
+ "regular_strokes": {
+  "licence": "Arphic Public License",
+  "source": "skishore/makemeahanzi graphics.txt",
+  "characters": 9574,
+  "coordinates": "1024-unit em square, y up, origin offset as in the source (y' = 900 - y for display)",
+  "bytes": 12378044
+ },
+ "modern_fonts": {
+  "sans (hei)": {
+   "file": "NotoSansCJK-Regular.ttc",
+   "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+   "licence": "SIL Open Font License 1.1",
+   "note": "the modern form read by the models (face index 2, SC)"
+  },
+  "serif (song/ming)": {
+   "file": "NotoSerifCJK-Regular.ttc",
+   "sha256": "93069d8e9e45d515cc421c971a79e6a5777704b348e36a9ef86578bf58adef77",
+   "licence": "SIL Open Font License 1.1",
+   "note": "print form; used in the serif test (E12a)"
+  }
+ }
+}
