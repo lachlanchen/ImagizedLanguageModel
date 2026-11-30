@@ -36,6 +36,9 @@ three steps of that description, and what they are worth in examples.
   gives about a form's sign is the ratio of the sign's probability in that context
   to its base rate; adding up the probabilities themselves counts the base rate
   once per occurrence and hands frequent signs every common form (E41, E42).
+* `page_rate_log_ratio_nonpos` : with the base rate measured as the reader's own
+  average on the page, a sign's log-ratios over the page add up to at most zero,
+  so no sign gains merely by being over-predicted (E45).
 -/
 
 open Finset
@@ -221,6 +224,25 @@ theorem naive_pooling_overcounts {C : Type*} (prior : C → ℝ) (L q : ι → C
   simp_rw [hq]
   rw [Finset.prod_div_distrib, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
   ring
+
+/-- **Measured on the page, no sign earns evidence on average.** Let `p i` be the
+reader's probability of one sign at each position `i` of a page and let its base
+rate be their mean. Then the log-ratios of `p i` to that mean add up to at most
+zero: a sign gains only at the places that call for it more than the page does in
+general. A base rate taken from elsewhere has no such guarantee, and a sign the
+reader over-predicts everywhere would gain at every occurrence of any form (E45). -/
+theorem page_rate_log_ratio_nonpos [Nonempty ι] (p : ι → ℝ) (hp : ∀ i, 0 < p i) :
+    ∑ i, Real.log (p i / ((∑ j, p j) / Fintype.card ι)) ≤ 0 := by
+  have hn : (0 : ℝ) < Fintype.card ι := by exact_mod_cast Fintype.card_pos
+  have hs : 0 < ∑ j, p j := Finset.sum_pos (fun i _ => hp i) Finset.univ_nonempty
+  have hr : 0 < (∑ j, p j) / Fintype.card ι := div_pos hs hn
+  calc ∑ i, Real.log (p i / ((∑ j, p j) / Fintype.card ι))
+      ≤ ∑ i, (p i / ((∑ j, p j) / Fintype.card ι) - 1) :=
+        Finset.sum_le_sum fun i _ => Real.log_le_sub_one_of_pos (div_pos (hp i) hr)
+    _ = 0 := by
+        rw [Finset.sum_sub_distrib, ← Finset.sum_div, Finset.sum_const, Finset.card_univ,
+          nsmul_eq_mul, mul_one]
+        field_simp
 
 end Adaptation
 

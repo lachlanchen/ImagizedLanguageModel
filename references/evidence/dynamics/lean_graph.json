@@ -1495,6 +1495,14 @@
    "doc": "**Adding up probabilities in context counts the base rate once per occurrence.** The product of the in-context probabilities is the joint weight times `prior c ^ (n - 1)`, here written with `n` and one factor moved: a frequent sign gains a factor of its base rate at every occurrence, whatever its shape.",
    "statement": "theorem naive_pooling_overcounts {C : Type*} (prior : C → ℝ) (L q : ι → C → ℝ) (Z : ι → ℝ) (hq : ∀ i c, q i c = L i c * prior c / Z i) (c : C) : ∏ i, q i c = prior c ^ Fintype.card ι * (∏ i, L i c) / ∏ i, Z i",
    "audited": true
+  },
+  {
+   "id": "page_rate_log_ratio_nonpos",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**Measured on the page, no sign earns evidence on average.** Let `p i` be the reader's probability of one sign at each position `i` of a page and let its base rate be their mean. Then the log-ratios of `p i` to that mean add up to at most zero: a sign gains only at the places that call for it more than the page does in general. A base rate taken from elsewhere has no such guarantee, and a sign the reader over-predicts everywhere would gain at every occurrence of any form (E45).",
+   "statement": "theorem page_rate_log_ratio_nonpos [Nonempty ι] (p : ι → ℝ) (hp : ∀ i, 0 < p i) : ∑ i, Real.log (p i / ((∑ j, p j) / Fintype.card ι)) ≤ 0",
+   "audited": true
   }
  ],
  "edges": [
@@ -1975,7 +1983,7 @@
    "target": "pooled_right_by_majority"
   }
  ],
- "audited": 148,
+ "audited": 149,
  "sorry_free": true,
  "modules": [
   "Information",

@@ -153,3 +153,4 @@ open IlmTheory
 #print axioms pooled_right_by_majority
 #print axioms pooled_posterior
 #print axioms naive_pooling_overcounts
+#print axioms page_rate_log_ratio_nonpos
