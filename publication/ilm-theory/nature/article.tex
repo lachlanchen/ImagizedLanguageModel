@@ -76,6 +76,9 @@ How much text does a given quality cost? The count memory's loss at six sizes fr
 
 \ifdefined\nCorpusGain
 One change to the learner did better than the law. The page cache copies what followed an earlier occurrence of the last few characters on the page; the same can be done against the whole training text. Proposing what followed the longest exact match of 4 to 12 characters anywhere in that text lowers the loss by \nCorpusGain{} bits at $2^{23}$ characters (\nCorpusGainLo--\nCorpusGainHi) and by \nCorpusGainSmall{} bits at $2^{18}$: its value grows with data, where classes of similar meaning or shape gave gains that shrank\ifdefined\nClassGain{} (\nClassGainSmall{} to \nClassGain{} bits)\fi. The fitted curve has a lower floor, and a learner with a lower floor reaches qualities the other never does (Methods).
+\ifdefined\nSuffixGainD
+A suffix array of the training text searches every length from 4 to 24 characters at once and lets the text grow. We registered that the gain would keep growing up to $2^{26}$ characters and reach at least 0.15 bits there. It was \nSuffixGainA, \nSuffixGainB, \nSuffixGainC{} and \nSuffixGainD{} bits at $2^{23}$, $2^{24}$, $2^{25}$ and $2^{26}$ characters (\nSuffixGainLo--\nSuffixGainHi{} at the largest), where the system scores \nSuffixBits{} bits per character against \nSuffixBase{} in \nSuffixCPU{} CPU-seconds. More text gives more and longer matches: \nSuffixMatchedSmall\% of test characters had one at $2^{23}$ and \nSuffixMatched\% at $2^{26}$, and after a match of 24 characters the next character costs \nSuffixLongBits{} bits in place of \nSuffixLongBase.
+\fi
 \fi
 
 For any learner on such a curve the price of quality is a formula. Halving the excess loss over $h$ costs the factor $2^{1/\gamma}$ in text, here about \nFitHalving. Two learners with the same exponent differ by a constant factor in text at every quality; with different exponents the factor grows as a power of the amount of text (Methods). A large and lasting advantage in data therefore has to come from a larger exponent, not from a better constant.
@@ -121,8 +124,20 @@ A page shows the same sign many times, and a substitution cipher is broken by ma
 \label{fig:eras}
 \end{figure*}
 
+\ifdefined\nValenceAUC
+\head{Meaning as an image}
+If form is an image, meaning can be one too, and it need not be learned by gradient. For each character we count its neighbours within two positions in the training text and keep its positive pointwise mutual information with the 1,024 most frequent characters, laid out as a 32$\times$32 field (Fig.~\ref{fig:meaning}). Nothing is fitted. Characters of one kind have similar fields: rivers and seas, metals, verbs of speech, illnesses, the four directions. \ifdefined\nMeaningVote The fields do not line up with the meaning part of the written shape by the measure we registered (\nMeaningBits{} bits), although a character's nearest fields name its meaning part \nMeaningVote\% of the time against \nMeaningMajority\% for the commonest part. \fi Feeling is a direction in the same space. The difference between the mean field of \nValenceSeeds{} seed characters, half good and half bad, separates \nValenceHeld{} further characters with an area under the curve of \nValenceAUC{} (\nValenceLo--\nValenceHi; \nValenceShuffled{} with the fields shuffled). The fields were built from an encyclopaedia and were never told about feeling. As predictors of the next character they add little: classes of similar field lowered the loss by \ifdefined\nClassGain\nClassGain\else 0.006\fi{} bits.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/meaning_images.png}
+\caption{\textbf{Meaning images built by counting.} Each tile is one character's field of association with the 1,024 most frequent characters; darker is stronger. Rows hold characters of one kind. Fields within a row are more alike than fields across rows.}
+\label{fig:meaning}
+\end{figure}
+\fi
+
 \head{What is proved}
-The claims that are mathematics are stated and proved in Lean~4 against Mathlib\cite{lean,mathlib}: 155 results, none with an unproved step, 117 of them audited down to the three standard axioms. They include the facts the design rests on. Counts merge exactly and do not depend on the order of the text; they are a sufficient statistic with a closed-form optimum; a mixture loses at most the logarithm of a weight to its best component. The gradient of a lexicon that reads shapes moves every character in proportion to a kernel of shared parts, and a lexicon built from parts has as many free values as parts. Likeness that falls along a chain makes the two ends the least similar pair and lets sorting recover the order. A reader that picks the most probable sign given shape and context is right at least as often as one using either alone. When its own output is its context, accuracy feeds back on itself, and a fixed point of the map from accuracy in to accuracy out confines a reader that starts below it\ifhaveread; the seal reader settles at \nReadSealBoth\%, where the true earlier text would give \nReadSealTrue\%\fi.
+The claims that are mathematics are stated and proved in Lean~4 against Mathlib\cite{lean,mathlib}: 165 results, none with an unproved step, 127 of them audited down to the three standard axioms. They include the facts the design rests on. Counts merge exactly and do not depend on the order of the text; they are a sufficient statistic with a closed-form optimum; a mixture loses at most the logarithm of a weight to its best component. The gradient of a lexicon that reads shapes moves every character in proportion to a kernel of shared parts, and a lexicon built from parts has as many free values as parts. Likeness that falls along a chain makes the two ends the least similar pair and lets sorting recover the order. A reader that picks the most probable sign given shape and context is right at least as often as one using either alone. When its own output is its context, accuracy feeds back on itself, and a fixed point of the map from accuracy in to accuracy out confines a reader that starts below it\ifhaveread; the seal reader settles at \nReadSealBoth\%, where the true earlier text would give \nReadSealTrue\%\fi. A function of written forms gives one answer per sign in every face exactly when it is a function of the sign, so understanding that does not depend on the face must pass through a canonical layer; such a layer can be exact only if no form is shared by two signs, and one that returns weighted candidates costs at most its own surprise at the true sign.
 
 \head{Discussion}
 The evidence supports a division of labour. What is frequent is learned fastest by counting identities, exactly and without gradients. What is on the page is best copied. Shape earns its place where those two have nothing to say: on the unseen and the rare, in sound, and across changes of form. A model built that way does not need pixels to beat a table on average, which they did not.
@@ -201,6 +216,12 @@ E28 & Does reading contexts by meaning class raise the learning exponent? & \nSo
 \fi
 \ifdefined\nCorpusGain
 E29 & Does copying from the whole training text at any length raise the exponent? & \nCorpusExponent: a gain of \nCorpusGain{} bits at $2^{23}$ characters against \nCorpusGainSmall{} at $2^{18}$; exponent \nCorpusGamma{} against \nCorpusGammaBase \\
+\fi
+\ifdefined\nSuffixGainD
+E31 & Does copying at every length keep its lead as the text grows to $2^{26}$ characters? & \nSuffixDecision: gains of \nSuffixGainA, \nSuffixGainB, \nSuffixGainC{} and \nSuffixGainD{} bits; \nSuffixBits{} against \nSuffixBase{} bits per character \\
+\fi
+\ifdefined\nValenceAUC
+E32 & Is feeling readable from meaning images built by counting? & Yes at this size: area under the curve \nValenceAUC{} (\nValenceLo--\nValenceHi) on \nValenceHeld{} held-out characters; \nValenceShuffled{} with the images shuffled \\
 \fi
 E23 & Do radical classes help a learner that only counts? & Yes by the rule, by 0.003 bits ($-$0.005 to $-$0.002): too small to matter \\
 E15 & Does a learned table correction add to the count system? & No after 1,024 updates: 5.8605 bits against 5.8601 (the pixel correction is still running) \\
