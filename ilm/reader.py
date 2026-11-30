@@ -386,7 +386,7 @@ class Reader:
             cur = nxt
         return cur
 
-    def _decide(self, shape, inst, ids, rounds):
+    def _decide(self, shape, inst, ids, rounds, both_ways=False):
         """Getting used to the page (E49, `ilm.settle`): every distinct picture on
         the page is given the sign the whole page supports, from the text on both
         sides of each occurrence, each distinct context once, any sign allowed, no
@@ -403,7 +403,11 @@ class Reader:
                 yield pos, np.stack([self.next_distribution([int(v) for v in hist[:t]]) for t in pos]).astype(np.float32)
 
         right = lambda hist, t, C: settle.right_log_probs(self.mem, eps, n, hist, t, C)
-        out, done = settle.settle(np.asarray(ids, np.int64), inst, left, n, shape, right, settle.joint_score(self.mem, eps, n, inst, shape), rounds=rounds)
+        joint = settle.joint_score(self.mem, eps, n, inst, shape)
+        if both_ways:  # E52: also work the page out from what is certain, and keep the more probable reading
+            out, done = settle.work_out(np.asarray(ids, np.int64), inst, left, settle.kn_left(self.mem, eps, n, inst), n, shape, right, joint, rounds=rounds)
+        else:
+            out, done = settle.settle(np.asarray(ids, np.int64), inst, left, n, shape, right, joint, rounds=rounds)
         return [int(v) for v in out], done
 
     def reference_slant(self):
@@ -431,8 +435,11 @@ class Reader:
         rounds: after the first reading the reader gets used to the page. Cells
         with the same picture are one form and are given one sign. rule="page"
         (E49, with the eye): the sign the whole page supports, any sign allowed
-        (`_decide`). rule="e45": the best of the eye's candidates by what stands
-        before each occurrence (`_settle`). 0 rounds turns it off.
+        (`_decide`). rule="both" (E52; not the default): the page is also worked
+        out from what is certain, the surest forms first, and the more probable of
+        the two readings is kept; use it when the eye can read little of the page.
+        rule="e45": the best of the eye's candidates by what stands before each
+        occurrence (`_settle`). 0 rounds turns it off.
         slant: the page's slant is measured from its ink and taken out inside the
         eye's frame (E50; not with stored examples, whose slant is their writers').
         memory: a directory of stored examples for the eye (`scripts/build_eye_memory.py`):
@@ -472,7 +479,7 @@ class Reader:
                     score = score + np.log(np.maximum(self.next_distribution(ids)[cand[t]], 1e-30))
                 ids.append(int(cand[t, int(score.argmax())]))
                 out.append(self.vocab[ids[-1]])
-            if context and rounds and rule == "page" and isinstance(layer, str) and layer == "eye":
+            if context and rounds and rule in ("page", "both") and isinstance(layer, str) and layer == "eye":
                 inked = np.flatnonzero(x.max(1) >= 32)
                 if len(inked):
                     _, rep, form = np.unique(seen[inked].reshape(len(inked), -1), axis=0, return_index=True, return_inverse=True)
@@ -481,7 +488,7 @@ class Reader:
                     shape = (beta / TAU) * by_sign(looked[inked[rep]], known, len(self.vocab), labels=labels, match=eye.match)
                     cells = self.cells()
                     shape[:, cells.reshape(len(cells), -1).max(1) == 0] = -1e4  # a sign with no printed form cannot be the reading of an inked cell (E50)
-                    ids, _ = self._decide(shape, inst, ids, rounds)
+                    ids, _ = self._decide(shape, inst, ids, rounds, both_ways=rule == "both")
                 out = [" " if x[t].max() < 32 else self.vocab[i] for t, i in enumerate(ids)]
             elif context and rounds:
                 ids = self._settle(seen, x, cand, sim, ids, beta / TAU, rounds)
@@ -527,7 +534,7 @@ def main():
                 p.add_argument("--layer", default="eye", help='"eye" (default; nothing trained), "pixels" (nearest printed character), or a directory with a trained layer')
                 p.add_argument("--beta", type=float, default=4.0, help="weight of shape against context")
                 p.add_argument("--memory", help="stored examples for the eye (a directory with memory.npz): handwriting and old scripts")
-                p.add_argument("--rule", default="page", choices=("page", "e45"), help="how the reader gets used to the page: the page decides (E49) or the rule of E45")
+                p.add_argument("--rule", default="page", choices=("page", "both", "e45"), help="how the reader gets used to the page: the page decides (E49, E50); both ways, for pages the eye can hardly read (E52); or the rule of E45")
                 p.add_argument("--rounds", type=int, default=3, help="rounds of getting used to the page (0: first reading only)")
                 p.add_argument("--cols", type=int, help="cells per row (default: the image width over 32)")
             p.add_argument("--prompt" if name == "write" else "--image", required=True)
