@@ -139,7 +139,7 @@ def page_log_prob(mem, eps, n_vocab, hist, inst, by_form_shape):
     return float(lp[1:].sum() + by_form_shape[np.unique(inst[inst >= 0])].sum())
 
 
-def settle(first, inst, left, n_vocab, full_shape, right, joint, rounds=3, k=16):
+def settle(first, inst, left, n_vocab, full_shape, right, joint, rounds=3, k=16, both=True, once=True, opened=True, injective=True, cand=None, shape=None):
     """Getting used to a page, in full. Each round re-reads every form from its
     contexts on both sides, each distinct context once, any sign allowed, no two
     forms the same sign. A round is kept only if it makes the page as read more
@@ -147,13 +147,17 @@ def settle(first, inst, left, n_vocab, full_shape, right, joint, rounds=3, k=16)
     the very first round fails that check, the first reading was too poor for its
     contexts to be trusted, and one round is tried that re-reads every form by the
     page's probability itself (the base rate counted at every context), which leans
-    on common signs. Returns the reading and what was done in each round."""
+    on common signs. Returns the reading and what was done in each round.
+    both, once, opened, injective: the four parts, each removable (with opened=False
+    the candidates are cand and their scores shape, as in `sweep`)."""
+    kw = dict(right=right if both else None, k=k, once=once, injective=injective)
+    kw.update(dict(full_shape=full_shape) if opened else dict(cand=cand, shape=shape))
     h, j, done = first, joint(first), []
     for _ in range(rounds):
-        c, _ = sweep(h, inst, left, n_vocab, full_shape=full_shape, right=right, k=k, once=True, injective=True)
+        c, _ = sweep(h, inst, left, n_vocab, **kw)
         jc, how = joint(c), "contexts"
         if jc <= j and not done:
-            c, _ = sweep(h, inst, left, n_vocab, full_shape=full_shape, right=right, k=k, once=True, injective=True, rate_once=False)
+            c, _ = sweep(h, inst, left, n_vocab, rate_once=False, **kw)
             jc, how = joint(c), "page probability"
         if jc <= j:
             done.append("stopped")

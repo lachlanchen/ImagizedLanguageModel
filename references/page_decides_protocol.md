@@ -14,7 +14,7 @@ From [E47](english_reading_result.md) and [E48](page_slant_result.md):
 
 ## Development (disclosed; not evidence)
 
-The rule below was developed on the 17 Latin faces of E47, on windows 0 to 1,023 of the English test text, and on seven of the 47 Chinese faces of E40 (already scored three times) on the Chinese page of E45. There, with every part in place, the median upright Latin face is read at 99.97% of its characters (E45's rule: 97.5%), the median italic at 99.98%, and five of the seven Chinese faces improve (two from 87% and 90% to 99.5% and 99.6%; the two faces the eye cannot read stay unreadable at 27% and 62%). None of this is a result. The code is `ilm/settle.py` and `Eye.frame`.
+The rule below was developed on the 17 Latin faces of E47, on windows 0 to 1,023 of the English test text, and on seven of the 47 Chinese faces of E40 (already scored three times) on the Chinese page of E45. There, with every part in place, the median upright Latin face is read at 99.97% of its characters (E45's rule: 97.5%), the median italic at 99.98%, and the five Chinese faces that had finished when this was registered all read better than under E45's rule (two from 87% and 90% to 99.5% and 99.6%, one from 96.6% to 98.6%; the two faces the eye cannot read stay unreadable, 8% to 27% and 51% to 62%). The other two were still running. None of this is a result. The code is `ilm/settle.py` and `Eye.frame`.
 
 ## What is tested, one change at a time
 
