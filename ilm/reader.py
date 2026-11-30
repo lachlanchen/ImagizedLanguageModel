@@ -1,7 +1,7 @@
 """The count reader as one tool: build it from text in any script, score held text,
 write a continuation, and go from a page image to a page image.
 
-    python3 -m ilm.reader build --text corpus.txt --out models/reader_x
+    python3 -m ilm.reader build --text corpus.txt --copy --out models/reader_x
     python3 -m ilm.reader build --stream data/zh_glyph/train_extended.npy --omega data/zh_glyph/omega.json \
                                 --dev data/zh_glyph/dev.npy --chars 67108864 --out data/reader_zh_2p26
     python3 -m ilm.reader score --model models/reader_zh --text held.txt
@@ -12,12 +12,16 @@ The model is the system of experiment E14: modified Kneser-Ney counts of orders
 one to four over characters, a recency-weighted cache of the page, and exact-match
 copying of what followed the longest earlier occurrence of the last one to three
 characters, mixed with seven weights fitted by EM. No gradient step is taken.
+With `build --copy` the model also keeps its training text and proposes what
+followed the longest match (4 to 24 characters) of the recent text anywhere in it
+(experiment E31), found through a suffix array that is rebuilt when first needed.
 `read` cuts a page image into cells, recognises each cell as the printed character
 it is nearest to, and continues the page in pixels.
 """
 
 import argparse
 import json
+import lzma
 import sys
 import time
 from pathlib import Path
@@ -28,23 +32,26 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 import e14_counts_cache_induction as e14  # noqa: E402
+from ilm.suffix_memory import EDGES, SuffixMemory, window_contexts  # noqa: E402
 from ilm.visual_lm.ptlm_memory import BOS, RunMemory, _Table  # noqa: E402
 from ilm.visual_lm.zh_hybrid import CountBase, dense_kn  # noqa: E402
 
 FONT, FONT_INDEX, CELL, CTX, PIECE = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 2, 32, 64, 2 ** 21
 OTHER = "￼"
+COPY_MIN, COPY_MAX = 4, 24
 
 
 class Reader:
-    def __init__(self, vocab, mem, par, info=None):
+    def __init__(self, vocab, mem, par, info=None, text=None, copy=None, cache=None):
         self.vocab, self.mem, self.par, self.info = vocab, mem, par, info or {}
         self.index = {c: i for i, c in enumerate(vocab)}
         self.base = CountBase(mem, len(vocab), par)
+        self.text, self.copy, self._suffix, self._cache = text, copy, None, cache  # the copy memory (E31), if kept
         self._cells = None
 
     # ---------------------------------------------------------------- building
     @classmethod
-    def build(cls, ids, vocab, dev_ids, prune=False, log=print):
+    def build(cls, ids, vocab, dev_ids, prune=False, copy=False, log=print):
         t0, c0 = time.time(), time.process_time()
         books = [np.asarray(ids[a : a + PIECE]).astype(np.int64) + 2 for a in range(0, len(ids), PIECE)]
         mem = RunMemory.build_chunked(books, len(vocab) + 2, chunk=1).modified_kn(prune_orders=(4, 3) if prune else ())
@@ -54,7 +61,72 @@ class Reader:
         info = dict(training_characters=int(len(ids)), vocabulary=len(vocab), pruned=bool(prune), memory_bytes=int(mem.model_nbytes()),
                     build_cpu_seconds=round(build_cpu, 1), fit_cpu_seconds=round(time.process_time() - c0 - build_cpu, 1),
                     development_bits=float(par["dev_bits"]) if "dev_bits" in par else None, wall_seconds=round(time.time() - t0, 1))
-        return cls(vocab, mem, par, info)
+        r = cls(vocab, mem, par, info)
+        if copy:
+            c1 = time.process_time()
+            r.text = np.asarray(ids).astype(np.int32)
+            dev = np.asarray(dev_ids).astype(np.int64)
+            feat = e14.features(mem, dev)
+            prob, kind = r._copy_features(dev)
+            r.copy = r._copy_fit(feat, prob, kind)
+            info.update(copy_memory_bytes=int(r.suffix().nbytes()), copy_cpu_seconds=round(time.process_time() - c1, 1),
+                        development_bits_with_copy=float(r._bits(feat, prob, kind).mean()), wall_seconds=round(time.time() - t0, 1))
+            log(f"copy memory: {info['copy_memory_bytes'] / 2 ** 20:.0f} MB, development bits {info['development_bits_with_copy']:.3f}")
+        return r
+
+    # ---------------------------------------------------------------- copy memory
+    def suffix(self):
+        if self._suffix is None:
+            sa = None
+            if self._cache is not None and self._cache.exists():
+                sa = np.load(self._cache)
+                sa = sa if len(sa) == len(self.text) else None
+            self._suffix = SuffixMemory(self.text, depth=COPY_MAX + 2, sa=sa)
+            if sa is None and self._cache is not None:
+                try:
+                    np.save(self._cache, self._suffix.sa)
+                except OSError:
+                    pass
+        return self._suffix
+
+    def _copy_features(self, ids):
+        """For every target of the stream: the share of the longest match's followers
+        that are the target, and the class of the match length."""
+        W = e14.windows(ids)
+        ctx, y = window_contexts(W, COPY_MAX)
+        length, count, follow = self.suffix().longest(ctx, y, min_len=COPY_MIN)
+        prob = np.where(count > 0, follow / np.maximum(count, 1), 0.0)
+        return prob.reshape(len(W), -1), np.searchsorted(np.array(EDGES), length, side="right").reshape(len(W), -1)
+
+    def _columns(self, feat, prob, m, k, c):
+        a0 = (1 - self.par["eps"]) * feat["kn"][m] + self.par["eps"] / len(self.vocab)
+        cols = [a0, feat["cache"][self.par["rho"]][m]]
+        if k > 0:
+            cols.append(feat["ind"][m])
+        if c > 0:
+            cols.append(prob[m])
+        return np.stack(cols, 1)
+
+    def _copy_fit(self, feat, prob, kind):
+        """EM weights for each pair (page match 0-3, corpus match class); a pair with
+        fewer than 50 development targets keeps the page-only weights."""
+        out = {}
+        for k in range(4):
+            for c in range(len(EDGES) + 1):
+                m = (feat["klen"] == k) & (kind == c)
+                w = e14.em(self._columns(feat, prob, m, k, c)) if m.sum() >= 50 else self.par["weights"][k]
+                out[f"{k},{c}"] = [float(x) for x in w]
+        return out
+
+    def _bits(self, feat, prob, kind):
+        q = np.zeros(feat["kn"].shape)
+        for k in range(4):
+            for c in range(len(EDGES) + 1):
+                m = (feat["klen"] == k) & (kind == c)
+                if m.any():
+                    w = np.asarray(self.copy[f"{k},{c}"])
+                    q[m] = self._columns(feat, prob, m, k, c)[:, : len(w)] @ w
+        return -np.log2(q).reshape(-1)
 
     def save(self, out):
         out = Path(out)
@@ -67,7 +139,13 @@ class Reader:
         np.savez_compressed(out / "memory.npz", **d)
         (out / "vocab.json").write_text(json.dumps(self.vocab, ensure_ascii=False))
         par = dict(self.par, weights={str(k): list(map(float, v)) for k, v in self.par["weights"].items()})
-        (out / "params.json").write_text(json.dumps(dict(mixture=par, info=self.info), indent=1) + "\n")
+        meta = dict(mixture=par, info=self.info)
+        if self.copy is not None:
+            meta["copy"] = self.copy
+            dtype = "<u2" if len(self.vocab) <= 65536 else "<u4"
+            (out / "text.xz").write_bytes(lzma.compress(self.text.astype(dtype).tobytes(), preset=6))
+            meta["text_dtype"] = dtype
+        (out / "params.json").write_text(json.dumps(meta, indent=1) + "\n")
 
     @classmethod
     def load(cls, path):
@@ -80,7 +158,10 @@ class Reader:
         m.tokens, m.vocab_size, m.unigram, m.top_unigram = int(d["tokens"]), int(d["vocab_size"]), d["unigram"], d["top_unigram"]
         for name in ("t4", "t3", "t2"):
             setattr(m, name, _Table.from_arrays(d, name))
-        return cls(json.loads((path / "vocab.json").read_text()), m, par, meta["info"])
+        text = None
+        if "copy" in meta:
+            text = np.frombuffer(lzma.decompress((path / "text.xz").read_bytes()), meta["text_dtype"]).astype(np.int32)
+        return cls(json.loads((path / "vocab.json").read_text()), m, par, meta["info"], text, meta.get("copy"), path / "suffix_cache.npy")
 
     # ---------------------------------------------------------------- language
     def encode(self, text):
@@ -107,7 +188,17 @@ class Reader:
             if not pos:
                 break
             k, match = length, np.array(pos)
-        w = np.pad(np.asarray(base.w[k], np.float64), (0, 3 - len(base.w[k])))
+        c, count, followers = 0, 0, None
+        if self.copy is not None and j >= COPY_MIN:
+            length, count, followers = self.suffix().propose(h[::-1][:COPY_MAX], COPY_MIN)
+            c = int(np.searchsorted(np.array(EDGES), length, side="right"))
+        wk = np.asarray(base.w[k] if self.copy is None else self.copy[f"{k},{c}"], np.float64)
+        w = np.zeros(4)
+        w[:2] = wk[:2]
+        if k > 0:
+            w[2] = wk[2]
+        if c > 0 and len(wk) > 2 + (k > 0):
+            w[3] = wk[2 + (k > 0)]
         B *= w[0]
         if j:
             wts = base.rho ** (j - 1 - np.arange(j)).astype(np.float64)
@@ -116,17 +207,22 @@ class Reader:
             B /= max(w[0], 1e-12)
         if len(match):
             np.add.at(B, h[match], w[2] / len(match))
+        if w[3] > 0 and count:
+            np.add.at(B, followers, w[3] / count)
         return B / B.sum()
 
     def score(self, text):
         ids = self.encode(text)
-        bits = e14.apply(e14.features(self.mem, ids), self.par, len(self.vocab))
+        feat = e14.features(self.mem, ids)
+        bits = e14.apply(feat, self.par, len(self.vocab)) if self.copy is None else self._bits(feat, *self._copy_features(ids))
         return dict(characters=int(bits.size), bits_per_character=float(bits.mean()), unknown_characters=int((ids == 0).sum()))
 
-    def write(self, prompt, n, temperature=0.8, top_p=0.9, seed=0, no_repeat=4):
+    def write(self, prompt, n, temperature=0.8, top_p=0.9, seed=0, no_repeat=4, max_copy=12):
         """Continue `prompt` by n characters. Copying from the page can lock free
         writing into a loop, so no run of `no_repeat` characters is written twice
-        (the usual decoding rule; 0 turns it off)."""
+        (the usual decoding rule; 0 turns it off). A model that keeps its training
+        text would otherwise recite it, so no run of more than `max_copy` characters
+        is taken from the training text (0 turns that off)."""
         rng = np.random.default_rng(seed)
         ids = list(self.encode(prompt))
         start, seen = len(ids), {}
@@ -136,6 +232,11 @@ class Reader:
             if no_repeat and len(ids) - start >= no_repeat - 1:
                 for banned in seen.get(tuple(ids[len(ids) - no_repeat + 1 :]), ()):
                     p[banned] = 0.0
+            if max_copy and self.copy is not None and len(ids) >= max_copy:
+                length, _, recited = self.suffix().propose(np.array(ids[-max_copy:])[::-1], max_copy)
+                recited = np.unique(recited)
+                if length and p.sum() > p[recited].sum():
+                    p[recited] = 0.0
             if temperature <= 0:
                 nxt = int(p.argmax())
             else:
@@ -213,6 +314,7 @@ def main():
     b = sub.add_parser("build")
     b.add_argument("--text"), b.add_argument("--stream"), b.add_argument("--omega"), b.add_argument("--dev")
     b.add_argument("--chars", type=int), b.add_argument("--vocab", type=int), b.add_argument("--prune", action="store_true")
+    b.add_argument("--copy", action="store_true", help="keep the training text and copy from it (E31)")
     b.add_argument("--out", required=True)
     for name in ("score", "write", "read"):
         p = sub.add_parser(name)
@@ -222,6 +324,7 @@ def main():
         else:
             p.add_argument("--chars", type=int, default=120), p.add_argument("--temperature", type=float, default=0.8)
             p.add_argument("--top-p", type=float, default=0.9), p.add_argument("--seed", type=int, default=0), p.add_argument("--png")
+            p.add_argument("--max-copy", type=int, default=12, help="longest run that may be taken from the training text (0: no limit)")
             p.add_argument("--prompt" if name == "write" else "--image", required=True)
     a = ap.parse_args()
     if a.cmd == "build":
@@ -237,7 +340,7 @@ def main():
             ids, dev = np.load(a.stream, mmap_mode="r"), np.load(a.dev)
         if a.chars:
             ids = ids[: a.chars]
-        r = Reader.build(ids, vocab, dev, prune=a.prune)
+        r = Reader.build(ids, vocab, dev, prune=a.prune, copy=a.copy)
         r.save(a.out)
         print(json.dumps(r.info))
         return
@@ -246,7 +349,7 @@ def main():
         print(json.dumps(r.score(Path(a.text).read_text(encoding="utf-8"))))
         return
     prompt = a.prompt if a.cmd == "write" else r.read_page(a.image)
-    out = r.write(prompt, a.chars, a.temperature, a.top_p, a.seed)
+    out = r.write(prompt, a.chars, a.temperature, a.top_p, a.seed, max_copy=a.max_copy)
     if a.cmd == "read":
         print("read:   ", prompt)
     print("written:", out)

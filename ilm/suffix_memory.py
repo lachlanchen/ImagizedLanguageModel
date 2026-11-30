@@ -33,11 +33,25 @@ def suffix_array(text, depth=32):
     return np.argsort(rank, kind="stable").astype(np.int32)
 
 
+EDGES = (4, 5, 6, 8, 12, 16, 24)  # match-length classes: none, 4, 5, 6-7, 8-11, 12-15, 16-23, 24
+
+
+def window_contexts(W, max_len=24):
+    """W: (windows, 1 + T) symbols whose column 0 is carried from the window before.
+    For every target W[:, 1:], its up to `max_len` preceding symbols inside the
+    window, nearest first, -1 where there is none; and the targets."""
+    n, T = W.shape[0], W.shape[1] - 1
+    C = -np.ones((n, T, max_len), np.int32)
+    for k in range(1, min(max_len, T) + 1):
+        C[:, k - 1 :, k - 1] = W[:, : T - k + 1]
+    return C.reshape(-1, max_len), W[:, 1:].reshape(-1)
+
+
 class SuffixMemory:
-    def __init__(self, text, depth=32):
+    def __init__(self, text, depth=32, sa=None):
         self.n = len(text)
         self.R = np.ascontiguousarray(np.asarray(text)[::-1]).astype(np.int32)
-        self.sa = suffix_array(self.R, depth)
+        self.sa = suffix_array(self.R, depth) if sa is None else sa
         self.depth = depth
 
     def nbytes(self):
@@ -92,3 +106,19 @@ class SuffixMemory:
         short = best_len < min_len
         best_len[short], best_count[short], follow[short] = 0, 0, 0
         return best_len, best_count, follow
+
+    def propose(self, context, min_len=1):
+        """One query. `context`: symbols nearest first. Returns the length of the
+        longest context of at least `min_len` symbols that occurs in the text, how
+        often it occurred, and the symbols that followed it there."""
+        lo, hi = np.zeros(1, np.int64), np.full(1, self.n, np.int64)
+        length, span = 0, None
+        for t, s in enumerate(np.asarray(context, np.int64)[: self.depth - 1]):
+            a, b = self._narrow(lo, hi, t, np.array([s]))
+            if b[0] <= a[0]:
+                break
+            lo, hi, length, span = a, b, t + 1, (int(a[0]), int(b[0]))
+        if length < min_len:
+            return 0, 0, np.zeros(0, np.int64)
+        pos = self.sa[span[0] : span[1]].astype(np.int64)
+        return length, span[1] - span[0], self.R[pos[pos >= 1] - 1].astype(np.int64)

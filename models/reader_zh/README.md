@@ -1,18 +1,25 @@
 # The count reader, Chinese
 
-A language model with no gradient step: modified Kneser–Ney counts of orders one to four over characters, a recency-weighted cache of the page, and exact-match copying, mixed with seven weights fitted by EM ([E14](../../references/counts_cache_induction_result.md)). Code: [`ilm/reader.py`](../../ilm/reader.py).
+A language model with no gradient step. It has two memories of its training text and a memory of the page:
 
-| | This model (committed) | Unpruned, same text | Unpruned, 8× the text |
+* modified Kneser–Ney counts of orders one to four over characters ([E14](../../references/counts_cache_induction_result.md));
+* the training text itself, searched through a suffix array: it proposes what followed the longest match (4 to 24 characters) of the recent text anywhere in that text ([E31](../../references/suffix_memory_result.md));
+* a recency-weighted cache of the page and exact-match copying inside the page.
+
+They are mixed with weights fitted by EM on development text. Code: [`ilm/reader.py`](../../ilm/reader.py), [`ilm/suffix_memory.py`](../../ilm/suffix_memory.py).
+
+| System | Training characters | Stored | Test bits per character (262,144 targets) |
 |---|---:|---:|---:|
-| Training characters | 2²³ (8.4 million) | 2²³ | 2²⁶ (67 million) |
-| Tables in memory | 61 MB | 292 MB | 1.5 GB |
-| File | 18 MB | — | — |
-| Build | 12 CPU-s + 30 CPU-s weight fit | 14 + 63 | 93 + 31 |
-| Test bits per character (262,144 targets) | 6.026 | 5.860 | 5.270 |
+| **This model (committed)**: pruned counts and the copy memory | 2²⁴ (16.8 million) | 45 MB of files (counts 32 MB, text 13 MB) | **5.529** |
+| The same with the copy memory switched off | 2²⁴ | 32 MB | 5.782 |
+| The model committed before (pruned counts only) | 2²³ | 18 MB | 6.026 |
+| E14 count system, unpruned (registered) | 2²³ | 292 MB in memory | 5.860 |
+| E31, unpruned counts and the copy memory (registered) | 2²⁶ (67 million) | 2.0 GB in memory | 5.067 |
 
-* The committed model drops 4-grams and trigrams seen once, to fit in the repository. That costs 0.17 bits on Chinese. The figure is a packaging measurement, not a registered test; the registered results are the unpruned 5.860 (E14) and 5.270 (E22, secondary).
+* The committed model drops 4-grams and trigrams seen once so that it fits in the repository; the copy memory gives back more than that costs, because the dropped entries are exactly what the text itself still holds. Its figures are packaging measurements (`scripts/measure_reader.py`), not registered tests. The registered results are the last two rows.
+* Build: 28 CPU-seconds for the counts, 31 for the weights, 31 for the copy memory, on two threads. In memory: 111 MB of tables and 128 MB of text and suffix array. The suffix array is rebuilt the first time the model is used (about 20 CPU-seconds) and kept beside the model as `suffix_cache.npy`, which is not committed.
 * Vocabulary: 22,298 characters (every character of the CJK Unified Ideographs block, the other characters of the training text, and one mark for anything else).
-* Text: a pinned shard of Chinese Wikipedia (20231101), split by article.
+* Text: a pinned shard of Chinese Wikipedia (20231101, CC BY-SA 4.0), split by article; the model's `text.xz` is the first 2²⁴ characters of the training split as character numbers.
 
 ## Use
 
@@ -24,16 +31,28 @@ python3 -m ilm.reader read  --model models/reader_zh --image page.png --chars 12
 
 `read` cuts a page image into 32×32 cells, reads each cell as the printed character it is nearest to, and continues the page as a new image. A page written by `write --png` is read back exactly.
 
-Build a larger reader from any UTF-8 text, in any script:
+Build a reader from any UTF-8 text, in any script:
 
 ```
-python3 -m ilm.reader build --text corpus.txt --out models/reader_x
+python3 -m ilm.reader build --text corpus.txt --copy --out models/reader_x
+```
+
+The 2²⁶-character system of E31 is built the same way from the prepared stream (about 300 CPU-seconds, 6.4 GB):
+
+```
+python3 -m ilm.reader build --stream data/zh_glyph/train_extended.npy --omega data/zh_glyph/omega.json \
+        --dev data/zh_glyph/dev.npy --chars 67108864 --copy --out data/reader_zh_2p26
 ```
 
 ## What its writing looks like
 
-Raw output, temperature 0.7, after 40 held-out characters ending "…第一輪在北京舉行（27":
+Raw output, temperature 0.7, seed 1, after 40 held-out characters ending "…朝核六方會談第一輪在北京舉行（27日":
 
-> 55年10月，中国人民代表大会上，中国大陆的物质中，中国共产党中央委员会上，华国锋等。 1960年1月，中共中央军事委员会。1967年11
+> ，劉撰写的《共產黨宣言》中概述了这一輪在北京舉行。　五四運動的的《共产党中央委员会总书记。他在1949年8月8日——中国重要的生物学家，包括让·迪厄多内容包括：　删除了诸多内容。　2011年
 
-The phrases are well formed and the passage has no thread. A memory of four characters and a page cache predicts well and writes locally; it does not plan. Free writing is decoded with the usual rule that no run of four characters is written twice, because copying from the page otherwise locks into a loop.
+The phrases are well formed and the passage has no thread. Counts of four characters, a page cache and copied phrases predict well and write locally; they do not plan.
+
+Two decoding rules apply to free writing, and only to writing:
+
+* no run of four characters is written twice, because copying from the page otherwise locks into a loop;
+* no run of more than 12 characters is taken from the training text (`--max-copy`), because a model that keeps its text would otherwise recite it. Without this rule the sample above continues a Wikipedia passage on Marx word for word.
