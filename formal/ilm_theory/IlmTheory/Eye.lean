@@ -26,6 +26,12 @@ three steps of that description, and what they are worth in examples.
 * `table_needs_every_form` : a reader that only looks forms up needs every
   transformed form stored: `|G| * |S|` examples against `|S|`. The saving is the
   number of transformations.
+* `shape_and_pose_lose_nothing` : the frame discards the pose; kept beside the
+  shape, nothing is lost.
+* `pooled_right_above_threshold`, `pooled_right_by_majority` : a reader that adds
+  up the evidence of all occurrences of a form reads it rightly once enough of
+  their contexts are read rightly; below that share pooling can fail (E24), above
+  it pooling corrects the occurrences that single reading gets wrong (E41).
 -/
 
 open Finset
@@ -142,5 +148,48 @@ theorem table_needs_every_form [Fintype G] [Fintype S] [DecidableEq X] (act : G 
   simpa [Finset.card_univ, Fintype.card_prod] using h
 
 end Examples
+
+section Adaptation
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- **Nothing is lost by the frame if the pose is kept.** If a form is its
+canonical shape put back in its pose, then shape and pose together determine the form. -/
+theorem shape_and_pose_lose_nothing {G X : Type*} (act : G → X → X) (shape : X → X) (pose : X → G)
+    (hdec : ∀ x, act (pose x) (shape x) = x) : Function.Injective fun x => (shape x, pose x) := by
+  intro x y h
+  have h1 : shape x = shape y := congrArg Prod.fst h
+  have h2 : pose x = pose y := congrArg Prod.snd h
+  rw [← hdec x, ← hdec y, h1, h2]
+
+/-- **Getting used to a page: a threshold.** A form occurs at the positions `i`,
+and `m i` is the evidence at `i` for its true sign over a rival. Where the
+context was read rightly (`G`) the evidence is at least `a`; elsewhere it may be
+against the truth, by at most `b`. If the bad occurrences times `b` are outweighed
+by the good ones times `a`, the evidence added over the page favours the true
+sign, although every badly read occurrence taken alone may not. -/
+theorem pooled_right_above_threshold (m : ι → ℝ) (G : Finset ι) (a b : ℝ)
+    (hgood : ∀ i ∈ G, a ≤ m i) (hbad : ∀ i ∈ Gᶜ, -b ≤ m i)
+    (hshare : (Gᶜ.card : ℝ) * b < (G.card : ℝ) * a) : 0 < ∑ i, m i := by
+  rw [← Finset.sum_add_sum_compl G m]
+  have h1 : (G.card : ℝ) * a ≤ ∑ i ∈ G, m i := by
+    have := Finset.sum_le_sum hgood
+    rwa [Finset.sum_const, nsmul_eq_mul] at this
+  have h2 : -((Gᶜ.card : ℝ) * b) ≤ ∑ i ∈ Gᶜ, m i := by
+    have := Finset.sum_le_sum hbad
+    rw [Finset.sum_const, nsmul_eq_mul] at this
+    linarith
+  linarith
+
+/-- With equal stakes (`a = b`) the threshold is a majority: pooling is right as
+soon as more than half of a form's occurrences have a rightly read context. -/
+theorem pooled_right_by_majority (m : ι → ℝ) (G : Finset ι) (a : ℝ) (ha : 0 < a)
+    (hgood : ∀ i ∈ G, a ≤ m i) (hbad : ∀ i ∈ Gᶜ, -a ≤ m i) (hmaj : Gᶜ.card < G.card) :
+    0 < ∑ i, m i := by
+  refine pooled_right_above_threshold m G a a hgood hbad ?_
+  have : (Gᶜ.card : ℝ) < G.card := by exact_mod_cast hmaj
+  exact mul_lt_mul_of_pos_right this ha
+
+end Adaptation
 
 end IlmTheory

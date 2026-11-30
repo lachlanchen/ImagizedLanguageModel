@@ -148,3 +148,6 @@ open IlmTheory
 #print axioms pool_shift_le
 #print axioms one_example_per_sign
 #print axioms table_needs_every_form
+#print axioms shape_and_pose_lose_nothing
+#print axioms pooled_right_above_threshold
+#print axioms pooled_right_by_majority

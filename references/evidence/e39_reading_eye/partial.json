@@ -316,6 +316,68 @@
    "bar_bits": 0.5,
    "within_bar": false,
    "seconds": 547
+  },
+  "oracle bone": {
+   "kind": "historic",
+   "test_images": 14266,
+   "characters": 1490,
+   "share_of_test_tokens_in_form": 0.3488502502441406,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.0005607738679377541,
+     "tokens_recognised": 0.0025478682106966724,
+     "page_tokens_recognised": 0.65203857421875,
+     "bits": 7.910109730089207,
+     "minus_canonical": {
+      "mean": 2.0500413387121945,
+      "lo": 1.7601143132688901,
+      "hi": 2.319234175372796,
+      "n": 262144
+     }
+    },
+    "eye": {
+     "images_recognised": 0.006168512547315295,
+     "right_sign_among_candidates": 0.020187859245759148,
+     "tokens_recognised": 0.014685781145775241,
+     "page_tokens_recognised": 0.6562728881835938,
+     "bits": 7.788069930949881,
+     "minus_canonical": {
+      "mean": 1.9280015395728687,
+      "lo": 1.6455701553403983,
+      "hi": 2.1867760547477353,
+      "n": 262144
+     }
+    },
+    "eye_examples": {
+     "images_recognised": 0.5811720173839899,
+     "right_sign_among_candidates": 0.7911117341931866,
+     "tokens_recognised": 0.6021170269767848,
+     "page_tokens_recognised": 0.8611984252929688,
+     "bits": 6.7306783428066055,
+     "minus_canonical": {
+      "mean": 0.8706099514295926,
+      "lo": 0.7426208129638263,
+      "hi": 0.9943283048528587,
+      "n": 262144
+     }
+    },
+    "eye_examples_with_context": {
+     "beta": 4.0,
+     "development_tokens_recognised": 0.6933210784313726,
+     "tokens_recognised": 0.7289090093932137,
+     "page_tokens_recognised": 0.9054298400878906,
+     "bits": 6.513150078209023,
+     "minus_canonical": {
+      "mean": 0.6530816868320095,
+      "lo": 0.5818639354792821,
+      "hi": 0.7212806498166581,
+      "n": 262144
+     }
+    }
+   },
+   "bar_bits": 1.0,
+   "within_bar": true,
+   "seconds": 191
   }
  }
 }

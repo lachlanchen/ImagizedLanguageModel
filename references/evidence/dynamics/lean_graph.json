@@ -1455,6 +1455,30 @@
    "doc": "**A lookup table needs every form.** A reader that can only look forms up, and that answers for every transformed example, must store all of them: if they are all distinct, at least `|G| * |S|`. An invariant description needs `|S|`.",
    "statement": "theorem table_needs_every_form [Fintype G] [Fintype S] [DecidableEq X] (act : G → X → X) (p : S → X) (T : Finset X) (hT : ∀ g s, act g (p s) ∈ T) (hinj : Function.Injective fun gs : G × S => act gs.1 (p gs.2)) : Fintype.card G * Fintype.card S ≤ T.card",
    "audited": true
+  },
+  {
+   "id": "shape_and_pose_lose_nothing",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**Nothing is lost by the frame if the pose is kept.** If a form is its canonical shape put back in its pose, then shape and pose together determine the form.",
+   "statement": "theorem shape_and_pose_lose_nothing {G X : Type*} (act : G → X → X) (shape : X → X) (pose : X → G) (hdec : ∀ x, act (pose x) (shape x) = x) : Function.Injective fun x => (shape x, pose x)",
+   "audited": true
+  },
+  {
+   "id": "pooled_right_above_threshold",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "**Getting used to a page: a threshold.** A form occurs at the positions `i`, and `m i` is the evidence at `i` for its true sign over a rival. Where the context was read rightly (`G`) the evidence is at least `a`; elsewhere it may be against the truth, by at most `b`. If the bad occurrences times `b` are outweighed by the good ones times `a`, the evidence added over the page favours the true sign, although every badly read occurrence taken alone may not.",
+   "statement": "theorem pooled_right_above_threshold (m : ι → ℝ) (G : Finset ι) (a b : ℝ) (hgood : ∀ i ∈ G, a ≤ m i) (hbad : ∀ i ∈ Gᶜ, -b ≤ m i) (hshare : (Gᶜ.card : ℝ) * b < (G.card : ℝ) * a) : 0 < ∑ i, m i",
+   "audited": true
+  },
+  {
+   "id": "pooled_right_by_majority",
+   "module": "Eye",
+   "kind": "theorem",
+   "doc": "With equal stakes (`a = b`) the threshold is a majority: pooling is right as soon as more than half of a form's occurrences have a rightly read context.",
+   "statement": "theorem pooled_right_by_majority (m : ι → ℝ) (G : Finset ι) (a : ℝ) (ha : 0 < a) (hgood : ∀ i ∈ G, a ≤ m i) (hbad : ∀ i ∈ Gᶜ, -a ≤ m i) (hmaj : Gᶜ.card < G.card) : 0 < ∑ i, m i",
+   "audited": true
   }
  ],
  "edges": [
@@ -1929,9 +1953,13 @@
   {
    "source": "window_sum_shift",
    "target": "pool_shift_le"
+  },
+  {
+   "source": "pooled_right_above_threshold",
+   "target": "pooled_right_by_majority"
   }
  ],
- "audited": 143,
+ "audited": 146,
  "sorry_free": true,
  "modules": [
   "Information",
