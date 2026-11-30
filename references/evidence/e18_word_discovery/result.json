@@ -1,0 +1,64 @@
+{
+ "protocol": "references/word_discovery_protocol.md",
+ "count_letters": 8388608,
+ "test_letters": 262144,
+ "test_books": 2,
+ "gold_boundary_rate": 0.24195191174282737,
+ "mean_word_length": 4.133052691325324,
+ "chosen": {
+  "k": 5,
+  "threshold": 5.447196929597367,
+  "dev_f1": 0.8007607360042577
+ },
+ "rules": {
+  "threshold": {
+   "precision": 0.7626170461004577,
+   "recall": 0.8038343896824646,
+   "f1": 0.7826834510285539,
+   "f1_interval": [
+    0.7730488755563011,
+    0.8164196123147093
+   ],
+   "word_f1": 0.5125189972521147,
+   "predicted_rate": 0.25502874385354557
+  },
+  "peak_k4": {
+   "precision": 0.6075332214612907,
+   "recall": 0.8447955097278719,
+   "f1": 0.7067839759401671,
+   "f1_interval": [
+    0.7052859267270516,
+    0.7121130147279832
+   ],
+   "word_f1": 0.36784414076927135,
+   "predicted_rate": 0.33644232346467384
+  },
+  "every_gap": {
+   "precision": 0.24195191174282737,
+   "recall": 1.0,
+   "f1": 0.3896316909779494,
+   "f1_interval": [
+    0.38851372573654125,
+    0.3936498976927962
+   ],
+   "word_f1": 0.030426542904619883,
+   "predicted_rate": 1.0
+  },
+  "random_at_gold_rate": {
+   "precision": 0.24206654826084906,
+   "recall": 0.24281840254785103,
+   "f1": 0.24244189249817,
+   "f1_interval": [
+    0.24203129090067052,
+    0.2439129964289579
+   ],
+   "word_f1": 0.02759521766849533,
+   "predicted_rate": 0.24270340997089374
+  }
+ },
+ "decision_words_discoverable": true,
+ "example": {
+  "discovered": "t herif ters smashwords editi on mp ax all right s reserved coverby e dhgraph ic sgraph ic artister indam eronhill ed it ing by kellyschaubanun te",
+  "gold": "the rifters smashwords edition m pax all rights reserved cover by edhgraphics graphic artist erin dameron hill editing by kelly schaub an unte"
+ }
+}
