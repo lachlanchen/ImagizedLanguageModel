@@ -93,15 +93,47 @@ def space_gap(gaps):
     return cut
 
 
-def gap_range(gaps):
-    """(low, high): gaps up to `low` are between letters, gaps from `high` are between
-    words, and a gap in between could be either. They are the means of the two groups
-    of gap widths that `space_gap` separates."""
-    g = np.sort(np.asarray(gaps, np.float64))
+def space_gap_mixture(gaps, floor=0.5, rounds=50):
+    """The gap width that separates words from letters, from a mixture of two normal
+    distributions fitted to the page's gap widths (EM, started from `space_gap`):
+    the width at which a gap is as likely to be between words as between letters.
+    Unlike the two-group cut, the mixture allows many letter gaps and few word gaps,
+    and different spreads."""
+    g = np.asarray(gaps, np.float64)
+    cut = space_gap(g)
+    if not np.isfinite(cut) or len(g) < 8:
+        return cut
+    r = (g > cut).astype(np.float64)
+    for _ in range(rounds):
+        w = np.array([1 - r.mean(), r.mean()]).clip(1e-6, 1)
+        m = np.array([((1 - r) * g).sum() / max((1 - r).sum(), 1e-9), (r * g).sum() / max(r.sum(), 1e-9)])
+        sd = np.array([np.sqrt(((1 - r) * (g - m[0]) ** 2).sum() / max((1 - r).sum(), 1e-9)), np.sqrt((r * (g - m[1]) ** 2).sum() / max(r.sum(), 1e-9))]).clip(floor, None)
+        la = np.log(w[0]) - 0.5 * ((g - m[0]) / sd[0]) ** 2 - np.log(sd[0])
+        lb = np.log(w[1]) - 0.5 * ((g - m[1]) / sd[1]) ** 2 - np.log(sd[1])
+        r = 1 / (1 + np.exp(np.clip(la - lb, -50, 50)))
+    if m[1] <= m[0]:
+        return cut
+    xs = np.arange(m[0], m[1], 0.25)
+    la = np.log(w[0]) - 0.5 * ((xs - m[0]) / sd[0]) ** 2 - np.log(sd[0])
+    lb = np.log(w[1]) - 0.5 * ((xs - m[1]) / sd[1]) ** 2 - np.log(sd[1])
+    over = np.flatnonzero(lb >= la)
+    return float(xs[over[0]]) if len(over) else cut
+
+
+def gap_model(gaps, floor=0.75):
+    """How wide the gaps between letters and between words are on this page: the two
+    groups that `space_gap` separates, each as a normal distribution (spread at least
+    `floor` columns), with their shares. Returns g -> (log-likelihood of a gap of
+    width g between two letters of a word, the same between two words)."""
+    g = np.asarray(gaps, np.float64)
     cut = space_gap(g)
     if not np.isfinite(cut):
-        return np.inf, np.inf
-    return float(g[g < cut].mean()), float(g[g > cut].mean())
+        return lambda x: (0.0, -np.inf)
+    a, b = g[g < cut], g[g > cut]
+    pa, pb = len(a) / len(g), len(b) / len(g)
+    sa, sb = max(float(a.std()), floor), max(float(b.std()), floor)
+    ll = lambda x, m, sd, share: float(np.log(share) - 0.5 * ((x - m) / sd) ** 2 - np.log(sd))
+    return lambda x: (ll(x, float(a.mean()), sa, pa), ll(x, float(b.mean()), sb, pb))
 
 
 def upright(line, slant):
@@ -124,14 +156,15 @@ def upright(line, slant):
     return (y * 255).round().clamp(0, 255).numpy().astype(np.uint8)
 
 
-def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, max_atoms=4, max_width=40, k=8, beam=24, labels=None, always=False):
+def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, max_atoms=4, max_width=40, k=8, beam=24, labels=None, always=False, margin=8.0, depth=0.45):
     """Read one line. Returns (signs, pieces): the signs in order (spaces included) and,
     for every sign that is not a space, the cell it was read from.
     weight: shape weight per unit of similarity; ink_mean: the ink of an average printed character.
-    gap: the width above which a gap is a space, or (low, high): up to `low` no space,
-    from `high` a space, and in between both are tried and the sense decides (E54)."""
-    low, high = gap if isinstance(gap, tuple) else (gap, gap)
-    A = atoms(line, always=always)
+    gap: the width above which a gap is a space, or a `gap_model`: then a gap's width is
+    evidence, weighed with the sense of the text, and both readings of a gap are tried
+    unless one is more likely by `margin` (E54)."""
+    model = gap if callable(gap) else (lambda x, cut=gap: (0.0, -np.inf) if x <= cut else (-np.inf, 0.0))
+    A = atoms(line, always=always, depth=depth)
     if not A:
         return [], []
     segs, cells = [], []
@@ -139,8 +172,8 @@ def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap,
         for j in range(i, min(i + max_atoms, len(A))):
             if A[j][1] - A[i][0] > max_width:
                 break
-            if j > i and any(A[t + 1][0] - A[t][1] >= high and A[t + 1][0] - A[t][1] > low for t in range(i, j)):
-                break  # a piece does not span a space
+            if j > i and any(model(A[t + 1][0] - A[t][1])[0] < model(A[t + 1][0] - A[t][1])[1] - margin for t in range(i, j)):
+                break  # a piece does not span what is clearly a space
             segs.append((i, j + 1))
             cells.append(centred(line[:, A[i][0] : A[j][1]]))
     cells = np.stack(cells)
@@ -165,15 +198,13 @@ def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap,
         if i not in beams:
             continue
         states = sorted(beams.pop(i), key=lambda z: -z[0])[:beam]
-        g = A[i][0] - A[i - 1][1] if i > 0 else 0
-        options = [False] if (i == 0 or g <= low) and not (i > 0 and g >= high and g > low) else ([True] if g >= high else [False, True])
+        inside, between = model(A[i][0] - A[i - 1][1]) if i > 0 else (0.0, -np.inf)
         starts = []
-        for spaced in options:
-            if spaced:
-                cost = logp([h3(signs) for _, signs, _ in states], [space + 2] * len(states))
-                starts += [(score + float(c), signs + (space,), pieces) for (score, signs, pieces), c in zip(states, cost)]
-            else:
-                starts += states
+        if inside >= between - margin:  # not clearly a space: the letters may belong to one word
+            starts += [(score + inside, signs, pieces) for score, signs, pieces in states]
+        if between >= inside - margin:  # not clearly inside a word: a space may stand here, at its cost under the memory
+            cost = logp([h3(signs) for _, signs, _ in states], [space + 2] * len(states))
+            starts += [(score + between + float(c), signs + (space,), pieces) for (score, signs, pieces), c in zip(states, cost)]
         for s in by_start.get(i, []):
             j = segs[s][1]
             ctxs, ys, meta = [], [], []
@@ -248,7 +279,7 @@ def to_size(line, scale):
     return out
 
 
-def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2, own_height=None, sense_for_gaps=False, always=False):
+def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2, own_height=None, sense_for_gaps=False, always=False, depth=0.45, max_atoms=4):
     """Read a page given as line images, with no cell given. Each line is read by
     `read_line`; then the page decides what each of its pieces is (`ilm.settle`):
     pieces that look alike are one form (`same_form`). With passes=2 the reader then
@@ -276,12 +307,12 @@ def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, p
     for im in images:
         A = atoms(im)
         gaps += [A[t + 1][0] - A[t][1] for t in range(len(A) - 1)]
-    gap = gap_range(gaps) if sense_for_gaps else space_gap(gaps)
+    gap = gap_model(gaps) if sense_for_gaps == True else (space_gap_mixture(gaps) if sense_for_gaps == "mixture" else space_gap(gaps))
     protos, labels, first, after = known, None, None, None
     for _ in range(passes):
         read, cells, where = [], [], []
         for li, im in enumerate(images):
-            signs, pieces = read_line(im, eye, protos, mem, eps, n_vocab, space, weight, ink_mean, gap, labels=labels, always=always)
+            signs, pieces = read_line(im, eye, protos, mem, eps, n_vocab, space, weight, ink_mean, gap, labels=labels, always=always, depth=depth, max_atoms=max_atoms)
             read.append(signs)
             k = 0
             for pos, s in enumerate(signs):
