@@ -188,3 +188,7 @@ open IlmTheory
 #print axioms PageDecides.kept_is_no_less_probable
 #print axioms Line.score_mono
 #print axioms Line.table_mono
+#print axioms Line.dirt_never_lowers
+#print axioms Line.speck_costs_at_most_its_ink
+#print axioms Line.never_worse_than_unread
+#print axioms Line.read_rather_than_passed_over

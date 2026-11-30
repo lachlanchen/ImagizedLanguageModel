@@ -1577,6 +1577,38 @@
    "audited": false
   },
   {
+   "id": "dirt_never_lowers",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "**Allowing dirt never lowers the best reading.**",
+   "statement": "theorem dirt_never_lowers (w d : ℕ → ℕ → ℝ) (n : ℕ) : table w n ≤ table (fun i j => max (w i j) (d i j)) n",
+   "audited": false
+  },
+  {
+   "id": "speck_costs_at_most_its_ink",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "**A speck costs at most its ink.** If the piece from column `i` to column `j` may be left unread at a cost of `c * e`, the best reading up to `j` scores at most `c * e` below the best reading up to `i`, whatever the speck looks like and however unlikely any sign is there. Without the option the loss has no bound.",
+   "statement": "theorem speck_costs_at_most_its_ink {w : ℕ → ℕ → ℝ} {c e : ℝ} {i j : ℕ} (hij : i < j) (h : -(c * e) ≤ w i j) : table w i - c * e ≤ table w j",
+   "audited": false
+  },
+  {
+   "id": "never_worse_than_unread",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "**No line reads worse than leaving it all unread.** If every piece may be left unread at `c` per unit of ink, the best reading of a line scores at least `-c` times the ink of the line.",
+   "statement": "theorem never_worse_than_unread {w : ℕ → ℕ → ℝ} {ink : ℕ → ℝ} {c : ℝ} (h : ∀ i j, -(c * (ink j - ink i)) ≤ w i j) (n : ℕ) : -(c * (ink n - ink 0)) ≤ table w n",
+   "audited": false
+  },
+  {
+   "id": "read_rather_than_passed_over",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "**A full stop is not dirt.** A piece is read rather than passed over exactly when what its best sign gives exceeds minus the cost of its ink: with the shape credit `c * e * q` (ink `e`, likeness `q`) and the sign's log-probability `l`, that is `l > -(c * e * (1 + q))`. The more ink a mark has and the more it looks like a sign, the less probable the sign may be and still be read.",
+   "statement": "theorem read_rather_than_passed_over {c e q l : ℝ} : -(c * e) < c * e * q + l ↔ -(c * e * (1 + q)) < l",
+   "audited": false
+  },
+  {
    "id": "cross_shear",
    "module": "Slant",
    "kind": "theorem",
@@ -2283,6 +2315,18 @@
    "target": "table_mono"
   },
   {
+   "source": "table_mono",
+   "target": "dirt_never_lowers"
+  },
+  {
+   "source": "table_filled",
+   "target": "speck_costs_at_most_its_ink"
+  },
+  {
+   "source": "table_filled",
+   "target": "never_worse_than_unread"
+  },
+  {
    "source": "pooled_slant_equivariant",
    "target": "deslanted_page_has_reference_slant"
   },
@@ -2311,7 +2355,7 @@
    "target": "kept_rounds_never_lower"
   }
  ],
- "audited": 183,
+ "audited": 187,
  "sorry_free": true,
  "modules": [
   "Information",

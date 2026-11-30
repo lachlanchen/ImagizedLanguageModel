@@ -77,6 +77,18 @@ def atoms(line, threshold=24, wide=13, depth=0.45, always=False):
     return out
 
 
+def gaps_of(line, ink_mean=1.0, dirt=0.0):
+    """The widths of the gaps between a line's runs of ink. With dirt > 0 (E56) the
+    runs are taken whole (letters that touch have no gap, rather than a gap of nothing
+    where a cut is offered) and runs with less than that share of an average
+    character's ink are passed over as specks."""
+    if not dirt:
+        A = atoms(line)
+    else:
+        A = [(a, b) for a, b in atoms(line, wide=10 ** 9) if float(line[:, a:b].sum()) / 255.0 / ink_mean >= dirt]
+    return [A[t + 1][0] - A[t][1] for t in range(len(A) - 1)]
+
+
 def space_gap(gaps):
     """The gap width that separates words from letters: the cut between the two groups of gap widths (Otsu)."""
     g = np.sort(np.asarray(gaps, np.float64))
@@ -93,13 +105,18 @@ def space_gap(gaps):
     return cut
 
 
-def space_gap_mixture(gaps, floor=0.5, rounds=50):
+def space_gap_mixture(gaps, floor=0.5, rounds=50, cap=None):
     """The gap width that separates words from letters, from a mixture of two normal
     distributions fitted to the page's gap widths (EM, started from `space_gap`):
     the width at which a gap is as likely to be between words as between letters.
     Unlike the two-group cut, the mixture allows many letter gaps and few word gaps,
-    and different spreads."""
+    and different spreads. cap: if given, gaps wider than that percentile of the gaps
+    count as no wider (E56): a few stray gaps, far wider than any between words, would
+    otherwise decide the cut. Words are parted by about one gap in six, so a cap at
+    the 97th percentile leaves the word gaps as they are."""
     g = np.asarray(gaps, np.float64)
+    if cap is not None and len(g):
+        g = np.minimum(g, np.percentile(g, cap))
     cut = space_gap(g)
     if not np.isfinite(cut) or len(g) < 8:
         return cut
@@ -156,17 +173,23 @@ def upright(line, slant):
     return (y * 255).round().clamp(0, 255).numpy().astype(np.uint8)
 
 
-def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, max_atoms=4, max_width=40, k=8, beam=24, labels=None, always=False, margin=8.0, depth=0.45):
+def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, max_atoms=4, max_width=40, k=8, beam=24, labels=None, always=False, margin=8.0, depth=0.45, dirt=0.0):
     """Read one line. Returns (signs, pieces): the signs in order (spaces included) and,
     for every sign that is not a space, the cell it was read from.
     weight: shape weight per unit of similarity; ink_mean: the ink of an average printed character.
     gap: the width above which a gap is a space, or a `gap_model`: then a gap's width is
     evidence, weighed with the sense of the text, and both readings of a gap are tried
-    unless one is more likely by `margin` (E54)."""
+    unless one is more likely by `margin` (E54).
+    dirt: if positive, a run of ink with less than this share of an average character's
+    ink may be left unread, as dirt on the page (E56). Ink left unread costs what the
+    same ink read perfectly would have gained (`weight` times its share), so a speck is
+    passed over for almost nothing and a full stop is not; the gap to the next letter
+    is then measured from the last piece that was read."""
     model = gap if callable(gap) else (lambda x, cut=gap: (0.0, -np.inf) if x <= cut else (-np.inf, 0.0))
     A = atoms(line, always=always, depth=depth)
     if not A:
         return [], []
+    atom_ink = [float(line[:, a:b].sum()) / 255.0 / ink_mean for a, b in A]
     segs, cells = [], []
     for i in range(len(A)):
         for j in range(i, min(i + max_atoms, len(A))):
@@ -193,18 +216,19 @@ def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap,
     logp = lambda ctxs, ys: np.log((1 - eps) * mem.prob(np.asarray(ctxs, np.int64), np.asarray(ys, np.int64)) + eps / n_vocab)
     h3 = lambda signs: ([1, 1, 1] + [v + 2 for v in signs])[-3:]
     # beam over atoms: a state is (score, signs so far, pieces so far)
-    beams = {0: [(0.0, (), ())]}
+    beams = {0: [(0.0, (), (), None)]}  # the last entry: the column at which the last piece read ended
     for i in range(len(A)):
         if i not in beams:
             continue
         states = sorted(beams.pop(i), key=lambda z: -z[0])[:beam]
-        inside, between = model(A[i][0] - A[i - 1][1]) if i > 0 else (0.0, -np.inf)
-        starts = []
-        if inside >= between - margin:  # not clearly a space: the letters may belong to one word
-            starts += [(score + inside, signs, pieces) for score, signs, pieces in states]
-        if between >= inside - margin:  # not clearly inside a word: a space may stand here, at its cost under the memory
-            cost = logp([h3(signs) for _, signs, _ in states], [space + 2] * len(states))
-            starts += [(score + between + float(c), signs + (space,), pieces) for (score, signs, pieces), c in zip(states, cost)]
+        if dirt and atom_ink[i] < dirt:  # this run of ink may be dirt: passed over at the cost of its ink
+            beams.setdefault(i + 1, []).extend((score - weight * atom_ink[i], signs, pieces, end) for score, signs, pieces, end in states)
+        gaps_here = [model(A[i][0] - end) if end is not None else (0.0, -np.inf) for _, _, _, end in states]
+        starts = [(score + inside, signs, pieces) for (score, signs, pieces, _), (inside, between) in zip(states, gaps_here) if inside >= between - margin]  # not clearly a space: the letters may belong to one word
+        spaced = [(st, between) for st, (inside, between) in zip(states, gaps_here) if between >= inside - margin]  # not clearly inside a word: a space may stand here, at its cost under the memory
+        if spaced:
+            cost = logp([h3(st[1]) for st, _ in spaced], [space + 2] * len(spaced))
+            starts += [(st[0] + between + float(c), st[1] + (space,), st[2]) for (st, between), c in zip(spaced, cost)]
         here = by_start.get(i, [])
         if not here or not starts:
             continue
@@ -214,10 +238,11 @@ def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap,
         for a, s in enumerate(here):
             j = segs[s][1]
             shape = weight * sim[s] * ink[s]
+            end = A[j - 1][1]
             for b, (score, signs, pieces) in enumerate(starts):
                 for m in range(k):
-                    beams.setdefault(j, []).append((score + float(shape[m]) + float(lp[b, a * k + m]), signs + (int(top[s, m]),), pieces + (s,)))
-    final = max(beams.get(len(A), [(0.0, (), ())]), key=lambda z: z[0])
+                    beams.setdefault(j, []).append((score + float(shape[m]) + float(lp[b, a * k + m]), signs + (int(top[s, m]),), pieces + (s,), end))
+    final = max(beams.get(len(A), [(0.0, (), (), None)]), key=lambda z: z[0])
     pieces = [cells[s] for s in final[2]]
     return list(final[1]), pieces
 
@@ -280,7 +305,7 @@ def to_size(line, scale):
     return out
 
 
-def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2, own_height=None, sense_for_gaps=False, always=False, depth=0.45, max_atoms=4, letter=None):
+def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2, own_height=None, sense_for_gaps=False, always=False, depth=0.45, max_atoms=4, letter=None, dirt=0.0):
     """Read a page given as line images, with no cell given. Each line is read by
     `read_line`; then the page decides what each of its pieces is (`ilm.settle`):
     pieces that look alike are one form (`same_form`). With passes=2 the reader then
@@ -304,18 +329,13 @@ def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, p
         t = line_slant(images) - reference
         if abs(t) >= 0.05:  # below this the measure cannot tell a slant from none (E48: upright faces measure up to 0.03)
             images = [upright(im, t) for im in images]
-    gaps = []
-    for im in images:
-        A = atoms(im)
-        gaps += [A[t + 1][0] - A[t][1] for t in range(len(A) - 1)]
-    gap = gap_model(gaps) if sense_for_gaps == True else (space_gap_mixture(gaps) if sense_for_gaps == "mixture" else space_gap(gaps))
-    if letter and not callable(gap):  # E56: a word gap is between a quarter and three fifths of the height of a small letter; outside that the page's gaps have misled
-        gap = float(np.clip(gap, 0.25 * letter, 0.6 * letter)) if np.isfinite(gap) else 0.4 * letter
+    gaps = [g for im in images for g in gaps_of(im, ink_mean, dirt)]
+    gap = gap_model(gaps) if sense_for_gaps == True else (space_gap_mixture(gaps, cap=97 if dirt else None) if sense_for_gaps == "mixture" else space_gap(gaps))
     protos, labels, first, after = known, None, None, None
     for _ in range(passes):
         read, cells, where = [], [], []
         for li, im in enumerate(images):
-            signs, pieces = read_line(im, eye, protos, mem, eps, n_vocab, space, weight, ink_mean, gap, labels=labels, always=always, depth=depth, max_atoms=max_atoms)
+            signs, pieces = read_line(im, eye, protos, mem, eps, n_vocab, space, weight, ink_mean, gap, labels=labels, always=always, depth=depth, max_atoms=max_atoms, dirt=dirt)
             read.append(signs)
             k = 0
             for pos, s in enumerate(signs):
@@ -523,27 +543,32 @@ def photograph_to_lines(gray, own_height, eye, known, sense, floors=(0.15, 0.3, 
     return best[1] if best else []
 
 
-def sense_of_first_lines(eye, known, mem, eps, n_vocab, space, weight, ink_mean, count=6):
+def sense_of_first_lines(eye, known, mem, eps, n_vocab, space, weight, ink_mean, count=6, dirt=0.0, parts=False):
     """sense(images) for `photograph_to_lines`: the first `count` lines are read once
     (`read_line`, with the page's own word gaps) and the mean log-probability per sign
     under the count memory of order four is returned."""
 
     def sense(images):
         images = images[:count]
-        gaps = []
+        gaps = [g for im in images for g in gaps_of(im, ink_mean, dirt)]
+        gap = space_gap_mixture(gaps, cap=97 if dirt else None) if gaps else np.inf
+        total, signs_read, like, ink = 0.0, 0, 0.0, 0.0
         for im in images:
-            A = atoms(im)
-            gaps += [A[t + 1][0] - A[t][1] for t in range(len(A) - 1)]
-        gap = space_gap_mixture(gaps) if gaps else np.inf
-        total, signs_read = 0.0, 0
-        for im in images:
-            signs, _ = read_line(im, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, always=True, depth=0.8, max_atoms=6)
+            signs, pieces = read_line(im, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, always=True, depth=0.8, max_atoms=6, dirt=dirt)
             if not signs:
                 continue
             S = np.asarray([1, 1, 1] + [v + 2 for v in signs], np.int64)
             ctx = np.stack([S[:-3], S[1:-2], S[2:-1]], 1)
             total += float(np.log((1 - eps) * mem.prob(ctx, S[3:]) + eps / n_vocab).sum())
             signs_read += len(signs)
-        return total / max(signs_read, 1) if signs_read else -np.inf
+            if pieces:
+                cells = np.stack(pieces)
+                sim = eye.match(eye.look(cells), known).numpy()[np.arange(len(cells)), [v for v in signs if v != space]]
+                w = cells.reshape(len(cells), -1).sum(1) / 255.0
+                like += float((sim * w).sum())
+                ink += float(w.sum())
+        if not signs_read:
+            return -np.inf
+        return (total / signs_read, like / max(ink, 1e-9)) if parts else total / signs_read
 
     return sense

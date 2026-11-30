@@ -150,4 +150,47 @@ theorem ink_weighted_bound {ink : ℕ → ℝ} {quality : ℕ → ℕ → ℝ} {
       simp only [score]
       nlinarith
 
+/-! ### Dirt on the page
+
+A photographed page has specks that are no letter. The reader may leave a piece
+unread, at a cost of `c` per unit of its ink: the piece's score becomes the larger of
+what the best sign gives and `-c` times its ink. -/
+
+/-- **Allowing dirt never lowers the best reading.** -/
+theorem dirt_never_lowers (w d : ℕ → ℕ → ℝ) (n : ℕ) :
+    table w n ≤ table (fun i j => max (w i j) (d i j)) n :=
+  table_mono (fun _ _ => le_max_left _ _) n
+
+/-- **A speck costs at most its ink.** If the piece from column `i` to column `j` may
+be left unread at a cost of `c * e`, the best reading up to `j` scores at most `c * e`
+below the best reading up to `i`, whatever the speck looks like and however unlikely
+any sign is there. Without the option the loss has no bound. -/
+theorem speck_costs_at_most_its_ink {w : ℕ → ℕ → ℝ} {c e : ℝ} {i j : ℕ} (hij : i < j)
+    (h : -(c * e) ≤ w i j) : table w i - c * e ≤ table w j := by
+  have := (table_filled w).upper i j hij
+  linarith
+
+/-- **No line reads worse than leaving it all unread.** If every piece may be left
+unread at `c` per unit of ink, the best reading of a line scores at least `-c` times
+the ink of the line. -/
+theorem never_worse_than_unread {w : ℕ → ℕ → ℝ} {ink : ℕ → ℝ} {c : ℝ}
+    (h : ∀ i j, -(c * (ink j - ink i)) ≤ w i j) (n : ℕ) :
+    -(c * (ink n - ink 0)) ≤ table w n := by
+  rcases Nat.eq_zero_or_pos n with h0 | hpos
+  · subst h0
+    simp [(table_filled w).zero]
+  · have h1 := (table_filled w).upper 0 n hpos
+    have h2 := h 0 n
+    have h3 := (table_filled w).zero
+    linarith
+
+/-- **A full stop is not dirt.** A piece is read rather than passed over exactly when
+what its best sign gives exceeds minus the cost of its ink: with the shape credit
+`c * e * q` (ink `e`, likeness `q`) and the sign's log-probability `l`, that is
+`l > -(c * e * (1 + q))`. The more ink a mark has and the more it looks like a sign,
+the less probable the sign may be and still be read. -/
+theorem read_rather_than_passed_over {c e q l : ℝ} :
+    -(c * e) < c * e * q + l ↔ -(c * e * (1 + q)) < l := by
+  constructor <;> intro h <;> nlinarith
+
 end IlmTheory.Line
