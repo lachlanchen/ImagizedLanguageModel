@@ -38,9 +38,14 @@ TEMPERATURES = np.exp(np.linspace(np.log(0.002), np.log(0.5), 56))
 
 def fit_temperature(S, truth):
     """The temperature at which exp(similarity / T), normalised over all signs, gives the true signs most probability."""
-    S = torch.as_tensor(S, dtype=torch.float64)
+    S = torch.as_tensor(S, dtype=torch.float32)
     idx = torch.as_tensor(truth)[:, None]
-    nll = [float(-(torch.log_softmax(S / t, 1).gather(1, idx)).mean()) for t in TEMPERATURES]
+    nll = []
+    for t in TEMPERATURES:  # in pieces: the whole matrix in double precision does not fit beside the other jobs
+        total = 0.0
+        for a in range(0, len(S), 1024):
+            total -= float(torch.log_softmax(S[a : a + 1024].double() / t, 1).gather(1, idx[a : a + 1024]).sum())
+        nll.append(total / len(S))
     k = int(np.argmin(nll))
     return float(TEMPERATURES[k]), float(nll[k]) / np.log(2), bool(0 < k < len(TEMPERATURES) - 1)
 
