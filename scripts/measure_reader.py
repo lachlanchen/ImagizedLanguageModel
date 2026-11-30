@@ -19,8 +19,8 @@ def main():
     r = Reader.load(sys.argv[1])
     test = np.load(ROOT / "data/zh_glyph/test.npy").astype(np.int64)
     c0 = time.process_time()
-    feat = e14.features(r.mem, test)
-    out = dict(model=sys.argv[1], targets=int(feat["kn"].size), bits_without_copy=float(e14.apply(feat, r.par, len(r.vocab)).mean()))
+    feat = r._features(test)  # with the page-image tilt if the model has one
+    out = dict(model=sys.argv[1], targets=int(feat["kn"].size), page_image=r.topic is not None, bits_without_copy=float(e14.apply(feat, r.par, len(r.vocab)).mean()))
     if r.copy is not None:
         prob, kind = r._copy_features(test)
         out.update(bits=float(r._bits(feat, prob, kind).mean()), targets_with_a_match=float((kind > 0).mean()))
