@@ -16,3 +16,4 @@ import IlmTheory.Chronology
 import IlmTheory.Decoding
 import IlmTheory.Composition
 import IlmTheory.Associative
+import IlmTheory.Invariance

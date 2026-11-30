@@ -1239,6 +1239,86 @@
    "doc": "Hence the weight softmax retrieval puts on the best match is at least `1 / (1 + (N - 1) e^{-βΔ})`, which tends to 1 as the sharpness `β` grows.",
    "statement": "theorem softmax_weight_lower [Fintype ι] [DecidableEq ι] (s : ι → ℝ) (k : ι) {β Δ : ℝ} (hβ : 0 ≤ β) (h : ∀ j, j ≠ k → s j ≤ s k - Δ) : 1 / (1 + (Fintype.card ι - 1) * Real.exp (-(β * Δ))) ≤ Real.exp (β * s k) / ∑ j, Real.exp (β * s j)",
    "audited": true
+  },
+  {
+   "id": "through_layer_font_independent",
+   "module": "Invariance",
+   "kind": "theorem",
+   "doc": "Whatever is computed behind a canonical layer is font-independent.",
+   "statement": "theorem through_layer_font_independent (render : F → S → X) (c : X → S) (hc : CanonicalLayer render c) (g : S → β) : FontIndependent render (g ∘ c)",
+   "audited": true
+  },
+  {
+   "id": "font_independent_iff_factors",
+   "module": "Invariance",
+   "kind": "theorem",
+   "doc": "**Font-independent means: a function of the sign.**",
+   "statement": "theorem font_independent_iff_factors [Nonempty F] (render : F → S → X) (u : X → β) : FontIndependent render u ↔ ∃ g : S → β, ∀ f s, u (render f s) = g s",
+   "audited": true
+  },
+  {
+   "id": "canonical_layer_iff_legible",
+   "module": "Invariance",
+   "kind": "theorem",
+   "doc": "**An exact layer exists exactly when no form is shared by two signs.**",
+   "statement": "theorem canonical_layer_iff_legible [Nonempty S] (render : F → S → X) : (∃ c : X → S, CanonicalLayer render c) ↔ Legible render",
+   "audited": true
+  },
+  {
+   "id": "page_read_exactly",
+   "module": "Invariance",
+   "kind": "theorem",
+   "doc": "A page whose signs are each written in their own face is read as the signs.",
+   "statement": "theorem page_read_exactly (render : F → S → X) (c : X → S) (hc : CanonicalLayer render c) (page : List (F × S)) : (page.map fun p => c (render p.1 p.2)) = page.map Prod.snd",
+   "audited": true
+  },
+  {
+   "id": "statistic_font_free",
+   "module": "Invariance",
+   "kind": "theorem",
+   "doc": "**Every statistic of a page is the same in every mixture of faces.** Counts, memories and whatever is built from them cannot tell the faces apart.",
+   "statement": "theorem statistic_font_free (render : F → S → X) (c : X → S) (hc : CanonicalLayer render c) (stat : List S → β) (page page' : List (F × S)) (h : page.map Prod.snd = page'.map Prod.snd) : stat (page.map fun p => c (render p.1 p.2)) = stat (page'.map fun p => c (render p.1 p.2))",
+   "audited": true
+  },
+  {
+   "id": "some_face_starved",
+   "module": "Invariance",
+   "kind": "theorem",
+   "doc": "**Without the layer the evidence is split.** If a sign was seen `n f` times in face `f`, some face saw it at most its share of the total.",
+   "statement": "theorem some_face_starved [Fintype F] [Nonempty F] (n : F → ℝ) : ∃ f, n f * Fintype.card F ≤ ∑ f, n f",
+   "audited": true
+  },
+  {
+   "id": "soft_layer_cost",
+   "module": "Invariance",
+   "kind": "theorem",
+   "doc": "**A soft layer costs at most the recogniser's own surprise.** At position `i` the layer gives sign `t` the weight `q i t` and the reader then predicts the target with probability `p i t`. Reading the mixture loses, on average, no more than the layer's cross-entropy on the true signs `s i`.",
+   "statement": "theorem soft_layer_cost (w : ι → ℝ) (q p : ι → S → ℝ) (s : ι → S) (hw : ∀ i, 0 ≤ w i) (hq : ∀ i t, 0 ≤ q i t) (hp : ∀ i t, 0 ≤ p i t) (hqs : ∀ i, 0 < q i (s i)) (hps : ∀ i, 0 < p i (s i)) : ∑ i, w i * (-Real.log (∑ t, q i t * p i t)) ≤ ∑ i, w i * (-Real.log (p i (s i))) + ∑ i, w i * (-Real.log (q i (s i)))",
+   "audited": true
+  },
+  {
+   "id": "nearest_prototype_exact",
+   "module": "Invariance",
+   "kind": "theorem",
+   "doc": "**Inside the margin, the nearest prototype is the right one.** Prototypes are at least `2 r` apart; a form whose embedding is within `r` of its own prototype is strictly nearer to it than to any other.",
+   "statement": "theorem nearest_prototype_exact (μ : S → E) (r : ℝ) (hsep : ∀ s s', s ≠ s' → 2 * r ≤ dist (μ s) (μ s')) (e : E) (s : S) (he : dist e (μ s) < r) (s' : S) (hs : s' ≠ s) : dist e (μ s) < dist e (μ s')",
+   "audited": true
+  },
+  {
+   "id": "nearby_face_read_exactly",
+   "module": "Invariance",
+   "kind": "theorem",
+   "doc": "**A face never seen is read exactly if it is near a face that was.** The embedding moves by at most `L` times the change in the form. A form `x` of a known face sits within `r₀` of its prototype; a new form `x'` of the same sign differs from it by less than `(r - r₀) / L`. Then `x'` is read as the same sign.",
+   "statement": "theorem nearby_face_read_exactly [PseudoMetricSpace X] (emb : X → E) (μ : S → E) (L r r₀ : ℝ) (hL : ∀ x y, dist (emb x) (emb y) ≤ L * dist x y) (hsep : ∀ s s', s ≠ s' → 2 * r ≤ dist (μ s) (μ s')) (x x' : X) (s : S) (hx : dist (emb x) (μ s) ≤ r₀) (hnear : L * dist x' x < r - r₀) (s' : S) (hs : s' ≠ s) : dist (emb x') (μ s) < dist (emb x') (μ s')",
+   "audited": true
+  },
+  {
+   "id": "nearest_is_most_similar",
+   "module": "Invariance",
+   "kind": "theorem",
+   "doc": "For prototypes of one length, nearest in distance is highest in inner product: the rule the recogniser actually applies.",
+   "statement": "theorem nearest_is_most_similar (a b c : E) (hbc : ‖b‖ = ‖c‖) : dist a b < dist a c ↔ (inner (a) (c) : ℝ) < (inner (a) (b) : ℝ)",
+   "audited": true
   }
  ],
  "edges": [
@@ -1637,9 +1717,21 @@
   {
    "source": "softmax_margin",
    "target": "softmax_weight_lower"
+  },
+  {
+   "source": "page_read_exactly",
+   "target": "statistic_font_free"
+  },
+  {
+   "source": "mixture_regret",
+   "target": "soft_layer_cost"
+  },
+  {
+   "source": "nearest_prototype_exact",
+   "target": "nearby_face_read_exactly"
   }
  ],
- "audited": 117,
+ "audited": 127,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -1659,6 +1751,7 @@
   "Chronology",
   "Decoding",
   "Composition",
-  "Associative"
+  "Associative",
+  "Invariance"
  ]
 }

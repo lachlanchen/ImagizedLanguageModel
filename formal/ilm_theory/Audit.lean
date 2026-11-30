@@ -122,3 +122,13 @@ open IlmTheory
 #print axioms softmax_margin
 #print axioms softmax_weight_lower
 #print axioms lower_floor_wins
+#print axioms through_layer_font_independent
+#print axioms font_independent_iff_factors
+#print axioms canonical_layer_iff_legible
+#print axioms page_read_exactly
+#print axioms statistic_font_free
+#print axioms some_face_starved
+#print axioms soft_layer_cost
+#print axioms nearest_prototype_exact
+#print axioms nearby_face_read_exactly
+#print axioms nearest_is_most_similar
