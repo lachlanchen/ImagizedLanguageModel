@@ -81,6 +81,7 @@ def main():
     test = np.load(Z / "test.npy").astype(np.int64)
     n_omega = len(np.load(Z / "counts.npy"))
     Wt = e14.windows(test)
+    Wd = e14.windows(np.load(Z / "dev.npy").astype(np.int64))
     for p in (23, 24, 25, 26, 27):
         if str(p) in res["sizes"]:
             continue
@@ -90,6 +91,10 @@ def main():
             break
         # wait for room rather than push the machine out of memory: a build about doubles the previous peak
         last = max([v["peak_memory_gb"] for v in res["sizes"].values()], default=1.0)
+        if p > 23 and 1.8 * last > MEMORY_LIMIT_GB:  # the registered ceiling: stop at the largest size that fits
+            res["stopped"] = (f"2^{p} would need about {1.8 * last:.0f} GB, above the registered {MEMORY_LIMIT_GB:.0f} GB ceiling "
+                              f"(2^{p - 1} peaked at {last:.2f} GB)")
+            break
         for _ in range(90):
             avail = next(int(line.split()[1]) for line in open("/proc/meminfo") if line.startswith("MemAvailable")) / 2 ** 20
             if avail >= 1.4 * last + 1.0:
@@ -106,9 +111,12 @@ def main():
             res["stopped"] = f"out of memory building 2^{p}"
             break
         build_cpu = time.process_time() - c0
-        bits = -np.log2(e14.kn_target_probs(mem, Wt).reshape(-1))
+        # the floor against unseen characters is chosen on the development stream, as in E14c
+        pd, pt = e14.kn_target_probs(mem, Wd), e14.kn_target_probs(mem, Wt)
+        eps = min(e14.EPS, key=lambda e: -np.log2((1 - e) * pd + e / n_omega).mean())
+        bits = -np.log2((1 - eps) * pt + eps / n_omega).reshape(-1)
         peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20
-        row = dict(training_characters=2 ** p, bits=float(bits.mean()), build_cpu_seconds=round(build_cpu, 1),
+        row = dict(training_characters=2 ** p, bits=float(bits.mean()), eps=eps, build_cpu_seconds=round(build_cpu, 1),
                    build_wall_seconds=round(time.time() - t0, 1), table_bytes=int(mem.model_nbytes()), peak_memory_gb=round(peak, 2))
         if p in PREDICTED:
             row["predicted"] = PREDICTED[p]
@@ -130,6 +138,23 @@ def main():
             break
         del mem, books
     done = [p for p in PREDICTED if str(p) in res["sizes"]]
+    if "stopped" in res and "full_system_at_largest" not in res and done:
+        # secondary: the full count system at the largest size that fitted (the memory is rebuilt)
+        p = max(done)
+        n = 2 ** p + 1
+        while next(int(line.split()[1]) for line in open("/proc/meminfo") if line.startswith("MemAvailable")) / 2 ** 20 < res["sizes"][str(p)]["peak_memory_gb"] + 1.0:
+            time.sleep(60)
+        books = [np.asarray(stream[a : min(a + PIECE, n)]).astype(np.int64) + 2 for a in range(0, n, PIECE)]
+        mem = RunMemory.build_chunked(books, n_omega + 2, chunk=1).modified_kn(prune_orders=())
+        del books
+        dev = np.load(Z / "dev.npy").astype(np.int64)
+        c0 = time.process_time()
+        par = e14.fit(e14.features(mem, dev), n_omega)
+        full = e14.apply(e14.features(mem, test), par, n_omega)
+        res["full_system_at_largest"] = dict(training_characters=2 ** p, bits=float(full.mean()), eps=par["eps"], rho=par["rho"],
+                                             fit_and_score_cpu_seconds=round(time.process_time() - c0, 1))
+        np.save(EVID / f"targets_full_system_2p{p}.npy", full.astype(np.float32))
+        partial.write_text(json.dumps(res, indent=1) + "\n")
     if "stopped" in res or len(done) == len(PREDICTED):
         errs = {str(p): res["sizes"][str(p)]["error"] for p in done}
         res["errors"] = errs

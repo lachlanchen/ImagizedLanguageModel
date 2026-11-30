@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[width=62mm, height=44mm, ybar stacked, bar width=8pt, ymin=0, ylabel={images (thousands)}, xtick={0,...,5}, xticklabels={oracle bone,bronze,Spr.\ \& Aut.,Warring St.,seal,clerical},
+  x tick label style={font=\sffamily\tiny, rotate=30, anchor=east}, tick label style={font=\sffamily\scriptsize}, label style={font=\sffamily\scriptsize},
+  axis lines=left, tick align=outside, enlarge x limits=0.12, legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.98,0.98)}, anchor=north east}]
+\addplot[fill=ilmblue!60, draw=ilmblue] coordinates {(0,75.681) (1,47.314) (2,9.118) (3,80.042) (4,13.432) (5,3.568)};
+\addlegendentry{catalogue forms (EVOBC)}
+\addplot[fill=ilmorange!60, draw=ilmorange] coordinates {(0,104.168) (1,0) (2,0) (3,0) (4,0) (5,0)};
+\addlegendentry{signs in inscriptions (OBIMD)}
+\end{axis}
+\end{tikzpicture}

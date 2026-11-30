@@ -1,0 +1,173 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[left=16mm,right=16mm,top=18mm,bottom=19mm,columnsep=6mm]{geometry}
+\usepackage{nature_reading}
+\usepackage{pgfplots,tikz,array,tabularx}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.17}
+\definecolor{ilmblue}{HTML}{1F4E79}\definecolor{ilmorange}{HTML}{C65D21}\definecolor{ilmgreen}{HTML}{2E7D32}
+\definecolor{ilmpurple}{HTML}{6A3D9A}\definecolor{ilmgrey}{HTML}{7A7A7A}\definecolor{ilmred}{HTML}{B03A2E}
+\input{numbers.tex}
+\newcommand{\PaperTitle}{Language is image: a reader that counts, copies and follows one sign across three thousand years}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={Imagized Language Model Project}}
+\fancyhead[L]{\sffamily\footnotesize RESEARCH ARTICLE}\fancyhead[R]{\sffamily\footnotesize Language is image}
+\newcommand{\repo}[2]{\href{https://github.com/lachlanchen/ImagizedLanguageModel/blob/claude/repo-review-o8tuzn/#1}{\underline{#2}}}
+\newcommand{\zh}[1]{\raisebox{-0.18em}{\includegraphics[height=1.0em]{figures/zh/#1.png}}}
+\newcommand{\head}[1]{\section*{#1}}
+\begin{document}
+\twocolumn[{%
+\noindent{\sffamily\bfseries\fontsize{19}{23}\selectfont\PaperTitle\par}
+\vspace{6pt}
+\noindent{\sffamily\small Imagized Language Model Project\par}
+\vspace{8pt}
+\noindent{\bfseries\small
+Language models learn from the identities of symbols and discard the form in which language is written. We asked what a learner gains by treating text as image, in Chinese, English, Sumerian and Egyptian, registering every test before it was run and checking the theory by machine. A learner with no gradient step, made of exact counts of visual units, a page cache and exact-match copying, reaches \nCountSystemBits{} bits per Chinese character in \nCountSystemCPU{} CPU-seconds; a small transformer is at \nTLastBits{} bits after \nTLastCPU{} CPU-seconds. A power law fixed in advance predicted the count memory's loss on eight times more text to within 0.06 bits. Shape carries what identity cannot: 20 bits on characters the text never showed, and \nSoundMandarinBits{} bits of a character's sound. One sign can be followed through time: the six historical stages of Chinese sort into their historical order from shape alone\ifhaveread, and a seal-script page is read at \nReadSealBoth\% when shape and context are combined, where neither alone exceeds \nReadSealShape\%\fi. Pixels did not beat a table overall, and the old page is not yet read well. We report both.\par}
+\vspace{10pt}
+}]
+
+\noindent Writing is the one form of language that is made to be looked at. A reader of Chinese meets a horse as \zh{99AC}, a shape whose legs and mane can still be traced through three thousand years of use (Fig.~\ref{fig:lineage}a). A language model meets it as an index into a table. Models that read rendered text have shown that the pixels are enough to learn from\cite{rust,tai,chai}; what the form adds beyond the index, and what it costs, is less clear.
+
+We took the question apart into claims that can fail. Each of the twenty-two tests behind this paper was written down, with its decision rule, before any code for it existed; outputs were frozen; intervals come from resampling books, articles or characters; and the mathematical claims are machine-checked. Several tests failed, and the failures shaped the result as much as the successes did.
+
+Three findings survive. First, most of what a small neural model spends its early training on can be had in seconds by counting and copying visual units, and the cost of further quality follows a law simple enough to predict in advance. Second, shape pays where identity has no evidence: on the unseen and the rare, and in the sound a character's parts record. Third, shape is what connects a sign to its own past, and a reader that combines shape with context can begin to read a script it was never taught.
+
+\head{A dataset in which time is an axis}
+To test claims about form and history we assembled ILM-Etym (Methods). It joins what is recorded about where written forms come from with the forms themselves: \nDataChars{} Chinese characters with components, formation type and readings from Old Chinese to Mandarin; the \nDataShuowen{} entries of the \textit{Shuowen Jiezi}\cite{shuowen} of 100~\textsc{ce}, with Xu Shen's own analysis parsed; \nDataImages{} images of \nDataCharsWithImages{} characters in six historical stages, from oracle bone to clerical script\cite{evobc,obimd}; \nDataEnglish{} English words with morpheme splits and ancestry chains; \nDataEgyptian{} Egyptian sentences in hieroglyphs across three stages of the language\cite{tla}; and the cuneiform signs of \nDataTablets{} Sumerian tablets by period\cite{sumtablets}.
+
+A printed character is stored as its code point, because a font determines its pixels. A historical form has no code point of its own and is stored as ink: a 64$\times$64 one-bit image of about 135 bytes. Every image carries its stage, and the stages are ordered and dated, so that ``the same sign, one stage earlier'' is a query (Fig.~\ref{fig:lineage}). Where Xu Shen and a modern source both name the part of a character that records its sound, they name the same part for \nDataPhoneticAgree\% of characters.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[b]{0.50\textwidth}\centering
+{\sffamily\scriptsize\bfseries\raggedright a\par}
+\includegraphics[width=\linewidth]{figures/lineage.png}\\[-1pt]
+{\sffamily\tiny\makebox[\linewidth][s]{\hspace{1.2em}oracle bone\hfill bronze\hfill Spring \& Autumn\hfill Warring States\hfill seal\hfill clerical\hfill print\hspace{1.4em}}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\textwidth}\centering
+{\sffamily\scriptsize\bfseries\raggedright b\par}
+\input{figures/fig_dataset.tex}\\[4pt]
+{\sffamily\scriptsize\bfseries\raggedright c\par}
+\begin{tikzpicture}[font=\sffamily\tiny, box/.style={draw=ilmblue, rounded corners=1.5pt, minimum height=5.5mm, inner sep=2.5pt, align=center}, >=Stealth]
+\node[box, fill=ilmgrey!12] (page) {page\\pixels};
+\node[box, fill=ilmgrey!12, right=3.5mm of page] (unit) {visual\\units};
+\node[box, fill=ilmblue!14, right=5mm of unit, yshift=7.5mm] (mem) {count memory};
+\node[box, fill=ilmblue!14, right=5mm of unit] (cache) {page cache};
+\node[box, fill=ilmblue!14, right=5mm of unit, yshift=-7.5mm] (ind) {exact-match copy};
+\node[box, fill=ilmgreen!14, right=27mm of unit] (mix) {mixture};
+\node[box, fill=ilmorange!16, right=3.5mm of mix] (tilt) {pixel\\correction};
+\node[box, fill=ilmgrey!12, right=3.5mm of tilt] (out) {next\\unit};
+\draw[->] (page) -- (unit); \draw[->] (unit) -- (mem.west); \draw[->] (unit) -- (cache); \draw[->] (unit) -- (ind.west);
+\draw[->] (mem.east) -- (mix); \draw[->] (cache) -- (mix); \draw[->] (ind.east) -- (mix); \draw[->] (mix) -- (tilt); \draw[->] (tilt) -- (out);
+\end{tikzpicture}
+\end{minipage}
+\caption{\textbf{Writing as image, with time as an axis.} \textbf{a}, Eight characters in six historical stages and in modern print, from the dataset's own images. For each character and stage the image shown is the medoid, the one most like the others of that stage, so the choice is by rule. \textbf{b}, Images per stage: catalogue forms and signs cut from inscriptions in reading order. \textbf{c}, The reader tested here. Counts, a cache of the page and exact-match copying are exact and need no gradient step; a learned correction from pixels is optional.}
+\label{fig:lineage}
+\end{figure*}
+
+\head{A learner with no gradient step}
+The reader in Fig.~\ref{fig:lineage}c predicts the next visual unit from three exact sources. A count memory holds how often each unit followed each run of up to three units in the training text, smoothed in the manner of Kneser and Ney\cite{kn,chen}. A cache holds the units already on the page\cite{kuhn}. An induction step finds the longest earlier occurrence of the last one to three units on the page and proposes what followed it. Seven mixture weights are fitted by expectation--maximization on held text. Nothing else is learned.
+
+On 262,144 held-out characters of Chinese Wikipedia, with 8.4 million characters of training text, the count memory alone scores \nKNBits{} bits per character and the full system \nCountSystemBits{} (difference $-$0.218, 95\% interval $-$0.312 to $-$0.152). The cost is \nCountSystemCPU{} CPU-seconds, most of it the weight fit. A transformer with two million parameters given the same windows scores \nTFirstBits{} after one pass and \nTLastBits{} after \nTPasses{}, at \nTLastCPU{} CPU-seconds (Fig.~\ref{fig:learning}b)\ifdefined\nComputeMultiplier. At the quality it has reached, the smallest count memory that is at least as good was built from \nMatchChars{} characters in \nMatchCPU{} CPU-seconds, a ratio of \nComputeMultiplier{} in computation and \nDataMultiplier{} in distinct text\fi. With a history of 1,024 characters in place of a 64-character window the count system reaches \nHistoryBits. The same construction on Sumerian cuneiform gives \nCuneiformBits{} bits per sign against \nCuneiformKN{} for counts alone.
+
+The transformer keeps improving with further passes and the count memory does not, so these ratios fall as the quality demanded rises. They describe the first stretch of learning, which is where a small model spends most of its computation.
+
+\head{A law for the cost of quality}
+How much text does a given quality cost? The count memory's loss at six sizes from $2^{18}$ to $2^{23}$ characters is fitted by $L(n)=h+A\,n^{-\gamma}$ with $h=\nFitH$ bits and $\gamma=\nFitGamma$ to a root-mean-square error of 0.02 bits. We fixed the fit, registered its predictions for larger memories, and then built them.\ifdefined\nLawMeasuredA{} At $2^{24}$ characters the memory scored \nLawMeasuredA{} bits against a predicted 5.821\ifdefined\nLawMeasuredB; at $2^{25}$, \nLawMeasuredB{} against 5.599\fi\ifdefined\nLawMeasuredC; at $2^{26}$, \nLawMeasuredC{} against 5.413\fi{} (Fig.~\ref{fig:learning}a).\fi{} \ifdefined\nLawMeasuredD\else The largest registered size, $2^{27}$, would have exceeded the registered memory ceiling and was not built.\fi
+
+For any learner on such a curve the price of quality is a formula. Halving the excess loss over $h$ costs the factor $2^{1/\gamma}$ in text, here about \nFitHalving. Two learners with the same exponent differ by a constant factor in text at every quality; with different exponents the factor grows as a power of the amount of text (Methods). A large and lasting advantage in data therefore has to come from a larger exponent, not from a better constant.
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_learning.tex}
+\caption{\textbf{Learning by counting.} \textbf{a}, Test loss against training text for the count memory and for a two-million-parameter transformer after one pass. The dashed curve is the power law fitted to the six filled points and fixed before the open points were measured. \textbf{b}, The same loss against training computation. The count system adds a page cache and exact-match copying to the memory built from $2^{23}$ characters. \textbf{c}, Loss on the 264 test characters that never occur in the training text.}
+\label{fig:learning}
+\end{figure*}
+
+\head{What a shape adds}
+If form matters, a lexicon that reads each character's printed image should beat one that looks it up. We trained four language models that differ only in the lexicon: a table, a small convolutional reader of the 32$\times$32 cell, the reader with a table added, and symbolic codes for a character's parts. After one pass the table was best overall (\nArmT{} bits, against \nArmG{} for pixels, \nArmGT{} for pixels with a table and \nArmE{} for part codes), and the registered criterion for a pixel lexicon failed.
+
+The average hides where shape pays (Fig.~\ref{fig:shape}a). On characters the training text never showed, the table can only guess, at \nArmTUnseen{} bits; the pixel reader scores \nArmGUnseen, a gain of 20 bits from the form alone, and the reader with a table keeps most of it. The mechanism is visible in the training dynamics. When one character is updated, the characters that gain with it share its radical in 45\% of cases for the pixel reader, against 4\% for the table and 2\% by chance. The same structure is present in raw pixels and in an untrained reader, which we established with controls after first attributing it to learning: the structure is in the writing, and a reader inherits it.
+
+Shape also records sound. Most Chinese characters contain a part that hints at pronunciation. Predicting each character's reading from the other characters that share its phonetic part, leave-one-out, that part gives \nSoundMandarinBits{} bits of the Mandarin syllable (\nSoundMandarinLo--\nSoundMandarinHi; \nSoundChars{} characters in \nSoundSeries{} series), \nSoundMandarinShare\% of the syllable's uncertainty. We predicted that the hint would be sharper for older stages of the language, since sound change should have eroded it. It gives more bits about older stages, which distinguish more rimes, but removes a smaller share of what there is to know (Fig.~\ref{fig:shape}b,c); the prediction failed.
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_shape.tex}
+\caption{\textbf{What a shape adds.} \textbf{a}, Loss of four lexicons by how often the target character was seen in training. \textbf{b}, Information about a character's rime given by its phonetic part, for four stages of Chinese on the \nSoundChars{}-character common set where all four are recorded, leave-one-out. \textbf{c}, The share of the rime's uncertainty that the part removes.}
+\label{fig:shape}
+\end{figure*}
+
+\head{One sign across three thousand years}
+A table has no way to connect \zh{99AC} to its ancestors; a reader of shapes might. We trained a small encoder on half of the characters to bring every historical image close to the modern printed form of its character, and tested it only on the other half. On characters it had never seen in any form, it matched seal-script images to the right modern character among about 5,400 candidates \nEraSealLearned\% of the time (raw pixels \nEraSealRaw\%; chance 0.02\%), with the right character among its first ten for \nEraSealTen\%; for oracle bone the figures were \nEraOracleLearned\% and \nEraOracleTen\% (Fig.~\ref{fig:eras}a). What transferred is the regularity of the change itself.
+
+If each stage was copied from the one before, likeness can only fall along the chain, and the order of the stages should be recoverable from likeness without dates\cite{robinson}. For the \nChronoChars{} characters attested in all six historical stages, the mean similarity of their images places the stages in exactly the historical order: of the 360 possible orders it is the one with fewest violated chain inequalities, in \nChronoSixSupport\% of resamples of the characters. With modern print added as a seventh stage, print falls between seal and clerical and the historical order ranks \nChronoSevenRank{} of \nChronoSevenOrders. The break is informative. Clerical images are most like Warring States writing and less like seal (Fig.~\ref{fig:eras}b), as palaeography holds: clerical script grew from everyday Qin brush writing, in parallel with the formal seal script and not out of it\cite{qiu}.
+
+\ifhaveread
+Can the modern language memory read an old page? Recognizing each character alone, the encoder read \nReadSealShape\% of the characters of a page re-rendered in seal script, and the memory then scored the page \nReadSealShapeAbove{} bits per character worse than its modern form. Predicting from context alone, with no image, read \nReadSealContext\%. Combining the two by Bayes' rule, with the reader's own earlier output as context, read \nReadSealBoth\% (Fig.~\ref{fig:eras}c): each source alone is nearly useless, and together they are worth seven times either. With the true earlier text as context the figure is \nReadSealTrue\%, so about half of the remaining errors come from the reader's own mistakes feeding back. The page is still read \nReadSealAbove{} bits worse than the modern page (\nReadSealAboveLo--\nReadSealAboveHi), against a registered bar of 1 bit; that test failed.
+\fi
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_eras.tex}
+\caption{\textbf{One sign across eras.} \textbf{a}, Share of held-out characters whose historical image is matched to the right modern character among about 5,400 never seen in training. \textbf{b}, Mean similarity of the same character's images between stages, for \nChronoChars{} characters attested in all six historical stages (\nChronoImages{} images). \textbf{c}, Share of re-rendered characters read correctly on a seal-script and a clerical-script page, by a reader using shape alone, context alone, both, and both with the true earlier text.}
+\label{fig:eras}
+\end{figure*}
+
+\head{What is proved}
+The claims that are mathematics are stated and proved in Lean~4 against Mathlib\cite{lean,mathlib}: 148 results, none with an unproved step, 110 of them audited down to the three standard axioms. They include the facts the design rests on. Counts merge exactly and do not depend on the order of the text; they are a sufficient statistic with a closed-form optimum; a mixture loses at most the logarithm of a weight to its best component. The gradient of a lexicon that reads shapes moves every character in proportion to a kernel of shared parts, and a lexicon built from parts has as many free values as parts. Likeness that falls along a chain makes the two ends the least similar pair and lets sorting recover the order. A reader that picks the most probable sign given shape and context is right at least as often as one using either alone; and when its own output is its context, a fixed point of the map from accuracy in to accuracy out separates readers that stay below it from readers that stay above. The last is a threshold of reading, and the seal page sits below it.
+
+\head{Discussion}
+The evidence supports a division of labour. What is frequent is learned fastest by counting identities, exactly and without gradients. What is on the page is best copied. Shape earns its place where those two have nothing to say: on the unseen and the rare, in sound, and across changes of form. A model built that way does not need pixels to beat a table on average, which they did not.
+
+The limits are plain. The models are small and were trained on one processor without a graphics card; the neural baselines are small too, and a large transformer would cross every loss reported here. The count memory's advantage is at the start of learning and shrinks as quality rises. The Old Chinese readings were reconstructed partly from phonetic series, so their agreement with those series is not independent evidence. The cross-era recognizer reads one seal character in nine, and the page it reads is far from understood. Nothing here measures understanding, only prediction.
+
+What the tests do establish is that form is not a decoration on language. It carries bits that identity lacks, it is the only thread from a sign to its history, and with context it can lift a reader that neither could lift alone.
+
+\head{Methods}
+{\small
+\textbf{Registration and statistics.} Each test has a protocol in the repository, committed before its code, that states the data, the single change, the endpoints, the decision rule and the resource ceiling. Outputs are frozen as files with hashes. Intervals are 95\% percentile intervals from 2,000 bootstrap resamples of the natural unit: test articles for Chinese text, tablets for Sumerian, books for English, characters or phonetic series for the character analyses. Runs interrupted by machine restarts were resumed from saved state without change of criteria; each case is recorded with its result.
+
+\textbf{Text.} Chinese: a pinned shard of Chinese Wikipedia; $2^{23}$ training characters, $2^{18}$ test and $2^{18}$ development characters from disjoint articles; every model predicts over 22,298 characters with an exact softmax or an exact mixture. Sumerian: SumTablets\cite{sumtablets}. English: novels of the LAMBADA collection, split by book.
+
+\textbf{Count system.} Modified Kneser--Ney counts of orders one to four over visual units; a recency-weighted cache of the window; exact-match induction on the longest earlier occurrence of the last one to three units; seven mixture weights by match length and a floor for unseen units, fitted by expectation--maximization on the development stream. Costs are processor seconds of the building and fitting processes.
+
+\textbf{Neural models.} A causal transformer of width 128 with four layers and a context of 64, with a lexicon that is a table, a convolutional reader of 32$\times$32 cells rendered from Noto Sans CJK, both, or summed embeddings of radical and component codes. One pass is 4,096 updates of 32 windows.
+
+\textbf{Learning-curve law.} Least squares for $L(n)=h+A\,n^{-\gamma}$ on the six registered sizes. If two learners follow such curves with constants $A_1$, $A_2$ and a common exponent $\gamma$, the second needs $(A_2/A_1)^{1/\gamma}$ times the text of the first at every quality; with exponents $\gamma_1>\gamma_2$ the factor is $(A_2/A_1)^{1/\gamma_2}\,n^{\gamma_1/\gamma_2-1}$, which grows without bound. Both statements are proved.
+
+\textbf{Sound in shape.} For a character with phonetic part $p$, the reading is predicted from the other members of $p$'s series as $q(s)=(n_s+\lambda u(s))/(N+\lambda)$ with $\lambda=1$, where $u$ is the smoothed distribution over all other characters; the information is the mean of $\log_2 q/u$. Readings are the first listed in Unihan (Mandarin, Cantonese) and Wiktionary (Middle Chinese in Baxter's transcription; Old Chinese after Zhengzhang\cite{bs,zz}).
+
+\textbf{Across eras.} EVOBC images\cite{evobc} are reduced to cells by one rule (polarity from the border, crop to the ink, scale, centre). The encoder is four convolutions and a linear map to 128 dimensions, trained for 3,000 updates with a contrastive loss at temperature 0.07, twice, each time on one half of the characters. Stage similarity is the mean over characters of the symmetric best-match cosine similarity of blurred cells. Seriation counts, for each order of the stages, the triples $i<j<k$ with $S_{ik}>\min(S_{ij},S_{jk})$.
+
+\textbf{Reading with context.} For the image $x$ at a position and the reader's earlier output $h$, the reader takes the character maximizing $\beta\,s(x,c)/\tau+\log p(c\mid h)$, where $s$ is the encoder's similarity to the printed form, $\tau=0.07$, $p$ is the frozen count system and $\beta$ is one number chosen on development text. Characters with no historical image are shown in print and read exactly.
+
+\textbf{Dataset.} ILM-Etym is built by scripts in the repository from the Unihan database, the CJKV ideographic description sequences, Make Me a Hanzi, Wiktionary through Wiktextract\cite{wiktextract}, the Shuowen Jiezi data of shuowen.org, EVOBC, OBIMD, the Thesaurus Linguae Aegyptiae and SumTablets. Each source keeps its own file and licence. Three copyrighted dictionaries supplied by the project's owner were parsed into the same shapes and are kept out of the public repository. The collection of R.~Sears (hanziyuan.net) is not included, because the site asks not to be crawled.
+
+\textbf{Proofs.} Lean~4.12 with Mathlib; the axiom audit is committed with the proofs.
+\par}
+
+\head{Data and code availability}
+{\small Code, protocols, frozen results, proofs, trained weights and the open part of the dataset are in the project repository, \repo{datasets/ilm_etym}{datasets/ilm\_etym}, \repo{references}{references} and \repo{formal/ilm_theory}{formal/ilm\_theory}. The numbers and figures of this article are generated from the frozen result files by \repo{publication/ilm-theory/nature/make_figures.py}{make\_figures.py}.\par}
+
+{\fontsize{7.6}{8.8}\selectfont
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{rust} Rust, P. et al. Language modelling with pixels. In \textit{Proc. ICLR} (2023).
+\bibitem{tai} Tai, Y., Liao, X., Suglia, A. \& Vergari, A. PIXAR: auto-regressive language modeling in pixel space. In \textit{Findings of ACL} (2024).
+\bibitem{chai} Chai, Y. et al. Autoregressive pre-training on pixels and texts. In \textit{Proc. EMNLP} (2024).
+\bibitem{shuowen} Xu, S. \textit{Shuowen jiezi} (100 \textsc{ce}); digital text, shuowen.org.
+\bibitem{evobc} Guan, H. et al. An open dataset for the evolution of oracle bone characters: EVOBC. \textit{Sci. Data} \textbf{11} (2024).
+\bibitem{obimd} Li, B. et al. Oracle bone inscriptions multi-modal dataset. Preprint (2024); data, Key Laboratory of Oracle Bone Inscription Information Processing.
+\bibitem{tla} Thesaurus Linguae Aegyptiae, corpus issues 18--19. Berlin-Brandenburg Academy of Sciences and Humanities and Saxon Academy of Sciences and Humanities in Leipzig (2023--2024).
+\bibitem{sumtablets} Simmons, C., Diehl Martinez, R. \& Jurafsky, D. SumTablets: a transliteration dataset of Sumerian tablets. In \textit{Proc. Workshop on Machine Learning for Ancient Languages} (2024).
+\bibitem{kn} Kneser, R. \& Ney, H. Improved backing-off for m-gram language modeling. In \textit{Proc. ICASSP} 181--184 (1995).
+\bibitem{chen} Chen, S. F. \& Goodman, J. An empirical study of smoothing techniques for language modeling. \textit{Comput. Speech Lang.} \textbf{13}, 359--394 (1999).
+\bibitem{kuhn} Kuhn, R. \& De Mori, R. A cache-based natural language model for speech recognition. \textit{IEEE Trans. Pattern Anal. Mach. Intell.} \textbf{12}, 570--583 (1990).
+\bibitem{robinson} Robinson, W. S. A method for chronologically ordering archaeological deposits. \textit{Am. Antiq.} \textbf{16}, 293--301 (1951).
+\bibitem{qiu} Qiu, X. \textit{Chinese Writing} (transl. Mattos, G. L. \& Norman, J.) (Society for the Study of Early China, 2000).
+\bibitem{lean} de Moura, L. \& Ullrich, S. The Lean 4 theorem prover and programming language. In \textit{Proc. CADE} 625--635 (2021).
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \textit{Proc. CPP} 367--381 (2020).
+\bibitem{bs} Baxter, W. H. \& Sagart, L. \textit{Old Chinese: A New Reconstruction} (Oxford Univ. Press, 2014).
+\bibitem{zz} Zhengzhang, S. \textit{Shanggu yinxi} (Shanghai Jiaoyu, 2003).
+\bibitem{wiktextract} Ylonen, T. Wiktextract: Wiktionary as machine-readable structured data. In \textit{Proc. LREC} 1317--1325 (2022).
+\end{thebibliography}}
+\end{document}

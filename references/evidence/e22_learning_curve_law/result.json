@@ -1,0 +1,80 @@
+{
+ "protocol": "references/learning_curve_law_protocol.md",
+ "fit": {
+  "h": 4.447,
+  "A": 3.953,
+  "gamma": 0.254
+ },
+ "predicted": {
+  "24": 5.821,
+  "25": 5.599,
+  "26": 5.413,
+  "27": 5.257
+ },
+ "sizes": {
+  "23": {
+   "training_characters": 8388608,
+   "bits": 6.0783867712644755,
+   "eps": 0.001,
+   "build_cpu_seconds": 11.0,
+   "build_wall_seconds": 11.5,
+   "table_bytes": 306647524,
+   "peak_memory_gb": 1.64,
+   "registered_e14c": 6.078
+  },
+  "24": {
+   "training_characters": 16777216,
+   "bits": 5.777228648352258,
+   "eps": 0.0001,
+   "build_cpu_seconds": 24.3,
+   "build_wall_seconds": 24.9,
+   "table_bytes": 533782684,
+   "peak_memory_gb": 2.39,
+   "predicted": 5.821,
+   "error": -0.043771351647741596
+  },
+  "25": {
+   "training_characters": 33554432,
+   "bits": 5.542977124758919,
+   "eps": 0.0001,
+   "build_cpu_seconds": 44.2,
+   "build_wall_seconds": 45.0,
+   "table_bytes": 922190312,
+   "peak_memory_gb": 3.77,
+   "predicted": 5.599,
+   "error": -0.05602287524108096
+  },
+  "26": {
+   "training_characters": 67108864,
+   "bits": 5.419324355565622,
+   "eps": 0.0001,
+   "build_cpu_seconds": 93.0,
+   "build_wall_seconds": 94.6,
+   "table_bytes": 1597749740,
+   "peak_memory_gb": 6.24,
+   "predicted": 5.413,
+   "error": 0.006324355565621609
+  }
+ },
+ "stream_characters": 134217729,
+ "stopped": "2^27 would need about 11 GB, above the registered 9 GB ceiling (2^26 peaked at 6.24 GB)",
+ "full_system_at_largest": {
+  "training_characters": 67108864,
+  "bits": 5.2698743563097405,
+  "eps": 0.0001,
+  "rho": 1.0,
+  "fit_and_score_cpu_seconds": 30.8
+ },
+ "errors": {
+  "24": -0.043771351647741596,
+  "25": -0.05602287524108096,
+  "26": 0.006324355565621609
+ },
+ "decision": "within tolerance at the sizes that fitted",
+ "refit": {
+  "h": 4.374651135975981,
+  "A": 4.027964379475812,
+  "gamma": 0.24932116861225115,
+  "rmse": 0.025005837775833185
+ }
+}

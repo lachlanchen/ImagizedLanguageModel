@@ -1,0 +1,303 @@
+"""Numbers and figures of the Nature-style article, straight from the frozen result
+files. Rerun after any result lands; the article picks up the new values.
+
+Writes numbers.tex and figures/fig_{learning,shape,eras,dataset}.tex.
+"""
+
+import json
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+EV = ROOT / "references/evidence"
+FIG = HERE / "figures"
+BLUE, ORANGE, GREEN, PURPLE, GREY, RED = "ilmblue", "ilmorange", "ilmgreen", "ilmpurple", "ilmgrey", "ilmred"
+BINS = ["0", "1-9", "10-99", "100-999", ">=1000"]
+BIN_LABEL = ["never", "1--9", "10--99", "100--999", "$\\geq$1,000"]
+
+
+def load(path):
+    p = EV / path
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def coords(pairs):
+    return " ".join(f"({x},{y})" for x, y in pairs)
+
+
+def main():
+    FIG.mkdir(exist_ok=True)
+    N = {}
+
+    def num(name, value, fmt="{:.3f}"):
+        N[name] = fmt.format(value) if not isinstance(value, str) else value
+
+    e14, curve, hist = load("e14/zh.json"), load("e14/zh_learning_curve.json")["curve"], load("e14/zh_history.json")
+    cun = load("e14/cuneiform.json")
+    e4 = load("e4_zh/summary.json")
+    tl = load("e11b_zh/T_long.json") or load("e11b_zh/T_long_partial.json")
+    e22 = load("e22_learning_curve_law/result.json") or load("e22_learning_curve_law/partial.json")
+    e17, e19, e20, e21 = load("e17_cross_era/result.json"), load("e19_contextual_reading/result.json"), load("e20_sound_in_shape/result.json"), load("e21_chronology/result.json")
+    man = json.loads((ROOT / "datasets/ilm_etym/MANIFEST.json").read_text())
+    gstats = json.loads((ROOT / "datasets/ilm_etym/glyphs/stats.json").read_text())
+
+    # ---------------- learning by counting
+    num("CountSystemBits", e14["bits"]["full"]["all"])
+    num("KNBits", e14["bits"]["kn_alone"]["all"])
+    num("CountSystemCPU", e14["cpu_seconds"]["total"], "{:.0f}")
+    num("CountSystemUnseen", e14["bits"]["full"]["0"], "{:.1f}")
+    num("KNUnseen", e14["bits"]["kn_alone"]["0"], "{:.1f}")
+    num("HistoryBits", hist["lengths"]["1024"]["test_bits"]["all"])
+    num("CuneiformBits", cun["bits"]["full"]["all"])
+    num("CuneiformKN", cun["bits"]["kn_alone"]["all"])
+    count_pts = [(r["log2_training_symbols"], r["test_bits"]) for r in curve]
+    count_cpu = [(r["build_cpu_seconds"], r["test_bits"]) for r in curve]
+    ext_pts, ext_cpu = [], []
+    if e22:
+        for p in ("24", "25", "26", "27"):
+            if p in e22["sizes"]:
+                r = e22["sizes"][p]
+                ext_pts.append((int(p), r["bits"]))
+                ext_cpu.append((r["build_cpu_seconds"], r["bits"]))
+                num(f"LawMeasured{'ABCD'[int(p) - 24]}", r["bits"])
+                num(f"LawError{'ABCD'[int(p) - 24]}", r["error"], "{:+.3f}")
+        num("LawLargest", f"2$^{{{max(int(p) for p in e22['sizes'])}}}$")
+        num("LawDecision", e22.get("decision", "pending"))
+        last = e22["sizes"][str(max(int(p) for p in e22["sizes"]))]
+        num("LawLargestBits", last["bits"])
+        num("LawLargestCPU", last["build_cpu_seconds"], "{:.0f}")
+        num("LawLargestGB", last["table_bytes"] / 2 ** 30, "{:.1f}")
+        if e22.get("refit"):
+            num("RefitH", e22["refit"]["h"], "{:.2f}")
+            num("RefitGamma", e22["refit"]["gamma"], "{:.3f}")
+            num("RefitHalving", 2 ** (1 / e22["refit"]["gamma"]), "{:.0f}")
+        if e22.get("full_system_at_largest"):
+            num("LawFullSystem", e22["full_system_at_largest"]["bits"])
+    h, A, g = 4.447, 3.953, 0.254
+    num("FitH", h, "{:.2f}")
+    num("FitGamma", g, "{:.3f}")
+    num("FitHalving", 2 ** (1 / g), "{:.0f}")
+    law = [(x, h + A * 2 ** (-g * (x - 18))) for x in np.linspace(18, 27.4, 60)]
+    t_one = [(np.log2(a), b) for a, b in e4["curves"]["T"]]
+    passes = tl["passes"]
+    cum, t_cpu = 0.0, []
+    for p in passes:
+        cum += p["train_cpu_seconds"]
+        t_cpu.append((cum, p["all"], p["passes"]))
+    num("TPasses", len(passes), "{:d}")
+    num("TLastBits", passes[-1]["all"])
+    num("TLastCPU", t_cpu[-1][0], "{:,.0f}")
+    num("TFirstBits", passes[0]["all"])
+    num("TFirstCPU", t_cpu[0][0], "{:,.0f}")
+    # compute multiplier at the quality the transformer has reached: smallest count memory at or below it
+    allc = sorted([(r["test_bits"], r["build_cpu_seconds"], r["log2_training_symbols"]) for r in curve] +
+                  [(b, c, p) for (c, b), (p, _) in zip(ext_cpu, ext_pts)], key=lambda r: -r[0])
+    match = next((r for r in allc if r[0] <= passes[-1]["all"]), None)
+    if match:
+        num("MatchBits", match[0])
+        num("MatchCPU", match[1], "{:.1f}")
+        num("MatchChars", f"2$^{{{match[2]}}}$")
+        num("ComputeMultiplier", t_cpu[-1][0] / match[1], "{:,.0f}")
+        num("DataMultiplier", (2 ** 23) / (2 ** match[2]), "{:.0f}")
+    best_T = min(p["all"] for p in passes)
+    num("TBestBits", best_T)
+    for arm in ("T", "G", "GT", "E"):
+        num(f"Arm{arm}", e4["final"][arm]["all"])
+        num(f"Arm{arm}Unseen", e4["final"][arm]["0"]["bpc"], "{:.1f}")
+    (FIG / "fig_learning.tex").write_text(r"""\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=14mm}, height=50mm, tick label style={font=\sffamily\scriptsize},
+  label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, at={(0,1.02)}, anchor=south west},
+  legend style={font=\sffamily\tiny, draw=none, fill=none, row sep=-2pt}, axis lines=left, tick align=outside, enlargelimits=0.04]
+\nextgroupplot[width=62mm, title={a}, xlabel={training characters}, ylabel={bits per character}, xmin=18, xmax=27.5, ymin=5, ymax=10.2,
+  xtick={18,20,22,24,26}, xticklabels={$2^{18}$,$2^{20}$,$2^{22}$,$2^{24}$,$2^{26}$}, legend pos=north east]
+\addplot[%(orange)s, mark=square*, mark size=1.4pt, thick] coordinates {%(t_one)s};
+\addlegendentry{transformer, one pass}
+\addplot[%(blue)s, mark=*, mark size=1.4pt, thick] coordinates {%(count)s};
+\addlegendentry{count memory}
+\addplot[%(blue)s, only marks, mark=o, mark size=1.9pt, thick] coordinates {%(ext)s};
+\addlegendentry{count memory, new sizes}
+\addplot[%(grey)s, dashed, thick] coordinates {%(law)s};
+\addlegendentry{power law fixed in advance}
+\nextgroupplot[width=62mm, title={b}, xmode=log, xlabel={training CPU-seconds}, ylabel={bits per character}, ymin=5, ymax=8.2, xmin=0.15, xmax=120000,
+  legend pos=south west]
+\addplot[%(blue)s, mark=*, mark size=1.4pt, thick] coordinates {%(count_cpu)s};
+\addlegendentry{count memory}
+\addplot[%(blue)s, only marks, mark=o, mark size=1.9pt, thick] coordinates {%(ext_cpu)s};
+\addplot[%(green)s, only marks, mark=diamond*, mark size=2.4pt] coordinates {(%(sys_cpu)s,%(sys_bits)s)};
+\addlegendentry{count system}
+\addplot[%(orange)s, mark=square*, mark size=1.4pt, thick] coordinates {%(t_cpu)s};
+\addlegendentry{transformer, by pass}
+\nextgroupplot[width=46mm, title={c}, ybar, bar width=7pt, ymin=0, ymax=38, ylabel={bits, never-seen characters}, symbolic x coords={T,KN,G,CS},
+  xtick=data, xticklabels={table,counts,pixels,count system}, x tick label style={font=\sffamily\tiny, rotate=25, anchor=east}, enlarge x limits=0.2,
+  nodes near coords, nodes near coords style={font=\sffamily\tiny}]
+\addplot[fill=%(blue)s!55, draw=%(blue)s] coordinates {(T,%(uT)s) (KN,%(uKN)s) (G,%(uG)s) (CS,%(uCS)s)};
+\end{groupplot}
+\end{tikzpicture}
+""" % dict(orange=ORANGE, blue=BLUE, grey=GREY, green=GREEN, t_one=coords([(round(a, 2), round(b, 3)) for a, b in t_one]),
+           count=coords([(a, round(b, 3)) for a, b in count_pts]), ext=coords([(a, round(b, 3)) for a, b in ext_pts]) or "(18,-1)",
+           law=coords([(round(a, 2), round(b, 3)) for a, b in law]), count_cpu=coords([(a, round(b, 3)) for a, b in count_cpu]),
+           ext_cpu=coords([(a, round(b, 3)) for a, b in ext_cpu]) or "(1,-1)", sys_cpu=N["CountSystemCPU"], sys_bits=N["CountSystemBits"],
+           t_cpu=coords([(round(a), round(b, 3)) for a, b, _ in t_cpu]), uT=N["ArmTUnseen"], uKN=N["KNUnseen"], uG=N["ArmGUnseen"], uCS=N["CountSystemUnseen"]))
+
+    # ---------------- what a shape adds
+    bars = "\n".join(
+        r"\addplot[fill=%s!60, draw=%s] coordinates {%s};" % (col, col, coords([(i, round(e4["final"][arm][b]["bpc"], 2)) for i, b in enumerate(BINS)]))
+        + "\n\\addlegendentry{%s}" % lab
+        for arm, col, lab in (("T", BLUE, "table"), ("G", GREEN, "pixels"), ("GT", ORANGE, "pixels + table"), ("E", PURPLE, "component codes")))
+    stage_names = [("old_chinese", "Old Chinese"), ("middle_chinese", "Middle Chinese"), ("cantonese", "Cantonese"), ("mandarin", "Mandarin")]
+    for key, _ in stage_names:
+        tag = "".join(w.capitalize() for w in key.split("_"))
+        num(f"Sound{tag}Bits", e20["own"][key]["syllable"]["bits"], "{:.2f}")
+        num(f"Sound{tag}Share", 100 * e20["own"][key]["syllable"]["share_removed"], "{:.0f}")
+        num(f"Sound{tag}RimeShare", 100 * e20["common"][key]["rime"]["share_removed"], "{:.0f}")
+        num(f"Sound{tag}RimeBits", e20["common"][key]["rime"]["bits"], "{:.2f}")
+    num("SoundMandarinLo", e20["own"]["mandarin"]["syllable"]["bits_interval"][0], "{:.2f}")
+    num("SoundMandarinHi", e20["own"]["mandarin"]["syllable"]["bits_interval"][1], "{:.2f}")
+    num("SoundMandarinRef", e20["own"]["mandarin"]["syllable"]["reference_bits"], "{:.1f}")
+    num("SoundChars", e20["own"]["mandarin"]["syllable"]["characters"], "{:,d}")
+    num("SoundSeries", e20["own"]["mandarin"]["syllable"]["series"], "{:,d}")
+    num("SoundOldMinusMandarin", 100 * e20["old_minus_mandarin_rime_share"]["mean"], "{:+.0f}")
+    sound = coords([(i, round(e20["common"][k]["rime"]["bits"], 2)) for i, (k, _) in enumerate(stage_names)])
+    share = coords([(i, round(100 * e20["common"][k]["rime"]["share_removed"], 1)) for i, (k, _) in enumerate(stage_names)])
+    (FIG / "fig_shape.tex").write_text(r"""\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=15mm}, height=50mm, tick label style={font=\sffamily\scriptsize},
+  label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, at={(0,1.02)}, anchor=south west},
+  legend style={font=\sffamily\tiny, draw=none, fill=none}, axis lines=left, tick align=outside]
+\nextgroupplot[width=84mm, title={a}, ybar=0.6pt, bar width=5.2pt, ymin=0, ymax=37, ylabel={bits per character}, xlabel={times the target was seen in training},
+  xtick={0,1,2,3,4}, xticklabels={%(binlabels)s}, enlarge x limits=0.14, legend pos=north east, legend columns=2]
+%(bars)s
+\nextgroupplot[width=46mm, title={b}, ybar, bar width=9pt, ymin=0, ymax=5, ylabel={bits of the rime given by the phonetic part}, xtick={0,1,2,3},
+  xticklabels={Old Chinese,Middle Chinese,Cantonese,Mandarin}, x tick label style={font=\sffamily\tiny, rotate=25, anchor=east}, enlarge x limits=0.2,
+  nodes near coords, nodes near coords style={font=\sffamily\tiny}]
+\addplot[fill=%(purple)s!55, draw=%(purple)s] coordinates {%(sound)s};
+\nextgroupplot[width=46mm, title={c}, ybar, bar width=9pt, ymin=0, ymax=80, ylabel={share of rime uncertainty removed (\%%)}, xtick={0,1,2,3},
+  xticklabels={Old Chinese,Middle Chinese,Cantonese,Mandarin}, x tick label style={font=\sffamily\tiny, rotate=25, anchor=east}, enlarge x limits=0.2,
+  nodes near coords, nodes near coords style={font=\sffamily\tiny}]
+\addplot[fill=%(purple)s!25, draw=%(purple)s] coordinates {%(share)s};
+\end{groupplot}
+\end{tikzpicture}
+""" % dict(binlabels=",".join(BIN_LABEL), bars=bars, purple=PURPLE, sound=sound, share=share))
+
+    # ---------------- one sign across eras
+    eras = ["oracle bone", "bronze", "Spring and Autumn", "Warring States", "seal", "clerical"]
+    short = ["oracle", "bronze", "Spr.\\ \\& Aut.", "Warring St.", "seal", "clerical"]
+    raw = coords([(i, round(100 * e17["held_out"][e]["raw_pixels"]["top1"]["mean"], 2)) for i, e in enumerate(eras)])
+    lea = coords([(i, round(100 * e17["held_out"][e]["learned"]["top1"]["mean"], 2)) for i, e in enumerate(eras)])
+    top10 = coords([(i, round(100 * e17["held_out"][e]["learned"]["top10"], 1)) for i, e in enumerate(eras)])
+    for e, tag in (("seal", "Seal"), ("clerical", "Clerical"), ("oracle bone", "Oracle")):
+        num(f"Era{tag}Learned", 100 * e17["held_out"][e]["learned"]["top1"]["mean"], "{:.1f}")
+        num(f"Era{tag}Raw", 100 * e17["held_out"][e]["raw_pixels"]["top1"]["mean"], "{:.1f}")
+        num(f"Era{tag}Ten", 100 * e17["held_out"][e]["learned"]["top10"], "{:.0f}")
+    num("EraSealBitsAbove", e17["reading"]["seal"]["learned"]["minus_modern"]["mean"], "{:.2f}")
+    S = np.array(e21["measures"]["blurred_pixels"]["similarity"])
+    cells = "\n".join(f"{j} {6 - i} {S[i, j]:.3f}" + ("\n" if j == 6 else "") for i in range(7) for j in range(7))
+    labels = "\n".join(r"\node[font=\sffamily\tiny, text=%s] at (axis cs:%d,%d) {%.2f};" % ("white" if S[i, j] > 0.74 else "black", j, 6 - i, S[i, j])
+                       for i in range(7) for j in range(7) if i != j)
+    six, seven = e21["measures"]["blurred_pixels"]["six_historical_stages"], e21["measures"]["blurred_pixels"]["seven_stages"]
+    num("ChronoChars", e21["characters"], "{:d}")
+    num("ChronoImages", e21["images"], "{:,d}")
+    num("ChronoSixSupport", 100 * six["bootstrap_reference_is_unique_best"], "{:.0f}")
+    num("ChronoSevenRank", seven["rank_ties_against"], "{:d}")
+    num("ChronoSevenOrders", seven["orders"], "{:,d}")
+    num("ChronoDecision", e21["decision"])
+    read_plot = ""
+    if e19:
+        names = [("shape_alone", "shape alone", GREY), ("context_alone", "context alone", BLUE), ("shape_and_context", "shape and context", GREEN),
+                 ("shape_and_context_true_history", "the same, true history", ORANGE)]
+        read_plot = "\n".join(
+            r"\addplot[fill=%s!60, draw=%s] coordinates {%s};" % (col, col, coords([(i, round(100 * e19["pages"][pg][k]["accuracy"], 1)) for i, pg in enumerate(("seal", "clerical"))]))
+            + "\n\\addlegendentry{%s}" % lab for k, lab, col in names)
+        for pg, tag in (("seal", "Seal"), ("clerical", "Clerical")):
+            P = e19["pages"][pg]
+            num(f"Read{tag}Shape", 100 * P["shape_alone"]["accuracy"], "{:.1f}")
+            num(f"Read{tag}Context", 100 * P["context_alone"]["accuracy"], "{:.1f}")
+            num(f"Read{tag}Both", 100 * P["shape_and_context"]["accuracy"], "{:.1f}")
+            num(f"Read{tag}True", 100 * P["shape_and_context_true_history"]["accuracy"], "{:.1f}")
+            num(f"Read{tag}Above", P["shape_and_context"]["minus_modern"]["mean"], "{:.2f}")
+            num(f"Read{tag}AboveLo", P["shape_and_context"]["minus_modern"]["lo"], "{:.2f}")
+            num(f"Read{tag}AboveHi", P["shape_and_context"]["minus_modern"]["hi"], "{:.2f}")
+            num(f"Read{tag}ShapeAbove", P["shape_alone"]["minus_modern"]["mean"], "{:.2f}")
+            num(f"Read{tag}Beta", P["beta"], "{:g}")
+            d = P["shape_and_context_minus_shape_alone"]
+            num(f"Read{tag}GainLo", 100 * d["lo"], "{:.1f}")
+            num(f"Read{tag}GainHi", 100 * d["hi"], "{:.1f}")
+        num("ReadDecisionContext", "yes" if e19["decisions"]["context_reads_what_shape_cannot"] else "no")
+        num("ReadDecisionSeal", "yes" if e19["decisions"]["modern_memory_reads_seal_page"] else "no")
+    (FIG / "fig_eras.tex").write_text(r"""\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=15mm}, height=52mm, tick label style={font=\sffamily\scriptsize},
+  label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, at={(0,1.02)}, anchor=south west},
+  legend style={font=\sffamily\tiny, draw=none, fill=none}, tick align=outside]
+\nextgroupplot[width=58mm, title={a}, axis lines=left, ybar=0.6pt, bar width=5pt, ymin=0, ymax=40, ylabel={held-out characters matched (\%%)}, xtick={0,1,2,3,4,5},
+  xticklabels={%(short)s}, x tick label style={font=\sffamily\tiny, rotate=30, anchor=east}, enlarge x limits=0.12, legend pos=north west]
+\addplot[fill=%(grey)s!50, draw=%(grey)s] coordinates {%(raw)s};
+\addlegendentry{raw pixels, top 1}
+\addplot[fill=%(green)s!60, draw=%(green)s] coordinates {%(lea)s};
+\addlegendentry{learned, top 1}
+\addplot[fill=%(green)s!20, draw=%(green)s] coordinates {%(top10)s};
+\addlegendentry{learned, top 10}
+\nextgroupplot[width=58mm, height=58mm, title={b}, view={0}{90}, colormap={ilm}{rgb255=(247,251,255) rgb255=(107,174,214) rgb255=(8,48,107)}, point meta min=0.59,
+  point meta max=0.78, xtick={0,...,6}, ytick={0,...,6}, xticklabels={O,B,SA,WS,S,C,M}, yticklabels={M,C,S,WS,SA,B,O}, enlargelimits=false,
+  axis on top, xlabel={O oracle, B bronze, SA, WS, S seal, C clerical, M modern}, xlabel style={font=\sffamily\tiny}]
+\addplot[matrix plot*, mesh/cols=7, point meta=explicit] table[meta index=2] {
+%(cells)s};
+%(labels)s
+\nextgroupplot[width=50mm, title={c}, axis lines=left, ybar=0.6pt, bar width=6pt, ymin=0, ymax=%(readmax)s, ylabel={re-rendered characters read (\%%)}, xtick={0,1},
+  xticklabels={seal page,clerical page}, enlarge x limits=0.5, legend style={at={(0.02,1.0)}, anchor=north west, font=\sffamily\tiny, draw=none, fill=none}]
+%(read)s
+\end{groupplot}
+\end{tikzpicture}
+""" % dict(short=",".join(short), grey=GREY, green=GREEN, raw=raw, lea=lea, top10=top10, cells=cells, labels=labels,
+           read=read_plot or r"\addplot[draw=none] coordinates {(0,0) (1,0)};", readmax="70" if e19 else "10"))
+
+    # ---------------- the dataset
+    per = gstats["evobc"]["per_stage"]
+    order = [("oracle", "oracle bone"), ("bronze", "bronze"), ("spring_autumn", "Spr.\\ \\& Aut."), ("warring_states", "Warring St."), ("seal", "seal"), ("clerical", "clerical")]
+    ev = coords([(i, per[k]["images"] / 1000) for i, (k, _) in enumerate(order)])
+    ob = coords([(0, gstats["obimd"]["glyph_images"] / 1000)])
+    ch = coords([(i, per[k]["characters"] / 1000) for i, (k, _) in enumerate(order)])
+    num("DataImages", gstats["evobc"]["images"] + gstats["obimd"]["glyph_images"], "{:,d}")
+    num("DataEvobc", gstats["evobc"]["images"], "{:,d}")
+    num("DataObimd", gstats["obimd"]["glyph_images"], "{:,d}")
+    num("DataPieces", gstats["obimd"]["pieces"], "{:,d}")
+    num("DataCharsWithImages", man["characters_with_historical_images"], "{:,d}")
+    num("DataSixStages", man["characters_by_number_of_stages"].get("6", 0), "{:d}")
+    num("DataMB", man["total_bytes"] / 2 ** 20, "{:.0f}")
+    zh = json.loads((ROOT / "datasets/ilm_etym/zh/stats.json").read_text())
+    en = json.loads((ROOT / "datasets/ilm_etym/en/stats.json").read_text())
+    sc = json.loads((ROOT / "datasets/ilm_etym/scripts_stats.json").read_text())
+    num("DataChars", zh["characters"], "{:,d}")
+    num("DataShuowen", zh["shuowen_entries"], "{:,d}")
+    num("DataFormation", zh["with_formation"], "{:,d}")
+    num("DataPhonoSemantic", zh["formation_types"]["phono-semantic compound"], "{:,d}")
+    num("DataPhoneticAgree", 100 * zh["source_agreement"]["phonetic_agree"] / (zh["source_agreement"]["phonetic_agree"] + zh["source_agreement"]["phonetic_differ"]), "{:.0f}")
+    num("DataEnglish", en["word_records"], "{:,d}")
+    num("DataEnglishMorph", en["with_morphemes"], "{:,d}")
+    num("DataEnglishAncestry", en["with_ancestry"], "{:,d}")
+    num("DataEgyptian", sc["egyptian"]["sentences"], "{:,d}")
+    num("DataEgyptianEntropy", sc["egyptian"]["unigram_entropy_bits"], "{:.2f}")
+    num("DataTablets", sc["sumerian"]["tablets"], "{:,d}")
+    num("DataCuneiformEntropy", sc["sumerian"]["unigram_entropy_bits"], "{:.2f}")
+    (FIG / "fig_dataset.tex").write_text(r"""\begin{tikzpicture}
+\begin{axis}[width=62mm, height=44mm, ybar stacked, bar width=8pt, ymin=0, ylabel={images (thousands)}, xtick={0,...,5}, xticklabels={%(labels)s},
+  x tick label style={font=\sffamily\tiny, rotate=30, anchor=east}, tick label style={font=\sffamily\scriptsize}, label style={font=\sffamily\scriptsize},
+  axis lines=left, tick align=outside, enlarge x limits=0.12, legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.98,0.98)}, anchor=north east}]
+\addplot[fill=%(blue)s!60, draw=%(blue)s] coordinates {%(ev)s};
+\addlegendentry{catalogue forms (EVOBC)}
+\addplot[fill=%(orange)s!60, draw=%(orange)s] coordinates {%(ob)s (1,0) (2,0) (3,0) (4,0) (5,0)};
+\addlegendentry{signs in inscriptions (OBIMD)}
+\end{axis}
+\end{tikzpicture}
+""" % dict(labels=",".join(l for _, l in order), blue=BLUE, orange=ORANGE, ev=ev, ob=ob))
+    with open(HERE / "numbers.tex", "w") as f:
+        f.write("% generated by make_figures.py from the frozen result files; do not edit\n")
+        for k, v in sorted(N.items()):
+            f.write("\\newcommand{\\n%s}{%s}\n" % (k, v))
+        f.write("\\newif\\ifhaveread\\haveread%s\n" % ("true" if e19 else "false"))
+        f.write("\\newif\\ifhavelaw\\havelaw%s\n" % ("true" if e22 and e22.get("decision") else "false"))
+    print(len(N), "numbers;", "E19" if e19 else "no E19;", "E22 final" if e22 and e22.get("decision") else "E22 partial")
+
+
+if __name__ == "__main__":
+    main()
