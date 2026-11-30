@@ -19,6 +19,7 @@ seen is found by where it stands).
 import numpy as np
 
 BOS_SHIFT = 2  # ids are shifted by 2 in the count memory; 1 is the start symbol
+UNKNOWN = -2  # a position not yet read: it becomes the memory's padding symbol, which no stored context contains
 
 
 def right_log_probs(mem, eps, n_vocab, hist, t, C):
@@ -80,7 +81,7 @@ def one_sign_per_form(K, ev):
     return choice
 
 
-def sweep(hist, inst, left, n_vocab, cand=None, shape=None, full_shape=None, right=None, k=16, once=False, rate_once=True, injective=False):
+def sweep(hist, inst, left, n_vocab, cand=None, shape=None, full_shape=None, right=None, k=16, once=False, rate_once=True, injective=False, sure=False):
     """One round. hist: (T,) the page as read; inst: (T,) the form at each position
     (-1 where the symbol is known). left(hist) yields (positions, P): the reader's
     distribution over all signs at those positions given what comes before.
@@ -88,7 +89,9 @@ def sweep(hist, inst, left, n_vocab, cand=None, shape=None, full_shape=None, rig
     full_shape (forms, n_vocab): shape scores for every sign (open candidates).
     right(hist, t, C): log-probability of what follows (None: left side only).
     once: every distinct context of a form counts once (`context_weights`).
-    Returns the new reading and the sign chosen for each form."""
+    Symbols of hist equal to UNKNOWN are not yet read: the count memory backs off past them.
+    Returns the new reading and the sign chosen for each form (with sure=True also
+    the gap between each form's best and second-best evidence)."""
     forms = np.unique(inst[inst >= 0])
     idx = -np.ones(int(inst.max()) + 1, np.int64)
     idx[forms] = np.arange(len(forms))
@@ -124,6 +127,11 @@ def sweep(hist, inst, left, n_vocab, cand=None, shape=None, full_shape=None, rig
     new[shown] = choice[idx[inst[shown]]]
     by_form = -np.ones(len(idx), np.int64)
     by_form[forms] = choice
+    if sure:
+        top = -np.sort(-ev, axis=1)[:, :2]
+        gap = np.full(len(idx), -np.inf)
+        gap[forms] = top[:, 0] - top[:, 1]
+        return new, by_form, gap
     return new, by_form
 
 
@@ -178,3 +186,64 @@ def joint_score(mem, eps, n_vocab, inst, full_shape):
         return page_log_prob(mem, eps, n_vocab, hist, inst, full_shape[np.arange(full_shape.shape[0]), sign])
 
     return joint
+
+
+def kn_left(mem, eps, n_vocab, inst, chunk=4096):
+    """left(hist) for `sweep` from the count memory of order four alone: the
+    distribution over all signs at every position showing a form, given the three
+    symbols before it. Symbols equal to UNKNOWN make the memory back off."""
+    from ilm.visual_lm.zh_hybrid import dense_kn
+
+    t = np.flatnonzero(inst >= 0)
+
+    def left(hist):
+        for a in range(0, len(t), chunk):
+            pos = t[a : a + chunk]
+            ctx = np.stack([np.where(pos - b >= 0, hist[np.maximum(pos - b, 0)] + BOS_SHIFT, 1) for b in (3, 2, 1)], 1)
+            P = dense_kn(mem, ctx, n_vocab)
+            P *= np.float32(1 - eps)
+            P += np.float32(eps / n_vocab)
+            yield pos, P
+
+    return left
+
+
+def surest_first(first, inst, left, n_vocab, full_shape, right, shares=(0.25, 0.5, 0.75, 1.0), k=16):
+    """Working a page out from what is certain (E52). Nothing the eye read is trusted
+    at the start: every position showing a form is treated as unknown when contexts
+    are read, so the evidence for a form comes from the known symbols around its
+    occurrences (the count memory backs off past an unknown symbol). The forms are
+    then given their signs a share at a time, the surest first; each share is decided
+    with the earlier ones read and the rest still unknown. left: as `kn_left`.
+    Returns the reading once every form has its sign."""
+    t = np.flatnonzero(inst >= 0)
+    committed = np.zeros(int(inst.max()) + 1, bool)
+    hist = first.copy()
+    for share in shares:
+        masked = hist.copy()
+        masked[t[~committed[inst[t]]]] = UNKNOWN
+        new, _, gap = sweep(masked, inst, left, n_vocab, full_shape=full_shape, right=right, k=k, once=True, injective=True, sure=True)
+        forms = np.flatnonzero(np.isfinite(gap))
+        order = forms[np.argsort(-gap[forms], kind="stable")]
+        committed[:] = False
+        committed[order[: max(1, int(round(share * len(forms))))]] = True
+        hist = first.copy()
+        keep = t[committed[inst[t]]]
+        hist[keep] = new[keep]
+    return hist
+
+
+def work_out(first, inst, left, left_unknown, n_vocab, full_shape, right, joint, rounds=3, k=16):
+    """Two ways of working a page out, and the page's own judgment between them
+    (E52). One trusts the first reading and lets the page decide (`settle`). The
+    other trusts nothing the eye read, commits the surest forms first
+    (`surest_first`), and then lets the page decide. The first is right when the eye
+    reads most of the page; the second when it reads little of it and part of the
+    page is known. The reading under which the page is more probable is kept.
+    left: the reader's distributions for `settle`; left_unknown: as `kn_left`.
+    Returns the reading and a note of which way was kept."""
+    a, done_a = settle(first, inst, left, n_vocab, full_shape, right, joint, rounds=rounds, k=k)
+    b0 = surest_first(first, inst, left_unknown, n_vocab, full_shape, right, k=k)
+    b, done_b = settle(b0, inst, left, n_vocab, full_shape, right, joint, rounds=rounds, k=k)
+    ja, jb = joint(a), joint(b)
+    return (b, dict(kept="surest first", rounds=done_b, joint=[ja, jb])) if jb > ja else (a, dict(kept="first reading", rounds=done_a, joint=[ja, jb]))

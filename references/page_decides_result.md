@@ -89,7 +89,7 @@ A: the rule of E45. B: A with the slant taken out inside the eye's frame. C: the
 | 14 upright Latin text faces | 99.95% | 99.98% | 99.92% | 99.69% | 99.69% |
 | 14 italic Latin text faces | 99.95% | 99.98% | 99.92% | 89.79% | 99.70% |
 | 10 script and display faces | 99.94% | 98.22% | 99.92% | 73.83% | 99.50% |
-| 11 Chinese faces | (running) | | | | |
+| 11 Chinese faces | 99.61% | 99.45% | 99.59% | 97.63% | 99.49% |
 
 * **Any sign** is the part that matters most: without it a letter drawn in a way the reader has never seen cannot be named.
 * **Both sides** matters on the hard faces (script and display), not on text faces.
@@ -98,7 +98,7 @@ A: the rule of E45. B: A with the slant taken out inside the eye's frame. C: the
 
 ## Cost
 
-Median CPU-seconds per Latin face, for a page of 32,768 characters: 3.0 for the first reading, 1.7 for three rounds of E45's rule, 3.3 for the page deciding. Chinese (22,298 signs): 38, 23 and 45. No gradient step anywhere.
+Median CPU-seconds per Latin face, for a page of 32,768 characters: 3.0 for the first reading, 1.7 for three rounds of E45's rule, 3.3 for the page deciding. Chinese (22,298 signs): 34, 23 and 46. No gradient step anywhere.
 
 ## Disclosures
 
