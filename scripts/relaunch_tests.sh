@@ -1,0 +1,18 @@
+#!/bin/bash
+# Relaunch everything that a machine restart killed: the queue and every standalone
+# test that has no frozen result yet. Safe to run at any time; a test that is already
+# running is left alone. Each test resumes from its own files.
+cd "$(dirname "$0")/.."
+start() {  # name, result file, command
+  [ -f "$2" ] && return
+  pgrep -f "$3" > /dev/null && return
+  mkdir -p "data/$1"
+  (setsid nohup bash -c "$3 >> data/$1/run.log 2>&1; echo \"exit \$?\" >> data/$1/run.log" > /dev/null 2>&1 < /dev/null &)
+  echo "started $1"
+}
+pgrep -f "scripts/run_queue.sh" > /dev/null || { (setsid nohup bash scripts/run_queue.sh > /dev/null 2>&1 < /dev/null &); echo "started queue"; }
+start e33 references/evidence/e33_one_layer/result.json "python3 -W ignore scripts/e33_one_layer.py"
+start e34 references/evidence/e34_page_image/result.json "python3 -W ignore scripts/e34_page_image.py"
+start e35 references/evidence/e35_font_coverage/result.json "python3 -W ignore scripts/e35_font_coverage.py"
+# E36 runs in two processes (counts, then the suffix array) and waits by itself for free memory
+start e36 references/evidence/e36_suffix_memory_2p27/result.json "bash -c 'for i in 1 2; do python3 -W ignore scripts/e36_suffix_memory_2p27.py; done'"
