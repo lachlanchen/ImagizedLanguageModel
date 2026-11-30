@@ -1,0 +1,128 @@
+{
+ "missing": [
+  "e11b_zh/T_long.json (ten-pass Chinese transformer)",
+  "e15_zh/KT.json",
+  "e15_zh/KG.json",
+  "e13_cuneiform/T.json (cuneiform table transformer)"
+ ],
+ "zh": {
+  "systems": [
+   {
+    "name": "4-gram Kneser-Ney counts",
+    "bits": 6.07826677217874,
+    "cpu_seconds": 13.85,
+    "against_transformer": {
+     "reached": null,
+     "text": "transformer run not finished"
+    }
+   },
+   {
+    "name": "counts + cache + induction (E14)",
+    "bits": 5.860068390849318,
+    "cpu_seconds": 76.78,
+    "against_transformer": {
+     "reached": null,
+     "text": "transformer run not finished"
+    }
+   }
+  ],
+  "transformer": [],
+  "count_curve": [
+   {
+    "training_symbols": 262144,
+    "cpu_seconds": 0.242,
+    "bits": 8.415810134190625
+   },
+   {
+    "training_symbols": 524288,
+    "cpu_seconds": 0.569,
+    "bits": 7.7222094964402075
+   },
+   {
+    "training_symbols": 1048576,
+    "cpu_seconds": 1.167,
+    "bits": 7.247624156350588
+   },
+   {
+    "training_symbols": 2097152,
+    "cpu_seconds": 2.843,
+    "bits": 6.785576363762005
+   },
+   {
+    "training_symbols": 4194304,
+    "cpu_seconds": 4.912,
+    "bits": 6.403873090945504
+   },
+   {
+    "training_symbols": 8388608,
+    "cpu_seconds": 8.742,
+    "bits": 6.078266763864409
+   }
+  ],
+  "at_transformer_one_pass_quality": {
+   "transformer_one_pass_bits": 7.6673197746276855,
+   "transformer_training_symbols": 8388608,
+   "count_memory_training_symbols": 1048576,
+   "count_memory_bits": 7.247624156350588,
+   "count_memory_cpu_seconds": 1.167,
+   "data_multiplier": "8x",
+   "wall_clock_note": "E4 recorded 1140.7 s of wall clock on 3 threads for the transformer's pass, evaluations included",
+   "compute_multiplier": "pending the ten-pass run's CPU-seconds per update"
+  }
+ },
+ "cuneiform": {
+  "systems": [
+   {
+    "name": "4-gram Kneser-Ney counts",
+    "bits": 3.25035725406278,
+    "cpu_seconds": 3.29,
+    "against_transformer": {
+     "reached": null,
+     "text": "transformer run not finished"
+    }
+   },
+   {
+    "name": "counts + cache + induction (E14)",
+    "bits": 3.1605017135371867,
+    "cpu_seconds": 66.55,
+    "against_transformer": {
+     "reached": null,
+     "text": "transformer run not finished"
+    }
+   }
+  ],
+  "transformer": [],
+  "count_curve": [
+   {
+    "training_symbols": 131072,
+    "cpu_seconds": 0.066,
+    "bits": 3.938897506232933
+   },
+   {
+    "training_symbols": 262144,
+    "cpu_seconds": 0.128,
+    "bits": 3.7664962945522222
+   },
+   {
+    "training_symbols": 524288,
+    "cpu_seconds": 0.274,
+    "bits": 3.577843247002863
+   },
+   {
+    "training_symbols": 1048576,
+    "cpu_seconds": 0.588,
+    "bits": 3.4406923392715365
+   },
+   {
+    "training_symbols": 2097152,
+    "cpu_seconds": 1.222,
+    "bits": 3.340969521289539
+   },
+   {
+    "training_symbols": 4194304,
+    "cpu_seconds": 2.463,
+    "bits": 3.2503595807347674
+   }
+  ]
+ }
+}

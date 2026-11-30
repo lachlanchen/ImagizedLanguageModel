@@ -62,6 +62,30 @@ def main():
                                       cpu_seconds=r["base"]["cpu_seconds"] + c["train_cpu_seconds"]))
     for s in zh["systems"]:
         s["against_transformer"] = multiplier(curve, s["bits"], s["cpu_seconds"])
+    # E14c: the count memory's learning curve, and the multipliers at the transformer's one-pass quality
+    lc, e4 = read("e14/zh_learning_curve.json"), read("e4_zh/T.json")
+    if lc and e4:
+        zh["count_curve"] = [dict(training_symbols=r["training_symbols"], cpu_seconds=r["build_cpu_seconds"], bits=r["test_bits"]) for r in lc["curve"]]
+        one_pass = e4["checkpoints"]["4096"]["all"]
+        hit = [r for r in lc["curve"] if r["test_bits"] <= one_pass]
+        rev = dict(transformer_one_pass_bits=one_pass, transformer_training_symbols=2 ** 23)
+        if hit:
+            r = hit[0]
+            first = r is lc["curve"][0]
+            rev.update(count_memory_training_symbols=r["training_symbols"], count_memory_bits=r["test_bits"],
+                       count_memory_cpu_seconds=r["build_cpu_seconds"],
+                       data_multiplier=("> " if first else "") + f"{2 ** 23 / r['training_symbols']:.0f}x",
+                       wall_clock_note=f"E4 recorded {e4['train_seconds']} s of wall clock on 3 threads for the transformer's pass, evaluations included")
+            if long_run:
+                per_update = long_run["passes"][0]["train_cpu_seconds"] / (long_run["total_updates"] / len(long_run["passes"]))
+                cpu = per_update * 4096
+                rev.update(transformer_cpu_seconds_per_update=per_update, transformer_one_pass_cpu_seconds=cpu,
+                           compute_multiplier=("> " if first else "") + f"{cpu / r['build_cpu_seconds']:.0f}x")
+                zh["transformer_within_pass"] = [dict(updates=int(k), cpu_seconds=per_update * int(k), bits=c["all"])
+                                                 for k, c in sorted(e4["checkpoints"].items(), key=lambda kv: int(kv[0]))]
+            else:
+                rev["compute_multiplier"] = "pending the ten-pass run's CPU-seconds per update"
+        zh["at_transformer_one_pass_quality"] = rev
     out["zh"] = zh
     # ---------------- cuneiform
     cu14, cuT = read("e14/cuneiform.json"), read("e13_cuneiform/T.json")
@@ -79,6 +103,21 @@ def main():
         cu["systems"].append(dict(name="counts + cache + induction (E14)", bits=cu14["bits"]["full"]["all"], cpu_seconds=cs["total"]))
     for s in cu["systems"]:
         s["against_transformer"] = multiplier(curve, s["bits"], s["cpu_seconds"])
+    lc = read("e14/cuneiform_learning_curve.json")
+    if lc:
+        cu["count_curve"] = [dict(training_symbols=r["training_symbols"], cpu_seconds=r["build_cpu_seconds"], bits=r["test_bits"]) for r in lc["curve"]]
+        if cuT:
+            final = cu["transformer"][-1]
+            hit = [r for r in lc["curve"] if r["test_bits"] <= final["bits"]]
+            if hit:
+                r = hit[0]
+                first = r is lc["curve"][0]
+                cu["at_transformer_final_quality"] = dict(
+                    transformer_bits=final["bits"], transformer_cpu_seconds=final["cpu_seconds"],
+                    count_memory_training_symbols=r["training_symbols"], count_memory_bits=r["test_bits"],
+                    count_memory_cpu_seconds=r["build_cpu_seconds"],
+                    data_multiplier=("> " if first else "") + f"{2 ** 22 / r['training_symbols']:.0f}x",
+                    compute_multiplier=("> " if first else "") + f"{final['cpu_seconds'] / r['build_cpu_seconds']:.0f}x")
     out["cuneiform"] = cu
     (EV / "frontier.json").write_text(json.dumps(out, indent=1) + "\n")
     # ---------------- figure
@@ -93,11 +132,19 @@ def main():
             pts = " ".join(f"({t['cpu_seconds']},{t['bits']:.4f})" for t in d["transformer"])
             L.append(rf"\addplot[tfm,thick,mark=*,mark size=1.6pt] coordinates {{{pts}}};")
             L.append(r"\addlegendentry{table transformer}")
-        counts = [s for s in d["systems"] if "tilt" not in s["name"]]
+        if d.get("transformer_within_pass"):
+            pts = " ".join(f"({t['cpu_seconds']:.1f},{t['bits']:.4f})" for t in d["transformer_within_pass"])
+            L.append(rf"\addplot[tfm,dashed,mark=o,mark size=1.4pt] coordinates {{{pts}}};")
+            L.append(r"\addlegendentry{table transformer, within its first pass}")
+        if d.get("count_curve"):
+            pts = " ".join(f"({t['cpu_seconds']},{t['bits']:.4f})" for t in d["count_curve"])
+            L.append(rf"\addplot[cnt,thick,mark=square,mark size=1.8pt] coordinates {{{pts}}};")
+            L.append(r"\addlegendentry{count memory on $2^{k}$ training symbols}")
+        counts = [s for s in d["systems"] if "tilt" not in s["name"] and "Kneser" not in s["name"]]
         if counts:
             pts = " ".join(f"({s['cpu_seconds']},{s['bits']:.4f})" for s in counts)
             L.append(rf"\addplot[cnt,only marks,mark=square*,mark size=2.4pt] coordinates {{{pts}}};")
-            L.append(r"\addlegendentry{count systems, no gradient step}")
+            L.append(r"\addlegendentry{counts + cache + induction}")
         for arm, colour, label in (("table tilt", "muted", "count system + table correction"), ("pixel tilt", "vis", "count system + pixel correction")):
             pts = " ".join(f"({s['cpu_seconds']},{s['bits']:.4f})" for s in d["systems"] if arm in s["name"])
             if pts:
