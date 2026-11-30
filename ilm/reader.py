@@ -15,8 +15,9 @@ characters, mixed with seven weights fitted by EM. No gradient step is taken.
 With `build --copy` the model also keeps its training text and proposes what
 followed the longest match (4 to 24 characters) of the recent text anywhere in it
 (experiment E31), found through a suffix array that is rebuilt when first needed.
-`read` cuts a page image into cells, recognises each cell as the printed character
-it is nearest to, and continues the page in pixels.
+`read` cuts a page image into cells, reads them in any typeface with the reading
+eye (`ilm/eye.py`, nothing trained) and its own sense of what fits, and continues
+the page in pixels.
 """
 
 import argparse
@@ -47,7 +48,7 @@ class Reader:
         self.index = {c: i for i, c in enumerate(vocab)}
         self.base = CountBase(mem, len(vocab), par)
         self.text, self.copy, self._suffix, self._cache = text, copy, None, cache  # the copy memory (E31), if kept
-        self._cells = None
+        self._cells, self._eye = None, None
 
     # ---------------------------------------------------------------- building
     @classmethod
@@ -282,15 +283,27 @@ class Reader:
         Image.fromarray(255 - sheet).save(path)
         return sheet.shape
 
-    def read_page(self, path, cols=None, layer=None, beta=1.0, context=True):
-        """Recognise a page image cell by cell. Empty cells are spaces.
+    def eye(self):
+        """The reading eye and its description of every character's printed cell."""
+        if self._eye is None:
+            from ilm.eye import Eye
 
-        Without a layer each cell is read as the printed character it is nearest to
-        (cosine similarity of ink), which is exact for pages this tool wrote. With a
-        font-independent layer (`ilm.form_layer.FormLayer`, or a path to one) the
-        page may be in any face or hand: the layer proposes 16 signs per cell and the
-        reader picks, left to right, the one with the largest
-        beta * similarity / tau + log p(sign | what it has read so far)."""
+            eye = Eye()
+            self._eye = (eye, eye.describe(self.cells()))
+        return self._eye
+
+    def read_page(self, path, cols=None, layer="eye", beta=4.0, context=True):
+        """Read a page image cell by cell, in any typeface. Empty cells are spaces.
+
+        layer="eye" (the default): each cell is described by the reading eye
+        (`ilm.eye.Eye`: ink coordinates, stroke directions, pooling; no trained
+        weight) and compared with the description of every character's printed
+        cell. The 16 nearest characters are the candidates, and the reader picks,
+        left to right, the one with the largest
+        beta * similarity / tau + log p(character | what it has read so far).
+        layer=None: each cell is read as the printed character whose pixels are
+        nearest. layer=a `FormLayer` or a path to one: a trained layer proposes
+        the candidates (experiments E30, E33)."""
         from PIL import Image
 
         ink = 255 - np.asarray(Image.open(path).convert("L"), np.float32)
@@ -299,9 +312,16 @@ class Reader:
         if layer is not None:
             from ilm.form_layer import TAU, FormLayer
 
-            if not isinstance(layer, FormLayer):
-                layer = FormLayer(layer, self.cells())
-            cand, sim = layer.candidates(np.clip(x, 0, 255).astype(np.uint8).reshape(-1, CELL, CELL))
+            seen = np.clip(x, 0, 255).astype(np.uint8).reshape(-1, CELL, CELL)
+            if isinstance(layer, str) and layer == "eye":
+                from ilm.eye import nearest
+
+                eye, known = self.eye()
+                cand, sim = nearest(eye.describe(seen), known)
+            else:
+                if not isinstance(layer, FormLayer):
+                    layer = FormLayer(layer, self.cells())
+                cand, sim = layer.candidates(seen)
             space, ids, out = self.index.get(" ", 0), [], []
             for t in range(len(x)):
                 if x[t].max() < 32:  # an empty cell
@@ -350,8 +370,8 @@ def main():
             p.add_argument("--top-p", type=float, default=0.9), p.add_argument("--seed", type=int, default=0), p.add_argument("--png")
             p.add_argument("--max-copy", type=int, default=12, help="longest run that may be taken from the training text (0: no limit)")
             if name == "read":
-                p.add_argument("--layer", help="a font-independent layer (directory with encoder.safetensors): read a page in any face or hand")
-                p.add_argument("--beta", type=float, default=1.0, help="weight of shape against context when reading through the layer")
+                p.add_argument("--layer", default="eye", help='"eye" (default; nothing trained), "pixels" (nearest printed character), or a directory with a trained layer')
+                p.add_argument("--beta", type=float, default=4.0, help="weight of shape against context")
             p.add_argument("--prompt" if name == "write" else "--image", required=True)
     a = ap.parse_args()
     if a.cmd == "build":
@@ -375,7 +395,7 @@ def main():
     if a.cmd == "score":
         print(json.dumps(r.score(Path(a.text).read_text(encoding="utf-8"))))
         return
-    prompt = a.prompt if a.cmd == "write" else r.read_page(a.image, layer=a.layer, beta=a.beta)
+    prompt = a.prompt if a.cmd == "write" else r.read_page(a.image, layer=None if a.layer == "pixels" else a.layer, beta=a.beta)
     out = r.write(prompt, a.chars, a.temperature, a.top_p, a.seed, max_copy=a.max_copy)
     if a.cmd == "read":
         print("read:   ", prompt)

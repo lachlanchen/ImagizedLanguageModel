@@ -108,4 +108,5 @@ def test_a_page_in_an_unseen_face_is_read_through_the_layer(tmp_path):
         d.text(((32 - (rr - l)) / 2 - l, (32 - (b - t)) / 2 - t), c, font=font, fill=255)
         sheet.paste(Image.eval(im, lambda v: 255 - v), ((k % 16) * 32, (k // 16) * 32))
     sheet.save(tmp_path / "serif.png")
-    assert r.read_page(tmp_path / "serif.png", layer=weights) == text
+    assert r.read_page(tmp_path / "serif.png", layer=weights, beta=1.0) == text
+    assert r.read_page(tmp_path / "serif.png") == text  # the eye: nothing trained

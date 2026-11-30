@@ -23,10 +23,12 @@ from torch.nn import functional as F
 
 
 class Eye:
-    def __init__(self, alpha=1.0, directions=8, power=0.5, sigma=2.5, grid=8):
+    def __init__(self, alpha=0.25, directions=8, power=0.5, sigma=1.5, grid=8):
         """alpha: background share in the cumulative-ink frame (None: no resampling);
         directions: 8 signed directions or 4 orientations; power: exponent on the
-        gradient magnitude; sigma: blur in pixels; grid: samples per side."""
+        gradient magnitude; sigma: blur in pixels; grid: samples per side. The
+        defaults are the setting experiment E39 fixed on development faces
+        (references/evidence/e39_reading_eye/design.json)."""
         self.alpha, self.directions, self.power, self.sigma, self.grid = alpha, directions, power, sigma, grid
         k = torch.tensor([[-1.0, 0.0, 1.0], [-2.0, 0.0, 2.0], [-1.0, 0.0, 1.0]]) / 8
         self.sobel = torch.stack([k, k.T])[:, None]
