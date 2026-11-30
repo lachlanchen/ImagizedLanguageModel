@@ -1,0 +1,745 @@
+{
+ "protocol": "references/one_layer_protocol.md",
+ "fit": {
+  "updates": 4000,
+  "batch": [
+   96,
+   80,
+   80
+  ],
+  "started_from": "models/e30_font_layer/encoder.safetensors",
+  "handwritten_training_images": 191938,
+  "historic_training_images": 159566,
+  "printed_training_images": 87588,
+  "train_cpu_seconds": 4709.8,
+  "train_wall_seconds": 4267.7
+ },
+ "candidates": 16,
+ "passes": 2,
+ "forms": {
+  "Noto Serif Regular": {
+   "kind": "held-out print",
+   "test_images": 21749,
+   "characters": 21749,
+   "share_of_test_tokens_in_form": 0.959381103515625,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.7479884132603798,
+     "tokens_recognised": 0.740556509845087,
+     "page_tokens_recognised": 0.7510948181152344,
+     "bits": 7.331542921427603,
+     "minus_canonical": {
+      "mean": 1.4714745300505907,
+      "lo": 1.3105233072709597,
+      "hi": 1.6126465565857797,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.9660214262724723,
+     "tokens_recognised": 0.9411760027992493,
+     "page_tokens_recognised": 0.9435653686523438,
+     "bits": 6.268317867303157,
+     "minus_canonical": {
+      "mean": 0.40824947592614447,
+      "lo": 0.33335481786414267,
+      "hi": 0.5189481385674046,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.9632166996183733,
+     "tokens_recognised": 0.954031078029074,
+     "page_tokens_recognised": 0.9558982849121094,
+     "bits": 6.1749288227089405,
+     "minus_canonical": {
+      "mean": 0.31486043133192854,
+      "lo": 0.2622180183007223,
+      "hi": 0.3922926243223813,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 4.0,
+     "development_tokens_recognised": 0.9949698189134809,
+     "tokens_recognised": 0.9921231351592074,
+     "page_tokens_recognised": 0.9924430847167969,
+     "bits": 5.904862081693415,
+     "minus_canonical": {
+      "mean": 0.044793690316402034,
+      "lo": 0.029524703958464026,
+      "hi": 0.06709186435708796,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.9985746471102119,
+   "bar_bits": 0.1,
+   "within_bar": true,
+   "seconds": 246
+  },
+  "ZCOOL QingKe HuangYou": {
+   "kind": "held-out display",
+   "test_images": 9351,
+   "characters": 9351,
+   "share_of_test_tokens_in_form": 0.9396705627441406,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.02481018072933376,
+     "tokens_recognised": 0.07887418858518486,
+     "page_tokens_recognised": 0.1344451904296875,
+     "bits": 10.39703049312894,
+     "minus_canonical": {
+      "mean": 4.536962101751927,
+      "lo": 4.186089348724888,
+      "hi": 4.828931965220832,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.3460592450005347,
+     "tokens_recognised": 0.3873843518221565,
+     "page_tokens_recognised": 0.4243431091308594,
+     "bits": 9.024552877183659,
+     "minus_canonical": {
+      "mean": 3.164484485806648,
+      "lo": 2.857601350755782,
+      "hi": 3.421842729447293,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.42038284675435783,
+     "tokens_recognised": 0.43633514527319156,
+     "page_tokens_recognised": 0.4703407287597656,
+     "bits": 8.737277568969384,
+     "minus_canonical": {
+      "mean": 2.8772091775923716,
+      "lo": 2.5900005714882925,
+      "hi": 3.1308682360409037,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 4.0,
+     "development_tokens_recognised": 0.6428571428571429,
+     "tokens_recognised": 0.704383162356036,
+     "page_tokens_recognised": 0.7222175598144531,
+     "bits": 7.514658480766954,
+     "minus_canonical": {
+      "mean": 1.6545900893899423,
+      "lo": 1.4714185000883955,
+      "hi": 1.806471181257326,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.8124264784515025,
+   "bar_bits": null,
+   "within_bar": null,
+   "seconds": 151
+  },
+  "Zhi Mang Xing": {
+   "kind": "held-out cursive",
+   "test_images": 6938,
+   "characters": 6938,
+   "share_of_test_tokens_in_form": 0.8198432922363281,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.0037474776592678004,
+     "tokens_recognised": 0.020519549407445666,
+     "page_tokens_recognised": 0.19697952270507812,
+     "bits": 10.22987543129808,
+     "minus_canonical": {
+      "mean": 4.369807039921067,
+      "lo": 3.876226502489608,
+      "hi": 4.7771563190598005,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.21821850677428653,
+     "tokens_recognised": 0.22823229432757763,
+     "page_tokens_recognised": 0.36727142333984375,
+     "bits": 9.22996735063897,
+     "minus_canonical": {
+      "mean": 3.369898959261958,
+      "lo": 2.9233306556568426,
+      "hi": 3.756174555347802,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.24041510521764198,
+     "tokens_recognised": 0.23637031970481628,
+     "page_tokens_recognised": 0.3739433288574219,
+     "bits": 9.259661352035216,
+     "minus_canonical": {
+      "mean": 3.399592960658204,
+      "lo": 2.99156702526577,
+      "hi": 3.7528984296626913,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 2.0,
+     "development_tokens_recognised": 0.4470158343483557,
+     "tokens_recognised": 0.4456697236607621,
+     "page_tokens_recognised": 0.5455360412597656,
+     "bits": 8.639087193178039,
+     "minus_canonical": {
+      "mean": 2.779018801801026,
+      "lo": 2.408735383597371,
+      "hi": 3.091837147595369,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.6723839723263189,
+   "bar_bits": null,
+   "within_bar": null,
+   "seconds": 119
+  },
+  "Liu Jian Mao Cao": {
+   "kind": "held-out cursive",
+   "test_images": 6938,
+   "characters": 6938,
+   "share_of_test_tokens_in_form": 0.8198432922363281,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.0025944076102623233,
+     "tokens_recognised": 0.005453268005788281,
+     "page_tokens_recognised": 0.18462753295898438,
+     "bits": 10.23656155153404,
+     "minus_canonical": {
+      "mean": 4.376493160157027,
+      "lo": 3.8859379028312686,
+      "hi": 4.790597859386621,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.04669933698472182,
+     "tokens_recognised": 0.0481813909555782,
+     "page_tokens_recognised": 0.21965789794921875,
+     "bits": 9.969185413209953,
+     "minus_canonical": {
+      "mean": 4.10911702183294,
+      "lo": 3.622950328161328,
+      "hi": 4.517471196702058,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.06399538771980398,
+     "tokens_recognised": 0.07300027452458391,
+     "page_tokens_recognised": 0.2400054931640625,
+     "bits": 9.8866808313487,
+     "minus_canonical": {
+      "mean": 4.026612439971689,
+      "lo": 3.5661552162283745,
+      "hi": 4.414078605208438,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 2.0,
+     "development_tokens_recognised": 0.20173568818514007,
+     "tokens_recognised": 0.21186783735116346,
+     "page_tokens_recognised": 0.3538551330566406,
+     "bits": 9.549408286985068,
+     "minus_canonical": {
+      "mean": 3.6893398956080556,
+      "lo": 3.224939801068767,
+      "hi": 4.08911035882653,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.25857595848947823,
+   "bar_bits": null,
+   "within_bar": null,
+   "seconds": 131
+  },
+  "handwriting": {
+   "kind": "handwriting",
+   "test_images": 39608,
+   "characters": 4787,
+   "share_of_test_tokens_in_form": 0.6538429260253906,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.008306402746919813,
+     "tokens_recognised": 0.0196848326439169,
+     "page_tokens_recognised": 0.3590278625488281,
+     "bits": 9.247659217766302,
+     "minus_canonical": {
+      "mean": 3.387590826389289,
+      "lo": 3.0568135388433473,
+      "hi": 3.6439931778514327,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.2659311250252474,
+     "tokens_recognised": 0.33136329426316063,
+     "page_tokens_recognised": 0.5628166198730469,
+     "bits": 8.25067013794503,
+     "minus_canonical": {
+      "mean": 2.3906017465680156,
+      "lo": 2.144366087829021,
+      "hi": 2.5701454883655304,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.5652645930115128,
+     "tokens_recognised": 0.5943547587236947,
+     "page_tokens_recognised": 0.734771728515625,
+     "bits": 7.427999670596716,
+     "minus_canonical": {
+      "mean": 1.567931279219704,
+      "lo": 1.408071371480084,
+      "hi": 1.6904913449981072,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 4.0,
+     "development_tokens_recognised": 0.7920808212481668,
+     "tokens_recognised": 0.8694523369175209,
+     "page_tokens_recognised": 0.914642333984375,
+     "bits": 6.430617511610459,
+     "minus_canonical": {
+      "mean": 0.5705491202334462,
+      "lo": 0.5156287068391313,
+      "hi": 0.6227832947436661,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.9202938800242375,
+   "bar_bits": 0.5,
+   "within_bar": false,
+   "seconds": 199
+  },
+  "oracle bone": {
+   "kind": "historic",
+   "test_images": 14266,
+   "characters": 1490,
+   "share_of_test_tokens_in_form": 0.3488502502441406,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.0005607738679377541,
+     "tokens_recognised": 0.0025478682106966724,
+     "page_tokens_recognised": 0.65203857421875,
+     "bits": 7.906129650638265,
+     "minus_canonical": {
+      "mean": 2.0460612592612524,
+      "lo": 1.7560223123888292,
+      "hi": 2.315243055957348,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.007290060283190803,
+     "tokens_recognised": 0.01897232337149668,
+     "page_tokens_recognised": 0.6577682495117188,
+     "bits": 7.833200428065165,
+     "minus_canonical": {
+      "mean": 1.973132036688153,
+      "lo": 1.6859339091413386,
+      "hi": 2.2369717759969694,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.025304920790691153,
+     "tokens_recognised": 0.0481907948692714,
+     "page_tokens_recognised": 0.6679611206054688,
+     "bits": 7.774009743292517,
+     "minus_canonical": {
+      "mean": 1.9139413519155049,
+      "lo": 1.6361815714604973,
+      "hi": 2.1686154663504906,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 2.0,
+     "development_tokens_recognised": 0.11243872549019608,
+     "tokens_recognised": 0.16640969283425736,
+     "page_tokens_recognised": 0.7092018127441406,
+     "bits": 7.742332523608093,
+     "minus_canonical": {
+      "mean": 1.8822641322310814,
+      "lo": 1.6309805895629392,
+      "hi": 2.1203273403692067,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.12757605495583907,
+   "bar_bits": 1.0,
+   "within_bar": false,
+   "seconds": 76
+  },
+  "bronze": {
+   "kind": "historic",
+   "test_images": 8770,
+   "characters": 2101,
+   "share_of_test_tokens_in_form": 0.4684638977050781,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.0018244013683010262,
+     "tokens_recognised": 0.0021904645576320183,
+     "page_tokens_recognised": 0.532562255859375,
+     "bits": 8.424339822257084,
+     "minus_canonical": {
+      "mean": 2.564271430880069,
+      "lo": 2.2608549555737834,
+      "hi": 2.843158649702791,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.017559863169897376,
+     "tokens_recognised": 0.029184479459305402,
+     "page_tokens_recognised": 0.5452079772949219,
+     "bits": 8.279207600245124,
+     "minus_canonical": {
+      "mean": 2.4191392088681125,
+      "lo": 2.1233593398934985,
+      "hi": 2.6887057200023725,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.06727480045610035,
+     "tokens_recognised": 0.08473596351940067,
+     "page_tokens_recognised": 0.5712318420410156,
+     "bits": 8.17102819219347,
+     "minus_canonical": {
+      "mean": 2.3109598008164567,
+      "lo": 2.0312465132903417,
+      "hi": 2.558842201248618,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 1.0,
+     "development_tokens_recognised": 0.21277606269294705,
+     "tokens_recognised": 0.214942388339237,
+     "page_tokens_recognised": 0.6322288513183594,
+     "bits": 8.1124862880572,
+     "minus_canonical": {
+      "mean": 2.252417896680187,
+      "lo": 2.0118039692051384,
+      "hi": 2.473982990980502,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.2594070695553022,
+   "bar_bits": 1.0,
+   "within_bar": false,
+   "seconds": 77
+  },
+  "seal": {
+   "kind": "historic",
+   "test_images": 3440,
+   "characters": 3440,
+   "share_of_test_tokens_in_form": 0.679962158203125,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.0005813953488372093,
+     "tokens_recognised": 0.0,
+     "page_tokens_recognised": 0.320037841796875,
+     "bits": 9.381080272293296,
+     "minus_canonical": {
+      "mean": 3.521011880916283,
+      "lo": 3.0595374969289924,
+      "hi": 3.909251118402061,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.05203488372093023,
+     "tokens_recognised": 0.08147075984022262,
+     "page_tokens_recognised": 0.37543487548828125,
+     "bits": 8.953339996807308,
+     "minus_canonical": {
+      "mean": 3.093271605430295,
+      "lo": 2.6565517174905513,
+      "hi": 3.458104272025807,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.2627906976744186,
+     "tokens_recognised": 0.2775010098290023,
+     "page_tokens_recognised": 0.50872802734375,
+     "bits": 8.321222085286399,
+     "minus_canonical": {
+      "mean": 2.461153693909386,
+      "lo": 2.1059683232765583,
+      "hi": 2.779253237921879,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 2.0,
+     "development_tokens_recognised": 0.4199665365309537,
+     "tokens_recognised": 0.5396806696288318,
+     "page_tokens_recognised": 0.6870002746582031,
+     "bits": 7.639154406854302,
+     "minus_canonical": {
+      "mean": 1.7790860154772887,
+      "lo": 1.5268412314656659,
+      "hi": 2.0300944127819633,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.6386627906976744,
+   "bar_bits": 1.0,
+   "within_bar": false,
+   "seconds": 90
+  },
+  "Spring and Autumn": {
+   "kind": "historic",
+   "test_images": 1782,
+   "characters": 1069,
+   "share_of_test_tokens_in_form": 0.353912353515625,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.0005611672278338945,
+     "tokens_recognised": 0.00011856514615848927,
+     "page_tokens_recognised": 0.6461296081542969,
+     "bits": 7.883472602043696,
+     "minus_canonical": {
+      "mean": 2.0234042106666834,
+      "lo": 1.7050117095904693,
+      "hi": 2.322371224083854,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.006172839506172839,
+     "tokens_recognised": 0.004979736138656549,
+     "page_tokens_recognised": 0.6478500366210938,
+     "bits": 7.749518800005527,
+     "minus_canonical": {
+      "mean": 1.8894504086285138,
+      "lo": 1.5815730921859368,
+      "hi": 2.180190666634045,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.04152637485970819,
+     "tokens_recognised": 0.06234370958006381,
+     "page_tokens_recognised": 0.66815185546875,
+     "bits": 7.677026407339231,
+     "minus_canonical": {
+      "mean": 1.8169580159622185,
+      "lo": 1.522475951790043,
+      "hi": 2.0949764181459956,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 2.0,
+     "development_tokens_recognised": 0.14882226980728053,
+     "tokens_recognised": 0.17928127964128654,
+     "page_tokens_recognised": 0.7095375061035156,
+     "bits": 7.655580705592885,
+     "minus_canonical": {
+      "mean": 1.7955123142158722,
+      "lo": 1.5169653375444634,
+      "hi": 2.0613697617941678,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.18855218855218855,
+   "bar_bits": 1.0,
+   "within_bar": false,
+   "seconds": 52
+  },
+  "Warring States": {
+   "kind": "historic",
+   "test_images": 14873,
+   "characters": 3828,
+   "share_of_test_tokens_in_form": 0.5580596923828125,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.0020170779264438916,
+     "tokens_recognised": 0.005044705110327291,
+     "page_tokens_recognised": 0.44475555419921875,
+     "bits": 8.918264575300725,
+     "minus_canonical": {
+      "mean": 3.058196183923713,
+      "lo": 2.711846471277201,
+      "hi": 3.3495423642233204,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.030928528205473003,
+     "tokens_recognised": 0.040624230990074645,
+     "page_tokens_recognised": 0.4646110534667969,
+     "bits": 8.668680766734584,
+     "minus_canonical": {
+      "mean": 2.8086123753575714,
+      "lo": 2.482075316614699,
+      "hi": 3.089062222022625,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.07832985947690446,
+     "tokens_recognised": 0.09137205041970853,
+     "page_tokens_recognised": 0.4929313659667969,
+     "bits": 8.561491628876652,
+     "minus_canonical": {
+      "mean": 2.70142323749964,
+      "lo": 2.383796732130925,
+      "hi": 2.97326569594448,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 2.0,
+     "development_tokens_recognised": 0.21798312883435583,
+     "tokens_recognised": 0.22986902906515735,
+     "page_tokens_recognised": 0.570220947265625,
+     "bits": 8.496463858751067,
+     "minus_canonical": {
+      "mean": 2.636395467374055,
+      "lo": 2.3558537009454064,
+      "hi": 2.8760464185003234,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.27956700060512335,
+   "bar_bits": 1.0,
+   "within_bar": false,
+   "seconds": 109
+  },
+  "clerical": {
+   "kind": "historic",
+   "test_images": 549,
+   "characters": 549,
+   "share_of_test_tokens_in_form": 0.20370101928710938,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.0036429872495446266,
+     "tokens_recognised": 0.03466357047884792,
+     "page_tokens_recognised": 0.8033599853515625,
+     "bits": 6.980553750467257,
+     "minus_canonical": {
+      "mean": 1.1204853590902442,
+      "lo": 0.9277391570504845,
+      "hi": 1.3087311432101447,
+      "n": 262144
+     }
+    },
+    "e30_layer": {
+     "images_recognised": 0.2641165755919854,
+     "tokens_recognised": 0.322534129852619,
+     "page_tokens_recognised": 0.86199951171875,
+     "bits": 6.580148253270134,
+     "minus_canonical": {
+      "mean": 0.720079861893121,
+      "lo": 0.6022163869763834,
+      "hi": 0.831901172158641,
+      "n": 262144
+     }
+    },
+    "layer": {
+     "images_recognised": 0.33515482695810567,
+     "tokens_recognised": 0.38084982864847655,
+     "page_tokens_recognised": 0.8738784790039062,
+     "bits": 6.537582245438502,
+     "minus_canonical": {
+      "mean": 0.6775138540614893,
+      "lo": 0.5668963113735295,
+      "hi": 0.782209687680769,
+      "n": 262144
+     }
+    },
+    "layer_with_context": {
+     "beta": 4.0,
+     "development_tokens_recognised": 0.6605080831408776,
+     "tokens_recognised": 0.5995617895466208,
+     "page_tokens_recognised": 0.9184303283691406,
+     "bits": 6.284693431951491,
+     "minus_canonical": {
+      "mean": 0.42462504057447825,
+      "lo": 0.3662211742032881,
+      "hi": 0.473996431105988,
+      "n": 262144
+     }
+    }
+   },
+   "right_sign_among_candidates": 0.7012750455373407,
+   "bar_bits": 1.0,
+   "within_bar": true,
+   "seconds": 28
+  }
+ },
+ "split": {
+  "handwriting": {
+   "train": 191938,
+   "development": 19147,
+   "test": 39608
+  },
+  "historic": {
+   "oracle bone": {
+    "train": 55299,
+    "development": 1431,
+    "test": 14266
+   },
+   "bronze": {
+    "train": 32190,
+    "development": 1783,
+    "test": 8770
+   },
+   "seal": {
+    "train": 9243,
+    "development": 694,
+    "test": 3440
+   },
+   "Spring and Autumn": {
+    "train": 5485,
+    "development": 735,
+    "test": 1782
+   },
+   "Warring States": {
+    "train": 54446,
+    "development": 3272,
+    "test": 14873
+   },
+   "clerical": {
+    "train": 2903,
+    "development": 116,
+    "test": 549
+   }
+  }
+ },
+ "decisions": {
+  "print_is_kept": true,
+  "real_handwriting_is_read": false,
+  "historic_stages_read": {
+   "oracle bone": false,
+   "bronze": false,
+   "seal": false,
+   "Spring and Autumn": false,
+   "Warring States": false,
+   "clerical": true
+  },
+  "historic_forms_are_read": false,
+  "one_layer_reads_all_three_kinds": false
+ }
+}
