@@ -1503,6 +1503,134 @@
    "doc": "**Measured on the page, no sign earns evidence on average.** Let `p i` be the reader's probability of one sign at each position `i` of a page and let its base rate be their mean. Then the log-ratios of `p i` to that mean add up to at most zero: a sign gains only at the places that call for it more than the page does in general. A base rate taken from elsewhere has no such guarantee, and a sign the reader over-predicts everywhere would gain at every occurrence of any form (E45).",
    "statement": "theorem page_rate_log_ratio_nonpos [Nonempty ι] (p : ι → ℝ) (hp : ∀ i, 0 < p i) : ∑ i, Real.log (p i / ((∑ j, p j) / Fintype.card ι)) ≤ 0",
    "audited": true
+  },
+  {
+   "id": "no_reading_beats_table",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "No reading scores more than the table's entry.",
+   "statement": "theorem no_reading_beats_table {w : ℕ → ℕ → ℝ} {best : ℕ → ℝ} (hb : Filled w best) : ∀ {n : ℕ} (s : Cuts n), score w s ≤ best n | _, .start => by simp [score, hb.zero] | j, @Cuts.cut i _ s h => by have",
+   "audited": false
+  },
+  {
+   "id": "table_is_a_reading",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "Some reading scores exactly the table's entry.",
+   "statement": "theorem table_is_a_reading {w : ℕ → ℕ → ℝ} {best : ℕ → ℝ} (hb : Filled w best) : ∀ n : ℕ, ∃ s : Cuts n, score w s = best n",
+   "audited": false
+  },
+  {
+   "id": "table_filled",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "The table filled from left to right is a filled table.",
+   "statement": "theorem table_filled (w : ℕ → ℕ → ℝ) : Filled w (table w) where zero",
+   "audited": false
+  },
+  {
+   "id": "table_is_best",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "**The best reading of a line.** The table's last entry is the largest score among all the ways of cutting the line into signs, and one of them attains it.",
+   "statement": "theorem table_is_best (w : ℕ → ℕ → ℝ) (n : ℕ) : IsGreatest (Set.range (fun s : Cuts n => score w s)) (table w n)",
+   "audited": false
+  },
+  {
+   "id": "signs_le",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "A reading has at most as many signs as the line has columns.",
+   "statement": "theorem signs_le : ∀ {n : ℕ} (s : Cuts n), signs s ≤ n | _, .start => le_refl 0 | j, @Cuts.cut i _ s h => by have",
+   "audited": false
+  },
+  {
+   "id": "score_le_of_cost",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "**Pieces of ink that cannot stand alone.** If every piece's score is at most `-c` for a cost `c > 0` charged per sign, a reading with `k` signs scores at most `-c * k`: charging each sign keeps the reader from cutting letters into crumbs.",
+   "statement": "theorem score_le_of_cost {w : ℕ → ℕ → ℝ} {c : ℝ} (hw : ∀ i j, w i j ≤ -c) : ∀ {n : ℕ} (s : Cuts n), score w s ≤ -c * signs s | _, .start => by simp [score, signs] | j, @Cuts.cut i _ s h => by have",
+   "audited": false
+  },
+  {
+   "id": "ink_weighted_bound",
+   "module": "Line",
+   "kind": "theorem",
+   "doc": "**Score per unit of ink.** If the score of a piece is its ink times a quality at most `q`, any reading of the line scores at most `q` times the ink of the line: with ink-weighted scores, cutting a piece in two cannot add credit.",
+   "statement": "theorem ink_weighted_bound {ink : ℕ → ℝ} {quality : ℕ → ℕ → ℝ} {q : ℝ} (hink : Monotone ink) (hq : ∀ i j, quality i j ≤ q) : ∀ {n : ℕ} (s : Cuts n), score (fun i j => (ink j - ink i) * quality i j) s ≤ q * (ink n - ink 0) | _, .start => by simp [score] | j, @Cuts.cut i _ s h => by have h1",
+   "audited": false
+  },
+  {
+   "id": "cross_shear",
+   "module": "Slant",
+   "kind": "theorem",
+   "doc": "**One cell.** Moving every point sideways by `t` times its height adds `t` times the tallness to the cross sum.",
+   "statement": "theorem cross_shear (s : Finset ι) (w x y : ι → ℝ) (t : ℝ) : cross s w (fun k => x k + t * y k) y = cross s w x y + t * tall s w y",
+   "audited": false
+  },
+  {
+   "id": "shear_keeps_centre",
+   "module": "Slant",
+   "kind": "theorem",
+   "doc": "The shear does not move the centre of the ink: heights measured from the centre sum to nothing, so the sideways moves cancel.",
+   "statement": "theorem shear_keeps_centre (s : Finset ι) (w x y : ι → ℝ) (t : ℝ) (hy : ∑ k in s, w k * y k = 0) : ∑ k in s, w k * (x k + t * y k) = ∑ k in s, w k * x k",
+   "audited": false
+  },
+  {
+   "id": "pooled_slant_equivariant",
+   "module": "Slant",
+   "kind": "theorem",
+   "doc": "**A page.** If every cell is sheared by `t`, the page's slant goes up by exactly `t`, whatever the cells are and however often each occurs.",
+   "statement": "theorem pooled_slant_equivariant (I : Finset κ) (n a h : κ → ℝ) (t : ℝ) (hh : ∑ i in I, n i * h i ≠ 0) : slant I n (fun i => a i + t * h i) h = slant I n a h + t",
+   "audited": false
+  },
+  {
+   "id": "deslanted_page_has_reference_slant",
+   "module": "Slant",
+   "kind": "theorem",
+   "doc": "**Taking the slant out.** Shearing the page back by its measured slant, less the reference, leaves it with the reference slant.",
+   "statement": "theorem deslanted_page_has_reference_slant (I : Finset κ) (n a h : κ → ℝ) (ref : ℝ) (hh : ∑ i in I, n i * h i ≠ 0) : slant I n (fun i => a i + (-(slant I n a h - ref)) * h i) h = ref",
+   "audited": false
+  },
+  {
+   "id": "slant_measured_exactly",
+   "module": "Slant",
+   "kind": "theorem",
+   "doc": "**The measurement is exact on the reader's own print.** If the page is print whose upright slant is the reference, sheared by `t`, the page's slant less the reference is `t`.",
+   "statement": "theorem slant_measured_exactly (I : Finset κ) (n a h : κ → ℝ) (ref t : ℝ) (hh : ∑ i in I, n i * h i ≠ 0) (hup : slant I n a h = ref) : slant I n (fun i => a i + t * h i) h - ref = t",
+   "audited": false
+  },
+  {
+   "id": "slant_measured_within",
+   "module": "Slant",
+   "kind": "theorem",
+   "doc": "**And nearly exact on another face.** If the face's upright slant is within `ε` of the reference, the measured slant is within `ε` of the true one.",
+   "statement": "theorem slant_measured_within (I : Finset κ) (n a h : κ → ℝ) (ref t ε : ℝ) (hh : ∑ i in I, n i * h i ≠ 0) (hup : |slant I n a h - ref| ≤ ε) : |(slant I n (fun i => a i + t * h i) h - ref) - t| ≤ ε",
+   "audited": false
+  },
+  {
+   "id": "canonical_form_invariant",
+   "module": "Slant",
+   "kind": "theorem",
+   "doc": "**Undoing what was measured gives a form that does not change.** Let changes `t` act on things `x` (doing `b` then `a` is doing `a + b`), and let a measurement move with the change: `est (act t x) = t + est x`. Then undoing the measured amount gives the same result for `x` and for every changed `x`. Nothing about slant is used: the same holds for any change that can be measured this way.",
+   "statement": "theorem canonical_form_invariant {G X : Type*} [AddGroup G] (act : G → X → X) (est : X → G) (hact : ∀ a b x, act a (act b x) = act (a + b) x) (hest : ∀ t x, est (act t x) = t + est x) (t : G) (x : X) : act (-(est (act t x))) (act t x) = act (-(est x)) x",
+   "audited": false
+  },
+  {
+   "id": "reading_after_undoing_invariant",
+   "module": "Slant",
+   "kind": "theorem",
+   "doc": "So anything computed after the undoing (the eye's description, the reading) is the same for a page and for every slanted copy of it.",
+   "statement": "theorem reading_after_undoing_invariant {G X D : Type*} [AddGroup G] (act : G → X → X) (est : X → G) (describe : X → D) (hact : ∀ a b x, act a (act b x) = act (a + b) x) (hest : ∀ t x, est (act t x) = t + est x) (t : G) (x : X) : describe (act (-(est (act t x))) (act t x)) = describe (act (-(est x)) x)",
+   "audited": false
+  },
+  {
+   "id": "undoing_twice",
+   "module": "Slant",
+   "kind": "theorem",
+   "doc": "The undone form is a fixed point of undoing, when the measurement of a thing with nothing to undo is zero for it: measuring again finds nothing.",
+   "statement": "theorem undoing_twice {G X : Type*} [AddGroup G] (act : G → X → X) (est : X → G) (hest : ∀ t x, est (act t x) = t + est x) (x : X) : est (act (-(est x)) x) = 0",
+   "audited": false
   }
  ],
  "edges": [
@@ -1981,9 +2109,37 @@
   {
    "source": "pooled_right_above_threshold",
    "target": "pooled_right_by_majority"
+  },
+  {
+   "source": "no_reading_beats_table",
+   "target": "table_is_best"
+  },
+  {
+   "source": "table_filled",
+   "target": "table_is_best"
+  },
+  {
+   "source": "table_is_a_reading",
+   "target": "table_is_best"
+  },
+  {
+   "source": "pooled_slant_equivariant",
+   "target": "deslanted_page_has_reference_slant"
+  },
+  {
+   "source": "pooled_slant_equivariant",
+   "target": "slant_measured_exactly"
+  },
+  {
+   "source": "pooled_slant_equivariant",
+   "target": "slant_measured_within"
+  },
+  {
+   "source": "canonical_form_invariant",
+   "target": "reading_after_undoing_invariant"
   }
  ],
- "audited": 149,
+ "audited": 165,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -2006,6 +2162,8 @@
   "Associative",
   "Invariance",
   "PageImage",
-  "Eye"
+  "Eye",
+  "Line",
+  "Slant"
  ]
 }

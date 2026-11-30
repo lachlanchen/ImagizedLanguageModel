@@ -57,14 +57,49 @@ class Eye:
         lo, hi = torch.gather(c, 1, k), torch.gather(c, 1, k + 1)
         return k + (u - lo) / (hi - lo).clamp_min(1e-12)
 
-    def frame(self, x):
-        """x: (N, H, W) ink in [0, 1]. The cell resampled in cumulative-ink coordinates."""
+    @staticmethod
+    def _upright_marginal(x, slant, pad):
+        """The ink of x (N, H, W) summed along columns after every point at height
+        dy above the centre of the ink is moved sideways by -slant * dy: (N, W + 2 * pad).
+        With slant 0 this is the plain column sum, padded."""
+        n, h, w = x.shape
+        ink = x.sum((1, 2)).clamp_min(1e-12)
+        rows = torch.arange(h, dtype=torch.float32) + 0.5
+        my = (x * rows[None, :, None]).sum((1, 2)) / ink
+        b = torch.arange(w, dtype=torch.float32)[None, None, :] - slant * (rows[None, :, None] - my[:, None, None]) + pad
+        k0 = b.floor()
+        f = b - k0
+        k0 = k0.long()
+        out = torch.zeros(n, w + 2 * pad)
+        out.scatter_add_(1, k0.clamp(0, w + 2 * pad - 1).reshape(n, -1), (x * (1 - f)).reshape(n, -1))
+        out.scatter_add_(1, (k0 + 1).clamp(0, w + 2 * pad - 1).reshape(n, -1), (x * f).reshape(n, -1))
+        return out, my
+
+    def frame(self, x, slant=0.0):
+        """x: (N, H, W) ink in [0, 1]. The cell resampled in cumulative-ink coordinates.
+        A slant (experiment E49) is one more term of the same sampling grid: the frame
+        is laid on the ink as it would stand upright, and the image is sampled once."""
         if self.alpha is None:
             return x
         n, h, w = x.shape
-        sx = self._inverse_cdf(x.sum(1), self.alpha) * 2 / w - 1
-        sy = self._inverse_cdf(x.sum(2), self.alpha) * 2 / h - 1
-        grid = torch.stack([sx[:, None, :].expand(n, h, w), sy[:, :, None].expand(n, h, w)], -1)
+        sy = self._inverse_cdf(x.sum(2), self.alpha)
+        if not slant:
+            sx = self._inverse_cdf(x.sum(1), self.alpha)[:, None, :].expand(n, h, w)
+        else:
+            pad = w // 2
+            m, my = self._upright_marginal(x, slant, pad)
+            total = m.sum(1, keepdim=True)
+            d = m.clone()
+            d[:, pad : pad + w] += self.alpha * total / w
+            d = torch.where(total > 0, d, torch.ones_like(d))
+            c = torch.cat([torch.zeros(n, 1), torch.cumsum(d, 1)], 1)
+            c = (c / c[:, -1:]).contiguous()
+            u = ((torch.arange(w, dtype=torch.float32) + 0.5) / w).expand(n, w).contiguous()
+            k = torch.searchsorted(c, u, right=True).clamp(1, w + 2 * pad) - 1
+            lo, hi = torch.gather(c, 1, k), torch.gather(c, 1, k + 1)
+            upright = k + (u - lo) / (hi - lo).clamp_min(1e-12) - pad
+            sx = upright[:, None, :] + slant * (sy[:, :, None] - my[:, None, None])
+        grid = torch.stack([sx * 2 / w - 1, (sy * 2 / h - 1)[:, :, None].expand(n, h, w)], -1)
         return F.grid_sample(x[:, None], grid, mode="bilinear", padding_mode="zeros", align_corners=False)[:, 0]
 
     def planes(self, x):
@@ -90,12 +125,14 @@ class Eye:
         p = F.conv2d(F.conv2d(p, self.gauss[..., None, :], padding=(0, r)), self.gauss[..., :, None], padding=(r, 0))
         return F.avg_pool2d(p, h // self.grid).reshape(n, -1)
 
-    @staticmethod
-    def pose(x):
+    def pose(self, x, slant=0.0):
         """Where the ink sits and how large it is: the positions (fractions of the
-        cell) at which 5%, 50% and 95% of the ink has been passed, along x then y."""
+        cell) at which 5%, 50% and 95% of the ink has been passed, along x then y.
+        With a slant, along x the ink is taken as it would stand upright."""
         out = []
-        for marginal in (x.sum(1), x.sum(2)):
+        w0 = x.shape[2]
+        pad = w0 // 2 if slant else 0
+        for marginal in ((self._upright_marginal(x, slant, pad)[0] if slant else x.sum(1)), x.sum(2)):
             n, w = marginal.shape
             total = marginal.sum(1, keepdim=True)
             d = torch.where(total > 0, marginal, torch.ones_like(marginal))
@@ -104,7 +141,8 @@ class Eye:
             u = torch.tensor([0.05, 0.5, 0.95]).expand(n, 3).contiguous()
             k = torch.searchsorted(c, u, right=True).clamp(1, w) - 1
             lo, hi = torch.gather(c, 1, k), torch.gather(c, 1, k + 1)
-            out.append((k + (u - lo) / (hi - lo).clamp_min(1e-12)) / w)
+            q = k + (u - lo) / (hi - lo).clamp_min(1e-12)
+            out.append((q - (w - w0) / 2) / w0 if w != x.shape[1] or slant else q / w)
         return torch.cat(out, 1)
 
     def thin(self, x, threshold=0.25, rounds=24):
@@ -131,15 +169,16 @@ class Eye:
         return (y[:, 0] / y.amax((1, 2, 3), keepdim=True)[:, 0].clamp_min(1e-6)).clamp(0, 1)
 
     @torch.no_grad()
-    def look(self, cells, chunk=4096):
+    def look(self, cells, slant=0.0, chunk=4096):
         """cells: (N, 32, 32) ink, 0..255. Returns the shape description (unit
-        vectors) with the six pose numbers appended."""
+        vectors) with the six pose numbers appended. slant: the page's slant
+        (`page_slant`), taken out inside the frame."""
         out = []
         for a in range(0, len(cells), chunk):
             x = torch.from_numpy(np.ascontiguousarray(cells[a : a + chunk])).float() / 255
             if self.thin_strokes:
                 x = self.thin(x)
-            out.append(torch.cat([F.normalize(self.pool(self.planes(self.frame(x))), dim=-1), self.pose(x)], 1))
+            out.append(torch.cat([F.normalize(self.pool(self.planes(self.frame(x, slant))), dim=-1), self.pose(x, slant)], 1))
         return torch.cat(out) if out else torch.zeros(0, self.directions * self.grid ** 2 + 6)
 
     def match(self, seen, known):
@@ -181,3 +220,57 @@ def nearest(queries, prototypes, labels=None, k=16, chunk=1024, match=None):
         top = np.take_along_axis(part, o, 1)
         cand[a : a + chunk], sim[a : a + chunk] = (top if ids is None else ids[top]), np.take_along_axis(ps, o, 1)
     return cand, sim
+
+
+def slant_moments(cells, chunk=8192):
+    """Per cell, the ink-weighted sums about the cell's own centre of ink of
+    (x - mx)(y - my) and of (y - my)^2. cells: (N, H, W) ink, 0..255."""
+    sxy, syy = np.zeros(len(cells)), np.zeros(len(cells))
+    for a in range(0, len(cells), chunk):
+        x = torch.from_numpy(np.ascontiguousarray(cells[a : a + chunk])).double() / 255
+        n, h, w = x.shape
+        ys, xs = torch.arange(h, dtype=torch.float64)[None, :, None], torch.arange(w, dtype=torch.float64)[None, None, :]
+        ink = x.sum((1, 2)).clamp_min(1e-12)
+        my, mx = (x * ys).sum((1, 2)) / ink, (x * xs).sum((1, 2)) / ink
+        dy = ys - my[:, None, None]
+        sxy[a : a + chunk] = (x * (xs - mx[:, None, None]) * dy).sum((1, 2)).numpy()
+        syy[a : a + chunk] = (x * dy * dy).sum((1, 2)).numpy()
+    return sxy, syy
+
+
+def slant(moments, weights=None):
+    """The slant of a set of cells: the slope giving a point's x from its y, pooled
+    over all their ink. Shearing every cell by t changes it by exactly t
+    (`pooled_slant_equivariant` in the Lean files)."""
+    sxy, syy = moments
+    w = np.ones(len(sxy)) if weights is None else np.asarray(weights, np.float64)
+    return float((w * sxy).sum() / max((w * syy).sum(), 1e-12))
+
+
+@torch.no_grad()
+def deslant(cells, t, chunk=4096):
+    """Every cell sheared back by t about its centre of ink (a point at height dy
+    above the centre moves sideways by -t * dy), then centred sideways on its ink.
+    cells: (N, H, W) uint8; returns the same shape and type."""
+    if abs(t) < 1e-9:
+        return cells
+    out = np.zeros_like(cells)
+    for a in range(0, len(cells), chunk):
+        x = torch.from_numpy(np.ascontiguousarray(cells[a : a + chunk])).float() / 255
+        n, h, w = x.shape
+        ys = torch.arange(h, dtype=torch.float32)
+        ink = x.sum((1, 2)).clamp_min(1e-12)
+        my = (x * ys[None, :, None]).sum((1, 2)) / ink
+        wide = F.pad(x, (w // 2, w // 2))
+        W = wide.shape[-1]
+        src = torch.arange(W, dtype=torch.float32)[None, None, :] + t * (ys[None, :, None] - my[:, None, None])
+        grid = torch.stack([(src + 0.5) * 2 / W - 1, ((ys + 0.5) * 2 / h - 1)[None, :, None].expand(n, h, W)], -1)
+        y = F.grid_sample(wide[:, None], grid, mode="bilinear", padding_mode="zeros", align_corners=False)[:, 0]
+        col = y.amax(1) > 0.02 * y.amax((1, 2), keepdim=False)[:, None].clamp_min(1e-6)
+        idx = torch.arange(W)[None].expand(n, W)
+        lo = torch.where(col, idx, torch.full_like(idx, W)).amin(1)
+        hi = torch.where(col, idx, torch.full_like(idx, -1)).amax(1)
+        start = (((lo + hi + 1) / 2).round().long() - w // 2).clamp(0, W - w)
+        take = start[:, None] + torch.arange(w)[None]
+        out[a : a + chunk] = (torch.gather(y, 2, take[:, None, :].expand(n, h, w)) * 255).round().clamp(0, 255).numpy().astype(cells.dtype)
+    return out
