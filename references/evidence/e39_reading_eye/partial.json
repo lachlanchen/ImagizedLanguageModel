@@ -241,6 +241,81 @@
    "bar_bits": null,
    "within_bar": null,
    "seconds": 102
+  },
+  "handwriting": {
+   "kind": "handwriting",
+   "test_images": 39608,
+   "characters": 4787,
+   "share_of_test_tokens_in_form": 0.6538429260253906,
+   "readers": {
+    "raw_pixels": {
+     "images_recognised": 0.008382145021207836,
+     "tokens_recognised": 0.020279928355143785,
+     "page_tokens_recognised": 0.3594169616699219,
+     "bits": 9.247994885490153,
+     "minus_canonical": {
+      "mean": 3.38792649411314,
+      "lo": 3.057171419049839,
+      "hi": 3.644312171252308,
+      "n": 262144
+     }
+    },
+    "eye": {
+     "images_recognised": 0.15049989901030095,
+     "right_sign_among_candidates": 0.4202181377499495,
+     "tokens_recognised": 0.1589488976143663,
+     "page_tokens_recognised": 0.4500846862792969,
+     "bits": 8.66292839949342,
+     "minus_canonical": {
+      "mean": 2.802860008116407,
+      "lo": 2.514608335759075,
+      "hi": 3.031646302833336,
+      "n": 262144
+     }
+    },
+    "eye_with_context": {
+     "beta": 4.0,
+     "development_tokens_recognised": 0.29265113247515073,
+     "tokens_recognised": 0.37412850566799494,
+     "page_tokens_recognised": 0.5907783508300781,
+     "bits": 8.325504817286348,
+     "minus_canonical": {
+      "mean": 2.4654364259093344,
+      "lo": 2.245214522204169,
+      "hi": 2.63661896742307,
+      "n": 262144
+     }
+    },
+    "eye_examples": {
+     "images_recognised": 0.8034740456473439,
+     "right_sign_among_candidates": 0.9666229044637447,
+     "tokens_recognised": 0.8060221352267489,
+     "page_tokens_recognised": 0.8731689453125,
+     "bits": 6.708191996582411,
+     "minus_canonical": {
+      "mean": 0.8481236052053983,
+      "lo": 0.7552517882901624,
+      "hi": 0.9164246601846998,
+      "n": 262144
+     }
+    },
+    "eye_examples_with_context": {
+     "beta": 4.0,
+     "development_tokens_recognised": 0.7707348867524849,
+     "tokens_recognised": 0.8612026767638462,
+     "page_tokens_recognised": 0.9092483520507812,
+     "bits": 6.518354065098881,
+     "minus_canonical": {
+      "mean": 0.6582856737218685,
+      "lo": 0.5846063424684544,
+      "hi": 0.7340915377138955,
+      "n": 262144
+     }
+    }
+   },
+   "bar_bits": 0.5,
+   "within_bar": false,
+   "seconds": 547
   }
  }
 }
