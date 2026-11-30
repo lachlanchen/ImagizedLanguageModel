@@ -62,3 +62,18 @@ E14 gave every target at most the 63 preceding symbols of its window, to match t
   * If the bits keep falling with $L$, a growing page memory pays, as the power-law decay of mutual information in text predicts.
   * A transformer given the same information would need a window $L/64$ times longer.
 * The $L=64$ row here differs from E14's main result. Here every target has a full 64-symbol history, while E14's window gives 0 to 63.
+
+## Addendum E14c: the count memory's learning curve (registered 30 November 2026, before any code for it)
+
+E14 and E11b ask how much compute a transformer needs to reach the count system's quality. The reverse question is how little the count memory needs to reach the transformer's quality.
+
+* **Count memories:** modified Kneser–Ney of order 4 (as E11) built from the first 2¹⁸, 2¹⁹, 2²⁰, 2²¹, 2²² and 2²³ characters of the Chinese training stream. The floor ε is chosen on the development stream for each size. Each build's process CPU-seconds are recorded.
+* **Evaluation:** the same 262,144 test targets and the same within-window context as E11.
+* **Transformer points:** the E4 table transformer's own checkpoints after the same numbers of training characters (one pass, 2¹⁸ to 2²³), and the ten passes of E11b. E4 recorded wall-clock time only, so its checkpoints are placed on the CPU-second axis at E11b's measured training CPU-seconds per update for the same model and batch.
+* **Endpoints:**
+  * *Data multiplier at the transformer's one-pass quality:* the smallest count memory whose test bits are at or below the transformer's after 2²³ characters. The multiplier is 2²³ divided by that memory's training size. If even the 2¹⁸ memory is better, report "> 32×" and nothing larger.
+  * *Compute multiplier at the same quality:* the transformer's CPU-seconds for one pass, divided by that memory's build CPU-seconds, with the same lower-bound rule.
+  * The full frontier: test bits against CPU-seconds for both families.
+* The cuneiform analogue uses the E13 streams (2¹⁷ to 2²² symbols) against the E13 table transformer's checkpoints.
+
+These multipliers hold at the *transformer's* quality level. Together with the E14 multipliers at the count system's level they bracket how the ratio depends on quality.
