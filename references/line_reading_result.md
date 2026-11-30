@@ -85,4 +85,4 @@ end    mos was picked to start against Valencia at Old Trafford . Pablo
 
 ## What follows
 
-[E54](line_size_protocol.md): before anything else the page is brought to the reader's own size (its typical letter height made that of the reader's print), so that every measure of the line reader is in the reader's units. Tested on faces never seen.
+Development after this test, on these same faces (now seen): bringing the page to the reader's own letter height did not help, because the height measured from runs of joined letters misleads. Two things did: offering the reader more places to cut and leaving the choice to shape and sense (which can only raise the best total, `Line.table_mono`), and finding word gaps with a mixture of two distributions, which allows many letter gaps and few word gaps. They are tested on faces never seen in [E54](line_cuts_protocol.md).
