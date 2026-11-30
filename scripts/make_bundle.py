@@ -11,16 +11,21 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/ILM_bundle.zip"
 TOP = "ILM_bundle_2026-11-30"
 STORED = {".gz", ".parquet", ".png", ".pdf", ".npz", ".safetensors", ".zip"}
-SCRIPTS = ["e1*.py", "e2*.py", "etym/*.py", "train_zh_*.py", "train_cross_era.py", "train_cuneiform.py", "train_ptlm.py", "train_token_lm.py",
+SCRIPTS = ["e1*.py", "e2*.py", "e3*.py", "e4*.py", "etym/*.py", "prepare_hand.py", "measure_reader.py", "relaunch_tests.sh", "train_zh_*.py", "train_cross_era.py", "train_cuneiform.py", "train_ptlm.py", "train_token_lm.py",
            "evaluate_ptlm.py", "prepare_zh_glyph.py", "prepare_evobc.py", "prepare_cuneiform.py", "prepare_ptlm*.py", "summarize_e4.py",
            "summarize_e6.py", "summarize_ptlm_efficiency.py", "summarize_frontier.py", "gate_auc.py", "prune_ptlm_memory.py", "build_mkn_memory.py",
            "analyze_morphology_e5.py", "extract_dynamics_v3.py", "lean_graph.py", "build_theory_visual.py", "build_eras_block.py",
            "write_e19_result.py", "make_bundle.py", "run_queue.sh"]
 DOCS = ["ptlm_*", "ilm_*theory*", "ilm_etymology_protocol*", "ilm_first_principles_*", "ilm_multiform_protocol*", "ilm_u_protocol*", "zh_*",
         "cuneiform_protocol*", "counts_cache_induction_*", "cross_era_*", "word_discovery_protocol*", "contextual_reading_*", "sound_in_shape_*",
-        "chronology_from_shape_*", "learning_curve_law_*", "shape_classes_*", "type_consistent_reading_*", "word_origin_ilm_dataset_plan*"]
+        "chronology_from_shape_*", "learning_curve_law_*", "shape_classes_*", "type_consistent_reading_*", "word_origin_ilm_dataset_plan*",
+        "meaning_*", "soft_*", "corpus_induction_*", "suffix_memory_*", "emotion_image_*", "font_*", "one_layer_*", "page_image_*", "combined_experts_*",
+        "reading_eye_*", "eye_*"]
 EVIDENCE = ["e4_zh", "e11b_zh", "e11_zh", "e12_zh", "e13_cuneiform", "e14", "e15_zh", "e17_cross_era", "e18_word_discovery", "e19_contextual_reading",
-            "e20_sound_in_shape", "e21_chronology", "e22_learning_curve_law", "e23_shape_classes", "e24_type_consistent_reading", "dynamics",
+            "e20_sound_in_shape", "e21_chronology", "e22_learning_curve_law", "e23_shape_classes", "e24_type_consistent_reading", "e25_meaning_in_shape",
+            "e26_meaning_classes", "e27_soft_decipherment", "e28_soft_context", "e29_corpus_induction", "e30_font_independent_layer", "e31_suffix_memory",
+            "e32_emotion_image", "e33_one_layer", "e34_page_image", "e35_font_coverage", "e36_suffix_memory_2p27", "e37_combined_experts",
+            "e38_meaning_composition", "e39_reading_eye", "e40_eye_pose", "e41_eye_adaptation", "dynamics",
             "ptlm_efficiency", "ptlm_v1", "ptlm_v2", "ptlm_v3", "ptlm_v3p", "ptlm_v4", "frontier.json", "ilm_theory_axioms.txt"]
 
 
@@ -40,9 +45,10 @@ def main():
 
     add(ROOT / "publication/ilm-theory/BUNDLE.md", "README.md")
     tex_junk = {".aux", ".log", ".out", ".toc", ".bbl", ".blg", ".fls", ".fdb_latexmk"}
+    tree(ROOT / "publication/ilm-theory/plain", "0_plain_language_paper", lambda p: p.suffix not in tex_junk)
     tree(ROOT / "publication/ilm-theory/nature", "1_article_nature", lambda p: p.suffix not in tex_junk)
     tree(ROOT / "publication/ilm-theory", "2_theory_paper",
-         lambda p: p.suffix not in tex_junk and not {"nature", "visual"} & set(p.relative_to(ROOT / "publication/ilm-theory").parts) and p.name != "BUNDLE.md")
+         lambda p: p.suffix not in tex_junk and not {"nature", "visual", "plain"} & set(p.relative_to(ROOT / "publication/ilm-theory").parts) and p.name != "BUNDLE.md")
     tree(ROOT / "publication/ilm-theory/visual", "3_interactive_page")
     tree(ROOT / "formal/ilm_theory", "4_proofs_lean")
     add(ROOT / "references/evidence/ilm_theory_axioms.txt", "4_proofs_lean/ilm_theory_axioms.txt")
@@ -59,10 +65,12 @@ def main():
     for pat in SCRIPTS:
         for p in sorted((ROOT / "scripts").glob(pat)):
             add(p, f"6_code/scripts/{p.relative_to(ROOT / 'scripts').as_posix()}")
-    for name in ("test_reader.py", "test_ptlm.py", "test_e14.py"):
+    for name in ("test_reader.py", "test_suffix_memory.py", "test_ptlm.py", "test_e14.py"):
         add(ROOT / "tests" / name, f"6_code/tests/{name}")
     tree(ROOT / "models/reader_zh", "7_model/reader_zh")
     tree(ROOT / "models/e17_cross_era", "7_model/e17_cross_era")
+    tree(ROOT / "models/e30_font_layer", "7_model/e30_font_layer")
+    tree(ROOT / "models/e33_one_layer", "7_model/e33_one_layer")
     tree(ROOT / "datasets/ilm_etym", "8_dataset_ilm_etym")
     tree(ROOT / "data/etym/private", "8_dataset_ilm_etym/private")
     OUT.parent.mkdir(exist_ok=True)
