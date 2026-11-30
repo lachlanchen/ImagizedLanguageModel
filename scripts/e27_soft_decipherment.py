@@ -30,7 +30,7 @@ DATA, Z = ROOT / "data/evobc", ROOT / "data/zh_glyph"
 E19 = ROOT / "references/evidence/e19_contextual_reading"
 EVID = ROOT / "references/evidence/e27_soft_decipherment"
 CACHE = ROOT / "data/e27"
-TAU, K_SHAPE, K, ITERS, CHUNK, KAPPA = 0.07, 32, 128, 8, 64, 1.0
+TAU, K_SHAPE, K, ITERS, CHUNK, KAPPA = 0.07, 32, 128, 8, 32, 1.0
 
 
 def main():
@@ -84,7 +84,11 @@ def main():
         row_of[tgt] = np.arange(len(cs))
         beta = e19["pages"][ERAS[e]]["beta"]
         # candidates of each sign: nearest by shape, then the most frequent characters
-        top = np.argsort(-C, axis=1)[:, :K_SHAPE]
+        top = np.zeros((len(cs), K_SHAPE), np.int64)  # in blocks of rows: a full argsort of C does not fit beside the other jobs
+        for a in range(0, len(cs), 256):
+            blk = C[a : a + 256]
+            part = np.argpartition(-blk, K_SHAPE, axis=1)[:, :K_SHAPE]
+            top[a : a + 256] = np.take_along_axis(part, np.argsort(-np.take_along_axis(blk, part, 1), axis=1), 1)
         cand = np.zeros((len(cs), K), np.int64)
         for g in range(len(cs)):
             have = set(top[g].tolist())
@@ -126,7 +130,9 @@ def main():
                 em = np.zeros((n, 64, K))
                 em[cv] = emis[sg[cv]]
                 em[~cv, 0] = 1.0
-                T = B[st[:, :-1, :, None], st[:, 1:, None, :]].astype(np.float64)  # (n, 63, K, K)
+                T = np.empty((n, 63, K, K), np.float32)
+                for t in range(63):  # one step at a time keeps the index arrays small
+                    T[:, t] = B[st[:, t, :, None], st[:, t + 1, None, :]]
                 alpha = np.zeros((n, 64, K))
                 x = em[:, 0] * uni[st[:, 0]]
                 alpha[:, 0] = x / np.maximum(x.sum(1, keepdims=True), 1e-300)
