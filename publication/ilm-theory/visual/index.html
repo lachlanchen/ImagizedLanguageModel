@@ -742,6 +742,29 @@ nav.toc a:hover { color: var(--ink); }
       const z = D.e14.zh;
       plate.appendChild(el("p", { class: "caption" }, `Test bits per symbol on 262,144 held symbols per script. Three exact distributions are mixed with seven weights fitted by EM on held text: a Kneser–Ney memory, a cache of the window's earlier symbols, and what followed the longest earlier match of the last one to three symbols. There is no neural network and no gradient step. In Chinese the system reaches ${z.bits.full.all.toFixed(2)} bits per character, below every transformer mixture measured here (5.99). Where the last three characters occurred earlier in the window (${(z.match_length_share["3"] * 100).toFixed(1)}% of positions), the loss falls from ${z.bits_by_match_length["3"].kn_alone.toFixed(2)} to ${z.bits_by_match_length["3"].full.toFixed(2)} bits. Counts merge exactly across corpora and do not depend on order (<span class="lean">count_merge</span>, <span class="lean">count_order_free</span>); a mixture loses at most log(1/w) to its best component (<span class="lean">mixture_regret</span>).`));
     }
+    // E18
+    if (D.e18) {
+      const R = D.e18.rules;
+      const plate = el("div", { class: "plate plate-grid" }); body.appendChild(plate);
+      const f = el("div", { class: "figure" }); plate.appendChild(f);
+      const rows = [["threshold on branching entropy", R.threshold.f1, "var(--forward)"], ["peak rule, no parameter", R.peak_k4.f1, "var(--forward)"],
+        ["a boundary at every gap", R.every_gap.f1, "var(--muted)"], ["random at the true rate", R.random_at_gold_rate.f1, "var(--rule)"]];
+      const W = 520, m = { l: 200, r: 60, t: 14, b: 30 }, H = m.t + rows.length * 34 + m.b;
+      const svg = d3.select(f).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Word-boundary F1 from counts");
+      const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
+      rows.forEach(([k, v, c], i) => {
+        const y = m.t + i * 34;
+        svg.append("text").attr("x", m.l - 8).attr("y", y + 16).attr("text-anchor", "end").style("font-size", "12px").text(k);
+        svg.append("rect").attr("x", m.l).attr("y", y + 4).attr("height", 16).attr("width", Math.max(1, x(v) - m.l)).style("fill", c);
+        svg.append("text").attr("x", x(v) + 5).attr("y", y + 16).style("font-size", "11px").style("fill", "var(--muted)").text(v.toFixed(2));
+      });
+      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${m.t + rows.length * 34})`).call(d3.axisBottom(x).ticks(5).tickSizeOuter(0));
+      svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 2).attr("text-anchor", "middle").style("font-size", "11px").style("fill", "var(--muted)").text("word-boundary F1");
+      const r = el("div", { style: "display:grid; gap:10px; min-width:0" }); plate.appendChild(r);
+      r.appendChild(el("h3", {}, "E18 · Words from transitional statistics"));
+      r.appendChild(el("p", { class: "caption", style: "color:var(--ink)" }, "English novels with every space and punctuation mark removed. Boundaries are placed where the variety of possible next and previous letters peaks, computed from letter n-gram counts alone, as Harris proposed in 1955 and as infants do with speech. There is no lexicon, label or gradient step. The test stream covers two held books."));
+      r.appendChild(el("div", { class: "ctx" }, `<b>found:</b> ${D.e18.example.discovered}<br><b>true:</b>&nbsp; ${D.e18.example.gold}`));
+    }
     // E5
     if (D.e5) {
       const plate = el("div", { class: "plate" }); body.appendChild(plate);
