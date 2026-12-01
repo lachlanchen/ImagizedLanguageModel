@@ -785,6 +785,15 @@ def main():
         num("PixHeld", sum(bool(v) for v in e59["predictions"].values()), "{:d}")
         num("PixPredictions", len(e59["predictions"]), "{:d}")
         num("PixDecision", "yes" if e59["decisions"]["learned_from_page_images_alone"] else "no")
+    aj = HERE / "figures/alphabet.json"
+    if aj.exists():
+        J = json.loads(aj.read_text())
+        num("AlphaFace", J["face"])
+        num("AlphaForms", J["forms"], "{:,d}")
+        num("AlphaShown", J["shown"], "{:d}")
+        num("AlphaShownShare", 100 * J["shown_share_of_pieces"], "{:.0f}")
+        num("AlphaShownCut", J["shown_cut"], "{:d}")
+        num("AlphaWords", J["distinct_words"], "{:,d}")
     e56 = load("e56_camera_page/result.json")
     if e56:
         S = e56["summary"]
