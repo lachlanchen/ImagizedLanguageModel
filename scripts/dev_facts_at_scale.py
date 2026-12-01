@@ -9,6 +9,7 @@ with tables a quarter the size, and its loss is taken on the last half of what i
     meaningK  views of the class of the passage's meaning (its content signs' vectors of company superposed, cut by K hyperplanes)
     fieldR    a field of the signs' company vectors decaying at four time scales, read at each question by a unit learning at R/1000
               (tfieldR: vectors by the passages a sign stands in; bfieldR: both)
+    gateD     with a field: a second readout of it for each kind of last sign (branch at depth D)
     bldD      with bag: each passage sign's evidence kept apart by the kind of the last sign (its branch at depth D)
     opening   views of how the passage began (its first and second sign), alone and with the last signs
     bag       the last 32 (bag16: 16) different content tokens of the passage superposed (`bag=`); with wide, whatever passage they stood in
@@ -70,7 +71,7 @@ def main():
     S = e64.CHINESE
     v = dict(S["views"])
     extra = {}
-    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12", "bld4", "bld6") or "field" in x for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12", "bld4", "bld6") or "field" in x or x.startswith("gate") for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:
@@ -86,6 +87,8 @@ def main():
             kind, rate = x[: x.index("field") + 5], int(x[x.index("field") + 5:]) / 1000
             vec = mixer.neighbour_vectors(first, info["signs"]) if kind == "field" else topic_vectors(first, info["signs"], info["line_end_token"]) if kind == "tfield" else np.concatenate([mixer.neighbour_vectors(first, info["signs"]), topic_vectors(first, info["signs"], info["line_end_token"])], axis=1)
             extra.update(field_vectors=vec, field_scales=(0.5, 0.9, 0.98, 0.995), field_rate=rate)
+        if x.startswith("gate"):  # with a field: a second readout per kind of last sign (its branch at this depth)
+            extra["field_gate_depth"] = int(x[4:])
         if x.startswith("bld"):  # each passage sign's evidence kept by the kind of the last sign
             extra["bag_last_depth"] = int(x[3:])
     if "wide" in parts:  # the content tokens counted whatever passage they stood in
