@@ -66,3 +66,8 @@ At the count model's quality the saving is already measured in the hundreds to t
 * The similar-match memory adds less than 0.05 bits per character to the count system when the network alone is near the count system's quality.
 * The network needs as much training to give a useful space as to predict well by itself.
 * At equal computation the join is not better than MiniMind's architecture alone.
+
+## Test 1, first run (development; `scripts/dev_similar_memory.py`)
+
+With the small Chinese transformer trained here (7 passes) as the space, one million training positions as keys, 64 neighbours, on the first 16,384 test positions: count model 4.864 bits per character, network 6.870, the memory of similar contexts alone 12.81; counts joined with the network 4.866, counts joined with the similar memory 4.846, network joined with the similar memory 6.752, all three 4.863. The similar memory helps the network (0.118) and adds 0.018 to the counts. The network is 2 bits behind the counts, so the condition under which the decision could be judged was not met: a space taken from a network this weak says little. A network that is good cannot be trained on this machine; MiniMind's released weights can be run on it. The test is therefore repeated with MiniMind as the network and text from outside its training as the new material.
+

@@ -12,23 +12,23 @@ from ilm.reader import Reader
 torch.set_num_threads(2); t0=time.time(); log=lambda *m: print(*m,round(time.time()-t0),'s',flush=True)
 NK,NT=int(sys.argv[1]),int(sys.argv[2]); KNN=int(sys.argv[3]) if len(sys.argv)>3 else 64
 meta,d=load(); model,row=build('T',meta,d)
-ck=torch.load(ROOT/'data/zh_glyph/T_long_ckpt.pt',map_location='cpu',weights_only=False); model.load_state_dict(ck['model']); model.eval(); log('network loaded; passes finished',ck.get('pass'))
+ck=torch.load(ROOT/'data/zh_glyph/T_long_ckpt.pt',map_location='cpu',weights_only=False); model.load_state_dict(ck['model']); model.eval(); STATE=[None]; model.norm.register_forward_hook(lambda m,i,o: STATE.__setitem__(0,o.detach())); log('network loaded; passes finished',ck.get('pass'))  # the state before the output layer is the key
 def states(stream,n_pos,with_probs=False):
     """the network's state before each target of the first n_pos targets (windows of CTX, as it was trained), and the targets"""
     s=torch.from_numpy(stream.astype(np.int64)); nw=n_pos//CTX; H,Y,P=[],[],[]
     with torch.no_grad():
         for a in range(0,nw,BATCH):
-            w=torch.stack([s[k*CTX:k*CTX+CTX+1] for k in range(a,min(nw,a+BATCH))]); h=model(row[w[:,:-1]]); h=h.reshape(-1,h.shape[-1]); y=w[:,1:].reshape(-1)
+            w=torch.stack([s[k*CTX:k*CTX+CTX+1] for k in range(a,min(nw,a+BATCH))]); logits=model(row[w[:,:-1]]); h=STATE[0].reshape(-1,STATE[0].shape[-1]); y=w[:,1:].reshape(-1)
             H.append(h.half()); Y.append(y)
-            if with_probs: P.append(model.lex.logq_omega(h).gather(1,y[:,None]).squeeze(1).exp().double())
+            if with_probs: P.append(model.lex.logq_omega(logits.reshape(-1,logits.shape[-1])).gather(1,y[:,None]).squeeze(1).exp().double())
     return torch.cat(H),torch.cat(Y),(torch.cat(P).numpy() if with_probs else None)
 keys,vals,_=states(d['train'],NK); log('memory written: keys',tuple(keys.shape))
 dev=np.load(ROOT/'data/zh_glyph/dev.npy'); n_omega=len(meta['omega'])
 def neighbours(q):
     """for each query state: distances to its KNN nearest keys and what followed them"""
     D,V=[],[]; K=keys.float(); k2=(K*K).sum(1)
-    for a in range(0,len(q),512):
-        x=q[a:a+512].float(); dist=(x*x).sum(1,keepdim=True)-2*x@K.T+k2; dd,ii=dist.topk(KNN,dim=1,largest=False); D.append(dd.clamp_min(0)); V.append(vals[ii])
+    for a in range(0,len(q),96):
+        x=q[a:a+96].float(); dist=x@K.T; dist.mul_(-2).add_(k2).add_((x*x).sum(1,keepdim=True)); dd,ii=dist.topk(KNN,dim=1,largest=False); D.append(dd.clamp_min(0)); V.append(vals[ii]); del dist
     return torch.cat(D),torch.cat(V)
 def p_true(D,V,y,T):
     w=torch.softmax(-D/T,1); return (w*(V==y[:,None])).sum(1).double().numpy()
