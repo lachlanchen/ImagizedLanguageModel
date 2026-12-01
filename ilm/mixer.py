@@ -14,6 +14,12 @@ propagated backward: one pass, each unit with its own convex problem.
     bits = m.read(ids)                # bits for every position, learning as it goes
     more = m.write(ids, 200)          # the signs it would write next
     m.save(folder); m = Mixer.load(folder)
+
+From the command line, with characters as signs:
+
+    python3 -m ilm.mixer learn TEXT --out DIR [--script chinese|english] [--bits 22]
+    python3 -m ilm.mixer score DIR TEXT [--frozen]
+    python3 -m ilm.mixer write DIR "how it begins" [-n 200] [--temperature 0.8]
 """
 
 import heapq
@@ -602,3 +608,72 @@ def letters_of(vocab):
         if len(c) == 1 and (c.isalpha() or c == "'"):
             out[i] = seen.setdefault(c.lower(), len(seen) + 1)
     return out
+
+
+CHINESE = dict(views=dict(orders=(1, 2, 3, 4, 5), skips=[(2,), (3,), (2, 3), (1, 3)], recent=8, recent_with_last=8, page=[(0, ()), (0, (1,)), (0, (1, 2))], stretch=[(0, ()), (0, (1,)), (0, (1, 2))]),
+               model=dict(high=2, match_min=4, stretch_len=4096))
+ENGLISH = dict(views=dict(orders=tuple(range(1, 9)), skips=[(2,), (3,), (2, 3), (1, 3), (1, 2, 4)], words=(1, 2, 3), page=[(0, ()), (0, (1,)), (1, ())], stretch=[(0, ()), (0, (1,)), (1, ())]),
+               model=dict(high=0, match_min=8, stretch_len=4096))
+
+
+def learn(text, script="chinese", bits=22, log=print):
+    """A model that has read `text` once, with characters as signs. Returns (model, vocabulary, the signs it read, their bits)."""
+    import time
+
+    vocab = ["<new>"] + sorted(set(text))
+    index = {c: i for i, c in enumerate(vocab)}
+    ids = np.array([index[c] for c in text], np.int64)
+    counts = np.bincount(ids, minlength=len(vocab))
+    S = CHINESE if script == "chinese" else ENGLISH
+    t0 = time.process_time()
+    tree = tree_by_likeness(counts, neighbour_vectors(ids, len(vocab)))
+    m = Mixer(tree, views(**S["views"]), letter=letters_of(vocab) if script == "english" else None, content=content_signs(counts) if script == "chinese" else None,
+              page_sign=index.get("\n", -1), bits=bits, **S["model"])
+    got = m.read(ids)
+    log(f"read {len(ids):,} characters once: {got.sum() / len(ids):.3f} bits per character while learning, the last tenth {got[-len(ids) // 10:].mean():.3f}; {time.process_time() - t0:.0f} CPU-seconds")
+    return m, vocab, ids, got
+
+
+def main():
+    import argparse
+
+    ap = argparse.ArgumentParser(description="A model of the next character that learns while it reads.")
+    sub = ap.add_subparsers(dest="what", required=True)
+    a = sub.add_parser("learn")
+    a.add_argument("text")
+    a.add_argument("--out", required=True)
+    a.add_argument("--script", choices=("chinese", "english"), default="chinese")
+    a.add_argument("--bits", type=int, default=22)
+    a = sub.add_parser("score")
+    a.add_argument("model")
+    a.add_argument("text")
+    a.add_argument("--frozen", action="store_true")
+    a = sub.add_parser("write")
+    a.add_argument("model")
+    a.add_argument("prompt")
+    a.add_argument("-n", type=int, default=200)
+    a.add_argument("--temperature", type=float, default=0.8)
+    a.add_argument("--seed", type=int, default=0)
+    o = ap.parse_args()
+    if o.what == "learn":
+        m, vocab, ids, _ = learn(Path(o.text).read_text(encoding="utf-8"), o.script, o.bits)
+        m.save(o.out)
+        np.save(Path(o.out) / "read.npy", ids.astype(np.int32))
+        (Path(o.out) / "vocab.json").write_text(json.dumps(vocab, ensure_ascii=False))
+        return
+    folder = Path(o.model)
+    m = Mixer.load(folder)
+    vocab = json.loads((folder / "vocab.json").read_text())
+    index = {c: i for i, c in enumerate(vocab)}
+    read = np.load(folder / "read.npy").astype(np.int64)
+    new = (Path(o.text).read_text(encoding="utf-8") if o.what == "score" else o.prompt)
+    ids = np.concatenate([read, np.array([index.get(c, 0) for c in new], np.int64)])
+    got = m.read(ids, len(read), learn=o.what == "score" and not o.frozen)
+    if o.what == "score":
+        print(json.dumps(dict(characters=len(new), bits_per_character=float(got.sum() / max(len(new), 1)), unknown_characters=int(sum(c not in index for c in new)), learned_while_reading=not o.frozen)))
+    else:
+        print(new + "".join(vocab[i] for i in m.write(ids, o.n, temperature=o.temperature, seed=o.seed)))
+
+
+if __name__ == "__main__":
+    main()

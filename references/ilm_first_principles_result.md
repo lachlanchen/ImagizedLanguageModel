@@ -1,4 +1,4 @@
-# E12 and E13: language as image, first-principles tests (results so far)
+# E12 and E13: language as image, first-principles tests
 
 **Summary.**
 * The radical system and the Simplified–Traditional link are visible in raw glyph pixels. A pixel reader starts from that structure and a table has none. Training on text does not create it.
@@ -74,6 +74,23 @@ SumTablets, 2²² training symbols and 262,144 test symbols. [Evidence](evidence
 | Bits per symbol including line and surface marks | 3.25 |
 
 The caveat of the corpus applies: its signs are mapped back from transliterations through sign lists, and are not read from the tablets.
+
+## E13 part 2: the glyph lexicon against the table on cuneiform
+
+The E4 recipe on SumTablets: the same body and schedule (4,096 updates of 32 × 64 symbols), arm T with a table of sign vectors and arm G with sign vectors computed from each sign's 32 × 32 glyph. [Evidence](evidence/e13_cuneiform/summary.json), summary by [`scripts/summarize_e13.py`](../scripts/summarize_e13.py). Intervals are 95%, by resampling tablets.
+
+| Test signs by their count in training | Targets | T, bits | G, bits | G − T |
+|---|---:|---:|---:|---:|
+| All | 262,144 | 3.90 | 3.85 | -0.05 [-0.06, -0.04] |
+| Never seen | 6 | 40.40 | 18.31 | -22.09 [-25.77, -18.41] |
+| 1 to 9 | 48 | 24.01 | 17.06 | -6.94 [-9.77, -3.81] |
+| 10 to 99 | 225 | 14.55 | 16.30 | +1.75 [+1.05, +2.47] |
+| 100 to 999 | 4,091 | 9.86 | 12.00 | +2.13 [+1.94, +2.38] |
+| 1,000 or more | 257,774 | 3.79 | 3.71 | -0.08 [-0.09, -0.07] |
+
+Sign families (the base sign in the Unicode name; 1,023 signs in 148 families of two or more): the ten nearest neighbours of a sign's vector name its family for 54.8% of signs with G (base rate 7.4%). Among the 435 of these signs that occur in training: G 37.0%, T 4.8%, base rate 5.3%.
+
+**Registered decision: the E4 pattern holds in a second, unrelated script.** G is better on signs never seen and on rare signs, with both upper bounds below zero, and its family accuracy is more than twice the base rate. Two things differ from the prediction and from Chinese. G is worse in the middle (10 to 999 occurrences), by about two bits. And G is not worse on the most frequent signs: it is 0.08 bits better there, and 0.05 better over all targets. The bins of unseen and rare signs hold 6 and 48 targets, so their means are rough even though their intervals exclude zero. G took 9,431 CPU-seconds of training against 7,526 for T.
 
 ## Information per visual unit
 

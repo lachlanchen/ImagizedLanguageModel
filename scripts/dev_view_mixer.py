@@ -76,8 +76,16 @@ def main():
     aux, pages = None, [(w, tuple(back)) for w, back in json.loads(opt.get("page_views", "[[0,[]],[0,[1]],[0,[1,2]]]"))] if "page" in opt else []
     page_sign = (vocab.index("\n") if what != "zh" else 20994) if opt.get("page") == "line" else -1
     stretches = [(w, tuple(back)) for w, back in json.loads(opt.get("stretch_views", "[[0,[]],[0,[1]],[0,[1,2]]]"))] if "stretch" in opt else []
+    auxv, pairs = [], int(opt.get("pairs", 0))
+    if pairs:  # the pairs of neighbouring content signs last met (words of two characters, more or less), as marks
+        content = mixer.content_signs(counts, int(opt.get("common", 200)))
+        both = np.zeros(len(ids), bool)
+        both[1:] = (content[ids[1:]] > 0) & (content[ids[:-1]] > 0)
+        marks = np.where(both, np.concatenate([[0], ids[:-1]]) * n + ids + 1, 0)
+        aux = mixer.recent_marks(marks, pairs, int(opt.get("gap", 2)))
+        auxv = [((k,), 0, ()) for k in range(pairs)] + [((k,), 0, (1,)) for k in range(int(opt.get("pairs_with_last", 0)))]
     table = mixer.views(orders=orders, skips=[tuple(s) for s in skips], classes=[tuple(tuple(c) for c in cl) for cl in classes], words=words, recent=keep, recent_with_last=with_last,
-                        recent_words=rw, recent_words_with_word=rww, page=pages, stretch=stretches)
+                        recent_words=rw, recent_words_with_word=rww, page=pages, stretch=stretches, aux=auxv)
     t0 = time.process_time()
     m = mixer.Mixer(tree, table, letter=mixer.letters_of(vocab) if what == "en" else None, content=mixer.content_signs(counts, int(opt.get("common", 200))) if keep else None,
                     page_sign=page_sign, page_len=int(opt["page"]) if opt.get("page", "line") != "line" else 512, stretch_len=int(opt.get("stretch", 2048)),

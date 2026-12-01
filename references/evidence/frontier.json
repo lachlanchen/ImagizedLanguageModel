@@ -1,9 +1,6 @@
 {
  "missing": [
-  "e11b_zh/T_long.json (ten-pass Chinese transformer)",
-  "e15_zh/KT.json",
-  "e15_zh/KG.json",
-  "e13_cuneiform/T.json (cuneiform table transformer)"
+  "e11b_zh/T_long.json is partial: 8 of 10 passes"
  ],
  "zh": {
   "systems": [
@@ -12,8 +9,10 @@
     "bits": 6.07826677217874,
     "cpu_seconds": 13.85,
     "against_transformer": {
-     "reached": null,
-     "text": "transformer run not finished"
+     "reached": false,
+     "transformer_cpu_seconds": 93163.3,
+     "multiplier_lower_bound": 6726.5920577617335,
+     "text": "> 6727x so far (8 of 10 passes)"
     }
    },
    {
@@ -21,12 +20,122 @@
     "bits": 5.860068390849318,
     "cpu_seconds": 76.78,
     "against_transformer": {
-     "reached": null,
-     "text": "transformer run not finished"
+     "reached": false,
+     "transformer_cpu_seconds": 93163.3,
+     "multiplier_lower_bound": 1213.379786402709,
+     "text": "> 1213x so far (8 of 10 passes)"
+    }
+   },
+   {
+    "name": "E14 + table tilt (E15), 256 updates",
+    "bits": 5.873218550152913,
+    "cpu_seconds": 1335.18,
+    "against_transformer": {
+     "reached": false,
+     "transformer_cpu_seconds": 93163.3,
+     "multiplier_lower_bound": 69.77583546787699,
+     "text": "> 70x so far (8 of 10 passes)"
+    }
+   },
+   {
+    "name": "E14 + table tilt (E15), 512 updates",
+    "bits": 5.867885890846011,
+    "cpu_seconds": 2575.6800000000003,
+    "against_transformer": {
+     "reached": false,
+     "transformer_cpu_seconds": 93163.3,
+     "multiplier_lower_bound": 36.17037054292459,
+     "text": "> 36x so far (8 of 10 passes)"
+    }
+   },
+   {
+    "name": "E14 + table tilt (E15), 1024 updates",
+    "bits": 5.860477525228575,
+    "cpu_seconds": 3681.0800000000004,
+    "against_transformer": {
+     "reached": false,
+     "transformer_cpu_seconds": 93163.3,
+     "multiplier_lower_bound": 25.308686581112063,
+     "text": "> 25x so far (8 of 10 passes)"
+    }
+   },
+   {
+    "name": "E14 + pixel tilt (E15), 256 updates",
+    "bits": 5.85970165465875,
+    "cpu_seconds": 1590.18,
+    "against_transformer": {
+     "reached": false,
+     "transformer_cpu_seconds": 93163.3,
+     "multiplier_lower_bound": 58.586637990667725,
+     "text": "> 59x so far (8 of 10 passes)"
+    }
+   },
+   {
+    "name": "E14 + pixel tilt (E15), 512 updates",
+    "bits": 5.858838875734108,
+    "cpu_seconds": 2917.78,
+    "against_transformer": {
+     "reached": false,
+     "transformer_cpu_seconds": 93163.3,
+     "multiplier_lower_bound": 31.929514905167625,
+     "text": "> 32x so far (8 of 10 passes)"
+    }
+   },
+   {
+    "name": "E14 + pixel tilt (E15), 1024 updates",
+    "bits": 5.858747223741574,
+    "cpu_seconds": 6715.98,
+    "against_transformer": {
+     "reached": false,
+     "transformer_cpu_seconds": 93163.3,
+     "multiplier_lower_bound": 13.871884669102649,
+     "text": "> 14x so far (8 of 10 passes)"
     }
    }
   ],
-  "transformer": [],
+  "transformer": [
+   {
+    "passes": 1,
+    "cpu_seconds": 4883.6,
+    "bits": 7.682454586029053
+   },
+   {
+    "passes": 2,
+    "cpu_seconds": 9055.2,
+    "bits": 6.885449409484863
+   },
+   {
+    "passes": 3,
+    "cpu_seconds": 22893.2,
+    "bits": 6.587943077087402
+   },
+   {
+    "passes": 4,
+    "cpu_seconds": 40040.6,
+    "bits": 6.410885810852051
+   },
+   {
+    "passes": 5,
+    "cpu_seconds": 54536.8,
+    "bits": 6.302244186401367
+   },
+   {
+    "passes": 6,
+    "cpu_seconds": 65483.0,
+    "bits": 6.211977958679199
+   },
+   {
+    "passes": 7,
+    "cpu_seconds": 78506.1,
+    "bits": 6.1560235023498535
+   },
+   {
+    "passes": 8,
+    "cpu_seconds": 93163.3,
+    "bits": 6.109844207763672
+   }
+  ],
+  "registered_wall_clock": "pending the full ten passes",
   "count_curve": [
    {
     "training_symbols": 262144,
@@ -59,6 +168,38 @@
     "bits": 6.078266763864409
    }
   ],
+  "transformer_within_pass": [
+   {
+    "updates": 128,
+    "cpu_seconds": 122.09,
+    "bits": 9.841695785522461
+   },
+   {
+    "updates": 256,
+    "cpu_seconds": 244.18,
+    "bits": 9.846359252929688
+   },
+   {
+    "updates": 512,
+    "cpu_seconds": 488.36,
+    "bits": 9.47926139831543
+   },
+   {
+    "updates": 1024,
+    "cpu_seconds": 976.72,
+    "bits": 8.954671859741211
+   },
+   {
+    "updates": 2048,
+    "cpu_seconds": 1953.44,
+    "bits": 8.519742965698242
+   },
+   {
+    "updates": 4096,
+    "cpu_seconds": 3906.88,
+    "bits": 7.6673197746276855
+   }
+  ],
   "at_transformer_one_pass_quality": {
    "transformer_one_pass_bits": 7.6673197746276855,
    "transformer_training_symbols": 8388608,
@@ -67,7 +208,9 @@
    "count_memory_cpu_seconds": 1.167,
    "data_multiplier": "8x",
    "wall_clock_note": "E4 recorded 1140.7 s of wall clock on 3 threads for the transformer's pass, evaluations included",
-   "compute_multiplier": "pending the ten-pass run's CPU-seconds per update"
+   "transformer_cpu_seconds_per_update": 0.953828125,
+   "transformer_one_pass_cpu_seconds": 3906.88,
+   "compute_multiplier": "3348x"
   }
  },
  "cuneiform": {
@@ -77,8 +220,10 @@
     "bits": 3.25035725406278,
     "cpu_seconds": 3.29,
     "against_transformer": {
-     "reached": null,
-     "text": "transformer run not finished"
+     "reached": false,
+     "transformer_cpu_seconds": 7526.4,
+     "multiplier_lower_bound": 2287.659574468085,
+     "text": "> 2288x"
     }
    },
    {
@@ -86,12 +231,45 @@
     "bits": 3.1605017135371867,
     "cpu_seconds": 66.55,
     "against_transformer": {
-     "reached": null,
-     "text": "transformer run not finished"
+     "reached": false,
+     "transformer_cpu_seconds": 7526.4,
+     "multiplier_lower_bound": 113.0939143501127,
+     "text": "> 113x"
     }
    }
   ],
-  "transformer": [],
+  "transformer": [
+   {
+    "updates": 128,
+    "cpu_seconds": 309.2,
+    "bits": 6.47920036315918
+   },
+   {
+    "updates": 256,
+    "cpu_seconds": 635.4,
+    "bits": 6.476696968078613
+   },
+   {
+    "updates": 512,
+    "cpu_seconds": 1148.4,
+    "bits": 5.835771560668945
+   },
+   {
+    "updates": 1024,
+    "cpu_seconds": 1522.8,
+    "bits": 5.226511478424072
+   },
+   {
+    "updates": 2048,
+    "cpu_seconds": 3396.2,
+    "bits": 4.737505912780762
+   },
+   {
+    "updates": 4096,
+    "cpu_seconds": 7526.4,
+    "bits": 3.9018969535827637
+   }
+  ],
   "count_curve": [
    {
     "training_symbols": 131072,
@@ -123,6 +301,15 @@
     "cpu_seconds": 2.463,
     "bits": 3.2503595807347674
    }
-  ]
+  ],
+  "at_transformer_final_quality": {
+   "transformer_bits": 3.9018969535827637,
+   "transformer_cpu_seconds": 7526.4,
+   "count_memory_training_symbols": 262144,
+   "count_memory_bits": 3.7664962945522222,
+   "count_memory_cpu_seconds": 0.128,
+   "data_multiplier": "16x",
+   "compute_multiplier": "58800x"
+  }
  }
 }
