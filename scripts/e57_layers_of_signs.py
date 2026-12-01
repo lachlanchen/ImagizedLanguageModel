@@ -4,7 +4,7 @@ stands between two spaces) and joined, word by word, with the registered letter
 system of E47: P = (1 - a) P_word + a P_letters. Meaning images at the word layer are
 those of E34 with words for characters. Scored on the test split in bits per character.
 
-Writes references/evidence/e57_layers_of_signs/result.json and windows.npz.
+Writes references/evidence/e57_layers_of_signs/result.json and pages.npz (sums over each page of 64 words).
 """
 
 import copy
@@ -145,7 +145,10 @@ def main():
     p = res["predictions"]
     res["decisions"] = dict(meaning_is_one_layer_up=bool(p["two_layers_better"] and p["meaning_at_the_word_layer"]), page_image_kept_at_word_layer=bool(p["meaning_at_the_word_layer"]))
     res["seconds"] = round(time.time() - t0)
-    np.savez_compressed(EVID / "windows.npz", page=P, characters=chars, known=known, letters=T["letters"], **{f"word_{k}": T[k] for k in J}, **{f"joined_{k}": v for k, v in J.items()})
+    pages = np.unique(P)
+    per_page = lambda v: np.bincount(np.searchsorted(pages, P), weights=np.asarray(v, np.float64), minlength=len(pages))  # sums over each page of 64 words: what the intervals are made from
+    np.savez_compressed(EVID / "pages.npz", page=pages, characters=per_page(chars), words=per_page(np.ones(len(P))).astype(np.int64), new_words=per_page(~known).astype(np.int64), letters=per_page(T["letters"]),
+                        **{f"word_{k}": per_page(T[k]) for k in J}, **{f"joined_{k}": per_page(v) for k, v in J.items()})
     out.write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(dict(test=res["test"], differences=d, predictions=p, decisions=res["decisions"]), indent=1))
 

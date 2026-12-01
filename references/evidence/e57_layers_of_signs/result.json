@@ -1,0 +1,144 @@
+{
+ "protocol": "references/layers_of_signs_protocol.md",
+ "page_words": 64,
+ "share_letter_route": 0.1,
+ "shares_tried": [
+  0.05,
+  0.1,
+  0.2
+ ],
+ "development": {
+  "characters": 1142033,
+  "joined_bits_per_character": {
+   "counts": {
+    "0.05": 1.74394172961759,
+    "0.1": 1.74016485531278,
+    "0.2": 1.742169244496671
+   },
+   "copy": {
+    "0.05": 1.7425162546861848,
+    "0.1": 1.7388432476840794,
+    "0.2": 1.7410082504530915
+   },
+   "image": {
+    "0.05": 1.7345141115369218,
+    "0.1": 1.7310844725742545,
+    "0.2": 1.7337824374743835
+   },
+   "shuffled": {
+    "0.05": 1.7801642001220894,
+    "0.1": 1.7747385041950714,
+    "0.2": 1.774309315669101
+   }
+  }
+ },
+ "training": {
+  "characters": 10892990,
+  "words": 2075727,
+  "distinct_words": 76618
+ },
+ "word_system": {
+  "plain": {
+   "training_characters": 2075727,
+   "vocabulary": 76619,
+   "pruned": false,
+   "memory_bytes": 144129624,
+   "build_cpu_seconds": 3.4,
+   "fit_cpu_seconds": 23.5,
+   "development_bits": 8.392009669379515,
+   "wall_seconds": 32.6,
+   "copy_memory_bytes": 16605816,
+   "copy_cpu_seconds": 5.6,
+   "development_bits_with_copy": 8.383384805228184
+  },
+  "with_image": {
+   "training_characters": 2075727,
+   "vocabulary": 76619,
+   "pruned": false,
+   "memory_bytes": 144129624,
+   "build_cpu_seconds": 3.4,
+   "fit_cpu_seconds": 24.2,
+   "development_bits": 8.392009669379515,
+   "wall_seconds": 450.9,
+   "page_image_lambda": 1.0,
+   "page_image_anchors": 4096,
+   "development_bits_with_page_image": 8.34974295011508,
+   "page_image_cpu_seconds": 269.7,
+   "copy_memory_bytes": 16605816,
+   "copy_cpu_seconds": 133.2,
+   "development_bits_with_copy": 8.342205577487366
+  },
+  "image_kept": true
+ },
+ "test": {
+  "words": 244092,
+  "characters": 1285562,
+  "pages": 3814,
+  "new_words": 0.04040689576061485,
+  "letters": 2.1547275865812394,
+  "letters_without_copy": 2.505185366712074,
+  "joined": {
+   "counts": 1.7794188694131325,
+   "copy": 1.7787539580719505,
+   "image": 1.7692714181873945,
+   "shuffled": 1.8117054807663182
+  },
+  "word_route_bits_per_word_on_known": {
+   "counts": 8.123663649307094,
+   "copy": 8.118938689685743,
+   "image": 8.06421679415616,
+   "shuffled": 8.32495152396643
+  },
+  "letters_bits_per_word": 11.348327293235958,
+  "letters_bits_per_word_on_known": 10.335878790973531,
+  "letters_bits_per_word_on_new": 35.392208489264185,
+  "joined_bits_per_word_on_new": 38.71413658415155,
+  "joined_bits_per_word_on_known": 8.132472779704505,
+  "share_of_words_where_word_route_is_better": 0.7239975091358996,
+  "joined_best": 1.7692714181873945
+ },
+ "differences": {
+  "joined_minus_letters": {
+   "mean": -0.3759736285092889,
+   "lo": -0.37881274618089245,
+   "hi": -0.37314042280794096
+  },
+  "copy_at_word_layer": {
+   "mean": -0.0006649113411818936,
+   "lo": -0.0008772417396509139,
+   "hi": -0.0004806453927212584
+  },
+  "copy_at_letter_layer": {
+   "mean": -0.35045778013083456,
+   "lo": -0.3544242589364023,
+   "hi": -0.34667781708888673
+  },
+  "image_minus_none": {
+   "mean": -0.009482539884555979,
+   "lo": -0.00994738023391429,
+   "hi": -0.009021670794893171
+  },
+  "shuffled_minus_none": {
+   "mean": 0.03295152269436761,
+   "lo": 0.032335446112285386,
+   "hi": 0.03362350977107415
+  },
+  "image_joined_minus_letters": {
+   "mean": -0.3854561683938449,
+   "lo": -0.38835511687695456,
+   "hi": -0.3826063426757175
+  }
+ },
+ "predictions": {
+  "two_layers_better": true,
+  "copying_belongs_below": true,
+  "meaning_at_the_word_layer": true,
+  "new_words_cost_the_share": true,
+  "shuffled_images_gain_nothing": true
+ },
+ "decisions": {
+  "meaning_is_one_layer_up": true,
+  "page_image_kept_at_word_layer": true
+ },
+ "seconds": 1107
+}
