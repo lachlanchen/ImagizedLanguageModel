@@ -35,6 +35,7 @@ lane_a() {  # Chinese and cuneiform
   stage references/evidence/e15_zh/KG.json data/zh_glyph/train_KG.log python3 -W ignore scripts/train_zh_hybrid.py KG
   stage references/evidence/e12_zh/multiform.json data/zh_glyph/train_GM.log python3 -W ignore scripts/train_zh_multiform.py
   stage references/evidence/e12_zh/chunk.json data/zh_glyph/train_C2.log python3 -W ignore scripts/train_zh_chunk.py
+  stage references/evidence/e12_zh/chunk4.json data/zh_glyph/train_C4.log python3 -W ignore scripts/train_zh_chunk4.py
   stage references/evidence/e13_cuneiform/T.json data/cuneiform/train_T.log python3 -W ignore scripts/train_cuneiform.py T
   stage references/evidence/e13_cuneiform/G.json data/cuneiform/train_G.log python3 -W ignore scripts/train_cuneiform.py G
   note "lane A finished"; touch data/queue_lane_a.done

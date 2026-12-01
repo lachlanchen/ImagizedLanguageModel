@@ -176,3 +176,46 @@ class ChunkBody(nn.Module):
         h2 = self.norm2(h + self.second(E[first, :-1]))
         l2 = h2 @ E[:, :-1].T + E[:, -1]
         return l1, l2
+
+
+class ChunkBodyK(nn.Module):
+    """E63: read k characters per position (a 32 x 32k patch), spell the next k in turn:
+    q(c1 | h) q(c2 | h, c1) ... q(ck | h, c1..ck-1); every factor uses the tied glyph lexicon."""
+
+    def __init__(self, glyphs, k=4, d=D):
+        super().__init__()
+        self.k = k
+        self.lex = GlyphLex(glyphs)
+        self.patch_lin = nn.Linear(32 * 4 * 4 * k, d)
+        nn.init.normal_(self.patch_lin.weight, std=0.02)
+        nn.init.zeros_(self.patch_lin.bias)
+        self.spelled = nn.ModuleList([nn.Linear(d, d, bias=False) for _ in range(k - 1)])
+        for lin in self.spelled:
+            nn.init.normal_(lin.weight, std=0.02)
+        self.pos = nn.Embedding(CTX // k, d)
+        layer = nn.TransformerEncoderLayer(d, HEADS, FF, dropout=0.0, batch_first=True, norm_first=True)
+        self.body = nn.TransformerEncoder(layer, LAYERS)
+        self.norms = nn.ModuleList([nn.LayerNorm(d) for _ in range(k)])
+        self.register_buffer("causal", torch.triu(torch.ones(CTX // k, CTX // k, dtype=torch.bool), 1))
+
+    def read_patches(self, ids):
+        """ids: (B, P, k) character ids -> (B, P, d) from the 32 x 32k patch images."""
+        img = self.lex.img[ids.reshape(-1)].view(-1, self.k, 1, 32, 32)
+        patch = torch.cat([img[:, i] for i in range(self.k)], dim=-1)
+        enc = self.lex.enc
+        h = enc.act(enc.c2(enc.act(enc.c1(patch))))
+        return self.patch_lin(h.flatten(1)).view(ids.shape[0], ids.shape[1], -1)
+
+    def forward(self, patches, target):
+        """patches: (B, P, k) input characters; target: (B, P, k) the next k characters (the earlier ones of each
+        group are given while the later ones are spelled). Returns k logit tensors, each (B, P, |Omega|)."""
+        E = self.lex()
+        P = patches.shape[1]
+        h = self.read_patches(patches) + self.pos(torch.arange(P))[None]
+        h = self.body(h, mask=self.causal[:P, :P], is_causal=True)
+        out, state = [], h
+        for i in range(self.k):
+            if i:
+                state = state + self.spelled[i - 1](E[target[..., i - 1], :-1])
+            out.append(self.norms[i](state) @ E[:, :-1].T + E[:, -1])
+        return out
