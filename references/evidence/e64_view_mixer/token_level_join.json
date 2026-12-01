@@ -1,0 +1,54 @@
+{
+ "signs": 6400,
+ "training_tokens": 6477372,
+ "training_characters": 8388606,
+ "line_end_token": 201,
+ "development": {
+  "characters": 131072,
+  "tokens": 100753,
+  "learner_bits_per_character": 4.023092475157206,
+  "network_bits_per_character": 2.849767147256279,
+  "joined_by_share": {
+   "0.1": 2.7143439781794774,
+   "0.2": 2.7113967886903163,
+   "0.3": 2.7346511663888773,
+   "0.4": 2.775949637311455,
+   "0.5": 2.834088501183815,
+   "0.6": 2.911167652647078
+  }
+ },
+ "test": {
+  "characters": 262145,
+  "tokens": 184243,
+  "learner_bits_per_character": 3.859778615887076,
+  "learner_bits_per_token": 5.491778060831171,
+  "network_bits_per_character": 2.3345697527164457,
+  "better_of_the_two_at_each_token": 2.0073950452533755,
+  "share_of_tokens_where_the_learner_is_better": 0.1828183431663618,
+  "cpu_seconds": 228.3,
+  "training_text_bits_per_character": 4.384495826839406,
+  "registered_share": {
+   "share": 0.2,
+   "joined_bits_per_character": 2.277649313061913,
+   "joined_minus_network": {
+    "mean": -0.05692043965453277,
+    "lo": -0.0632648709738708,
+    "hi": -0.05057972636547056
+   }
+  },
+  "share_chosen_on_development_text": {
+   "share": 0.2,
+   "joined_bits_per_character": 2.277649313061913,
+   "joined_minus_network": {
+    "mean": -0.05692043965453277,
+    "lo": -0.0632648709738708,
+    "hi": -0.05057972636547056
+   }
+  }
+ },
+ "as_registered_for_comparison": {
+  "joined_bits_per_character": 2.174039426242093,
+  "gain": 0.16053032647435295,
+  "note": "characters' bits given to tokens; not a model, an upper estimate"
+ }
+}

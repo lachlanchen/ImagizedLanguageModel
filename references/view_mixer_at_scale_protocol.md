@@ -27,6 +27,16 @@ Two things are fixed from E64 so that nothing later in the file is used early. T
 4. **Joined, better than the baseline on its own text by more than before:** the join is at least 0.20 bits per character below MiniMind alone, and its gain is larger than the gain E64 finds for the same slice (not yet known as this is registered).
 5. **Cost:** the pass takes under 6 CPU-hours on one core and under 10 GB.
 
+## Amendment, 1 December 2026, made before the pass was started
+
+While E64 was being completed its join with MiniMind was found not to be a model. Giving a token "the learner's bits for its characters" credits the learner too much: MiniMind's tokens are pieces of bytes, one token can be the beginning of another, and a rare character is several tokens, so over all next tokens such numbers sum to more than one. Done validly on E64's slice, with a learner of the same kind whose signs are MiniMind's tokens (`scripts/e64_token_join.py`, `evidence/e64_view_mixer/token_level_join.json`), the join is 0.057 bits per character below MiniMind alone [0.051, 0.063], where the invalid one said 0.161.
+
+The join of this test is therefore made the valid way, and the third measure above is replaced:
+
+* **A second learner of the same kind, with MiniMind's tokens as its signs** (the code by company over the 6,400 tokens from the first 6,477,372 tokens; content tokens all but the 200 most frequent; a passage ends at the line-end token; all other settings as for characters) reads the token stream of the same text once, in the same order, up to the end of the slice. The stream is each line's tokens, then the tokens of the 262,144 characters before the slice and of the slice as MiniMind is given them. On the slice it is mixed with MiniMind token by token, with one share chosen among 0.1 to 0.6 on the 262,144 characters before the slice.
+* **Prediction 4, restated:** this join is at least 0.10 bits per character below MiniMind alone, and its gain is larger than at 2% of the text (0.057). The 0.20 written above was set from the invalid join and is withdrawn.
+* The token learner's loss on the slice and the cost of its pass are reported beside the character learner's. Predictions 1, 2, 3 and 5 are unchanged and are about the character learner.
+
 ## Decision
 
 * **One-pass local learning keeps improving at the baseline's scale** if predictions 1 and 2 hold.
