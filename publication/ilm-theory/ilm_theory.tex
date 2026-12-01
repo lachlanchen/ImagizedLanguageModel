@@ -811,6 +811,11 @@ If a candidate follows a sign exactly as often as it occurs at all, its entry in
 
 \emph{Test in Chinese (E58).} Chinese has no gaps, so the signs of a next layer were found by counting: two neighbouring signs become one if they occur together at least 16 times and at least 16 times as often as chance, twice over. This gives 35,369 signs of two to four characters (the words for China, government, culture, research and the like, and groups of digits) covering 58\% of the test text (60\% was predicted; that prediction failed). The count system over these signs scores 5.888 bits per character against 5.405 for the character system; joined page by page (without gaps a route cannot be changed inside a page and remain a code) the two reach 5.384, a gain of 0.021 [0.018, 0.024]: 6\% of the English gain, where less than a fifth was registered.
 
+\begin{theorem}[Signs without names]\label{thm:names}
+Renaming the signs by any one-to-one rule leaves every count as it was, and with it every share of a context's occurrences at which a sign follows. If several of a learner's forms are one character, the character is at least as probable as any one of them, so its predictions read back as characters cost no more than on its own forms. \checked{Layers.counts\_do\_not\_depend\_on\_names, Layers.estimate\_does\_not\_depend\_on\_names, Layers.finer\_signs\_cost\_no\_less}
+\end{theorem}
+% E59 test paragraph goes here when the result is in
+
 \begin{design}
 A script puts meaning at one of its layers of signs: the Chinese character, the English word. Run the same learner at each layer in its own units, join the layers so that the result is still a model of the lowest signs, and attach meaning images at the layer whose signs are not independent of what follows them. There the image of a page is the sum of the images of its signs, and evidence from different layers adds in the exponent.
 \end{design}

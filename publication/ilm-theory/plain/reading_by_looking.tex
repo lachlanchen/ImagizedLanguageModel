@@ -331,6 +331,21 @@ With words as signs, the pictures of meaning had something to attach to. Each co
 One model, two scripts, opposite answers, and both for the same reason: \emph{put the second layer where the signs begin to mean something.} We should be plain about what this does not show. The model has become better at guessing what comes next. That is not the same as understanding, and we do not claim it.
 \fi
 
+\ifdefined\nPixSansJoined
+\head{9d. With no letters given at all}
+There was still one thing we were handing the model for free. Every experiment so far gave it the text as a list of numbered symbols: this is letter number 5, this is letter number 12. Someone had already decided what the letters were. A child learning to read is given no such list. A child is given pages.
+
+So we took the list away. The model was given only pictures of lines of print, about a million characters of them, in one typeface it had never seen. No alphabet. No example of any letter. No list of words.
+
+It had to find everything itself, and it did so with the parts already described. It cuts each line where the ink stops, looks at each piece with the eye of section 2, and puts pieces that look the same in one pile; the piles are its own alphabet. Where two letters touch and come out as one piece, it notices that the piece is just two of its piles side by side. The groups of pieces between wide gaps are its words. Then it counts, exactly as before, in both layers.
+
+We proved two things that make this safe. Counting never depends on what the signs are \emph{called}, so the model's own numbering is as good as ours. And if the model happens to split one letter into several piles, that can only make our measurement of it look worse, never better.
+
+In a typeface with serifs (where letters touch a lot) the model found \nPixSerifForms{} piles and guessed unseen text at \nPixSerifJoined{} bits per character; a model that was handed the letters scored \nPixSerifText. In a plain typeface it found \nPixSansForms{} piles and scored \nPixSansJoined{} against \nPixSansText. \nPixHeld{} of our \nPixPredictions{} written-down predictions held. Learning from pictures alone cost little.
+
+The limits are real. The lines were clean, straight and all in one typeface, and this is English, which marks its words with gaps.
+\fi
+
 \head{10. What did not work}
 Every experiment was written down, with its pass mark, before it was run, and failures were kept. Some of them:
 \begin{itemize}[leftmargin=1.4em]

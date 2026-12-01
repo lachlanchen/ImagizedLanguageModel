@@ -766,6 +766,25 @@ def main():
         num("SignInside", 100 * t["share_of_text_inside_signs"], "{:.0f}")
         num("SignFound", sum(e58["signs_found"]), "{:,d}")
         num("SignHeld", sum(bool(v) for v in e58["predictions"].values()), "{:d}")
+    e59 = load("e59_pixels_only_learner/result.json")
+    if e59:
+        for tag, r in zip(("Serif", "Sans"), e59["faces"].values()):
+            num(f"Pix{tag}Face", r["face"])
+            num(f"Pix{tag}Forms", r["forms"], "{:,d}")
+            num(f"Pix{tag}Cut", r["forms_cut_in_two"], "{:,d}")
+            num(f"Pix{tag}Purity", 100 * r["purity"], "{:.1f}")
+            num(f"Pix{tag}Signs", r["from_images"]["signs_alone"])
+            num(f"Pix{tag}Joined", r["from_images"]["joined"])
+            num(f"Pix{tag}Text", r["from_text"]["joined"])
+            num(f"Pix{tag}TextLetters", r["from_text"]["signs_alone"])
+            num(f"Pix{tag}Loss", r["from_images"]["joined"] - r["from_text"]["joined"])
+            num(f"Pix{tag}Table", r["table_bits_per_character"])
+            num(f"Pix{tag}WithTable", r["from_images_with_table"])
+            num(f"Pix{tag}Pieces", r["pieces"], "{:,d}")
+        num("PixChars", next(iter(e59["faces"].values()))["training_characters"] / 1e6, "{:.2f}")
+        num("PixHeld", sum(bool(v) for v in e59["predictions"].values()), "{:d}")
+        num("PixPredictions", len(e59["predictions"]), "{:d}")
+        num("PixDecision", "yes" if e59["decisions"]["learned_from_page_images_alone"] else "no")
     e56 = load("e56_camera_page/result.json")
     if e56:
         S = e56["summary"]
