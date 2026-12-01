@@ -51,9 +51,18 @@ Find a way for a machine to learn and digest language directly from visual mater
 
 So the order of work is: (1) the model and its mathematics, for efficiency of learning, verified in Chinese and English; (2) everything else as support.
 
+## References and the baseline named by the owner (1 December 2026, later still)
+
+"Before, I gave some references like Pixel GPT and also DeepSeek-OCR and also maybe MiniMind, which is a traditional transformer-based GPT model that can be trained easily on a small device. These are references. If they can give you insight, it's okay. You can use MiniMind as your baseline. Our model should learn faster and more deeply, more directly, more efficiently than a traditional large language model. I think visual learning is more efficient, more intuitive, more first-principle. Find the model, the math, the algorithm, the architecture from first principles. The computation is not a very big problem. The most important thing is that we can train and get this very good image language model directly, maybe on a simple 4090 or 5090, or on CPU, whatever. The point is that it may bring the large language model to more common people."
+
+* **Pixel GPT** and **DeepSeek-OCR**: references for learning language from rendered text and for a page image as a compact form of its text.
+* **MiniMind** (github.com/jingyaogong/minimind, Apache-2.0), as read from its README on 1 December 2026: a conventional GPT with a 6,400-token BPE vocabulary; sizes 26M parameters (8 layers, width 512) and 64M (8 layers, width 768); pretraining text `pretrain_t2t_mini.jsonl`, 1.2 GB, mostly Chinese; about 1.2 hours of pretraining and 2.3 hours for pretraining plus fine-tuning on one RTX 3090. Its README reports no loss or perplexity as numbers; on C-Eval the 64M model scores 24.9%, which is chance for four choices.
+* **The comparison that follows from this:** the same training text, the same held-out text, one measure (bits per character), and the computation each learner used. This machine has four CPU cores and no GPU, so MiniMind cannot be trained here at its size; its released model can be scored here, and the scripts for our side run anywhere.
+
 ## Development outcomes kept for the record (not registered tests)
 
 * **Structure from Egyptian sign rows alone** (`ilm/discover.py`, `scripts/dev_discover_egyptian.py`; 94,704 words, 302,214 signs; scored on the development sentences): word boundaries from how badly neighbouring signs foretell each other, F1 0.50 to 0.53 where 31% of places are boundaries; twelve classes of words from the company they keep, purity 42.5% against 28.0% for the most frequent part of speech; finding another spelling of the same word among 1,844 words, mean reciprocal rank 0.043 by company (chance 0.004) and 0.328 by shared signs. Weak on a corpus this small. Parked as support work.
+* **A route through classes of words** (`scripts/dev_similar_contexts.py`; validation text): 256 classes found from the company words keep, the count system over the stream of classes, joined as a third route: 1.7459 to 1.7414 bits per character. Counting over hard classes is not what the learner lacks.
 * **One-pass gist reader** (`ilm/gist.py`, `scripts/dev_gist.py`; 4,000 training tweets): emotion read from the passage image at 62.4% against 64.0% from the text (majority 34.9%), 57.0% in an unfamiliar typeface with no adaptation, word order 84.6% against 85.4%. Parked; its theorems are in `Gist.lean`.
 
 ## What has not been shown, plainly
