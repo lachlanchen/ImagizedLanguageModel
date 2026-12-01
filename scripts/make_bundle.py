@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/ILM_bundle.zip"
-TOP = "ILM_bundle_2026-11-30"
+TOP = "ILM_bundle_2026-12-01"
 STORED = {".gz", ".parquet", ".png", ".pdf", ".npz", ".safetensors", ".zip"}
 SCRIPTS = ["e5*.py", "e6*.py", "dev_*.py", "summarize_e13.py", "score_causal_lm.py", "gpu/*", "e1*.py", "e2*.py", "e3*.py", "e4*.py", "etym/*.py", "prepare_hand.py", "measure_reader.py", "relaunch_tests.sh", "train_zh_*.py", "train_cross_era.py", "train_cuneiform.py", "train_ptlm.py", "train_token_lm.py",
            "evaluate_ptlm.py", "prepare_zh_glyph.py", "prepare_evobc.py", "prepare_cuneiform.py", "prepare_ptlm*.py", "summarize_e4.py",
