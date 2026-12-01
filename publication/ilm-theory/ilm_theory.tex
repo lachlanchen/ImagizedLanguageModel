@@ -827,6 +827,59 @@ A script puts meaning at one of its layers of signs: the Chinese character, the 
 \end{design}
 
 %======================================================================
+\section{Against a trained network: units that learn while they read}\label{sec:mixer}
+
+Every comparison so far was with a network trained here on one processor. This section measures the learner against a released transformer, asks from first principles where the difference comes from, and replaces the count system's fixed shares by units that learn.
+
+\subsection{The problem, stated from the ground up}
+
+A language model is the probability of the next sign given the signs before it, and its quality is its loss in bits per sign. The loss of any learner is the language's own unpredictability, plus what the learner has not seen enough text to know, plus what its form cannot express, plus what its training has not yet reached. To learn efficiently is to remove the three excesses with the fewest operations per sign of training text. Gradient descent on $P$ weights does work proportional to $P$ for every sign and passes over the text several times; a count changes one cell per sign, once. That ratio is the thousand-fold figure measured in \cref{sec:ilmu}, and it holds only up to the quality that counting reaches.
+
+Two kinds of regularity have to be learned. \emph{Facts}: which signs and phrases occur and follow one another; many, following from nothing, needing only to be stored and found. \emph{Structure}: few regularities, each applying to sequences never met, so that a context not met must be treated like the contexts that were. Counting has one notion of alike, namely identical. Whether a richer notion can be learned by updates that are local and made once is the open question on which the cost of a language model turns.
+
+\emph{The baseline.} MiniMind is a transformer of 26 million parameters trained for about 1.2 hours on one RTX 3090 on 1.2 GB of Chinese text. On a held-back slice of that text (which it was trained on) it scores 2.335 bits per character; the count system built from the first 2\% of the same file in 9 CPU-seconds scores 4.508. Counting is far cheaper and far worse.
+
+\begin{theorem}[What a join can gain, and what larger units can save]\label{thm:bounds}
+For two predictions $p,q\ge0$ of the same event, not both zero, the even join $(p+q)/2$ has surprisal at most $-\log\max(p,q)+\log 2$: no way of joining two learners can gain more than one bit per event over joining them evenly, and the even join is never more than one bit behind the better learner at any event. If a model spends $b$ operations per sign in a body that could instead be run once per $k$ signs, and $s$ per sign in a part that spells the signs out, its cost per sign with units of $k$ signs is $b/k+s$, which lies between $s$ and $b+s$: larger units save only the body. \checked{Layers.even\_join\_within\_one\_bit, Layers.larger\_units\_save\_only\_the\_body, Layers.units\_divide\_the\_body}
+\end{theorem}
+
+\emph{Facts and structure are separable (E60, E62).} On Chinese Wikipedia, which MiniMind never read, the network unchanged scores 5.959 bits per character, a count memory written from $2^{23}$ characters of Wikipedia in 62 CPU-seconds 6.124, and the two joined with one fixed share 5.230, which is 0.729 below the network [0.694, 0.765]. The registered bar was 0.8, so the registered decision fails; the join is below both parts, and the better of the two at each token would give 4.571. On fresh text (E62) one logistic unit that learns while it reads, from a context cell and two running averages of which part has been right, joins them at 4.593 against 4.666 for the fixed share; all four predictions held.
+
+\subsection{Many views, each a count; units that learn locally}
+
+\begin{definition}[View mixer]
+The signs are the leaves of a binary tree, and predicting a sign is answering the yes-or-no questions on its path. A \emph{view} maps the history to a context. For every question each view keeps a cell for its context holding two small counts, and has a \emph{unit}: with $z$ the log odds of the estimate it refines and $s$ the cell's pair of counts, the unit says $\sigma(w_sz+b_s)$. Joining units say $\sigma(\sum_iw_{c,i}x_i)$ of the views' log odds $x_i$, with the weight vector chosen by a small context $c$. After the answer $y$ every unit moves its weights by a step $\eta$ times its own error $y-\sigma(\cdot)$ times its input. Nothing is propagated from one unit to another.
+\end{definition}
+
+\begin{theorem}[A tree of questions is a model]\label{thm:tree}
+Whatever probabilities the questions' answers are given, the products along the paths give every sign a probability and these sum to one. \checked{Mixer.paths\_sum\_to\_one}
+\end{theorem}
+
+\begin{theorem}[Independent evidence adds in the exponent]\label{thm:exponent}
+Let the answer be yes with probability $\pi$ beforehand, and let two observations be independent given the answer, with likelihoods $a_1,a_0$ and $b_1,b_0$ under yes and no. Then the odds given both are the odds given each, multiplied, over the odds beforehand; in logarithms,
+\[\operatorname{logit}P(\text{yes}\mid a,b)=\operatorname{logit}P(\text{yes}\mid a)+\operatorname{logit}P(\text{yes}\mid b)-\operatorname{logit}\pi .\]
+A joining unit with weights one computes exactly this. Weights below one are what dependence between views calls for, and the unit learns them. \checked{Mixer.odds\_multiply, Mixer.evidence\_adds\_in\_the\_exponent}
+\end{theorem}
+
+\begin{theorem}[A unit is never far behind the best fixed weights]\label{thm:regret}
+Write $\ell(y,z)=\log(1+e^z)-yz$ for the loss in nats of a unit whose sum is $z$ when the answer is $y$; it equals $-\log\sigma(z)$ for yes and $-\log(1-\sigma(z))$ for no. It lies above each of its tangents, $\ell(y,a)+(\sigma(a)-y)(b-a)\le\ell(y,b)$, and is convex. Let inputs $x_t$ be no longer than $X$, answers $y_t\in[0,1]$, and $w_{t+1}=w_t-\eta\,(\sigma(\langle w_t,x_t\rangle)-y_t)\,x_t$. Then for every $T$, every sequence of inputs and answers, and every fixed $u$,
+\[\sum_{t<T}\ell(y_t,\langle w_t,x_t\rangle)-\sum_{t<T}\ell(y_t,\langle u,x_t\rangle)\;\le\;\frac{\lVert w_0-u\rVert^2}{2\eta}+\frac{\eta\,T\,X^2}{2}.\]
+With $\eta=\lVert u\rVert/(X\sqrt T)$ and $w_0=0$ the bound is $\lVert u\rVert X\sqrt T$, and the excess per answer goes to zero as the text grows. No assumption is made about where the text comes from. Taking $u$ to be all weight on one view: a joining unit is within the same bound of its best single view. \checked{Mixer.loss\_of\_yes, Mixer.loss\_of\_no, Mixer.loss\_above\_tangent, Mixer.loss\_convex, Mixer.steps\_telescope, Mixer.unit\_within\_best\_fixed\_weights, Mixer.bound\_with\_the\_best\_step, Mixer.excess\_per\_answer\_vanishes, Mixer.join\_within\_best\_view}
+\end{theorem}
+
+The devices are those of statistical data compression (context mixing, indirect counts, match models) and \cref{thm:regret} is the bound of online gradient descent. What is added here: the units are signs, not bytes; the tree is a code by likeness, so that a count at a fork is a count for a class of signs; a code can be built from the glyphs' shapes alone; and views count the content signs met earlier and the passage being read.
+
+% E64RESULTS (the paragraph of the test goes here when its result is frozen)
+
+\begin{design}
+Give facts to counting, in many views, joined by units that each solve their own convex problem as the text goes by. Let the learner go on learning on the page it reads; it is cheap enough to. Build the signs' code from likeness, of which the glyph's image supplies a part for nothing. Ask a network only for what is left, which the measurement locates: the use of the passage so far.
+\end{design}
+
+\begin{falsifier}
+A network of MiniMind's shape trained beside this learner (its loss computed on the join) that needs as much computation to reach a given quality as the same network trained alone. Registered as E61; it needs a graphics card and has not been run.
+\end{falsifier}
+
+%======================================================================
 \section{Insights from other fields that change a design}
 %======================================================================
 
