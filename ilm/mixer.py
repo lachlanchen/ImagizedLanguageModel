@@ -125,7 +125,7 @@ def neighbour_vectors(ids, n, dim=64, seed=0):
     return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
 
 
-def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, recent_with_last=0, recent_words=0, recent_words_with_word=0, page=(), stretch=(), since=0, after=0, aux=(), opening=(), width=12):
+def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, recent_with_last=0, recent_words=0, recent_words_with_word=0, page=(), stretch=(), since=0, after=0, aux=(), opening=(), meaning=(), width=12):
     """The table of views. orders: the last k signs (a chain, each refining the one before).
     skips: tuples of distances back, e.g. (2,), (2, 3), (1, 3). classes: tuples of (distance, depth):
     the sign that far back, known only to `depth` questions of its code. words: 1 the word so far,
@@ -140,7 +140,8 @@ def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, rece
     (alone, with the last sign) and which member it was (with the count); for an `after` class the sign that
     followed its last member (with the last sign). aux: (columns of the caller's own marks, words, signs back).
     opening: views of how the passage began, each (which of its first two signs, signs back), e.g. ((0,), (1,)): the first
-    sign of the passage together with the last sign."""
+    sign of the passage together with the last sign. meaning: views of the class of the passage's meaning (given to `Mixer`
+    as `meaning_vectors`), each the signs back to join it with, e.g. () or (1,)."""
     rows = [(tuple((d, 0) for d in range(1, k + 1)), 0, 1, ()) for k in orders]
     rows += [(tuple((d, 0) for d in s), 0, 0, ()) for s in skips]
     rows += [(tuple(c), 0, 0, ()) for c in classes]
@@ -152,6 +153,7 @@ def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, rece
     rows += [(tuple((d, 0) for d in back), w, 0, (-200,)) for w, back in page]
     rows += [(tuple((d, 0) for d in back), w, 0, (-201,)) for w, back in stretch]
     rows += [(tuple((d, 0) for d in back), 0, 0, tuple(-202 - c for c in cols)) for cols, back in opening]
+    rows += [(tuple((d, 0) for d in back), 0, 0, (-204,)) for back in meaning]
     for k in range(since):  # marks of class k: -(300 + 3k) its count, -(301 + 3k) which member, -(302 + 3k) what followed
         rows += [((), 0, 0, (-(300 + 3 * k),)), (((1, 0),), 0, 0, (-(300 + 3 * k),)), ((), 0, 0, (-(300 + 3 * k), -(301 + 3 * k)))]
     rows += [(((1, 0),), 0, 0, (-(302 + 3 * (since + k)),)) for k in range(after)]
@@ -249,12 +251,13 @@ def _count(cell, i, ck, y, L, fold):
 
 @njit(cache=True)
 def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, nodes, child, root, offs, pref, wordk, chain, auxc, vbits, start, anchor, letter, content,
-         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, bcell, wb_prev, wb_own, curp, bfam, fcell, wf_prev, wf_own, wcell, ww_prev, ww_own, learn):
+         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, bcell, wb_prev, wb_own, curp, bfam, fcell, wf_prev, wf_own, wcell, ww_prev, ww_own, mvecs, mplanes, mvec, mstate, learn):
     V = offs.shape[0]
     L, fold, match_min, refine, gap, word_min = par[0], par[1], par[2], par[3], par[4], par[5]
     lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
     page_sign, page_len, page, stretch_len = par[8], par[9], si[3], par[10]
     pstart = si[4]  # where the passage being read began
+    MB_ = par[17]  # hyperplanes that cut the passage's meaning vector into classes (0: none)
     R = runs.shape[0]  # memories of what followed the last k signs: one cell a context
     rbits = par[11]
     B, bbits, bscope = par[12], par[13], par[14]  # the content signs of the passage, superposed: so many of them, the cells of their table, and 1 if only those of this passage count
@@ -294,9 +297,17 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
             if t > 0 and ids[t - 1] == page_sign:
                 page += 1
                 pstart = t
+                if MB_ > 0:
+                    for i in range(mvec.shape[0]):
+                        mvec[i] = 0.0
+                    mstate[0] = 0
         else:
             page = t // page_len
             pstart = page * page_len
+            if MB_ > 0 and mstate[1] != page:
+                for i in range(mvec.shape[0]):
+                    mvec[i] = 0.0
+                mstate[0], mstate[1] = 0, page
         u = t - gap  # the content signs met on the page, most recent first
         if u >= 0 and cur.shape[0] > 0 and content[ids[u]] > 0:
             m = ids[u] + 1
@@ -341,6 +352,8 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     val = np.uint64(ids[pstart] + 1) if t > pstart else np.uint64(0)
                 elif a == -203:  # its second sign
                     val = np.uint64(ids[pstart + 1] + 1) if t > pstart + 1 else np.uint64(0)
+                elif a == -204:  # the class of the passage's meaning: its signs' vectors superposed, cut by hyperplanes
+                    val = np.uint64(mstate[0])
                 else:  # a mark of a class of signs the model keeps track of
                     k, kind = (-a - 300) // 3, (-a - 300) % 3
                     at = last_member[k]
@@ -881,6 +894,16 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     if m >= match_min:
                         mlen, mptr = m, cand
             mtab[mi] = t + 1
+        if MB_ > 0 and content[s] > 0:  # a content sign adds its vector to the meaning of the passage
+            for i in range(mvec.shape[0]):
+                mvec[i] += mvecs[s, i]
+            c = 1
+            for h in range(MB_):
+                z = 0.0
+                for i in range(mvec.shape[0]):
+                    z += mplanes[h, i] * mvec[i]
+                c = c * 2 + (1 if z > 0.0 else 0)
+            mstate[0] = c
         if letter[s] > 0:  # the word so far and the words before it
             wh = (wh ^ np.uint64(letter[s])) * K2
             wh ^= wh >> np.uint64(29)
@@ -926,11 +949,13 @@ class Mixer:
     Chinese, a class of its code by glyph shape); each content sign of the passage then also speaks for its family, in a
     table of its own: the meaning of a passage superposed from what its signs look like. bag_words: if k > 0, the last k
     different long words met (`word_min` letters or more; needs `letter`) are superposed in the same way, in a table of
-    their own: for scripts whose meaning stands in words."""
+    their own: for scripts whose meaning stands in words. meaning_vectors: for each sign a vector (for instance its company,
+    `neighbour_vectors`); the content signs of the passage are superposed into one meaning vector, which `meaning_bits`
+    random hyperplanes cut into a class for the `meaning` views: passages of a like meaning share their counts."""
 
-    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp", "bfam", "fcell", "wf_prev", "wf_own", "wcell", "ww_prev", "ww_own")
+    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp", "bfam", "fcell", "wf_prev", "wf_own", "wcell", "ww_prev", "ww_own", "mvec", "mstate")
 
-    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
@@ -962,8 +987,17 @@ class Mixer:
             raise ValueError("compact cells keep a sign below 65,536 and counts up to 127")
         if len(self.runs) and n > 65536:
             raise ValueError("the memories of what followed (runs=) hold signs below 65,536")
-        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage)), int(bag_family is not None), int(bag_words)], np.int64)
-        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words))
+        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage)), int(bag_family is not None), int(bag_words), int(meaning_bits) if meaning_vectors is not None else 0], np.int64)
+        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words), meaning_bits=int(meaning_bits))
+        if meaning_vectors is None:
+            self.mvecs, self.mplanes = np.zeros((1, 1)), np.zeros((1, 1))
+        else:  # the signs' vectors, each of length one, and hyperplanes drawn once
+            v = np.asarray(meaning_vectors, np.float64)
+            if len(v) != n:
+                raise ValueError("meaning_vectors gives a vector for each sign")
+            self.mvecs = np.ascontiguousarray(v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-12))
+            self.mplanes = np.random.default_rng(20261201).standard_normal((int(meaning_bits), v.shape[1]))
+        self.mvec, self.mstate = np.zeros(self.mvecs.shape[1]), np.zeros(2, np.int64)
         self.wcell = np.zeros((1 << bag_bits) if bag_words else 2, np.uint32)
         self.ww_prev, self.ww_own = np.ones((limit + 1) ** 2), np.zeros((limit + 1) ** 2)
         self.bfam = np.zeros(1, np.int64) if bag_family is None else np.ascontiguousarray(bag_family, np.int64)
@@ -998,7 +1032,7 @@ class Mixer:
         aux = np.zeros((1, 1), np.int64) if aux is None else np.ascontiguousarray(aux, np.int64)
         return _run(ids, begin, end, write_from, rnd, temperature, aux, t["node"], t["bit"], t["length"], t["nodes"], t["child"], t["root"], tb["offs"], tb["pref"], tb["wordk"], tb["chain"], tb["auxc"],
                     self.vbits, self.start, self.anchor, self.letter, self.content, self.par, self.cell, self.w_prev, self.w_own, self.base, self.base_n, self.match_worth,
-                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, self.runs, self.rtab, self.rworth, self.trie, self.bcell, self.wb_prev, self.wb_own, self.curp, self.bfam, self.fcell, self.wf_prev, self.wf_own, self.wcell, self.ww_prev, self.ww_own, learn)
+                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, self.runs, self.rtab, self.rworth, self.trie, self.bcell, self.wb_prev, self.wb_own, self.curp, self.bfam, self.fcell, self.wf_prev, self.wf_own, self.wcell, self.ww_prev, self.ww_own, self.mvecs, self.mplanes, self.mvec, self.mstate, learn)
 
     def read(self, ids, begin=0, end=None, aux=None, learn=True):
         """Bits for the signs ids[begin:end], each predicted from what came before it; with `learn`, learned from afterwards.
@@ -1010,10 +1044,10 @@ class Mixer:
         """The next `n` signs after `ids` (which it must have read up to its end), drawn question by question."""
         ids = np.ascontiguousarray(ids, np.int64)
         out = np.concatenate([ids, np.zeros(n, np.int64)])
-        keep = [a.copy() for a in (self.si, self.su, self.cur, self.curw, self.last_member, self.mtab, self.curp)] if not learn else None
+        keep = [a.copy() for a in (self.si, self.su, self.cur, self.curw, self.last_member, self.mtab, self.curp, self.mvec, self.mstate)] if not learn else None
         self._go(out, len(ids), len(out), len(ids), np.random.default_rng(seed).random((n, MAXD)), float(temperature), None, learn)
         if keep is not None:  # the page it wrote is not part of what it has read
-            self.si[:], self.su[:], self.cur[:], self.curw[:], self.last_member[:], self.mtab[:], self.curp[:] = keep
+            self.si[:], self.su[:], self.cur[:], self.curw[:], self.last_member[:], self.mtab[:], self.curp[:], self.mvec[:], self.mstate[:] = keep
         return out[len(ids):]
 
     def save(self, folder):
@@ -1021,7 +1055,7 @@ class Mixer:
         folder.mkdir(parents=True, exist_ok=True)
         for k in self.STATE:
             np.save(folder / f"{k}.npy", getattr(self, k))
-        np.savez_compressed(folder / "shape.npz", letter=self.letter, content=self.content, tracked=self.tracked, **{f"tree_{k}": np.asarray(v) for k, v in self.tree.items()}, **{f"table_{k}": v for k, v in self.table.items()})
+        np.savez_compressed(folder / "shape.npz", letter=self.letter, content=self.content, tracked=self.tracked, mvecs=self.mvecs, mplanes=self.mplanes, **{f"tree_{k}": np.asarray(v) for k, v in self.tree.items()}, **{f"table_{k}": v for k, v in self.table.items()})
         (folder / "config.json").write_text(json.dumps(self.config, indent=1) + "\n")
 
     @classmethod
@@ -1035,6 +1069,9 @@ class Mixer:
         for k in cls.STATE:
             if (folder / f"{k}.npy").exists():
                 setattr(m, k, np.load(folder / f"{k}.npy", mmap_mode="r+" if mmap else None))
+        if "mvecs" in z.files and z["mvecs"].shape[0] > 1:  # a model that keeps the meaning of its passage
+            m.mvecs, m.mplanes = z["mvecs"], z["mplanes"]
+            m.par[17] = len(m.mplanes)
         if len(m.si) < 5:  # saved before the model knew where its passage began
             m.si = np.concatenate([m.si, np.zeros(5 - len(m.si), np.int64)])
         if len(m.bfam) > 1:  # a model whose signs speak for their families

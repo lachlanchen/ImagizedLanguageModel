@@ -5,6 +5,7 @@ with tables a quarter the size, and its loss is taken on the last half of what i
     longer    the last 1 to 8 tokens
     chain     the same memory laid out otherwise: four times the cells for the views of the last 2 to 5 tokens, a quarter for every view that joins
               a mark (a content token met earlier, the passage, the stretch) with the last tokens
+    meaningK  views of the class of the passage's meaning (its content signs' vectors of company superposed, cut by K hyperplanes)
     opening   views of how the passage began (its first and second sign), alone and with the last signs
     bag       the last 32 (bag16: 16) different content tokens of the passage superposed (`bag=`); with wide, whatever passage they stood in
     admit     compact, and a sign that would take the place of a cell that has counted more than once lowers its count instead
@@ -53,7 +54,7 @@ def main():
     S = e64.CHINESE
     v = dict(S["views"])
     extra = {}
-    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening") for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12") for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:
@@ -80,6 +81,10 @@ def main():
         aux[:, 0] = np.where(pos > begin, ids[np.minimum(begin, len(ids) - 1)] + 1, 0)  # known once the first sign has been read
         aux[:, 1] = np.where(pos > begin + 1, ids[np.minimum(begin + 1, len(ids) - 1)] + 1, 0)
         v["aux"] = [((0,), 0, ()), ((0,), 0, (1,)), ((0, 1), 0, ()), ((0, 1), 0, (1,)), ((0,), 0, (1, 2))]
+    for x in parts:
+        if x.startswith("meaning"):  # the passage's content signs superposed by their vectors of company, cut into 2^k classes
+            v["meaning"] = [(), (1,), (1, 2)]
+            extra.update(meaning_vectors=mixer.neighbour_vectors(first, info["signs"]), meaning_bits=int(x[7:]))
     table = mixer.views(**v)
     if "chain" in parts:  # the same memory laid out otherwise
         order = (table["offs"] > 0).sum(1)
