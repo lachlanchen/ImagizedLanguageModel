@@ -173,7 +173,7 @@ def upright(line, slant):
     return (y * 255).round().clamp(0, 255).numpy().astype(np.uint8)
 
 
-def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, max_atoms=4, max_width=40, k=8, beam=24, labels=None, always=False, margin=8.0, depth=0.45, dirt=0.0):
+def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap, max_atoms=4, max_width=40, k=8, beam=24, labels=None, always=False, margin=8.0, depth=0.45, dirt=0.0, words=None):
     """Read one line. Returns (signs, pieces): the signs in order (spaces included) and,
     for every sign that is not a space, the cell it was read from.
     weight: shape weight per unit of similarity; ink_mean: the ink of an average printed character.
@@ -184,7 +184,13 @@ def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap,
     ink may be left unread, as dirt on the page (E56). Ink left unread costs what the
     same ink read perfectly would have gained (`weight` times its share), so a speck is
     passed over for almost nothing and a full stop is not; the gap to the next letter
-    is then measured from the last piece that was read."""
+    is then measured from the last piece that was read.
+    words: if given, the word layer helps the eye (the joined model of E57 inside the
+    search): dict(index: word -> number, mem: the count memory over words, share: the
+    share a of the letter route, vocab: the reader's characters). When a word is
+    closed by a gap its probability by letters, P_l, is replaced by (1 - a) P_word +
+    a P_l; a word the reader knows is thereby preferred to a string of letters that
+    is none."""
     model = gap if callable(gap) else (lambda x, cut=gap: (0.0, -np.inf) if x <= cut else (-np.inf, 0.0))
     A = atoms(line, always=always, depth=depth)
     if not A:
@@ -215,34 +221,72 @@ def read_line(line, eye, known, mem, eps, n_vocab, space, weight, ink_mean, gap,
         by_start.setdefault(i, []).append(s)
     logp = lambda ctxs, ys: np.log((1 - eps) * mem.prob(np.asarray(ctxs, np.int64), np.asarray(ys, np.int64)) + eps / n_vocab)
     h3 = lambda signs: ([1, 1, 1] + [v + 2 for v in signs])[-3:]
-    # beam over atoms: a state is (score, signs so far, pieces so far)
-    beams = {0: [(0.0, (), (), None)]}  # the last entry: the column at which the last piece read ended
+    # beam over atoms: a state is (score, signs so far, pieces so far, the column at which the last piece read ended,
+    # the log-probability by letters of the word being read, the three words before it)
+    def closed(batch, cost):
+        """For states whose word is closed by a gap that costs `cost` by letters: what the word layer adds, and the words then before."""
+        if words is None:
+            return [(0.0, st[5]) for st in batch]
+        out, idx, rows = [(0.0, st[5]) for st in batch], [], []
+        for r, st in enumerate(batch):
+            signs = st[1]
+            n = 0
+            while n < len(signs) and signs[-1 - n] != space:
+                n += 1
+            if n == 0:
+                continue
+            w = words["index"].get("".join(words["vocab"][v] for v in signs[len(signs) - n :]), -1)
+            out[r] = (None, (st[5] + (w + 2 if w >= 0 else 0,))[-3:])
+            idx.append(w)
+            rows.append(r)
+        if rows:
+            ctx = np.asarray([batch[r][5] for r in rows], np.int64)
+            y = np.asarray(idx, np.int64)
+            pw = np.zeros(len(rows))
+            seen = y >= 0
+            if seen.any():
+                pw[seen] = words["mem"].prob(ctx[seen], y[seen] + 2)
+            a = words["share"]
+            for r, p in zip(rows, pw):
+                by_letters = batch[r][4] + float(cost[r])  # log P_l of the word and its gap
+                out[r] = (float(np.log((1 - a) * p * np.exp(-by_letters) + a)), out[r][1])
+        return out
+
+    beams = {0: [(0.0, (), (), None, 0.0, (0, 0, 0))]}
     for i in range(len(A)):
         if i not in beams:
             continue
         states = sorted(beams.pop(i), key=lambda z: -z[0])[:beam]
         if dirt and atom_ink[i] < dirt:  # this run of ink may be dirt: passed over at the cost of its ink
-            beams.setdefault(i + 1, []).extend((score - weight * atom_ink[i], signs, pieces, end) for score, signs, pieces, end in states)
-        gaps_here = [model(A[i][0] - end) if end is not None else (0.0, -np.inf) for _, _, _, end in states]
-        starts = [(score + inside, signs, pieces) for (score, signs, pieces, _), (inside, between) in zip(states, gaps_here) if inside >= between - margin]  # not clearly a space: the letters may belong to one word
+            beams.setdefault(i + 1, []).extend((st[0] - weight * atom_ink[i],) + st[1:] for st in states)
+        gaps_here = [model(A[i][0] - st[3]) if st[3] is not None else (0.0, -np.inf) for st in states]
+        starts = [(st[0] + inside, st[1], st[2], st[4], st[5]) for st, (inside, between) in zip(states, gaps_here) if inside >= between - margin]  # not clearly a space: the letters may belong to one word
         spaced = [(st, between) for st, (inside, between) in zip(states, gaps_here) if between >= inside - margin]  # not clearly inside a word: a space may stand here, at its cost under the memory
         if spaced:
             cost = logp([h3(st[1]) for st, _ in spaced], [space + 2] * len(spaced))
-            starts += [(st[0] + between + float(c), st[1] + (space,), st[2]) for (st, between), c in zip(spaced, cost)]
+            more = closed([st for st, _ in spaced], cost)
+            starts += [(st[0] + between + float(c) + add, st[1] + (space,), st[2], 0.0, before) for (st, between), c, (add, before) in zip(spaced, cost, more)]
         here = by_start.get(i, [])
         if not here or not starts:
             continue
         cand = np.concatenate([top[s] for s in here])  # every sign offered by a piece that starts here
-        ctx = np.asarray([h3(signs) for _, signs, _ in starts], np.int64)
+        ctx = np.asarray([h3(st[1]) for st in starts], np.int64)
         lp = logp(np.repeat(ctx, len(cand), 0), np.tile(cand + 2, len(starts))).reshape(len(starts), len(cand))  # one call to the memory for this atom
         for a, s in enumerate(here):
             j = segs[s][1]
             shape = weight * sim[s] * ink[s]
             end = A[j - 1][1]
-            for b, (score, signs, pieces) in enumerate(starts):
+            for b, (score, signs, pieces, by_letters, before) in enumerate(starts):
                 for m in range(k):
-                    beams.setdefault(j, []).append((score + float(shape[m]) + float(lp[b, a * k + m]), signs + (int(top[s, m]),), pieces + (s,), end))
-    final = max(beams.get(len(A), [(0.0, (), (), None)]), key=lambda z: z[0])
+                    step = float(lp[b, a * k + m])
+                    beams.setdefault(j, []).append((score + float(shape[m]) + step, signs + (int(top[s, m]),), pieces + (s,), end, by_letters + step, before))
+    last = beams.get(len(A), [(0.0, (), (), None, 0.0, (0, 0, 0))])
+    if words is None:
+        final = max(last, key=lambda z: z[0])
+    else:  # the line's end closes its last word
+        cost = logp([h3(st[1]) for st in last], [space + 2] * len(last))
+        more = closed(last, cost)
+        final = last[int(np.argmax([st[0] + float(c) + add for st, c, (add, _) in zip(last, cost, more)]))]
     pieces = [cells[s] for s in final[2]]
     return list(final[1]), pieces
 
@@ -305,7 +349,7 @@ def to_size(line, scale):
     return out
 
 
-def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2, own_height=None, sense_for_gaps=False, always=False, depth=0.45, max_atoms=4, letter=None, dirt=0.0):
+def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, printed, rounds=3, alike=0.97, reference=None, passes=2, own_height=None, sense_for_gaps=False, always=False, depth=0.45, max_atoms=4, letter=None, dirt=0.0, words=None):
     """Read a page given as line images, with no cell given. Each line is read by
     `read_line`; then the page decides what each of its pieces is (`ilm.settle`):
     pieces that look alike are one form (`same_form`). With passes=2 the reader then
@@ -335,7 +379,7 @@ def read_lines(images, eye, known, mem, eps, n_vocab, space, weight, ink_mean, p
     for _ in range(passes):
         read, cells, where = [], [], []
         for li, im in enumerate(images):
-            signs, pieces = read_line(im, eye, protos, mem, eps, n_vocab, space, weight, ink_mean, gap, labels=labels, always=always, depth=depth, max_atoms=max_atoms, dirt=dirt)
+            signs, pieces = read_line(im, eye, protos, mem, eps, n_vocab, space, weight, ink_mean, gap, labels=labels, always=always, depth=depth, max_atoms=max_atoms, dirt=dirt, words=words)
             read.append(signs)
             k = 0
             for pos, s in enumerate(signs):
