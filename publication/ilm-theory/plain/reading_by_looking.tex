@@ -256,7 +256,7 @@ An old script is not a different typeface. It is a different set of shapes, and 
 \end{itemize}
 
 \head{9. What is proved, in plain words}
-The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 238 such results. Among them:
+The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 254 such results. Among them:
 \begin{itemize}[leftmargin=1.4em]
 \item Measuring position in ink ignores every stretching of the page. Stroke direction ignores how heavy the ink is.
 \item An eye with these properties needs \emph{one} example of each character. A reader that only memorises pictures needs one example for every character in every variation: the saving is the number of variations.
@@ -304,6 +304,31 @@ A stray speck is handled by the reading itself: the model may leave a mark unrea
 
 \medskip
 CAMPLAIN
+\fi
+
+\ifdefined\nLayJoined
+\head{9c. Where the meaning is: letters, words and characters}
+Everything so far was built for Chinese and then handed to English unchanged, and one part of it stopped working. The picture of what a page is about (section 8), which helped a good deal in Chinese, did almost nothing in English.
+
+The reason is simple once seen. Writing is made of signs in layers: strokes make a character or a letter, letters make a word, words make a page. Every script puts \emph{meaning} at one of those layers. A Chinese character means something by itself. An English letter does not; you have to go one layer up, to the word. Our model remembered the last three signs. Three Chinese characters are a phrase. Three English letters are a piece of a word.
+
+So we ran the very same model a second time, one layer up: on words (whatever stands between two gaps) instead of letters. Nothing new was invented and nothing was trained. Then we joined the two. For each word the model has two ways to guess it: as a word it has seen before, or letter by letter. We proved that the two can be combined so that the result is never much worse than the better of the two on any word, and that the combined model still predicts one letter at a time, so its score can be compared fairly with every earlier one.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.78\linewidth, height=38mm, xmin=0, xmax=2.6, bar width=9pt, ytick=data, yticklabels={letters only, letters and words, {with word meaning pictures}}, y dir=reverse, xlabel={bits per character on new English text (lower is better)}, nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=3]{\pgfplotspointmeta}}, nodes near coords style={font=\small}, axis lines*=left, tick style={draw=none}, enlarge y limits=0.3, xmajorgrids, grid style={gray!20}]
+\addplot[fill=gray!55, draw=none] coordinates {(\nLayLetters,0) (\nLayJoined,1) (\nLayImage,2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+On English text the model had never seen, guessing got clearly better: from \nLayLetters{} to \nLayJoined{} bits per character. That is the largest single improvement we have found for English, and it took some minutes of counting on an ordinary processor. All five predictions we had written down beforehand held.
+
+With words as signs, the pictures of meaning had something to attach to. Each common word gets a picture of the company it keeps. The picture of a page is simply all its words' pictures laid on top of one another, in any order, and the next word is expected to fit that combined picture. This helped a little more (to \nLayImage). When we scrambled which word owned which picture, it hurt instead, so the help comes from the pictures and not from the machinery.
+
+\ifdefined\nSignGain Then the opposite test. Chinese has no gaps, so we let the model find groups of characters that keep turning up together (it found \nSignFound{} of them, and they are real words) and ran the same second layer over those. If our explanation is right, this should help only a little, because the Chinese character already carries meaning. It helped a little: \nSignGain{} bits per character, about a twentieth of what the word layer gave English. We had predicted less than a fifth.\fi
+
+One model, two scripts, opposite answers, and both for the same reason: \emph{put the second layer where the signs begin to mean something.} We should be plain about what this does not show. The model has become better at guessing what comes next. That is not the same as understanding, and we do not claim it.
 \fi
 
 \head{10. What did not work}
