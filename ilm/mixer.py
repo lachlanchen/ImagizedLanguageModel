@@ -1,0 +1,446 @@
+"""Many counted views of the context, mixed by units that learn while they read.
+
+Every sign has a code: its path through a binary tree over the signs (`tree_by_frequency`,
+`tree_by_likeness`). Predicting a sign is answering the yes/no questions on its path.
+A view is one way of looking at the history (the last k signs, signs with some skipped,
+the word so far, coarse classes of earlier signs read off the same tree, the longest
+stretch met before). For each question, each view keeps two small counts for its
+context. What a pair of counts is worth is itself learned (a table per view), and the
+views are joined in the exponent by units whose weights are picked by a small context
+and moved one small step after every answer. Nothing is fitted beforehand and nothing is
+propagated backward: one pass, each unit with its own convex problem.
+
+    bits = run(ids, tree, views(...), ...)      # bits for every position, learning as it goes
+"""
+
+import heapq
+
+import numpy as np
+from numba import njit
+
+MAXD = 56
+
+
+def _paths(n, parent, side, root):
+    """For every leaf: the internal nodes on its path from the root (numbered from 0) and the turns taken."""
+    node = np.zeros((n, MAXD), np.int32)
+    bit = np.zeros((n, MAXD), np.int8)
+    length = np.zeros(n, np.int32)
+    for s in range(n):
+        path, x = [], s
+        while x != root:
+            path.append((parent[x] - n, side[x]))
+            x = parent[x]
+        path.reverse()
+        if len(path) > MAXD:
+            raise ValueError("code deeper than MAXD")
+        length[s] = len(path)
+        for d, (j, b) in enumerate(path):
+            node[s, d], bit[s, d] = j, b
+    return dict(node=node, bit=bit, length=length, nodes=n - 1)
+
+
+def tree_by_frequency(counts):
+    """Huffman's tree: frequent signs have short paths; which signs share a branch means nothing."""
+    n = len(counts)
+    heap = [(float(c) + 0.5, i) for i, c in enumerate(counts)]
+    heapq.heapify(heap)
+    parent, side, nxt = np.zeros(2 * n - 1, np.int64), np.zeros(2 * n - 1, np.int8), n
+    while len(heap) > 1:
+        a, b = heapq.heappop(heap), heapq.heappop(heap)
+        parent[a[1]], side[a[1]], parent[b[1]], side[b[1]] = nxt, 0, nxt, 1
+        heapq.heappush(heap, (a[0] + b[0], nxt))
+        nxt += 1
+    return _paths(n, parent, side, nxt - 1)
+
+
+def tree_by_likeness(counts, vectors):
+    """A tree in which signs that are alike share a branch, and frequent signs still have short paths:
+    each group is laid along its main direction of difference and cut where the mass halves."""
+    n = len(counts)
+    mass = np.asarray(counts, np.float64) + 0.5
+    X = np.asarray(vectors, np.float64)
+    parent, side = np.zeros(2 * n - 1, np.int64), np.zeros(2 * n - 1, np.int8)
+    nxt = [n]
+
+    def split(members):
+        if len(members) == 1:
+            return int(members[0])
+        me = nxt[0]
+        nxt[0] += 1
+        if len(members) == 2:
+            order = np.arange(2)
+        else:
+            w = mass[members]
+            Z = X[members] - (X[members] * w[:, None]).sum(0) / w.sum()
+            v = Z[int(np.argmax((Z * Z).sum(1) * w))].copy()  # the main direction, by repeated multiplication
+            for _ in range(12):
+                v = Z.T @ (w * (Z @ v))
+                v /= max(float(np.linalg.norm(v)), 1e-30)
+            order = np.argsort(Z @ v, kind="stable")
+        m = members[order]
+        c = np.cumsum(mass[m])
+        k = int(np.searchsorted(c, c[-1] / 2))
+        k = min(max(k, 0), len(m) - 2)
+        if k > 0 and abs(c[k - 1] - c[-1] / 2) < abs(c[k] - c[-1] / 2):
+            k -= 1
+        for part, b in ((m[: k + 1], 0), (m[k + 1 :], 1)):
+            child = split(part)
+            parent[child], side[child] = me, b
+        return me
+
+    import sys
+
+    sys.setrecursionlimit(100000)
+    root = split(np.arange(n))
+    return _paths(n, parent, side, root)
+
+
+def neighbour_vectors(ids, n, dim=64, seed=0):
+    """What stands before and after each sign, counted once and folded to `dim` numbers a side."""
+    from scipy import sparse
+
+    ids = np.asarray(ids)
+    R = np.random.default_rng(seed).standard_normal((n, dim)) / np.sqrt(dim)
+    uni = np.bincount(ids, minlength=n).astype(np.float64)
+    R = R / np.sqrt(uni + 1.0)[:, None]  # frequent neighbours count for less
+    pairs = sparse.coo_matrix((np.ones(len(ids) - 1), (ids[1:], ids[:-1])), shape=(n, n)).tocsr()  # row: a sign; column: what stood before it
+    out = np.concatenate([pairs @ R, pairs.T.tocsr() @ R], axis=1)
+    return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+
+
+def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), aux=(), width=12):
+    """The table of views. orders: the last k signs (a chain, each refining the one before).
+    skips: tuples of distances back, e.g. (2,), (2, 3), (1, 3). classes: tuples of (distance, depth):
+    the sign that far back, known only to `depth` questions of its code. words: 1 the word so far,
+    2 with the word before, 3 with the two before. aux: (columns of the caller's own marks, words, signs back),
+    e.g. ((0,), 1, ()) the mark in column 0 with the word so far."""
+    rows = [(tuple((d, 0) for d in range(1, k + 1)), 0, 1, ()) for k in orders]
+    rows += [(tuple((d, 0) for d in s), 0, 0, ()) for s in skips]
+    rows += [(tuple(c), 0, 0, ()) for c in classes]
+    rows += [((), w, 0, ()) for w in words]
+    rows += [(tuple((d, 0) for d in back), w, 0, tuple(cols)) for cols, w, back in aux]
+    V = len(rows)
+    offs, pref, auxc = np.zeros((V, width), np.int32), np.zeros((V, width), np.int32), np.zeros((V, 4), np.int32)
+    wordk, chain = np.zeros(V, np.int32), np.zeros(V, np.int32)
+    for v, (ctx, w, ch, cols) in enumerate(rows):
+        for i, (d, p) in enumerate(ctx):
+            offs[v, i], pref[v, i] = d, p
+        for i, c in enumerate(cols):
+            auxc[v, i] = c + 1
+        wordk[v], chain[v] = w, ch
+    return dict(offs=offs, pref=pref, wordk=wordk, chain=chain, auxc=auxc)
+
+
+@njit(cache=True)
+def _st(p):
+    return np.log(p / (1.0 - p))
+
+
+@njit(cache=True)
+def _sq(z):
+    if z > 30.0:
+        z = 30.0
+    if z < -30.0:
+        z = -30.0
+    return 1.0 / (1.0 + np.exp(-z))
+
+
+@njit(cache=True)
+def _clip(z, lim):
+    if z > lim:
+        return lim
+    if z < -lim:
+        return -lim
+    return z
+
+
+@njit(cache=True)
+def _run(ids, aux, node, bit, length, nodes, offs, pref, wordk, chain, auxc, vbits, anchor, letter, fold, L, lr_mix, lr_unit, match_min, refine, learn_from, freeze_at):
+    T, V = len(ids), offs.shape[0]
+    S = (L + 1) * (L + 1)
+    start = np.zeros(V + 1, np.int64)
+    for v in range(V):
+        start[v + 1] = start[v] + (np.int64(1) << vbits[v])
+    cell = np.zeros(start[V], np.uint32)  # for every view: a check byte and two small counts per context and question
+    w_prev = np.ones((V, S))  # a view's unit: how far to follow the estimate it refines, by its own pair of counts
+    w_own = np.zeros((V, S))
+    base = np.full(nodes, 0.5)
+    base_n = np.zeros(nodes)
+    MB = 12  # buckets of match length
+    match_worth = np.full(MB, 0.75)
+    NI = V + 3  # views, the bare question, the match, a constant
+    NC = 0
+    for v in range(V):
+        NC += chain[v]
+    # three first units, each choosing its weights by a different small context; one unit joins them
+    Wa = np.full((nodes, NI), 0.25)
+    Wb = np.full(((NC + 1) * MB, NI), 0.25)
+    Wc = np.full((1024, NI), 0.25)
+    U = np.full(((NC + 1) * MB, 3), 1.0 / 3)
+    RB = 33
+    Ra = np.zeros((nodes, RB))
+    Rb = np.zeros((1 << 18, RB))
+    for i in range(RB):
+        q = _sq((i - 16) * 0.5)
+        Ra[:, i] = q
+        Rb[:, i] = q
+    mtab = np.full(1 << 22, -1, np.int64)
+    mptr, mlen = -1, 0
+    bits = np.zeros(T, np.float32)
+    x = np.zeros(NI)
+    slot = np.zeros(V, np.int64)
+    state = np.zeros(V, np.int64)
+    fresh = np.zeros(V, np.uint8)
+    hv = np.zeros(V, np.uint64)
+    pv = np.zeros(V)
+    sv = np.zeros(V)
+    K1, K2, K3 = np.uint64(0x9E3779B97F4A7C15), np.uint64(0xC2B2AE3D27D4EB4F), np.uint64(0x165667B19E3779F9)
+    wh, pw1, pw2 = np.uint64(0), np.uint64(0), np.uint64(0)
+    for t in range(T):
+        s = ids[t]
+        learn = t >= learn_from and t < freeze_at
+        for v in range(V):  # the context of every view
+            h = np.uint64(v + 1) * K1
+            for i in range(offs.shape[1]):
+                o = offs[v, i]
+                if o == 0:
+                    break
+                q = 0
+                if t - o >= 0:
+                    c = ids[t - o]
+                    p = pref[v, i]
+                    q = (nodes + c + 1) if (p == 0 or p >= length[c]) else (node[c, p] + 1)
+                h = (h ^ np.uint64(q + 7 * o)) * K2
+                h ^= h >> np.uint64(29)
+            for i in range(auxc.shape[1]):
+                a = auxc[v, i]
+                if a == 0:
+                    break
+                h = (h ^ np.uint64(aux[t, a - 1] + 977 * a)) * K3
+                h ^= h >> np.uint64(29)
+            k = wordk[v]
+            if k >= 1:
+                h = (h ^ wh) * K2
+                h ^= h >> np.uint64(31)
+            if k >= 2:
+                h = (h ^ pw1) * K3
+                h ^= h >> np.uint64(31)
+            if k >= 3:
+                h = (h ^ pw2) * K1
+                h ^= h >> np.uint64(31)
+            hv[v] = h
+        ps = ids[mptr] if mlen > 0 else -1
+        mb = 0
+        if mlen > 0:
+            mb = 1
+            m = mlen
+            while m > 1 and mb < MB - 1:
+                m = (m * 2) // 3
+                mb += 1
+        agree = ps >= 0
+        prev_class, prev_sign = 0, 0
+        if t > 0:
+            c = ids[t - 1]
+            prev_sign = c
+            prev_class = (node[c, 9] if length[c] > 9 else nodes + c) & 1023
+        total = 0.0
+        for d in range(length[s]):
+            j, y = node[s, d], bit[s, d]
+            top = 0  # how many views of the chain have met their context at this question
+            p0 = base[j]
+            if p0 < 1e-4:
+                p0 = 1e-4
+            if p0 > 1 - 1e-4:
+                p0 = 1 - 1e-4
+            s0 = _st(p0)
+            x[V] = s0
+            last = s0
+            for v in range(V):
+                h = (hv[v] ^ np.uint64(j + 1)) * K3
+                h ^= h >> np.uint64(32)
+                i = start[v] + np.int64(h >> np.uint64(64 - vbits[v]))
+                ck = np.uint32((h & np.uint64(255)) | np.uint64(1))
+                e = cell[i]
+                if (e & np.uint32(255)) != ck:
+                    i2 = i ^ 1
+                    e2 = cell[i2]
+                    if (e2 & np.uint32(255)) == ck:
+                        i, e = i2, e2
+                    elif ((e2 >> np.uint32(8)) & np.uint32(255)) + (e2 >> np.uint32(16)) < ((e >> np.uint32(8)) & np.uint32(255)) + (e >> np.uint32(16)):
+                        i, e = i2, e2
+                slot[v] = i
+                if (e & np.uint32(255)) == ck:
+                    fresh[v] = 0
+                    state[v] = np.int64((e >> np.uint32(8)) & np.uint32(255)) * (L + 1) + np.int64(e >> np.uint32(16))
+                else:
+                    fresh[v] = 1
+                    state[v] = 0
+                st_ = state[v]
+                if chain[v] == 1:
+                    sv[v] = last
+                elif anchor[v] >= 0:
+                    sv[v] = x[anchor[v]]
+                else:
+                    sv[v] = s0
+                z = _clip(w_prev[v, st_] * sv[v] + w_own[v, st_], 14.0)
+                x[v] = z
+                pv[v] = _sq(z)
+                if chain[v] == 1:
+                    last = z
+                    if st_ != 0:
+                        top += 1
+            me = -1
+            if agree:
+                me = bit[ps, d]
+                zm = _st(match_worth[mb])
+                x[V + 1] = zm if me == 1 else -zm
+            else:
+                x[V + 1] = 0.0
+            x[V + 2] = 0.3
+            ia = j
+            ib = top * MB + (mb if agree else 0)
+            ic = prev_class
+            za, zb, zc = 0.0, 0.0, 0.0
+            for i in range(NI):
+                za += Wa[ia, i] * x[i]
+                zb += Wb[ib, i] * x[i]
+                zc += Wc[ic, i] * x[i]
+            za, zb, zc = _clip(za, 14.0), _clip(zb, 14.0), _clip(zc, 14.0)
+            z = U[ib, 0] * za + U[ib, 1] * zb + U[ib, 2] * zc
+            p = _sq(z)
+            pf = p
+            if refine:  # two tables say what the joined estimate has been worth, by question and by the sign before
+                r = (_clip(z, 7.999) + 8.0) * 2.0
+                lo = np.int64(r)
+                fr = r - lo
+                rb = np.int64(((np.uint64(prev_sign + 1) * K1) ^ (np.uint64(j + 1) * K2)) >> np.uint64(64 - 18))
+                pa = Ra[j, lo] * (1.0 - fr) + Ra[j, lo + 1] * fr
+                pb = Rb[rb, lo] * (1.0 - fr) + Rb[rb, lo + 1] * fr
+                pf = 0.5 * p + 0.2 * pa + 0.3 * pb
+            if pf < 1e-6:
+                pf = 1e-6
+            if pf > 1 - 1e-6:
+                pf = 1 - 1e-6
+            total -= np.log2(pf) if y == 1 else np.log2(1.0 - pf)
+            if learn:
+                e_ = y - p
+                U[ib, 0] += lr_mix * e_ * za
+                U[ib, 1] += lr_mix * e_ * zb
+                U[ib, 2] += lr_mix * e_ * zc
+                ea, eb, ec = y - _sq(za), y - _sq(zb), y - _sq(zc)
+                for i in range(NI):
+                    Wa[ia, i] += lr_mix * ea * x[i]
+                    Wb[ib, i] += lr_mix * eb * x[i]
+                    Wc[ic, i] += lr_mix * ec * x[i]
+                if refine:
+                    Ra[j, lo] += (y - Ra[j, lo]) * 0.02 * (1.0 - fr)
+                    Ra[j, lo + 1] += (y - Ra[j, lo + 1]) * 0.02 * fr
+                    Rb[rb, lo] += (y - Rb[rb, lo]) * 0.02 * (1.0 - fr)
+                    Rb[rb, lo + 1] += (y - Rb[rb, lo + 1]) * 0.02 * fr
+                for v in range(V):
+                    st_ = state[v]
+                    ev = y - pv[v]
+                    w_prev[v, st_] += lr_unit * ev * sv[v]
+                    w_own[v, st_] += lr_unit * ev
+                    i = slot[v]
+                    if fresh[v] == 1:
+                        h = (hv[v] ^ np.uint64(j + 1)) * K3
+                        h ^= h >> np.uint64(32)
+                        a0, a1 = 0, 0
+                        ck = np.uint32((h & np.uint64(255)) | np.uint64(1))
+                    else:
+                        e = cell[i]
+                        ck = e & np.uint32(255)
+                        a0, a1 = np.int64((e >> np.uint32(8)) & np.uint32(255)), np.int64(e >> np.uint32(16))
+                    if y == 1:
+                        if a1 < L:
+                            a1 += 1
+                        if a0 > 2:
+                            if fold == 1:
+                                a0 = a0 // 2 + 1
+                            elif fold == 2:
+                                a0 = a0 - (a0 + 3) // 4
+                            elif fold == 3:
+                                a0 = 2
+                    else:
+                        if a0 < L:
+                            a0 += 1
+                        if a1 > 2:
+                            if fold == 1:
+                                a1 = a1 // 2 + 1
+                            elif fold == 2:
+                                a1 = a1 - (a1 + 3) // 4
+                            elif fold == 3:
+                                a1 = 2
+                    cell[i] = ck | (np.uint32(a0) << np.uint32(8)) | (np.uint32(a1) << np.uint32(16))
+                base_n[j] += 1.0
+                r_ = 1.0 / (base_n[j] + 1.5)
+                if r_ < 0.0005:
+                    r_ = 0.0005
+                base[j] += (y - base[j]) * r_
+                if agree:
+                    match_worth[mb] += ((1.0 if me == y else 0.0) - match_worth[mb]) * 0.01
+                    if match_worth[mb] > 0.9999:
+                        match_worth[mb] = 0.9999
+                    if match_worth[mb] < 0.5:
+                        match_worth[mb] = 0.5
+            if agree and me != y:
+                agree = False
+        bits[t] = total
+        if mlen > 0 and ids[mptr] == s:  # the longest stretch met before
+            mlen += 1
+            mptr += 1
+        else:
+            mlen = 0
+        if t + 1 >= match_min:
+            h = np.uint64(0x1234567)
+            for i in range(match_min):
+                h = (h ^ np.uint64(ids[t - i] + 1)) * K2
+                h ^= h >> np.uint64(29)
+            mi = np.int64(h >> np.uint64(64 - 22))
+            if mlen == 0:
+                cand = mtab[mi]
+                if cand >= 0:
+                    m = 0
+                    while m < 48 and cand - 1 - m >= 0 and ids[cand - 1 - m] == ids[t - m]:
+                        m += 1
+                    if m >= match_min:
+                        mlen, mptr = m, cand
+            mtab[mi] = t + 1
+        if letter[s] > 0:  # the word so far and the words before it
+            wh = (wh ^ np.uint64(letter[s])) * K2
+            wh ^= wh >> np.uint64(29)
+        elif wh != 0:
+            pw2 = pw1
+            pw1 = wh
+            wh = np.uint64(0)
+    return bits
+
+
+def run(ids, tree, table, letter=None, aux=None, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, learn_from=0, freeze_at=None):
+    """Bits for every position of `ids`, predicting each sign from what came before and learning from it afterwards.
+    letter: for each sign 0, or a number the same for the capital and the small letter (the word views use it).
+    aux: the caller's own marks for every position, one column each. bits: log2 of the cells of a view's table
+    (`high` more for chain views of three signs and longer). anchor: the chain view the other views refine."""
+    ids = np.ascontiguousarray(ids, np.int64)
+    n, V = len(tree["length"]), len(table["chain"])
+    letter = np.zeros(n, np.int64) if letter is None else np.ascontiguousarray(letter, np.int64)
+    aux = np.zeros((len(ids), 1), np.int64) if aux is None else np.ascontiguousarray(aux, np.int64)
+    chain = table["chain"]
+    order = (table["offs"] > 0).sum(1)
+    vbits = np.array([bits + (high if (chain[v] == 1 and order[v] >= 3) else 0) for v in range(V)], np.int64)
+    links = np.flatnonzero(chain == 1)
+    a = int(links[min(anchor, len(links)) - 1]) if anchor > 0 and len(links) else -1
+    anch = np.array([-1 if chain[v] == 1 else a for v in range(V)], np.int64)
+    return _run(ids, aux, tree["node"], tree["bit"], tree["length"], tree["nodes"], table["offs"], table["pref"], table["wordk"], chain, table["auxc"], vbits, anch, letter, int(fold), limit,
+                lr_mix, lr_unit, match_min, bool(refine), learn_from, len(ids) if freeze_at is None else freeze_at)
+
+
+def letters_of(vocab):
+    """For the word views: a number for each sign that is a letter, the same for its capital and small forms."""
+    seen, out = {}, np.zeros(len(vocab), np.int64)
+    for i, c in enumerate(vocab):
+        if len(c) == 1 and (c.isalpha() or c == "'"):
+            out[i] = seen.setdefault(c.lower(), len(seen) + 1)
+    return out
