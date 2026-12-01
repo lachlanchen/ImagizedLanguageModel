@@ -1003,6 +1003,7 @@ def main():
         num("ScaleSliceSmall", sl["in_e64_after_two_percent"])
         num("ScaleAbove", sl["bits_per_character"] - nw["network_bits_per_character"], "{:.2f}")
         num("ScaleToken", tl["bits_per_character_on_the_slice"])
+        num("ScaleTokenAbove", tl["bits_per_character_on_the_slice"] - nw["network_bits_per_character"], "{:.2f}")
         num("ScaleTokenSmall", tl["in_e64_after_two_percent"])
         num("ScaleJoined", nw["joined_bits_per_character"])
         num("ScaleJoinGain", -nw["joined_minus_network"]["mean"])
@@ -1035,6 +1036,11 @@ def main():
 \end{axis}
 \end{tikzpicture}
 """.replace("\\\\", "\\") % (BLUE, coords(pts), BLUE, coords([here]), RED, round(nw["network_bits_per_character"], 3)))
+    ops = load("minimind_baseline/operations_per_token.json")
+    if ops:
+        num("OpsLearner", round(ops["learner_e65"]["operations_per_token"], -3), "{:,.0f}")
+        num("OpsNetwork", ops["network"]["operations_per_token_to_train"] / 1e6, "{:.0f}")
+        num("OpsRatio", round(ops["ratio_to_train"]["e65"], -2), "{:,.0f}")
     reach = load("minimind_baseline/network_by_context_length.json")
     if reach:  # development: how far back the network's lead reaches
         byk = sorted((int(k), v) for k, v in reach["by_context_length"].items())
