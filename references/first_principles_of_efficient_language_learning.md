@@ -65,6 +65,10 @@ The tracking rule is not a general gain. Between the two layers of our own Engli
 
 Proved for the join of routes over a whole text (`Layers.lean`): predicting each sign with the routes weighted by their share of the joined probability so far is one mixture of the routes over the whole text (`following_success_is_one_mixture`), and over any text that mixture is within the log of one over a route's starting share of that route (`whole_text_within_best_route`).
 
+## 7b. The registered test (E60)
+
+On the rest of the test text ([result](network_plus_memory_result.md)): network 5.959, memory 6.124, joined with one share 5.230, with shares by context 5.210, with the share that follows success 5.173; the better of the two at each token 4.571. The join is below the network by 0.73 and below the memory by 0.89. The registered bar against the network was 0.8, so by its own rule the test's decision fails; the separation of facts and structure in section 3 stands on a smaller effect than the development slice suggested.
+
 ## 8. The next steps this note commits to
 
 1. Replace the fixed shares by an online mixer with context-dependent weights, over the views already built (counts of each order, cache, copy, word layer, page image), and add views (skips, classes). Measure against the present model on Chinese and English.

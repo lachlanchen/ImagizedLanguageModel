@@ -1,0 +1,60 @@
+{
+ "protocol": "references/network_plus_memory_protocol.md",
+ "network": "jingyaogong/MiniMind2-Small, released weights, unchanged",
+ "network_parameters": 25829888,
+ "memory_training_characters": 8388608,
+ "memory_tokens": 8756645,
+ "memory_cpu_seconds": 62.0,
+ "network_and_memory_scoring_cpu_seconds": 131.3,
+ "test": {
+  "characters": 196572,
+  "tokens": 229056,
+  "windows": 448,
+  "characters_per_token": 0.8581829610035879
+ },
+ "one_share": 0.40449715240824985,
+ "context_cells": 151,
+ "alpha": 0.1,
+ "eta": 0.25,
+ "bits_per_character": {
+  "network": 5.9585674529431705,
+  "memory": 6.1243775754694205,
+  "one_share": 5.229501948915552,
+  "shares_by_context": 5.2097438093881046,
+  "following_share": 5.172582488698103,
+  "better_of_the_two": 4.5711188020584945
+ },
+ "tokens_where_memory_is_better": 0.42411462699077956,
+ "differences": {
+  "one_share_minus_network": {
+   "mean": -0.7290655040276183,
+   "lo": -0.7650754882560165,
+   "hi": -0.6942635375963883
+  },
+  "one_share_minus_memory": {
+   "mean": -0.894875626553869,
+   "lo": -0.9413809518151383,
+   "hi": -0.8508879195496908
+  },
+  "context_minus_one_share": {
+   "mean": -0.01975813952744683,
+   "lo": -0.023844618224436526,
+   "hi": -0.01574202191156893
+  },
+  "following_minus_one_share": {
+   "mean": -0.05691946021744904,
+   "lo": -0.06175104803621504,
+   "hi": -0.05216688848705245
+  }
+ },
+ "predictions": {
+  "complementary": false,
+  "context_helps": false,
+  "following_success_helps": true,
+  "headroom_remains": true
+ },
+ "decisions": {
+  "complementary_on_new_material": false
+ },
+ "seconds": 152
+}
