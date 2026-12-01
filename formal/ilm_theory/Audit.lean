@@ -260,3 +260,6 @@ open IlmTheory
 #print axioms IlmTheory.Compact.one_cell_stands_for_the_tail
 #print axioms IlmTheory.Compact.nothing_off_the_path
 #print axioms IlmTheory.Compact.opening_the_path
+#print axioms IlmTheory.Passage.many_odds_multiply
+#print axioms IlmTheory.Passage.many_evidence_adds_in_the_exponent
+#print axioms IlmTheory.Passage.a_silent_sign_changes_nothing

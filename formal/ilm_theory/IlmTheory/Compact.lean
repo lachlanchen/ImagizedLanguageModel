@@ -31,6 +31,7 @@ answered `b`: the number of them whose path begins with `q` and then `b`. -/
 def answers (path : σ → List Bool) (met : List σ) (q : List Bool) (b : Bool) : ℕ :=
   met.countP fun s => decide ((q ++ [b]) <+: path s)
 
+omit [DecidableEq σ] in
 /-- Counting is additive: one more sign adds one where its path goes. -/
 theorem answers_cons (path : σ → List Bool) (met : List σ) (g : σ) (q : List Bool) (b : Bool) :
     answers path (g :: met) q b = answers path met q b + if (q ++ [b]) <+: path g then 1 else 0 := by

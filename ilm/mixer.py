@@ -253,7 +253,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
     page_sign, page_len, page, stretch_len = par[8], par[9], si[3], par[10]
     R = runs.shape[0]  # memories of what followed the last k signs: one cell a context
     rbits = par[11]
-    B, bbits = par[12], par[13]  # the content signs of the passage, superposed: so many of them, and the cells of their table
+    B, bbits, bscope = par[12], par[13], par[14]  # the content signs of the passage, superposed: so many of them, the cells of their table, and 1 if only those of this passage count
     NI = V + 3 + R + (4 if B > 0 else 0)  # views, the bare question, the match, a constant, the memories of what followed, the passage's signs superposed
     bsl, bst, bth = np.zeros(max(B, 1), np.int64), np.zeros(max(B, 1), np.int64), np.zeros(max(B, 1), np.uint8)
     bkk = np.zeros(max(B, 1), np.uint32)
@@ -469,7 +469,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                 for q in range(B):
                     bsl[q] = -1
                     c = cur[q]
-                    if c == 0 or curp[q] != page:
+                    if c == 0 or (bscope == 1 and curp[q] != page):
                         continue
                     h = ((np.uint64(c) * K1) ^ np.uint64(j + 1)) * K3
                     h ^= h >> np.uint64(32)
@@ -779,11 +779,12 @@ class Mixer:
     more (or fewer) of its table than `bits` and `high` give. bag: if k > 0, the last k different content signs met
     in the passage each say, by counts kept for the sign and the question (2^bag_bits cells), how the question has been
     answered after passages in which it stood; their evidence is added in the exponent (the passage's signs
-    superposed) and given to the joining units, by three stretches of recency and as a mean."""
+    superposed) and given to the joining units, by three stretches of recency and as a mean. bag_passage: only those met
+    in this passage (else the last k met, whatever passage they stood in)."""
 
     STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp")
 
-    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
@@ -815,8 +816,8 @@ class Mixer:
             raise ValueError("compact cells keep a sign below 65,536 and counts up to 127")
         if len(self.runs) and n > 65536:
             raise ValueError("the memories of what followed (runs=) hold signs below 65,536")
-        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits], np.int64)
-        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits)
+        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage))], np.int64)
+        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage))
         self.bag = int(bag)
         self.bcell = np.zeros((1 << bag_bits) if bag else 2, np.uint32)
         self.wb_prev, self.wb_own = np.ones((limit + 1) ** 2), np.zeros((limit + 1) ** 2)

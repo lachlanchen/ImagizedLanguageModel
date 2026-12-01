@@ -2319,6 +2319,62 @@
    "doc": "The excess over the best fixed weights, shared among the answers, goes to nothing: for any margin there is a length of text from which `D X √T / T` stays below it.",
    "statement": "theorem excess_per_answer_vanishes {D X ε : ℝ} (hD : 0 ≤ D) (hX : 0 ≤ X) (hε : 0 < ε) : ∃ T₀ : ℕ, ∀ T : ℕ, T₀ ≤ T → 0 < T → D * X * Real.sqrt T / T ≤ ε",
    "audited": false
+  },
+  {
+   "id": "answers_cons",
+   "module": "Compact",
+   "kind": "theorem",
+   "doc": "Counting is additive: one more sign adds one where its path goes.",
+   "statement": "theorem answers_cons (path : σ → List Bool) (met : List σ) (g : σ) (q : List Bool) (b : Bool) : answers path (g :: met) q b = answers path met q b + if (q ++ [b]) <+: path g then 1 else 0",
+   "audited": false
+  },
+  {
+   "id": "one_cell_stands_for_the_tail",
+   "module": "Compact",
+   "kind": "theorem",
+   "doc": "If every sign met below the question `q` is the same sign `f`, the count of an answer `b` at any question `q'` below `q` is the number of times `f` was met when `b` lies on `f`'s path there, and zero otherwise. One cell holding `f` and that number stands for all the cells below `q`.",
+   "statement": "theorem one_cell_stands_for_the_tail (path : σ → List Bool) (met : List σ) (q : List Bool) (f : σ) (h : ∀ s ∈ met, q <+: path s → s = f) (q' : List Bool) (b : Bool) (hq : q <+: q') : answers path met q' b = if (q' ++ [b]) <+: path f then met.count f else 0",
+   "audited": false
+  },
+  {
+   "id": "nothing_off_the_path",
+   "module": "Compact",
+   "kind": "theorem",
+   "doc": "Below `q`, off the path of the one sign met, nothing has been counted.",
+   "statement": "theorem nothing_off_the_path (path : σ → List Bool) (met : List σ) (q : List Bool) (f : σ) (h : ∀ s ∈ met, q <+: path s → s = f) (q' : List Bool) (b : Bool) (hq : q <+: q') (off : ¬ (q' ++ [b]) <+: path f) : answers path met q' b = 0",
+   "audited": false
+  },
+  {
+   "id": "opening_the_path",
+   "module": "Compact",
+   "kind": "theorem",
+   "doc": "When a further sign `g` comes, every count below `q` is what the one cell says, plus one where `g`'s path goes: what the library writes when it opens the path into cells.",
+   "statement": "theorem opening_the_path (path : σ → List Bool) (met : List σ) (q : List Bool) (f g : σ) (h : ∀ s ∈ met, q <+: path s → s = f) (q' : List Bool) (b : Bool) (hq : q <+: q') : answers path (g :: met) q' b = (if (q' ++ [b]) <+: path f then met.count f else 0) + if (q' ++ [b]) <+: path g then 1 else 0",
+   "audited": false
+  },
+  {
+   "id": "many_odds_multiply",
+   "module": "Passage",
+   "kind": "theorem",
+   "doc": "The odds of \"yes\" given many signs that are independent given the answer are the odds before, times, for each sign, the odds given that sign alone over the odds before. `π`: probability of \"yes\" before any sign; `a i`, `b i`: how likely sign `i` is to stand in the passage when the answer is yes, and when it is no.",
+   "statement": "theorem many_odds_multiply {ι : Type*} (s : Finset ι) {π : ℝ} (a b : ι → ℝ) (hπ : 0 < π) (hπ' : π < 1) (hb : ∀ i ∈ s, 0 < b i) : (π * ∏ i in s, a i) / ((1 - π) * ∏ i in s, b i) = (π / (1 - π)) * ∏ i in s, (((π * a i) / ((1 - π) * b i)) / (π / (1 - π)))",
+   "audited": false
+  },
+  {
+   "id": "many_evidence_adds_in_the_exponent",
+   "module": "Passage",
+   "kind": "theorem",
+   "doc": "The same in the exponent: the log odds given all the signs are the log odds before, plus, for each sign, what it alone adds to them.",
+   "statement": "theorem many_evidence_adds_in_the_exponent {ι : Type*} (s : Finset ι) {π : ℝ} (a b : ι → ℝ) (hπ : 0 < π) (hπ' : π < 1) (ha : ∀ i ∈ s, 0 < a i) (hb : ∀ i ∈ s, 0 < b i) : Real.log ((π * ∏ i in s, a i) / ((1 - π) * ∏ i in s, b i)) = Real.log (π / (1 - π)) + ∑ i in s, (Real.log ((π * a i) / ((1 - π) * b i)) - Real.log (π / (1 - π)))",
+   "audited": false
+  },
+  {
+   "id": "a_silent_sign_changes_nothing",
+   "module": "Passage",
+   "kind": "theorem",
+   "doc": "A sign that is as likely under either answer moves nothing: its factor is one.",
+   "statement": "theorem a_silent_sign_changes_nothing {π x : ℝ} (hπ : 0 < π) (hπ' : π < 1) (hx : 0 < x) : ((π * x) / ((1 - π) * x)) / (π / (1 - π)) = 1",
+   "audited": false
   }
  ],
  "edges": [
@@ -2945,9 +3001,21 @@
   {
    "source": "unit_within_best_fixed_weights",
    "target": "join_within_best_view"
+  },
+  {
+   "source": "one_cell_stands_for_the_tail",
+   "target": "nothing_off_the_path"
+  },
+  {
+   "source": "answers_cons",
+   "target": "opening_the_path"
+  },
+  {
+   "source": "one_cell_stands_for_the_tail",
+   "target": "opening_the_path"
   }
  ],
- "audited": 251,
+ "audited": 258,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -2977,6 +3045,8 @@
   "Camera",
   "Layers",
   "Gist",
-  "Mixer"
+  "Mixer",
+  "Compact",
+  "Passage"
  ]
 }
