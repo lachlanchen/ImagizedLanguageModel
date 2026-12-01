@@ -5,6 +5,7 @@ with tables a quarter the size, and its loss is taken on the last half of what i
     longer    the last 1 to 8 tokens
     chain     the same memory laid out otherwise: four times the cells for the views of the last 2 to 5 tokens, a quarter for every view that joins
               a mark (a content token met earlier, the passage, the stretch) with the last tokens
+    bag       the last 32 (bag16: 16) different content tokens of the passage superposed (`bag=`)
     admit     compact, and a sign that would take the place of a cell that has counted more than once lowers its count instead
     facts     memories of what followed the last 6, 8 and 12 tokens (one cell a context: the token and how often)
     compact   an unbranched tail of a context's questions kept in one cell (`compact=True`): the same counts in fewer cells
@@ -43,13 +44,17 @@ def main():
     v = dict(S["views"])
     extra = {}
     parts = arm.replace("both", "longer+facts").split("+")
-    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain") for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16") for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:
         extra["runs"] = RUNS
     if "compact" in parts:
         extra["compact"] = True
+    if "bag" in parts:  # the last 32 different content tokens of the passage, superposed
+        extra.update(bag=32, bag_bits=24)
+    if "bag16" in parts:
+        extra.update(bag=16, bag_bits=24)
     if "admit" in parts:  # compact cells, and a newcomer ages a resident cell instead of taking its place
         extra["compact"] = 2
     table = mixer.views(**v)

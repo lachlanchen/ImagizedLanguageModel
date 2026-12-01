@@ -246,14 +246,18 @@ def _count(cell, i, ck, y, L, fold):
 
 @njit(cache=True)
 def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, nodes, child, root, offs, pref, wordk, chain, auxc, vbits, start, anchor, letter, content,
-         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, learn):
+         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, bcell, wb_prev, wb_own, curp, learn):
     V = offs.shape[0]
     L, fold, match_min, refine, gap, word_min = par[0], par[1], par[2], par[3], par[4], par[5]
     lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
     page_sign, page_len, page, stretch_len = par[8], par[9], si[3], par[10]
     R = runs.shape[0]  # memories of what followed the last k signs: one cell a context
     rbits = par[11]
-    NI = V + 3 + R  # views, the bare question, the match, a constant, the memories of what followed
+    B, bbits = par[12], par[13]  # the content signs of the passage, superposed: so many of them, and the cells of their table
+    NI = V + 3 + R + (4 if B > 0 else 0)  # views, the bare question, the match, a constant, the memories of what followed, the passage's signs superposed
+    bsl, bst, bth = np.zeros(max(B, 1), np.int64), np.zeros(max(B, 1), np.int64), np.zeros(max(B, 1), np.uint8)
+    bkk = np.zeros(max(B, 1), np.uint32)
+    bz = np.zeros(max(B, 1))
     rp, rc, ri = np.zeros(R, np.int64), np.zeros(R, np.int64), np.zeros(R, np.int64)
     rk = np.zeros(R, np.uint32)
     ralive = np.zeros(R, np.uint8)
@@ -289,7 +293,9 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     break
             for i in range(k, 0, -1):
                 cur[i] = cur[i - 1]
+                curp[i] = curp[i - 1]
             cur[0] = m
+            curp[0] = page
         for v in range(V):  # the context of every view
             h = np.uint64(v + 1) * K1
             for i in range(offs.shape[1]):
@@ -458,6 +464,45 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     x[V + 3 + r] = zr if bit[rp[r], d] == 1 else -zr
                 else:
                     x[V + 3 + r] = 0.0
+            if B > 0:  # every content sign met in this passage says what it has seen follow passages it stood in; what they say is added
+                acc0, acc1, acc2, nb = 0.0, 0.0, 0.0, 0
+                for q in range(B):
+                    bsl[q] = -1
+                    c = cur[q]
+                    if c == 0 or curp[q] != page:
+                        continue
+                    h = ((np.uint64(c) * K1) ^ np.uint64(j + 1)) * K3
+                    h ^= h >> np.uint64(32)
+                    i = np.int64(h >> np.uint64(64 - bbits))
+                    ck = np.uint32((h & np.uint64(255)) | np.uint64(1))
+                    e = bcell[i]
+                    if (e & np.uint32(255)) != ck:
+                        i2 = i ^ 1
+                        e2 = bcell[i2]
+                        if (e2 & np.uint32(255)) == ck:
+                            i, e = i2, e2
+                        elif ((e2 >> np.uint32(8)) & np.uint32(255)) + (e2 >> np.uint32(16)) < ((e >> np.uint32(8)) & np.uint32(255)) + (e >> np.uint32(16)):
+                            i, e = i2, e2
+                    bsl[q], bkk[q] = i, ck
+                    st_ = 0
+                    bth[q] = 0
+                    if (e & np.uint32(255)) == ck:
+                        st_ = np.int64((e >> np.uint32(8)) & np.uint32(255)) * (L + 1) + np.int64(e >> np.uint32(16))
+                        bth[q] = 1
+                    bst[q] = st_
+                    z = _clip(wb_prev[st_] * s0 + wb_own[st_], 14.0)
+                    bz[q] = z
+                    if st_ != 0:
+                        if q < 8:
+                            acc0 += z - s0
+                        elif q < 16:
+                            acc1 += z - s0
+                        else:
+                            acc2 += z - s0
+                        nb += 1
+                o = V + 3 + R
+                x[o], x[o + 1], x[o + 2] = _clip(s0 + acc0, 14.0), _clip(s0 + acc1, 14.0), _clip(s0 + acc2, 14.0)
+                x[o + 3] = s0 + (acc0 + acc1 + acc2) / nb if nb > 0 else s0
             ia = j
             ib = top * MB + (mb if agree else 0)
             ic = prev_class
@@ -572,6 +617,29 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                             elif fold == 3:
                                 a1 = 2
                     cell[i] = ck | (np.uint32(a0) << np.uint32(8)) | (np.uint32(a1) << np.uint32(16))
+                for q in range(B):
+                    i = bsl[q]
+                    if i < 0:
+                        continue
+                    st_ = bst[q]
+                    ev = y - _sq(bz[q])
+                    wb_prev[st_] += lr_unit * ev * s0
+                    wb_own[st_] += lr_unit * ev
+                    a0, a1 = 0, 0
+                    if bth[q] == 1:
+                        e = bcell[i]
+                        a0, a1 = np.int64((e >> np.uint32(8)) & np.uint32(255)), np.int64(e >> np.uint32(16))
+                    if y == 1:
+                        if a1 < L:
+                            a1 += 1
+                        if a0 > 2 and fold == 1:
+                            a0 = a0 // 2 + 1
+                    else:
+                        if a0 < L:
+                            a0 += 1
+                        if a1 > 2 and fold == 1:
+                            a1 = a1 // 2 + 1
+                    bcell[i] = bkk[q] | (np.uint32(a0) << np.uint32(8)) | (np.uint32(a1) << np.uint32(16))
                 base_n[j] += 1.0
                 r_ = 1.0 / (base_n[j] + 1.5)
                 if r_ < 0.0005:
@@ -708,11 +776,14 @@ class Mixer:
     The counts are the same as without it; a context costs about two cells a follower instead of a path a follower,
     and is looked up only as deep as its followers differ. With compact=2 a sign that would take the place of a cell that
     has counted more than once lowers that cell's count by one instead. more_bits: for each view, so many doublings
-    more (or fewer) of its table than `bits` and `high` give."""
+    more (or fewer) of its table than `bits` and `high` give. bag: if k > 0, the last k different content signs met
+    in the passage each say, by counts kept for the sign and the question (2^bag_bits cells), how the question has been
+    answered after passages in which it stood; their evidence is added in the exponent (the passage's signs
+    superposed) and given to the joining units, by three stretches of recency and as a mean."""
 
-    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth")
+    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp")
 
-    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
@@ -744,12 +815,15 @@ class Mixer:
             raise ValueError("compact cells keep a sign below 65,536 and counts up to 127")
         if len(self.runs) and n > 65536:
             raise ValueError("the memories of what followed (runs=) hold signs below 65,536")
-        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits], np.int64)
-        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits])
+        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits], np.int64)
+        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits)
+        self.bag = int(bag)
+        self.bcell = np.zeros((1 << bag_bits) if bag else 2, np.uint32)
+        self.wb_prev, self.wb_own = np.ones((limit + 1) ** 2), np.zeros((limit + 1) ** 2)
         self.rtab, self.rworth = np.zeros((len(self.runs), (1 << run_bits) if len(self.runs) else 1), np.uint32), np.full((len(self.runs), 8), 0.75)
         if not allocate:
             return
-        S, NI, nodes, NC = (limit + 1) ** 2, V + 3 + len(self.runs), tree["nodes"], int(chain.sum())
+        S, NI, nodes, NC = (limit + 1) ** 2, V + 3 + len(self.runs) + (4 if bag else 0), tree["nodes"], int(chain.sum())
         self.cell = np.zeros(int(self.start[V]), np.uint32)
         self.w_prev, self.w_own = np.ones((V, S)), np.zeros((V, S))
         self.base, self.base_n, self.match_worth = np.full(nodes, 0.5), np.zeros(nodes), np.full(MB, 0.75)
@@ -761,7 +835,8 @@ class Mixer:
         self.si, self.su = np.array([-1, 0, 0, 0], np.int64), np.zeros(4, np.uint64)
         recent = [-c for c in auxc.ravel() if -100 < c < 0]
         words = [-c - 100 for c in auxc.ravel() if -200 < c <= -100]
-        self.cur, self.curw = np.zeros(max(recent, default=0), np.int64), np.zeros(max(words, default=0), np.uint64)
+        self.cur, self.curw = np.zeros(max(max(recent, default=0), int(bag)), np.int64), np.zeros(max(words, default=0), np.uint64)
+        self.curp = np.full(len(self.cur), -1, np.int64)  # the passage in which each of these content signs was last met
         self.last_member = np.full(len(self.tracked), -1, np.int64)
 
     def _go(self, ids, begin, end, write_from, rnd, temperature, aux, learn):
@@ -769,7 +844,7 @@ class Mixer:
         aux = np.zeros((1, 1), np.int64) if aux is None else np.ascontiguousarray(aux, np.int64)
         return _run(ids, begin, end, write_from, rnd, temperature, aux, t["node"], t["bit"], t["length"], t["nodes"], t["child"], t["root"], tb["offs"], tb["pref"], tb["wordk"], tb["chain"], tb["auxc"],
                     self.vbits, self.start, self.anchor, self.letter, self.content, self.par, self.cell, self.w_prev, self.w_own, self.base, self.base_n, self.match_worth,
-                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, self.runs, self.rtab, self.rworth, self.trie, learn)
+                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, self.runs, self.rtab, self.rworth, self.trie, self.bcell, self.wb_prev, self.wb_own, self.curp, learn)
 
     def read(self, ids, begin=0, end=None, aux=None, learn=True):
         """Bits for the signs ids[begin:end], each predicted from what came before it; with `learn`, learned from afterwards.
@@ -781,10 +856,10 @@ class Mixer:
         """The next `n` signs after `ids` (which it must have read up to its end), drawn question by question."""
         ids = np.ascontiguousarray(ids, np.int64)
         out = np.concatenate([ids, np.zeros(n, np.int64)])
-        keep = [a.copy() for a in (self.si, self.su, self.cur, self.curw, self.last_member, self.mtab)] if not learn else None
+        keep = [a.copy() for a in (self.si, self.su, self.cur, self.curw, self.last_member, self.mtab, self.curp)] if not learn else None
         self._go(out, len(ids), len(out), len(ids), np.random.default_rng(seed).random((n, MAXD)), float(temperature), None, learn)
         if keep is not None:  # the page it wrote is not part of what it has read
-            self.si[:], self.su[:], self.cur[:], self.curw[:], self.last_member[:], self.mtab[:] = keep
+            self.si[:], self.su[:], self.cur[:], self.curw[:], self.last_member[:], self.mtab[:], self.curp[:] = keep
         return out[len(ids):]
 
     def save(self, folder):
@@ -806,6 +881,8 @@ class Mixer:
         for k in cls.STATE:
             if (folder / f"{k}.npy").exists():
                 setattr(m, k, np.load(folder / f"{k}.npy", mmap_mode="r+" if mmap else None))
+        if not hasattr(m, "curp"):  # absent from states saved before the passage's signs could be superposed
+            m.curp = np.full(len(m.cur), -1, np.int64)
         return m
 
 

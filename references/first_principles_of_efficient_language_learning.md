@@ -134,7 +134,15 @@ After 2% of the text, 72% of the gap sat on combinations the learner had met at 
 
 **3. Contexts kept by the classes of their signs** ([`scripts/dev_class_contexts.py`](../scripts/dev_class_contexts.py)): fourteen further views in which the signs beyond the last one or two are known only by the first questions of their code gain 0.018 bits per character (two million training tokens). Contexts alike in this sense are not what is missing either.
 
-What follows. (a) At this scale part of the gap, about 0.2 bits per character, is the memory's size, and the cure is to keep the same counts in fewer cells (compact cells, below). (b) The rest, about 0.55, sits where at most three tokens of context had been met with the token; there MiniMind is 1.1 to 2.7 bits per token better, no memory of facts reaches it, and it is the open question of section 4 with its size now measured on this text.
+**4. How far back the network's lead reaches** ([`scripts/dev_network_context.py`](../scripts/dev_network_context.py), [evidence](evidence/minimind_baseline/network_by_context_length.json)). MiniMind given only the last k tokens before each of 12,000 slice tokens (after its start-of-text token), against the learner, which uses the whole passage:
+
+| Tokens of context given to MiniMind | 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128 | windows of 512 (as scored) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| MiniMind, bits per token | 11.02 | 8.49 | 6.67 | 5.43 | 4.54 | 3.91 | 3.47 | 3.24 | 3.36 |
+
+The learner reads the same tokens at 4.42. Given eight tokens MiniMind is a bit per token worse than the counting learner; given sixteen it is level; its lead is made by what stands sixteen to a few hundred tokens back. The same holds in every row of the table in 1: where six or more tokens had been met together, MiniMind needs 32 tokens of context to match the learner's 1.90. A caution: a window cut from the middle of a passage, after a start-of-text token, is not what MiniMind was trained on, so the short-context numbers somewhat understate it. On a stretch of 6,000 tokens, half of what long context gives MiniMind is on tokens met earlier in the same passage but not among the last eight (36% of tokens: 5.41 bits with eight tokens, 2.37 with all, the learner 3.23), and the other half on tokens new to the passage (57%: 5.60, 3.81, the learner 5.15).
+
+What follows. (a) At this scale part of the gap, about 0.2 bits per character, is the memory's size, and the cure is to keep the same counts in fewer cells (compact cells, below). (b) The rest, about 0.55, is the use of the passage beyond the last few tokens: locally the learner is as good as the network, and the network's lead is made 16 to a few hundred tokens back. Half of it is on tokens new to the passage, which only a sense of what the passage is about can foresee. That is the owner's idea of the meaning of a context as the superposition of the meanings of its signs, and it is the next thing to build: every content sign met in the passage says, by its own counts, what tends to follow in passages where it stands, and what they say is added in the exponent (`bag=` in the library).
 
 ## 8. The next steps this note commits to
 
