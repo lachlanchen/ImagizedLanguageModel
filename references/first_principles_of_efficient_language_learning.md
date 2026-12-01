@@ -55,6 +55,10 @@ In order of how much is established:
 * For new material, given any trained network: its facts in a minute of counting, worth more than a bit per character here. Measured once, in development.
 * Reaching a trained transformer's quality on its own ground with local learning alone: open. No one has shown it, and this project has not.
 
+## 7a. First step taken (development, 1 December 2026)
+
+On the same held-back Wikipedia text, with MiniMind unchanged and the memory written in 64 CPU-seconds: one fixed share joins them at 4.881 bits per character; a share that depends on the context (151 cells: how much history the memory has met, how long a stretch it can copy, how sure the network is), each fitted by its own small problem, at 4.824. Taking at each token whichever of the two was better, which is not a model but shows what a mixer could gain, gives 4.18. So up to 0.7 bits per character are available to a better mixer on this text. Script: `scripts/dev_network_plus_memory.py`.
+
 ## 8. The next steps this note commits to
 
 1. Replace the fixed shares by an online mixer with context-dependent weights, over the views already built (counts of each order, cache, copy, word layer, page image), and add views (skips, classes). Measure against the present model on Chinese and English.

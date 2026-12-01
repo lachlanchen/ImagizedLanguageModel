@@ -22,14 +22,15 @@ cut=int(len(tr)*0.97); c1=time.process_time(); memory=Reader.build(tr[:cut],[str
 model=AutoModelForCausalLM.from_pretrained(M/'MiniMind2-Small',torch_dtype=torch.float32).eval(); bos=tok.bos_token_id
 def network(ids):
     """the network's probability of every token, in windows of 512 that start afresh after its begin token"""
-    out=np.zeros(len(ids))
+    out=np.zeros(len(ids)); sure=np.zeros(len(ids))
     with torch.no_grad():
         for s in range(0,len(ids),WINDOW):
             piece=ids[s:s+WINDOW]; x=torch.tensor([[bos]+piece.tolist()]); lp=torch.log_softmax(model(x).logits[0,:len(piece)].double(),-1)
-            out[s:s+len(piece)]=lp[torch.arange(len(piece)),torch.from_numpy(piece)].exp().numpy()
-    return out
+            out[s:s+len(piece)]=lp[torch.arange(len(piece)),torch.from_numpy(piece)].exp().numpy(); sure[s:s+len(piece)]=lp.max(1).values.exp().numpy()
+    SURE.append(sure); return out
+SURE,MATCH=[],[]
 def remembered(ids):
-    f=memory._features(ids); p,k=memory._copy_features(ids); return 2.0**(-memory._bits(f,p,k).reshape(-1))   # tokens 1 .. n
+    f=memory._features(ids); p,k=memory._copy_features(ids); MATCH.append((f['klen'].reshape(-1),k.reshape(-1))); return 2.0**(-memory._bits(f,p,k).reshape(-1))   # tokens 1 .. n
 res={}
 pn_d=network(dv); pm_d=remembered(dv); n=len(pm_d); a=0.5
 for _ in range(100): a=float(np.mean(a*pm_d/(a*pm_d+(1-a)*pn_d[1:n+1])))
@@ -40,5 +41,16 @@ res=dict(network='MiniMind2-Small (26M parameters), released weights, unchanged'
          bits_per_token=dict(network=bits(pn)/n,memory=bits(pm)/n,joined=bits(a*pm+(1-a)*pn)/n),
          bits_per_character=dict(network=bits(pn)/chars,memory=bits(pm)/chars,joined=bits(a*pm+(1-a)*pn)/chars),
          tokens_where_memory_is_better=float((pm>pn).mean()),network_scoring_cpu_seconds=round(net_cpu),seconds=round(time.time()-t0))
+# a share that depends on the context: how many tokens of history the memory has met, how long a stretch it can copy, how sure the network is
+def cells(i,n):
+    klen,kind=MATCH[i]; sure=SURE[i][1:n+1]; return klen[:n]*100+kind[:n]*10+np.digitize(sure,[0.1,0.3,0.6,0.9])
+cd=cells(0,len(pm_d)); share={}
+for c in np.unique(cd):
+    m=cd==c; x=a
+    for _ in range(100): x=float(np.mean(x*pm_d[m]/(x*pm_d[m]+(1-x)*pn_d[1:len(pm_d)+1][m])))
+    share[int(c)]=x if m.sum()>=50 else a
+ct=cells(1,n); at=np.array([share.get(int(c),a) for c in ct])
+res['bits_per_character']['joined, share by context']=bits(at*pm+(1-at)*pn)/chars; res['bits_per_token']['joined, share by context']=bits(at*pm+(1-at)*pn)/n; res['context_cells']=len(share)
+res['better of the two at each token (not a model)']=bits(np.maximum(pm,pn))/chars
 print(json.dumps(res,indent=1,ensure_ascii=False))
 np.savez_compressed(M/'network_plus_memory_dev.npz',pn=pn,pm=pm)

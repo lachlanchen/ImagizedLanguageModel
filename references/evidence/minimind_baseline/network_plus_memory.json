@@ -1,24 +1,28 @@
 {
  "date": "2026-12-01",
  "script": "scripts/dev_network_plus_memory.py 8388608 65536",
- "note": "development measurement, not a registered test; Chinese Wikipedia test text, first 65,536 characters; share fitted on the first 65,536 characters of the development text",
+ "note": "development measurement, not a registered test; Chinese Wikipedia test text, first 65,536 characters; shares fitted on the first 65,536 characters of the development text; the context cells are (tokens of history the memory has met) x (class of copy length) x (five levels of the network highest probability)",
  "network": "MiniMind2-Small (26M parameters), released weights, unchanged",
  "training_characters_of_new_text": 8388608,
  "memory_tokens": 8756645,
- "memory_cpu_seconds": 64,
+ "memory_cpu_seconds": 65,
  "share_of_memory": 0.40449715240824985,
  "test_tokens": 75136,
  "bits_per_token": {
   "network": 5.277481058300149,
   "memory": 4.775896747669458,
-  "joined": 4.25698965831942
+  "joined": 4.25698965831942,
+  "joined, share by context": 4.207171587220232
  },
  "bits_per_character": {
   "network": 6.051435380372334,
   "memory": 5.476292616227977,
-  "joined": 4.881286649379416
+  "joined": 4.881286649379416,
+  "joined, share by context": 4.824162647473736
  },
  "tokens_where_memory_is_better": 0.4779865843270869,
- "network_scoring_cpu_seconds": 156,
- "seconds": 297
+ "network_scoring_cpu_seconds": 296,
+ "seconds": 434,
+ "context_cells": 151,
+ "better of the two at each token (not a model)": 4.1817644063778
 }
