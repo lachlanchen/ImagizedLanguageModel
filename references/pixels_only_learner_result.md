@@ -37,3 +37,7 @@ The learner found 25,821 word gaps in the serif test lines where there are 25,48
 * English, which marks its words with gaps.
 * Before the test, the script was run once on a face read in earlier tests with 32,768 training characters, to see that it ran; that run read the first 16,384 characters of the test text. Nothing was changed after it.
 * The learner predicts; it is not shown to understand.
+
+## Chinese, in cells (descriptive; not part of the registered test)
+
+Where each character stands in its own cell, a character drawn alone is always the same picture, so a learner with no codes has the pictures themselves as its signs, and `Layers.estimate_does_not_depend_on_names` says it learns what a learner given the codes learns, except where two characters are one picture. Counted on the Chinese training text (2²³ characters) in the reader's print: 9,851 characters, 9,301 distinct pictures; 37 pictures are shared by 587 characters (eleven kinds of space with no ink, Latin and Cyrillic letters that are drawn alike, Kangxi radicals and the characters they duplicate, and characters the face has no drawing for). 6.1% of the training text and 5.1% of the test text are such characters ([counts](evidence/e59_pixels_only_learner/chinese_cells.json)). Chinese lines that are not cut into cells, and Chinese in several faces at once without codes, are not tested.
