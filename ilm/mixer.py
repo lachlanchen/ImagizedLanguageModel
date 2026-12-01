@@ -4,7 +4,8 @@ Every sign has a code: its path through a binary tree over the signs (`tree_by_f
 `tree_by_likeness`). Predicting a sign is answering the yes/no questions on its path.
 A view is one way of looking at the history (the last k signs, signs with some skipped,
 the word so far, coarse classes of earlier signs read off the same tree, the longest
-stretch met before). For each question, each view keeps two small counts for its
+stretch met before, and where the sentence stands: how long since a sign of a class the
+learner chose to keep track of, and what followed it; see `ilm/structure.py`). For each question, each view keeps two small counts for its
 context. What a pair of counts is worth is itself learned (a table per view), and the
 views are joined in the exponent by units whose weights are picked by a small context
 and moved one small step after every answer. Nothing is fitted beforehand and nothing is
@@ -17,7 +18,7 @@ propagated backward: one pass, each unit with its own convex problem.
 
 From the command line, with characters as signs:
 
-    python3 -m ilm.mixer learn TEXT --out DIR [--script chinese|english] [--bits 22]
+    python3 -m ilm.mixer learn TEXT --out DIR [--script chinese|english] [--bits 22] [--structure]
     python3 -m ilm.mixer score DIR TEXT [--frozen]
     python3 -m ilm.mixer write DIR "how it begins" [-n 200] [--temperature 0.8]
 """
@@ -124,7 +125,7 @@ def neighbour_vectors(ids, n, dim=64, seed=0):
     return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
 
 
-def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, recent_with_last=0, recent_words=0, recent_words_with_word=0, page=(), stretch=(), aux=(), width=12):
+def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, recent_with_last=0, recent_words=0, recent_words_with_word=0, page=(), stretch=(), since=0, after=0, aux=(), width=12):
     """The table of views. orders: the last k signs (a chain, each refining the one before).
     skips: tuples of distances back, e.g. (2,), (2, 3), (1, 3). classes: tuples of (distance, depth):
     the sign that far back, known only to `depth` questions of its code. words: 1 the word so far,
@@ -134,7 +135,10 @@ def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, rece
     together with the word so far. page: views that count within the passage being read, each (words, signs back):
     (0, ()) what stands in this passage, (0, (1,)) what followed the last sign in this passage, (1, ()) the words of
     this passage that begin like the word so far. stretch: the same views counted within a longer stretch of
-    text (a fixed number of signs). aux: (columns of the caller's own marks, words, signs back)."""
+    text (a fixed number of signs). since, after: so many classes of signs that the model keeps track of (given to
+    `Mixer` as `trackers`, from `ilm.structure.find_trackers`): for a `since` class the signs since its last member
+    (alone, with the last sign) and which member it was (with the count); for an `after` class the sign that
+    followed its last member (with the last sign). aux: (columns of the caller's own marks, words, signs back)."""
     rows = [(tuple((d, 0) for d in range(1, k + 1)), 0, 1, ()) for k in orders]
     rows += [(tuple((d, 0) for d in s), 0, 0, ()) for s in skips]
     rows += [(tuple(c), 0, 0, ()) for c in classes]
@@ -145,6 +149,9 @@ def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, rece
     rows += [((), 1, 0, (-(100 + k + 1),)) for k in range(recent_words_with_word)]
     rows += [(tuple((d, 0) for d in back), w, 0, (-200,)) for w, back in page]
     rows += [(tuple((d, 0) for d in back), w, 0, (-201,)) for w, back in stretch]
+    for k in range(since):  # marks of class k: -(300 + 3k) its count, -(301 + 3k) which member, -(302 + 3k) what followed
+        rows += [((), 0, 0, (-(300 + 3 * k),)), (((1, 0),), 0, 0, (-(300 + 3 * k),)), ((), 0, 0, (-(300 + 3 * k), -(301 + 3 * k)))]
+    rows += [(((1, 0),), 0, 0, (-(302 + 3 * (since + k)),)) for k in range(after)]
     rows += [(tuple((d, 0) for d in back), w, 0, tuple(c + 1 for c in cols)) for cols, w, back in aux]
     V = len(rows)
     offs, pref, auxc = np.zeros((V, width), np.int32), np.zeros((V, width), np.int32), np.zeros((V, 4), np.int32)
@@ -186,7 +193,7 @@ MB, RB = 12, 33  # buckets of match length; steps of the final refinement
 
 @njit(cache=True)
 def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, nodes, child, root, offs, pref, wordk, chain, auxc, vbits, start, anchor, letter, content,
-         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, learn):
+         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, learn):
     V = offs.shape[0]
     L, fold, match_min, refine, gap, word_min = par[0], par[1], par[2], par[3], par[4], par[5]
     lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
@@ -246,8 +253,23 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     val = curw[-a - 101]
                 elif a == -200:
                     val = np.uint64(page)
-                else:
+                elif a == -201:
                     val = np.uint64(t // stretch_len)
+                else:  # a mark of a class of signs the model keeps track of
+                    k, kind = (-a - 300) // 3, (-a - 300) % 3
+                    at = last_member[k]
+                    if at < 0:
+                        val = np.uint64(15) if kind == 0 else np.uint64(0)
+                    elif kind == 0:  # signs since its last member: 0 to 5 as they are, then two buckets to each doubling
+                        gone = t - at - 1
+                        if gone >= 6:
+                            b = 6 + np.int64(np.log2(gone - 4) * 2)
+                            gone = b if b < 15 else 15
+                        val = np.uint64(gone)
+                    elif kind == 1:  # which member it was
+                        val = np.uint64(ids[at] + 1)
+                    else:  # the sign that followed it
+                        val = np.uint64(ids[at + 1] + 1) if at + 1 < t else np.uint64(0)
                 h = (h ^ (val + np.uint64(977 * (a + 300)))) * K3
                 h ^= h >> np.uint64(29)
             k = wordk[v]
@@ -431,6 +453,9 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
             d += 1
         if not given:
             ids[t] = s
+        for k in range(tracked.shape[0]):
+            if tracked[k, s] > 0:
+                last_member[k] = t
         bits[t - begin] = total
         if mlen > 0 and ids[mptr] == s:  # the longest stretch met before
             mlen += 1
@@ -484,17 +509,27 @@ class Mixer:
     the cells of a view's table (`high` more for views of three signs and longer and for views of two things at once).
     anchor: the chain view that the other views refine."""
 
-    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw")
+    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member")
 
-    def __init__(self, tree, table, letter=None, content=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
         self.letter = np.zeros(n, np.int64) if letter is None else np.ascontiguousarray(letter, np.int64)
         self.content = np.zeros(n, np.int64) if content is None else np.ascontiguousarray(content, np.int64)
+        if trackers is None:
+            self.tracked = np.zeros((0, n), np.int8)
+        elif isinstance(trackers, dict):  # from ilm.structure.find_trackers: the `since` classes, then the `after` classes
+            self.tracked = np.zeros((len(trackers["since"]) + len(trackers["after"]), n), np.int8)
+            for k, c in enumerate(list(trackers["since"]) + list(trackers["after"])):
+                self.tracked[k, c["members"]] = 1
+        else:
+            self.tracked = np.ascontiguousarray(trackers, np.int8)
         chain, auxc = table["chain"], table["auxc"]
         order = (table["offs"] > 0).sum(1)
         joint = ((auxc != 0).sum(1) > 0) & ((order > 0) | (table["wordk"] > 0))
+        if int(-auxc.min()) >= 300 + 3 * len(self.tracked):
+            raise ValueError("the views use classes of signs that the model was not given (trackers=)")
         self.vbits = np.array([bits + (high if ((chain[v] == 1 and order[v] >= 3) or joint[v]) else 0) for v in range(V)], np.int64)
         self.start = np.concatenate([[0], np.cumsum(np.int64(1) << self.vbits)]).astype(np.int64)
         links = np.flatnonzero(chain == 1)
@@ -517,13 +552,14 @@ class Mixer:
         recent = [-c for c in auxc.ravel() if -100 < c < 0]
         words = [-c - 100 for c in auxc.ravel() if -200 < c <= -100]
         self.cur, self.curw = np.zeros(max(recent, default=0), np.int64), np.zeros(max(words, default=0), np.uint64)
+        self.last_member = np.full(len(self.tracked), -1, np.int64)
 
     def _go(self, ids, begin, end, write_from, rnd, temperature, aux, learn):
         t, tb = self.tree, self.table
         aux = np.zeros((1, 1), np.int64) if aux is None else np.ascontiguousarray(aux, np.int64)
         return _run(ids, begin, end, write_from, rnd, temperature, aux, t["node"], t["bit"], t["length"], t["nodes"], t["child"], t["root"], tb["offs"], tb["pref"], tb["wordk"], tb["chain"], tb["auxc"],
                     self.vbits, self.start, self.anchor, self.letter, self.content, self.par, self.cell, self.w_prev, self.w_own, self.base, self.base_n, self.match_worth,
-                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, learn)
+                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, learn)
 
     def read(self, ids, begin=0, end=None, aux=None, learn=True):
         """Bits for the signs ids[begin:end], each predicted from what came before it; with `learn`, learned from afterwards.
@@ -535,10 +571,10 @@ class Mixer:
         """The next `n` signs after `ids` (which it must have read up to its end), drawn question by question."""
         ids = np.ascontiguousarray(ids, np.int64)
         out = np.concatenate([ids, np.zeros(n, np.int64)])
-        keep = [a.copy() for a in (self.si, self.su, self.cur, self.curw)] if not learn else None
+        keep = [a.copy() for a in (self.si, self.su, self.cur, self.curw, self.last_member, self.mtab)] if not learn else None
         self._go(out, len(ids), len(out), len(ids), np.random.default_rng(seed).random((n, MAXD)), float(temperature), None, learn)
         if keep is not None:  # the page it wrote is not part of what it has read
-            self.si[:], self.su[:], self.cur[:], self.curw[:] = keep
+            self.si[:], self.su[:], self.cur[:], self.curw[:], self.last_member[:], self.mtab[:] = keep
         return out[len(ids):]
 
     def save(self, folder):
@@ -546,7 +582,7 @@ class Mixer:
         folder.mkdir(parents=True, exist_ok=True)
         for k in self.STATE:
             np.save(folder / f"{k}.npy", getattr(self, k))
-        np.savez_compressed(folder / "shape.npz", letter=self.letter, content=self.content, **{f"tree_{k}": np.asarray(v) for k, v in self.tree.items()}, **{f"table_{k}": v for k, v in self.table.items()})
+        np.savez_compressed(folder / "shape.npz", letter=self.letter, content=self.content, tracked=self.tracked, **{f"tree_{k}": np.asarray(v) for k, v in self.tree.items()}, **{f"table_{k}": v for k, v in self.table.items()})
         (folder / "config.json").write_text(json.dumps(self.config, indent=1) + "\n")
 
     @classmethod
@@ -555,9 +591,11 @@ class Mixer:
         z = np.load(folder / "shape.npz")
         tree = {k[5:]: (int(z[k]) if z[k].ndim == 0 else z[k]) for k in z.files if k.startswith("tree_")}
         table = {k[6:]: z[k] for k in z.files if k.startswith("table_")}
-        m = cls(tree, table, letter=z["letter"], content=z["content"], allocate=False, **json.loads((folder / "config.json").read_text()))
+        m = cls(tree, table, letter=z["letter"], content=z["content"], trackers=z["tracked"] if "tracked" in z.files else None, allocate=False, **json.loads((folder / "config.json").read_text()))
+        m.last_member = np.full(len(m.tracked), -1, np.int64)  # absent from states saved before the model kept track of classes
         for k in cls.STATE:
-            setattr(m, k, np.load(folder / f"{k}.npy", mmap_mode="r+" if mmap else None))
+            if (folder / f"{k}.npy").exists():
+                setattr(m, k, np.load(folder / f"{k}.npy", mmap_mode="r+" if mmap else None))
         return m
 
 
@@ -616,8 +654,9 @@ ENGLISH = dict(views=dict(orders=tuple(range(1, 9)), skips=[(2,), (3,), (2, 3), 
                model=dict(high=0, match_min=8, stretch_len=4096))
 
 
-def learn(text, script="chinese", bits=22, log=print):
-    """A model that has read `text` once, with characters as signs. Returns (model, vocabulary, the signs it read, their bits)."""
+def learn(text, script="chinese", bits=22, structure=False, log=print):
+    """A model that has read `text` once, with characters as signs. Returns (model, vocabulary, the signs it read, their bits).
+    structure: the model first finds, by counting on the first million signs, which classes of signs to keep track of."""
     import time
 
     vocab = ["<new>"] + sorted(set(text))
@@ -627,7 +666,16 @@ def learn(text, script="chinese", bits=22, log=print):
     S = CHINESE if script == "chinese" else ENGLISH
     t0 = time.process_time()
     tree = tree_by_likeness(counts, neighbour_vectors(ids, len(vocab)))
-    m = Mixer(tree, views(**S["views"]), letter=letters_of(vocab) if script == "english" else None, content=content_signs(counts) if script == "chinese" else None,
+    found = None
+    if structure:
+        from ilm.structure import find_trackers
+
+        found = find_trackers(ids[: 1 << 20], tree, counts)
+        for key in ("since", "after"):
+            for c in found[key]:
+                log(f"keeps track of ({key}): " + " ".join(repr(vocab[i]) for i in sorted(c["members"], key=lambda i: -counts[i])[:8]))
+    table = views(**S["views"], since=len(found["since"]) if found else 0, after=len(found["after"]) if found else 0)
+    m = Mixer(tree, table, letter=letters_of(vocab) if script == "english" else None, content=content_signs(counts) if script == "chinese" else None, trackers=found,
               page_sign=index.get("\n", -1), bits=bits, **S["model"])
     got = m.read(ids)
     log(f"read {len(ids):,} characters once: {got.sum() / len(ids):.3f} bits per character while learning, the last tenth {got[-len(ids) // 10:].mean():.3f}; {time.process_time() - t0:.0f} CPU-seconds")
@@ -644,6 +692,7 @@ def main():
     a.add_argument("--out", required=True)
     a.add_argument("--script", choices=("chinese", "english"), default="chinese")
     a.add_argument("--bits", type=int, default=22)
+    a.add_argument("--structure", action="store_true", help="let the model find which classes of signs to keep track of (sentence structure)")
     a = sub.add_parser("score")
     a.add_argument("model")
     a.add_argument("text")
@@ -656,7 +705,7 @@ def main():
     a.add_argument("--seed", type=int, default=0)
     o = ap.parse_args()
     if o.what == "learn":
-        m, vocab, ids, _ = learn(Path(o.text).read_text(encoding="utf-8"), o.script, o.bits)
+        m, vocab, ids, _ = learn(Path(o.text).read_text(encoding="utf-8"), o.script, o.bits, o.structure)
         m.save(o.out)
         np.save(Path(o.out) / "read.npy", ids.astype(np.int32))
         (Path(o.out) / "vocab.json").write_text(json.dumps(vocab, ensure_ascii=False))
