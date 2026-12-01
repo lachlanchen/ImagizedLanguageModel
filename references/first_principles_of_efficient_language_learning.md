@@ -59,6 +59,8 @@ In order of how much is established:
 
 On the same held-back Wikipedia text, with MiniMind unchanged and the memory written in 64 CPU-seconds: one fixed share joins them at 4.881 bits per character; a share that depends on the context (151 cells: how much history the memory has met, how long a stretch it can copy, how sure the network is), each fitted by its own small problem, at 4.824. Taking at each token whichever of the two was better, which is not a model but shows what a mixer could gain, gives 4.18. So up to 0.7 bits per character are available to a better mixer on this text. Script: `scripts/dev_network_plus_memory.py`.
 
+A second local rule, tried on the saved probabilities: the share follows each route's recent success on the page (the tracking rule for two experts: a route's weight is multiplied by how well it has just predicted, and a tenth of it is always moved toward the other). With its two settings chosen on the first half of the test tokens, the second half reads at 4.511 bits per character against 4.617 for one fixed share (network 5.827, memory 5.220, the better of the two at each token 3.949). The two rules use different evidence (what the context looks like; who has been right lately) and have not yet been combined.
+
 ## 8. The next steps this note commits to
 
 1. Replace the fixed shares by an online mixer with context-dependent weights, over the views already built (counts of each order, cache, copy, word layer, page image), and add views (skips, classes). Measure against the present model on Chinese and English.
