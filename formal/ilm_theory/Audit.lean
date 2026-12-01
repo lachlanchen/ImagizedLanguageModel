@@ -192,3 +192,15 @@ open IlmTheory
 #print axioms Line.speck_costs_at_most_its_ink
 #print axioms Line.never_worse_than_unread
 #print axioms Line.read_rather_than_passed_over
+#print axioms Camera.lighting_cancels
+#print axioms Camera.ink_share_in_unit
+#print axioms Camera.smoothing_keeps_flat_print
+#print axioms Camera.smoothing_is_linear
+#print axioms Camera.smoothing_never_amplifies
+#print axioms Camera.grain_falls
+#print axioms Camera.even_average_grain
+#print axioms Camera.half_height_stays
+#print axioms Camera.sq_mean_le_mean_sq
+#print axioms Camera.tilt_blunts_rows
+#print axioms Camera.cap_forgets_how_wide
+#print axioms Camera.cap_keeps_the_rest

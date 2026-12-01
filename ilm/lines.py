@@ -442,14 +442,21 @@ def page_to_lines(ink, own_height, eye=None, known=None, likeness=False, share=N
     runs = [r for r in lines_of_page(ink, share=share) if r[1] - r[0] >= 4]
     if not runs:
         return (-1.0, []) if likeness else []
+    whole = runs
+    if share is not None:  # E56: rows with little ink were left out of the runs, and with them the tails of p, g, y and the comma; a line's strip reaches halfway to its neighbours
+        between = [runs[i + 1][0] - runs[i][1] for i in range(len(runs) - 1)]
+        half = int(np.median(between)) // 2 if between else (runs[0][1] - runs[0][0]) // 2
+        mids = [(runs[i][1] + runs[i + 1][0]) // 2 for i in range(len(runs) - 1)]
+        whole = [(max(runs[i][0] - half, 0) if i == 0 else mids[i - 1], min(runs[i][1] + half, ink.shape[0]) if i == len(runs) - 1 else mids[i]) for i in range(len(runs))]
 
     def cut(by):
         frames = [line_frame((ink[a:b] > 24).sum(1), by) for a, b in runs]
         height = float(np.median([base - top + 1 for top, base in frames]))
         scale = own_height / max(height, 1.0)
         out = []
-        for (a, b), (top, base) in zip(runs, frames):
-            strip = ink[a:b]
+        for (a, b), (a2, b2), (top, base) in zip(runs, whole, frames):
+            strip = ink[a2:b2]
+            base = base + (a - a2)
             cols = np.flatnonzero(strip.max(0) > 24)
             strip = strip[:, max(cols[0] - 2, 0) : cols[-1] + 3]
             h, w = strip.shape
@@ -481,20 +488,43 @@ def own_letter_height(font, text):
     return base - top + 1
 
 
-def clean_page(gray, spread=None, floor=None):
+def page_grain(gray):
+    """The grain of a grey page: the spread of the difference between neighbouring
+    pixels, from its median (most neighbours lie both on the ground, so print does not
+    count), as the standard deviation of one pixel."""
+    g = np.asarray(gray, np.float32)
+    return float(np.median(np.abs(g[:, 1:] - g[:, :-1])) / 0.6745 / np.sqrt(2.0))
+
+
+def clean_page(gray, spread=None, floor=None, quiet=None, ramp=None):
     """Ink from a grey page as a camera gives it (dark print on a lighter ground that
     may be unevenly lit): the ground is the page itself with the print spread away (a
     running maximum, then a blur, over about four lines), and ink is how much darker
-    than its ground a pixel is, as a share of the ground. Returns uint8, ink high."""
+    than its ground a pixel is, as a share of the ground. quiet: if given, the page is
+    first smoothed until its grain (`page_grain`) is that share of the darkness of its
+    print; grain is alike nowhere and print is alike over the width of a stroke, so
+    smoothing takes more from the grain than from the print. Returns uint8, ink high."""
     from PIL import ImageFilter
 
     g = np.asarray(gray, np.float32)
-    im = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8))
     k = spread or max(15, (min(g.shape) // 12) | 1)
     k = k | 1
-    ground = np.asarray(im.filter(ImageFilter.MaxFilter(min(k, 31))).filter(ImageFilter.GaussianBlur(k)), np.float32)
-    ink = np.clip((ground - g) / np.maximum(ground, 1.0), 0, 1)
+
+    def ink_of(g):
+        im = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8))
+        ground = np.asarray(im.filter(ImageFilter.MaxFilter(min(k, 31))).filter(ImageFilter.GaussianBlur(k)), np.float32)
+        ink = np.clip((ground - g) / np.maximum(ground, 1.0), 0, 1)
+        return ink, ground
+
+    ink, ground = ink_of(g)
     top = np.percentile(ink, 99.5)
+    if quiet:
+        grain = page_grain(g) / max(float(np.median(ground)) * max(top, 1e-3), 1.0)  # in units of the darkness of the print
+        if grain > quiet:  # a Gaussian of width s leaves 1 / (2 s sqrt(pi)) of white grain
+            s = grain / (2.0 * np.sqrt(np.pi) * quiet)
+            g = np.asarray(Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(float(s))), np.float32)
+            ink, ground = ink_of(g)
+            top = np.percentile(ink, 99.5)
     ink = np.clip(ink / max(top, 1e-3), 0, 1)
     if floor is None:  # the level that best parts ground from print on this page (Otsu), so that blur does not fatten the strokes nor noise speckle the ground
         hist, edges = np.histogram(ink, bins=64, range=(0, 1))
@@ -502,7 +532,7 @@ def clean_page(gray, spread=None, floor=None):
         m = np.cumsum(hist * (edges[:-1] + edges[1:]) / 2) / hist.sum()
         between = (m[-1] * w - m) ** 2 / np.maximum(w * (1 - w), 1e-9)
         floor = float(edges[int(np.argmax(between[:-1])) + 1])
-    return (np.clip((ink - floor) / max(1 - floor, 1e-3), 0, 1) * 255).astype(np.uint8)  # what is only a little darker than its ground is ground
+    return (np.clip((ink - floor) / max(ramp or (1 - floor), 1e-3), 0, 1) * 255).astype(np.uint8)  # what is only a little darker than its ground is ground; with a ramp, what is darker than the floor by the ramp is full ink
 
 
 def page_tilt(ink, limit=5.0, step=0.25):
@@ -529,18 +559,20 @@ def level(ink, tilt):
     return ink if abs(tilt) < 0.05 else np.asarray(Image.fromarray(ink).rotate(tilt, resample=Image.BICUBIC))
 
 
-def photograph_to_lines(gray, own_height, eye, known, sense, floors=(0.15, 0.3, 0.45, None)):
-    """A grey photograph of a page as lines in the reader's frame (E56). The page is
-    cleaned (`clean_page`) at several levels for parting ground from print (None: the
-    page's own best level), turned level by its tilt (`page_tilt`, measured once), and
-    cut into lines (`page_to_lines`). Which level to keep is judged by sense:
-    `sense(images)` is the mean log-probability per sign of a first reading of the
-    page's first lines, and the level under which the page reads most sensibly is
-    kept. A sharp page keeps its fine strokes; a blurred or noisy one is parted harder."""
-    tilt = page_tilt(clean_page(gray))
+def photograph_to_lines(gray, own_height, eye, known, sense, floors=(0.2, 0.3, 0.4, 0.5), quiet=0.04, ramp=0.3):
+    """A grey photograph of a page as lines in the reader's frame (E56). Everything is
+    measured from the page itself: its ground (the lighting), its grain (the page is
+    smoothed until the grain is the share `quiet` of the darkness of the print), and
+    its tilt (`page_tilt`, measured once). Ink runs from nothing at a floor to full
+    over `ramp`, so that strokes come out solid as in the reader's own print. The
+    floor is the one choice left, and it is judged by sense: `sense(images)` is the
+    mean log-probability per sign of a first reading of the page's first lines, and
+    the floor under which the page reads most sensibly is kept. A sharp page keeps
+    its fine strokes at a low floor; a blurred or grainy one needs a higher one."""
+    tilt = page_tilt(clean_page(gray, quiet=quiet))
     best = None
     for floor in floors:
-        got = page_to_lines(level(clean_page(gray, floor=floor), tilt), own_height, eye, known, share=0.04)
+        got = page_to_lines(level(clean_page(gray, floor=floor, quiet=quiet, ramp=ramp), tilt), own_height, eye, known, share=0.04)
         if got:
             score = sense(got)
             if best is None or score > best[0]:

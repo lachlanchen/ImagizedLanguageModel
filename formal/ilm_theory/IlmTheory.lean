@@ -22,3 +22,4 @@ import IlmTheory.Eye
 import IlmTheory.Line
 import IlmTheory.Slant
 import IlmTheory.PageDecides
+import IlmTheory.Camera

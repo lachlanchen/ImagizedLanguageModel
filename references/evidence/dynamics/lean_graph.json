@@ -1807,6 +1807,102 @@
    "doc": "And once a round is refused the reading stays: a refused proposal changes nothing.",
    "statement": "theorem refused_round_changes_nothing (J : X → ℝ) (step : X → X) (x : X) (h : ¬ J x < J (step x)) : kept J step x = x",
    "audited": false
+  },
+  {
+   "id": "lighting_cancels",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "**Uneven light cancels.** A pixel of paper with reflectance `paper` and a pixel of print with reflectance `p`, both under light `L`: the share by which the print is darker than its ground is the same under any light.",
+   "statement": "theorem lighting_cancels {L : ℝ} (paper p : ℝ) (hL : 0 < L) : (L * paper - L * p) / (L * paper) = (paper - p) / paper",
+   "audited": false
+  },
+  {
+   "id": "ink_share_in_unit",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "The share is between nothing and all when print reflects no more than paper.",
+   "statement": "theorem ink_share_in_unit {paper p : ℝ} (hpaper : 0 < paper) (h0 : 0 ≤ p) (h1 : p ≤ paper) : 0 ≤ (paper - p) / paper ∧ (paper - p) / paper ≤ 1",
+   "audited": false
+  },
+  {
+   "id": "smoothing_keeps_flat_print",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "**Smoothing leaves a stroke as it is.** Where the print is the same over the window, a weighted average with weights that sum to one returns it unchanged.",
+   "statement": "theorem smoothing_keeps_flat_print (s : Finset ι) (w : ι → ℝ) (c : ℝ) (h1 : ∑ i in s, w i = 1) : ∑ i in s, w i * c = c",
+   "audited": false
+  },
+  {
+   "id": "smoothing_is_linear",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "Smoothing is linear: the smoothed page is the smoothed print plus the smoothed grain.",
+   "statement": "theorem smoothing_is_linear (s : Finset ι) (w print grain : ι → ℝ) : ∑ i in s, w i * (print i + grain i) = ∑ i in s, w i * print i + ∑ i in s, w i * grain i",
+   "audited": false
+  },
+  {
+   "id": "smoothing_never_amplifies",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "Smoothing never makes grain larger than its largest value.",
+   "statement": "theorem smoothing_never_amplifies (s : Finset ι) (w e : ι → ℝ) {b : ℝ} (hw : ∀ i ∈ s, 0 ≤ w i) (h1 : ∑ i in s, w i = 1) (he : ∀ i ∈ s, |e i| ≤ b) : |∑ i in s, w i * e i| ≤ b",
+   "audited": false
+  },
+  {
+   "id": "grain_falls",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "**Averaging shrinks grain.** The variance of a weighted sum of independent grains of variance `v` is `v` times the sum of the squared weights. With weights that sum to one and none above `m`, that sum is at most `m`: an even average over `n` pixels leaves a share `1 / n` of the variance.",
+   "statement": "theorem grain_falls (s : Finset ι) (w : ι → ℝ) {m : ℝ} (hw : ∀ i ∈ s, 0 ≤ w i) (h1 : ∑ i in s, w i = 1) (hm : ∀ i ∈ s, w i ≤ m) : ∑ i in s, w i ^ 2 ≤ m",
+   "audited": false
+  },
+  {
+   "id": "even_average_grain",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "An even average over `n` pixels: the sum of squared weights is exactly `1 / n`.",
+   "statement": "theorem even_average_grain (n : ℕ) (hn : 0 < n) : ∑ _i in Finset.range n, ((1 : ℝ) / n) ^ 2 = 1 / n",
+   "audited": false
+  },
+  {
+   "id": "half_height_stays",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "**Blur does not move the half-height crossing.** Under any symmetric blur of total one, the last pixel of ground and the first pixel of the stroke are together exactly as dark as one full pixel: one is as far below half as the other is above. A floor at half height therefore finds the edge where it was, however wide the blur.",
+   "statement": "theorem half_height_stays (k : ℤ → ℝ) (r : ℕ) (hsym : ∀ j, k (-j) = k j) (h1 : ∑ j in Finset.Icc (-(r : ℤ)) r, k j = 1) : blurred k r step (-1) + blurred k r step 0 = 1",
+   "audited": false
+  },
+  {
+   "id": "sq_mean_le_mean_sq",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "A weighted mean squared is at most the weighted mean of the squares.",
+   "statement": "theorem sq_mean_le_mean_sq (s : Finset ι) (w x : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i) (h1 : ∑ i in s, w i = 1) : (∑ i in s, w i * x i) ^ 2 ≤ ∑ i in s, w i * x i ^ 2",
+   "audited": false
+  },
+  {
+   "id": "tilt_blunts_rows",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "**A tilt can only blunt the rows.** On a level page each row of the profile is a row of the print. Tilted, each row is a mix of the level rows (weights `a i j`: the share of level row `j` that falls into row `i`; every row is made up of shares that sum to one, and every level row is shared out completely). Then the profile's energy, the sum of its squares, is no greater than on the level page. The level page is found as the turn under which the rows are sharpest.",
+   "statement": "theorem tilt_blunts_rows {κ : Type*} (rows : Finset ι) (level : Finset κ) (a : ι → κ → ℝ) (p : κ → ℝ) (ha : ∀ i ∈ rows, ∀ j ∈ level, 0 ≤ a i j) (hrow : ∀ i ∈ rows, ∑ j in level, a i j = 1) (hcol : ∀ j ∈ level, ∑ i in rows, a i j = 1) : ∑ i in rows, (∑ j in level, a i j * p j) ^ 2 ≤ ∑ j in level, p j ^ 2",
+   "audited": false
+  },
+  {
+   "id": "cap_forgets_how_wide",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "**How wide a stray gap is does not matter.** With gaps capped at `c`, two gaps that are both at least `c` wide count the same: a speck far from the print cannot move the cut between letter gaps and word gaps by being farther away.",
+   "statement": "theorem cap_forgets_how_wide {g g' c : ℝ} (hg : c ≤ g) (hg' : c ≤ g') : min g c = min g' c",
+   "audited": false
+  },
+  {
+   "id": "cap_keeps_the_rest",
+   "module": "Camera",
+   "kind": "theorem",
+   "doc": "A gap below the cap is left as it is.",
+   "statement": "theorem cap_keeps_the_rest {g c : ℝ} (hg : g ≤ c) : min g c = g",
+   "audited": false
   }
  ],
  "edges": [
@@ -2353,9 +2449,21 @@
   {
    "source": "kept_not_lower",
    "target": "kept_rounds_never_lower"
+  },
+  {
+   "source": "smoothing_keeps_flat_print",
+   "target": "smoothing_never_amplifies"
+  },
+  {
+   "source": "smoothing_keeps_flat_print",
+   "target": "grain_falls"
+  },
+  {
+   "source": "sq_mean_le_mean_sq",
+   "target": "tilt_blunts_rows"
   }
  ],
- "audited": 187,
+ "audited": 199,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -2381,6 +2489,7 @@
   "Eye",
   "Line",
   "Slant",
-  "PageDecides"
+  "PageDecides",
+  "Camera"
  ]
 }

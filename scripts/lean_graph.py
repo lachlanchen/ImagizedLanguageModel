@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "formal/ilm_theory/IlmTheory"
 AUDIT = ROOT / "references/evidence/ilm_theory_axioms.txt"
 OUT = ROOT / "references/evidence/dynamics/lean_graph.json"
-MODULES = ["Information", "Tilt", "Superposition", "Specimen", "Autonomy", "Intervention", "Induction", "Dynamics", "Memory", "SideInformation", "Counts", "Sufficiency", "Recognition", "Efficiency", "Chronology", "Decoding", "Composition", "Associative", "Invariance", "PageImage", "Eye", "Line", "Slant", "PageDecides"]
+MODULES = ["Information", "Tilt", "Superposition", "Specimen", "Autonomy", "Intervention", "Induction", "Dynamics", "Memory", "SideInformation", "Counts", "Sufficiency", "Recognition", "Efficiency", "Chronology", "Decoding", "Composition", "Associative", "Invariance", "PageImage", "Eye", "Line", "Slant", "PageDecides", "Camera"]
 DECL = re.compile(r"^(theorem|lemma)\s+([A-Za-z_][\w.']*)", re.M)
 
 
