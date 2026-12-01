@@ -113,6 +113,8 @@ def main():
     ap.add_argument("--folds", type=int, default=4)
     ap.add_argument("--mixer-settings", choices=("e64", "e70"), default="e64", help="the view mixer's settings in --mode mixer: e64 as registered for E66, or e70 (for a large text, once E70 has decided)")
     ap.add_argument("--mixer-bits", type=int, default=24, help="log2 of the cells of a view's table in --mode mixer (24: about 5 GB in all; 22 for a small machine or a toy run)")
+    ap.add_argument("--also-join", default="", help="a memory_probabilities.npz of another run: the network trained here is also scored joined with that memory (its share fitted as for the join), so a network trained alone can be compared as a partner with one trained beside the memory")
+    ap.add_argument("--threads", type=int, default=0, help="torch threads on a CPU (0: torch's default)")
     ap.add_argument("--train-tokens", type=int, default=0, help="use only the first N training tokens (0: all)")
     ap.add_argument("--heldout-tokens", type=int, default=65536)
     ap.add_argument("--seed", type=int, default=0)
@@ -134,8 +136,11 @@ def main():
     chars_per_token = len(held_text) / len(held)
     held = held[: a.heldout_tokens]
     log(f"{len(train):,} training tokens, {len(held):,} held-out tokens, {chars_per_token:.3f} characters per token, device {dev}")
+    if a.threads:
+        torch.set_num_threads(a.threads)
     pm_train = pm_held = None
     memory_seconds = 0.0
+    other_held = np.load(a.also_join)["held"][: len(held)] if a.also_join else None
     if a.mode in ("memory", "mixer"):
         t0 = time.time()
         cache = out / "memory_probabilities.npz"
@@ -185,6 +190,14 @@ def main():
                 w = float(np.mean(w * pm[:half] / (w * pm[:half] + (1 - w) * pn[:half])))
             res.update(memory=float(-np.log2(np.maximum(pm[half:], 1e-12)).mean() / chars_per_token), network_second_half=float(-np.log2(pn[half:]).mean() / chars_per_token),
                        joined=float(-np.log2(w * pm[half:] + (1 - w) * pn[half:]).mean() / chars_per_token), share=w)
+        if other_held is not None:  # the network joined with another run's memory, in the same way
+            pm = np.maximum(other_held[1:].astype(np.float64), 0.0)
+            half = len(pn) // 2
+            w = 0.5
+            for _ in range(60):
+                w = float(np.mean(w * pm[:half] / (w * pm[:half] + (1 - w) * pn[:half])))
+            res.update(other_memory=float(-np.log2(np.maximum(pm[half:], 1e-12)).mean() / chars_per_token), network_second_half=float(-np.log2(pn[half:]).mean() / chars_per_token),
+                       joined_with_other_memory=float(-np.log2(w * pm[half:] + (1 - w) * pn[half:]).mean() / chars_per_token), other_share=w)
         return res
 
     gen = torch.Generator().manual_seed(a.seed + step)
