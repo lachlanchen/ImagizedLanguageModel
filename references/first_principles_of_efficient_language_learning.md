@@ -69,6 +69,10 @@ Proved for the join of routes over a whole text (`Layers.lean`): predicting each
 
 On the rest of the test text ([result](network_plus_memory_result.md)): network 5.959, memory 6.124, joined with one share 5.230, with shares by context 5.210, with the share that follows success 5.173; the better of the two at each token 4.571. The join is below the network by 0.73 and below the memory by 0.89. The registered bar against the network was 0.8, so by its own rule the test's decision fails; the separation of facts and structure in section 3 stands on a smaller effect than the development slice suggested.
 
+## 7c. The mixer that learns while it reads (E62)
+
+One logistic unit with a weight per context cell and two running averages of who has been right lately, every weight moved a small step after each token and nothing fitted beforehand, joins the same network and memory on fresh text at 4.593 bits per character against 4.666 for one fixed share ([result](online_mixer_result.md); all four predictions held). The better of the two at each token is 4.074. Step 1 of section 8 is done in its first form: local, online, one pass, and better than fixed shares.
+
 ## 8. The next steps this note commits to
 
 1. Replace the fixed shares by an online mixer with context-dependent weights, over the views already built (counts of each order, cache, copy, word layer, page image), and add views (skips, classes). Measure against the present model on Chinese and English.

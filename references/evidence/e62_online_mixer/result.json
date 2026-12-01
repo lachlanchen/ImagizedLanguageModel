@@ -1,0 +1,51 @@
+{
+ "protocol": "references/online_mixer_protocol.md",
+ "test": {
+  "characters": 196556,
+  "tokens": 208128,
+  "windows": 407
+ },
+ "step": 0.02,
+ "one_share": 0.40449715240824985,
+ "bits_per_character": {
+  "network": 5.177462305471621,
+  "memory": 5.713290250603417,
+  "one_share": 4.666202975384022,
+  "following_share": 4.617142246113998,
+  "unit": 4.592964959660647,
+  "unit_cells_only": 4.620122252782667,
+  "unit_averages_only": 4.599718194624917,
+  "better_of_the_two": 4.073846165645162
+ },
+ "differences": {
+  "unit_minus_one_share": {
+   "mean": -0.07323801572337474,
+   "lo": -0.07760270062267467,
+   "hi": -0.06875587053669713
+  },
+  "unit_minus_following": {
+   "mean": -0.02417728645335119,
+   "lo": -0.025735682210915666,
+   "hi": -0.02258139818367945
+  },
+  "unit_minus_cells_only": {
+   "mean": -0.027157293122019907,
+   "lo": -0.029093964713524084,
+   "hi": -0.025317971954577474
+  },
+  "unit_minus_averages_only": {
+   "mean": -0.006753234964269758,
+   "lo": -0.007452155532715241,
+   "hi": -0.006064531629713653
+  }
+ },
+ "predictions": {
+  "beats_a_fixed_share": true,
+  "beats_the_following_share": true,
+  "both_kinds_of_evidence_count": true,
+  "headroom_remains": true
+ },
+ "decisions": {
+  "a_unit_that_learns_while_it_reads_is_the_better_join": true
+ }
+}
