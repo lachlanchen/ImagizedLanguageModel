@@ -778,7 +778,7 @@ Let a line be $n$ columns and let a reading cut it into pieces with score $w(i,j
 \begin{theorem}[Dirt]\label{thm:dirt}
 Let any piece of a line be allowed to stay unread at a cost of $c$ per unit of its ink. Then the best reading scores no less than without the option; a speck of ink $e$ lowers the best score by at most $ce$, whatever it looks like and however improbable any sign is at its place; no line scores less than $-c$ times its ink; and a mark of ink $e$ and likeness $q$ to a sign of log-probability $l$ is read rather than passed over exactly when $l>-ce(1+q)$. With gaps capped at a width, how much wider a stray gap is does not enter the cut between letter gaps and word gaps. \checked{Line.dirt\_never\_lowers, Line.speck\_costs\_at\_most\_its\_ink, Line.never\_worse\_than\_unread, Line.read\_rather\_than\_passed\_over, Camera.cap\_forgets\_how\_wide}
 \end{theorem}
-CAMTHEORY
+% E56 test paragraph goes here when the result is in
 
 \begin{design}
 Reading a page is three inferences with one rule each. The eye describes a cell with what typefaces do not change. Sense picks among the eye's candidates. And the page, being consistent, decides what each of its own forms is: from the text on both sides of every occurrence, each distinct context once, any sign allowed, no two forms the same sign, and a second reading kept only if the page becomes more probable. A form the reader has never seen is then read from where it stands, as a person reads an unfamiliar hand. None of the three has a trained weight.
