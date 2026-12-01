@@ -61,6 +61,8 @@ On the same held-back Wikipedia text, with MiniMind unchanged and the memory wri
 
 A second local rule, tried on the saved probabilities: the share follows each route's recent success on the page (the tracking rule for two experts: a route's weight is multiplied by how well it has just predicted, and a tenth of it is always moved toward the other). With its two settings chosen on the first half of the test tokens, the second half reads at 4.511 bits per character against 4.617 for one fixed share (network 5.827, memory 5.220, the better of the two at each token 3.949). The two rules use different evidence (what the context looks like; who has been right lately) and have not yet been combined.
 
+The tracking rule is not a general gain. Between the two layers of our own English model (word route and letter route, validation text) it does worse than one share, 1.783 against 1.761 bits per character (the better of the two at each word: 1.683). Which layer is right does not come in streaks; which of a general network and a memory of the present subject is right does.
+
 ## 8. The next steps this note commits to
 
 1. Replace the fixed shares by an online mixer with context-dependent weights, over the views already built (counts of each order, cache, copy, word layer, page image), and add views (skips, classes). Measure against the present model on Chinese and English.
