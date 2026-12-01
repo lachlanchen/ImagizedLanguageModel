@@ -1,0 +1,124 @@
+{
+ "protocol": "references/pixels_only_learner_protocol.md",
+ "alike": 0.97,
+ "split": 0.95,
+ "seen": 3,
+ "share_sign_route": 0.3,
+ "size": 28,
+ "fonts": {
+  "source": "https://raw.githubusercontent.com/google/fonts/main/",
+  "list": [
+   "ofl/piazzolla/Piazzolla[opsz,wght].ttf",
+   "ofl/wixmadefortext/WixMadeforText[wght].ttf",
+   "ofl/brygada1918/Brygada1918[wght].ttf",
+   "ofl/kumbhsans/KumbhSans[YOPQ,wght].ttf"
+  ],
+  "fetched": {
+   "Piazzolla[opsz,wght].ttf": {
+    "path": "ofl/piazzolla/Piazzolla[opsz,wght].ttf",
+    "sha256": "b6b6451daba93a4b71f88ca8e37a66c3fd2b4e57ec54a407cddf6ae65b62c7b7"
+   },
+   "WixMadeforText[wght].ttf": {
+    "path": "ofl/wixmadefortext/WixMadeforText[wght].ttf",
+    "sha256": "7660fbcd33f643a011283d9e96b3ad571a942d25d1a9603e69e9e1b6976fa4e1"
+   },
+   "Brygada1918[wght].ttf": {
+    "path": "ofl/brygada1918/Brygada1918[wght].ttf",
+    "sha256": "93a23e7c6de5e2c54410116abceed294a05b71aa03af52fbaa92c2cc79003d4d"
+   },
+   "KumbhSans[YOPQ,wght].ttf": {
+    "path": "ofl/kumbhsans/KumbhSans[YOPQ,wght].ttf",
+    "sha256": "f29b8814e682a1524c1b6cad866700c844c287c2df1f6d362dcaec4cc75dadf9"
+   }
+  },
+  "failed": []
+ },
+ "faces": {
+  "Piazzolla": {
+   "face": "Piazzolla",
+   "file": "Piazzolla[opsz,wght].ttf",
+   "kind": "serif",
+   "training_characters": 1044122,
+   "training_lines": 16816,
+   "test_lines": 2098,
+   "pieces": 807260,
+   "forms": 560,
+   "forms_cut_in_two": 228,
+   "pieces_in_cut_forms": 55181,
+   "purity": 0.9976500755642544,
+   "unknown_test_pieces": 0.0003005861429788087,
+   "word_gap": 4.598699686682151,
+   "word_gaps_found": 25821,
+   "true_word_gaps": 25489,
+   "from_images": {
+    "words": 25792,
+    "characters": 130758,
+    "distinct_words": 20601,
+    "new_words": 0.09359491315136477,
+    "signs_alone": 2.3534372384124826,
+    "joined": 2.0873046869974945
+   },
+   "table_bits_per_character": 0.12523211144728316,
+   "from_images_with_table": 2.2125367984447775,
+   "from_text": {
+    "words": 25472,
+    "characters": 130481,
+    "distinct_words": 19812,
+    "new_words": 0.09237594221105527,
+    "signs_alone": 2.322691960775333,
+    "joined": 2.0640688044823072
+   },
+   "seconds": 1338
+  },
+  "Wix Madefor Text": {
+   "face": "Wix Madefor Text",
+   "file": "WixMadeforText[wght].ttf",
+   "kind": "sans",
+   "training_characters": 1044122,
+   "training_lines": 16816,
+   "test_lines": 2098,
+   "pieces": 820324,
+   "forms": 263,
+   "forms_cut_in_two": 106,
+   "pieces_in_cut_forms": 28711,
+   "purity": 0.9971035834621442,
+   "unknown_test_pieces": 0.0001771339723277372,
+   "word_gap": 6.59172205017909,
+   "word_gaps_found": 25043,
+   "true_word_gaps": 25489,
+   "from_images": {
+    "words": 25024,
+    "characters": 130016,
+    "distinct_words": 21581,
+    "new_words": 0.10270140664961637,
+    "signs_alone": 2.339706122144962,
+    "joined": 2.094453703625338
+   },
+   "table_bits_per_character": 0.01688162627597806,
+   "from_images_with_table": 2.111335329901316,
+   "from_text": {
+    "words": 25472,
+    "characters": 130481,
+    "distinct_words": 19812,
+    "new_words": 0.09237594221105527,
+    "signs_alone": 2.322691960775333,
+    "joined": 2.0640688044823072
+   },
+   "seconds": 1178
+  }
+ },
+ "loss_against_text": {
+  "Piazzolla": 0.023235882515187267,
+  "Wix Madefor Text": 0.030384899143030886
+ },
+ "predictions": {
+  "alphabet_found": true,
+  "loses_little": true,
+  "with_table_within": true,
+  "two_layers_help": true,
+  "serif_loses_more": false
+ },
+ "decisions": {
+  "learned_from_page_images_alone": true
+ }
+}
