@@ -284,6 +284,10 @@ The learner still holds a little that the network does not. Mixed token by token
 \fi
 \ifdefined\nReachKD
 \textbf{How far back the network's lead reaches.} With the token learner after all 298.7 million tokens before the slice, we gave MiniMind only the last $k$ tokens before each of \nReachPositions{} tokens of the slice, after its start-of-text token (Fig.~\ref{fig:reach}). With one token of context it needs \nReachKA{} bits per token, with eight \nReachKD, with sixteen \nReachKE, with 128 \nReachKH; the learner, with all it has read and the whole passage, needs \nReachLearner. Locally the counting learner is as good as the network: given eight tokens the network is a bit per token worse, given sixteen it is level, and its whole lead is made by what stands sixteen to a few hundred tokens back. A window cut from the middle of a passage is not what the network was trained on, so its short-context numbers understate it somewhat; this is a development measurement, not a registered test.
+\ifdefined\nBagTok
+
+\textbf{The meaning of a passage, superposed.} Half of what long context gives the network is on tokens new to the passage, which only a sense of what the passage is about can foresee. We built the picture this work began from into the learner as a view: each content sign of the passage keeps, for every question of the code, how it has been answered after passages in which it stood, and what the last sixteen such signs say is added in the exponent (exact for signs independent given the answer, proved). Registered on the first $2^{26}$ signs of MiniMind's text and measured on the second half of them, it lowers the loss by \nBagTok{} bits per token (\nBagTokLo--\nBagTokHi) and \nBagChr{} per character, without fading, and by \nBagBoth{} together with the memory used better; \nBagHeld{} of \nBagPredictions{} predictions held, because development early in the stream had shown two to three times as much. Families of characters by glyph shape add nothing to it.
+\fi
 \begin{figure}[!ht]
 \centering
 \input{figures/fig_reach.tex}
@@ -498,6 +502,7 @@ E62 & Does one unit that learns while it reads join network and memory better th
 \ifdefined\nMixEn
 E64 & Do many counted views, mixed by units that learn while they read, replace the count system? & \nMixDecision: \nMixEn, \nMixZh{} and \nMixMm{} bits per character (English, Chinese Wikipedia, MiniMind's text) against \nMixEnCounts, \nMixZhCounts{} and \nMixMmCounts; better than the count system on all three but by less than the registered 0.15 on Chinese Wikipedia; \nMixAbove{} above MiniMind on its own text, and \nMixJoinGain{} below it when joined (0.10 was predicted); \nMixHeld{} of \nMixPredictions{} predictions held \\
 E65 & Does one pass over all of the baseline's text keep paying, and does the join with the network grow? & In part: the slice \nScaleSlice{} bits per character (\nScaleSliceSmall{} after 2\%), the steady fall failed; the join \nScaleJoinGain{} below MiniMind (0.057 before) \\
+E69 & Does superposing what the passage's signs say lower the loss? & Yes, less than predicted: \nBagTok{} bits per token, \nBagChr{} per character (0.10 and 0.03 predicted) \\
 \fi
 \fi
 \fi

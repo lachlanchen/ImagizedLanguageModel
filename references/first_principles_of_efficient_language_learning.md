@@ -155,7 +155,7 @@ The view built for (b) above: every content sign of the passage keeps, for each 
 | Chinese Wikipedia characters (8.4M training, development text) | −0.049 [−0.052, −0.046] |
 | Tokens, with the memory used better as well | −0.415 by 16 million tokens |
 
-Registered as [E69](passage_superposed_protocol.md), running.
+Registered as [E69](passage_superposed_protocol.md) ([result](passage_superposed_result.md)): measured on signs 2²⁵ to 2²⁶, the gains are 0.054 bits per token, 0.025 per character, and 0.184 with the memory used better; steady, and two to three times smaller than this development table, so 3 of 5 predictions failed. Development early in a stream, where the learner knows least, overstated the gain; later development is made at the scale of its test.
 
 **What the signs look like does not add to it** ([evidence](evidence/minimind_baseline/passage_family_zh.json)). Each character of the passage may also speak for its family: a branch of the code by glyph shape (241 or 1,309 families) or, for comparison, of the code by company (230 or 1,222). On Chinese Wikipedia the four variants gain 0.0003 to 0.0015 bits per character over the superposition by characters alone. With 8.4 million characters of text the characters themselves have been met often enough; a family pooled by shape or by company says little that the character does not. Where shape helped (E64, the code by glyph shape, 78% of what the code by company gives) it helped the local statistics of rare characters, not the sense of a passage.
 
