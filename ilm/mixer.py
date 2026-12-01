@@ -118,7 +118,7 @@ def neighbour_vectors(ids, n, dim=64, seed=0):
     return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
 
 
-def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, recent_with_last=0, recent_words=0, recent_words_with_word=0, page=(), aux=(), width=12):
+def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, recent_with_last=0, recent_words=0, recent_words_with_word=0, page=(), stretch=(), aux=(), width=12):
     """The table of views. orders: the last k signs (a chain, each refining the one before).
     skips: tuples of distances back, e.g. (2,), (2, 3), (1, 3). classes: tuples of (distance, depth):
     the sign that far back, known only to `depth` questions of its code. words: 1 the word so far,
@@ -127,7 +127,8 @@ def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, rece
     last sign. recent_words, recent_words_with_word: the same for the long words last met, alone and
     together with the word so far. page: views that count within the passage being read, each (words, signs back):
     (0, ()) what stands in this passage, (0, (1,)) what followed the last sign in this passage, (1, ()) the words of
-    this passage that begin like the word so far. aux: (columns of the caller's own marks, words, signs back)."""
+    this passage that begin like the word so far. stretch: the same views counted within a longer stretch of
+    text (a fixed number of signs). aux: (columns of the caller's own marks, words, signs back)."""
     rows = [(tuple((d, 0) for d in range(1, k + 1)), 0, 1, ()) for k in orders]
     rows += [(tuple((d, 0) for d in s), 0, 0, ()) for s in skips]
     rows += [(tuple(c), 0, 0, ()) for c in classes]
@@ -137,6 +138,7 @@ def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, rece
     rows += [((), 0, 0, (-(100 + k + 1),)) for k in range(recent_words)]
     rows += [((), 1, 0, (-(100 + k + 1),)) for k in range(recent_words_with_word)]
     rows += [(tuple((d, 0) for d in back), w, 0, (-200,)) for w, back in page]
+    rows += [(tuple((d, 0) for d in back), w, 0, (-201,)) for w, back in stretch]
     rows += [(tuple((d, 0) for d in back), w, 0, tuple(c + 1 for c in cols)) for cols, w, back in aux]
     V = len(rows)
     offs, pref, auxc = np.zeros((V, width), np.int32), np.zeros((V, width), np.int32), np.zeros((V, 4), np.int32)
@@ -182,7 +184,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
     V = offs.shape[0]
     L, fold, match_min, refine, gap, word_min = par[0], par[1], par[2], par[3], par[4], par[5]
     lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
-    page_sign, page_len, page = par[8], par[9], si[3]
+    page_sign, page_len, page, stretch_len = par[8], par[9], si[3], par[10]
     NI = V + 3  # views, the bare question, the match, a constant
     bits = np.zeros(end - begin, np.float32)
     x = np.zeros(NI)
@@ -236,8 +238,10 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     val = np.uint64(cur[-a - 1])
                 elif a > -200:
                     val = curw[-a - 101]
-                else:
+                elif a == -200:
                     val = np.uint64(page)
+                else:
+                    val = np.uint64(t // stretch_len)
                 h = (h ^ (val + np.uint64(977 * (a + 300)))) * K3
                 h ^= h >> np.uint64(29)
             k = wordk[v]
@@ -469,13 +473,14 @@ class Mixer:
     """A model of the next sign that learns while it reads. tree: from `tree_by_frequency` or `tree_by_likeness`.
     table: from `views`. letter: for each sign 0, or a number the same for the capital and the small letter (for the
     word views). content: for each sign 1 if it says what a page is about (for the `recent` views). page_sign: the
-    sign that ends a passage (for the `page` views); without one a passage is `page_len` signs. bits: log2 of
+    sign that ends a passage (for the `page` views); without one a passage is `page_len` signs. stretch_len: the
+    length of the longer stretch of the `stretch` views. bits: log2 of
     the cells of a view's table (`high` more for views of three signs and longer and for views of two things at once).
     anchor: the chain view that the other views refine."""
 
     STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw")
 
-    def __init__(self, tree, table, letter=None, content=None, page_sign=-1, page_len=512, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
@@ -489,8 +494,8 @@ class Mixer:
         links = np.flatnonzero(chain == 1)
         a = int(links[min(anchor, len(links)) - 1]) if anchor > 0 and len(links) else -1
         self.anchor = np.array([-1 if chain[v] == 1 else a for v in range(V)], np.int64)
-        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len], np.int64)
-        self.config = dict(page_sign=page_sign, page_len=page_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first)
+        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len], np.int64)
+        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first)
         if not allocate:
             return
         S, NI, nodes, NC = (limit + 1) ** 2, V + 3, tree["nodes"], int(chain.sum())

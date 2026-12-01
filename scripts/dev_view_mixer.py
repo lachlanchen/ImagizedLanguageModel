@@ -74,12 +74,13 @@ def main():
     keep, with_last = int(opt.get("recent", 0)), int(opt.get("recent_with_last", 0))
     rw, rww = int(opt.get("recent_words", 0)), int(opt.get("recent_words_with_word", 0))
     aux, pages = None, [(w, tuple(back)) for w, back in json.loads(opt.get("page_views", "[[0,[]],[0,[1]],[0,[1,2]]]"))] if "page" in opt else []
-    page_sign = vocab.index("\n") if opt.get("page") == "line" else -1
+    page_sign = (vocab.index("\n") if what != "zh" else 20994) if opt.get("page") == "line" else -1
+    stretches = [(w, tuple(back)) for w, back in json.loads(opt.get("stretch_views", "[[0,[]],[0,[1]],[0,[1,2]]]"))] if "stretch" in opt else []
     table = mixer.views(orders=orders, skips=[tuple(s) for s in skips], classes=[tuple(tuple(c) for c in cl) for cl in classes], words=words, recent=keep, recent_with_last=with_last,
-                        recent_words=rw, recent_words_with_word=rww, page=pages)
+                        recent_words=rw, recent_words_with_word=rww, page=pages, stretch=stretches)
     t0 = time.process_time()
     m = mixer.Mixer(tree, table, letter=mixer.letters_of(vocab) if what == "en" else None, content=mixer.content_signs(counts, int(opt.get("common", 200))) if keep else None,
-                    page_sign=page_sign, page_len=int(opt["page"]) if opt.get("page", "line") != "line" else 512,
+                    page_sign=page_sign, page_len=int(opt["page"]) if opt.get("page", "line") != "line" else 512, stretch_len=int(opt.get("stretch", 2048)),
                     gap=int(opt.get("gap", 2)), word_min=int(opt.get("word_min", 5)), bits=int(opt.get("bits", 22)), high=int(opt.get("high", 0)), anchor=int(opt.get("anchor", 2)),
                     limit=int(opt.get("limit", 30)), fold=int(opt.get("fold", 1)), lr_mix=float(opt.get("lr", 0.002)), lr_unit=float(opt.get("lrc", 0.004)), match_min=int(opt.get("match", 8)),
                     refine=opt.get("refine", "1") == "1", first=float(opt.get("first", 0.25)))

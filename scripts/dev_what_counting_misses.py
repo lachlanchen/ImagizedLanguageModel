@@ -64,8 +64,8 @@ def mixer_bits(train, text):
     ids = np.concatenate([tr, he])
     rank = np.empty(n, np.int64)
     rank[np.argsort(-counts, kind="stable")] = np.arange(n)
-    table = mixer.views(orders=(1, 2, 3, 4, 5), skips=SKIPS, recent=8, recent_with_last=8, page=PAGE)
-    m = mixer.Mixer(tree, table, content=mixer.content_signs(counts), page_sign=vocab.index("\n") + 1, bits=24, high=2, match_min=4)
+    table = mixer.views(orders=(1, 2, 3, 4, 5), skips=SKIPS, recent=8, recent_with_last=8, page=PAGE, stretch=PAGE)
+    m = mixer.Mixer(tree, table, content=mixer.content_signs(counts), page_sign=vocab.index("\n") + 1, stretch_len=4096, bits=24, high=2, match_min=4)
     bits = m.read(ids)
     return bits[len(tr):].astype(np.float64), rank[he]
 
