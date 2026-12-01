@@ -2177,6 +2177,38 @@
    "audited": false
   },
   {
+   "id": "mixture_is_a_model",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "A mixture of two models of the same events is a model: if each gives the events probabilities that sum to one, so does the mixture, whatever the share.",
+   "statement": "theorem mixture_is_a_model {ι : Type*} (s : Finset ι) (p q : ι → ℝ) (a : ℝ) (hp : ∑ i in s, p i = 1) (hq : ∑ i in s, q i = 1) : ∑ i in s, (a * p i + (1 - a) * q i) = 1",
+   "audited": false
+  },
+  {
+   "id": "mixture_nonneg",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "With a share between 0 and 1 the mixture of two models gives no event a negative probability.",
+   "statement": "theorem mixture_nonneg {p q a : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (ha : 0 ≤ a) (ha' : a ≤ 1) : 0 ≤ a * p + (1 - a) * q",
+   "audited": false
+  },
+  {
+   "id": "mixture_with_overcount",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "**Scores that overcount do not make a model.** If one part's scores sum to `1 + δ` over the events (as when a token is scored by the probability of its characters, which are also the beginning of longer tokens), the mixture's scores sum to `1 + a δ`: more than one by exactly the share times the overcount. A loss computed from such a mixture credits that part with what it has not earned.",
+   "statement": "theorem mixture_with_overcount {ι : Type*} (s : Finset ι) (p q : ι → ℝ) (a δ : ℝ) (hp : ∑ i in s, p i = 1 + δ) (hq : ∑ i in s, q i = 1) : ∑ i in s, (a * p i + (1 - a) * q i) = 1 + a * δ",
+   "audited": false
+  },
+  {
+   "id": "a_beginning_is_at_least_any_longer_token",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "The probability that a text begins with a string is at least the probability that it begins with that string followed by anything more: scoring a token by its characters also counts every longer token that begins with them. `P` is the probability of each continuation `c` of the string.",
+   "statement": "theorem a_beginning_is_at_least_any_longer_token {ι : Type*} (s : Finset ι) (P : ι → ℝ) (hP : ∀ i ∈ s, 0 ≤ P i) {c : ι} (hc : c ∈ s) : P c ≤ ∑ i in s, P i",
+   "audited": false
+  },
+  {
    "id": "squash_pos",
    "module": "Mixer",
    "kind": "theorem",
@@ -2887,7 +2919,7 @@
    "target": "join_within_best_view"
   }
  ],
- "audited": 244,
+ "audited": 248,
  "sorry_free": true,
  "modules": [
   "Information",

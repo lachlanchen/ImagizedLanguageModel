@@ -4,6 +4,9 @@
   --mode memory   the same network trained beside the count memory of this project: its loss is that of the
                   joined prediction a * P_memory + (1 - a) * P_network, so a token the memory already predicts
                   asks little of the network
+  --mode mixer    the same, beside the view mixer (ilm/mixer.py) reading the same tokens: it predicts every token
+                  before learning from it, so one pass in order scores every training token honestly, and its
+                  tables are 5 GB whatever the length of the text (E66)
 
 The memory's probability of every training token comes from a memory that has not seen that token (the text is cut
 into --folds blocks; each block is scored by a memory written from the others). Held-out text is scored by the memory
@@ -63,9 +66,30 @@ def memory_probabilities(train, held, vocab, folds, log):
     return pm, score(build(train), held)
 
 
+def mixer_probabilities(train, held, vocab, tok, log, bits=24):
+    """P_mixer of every training token and then of every held-out token: what the view mixer gave the token before learning from it."""
+    from ilm import mixer
+
+    first = train[: min(len(train), 6477372)]  # the signs' code is built from the first tokens only
+    counts = np.bincount(first, minlength=vocab)
+    same = [(0, ()), (0, (1,)), (0, (1, 2))]
+    table = mixer.views(orders=(1, 2, 3, 4, 5), skips=[(2,), (3,), (2, 3), (1, 3)], recent=8, recent_with_last=8, page=same, stretch=same)
+    line_end = tok("\n", add_special_tokens=False)["input_ids"]
+    m = mixer.Mixer(mixer.tree_by_likeness(counts, mixer.neighbour_vectors(first, vocab)), table, content=mixer.content_signs(counts), page_sign=line_end[0] if len(line_end) == 1 else -1,
+                    bits=bits, high=2, match_min=4, stretch_len=4096)
+    ids = np.concatenate([train, held])
+    got = np.zeros(len(ids), np.float32)
+    step = 1 << 22
+    for a in range(0, len(ids), step):
+        got[a : a + step] = m.read(ids, a, min(a + step, len(ids)))
+        log(f"mixer: {min(a + step, len(ids)):,} of {len(ids):,} tokens read, {float(got[a : a + step].mean()):.3f} bits per token on the last stretch")
+    p = (2.0 ** (-got.astype(np.float64))).astype(np.float32)
+    return p[: len(train)], p[len(train) :]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=("plain", "memory"), required=True)
+    ap.add_argument("--mode", choices=("plain", "memory", "mixer"), required=True)
     ap.add_argument("--train", required=True)
     ap.add_argument("--heldout", required=True)
     ap.add_argument("--tokenizer", required=True)
@@ -81,6 +105,7 @@ def main():
     ap.add_argument("--eval-minutes", type=float, default=5.0)
     ap.add_argument("--share", type=float, default=0.3, help="the memory's share a in the joined prediction during training")
     ap.add_argument("--folds", type=int, default=4)
+    ap.add_argument("--mixer-bits", type=int, default=24, help="log2 of the cells of a view's table in --mode mixer (24: about 5 GB in all; 22 for a small machine or a toy run)")
     ap.add_argument("--train-tokens", type=int, default=0, help="use only the first N training tokens (0: all)")
     ap.add_argument("--heldout-tokens", type=int, default=65536)
     ap.add_argument("--seed", type=int, default=0)
@@ -104,14 +129,14 @@ def main():
     log(f"{len(train):,} training tokens, {len(held):,} held-out tokens, {chars_per_token:.3f} characters per token, device {dev}")
     pm_train = pm_held = None
     memory_seconds = 0.0
-    if a.mode == "memory":
+    if a.mode in ("memory", "mixer"):
         t0 = time.time()
         cache = out / "memory_probabilities.npz"
         if cache.exists():
             z = np.load(cache)
             pm_train, pm_held = z["train"], z["held"]
         else:
-            pm_train, pm_held = memory_probabilities(train, held, vocab, a.folds, log)
+            pm_train, pm_held = memory_probabilities(train, held, vocab, a.folds, log) if a.mode == "memory" else mixer_probabilities(train, held, vocab, tok, log, a.mixer_bits)
             np.savez(cache, train=pm_train, held=pm_held)
         memory_seconds = time.time() - t0
         log(f"memory written and all tokens scored in {memory_seconds:.0f} s; its bits per character on held-out text: {float(-np.log2(np.maximum(pm_held[1:], 1e-12)).mean()) / chars_per_token:.3f}")

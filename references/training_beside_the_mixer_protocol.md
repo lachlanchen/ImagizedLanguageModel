@@ -37,6 +37,6 @@ As in E61: MiniMind's `pretrain_t2t_mini.jsonl`, all `text` fields joined by new
 
 A comparison with the released MiniMind, which was trained on all of the text including the held-out part. A claim that the saving, if any, is large: E64's valid join of the learner with the finished MiniMind gained 0.057 bits per character at a fiftieth of the text, so a finished network has little left to take from the learner; what is tested here is the path to that quality, where the learner's knowledge is free and the network's is not.
 
-## Smoke test
+## Smoke test (disclosed; not evidence)
 
-To be run on this machine's CPU at toy size after the arm is written, and reported in the instructions (`scripts/gpu/README.md`); it shows only that the code runs.
+Run on this machine's CPU after the arm was written, at toy size and with small tables (`--mixer-bits 20`): a network of 1.2 million parameters, 684,400 training tokens of the same text. The mixer read all 743,887 training and held-out tokens in 27 seconds and reads the held-out text at 4.72 bits per character (the count memory in E61's smoke test: 5.22). The untrained network reads it at 9.06 and the join at 4.709. Two minutes of training on CPU moved the network from 9.058 to 9.048, so nothing is learned from this run except that the code works end to end.

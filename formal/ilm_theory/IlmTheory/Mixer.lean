@@ -14,6 +14,9 @@ Proved here:
   (`paths_sum_to_one`), so a tree of questions is a model of the next sign;
 * two views that are independent given the answer add in the exponent, exactly
   (`odds_multiply`, `evidence_adds_in_the_exponent`);
+* two learners may be mixed only over the same events: a mixture of two models is a model
+  (`mixture_is_a_model`), and if one part's scores overcount by `δ` the mixture sums to `1 + a δ`
+  (`mixture_with_overcount`), which is the mistake found and corrected in E64;
 * the unit's loss is the cost in nats of its answer (`loss_of_yes`, `loss_of_no`),
   lies above each of its tangents (`loss_above_tangent`) and is therefore convex in the
   weights: no weights are better than those a tangent step heads for;
@@ -80,6 +83,36 @@ theorem evidence_adds_in_the_exponent {π a₁ a₀ b₁ b₀ : ℝ} (hπ : 0 < 
   have hB : 0 < (π * b₁) / ((1 - π) * b₀) := by positivity
   have hP : 0 < π / (1 - π) := by positivity
   rw [Real.log_div (by positivity) hP.ne', Real.log_mul hA.ne' hB.ne']
+
+/-! ### Joining two learners: only over the same events -/
+
+/-- A mixture of two models of the same events is a model: if each gives the events probabilities that
+sum to one, so does the mixture, whatever the share. -/
+theorem mixture_is_a_model {ι : Type*} (s : Finset ι) (p q : ι → ℝ) (a : ℝ)
+    (hp : ∑ i in s, p i = 1) (hq : ∑ i in s, q i = 1) : ∑ i in s, (a * p i + (1 - a) * q i) = 1 := by
+  rw [sum_add_distrib, ← mul_sum, ← mul_sum, hp, hq]
+  ring
+
+/-- With a share between 0 and 1 the mixture of two models gives no event a negative probability. -/
+theorem mixture_nonneg {p q a : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (ha : 0 ≤ a) (ha' : a ≤ 1) : 0 ≤ a * p + (1 - a) * q := by
+  have : 0 ≤ 1 - a := by linarith
+  positivity
+
+/-- **Scores that overcount do not make a model.** If one part's scores sum to `1 + δ` over the events
+(as when a token is scored by the probability of its characters, which are also the beginning of longer
+tokens), the mixture's scores sum to `1 + a δ`: more than one by exactly the share times the overcount.
+A loss computed from such a mixture credits that part with what it has not earned. -/
+theorem mixture_with_overcount {ι : Type*} (s : Finset ι) (p q : ι → ℝ) (a δ : ℝ)
+    (hp : ∑ i in s, p i = 1 + δ) (hq : ∑ i in s, q i = 1) : ∑ i in s, (a * p i + (1 - a) * q i) = 1 + a * δ := by
+  rw [sum_add_distrib, ← mul_sum, ← mul_sum, hp, hq]
+  ring
+
+/-- The probability that a text begins with a string is at least the probability that it begins with
+that string followed by anything more: scoring a token by its characters also counts every longer token
+that begins with them. `P` is the probability of each continuation `c` of the string. -/
+theorem a_beginning_is_at_least_any_longer_token {ι : Type*} (s : Finset ι) (P : ι → ℝ) (hP : ∀ i ∈ s, 0 ≤ P i)
+    {c : ι} (hc : c ∈ s) : P c ≤ ∑ i in s, P i :=
+  single_le_sum hP hc
 
 /-! ### One unit -/
 

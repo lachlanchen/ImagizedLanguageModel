@@ -249,3 +249,7 @@ open IlmTheory
 #print axioms IlmTheory.Mixer.bound_with_the_best_step
 #print axioms IlmTheory.Mixer.excess_per_answer_vanishes
 #print axioms IlmTheory.Mixer.join_within_best_view
+#print axioms IlmTheory.Mixer.mixture_is_a_model
+#print axioms IlmTheory.Mixer.mixture_nonneg
+#print axioms IlmTheory.Mixer.mixture_with_overcount
+#print axioms IlmTheory.Mixer.a_beginning_is_at_least_any_longer_token
