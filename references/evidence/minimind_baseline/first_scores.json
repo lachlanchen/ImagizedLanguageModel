@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-01",
+ "note": "MiniMind released models (chat-tuned, float16 weights loaded as float32) scored on CPU by scripts/score_causal_lm.py in windows of 512 tokens; our count model built by ilm.reader on the first 8,126,462 characters of pretrain_t2t_mini.jsonl (bytes 0 to 48,000,000) and scored by ilm.reader score; test_own.txt is 262,145 characters from bytes 1,100,000,000 onward of the same file (MiniMind was trained on the whole file); test_wiki.txt is the Chinese Wikipedia test text of this project",
+ "minimind": [
+  {
+   "model": "MiniMind2-Small",
+   "text": "test_wiki.txt",
+   "characters": 262145,
+   "tokens": 304246,
+   "characters_per_token": 0.8616218454803021,
+   "window": 512,
+   "parameters": 25829888,
+   "bits_per_character": 5.975967249461706,
+   "bits_per_token": 5.14902393001104,
+   "cpu_seconds": 977.4,
+   "begins_with_bos": true
+  },
+  {
+   "model": "MiniMind2-Small",
+   "text": "test_own.txt",
+   "characters": 262145,
+   "tokens": 184243,
+   "characters_per_token": 1.4228220339443018,
+   "window": 512,
+   "parameters": 25829888,
+   "bits_per_character": 2.334569752716445,
+   "bits_per_token": 3.3216772839448576,
+   "cpu_seconds": 461.2,
+   "begins_with_bos": true
+  }
+ ],
+ "ours_trained_on_minimind_text": {
+  "wiki": {
+   "characters": 262144,
+   "bits_per_character": 8.480908315183857,
+   "unknown_characters": 20002
+  },
+  "own": {
+   "characters": 262144,
+   "bits_per_character": 4.5077327318936495,
+   "unknown_characters": 426
+  }
+ },
+ "our_build_log": [
+  "memory: 8,126,462 characters, 179 MB, 9 CPU-s",
+  "page image: lambda 2, development bits 4.251",
+  "copy memory: 62 MB, development bits 4.188",
+  "{\"training_characters\": 8126462, \"vocabulary\": 5713, \"pruned\": false, \"memory_bytes\": 188113236, \"build_cpu_seconds\": 8.8, \"fit_cpu_seconds\": 35.0, \"development_bits\": 4.340146796317888, \"wall_seconds\": 428.1, \"page_image_lambda\": 2.0, \"page_image_anchors\": 4096, \"development_bits_with_page_image\": 4.250717386959469, \"page_image_cpu_seconds\": 197.8, \"copy_memory_bytes\": 65011696, \"copy_cpu_seconds\": 42.4, \"development_bits_with_copy\": 4.188284427900004}",
+  "wall_seconds 475"
+ ],
+ "our_wikipedia_model_on_wiki_test": 5.405
+}
