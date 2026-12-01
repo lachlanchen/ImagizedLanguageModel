@@ -191,14 +191,76 @@ def _clip(z, lim):
 MB, RB = 12, 33  # buckets of match length; steps of the final refinement
 
 
+LEAF = np.uint32(0x80000000)  # a cell that keeps one follower: the sign in bits 8 to 23, how often in bits 24 to 30
+
+
+@njit(cache=True)
+def _slot(cell, first, hvv, j, vb):
+    """Where the cell of a view's context and a question stands (or would be put), its check byte, and whether it is there.
+    For the views that keep an unbranched tail in one cell (`compact`)."""
+    h = (hvv ^ np.uint64(j + 1)) * np.uint64(0x165667B19E3779F9)
+    h ^= h >> np.uint64(32)
+    i = first + np.int64(h >> np.uint64(64 - vb))
+    ck = np.uint32((h & np.uint64(255)) | np.uint64(1))
+    e = cell[i]
+    if (e & np.uint32(255)) != ck:
+        i2 = i ^ 1
+        e2 = cell[i2]
+        if (e2 & np.uint32(255)) == ck:
+            i, e = i2, e2
+        else:  # neither is this one: the cell that has counted less gives way
+            n1 = ((e >> np.uint32(24)) & np.uint32(127)) if (e & LEAF) != 0 else (((e >> np.uint32(8)) & np.uint32(255)) + ((e >> np.uint32(16)) & np.uint32(255)))
+            n2 = ((e2 >> np.uint32(24)) & np.uint32(127)) if (e2 & LEAF) != 0 else (((e2 >> np.uint32(8)) & np.uint32(255)) + ((e2 >> np.uint32(16)) & np.uint32(255)))
+            if n2 < n1:
+                i, e = i2, e2
+    return i, ck, (e & np.uint32(255)) == ck
+
+
+@njit(cache=True)
+def _count(cell, i, ck, y, L, fold):
+    """One more answer y in a cell that counts both answers: the same rule as in `_run`."""
+    e = cell[i]
+    a0, a1 = np.int64((e >> np.uint32(8)) & np.uint32(255)), np.int64((e >> np.uint32(16)) & np.uint32(255))
+    if y == 1:
+        if a1 < L:
+            a1 += 1
+        if a0 > 2:
+            if fold == 1:
+                a0 = a0 // 2 + 1
+            elif fold == 2:
+                a0 = a0 - (a0 + 3) // 4
+            elif fold == 3:
+                a0 = 2
+    else:
+        if a0 < L:
+            a0 += 1
+        if a1 > 2:
+            if fold == 1:
+                a1 = a1 // 2 + 1
+            elif fold == 2:
+                a1 = a1 - (a1 + 3) // 4
+            elif fold == 3:
+                a1 = 2
+    cell[i] = ck | (np.uint32(a0) << np.uint32(8)) | (np.uint32(a1) << np.uint32(16))
+
+
 @njit(cache=True)
 def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, nodes, child, root, offs, pref, wordk, chain, auxc, vbits, start, anchor, letter, content,
-         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, learn):
+         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, learn):
     V = offs.shape[0]
     L, fold, match_min, refine, gap, word_min = par[0], par[1], par[2], par[3], par[4], par[5]
     lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
     page_sign, page_len, page, stretch_len = par[8], par[9], si[3], par[10]
-    NI = V + 3  # views, the bare question, the match, a constant
+    R = runs.shape[0]  # memories of what followed the last k signs: one cell a context
+    rbits = par[11]
+    NI = V + 3 + R  # views, the bare question, the match, a constant, the memories of what followed
+    rp, rc, ri = np.zeros(R, np.int64), np.zeros(R, np.int64), np.zeros(R, np.int64)
+    rk = np.zeros(R, np.uint32)
+    ralive = np.zeros(R, np.uint8)
+    # for a view that keeps an unbranched tail in one cell: vm 0 cells are looked up; 1 inside a kept follower (lf, lc, at cell ls
+    # with check lck, from depth ld); 3 the first question without a cell (the follower will be kept there); 2 below it; 4 nothing to write
+    vm, lf, lc, ls, ld, pi = np.zeros(V, np.int64), np.zeros(V, np.int64), np.zeros(V, np.int64), np.zeros(V, np.int64), np.zeros(V, np.int64), np.zeros(V, np.int64)
+    lck, pk, tk = np.zeros(V, np.uint32), np.zeros(V, np.uint32), np.zeros(V, np.uint32)
     bits = np.zeros(end - begin, np.float32)
     x = np.zeros(NI)
     slot = np.zeros(V, np.int64)
@@ -283,6 +345,23 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                 h = (h ^ pw2) * K1
                 h ^= h >> np.uint64(31)
             hv[v] = h
+            vm[v] = 0
+        for r in range(R):  # what followed the last runs[r] signs, if that context is kept
+            k = runs[r]
+            rp[r], ri[r], ralive[r] = -1, -1, 0
+            if t >= k:
+                h = np.uint64(0x9F1 + r) * K1
+                for i in range(1, k + 1):
+                    h = (h ^ np.uint64(ids[t - i] + 1)) * K2
+                    h ^= h >> np.uint64(29)
+                ri[r] = np.int64(h >> np.uint64(64 - rbits))
+                rk[r] = np.uint32((h & np.uint64(255)) | np.uint64(1))
+                e = rtab[r, ri[r]]
+                if (e & np.uint32(255)) == rk[r]:
+                    rp[r] = np.int64((e >> np.uint32(8)) & np.uint32(65535))
+                    c = np.int64(e >> np.uint32(24))
+                    rc[r] = c - 1 if c <= 4 else (4 if c < 8 else (5 if c < 16 else (6 if c < 32 else 7)))
+                    ralive[r] = 1
         ps = ids[mptr] if mlen > 0 else -1
         mb = 0
         if mlen > 0:
@@ -312,25 +391,45 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
             x[V] = s0
             last = s0
             for v in range(V):
-                h = (hv[v] ^ np.uint64(j + 1)) * K3
-                h ^= h >> np.uint64(32)
-                i = start[v] + np.int64(h >> np.uint64(64 - vbits[v]))
-                ck = np.uint32((h & np.uint64(255)) | np.uint64(1))
-                e = cell[i]
-                if (e & np.uint32(255)) != ck:
-                    i2 = i ^ 1
-                    e2 = cell[i2]
-                    if (e2 & np.uint32(255)) == ck:
-                        i, e = i2, e2
-                    elif ((e2 >> np.uint32(8)) & np.uint32(255)) + (e2 >> np.uint32(16)) < ((e >> np.uint32(8)) & np.uint32(255)) + (e >> np.uint32(16)):
-                        i, e = i2, e2
-                slot[v] = i
-                if (e & np.uint32(255)) == ck:
-                    fresh[v] = 0
-                    state[v] = np.int64((e >> np.uint32(8)) & np.uint32(255)) * (L + 1) + np.int64(e >> np.uint32(16))
+                if trie[v] == 1:
+                    if vm[v] == 0:
+                        i, ck, there = _slot(cell, start[v], hv[v], j, vbits[v])
+                        slot[v], tk[v] = i, ck
+                        if there:
+                            e = cell[i]
+                            fresh[v] = 0
+                            if (e & LEAF) != 0:  # from here on one follower only has been met: its path stands for the cells below
+                                vm[v], lf[v], lc[v], ls[v], lck[v], ld[v] = 1, np.int64((e >> np.uint32(8)) & np.uint32(65535)), np.int64((e >> np.uint32(24)) & np.uint32(127)), i, ck, d
+                                state[v] = lc[v] if bit[lf[v], d] == 1 else lc[v] * (L + 1)
+                            else:
+                                state[v] = np.int64((e >> np.uint32(8)) & np.uint32(255)) * (L + 1) + np.int64((e >> np.uint32(16)) & np.uint32(255))
+                        else:
+                            fresh[v], state[v], vm[v] = 1, 0, 3
+                    elif vm[v] == 1:
+                        fresh[v] = 0
+                        state[v] = lc[v] if bit[lf[v], d] == 1 else lc[v] * (L + 1)
+                    else:
+                        fresh[v], state[v] = 1, 0
                 else:
-                    fresh[v] = 1
-                    state[v] = 0
+                    h = (hv[v] ^ np.uint64(j + 1)) * K3
+                    h ^= h >> np.uint64(32)
+                    i = start[v] + np.int64(h >> np.uint64(64 - vbits[v]))
+                    ck = np.uint32((h & np.uint64(255)) | np.uint64(1))
+                    e = cell[i]
+                    if (e & np.uint32(255)) != ck:
+                        i2 = i ^ 1
+                        e2 = cell[i2]
+                        if (e2 & np.uint32(255)) == ck:
+                            i, e = i2, e2
+                        elif ((e2 >> np.uint32(8)) & np.uint32(255)) + (e2 >> np.uint32(16)) < ((e >> np.uint32(8)) & np.uint32(255)) + (e >> np.uint32(16)):
+                            i, e = i2, e2
+                    slot[v] = i
+                    if (e & np.uint32(255)) == ck:
+                        fresh[v] = 0
+                        state[v] = np.int64((e >> np.uint32(8)) & np.uint32(255)) * (L + 1) + np.int64(e >> np.uint32(16))
+                    else:
+                        fresh[v] = 1
+                        state[v] = 0
                 st_ = state[v]
                 if chain[v] == 1:
                     sv[v] = last
@@ -353,6 +452,12 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
             else:
                 x[V + 1] = 0.0
             x[V + 2] = 0.3
+            for r in range(R):
+                if ralive[r] == 1:
+                    zr = _st(rworth[r, rc[r]])
+                    x[V + 3 + r] = zr if bit[rp[r], d] == 1 else -zr
+                else:
+                    x[V + 3 + r] = 0.0
             ia = j
             ib = top * MB + (mb if agree else 0)
             ic = prev_class
@@ -401,6 +506,41 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     ev = y - pv[v]
                     w_prev[v, st_] += lr_unit * ev * sv[v]
                     w_own[v, st_] += lr_unit * ev
+                    if trie[v] == 1:
+                        m = vm[v]
+                        if m == 0:
+                            _count(cell, slot[v], tk[v], y, L, fold)
+                        elif m == 3:  # the first question without a cell: the follower is kept here once it is known
+                            pi[v], pk[v], vm[v] = slot[v], tk[v], 2
+                        elif m == 1 and bit[lf[v], d] != y:  # the follower kept is not this sign: its path is opened as far as here
+                            f, c = lf[v], lc[v]
+                            c1 = c + 1 if c < L else L
+                            for dd in range(ld[v], d):
+                                i, ck, there = _slot(cell, start[v], hv[v], node[f, dd], vbits[v])
+                                cell[i] = ck | (np.uint32(c1) << np.uint32(16 if bit[f, dd] == 1 else 8))
+                            cf = c
+                            if c > 2:
+                                if fold == 1:
+                                    cf = c // 2 + 1
+                                elif fold == 2:
+                                    cf = c - (c + 3) // 4
+                                elif fold == 3:
+                                    cf = 2
+                            i, ck, there = _slot(cell, start[v], hv[v], j, vbits[v])
+                            if y == 1:
+                                cell[i] = ck | (np.uint32(cf) << np.uint32(8)) | (np.uint32(1) << np.uint32(16))
+                            else:
+                                cell[i] = ck | (np.uint32(1) << np.uint32(8)) | (np.uint32(cf) << np.uint32(16))
+                            if d + 1 < length[f]:
+                                i, ck, there = _slot(cell, start[v], hv[v], node[f, d + 1], vbits[v])
+                                cell[i] = ck | (np.uint32(f) << np.uint32(8)) | (np.uint32(c) << np.uint32(24)) | LEAF
+                            nx_ = child[j, y]
+                            if nx_ >= 0:
+                                i, ck, there = _slot(cell, start[v], hv[v], nx_, vbits[v])
+                                pi[v], pk[v], vm[v] = i, ck, 2
+                            else:
+                                vm[v] = 4
+                        continue
                     i = slot[v]
                     if fresh[v] == 1:
                         h = (hv[v] ^ np.uint64(j + 1)) * K3
@@ -445,6 +585,17 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                         match_worth[mb] = 0.5
             if agree and me != y:
                 agree = False
+            for r in range(R):
+                if ralive[r] == 1:
+                    right = bit[rp[r], d] == y
+                    if learn:
+                        rworth[r, rc[r]] += ((1.0 if right else 0.0) - rworth[r, rc[r]]) * 0.01
+                        if rworth[r, rc[r]] > 0.9999:
+                            rworth[r, rc[r]] = 0.9999
+                        if rworth[r, rc[r]] < 0.5:
+                            rworth[r, rc[r]] = 0.5
+                    if not right:
+                        ralive[r] = 0
             nx = child[j, y]
             if nx < 0:
                 s = -nx - 1
@@ -457,6 +608,33 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
             if tracked[k, s] > 0:
                 last_member[k] = t
         bits[t - begin] = total
+        if learn:
+            for v in range(V):
+                if trie[v] == 1:
+                    if vm[v] == 1:  # the follower kept was this sign: once more
+                        c = lc[v] + 1 if lc[v] < L else L
+                        cell[ls[v]] = lck[v] | (np.uint32(lf[v]) << np.uint32(8)) | (np.uint32(c) << np.uint32(24)) | LEAF
+                    elif vm[v] == 2:  # a follower not met here before: one cell keeps it
+                        cell[pi[v]] = pk[v] | (np.uint32(s) << np.uint32(8)) | (np.uint32(1) << np.uint32(24)) | LEAF
+            for r in range(R):  # the fact itself: after this context came s
+                if ri[r] < 0:
+                    continue
+                e = rtab[r, ri[r]]
+                c = np.int64(e >> np.uint32(24))
+                if (e & np.uint32(255)) == rk[r]:
+                    q = np.int64((e >> np.uint32(8)) & np.uint32(65535))
+                    if q == s:
+                        if c < 255:
+                            c += 1
+                    elif c > 1:
+                        c = c // 2
+                    else:
+                        q, c = s, 1
+                    rtab[r, ri[r]] = rk[r] | (np.uint32(q) << np.uint32(8)) | (np.uint32(c) << np.uint32(24))
+                elif c <= 1:  # an empty cell, or another context met once: this one takes it
+                    rtab[r, ri[r]] = rk[r] | (np.uint32(s) << np.uint32(8)) | (np.uint32(1) << np.uint32(24))
+                else:  # another context met more often keeps the cell, a little less surely
+                    rtab[r, ri[r]] = (e & np.uint32(0xFFFFFF)) | (np.uint32(c - 1) << np.uint32(24))
         if mlen > 0 and ids[mptr] == s:  # the longest stretch met before
             mlen += 1
             mptr += 1
@@ -507,11 +685,16 @@ class Mixer:
     sign that ends a passage (for the `page` views); without one a passage is `page_len` signs. stretch_len: the
     length of the longer stretch of the `stretch` views. bits: log2 of
     the cells of a view's table (`high` more for views of three signs and longer and for views of two things at once).
-    anchor: the chain view that the other views refine."""
+    anchor: the chain view that the other views refine. runs: lengths k for which the model also keeps, one cell a
+    context (2^run_bits cells each), which sign followed the last k signs and how often: facts kept as facts.
+    compact: where, below some question, a context has met one follower only, one cell keeps that follower in place
+    of a cell for every further question on its path, and the path is opened into cells when a second follower comes.
+    The counts are the same as without it; a context costs about two cells a follower instead of a path a follower,
+    and is looked up only as deep as its followers differ."""
 
-    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member")
+    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth")
 
-    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
@@ -535,11 +718,18 @@ class Mixer:
         links = np.flatnonzero(chain == 1)
         a = int(links[min(anchor, len(links)) - 1]) if anchor > 0 and len(links) else -1
         self.anchor = np.array([-1 if chain[v] == 1 else a for v in range(V)], np.int64)
-        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len], np.int64)
-        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first)
+        self.runs = np.array(sorted(int(k) for k in runs), np.int64)
+        self.trie = np.full(V, 1 if compact else 0, np.int64)
+        if compact and (n > 65536 or limit > 127):
+            raise ValueError("compact cells keep a sign below 65,536 and counts up to 127")
+        if len(self.runs) and n > 65536:
+            raise ValueError("the memories of what followed (runs=) hold signs below 65,536")
+        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits], np.int64)
+        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=bool(compact))
+        self.rtab, self.rworth = np.zeros((len(self.runs), (1 << run_bits) if len(self.runs) else 1), np.uint32), np.full((len(self.runs), 8), 0.75)
         if not allocate:
             return
-        S, NI, nodes, NC = (limit + 1) ** 2, V + 3, tree["nodes"], int(chain.sum())
+        S, NI, nodes, NC = (limit + 1) ** 2, V + 3 + len(self.runs), tree["nodes"], int(chain.sum())
         self.cell = np.zeros(int(self.start[V]), np.uint32)
         self.w_prev, self.w_own = np.ones((V, S)), np.zeros((V, S))
         self.base, self.base_n, self.match_worth = np.full(nodes, 0.5), np.zeros(nodes), np.full(MB, 0.75)
@@ -559,7 +749,7 @@ class Mixer:
         aux = np.zeros((1, 1), np.int64) if aux is None else np.ascontiguousarray(aux, np.int64)
         return _run(ids, begin, end, write_from, rnd, temperature, aux, t["node"], t["bit"], t["length"], t["nodes"], t["child"], t["root"], tb["offs"], tb["pref"], tb["wordk"], tb["chain"], tb["auxc"],
                     self.vbits, self.start, self.anchor, self.letter, self.content, self.par, self.cell, self.w_prev, self.w_own, self.base, self.base_n, self.match_worth,
-                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, learn)
+                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, self.runs, self.rtab, self.rworth, self.trie, learn)
 
     def read(self, ids, begin=0, end=None, aux=None, learn=True):
         """Bits for the signs ids[begin:end], each predicted from what came before it; with `learn`, learned from afterwards.

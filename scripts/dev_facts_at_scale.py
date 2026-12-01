@@ -1,0 +1,65 @@
+"""Development (not a registered test): what a learner needs when the text is large. The token learner of E65
+(MiniMind's tokens, the settings of E64 for Chinese) reads the first tokens of MiniMind's pretraining text once,
+with tables a quarter the size, and its loss is taken on the last half of what it read. Arms:
+    base      the views of E64 (the last 1 to 5 tokens, ...)
+    longer    the last 1 to 8 tokens
+    facts     memories of what followed the last 6, 8 and 12 tokens (one cell a context: the token and how often)
+    compact   an unbranched tail of a context's questions kept in one cell (`compact=True`): the same counts in fewer cells
+An arm is one of these or several joined by "+", e.g. compact+longer.
+    python3 scripts/dev_facts_at_scale.py <arm> [log2 of the tokens read, default 25] [bits, default 22]
+Only the first 2^26 tokens of the stream are ever read here; the later stretches are kept for a registered test.
+"""
+
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+from ilm import mixer  # noqa: E402
+import e64_view_mixer as e64  # noqa: E402
+
+M, E, WORK = ROOT / "data/minimind", ROOT / "data/e65", ROOT / "data/dev/facts"
+RUNS = (6, 8, 12)
+
+
+def main():
+    arm, lg, bits = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 25, int(sys.argv[3]) if len(sys.argv) > 3 else 22
+    assert lg <= 26
+    WORK.mkdir(parents=True, exist_ok=True)
+    info = json.loads((E / "tokens.json").read_text())
+    ids = np.array(np.memmap(E / "tokens.raw", dtype=np.int64, mode="r")[: 1 << lg])  # a copy: the library wants an array it may write to
+    first = np.load(M / "train_tokens.npy").astype(np.int64)
+    counts = np.bincount(first, minlength=info["signs"])
+    S = e64.CHINESE
+    v = dict(S["views"])
+    extra = {}
+    parts = arm.replace("both", "longer+facts").split("+")
+    assert all(x in ("base", "longer", "facts", "compact") for x in parts)
+    if "longer" in parts:
+        v["orders"] = tuple(range(1, 9))
+    if "facts" in parts:
+        extra["runs"] = RUNS
+    if "compact" in parts:
+        extra["compact"] = True
+    t0 = time.process_time()
+    m = mixer.Mixer(mixer.tree_by_likeness(counts, mixer.neighbour_vectors(first, info["signs"])), mixer.views(**v), content=mixer.content_signs(counts), page_sign=info["line_end_token"], **dict(S["model"], bits=bits), **extra)
+    got = np.zeros(len(ids), np.float32)
+    step = 1 << 22
+    for a in range(0, len(ids), step):
+        got[a : a + step] = m.read(ids, a, a + step)
+        print(json.dumps(dict(arm=arm, tokens=a + step, last=round(float(got[a : a + step].mean()), 4), cpu_seconds=round(time.process_time() - t0))), flush=True)
+    np.save(WORK / f"{arm}_{lg}_{bits}.npy", got)
+    half = len(ids) // 2
+    rec = dict(arm=arm, tokens=len(ids), bits=bits, second_half_bits_per_token=round(float(got[half:].mean()), 4), last_eighth=round(float(got[-(len(ids) // 8) :].mean()), 4), cpu_seconds=round(time.process_time() - t0))
+    print(json.dumps(rec), flush=True)
+    with open(WORK / "results.jsonl", "a") as f:
+        f.write(json.dumps(rec) + "\n")
+
+
+if __name__ == "__main__":
+    main()

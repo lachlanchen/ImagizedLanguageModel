@@ -108,6 +108,34 @@ The learner finds the trackers itself ([result](sentence_structure_result.md), `
 
 This bears on the open question of section 4. Part of what was called structure is state that a few counters hold, and which counters to keep can itself be found by counting. It is a small part: the learner with marks is still more than a bit per character behind MiniMind.
 
+## 7f. At the baseline's scale: what the gap is made of (development, 1 December 2026)
+
+E65's second learner, with MiniMind's tokens as its signs, has read all 298.7 million tokens that stand before the slice, once, in 3.2 CPU-hours. It reads the slice at 3.104 bits per character; after 2% of the text it read it at 3.86, and MiniMind reads it at 2.335. Three diagnostics on the slice, none of them a registered test (the slice has been read by E64, E65 and E67 and is development text now), say what the remaining 0.77 is made of.
+
+**1. Sorted by how much of the local context the text held** ([`scripts/dev_gap_by_known_context.py`](../scripts/dev_gap_by_known_context.py), [evidence](evidence/minimind_baseline/gap_by_known_context_all_text.json)). For every token of the slice: the longest run of tokens before it that the learner's text had shown together with it.
+
+| The token had been met after | Share of tokens (2% of the text) | Learner / MiniMind, bits per token | Share of tokens (all the text) | Learner / MiniMind | Share of the gap (all the text) |
+|---|---:|---:|---:|---:|---:|
+| nothing: never after the token before it | 13.1% | 10.39 / 5.90 | 0.8% | 12.60 / 9.86 | 2% |
+| the 1 token before | 36.8% | 6.72 / 4.05 | 11.8% | 8.26 / 6.24 | 22% |
+| the 2 before | 26.9% | 4.14 / 2.55 | 23.1% | 5.86 / 4.18 | 36% |
+| the 3 before | 12.9% | 2.75 / 1.84 | 22.7% | 4.17 / 3.03 | 24% |
+| the 4 before | 10.2% | 1.80 / 1.31 | 41.6% | 2.51 / 2.06 | 17% |
+
+After 2% of the text, 72% of the gap sat on combinations the learner had met at most as a pair: text it had not read. After all of it that is 24%, and the gap is spread over every row. MiniMind was trained on the slice itself, yet it pays 10 to 12 bits for a combination the rest of the text never shows, so it has not memorised the slice.
+
+**2. An exact memory** ([`scripts/dev_exact_counts_at_scale.py`](../scripts/dev_exact_counts_at_scale.py), [evidence](evidence/minimind_baseline/exact_counts_at_scale.json)). The exact counts, over all 298.7 million tokens, of every run of up to 13 tokens that ends at a slice token, joined from short to long with shares that depend only on the context (fitted on one half of the slice, used on the other): a memory with no limit on its tables and nothing else.
+
+* Alone it reads the slice at 3.453 bits per character: worse than the learner (3.104), which also uses the passage.
+* Where a run of six or more tokens had been met with the token (19% of tokens) it is better than MiniMind: 0.27 to 1.60 bits per token against 1.59 to 1.83.
+* Mixed with the learner token by token (a model) it gives 2.927: 0.177 below the learner. Almost all of this comes from contexts of two to four tokens (0.170 with the orders up to 4 alone; 0.083 with the orders from 5 up alone). The learner's tables, 5 GB, are too small for the statistics of short contexts at this scale: a context with many followers costs a cell for every question on every follower's path.
+* Memories of the single follower of a long context (5 to 16 tokens; `runs=` in the library, [`scripts/dev_facts_only.py`](../scripts/dev_facts_only.py)) add 0.018: long repeats are not what is missing.
+* Mixed with MiniMind: the learner brings it from 2.335 to 2.183, the learner with the exact memory to 2.154.
+
+**3. Contexts kept by the classes of their signs** ([`scripts/dev_class_contexts.py`](../scripts/dev_class_contexts.py)): fourteen further views in which the signs beyond the last one or two are known only by the first questions of their code gain 0.018 bits per character (two million training tokens). Contexts alike in this sense are not what is missing either.
+
+What follows. (a) At this scale part of the gap, about 0.2 bits per character, is the memory's size, and the cure is to keep the same counts in fewer cells (compact cells, below). (b) The rest, about 0.55, sits where at most three tokens of context had been met with the token; there MiniMind is 1.1 to 2.7 bits per token better, no memory of facts reaches it, and it is the open question of section 4 with its size now measured on this text.
+
 ## 8. The next steps this note commits to
 
 1. Done (E64, section 7d): the fixed shares are replaced by units that learn, over many views.

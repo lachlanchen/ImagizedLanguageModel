@@ -1,0 +1,138 @@
+{
+ "tokens": 184243,
+ "training_tokens": 6477372,
+ "mixer_bits_per_token": 5.491778060831171,
+ "network_bits_per_token": 3.321677283944859,
+ "by_longest_run_met_with_the_token": [
+  {
+   "kind": "token never met in training",
+   "share_of_tokens": 0.00041792632555918,
+   "mixer_bits_per_token": 18.898572401566938,
+   "network_bits_per_token": 7.363643455801072,
+   "share_of_the_gap": 0.0022214408294931936
+  },
+  {
+   "kind": "token met, never after the token before it",
+   "share_of_tokens": 0.1305232763252878,
+   "mixer_bits_per_token": 10.390574179188384,
+   "network_bits_per_token": 5.904850198368717,
+   "share_of_the_gap": 0.269799171035534
+  },
+  {
+   "kind": "met after the 1 token before",
+   "share_of_tokens": 0.3681116785983728,
+   "mixer_bits_per_token": 6.7195937936074115,
+   "network_bits_per_token": 4.048343342026462,
+   "share_of_the_gap": 0.45312111684462963
+  },
+  {
+   "kind": "met after the 2 before",
+   "share_of_tokens": 0.2693508030155827,
+   "mixer_bits_per_token": 4.136016877256083,
+   "network_bits_per_token": 2.5468039975392536,
+   "share_of_the_gap": 0.19725156079092984
+  },
+  {
+   "kind": "met after the 3 before",
+   "share_of_tokens": 0.129242359275522,
+   "mixer_bits_per_token": 2.7499281602122725,
+   "network_bits_per_token": 1.8410640396252034,
+   "share_of_the_gap": 0.054128243469911005
+  },
+  {
+   "kind": "met after the 4 before",
+   "share_of_tokens": 0.10235395645967554,
+   "mixer_bits_per_token": 1.804135865624551,
+   "network_bits_per_token": 1.306347198696999,
+   "share_of_the_gap": 0.023478467029502285
+  }
+ ],
+ "by_longest_context_met": [
+  {
+   "kind": "not even the token before was met",
+   "share_of_tokens": 0.0004233539401768317,
+   "mixer_bits_per_token": 9.158494158480794,
+   "network_bits_per_token": 3.445756010439558,
+   "share_of_the_gap": 0.0011144690744002506
+  },
+  {
+   "kind": "the 1 tokens before were met together",
+   "share_of_tokens": 0.13051784871067015,
+   "mixer_bits_per_token": 5.660195094066628,
+   "network_bits_per_token": 3.1960042228453864,
+   "share_of_the_gap": 0.14820550950897962
+  },
+  {
+   "kind": "the 2 tokens before were met together",
+   "share_of_tokens": 0.3681116785983728,
+   "mixer_bits_per_token": 5.678456740562966,
+   "network_bits_per_token": 3.3368548937848144,
+   "share_of_the_gap": 0.3972032062323493
+  },
+  {
+   "kind": "the 3 tokens before were met together",
+   "share_of_tokens": 0.2693508030155827,
+   "mixer_bits_per_token": 5.633858521593767,
+   "network_bits_per_token": 3.4911012920306614,
+   "share_of_the_gap": 0.265956948450281
+  },
+  {
+   "kind": "the 4 tokens before were met together",
+   "share_of_tokens": 0.129242359275522,
+   "mixer_bits_per_token": 5.226520748913898,
+   "network_bits_per_token": 3.3311654104570727,
+   "share_of_the_gap": 0.1128796405294539
+  },
+  {
+   "kind": "the 5 tokens before were met together",
+   "share_of_tokens": 0.10235395645967554,
+   "mixer_bits_per_token": 4.551517826181162,
+   "network_bits_per_token": 2.96900144404944,
+   "share_of_the_gap": 0.07464022620453596
+  }
+ ],
+ "new_combination_by_place": [
+  {
+   "kind": "combination never met, token new to the passage",
+   "share_of_tokens": 0.07436374787644578,
+   "mixer_bits_per_token": 13.573397896288192,
+   "network_bits_per_token": 7.433716072645255,
+   "share_of_the_gap": 0.2103910362310787
+  },
+  {
+   "kind": "combination never met, token met earlier in the passage",
+   "share_of_tokens": 0.056577454774401195,
+   "mixer_bits_per_token": 6.2700108748079835,
+   "network_bits_per_token": 3.9061295285068067,
+   "share_of_the_gap": 0.061629575633948525
+  },
+  {
+   "kind": "met after 1 or 2 before, new to the passage",
+   "share_of_tokens": 0.3522684715294475,
+   "mixer_bits_per_token": 7.008643686235854,
+   "network_bits_per_token": 4.2684104260568745,
+   "share_of_the_gap": 0.44481702991804145
+  },
+  {
+   "kind": "met after 1 or 2 before, met earlier in the passage",
+   "share_of_tokens": 0.28519401008450795,
+   "mixer_bits_per_token": 3.922509518564784,
+   "network_bits_per_token": 2.3583936709950035,
+   "share_of_the_gap": 0.20555564771751786
+  },
+  {
+   "kind": "met after 3 or 4 before, new to the passage",
+   "share_of_tokens": 0.13136998420564147,
+   "mixer_bits_per_token": 2.6966205302301036,
+   "network_bits_per_token": 2.0017616287358475,
+   "share_of_the_gap": 0.042064222955315755
+  },
+  {
+   "kind": "met after 3 or 4 before, met earlier in the passage",
+   "share_of_tokens": 0.10022633152955608,
+   "mixer_bits_per_token": 1.853930477159807,
+   "network_bits_per_token": 1.0843644494021933,
+   "share_of_the_gap": 0.035542487544097535
+  }
+ ]
+}
