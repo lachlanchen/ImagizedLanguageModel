@@ -891,17 +891,19 @@ def main():
         num("UnitUnit", b["unit"])
         num("UnitGain", -d["unit_minus_one_share"]["mean"])
         num("UnitBetter", b["better_of_the_two"])
-    e64 = load("e64_view_mixer/result.json")
-    miss, miss0 = load("minimind_baseline/what_counting_misses.json"), load("minimind_baseline/what_counting_misses_without_passage_views.json")
-    if e64:
+    e64, fix = load("e64_view_mixer/result.json"), load("e64_view_mixer/unknown_characters.json")
+    tj, ahead = load("e64_view_mixer/token_level_join.json"), load("e64_view_mixer/where_the_network_is_ahead.json")
+    miss = load("minimind_baseline/what_counting_misses.json")
+    if e64 and fix and tj and ahead:
         T = e64["texts"]
+        add = dict(en=fix["texts"]["en"]["added_bits_per_character"], zh=0.0, mm=fix["texts"]["mm"]["added_bits_per_character"])  # characters the training text never showed, charged 20.09 bits each
         for tag, k in (("En", "en"), ("Zh", "zh"), ("Mm", "mm")):
             a, d = T[k]["arms"], T[k]["arm_minus_main"]
-            num(f"Mix{tag}", a["main"]["bits_per_character"])
-            num(f"Mix{tag}Frozen", a["frozen"]["bits_per_character"])
+            num(f"Mix{tag}", a["main"]["bits_per_character"] + add[k])
+            num(f"Mix{tag}Frozen", a["frozen"]["bits_per_character"] + add[k])
             num(f"Mix{tag}Ref", T[k]["reference"])
             num(f"Mix{tag}Counts", e64["count_system"][k])
-            num(f"Mix{tag}BelowCounts", e64["count_system"][k] - a["main"]["bits_per_character"], "{:.2f}")
+            num(f"Mix{tag}BelowCounts", e64["count_system"][k] - a["main"]["bits_per_character"] - add[k], "{:.2f}")
             num(f"Mix{tag}Cpu", a["main"]["cpu_seconds"], "{:.0f}")
             num(f"Mix{tag}Views", a["main"]["views"], "{:d}")
             num(f"Mix{tag}Likeness", d["frequency"]["mean"])
@@ -917,46 +919,48 @@ def main():
         num("MixShapeBits", T["zh"]["arms"]["shape"]["bits_per_character"])
         num("MixFreqBits", T["zh"]["arms"]["frequency"]["bits_per_character"])
         num("MixBothBits", T["zh"]["arms"]["both"]["bits_per_character"])
-        net = T["mm"]["network"]
-        num("MixNet", net["network_bits_per_character"])
-        num("MixJoined", net["joined_bits_per_character"])
-        num("MixJoinGain", -net["joined_minus_network"]["mean"])
-        num("MixJoinGainLo", -net["joined_minus_network"]["hi"])
-        num("MixJoinGainHi", -net["joined_minus_network"]["lo"])
-        num("MixBetterOfTwo", net["better_of_the_two_at_each_token"])
-        num("MixLearnerBetter", 100 * net["share_of_tokens_where_the_learner_is_better"], "{:.0f}")
-        num("MixAbove", T["mm"]["arms"]["main"]["bits_per_character"] - net["network_bits_per_character"], "{:.2f}")
-        num("MixDecision", "Yes" if e64["decisions"]["the_view_mixer_replaces_the_count_system"] else "No by the registered rule")
-        num("MixHeld", sum(bool(v) for v in e64["predictions"].values()), "{:d}")
-        num("MixPredictions", len(e64["predictions"]), "{:d}")
-        bars = [("count system", [e64["count_system"][k] for k in ("en", "zh", "mm")], GREY), ("reference compressor", [T[k]["reference"] for k in ("en", "zh", "mm")], ORANGE),
-                ("view mixer, frozen", [T[k]["arms"]["frozen"]["bits_per_character"] for k in ("en", "zh", "mm")], PURPLE), ("view mixer", [T[k]["arms"]["main"]["bits_per_character"] for k in ("en", "zh", "mm")], BLUE)]
-        plots = "\n".join("\\addplot[fill=%s!70, draw=%s] coordinates {%s};" % (c, c, coords(zip(("English", "Wikipedia", "MiniMind"), v))) for _, v, c in bars)
-        where = ""
+        num("MixUnknownEn", fix["texts"]["en"]["unknown_characters"], "{:d}")
+        num("MixUnknownMm", fix["texts"]["mm"]["unknown_characters"], "{:d}")
+        # the join with MiniMind, done validly: the learner reads MiniMind's tokens (scripts/e64_token_join.py)
+        tt, reg = tj["test"], tj["test"]["registered_share"]
+        num("MixNet", tt["network_bits_per_character"])
+        num("MixTokenLearner", tt["learner_bits_per_character"])
+        num("MixJoined", reg["joined_bits_per_character"])
+        num("MixJoinGain", -reg["joined_minus_network"]["mean"])
+        num("MixJoinGainLo", -reg["joined_minus_network"]["hi"])
+        num("MixJoinGainHi", -reg["joined_minus_network"]["lo"])
+        num("MixJoinInvalid", tj["as_registered_for_comparison"]["gain"])
+        num("MixBetterOfTwo", tt["better_of_the_two_at_each_token"])
+        num("MixLearnerBetter", 100 * tt["share_of_tokens_where_the_learner_is_better"], "{:.0f}")
+        num("MixAbove", T["mm"]["arms"]["main"]["bits_per_character"] + add["mm"] - tt["network_bits_per_character"], "{:.2f}")
+        pc = fix["predictions_corrected"]
+        num("MixDecision", "Yes" if (pc["english"] and pc["chinese_wikipedia"] and pc["minimind_text"]) else "Not by the registered rule")
+        num("MixHeld", sum(bool(v) for v in pc.values()), "{:d}")
+        num("MixPredictions", len(pc), "{:d}")
+        place, old = ahead["tables"][0]["rows"], {r["kind"]: r for r in ahead["tables"][1]["rows"]}
+        for tag, r in (("Start", place[0]), ("Late", place[2]), ("End", place[3]), ("Old", old["stands earlier"]), ("New", old["new to the passage"])):
+            num(f"Gap{tag}Mixer", r["mixer_bits_per_token"], "{:.2f}")
+            num(f"Gap{tag}Net", r["network_bits_per_token"], "{:.2f}")
+        num("GapNewShare", ahead["tables"][1]["rows"][1]["gap_in_bits_per_character_of_the_whole_slice"] / (ahead["mixer_bits_per_character"] - ahead["network_bits_per_character"]) * 100, "{:.0f}")
         if miss:
             rows = miss["tables"][0]["rows"]
-            xs = ["0--15", "16--63", "64--255", "256+"]
-            where = (r"""\begin{axis}[at={(0.56\linewidth,0)}, width=0.47\linewidth, height=42mm, symbolic x coords={%s}, xtick=data, ymin=2, ymax=4.6, xlabel={characters into the passage}, ylabel={bits per character},
+            num("MissStartMixer", rows[0]["mixer_bits_per_character"], "{:.2f}")
+            num("MissStartNet", rows[0]["network_bits_per_character"], "{:.2f}")
+            num("MissLateMixer", rows[2]["mixer_bits_per_character"], "{:.2f}")
+            num("MissLateNet", rows[2]["network_bits_per_character"], "{:.2f}")
+        bars = [("count system", [e64["count_system"][k] for k in ("en", "zh", "mm")], GREY), ("reference compressor", [T[k]["reference"] for k in ("en", "zh", "mm")], ORANGE),
+                ("view mixer, frozen", [T[k]["arms"]["frozen"]["bits_per_character"] + add[k] for k in ("en", "zh", "mm")], PURPLE), ("view mixer", [T[k]["arms"]["main"]["bits_per_character"] + add[k] for k in ("en", "zh", "mm")], BLUE)]
+        plots = "\n".join("\\addplot[fill=%s!70, draw=%s] coordinates {%s};" % (c, c, coords(zip(("English", "Wikipedia", "MiniMind"), [round(x, 3) for x in v]))) for _, v, c in bars)
+        xs = ["0--15", "16--63", "64--255", "256+"]
+        where = r"""\begin{axis}[at={(0.56\linewidth,0)}, width=0.47\linewidth, height=42mm, symbolic x coords={%s}, xtick=data, ymin=0, ymax=6.6, xlabel={characters into the passage}, ylabel={bits per token},
   legend style={at={(0.03,0.03)}, anchor=south west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
 \addplot[mark=*, mark size=1.3pt, thick, color=%s] coordinates {%s};
 \addplot[mark=square*, mark size=1.3pt, thick, color=%s] coordinates {%s};
 \legend{view mixer, MiniMind}
 \node[font=\sffamily\scriptsize\bfseries, anchor=north west] at (rel axis cs:-0.22,1.12) {b};
-\end{axis}""" % (",".join(xs), BLUE, coords(zip(xs, [round(r["mixer_bits_per_character"], 3) for r in rows])), RED, coords(zip(xs, [round(r["network_bits_per_character"], 3) for r in rows])))).replace("\\", "\\")
-            num("MissStartMixer", rows[0]["mixer_bits_per_character"], "{:.2f}")
-            num("MissStartNet", rows[0]["network_bits_per_character"], "{:.2f}")
-            num("MissLateMixer", rows[2]["mixer_bits_per_character"], "{:.2f}")
-            num("MissLateNet", rows[2]["network_bits_per_character"], "{:.2f}")
-            num("MissMixer", miss["mixer_bits_per_character"])
-            num("MissNet", miss["network_bits_per_character"])
-            num("MissJoined", miss["joined_with_one_share_of_the_mixer"]["0.2"])
-            sure = miss["tables"][4]["rows"][0]
-            num("MissSureShare", 100 * sure["share_of_characters"], "{:.0f}")
-            num("MissSureMixer", sure["mixer_bits_per_character"], "{:.2f}")
-            num("MissSureNet", sure["network_bits_per_character"], "{:.2f}")
-            num("MissChars", miss["characters"], "{:,d}")
+\end{axis}""" % (",".join(xs), BLUE, coords(zip(xs, [round(r["mixer_bits_per_token"], 3) for r in place])), RED, coords(zip(xs, [round(r["network_bits_per_token"], 3) for r in place])))
         (FIG / "fig_mixer.tex").write_text((r"""\begin{tikzpicture}
-\begin{axis}[width=0.52\linewidth, height=42mm, ybar, bar width=4.2pt, symbolic x coords={English,Wikipedia,MiniMind}, xtick=data, enlarge x limits=0.25, ymin=0, ymax=6.4, ylabel={bits per character},
+\begin{axis}[width=0.52\linewidth, height=42mm, ybar, bar width=4.2pt, symbolic x coords={English,Wikipedia,MiniMind}, xtick=data, enlarge x limits=0.25, ymin=0, ymax=7.4, ylabel={bits per character},
   legend style={at={(0.02,0.98)}, anchor=north west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
 %s
 \legend{%s}

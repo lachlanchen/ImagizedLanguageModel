@@ -8,6 +8,9 @@ code points, and recomputes the test's numbers and predictions with the charge. 
 none: there every character of the inventory is a sign. The reference compressor and MiniMind code every
 character and need none.
 
+The join with MiniMind (prediction 10) is judged here by the valid join of scripts/e64_token_join.py, not by
+the registered computation, which is not a model.
+
 Reads the frozen files of E64; writes references/evidence/e64_view_mixer/unknown_characters.json.
 """
 
@@ -36,31 +39,16 @@ def main():
         arms = {a: v["bits_per_character"] + extra for a, v in res["texts"][key]["arms"].items()}
         out["texts"][key] = dict(unknown_characters=int(unknown.sum()), distinct=int(len(set(c for c, u in zip(D["text"][1], unknown) if u))), characters=int(len(D["test"])),
                                  added_bits_per_character=float(extra), arms_with_the_charge=arms)
-        if key == "mm":
-            z = np.load(e64.WORK / "mm_tokens.npz")
-            off = np.load(e64.WORK / "mm_network.npz")["off"]
-            owner = np.full(len(D["test"]), -1, np.int64)
-            for k, (a, b) in enumerate(off):
-                owner[a:b] = k
-            for i in range(len(owner) - 2, -1, -1):
-                if owner[i] < 0:
-                    owner[i] = owner[i + 1]
-            owner[owner < 0] = len(off) - 1
-            bm = z["learner"] + CHARGE * np.bincount(owner, weights=unknown.astype(np.float64), minlength=len(off))
-            bn, chars = z["network"], z["characters"]
-            share = res["texts"]["mm"]["network"]["share_of_the_learner"]
-            joined = -np.log2(share * 2.0 ** (-bm) + (1 - share) * 2.0 ** (-bn))
-            total = float(chars.sum())
-            out["texts"][key]["network"] = dict(network_bits_per_character=float(bn.sum() / total), learner_bits_per_character=float(bm.sum() / total), joined_bits_per_character=float(joined.sum() / total),
-                                                joined_minus_network=e64.interval(e64.blocks(joined - bn), e64.blocks(chars)))
     T, U = res["texts"], out["texts"]
     main_ = dict(en=U["en"]["arms_with_the_charge"]["main"], zh=T["zh"]["arms"]["main"]["bits_per_character"], mm=U["mm"]["arms_with_the_charge"]["main"])
     below = lambda k: bool(main_[k] <= e64.COUNT_SYSTEM[k] - 0.15 and main_[k] < T[k]["reference"])
-    net = U["mm"]["network"]
-    changed = dict(english=below("en"), chinese_wikipedia=below("zh"), minimind_text=below("mm"), not_the_baselines_quality=bool(main_["mm"] - net["network_bits_per_character"] >= 1.0),
-                   adds_to_the_baseline_on_its_own_text=bool(net["joined_bits_per_character"] <= net["network_bits_per_character"] - 0.10))
+    net = T["mm"]["network"]["network_bits_per_character"]
+    valid = json.loads((e64.EVID / "token_level_join.json").read_text())["test"]["registered_share"]  # the join done validly (scripts/e64_token_join.py)
+    changed = dict(english=below("en"), chinese_wikipedia=below("zh"), minimind_text=below("mm"), not_the_baselines_quality=bool(main_["mm"] - net >= 1.0),
+                   adds_to_the_baseline_on_its_own_text=bool(-valid["joined_minus_network"]["mean"] >= 0.10))
+    out["join_with_the_network"] = dict(as_registered_not_a_model=T["mm"]["network"]["joined_bits_per_character"], valid=valid["joined_bits_per_character"], network=net, valid_gain=-valid["joined_minus_network"]["mean"])
     out["main_with_the_charge"] = main_
-    out["predictions_with_the_charge"] = {**res["predictions"], **changed}
+    out["predictions_corrected"] = {**res["predictions"], **changed}
     out["predictions_that_change"] = [k for k, v in changed.items() if res["predictions"][k] != v]
     (e64.EVID / "unknown_characters.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))

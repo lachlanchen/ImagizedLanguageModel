@@ -2,9 +2,10 @@
 
 The passage is chosen by a fixed rule: the first passage of the test slice (a passage ends at a line
 end) with at least 400 characters; its first 400 characters are shown. Behind every token of MiniMind's
-tokenizer is a colour: how many bits per character the view mixer needed for it, less how many MiniMind
-needed. Blue: the network was surer. Orange: the mixer was surer. Pale: level. The numbers are the frozen
-per-token bits of E64 (data/e64/mm_tokens.npz, data/e64/mm_network.npz).
+tokenizer is a colour: how many bits the view mixer needed for it, less how many MiniMind needed. The
+mixer is the one that reads MiniMind's tokens (scripts/e64_token_join.py), so both numbers are for the same
+thing. Blue: the network was surer. Orange: the mixer was surer. Pale: level.
+(data/e64/mm_token_learner.npz, data/e64/mm_network.npz).
 Writes figures/passage.png and figures/passage.json.
 """
 
@@ -22,11 +23,11 @@ from ilm.reader import FONT, FONT_INDEX  # noqa: E402
 
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 BLUE, ORANGE, PALE, INK, GREY = np.array([31, 78, 121]), np.array([198, 93, 33]), np.array([244, 244, 242]), (20, 20, 20), (105, 105, 105)
-SHOWN, MIN_LEN, CLIP, SIZE, COLS = 400, 400, 6.0, 30, 50
+SHOWN, MIN_LEN, CLIP, SIZE, COLS = 400, 400, 8.0, 30, 50
 
 
 def colour(d):
-    """d: mixer bits minus network bits, per character. Positive: the network was surer."""
+    """d: mixer bits minus network bits for a token. Positive: the network was surer."""
     t = min(abs(d) / CLIP, 1.0) ** 0.7
     c = PALE + t * ((BLUE if d > 0 else ORANGE) - PALE) * 0.72
     return tuple(int(v) for v in c)
@@ -34,9 +35,9 @@ def colour(d):
 
 def main():
     text = (ROOT / "data/minimind/test_own.txt").read_text(encoding="utf-8")
-    z = np.load(ROOT / "data/e64/mm_tokens.npz")
+    z = np.load(ROOT / "data/e64/mm_token_learner.npz")
     off = np.load(ROOT / "data/e64/mm_network.npz")["off"]
-    bm, bn, chars = z["learner"], z["network"], z["characters"]
+    bm, bn = z["learner"], z["network"]
     start = 0
     while True:
         end = text.find("\n", start)
@@ -56,7 +57,7 @@ def main():
     place = lambda i: (left + ((i - a) % COLS) * cell, top + ((i - a) // COLS) * line_h)
     for k in toks:
         x, y = off[k]
-        diff = (bm[k] - bn[k]) / max(chars[k], 1)
+        diff = bm[k] - bn[k]
         for i in range(x, y):
             px, py = place(i)
             d.rectangle([px, py, px + cell - 1, py + line_h - 6], fill=colour(diff))
@@ -76,12 +77,12 @@ def main():
     d.text((left + bar_w / 2 - d.textlength("level", font=lab) / 2, y0 + 30), "level", font=lab, fill=GREY)
     tw = d.textlength("the network was surer", font=lab)
     d.text((left + bar_w - tw, y0 + 30), "the network was surer", font=lab, fill=tuple(int(v) for v in BLUE))
-    d.text((left, y0 + 62), f"difference in bits per character, up to {CLIP:g} either way", font=lab, fill=GREY)
+    d.text((left, y0 + 62), f"difference in bits for the token, up to {CLIP:g} either way", font=lab, fill=GREY)
     quarters = []
     for q in range(4):
         lo, hi = a + q * SHOWN // 4, a + (q + 1) * SHOWN // 4
         ks = [k for k in toks if lo <= off[k][0] < hi]
-        n = sum(chars[k] for k in ks)
+        n = hi - lo
         quarters.append(dict(characters=f"{lo - a} to {hi - a - 1}", mixer=float(sum(bm[k] for k in ks) / n), network=float(sum(bn[k] for k in ks) / n)))
     x1 = left + bar_w + 130
     d.text((x1, y0 - 2), "bits per character", font=bold, fill=INK)
@@ -93,7 +94,7 @@ def main():
         d.text((x1 + 300, yy), f"{qd['mixer']:.2f}", font=lab, fill=INK)
         d.text((x1 + 410, yy), f"{qd['network']:.2f}", font=lab, fill=INK)
     im.save(HERE / "figures/passage.png")
-    n = sum(chars[k] for k in toks)
+    n = SHOWN
     out = dict(rule="the first passage of the test slice with at least 400 characters; its first 400 characters", passage_starts_at_character=int(a), tokens=len(toks),
                mixer_bits_per_character=float(sum(bm[k] for k in toks) / n), network_bits_per_character=float(sum(bn[k] for k in toks) / n), quarters=quarters,
                share_of_tokens_where_the_mixer_was_surer=float(np.mean([bm[k] < bn[k] for k in toks])))

@@ -1,0 +1,103 @@
+{
+ "text": "data/minimind/test_own.txt",
+ "characters": 262145,
+ "tokens": 184243,
+ "mixer_bits_per_character": 3.859778615887076,
+ "network_bits_per_character": 2.3345697527164457,
+ "share_of_tokens_where_the_mixer_is_better": 0.1828183431663618,
+ "tables": [
+  {
+   "by": "characters into the passage",
+   "rows": [
+    {
+     "kind": "0 to 15",
+     "share_of_tokens": 0.1326780393284955,
+     "mixer_bits_per_token": 5.785885905964274,
+     "network_bits_per_token": 4.21151762646859,
+     "gap_in_bits_per_character_of_the_whole_slice": 0.14680971444151902
+    },
+    {
+     "kind": "16 to 63",
+     "share_of_tokens": 0.2012450947932893,
+     "mixer_bits_per_token": 5.5085001036571954,
+     "network_bits_per_token": 3.494194707623192,
+     "gap_in_bits_per_character_of_the_whole_slice": 0.2849049780623273
+    },
+    {
+     "kind": "64 to 255",
+     "share_of_tokens": 0.4354792312326656,
+     "mixer_bits_per_token": 5.522826249891001,
+     "network_bits_per_token": 3.1462119234531825,
+     "gap_in_bits_per_character_of_the_whole_slice": 0.7274038179916151
+    },
+    {
+     "kind": "256 and more",
+     "share_of_tokens": 0.23059763464554964,
+     "mixer_bits_per_token": 5.249330982282748,
+     "network_bits_per_token": 2.990498531545278,
+     "gap_in_bits_per_character_of_the_whole_slice": 0.3660903526751689
+    }
+   ]
+  },
+  {
+   "by": "whether the token stands earlier in the passage",
+   "rows": [
+    {
+     "kind": "stands earlier",
+     "share_of_tokens": 0.4371075156179611,
+     "mixer_bits_per_token": 3.7603096397027973,
+     "network_bits_per_token": 2.2754171776262724,
+     "gap_in_bits_per_character_of_the_whole_slice": 0.4561762747367711
+    },
+    {
+     "kind": "new to the passage",
+     "share_of_tokens": 0.562892484382039,
+     "mixer_bits_per_token": 6.836329428862418,
+     "network_bits_per_token": 4.134138221783052,
+     "gap_in_bits_per_character_of_the_whole_slice": 1.0690325884338592
+    }
+   ]
+  },
+  {
+   "by": "how many bits the mixer needed for the token",
+   "rows": [
+    {
+     "kind": "under 1",
+     "share_of_tokens": 0.1893260530929262,
+     "mixer_bits_per_token": 0.3826718463965443,
+     "network_bits_per_token": 0.5146441885519136,
+     "gap_in_bits_per_character_of_the_whole_slice": -0.01756073638277898
+    },
+    {
+     "kind": "1 to 4",
+     "share_of_tokens": 0.26999668915508324,
+     "mixer_bits_per_token": 2.4011292873093657,
+     "network_bits_per_token": 1.5531324160386017,
+     "gap_in_bits_per_character_of_the_whole_slice": 0.1609170663616096
+    },
+    {
+     "kind": "4 to 8",
+     "share_of_tokens": 0.26161102457081137,
+     "mixer_bits_per_token": 5.9206581794374715,
+     "network_bits_per_token": 3.5093578860452195,
+     "gap_in_bits_per_character_of_the_whole_slice": 0.44336025536060775
+    },
+    {
+     "kind": "8 to 12",
+     "share_of_tokens": 0.18021851576450665,
+     "mixer_bits_per_token": 9.795171602162062,
+     "network_bits_per_token": 5.95746373068661,
+     "gap_in_bits_per_character_of_the_whole_slice": 0.48609453609441683
+    },
+    {
+     "kind": "12 and more",
+     "share_of_tokens": 0.09884771741667255,
+     "mixer_bits_per_token": 14.738333373129459,
+     "network_bits_per_token": 8.22648371314775,
+     "gap_in_bits_per_character_of_the_whole_slice": 0.452397741736775
+    }
+   ]
+  }
+ ],
+ "note": "the mixer here reads MiniMind's tokens; MiniMind was trained on the whole file, this slice included, and on about fifty times more of it; each of MiniMind's windows of 512 tokens starts afresh"
+}
