@@ -51,13 +51,12 @@ def bucket(n):
 
 def saved_bits(y, base, mark, n_y, alpha=0.5):
     """Bits per sign saved in foreseeing y by knowing `mark` as well as `base`: counted on the even places, scored on the odd."""
-    def cost(ctx):
-        _, c = np.unique(ctx, return_inverse=True)
-        n_c = int(c.max()) + 1
+    def cost(c, n_c):
         a, b = slice(0, None, 2), slice(1, None, 2)
         N = np.bincount(c[a] * n_y + y[a], minlength=n_c * n_y).reshape(n_c, n_y).astype(np.float64)
         return float(-np.log2((N[c[b], y[b]] + alpha) / (N[c[b]].sum(1) + alpha * n_y)).mean())
-    return cost(base) - cost(base * (int(mark.max()) + 1) + mark)
+    n_b, n_m = int(base.max()) + 1, int(mark.max()) + 1
+    return cost(base, n_b) - cost(base * n_m + mark, n_b * n_m)
 
 
 def find_trackers(sample, tree, counts, keep=6, kind_depth=4, depths=(1, 2, 3, 4, 5, 6, 7, 8), low=0.002, high=0.25):
