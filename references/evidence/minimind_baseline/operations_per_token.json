@@ -1,0 +1,30 @@
+{
+ "note": "one operation: a multiply-add, comparison, table read or hash step; the learner's count is generous, the network's leaves out normalisation, softmax and the optimizer",
+ "learner_e65": {
+  "views": 31,
+  "inputs": 34,
+  "questions_per_token": 10.539427409758154,
+  "operations_per_token": 9025.948758230961
+ },
+ "learner_e70": {
+  "views": 36,
+  "inputs": 43,
+  "questions_per_token": 10.539427409758154,
+  "operations_per_token": 13864.309374851406
+ },
+ "network": {
+  "parameters": 25829888,
+  "layers": 8,
+  "width": 512,
+  "window": 512,
+  "operations_per_token_to_train": 167562240.0,
+  "operations_per_token_to_read": 55854080.0
+ },
+ "ratio_to_train": {
+  "e65": 18564.50158186377,
+  "e70": 12085.869946320056
+ },
+ "measured": {
+  "learner_cpu_seconds_per_token_one_core": 3.844674480091056e-05
+ }
+}
