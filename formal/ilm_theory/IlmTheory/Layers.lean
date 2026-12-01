@@ -254,4 +254,44 @@ theorem finer_signs_cost_no_less {F C : Type*} [Fintype F] [DecidableEq C] (P : 
   have := Real.log_le_log hf h
   linarith
 
+/-! ### Reading a superposition back
+
+Many images added into one field of fixed size, and each read back by one inner product. -/
+
+/-- **A superposition can be read back.** Let every sign have an image of unit
+length, and let the images of two different signs overlap by at most `ε`. Add the
+images of the signs of a set, each with its own weight, into one field. The inner
+product of the field with one sign's image returns that sign's weight, up to `ε`
+times the total weight of the others. With images that do not overlap at all the
+weight comes back exactly. -/
+theorem superposition_reads_back {U ι : Type*} [DecidableEq U] [Fintype ι] (image : U → ι → ℝ)
+    (ε : ℝ) (hunit : ∀ u, ∑ i, image u i * image u i = 1)
+    (hover : ∀ u v, u ≠ v → |∑ i, image u i * image v i| ≤ ε)
+    (signs : Finset U) (weight : U → ℝ) (v : U) (hv : v ∈ signs) :
+    |∑ i, (∑ u in signs, weight u * image u i) * image v i - weight v|
+      ≤ ε * ∑ u in signs.erase v, |weight u| := by
+  have hswap : ∑ i, (∑ u in signs, weight u * image u i) * image v i
+      = ∑ u in signs, weight u * ∑ i, image u i * image v i := by
+    simp_rw [Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun u _ => Finset.sum_congr rfl (fun i _ => by ring))
+  rw [hswap, ← Finset.add_sum_erase signs _ hv, hunit v, mul_one, add_sub_cancel_left, Finset.mul_sum]
+  calc |∑ u in signs.erase v, weight u * ∑ i, image u i * image v i|
+      ≤ ∑ u in signs.erase v, |weight u * ∑ i, image u i * image v i| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ u in signs.erase v, ε * |weight u| := by
+        refine Finset.sum_le_sum (fun u hu => ?_)
+        rw [abs_mul, mul_comm]
+        exact mul_le_mul_of_nonneg_right (hover u v (Finset.ne_of_mem_erase hu)) (abs_nonneg _)
+
+/-- With images that do not overlap, the weight is read back exactly. -/
+theorem orthogonal_superposition_is_exact {U ι : Type*} [DecidableEq U] [Fintype ι]
+    (image : U → ι → ℝ) (hunit : ∀ u, ∑ i, image u i * image u i = 1)
+    (horth : ∀ u v, u ≠ v → ∑ i, image u i * image v i = 0)
+    (signs : Finset U) (weight : U → ℝ) (v : U) (hv : v ∈ signs) :
+    ∑ i, (∑ u in signs, weight u * image u i) * image v i = weight v := by
+  have h := superposition_reads_back image 0 hunit (fun u w huw => by rw [horth u w huw]; simp)
+    signs weight v hv
+  rw [zero_mul] at h
+  exact sub_eq_zero.mp (abs_nonpos_iff.mp h)
+
 end IlmTheory.Layers

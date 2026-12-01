@@ -223,3 +223,5 @@ open IlmTheory
 #print axioms Layers.counts_do_not_depend_on_names
 #print axioms Layers.estimate_does_not_depend_on_names
 #print axioms Layers.finer_signs_cost_no_less
+#print axioms Layers.superposition_reads_back
+#print axioms Layers.orthogonal_superposition_is_exact

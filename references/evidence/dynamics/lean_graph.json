@@ -2055,6 +2055,22 @@
    "doc": "**Finer signs cost no less than the characters they are.** If several of the learner's forms are one character (`m` sends a form to its character), the character is at least as probable as any one of its forms: read back as characters, the learner's predictions cost no more bits than they cost on its own forms.",
    "statement": "theorem finer_signs_cost_no_less {F C : Type*} [Fintype F] [DecidableEq C] (P : F → ℝ) (m : F → C) (hP : ∀ f, 0 ≤ P f) (f : F) (hf : 0 < P f) : -Real.log (∑ g in Finset.univ.filter (fun g => m g = m f), P g) ≤ -Real.log (P f)",
    "audited": false
+  },
+  {
+   "id": "superposition_reads_back",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**A superposition can be read back.** Let every sign have an image of unit length, and let the images of two different signs overlap by at most `ε`. Add the images of the signs of a set, each with its own weight, into one field. The inner product of the field with one sign's image returns that sign's weight, up to `ε` times the total weight of the others. With images that do not overlap at all the weight comes back exactly.",
+   "statement": "theorem superposition_reads_back {U ι : Type*} [DecidableEq U] [Fintype ι] (image : U → ι → ℝ) (ε : ℝ) (hunit : ∀ u, ∑ i, image u i * image u i = 1) (hover : ∀ u v, u ≠ v → |∑ i, image u i * image v i| ≤ ε) (signs : Finset U) (weight : U → ℝ) (v : U) (hv : v ∈ signs) : |∑ i, (∑ u in signs, weight u * image u i) * image v i - weight v| ≤ ε * ∑ u in signs.erase v, |weight u|",
+   "audited": false
+  },
+  {
+   "id": "orthogonal_superposition_is_exact",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "With images that do not overlap, the weight is read back exactly.",
+   "statement": "theorem orthogonal_superposition_is_exact {U ι : Type*} [DecidableEq U] [Fintype ι] (image : U → ι → ℝ) (hunit : ∀ u, ∑ i, image u i * image u i = 1) (horth : ∀ u v, u ≠ v → ∑ i, image u i * image v i = 0) (signs : Finset U) (weight : U → ℝ) (v : U) (hv : v ∈ signs) : ∑ i, (∑ u in signs, weight u * image u i) * image v i = weight v",
+   "audited": false
   }
  ],
  "edges": [
@@ -2633,9 +2649,13 @@
   {
    "source": "gibbs",
    "target": "mean_fit_is_mutual_information"
+  },
+  {
+   "source": "superposition_reads_back",
+   "target": "orthogonal_superposition_is_exact"
   }
  ],
- "audited": 218,
+ "audited": 220,
  "sorry_free": true,
  "modules": [
   "Information",
