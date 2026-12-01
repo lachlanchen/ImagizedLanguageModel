@@ -21,7 +21,7 @@ In development (tables a sixteenth of E65's) the first two together gave −0.41
 | | E65's token learner (done) | E70 |
 |---|---|---|
 | Settings | E64's for Chinese | the same with the three parts above |
-| Memory | 5.1 GB | about 5.4 GB |
+| Memory | 5.1 GB | 5.6 GB of tables |
 
 ## Measures
 
