@@ -21,7 +21,9 @@ Proved here:
   assumption about where it came from, the unit's total loss is within
   `‖w₀ - u‖² / (2η) + η T X² / 2` of the loss of any fixed weights `u` chosen with
   hindsight (`unit_within_best_fixed_weights`); with the step chosen for the length this
-  is `‖u‖ X √T`, which per answer goes to nothing (`excess_per_answer_vanishes`).
+  is `‖u‖ X √T`, which per answer goes to nothing (`excess_per_answer_vanishes`);
+* in particular a joining unit is within the same bound of its best single view
+  (`join_within_best_view`).
 -/
 
 namespace IlmTheory.Mixer
@@ -212,6 +214,17 @@ theorem unit_within_best_fixed_weights (x : ℕ → E) (y : ℕ → ℝ) (w : �
         have h3 : η / 2 * ∑ t in range T, ‖g t‖ ^ 2 ≤ η / 2 * (T * X ^ 2) :=
           mul_le_mul_of_nonneg_left hsum (by positivity)
         nlinarith [h2, h3]
+
+/-- **A joining unit is never far behind its best view.** When the inputs are the views' own estimates in
+log odds, the fixed weights "all on view `i`" say exactly what view `i` says. So over any text the joining
+unit's total loss exceeds that of any single view by at most the same bound. -/
+theorem join_within_best_view {n : ℕ} (x : ℕ → EuclideanSpace ℝ (Fin n)) (y : ℕ → ℝ) (w : ℕ → EuclideanSpace ℝ (Fin n))
+    (i : Fin n) {η X : ℝ} (hη : 0 < η) (hy : ∀ t, 0 ≤ y t ∧ y t ≤ 1) (hx : ∀ t, ‖x t‖ ≤ X)
+    (hstep : ∀ t, w (t + 1) = w t - η • ((squash ⟪w t, x t⟫ - y t) • x t)) (T : ℕ) :
+    ∑ t in range T, loss (y t) ⟪w t, x t⟫ - ∑ t in range T, loss (y t) (x t i)
+      ≤ ‖w 0 - EuclideanSpace.single i (1 : ℝ)‖ ^ 2 / (2 * η) + η * T * X ^ 2 / 2 := by
+  have h := unit_within_best_fixed_weights x y w (EuclideanSpace.single i (1 : ℝ)) hη hy hx hstep T
+  simpa [EuclideanSpace.inner_single_left] using h
 
 /-- With the step chosen for the length of the text, a unit that starts from nothing is within
 `‖u‖ X √T` of any fixed weights `u`. -/

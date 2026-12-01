@@ -256,7 +256,7 @@ An old script is not a different typeface. It is a different set of shapes, and 
 \end{itemize}
 
 \head{9. What is proved, in plain words}
-The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 282 such results. Among them:
+The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 283 such results. Among them:
 \begin{itemize}[leftmargin=1.4em]
 \item Measuring position in ink ignores every stretching of the page. Stroke direction ignores how heavy the ink is.
 \item An eye with these properties needs \emph{one} example of each character. A reader that only memorises pictures needs one example for every character in every variation: the saving is the number of variations.
@@ -357,6 +357,29 @@ In a typeface with serifs (where letters touch a lot) the model found \nPixSerif
 The limits are real. The lines were clean, straight and all in one typeface, and this is English, which marks its words with gaps.
 \fi
 
+\ifdefined\nMiniOwn
+\head{9e. Measured against a real language model}
+Everything above was measured against small networks that we trained ourselves. The honest yardstick is a model that other people built. We took MiniMind, a small but real language model of the usual kind: \nMiniParams{} million numbers, trained for about an hour on a graphics card on a large pile of Chinese questions and answers. We gave it and our counting model the same piece of that pile to guess.
+
+MiniMind needed \nMiniOwn{} bits per character. Our counting model needed \nMiniOursOwn. Fewer is better, and the gap is large. Counting is thousands of times cheaper, and on this text it is clearly worse. The aim of this project is a model that is cheap and also as good, and this one is not there. So we looked for what exactly counting misses.
+
+\ifdefined\nMixEn
+\textbf{First, a better counter.} Our first counting model looked at the last three characters and combined a few memories in fixed proportions. The new one works like a committee. One member remembers only what usually follows the last character. Another remembers the last five. Another skips the last character and looks at the two before it. Another knows only which characters have come up in this paragraph. Each keeps simple tallies. For every guess each member gives an opinion, and a chairman adds the opinions up, giving more weight to members who have been right in situations like this one. When the character is revealed, every member and the chairman adjust a little. Nobody is trained in advance. They all learn as the reading goes along, and they go on learning on the very page they are being tested on.
+
+The committee reads English at \nMixEn{} bits per character where our earlier model needed \nMixEnCounts, and Chinese Wikipedia at \nMixZh{} against \nMixZhCounts. Learning each took a few minutes on one processor. A well-known compression program built on the same principle scored \nMixEnRef{} and \nMixZhRef. \nMixHeld{} of our \nMixPredictions{} written-down predictions held.
+
+\textbf{Two things in it are ours.} The committee does not guess a character in one go. It plays twenty questions: is the next character in this half of all characters or in that half, and so on down. We arranged the halves so that characters which behave alike sit together. Then ``some character of this kind comes next'' is already worth knowing. We also tried building that arrangement from nothing but the pictures of the characters. It helped, by \nMixShape{} bits: characters that look alike tend to be used alike, because Chinese characters share parts that carry meaning. The second thing is the member who watches the current passage. That member alone was worth \nMixZhPassage{} bits on Wikipedia.
+
+\ifdefined\nMissStartNet
+\textbf{What the real model can do that ours cannot.} We compared the two character by character. At the very beginning of a passage they are equally good: \nMissStartMixer{} and \nMissStartNet. As the passage goes on, MiniMind gets better and better, because it uses everything the passage has said so far. Ours hardly moves: \nMissLateMixer{} against \nMissLateNet{} by the middle of a passage. That is the whole gap. MiniMind follows what a passage is about. Our committee mostly remembers.
+
+But the committee remembers things MiniMind does not. On the tenth of the text where the committee is most confident it needs \nMissSureMixer{} bits per character, and MiniMind needs \nMissSureNet. So we let the two guess together, on MiniMind's own home text. Together they scored \nMixJoined, better than MiniMind alone at \nMixNet. A learner that took minutes on one processor improved a model that took an hour on a graphics card, on that model's own text.
+\fi
+
+\textbf{What comes next.} The natural step is to train a network beside the committee, so that the network has to learn only what the committee cannot count. It should then be smaller and quicker to train. That test is written down and ready to run. It needs a graphics card, which the machine used for this work did not have.
+\fi
+\fi
+
 \head{10. What did not work}
 Every experiment was written down, with its pass mark, before it was run, and failures were kept. Some of them:
 \begin{itemize}[leftmargin=1.4em]
@@ -367,6 +390,8 @@ Every experiment was written down, with its pass mark, before it was run, and fa
 \item Straightening slanted writing, as first built, failed its test: it helped every italic typeface a little and damaged Chinese punctuation. Our prediction that a blackletter typeface could not be read was also wrong, in the other direction.
 \item Getting used to a page took five rules to get right (sections 3 and 3a). The four that failed are kept with their numbers.
 \ifdefined\nLineUpright\item Reading whole lines, where the model has to find the letters itself, missed its bar at the first attempt (section 9a).\fi
+\ifdefined\nPairJoined\item Putting a ready-made network and our counting memory together on text new to both helped by \nPairGain{} bits per character. We had written down 0.8 as the pass mark, so that test failed by its own rule, although the two together beat either alone.\fi
+\ifdefined\nMiniOwn\item Against a real language model on its own text our counting model was far behind (section 9e). Three attempts to close the gap by counting more things (classes of words, more meaning pictures, a small network on top) each gained less than a hundredth of a bit.\fi
 \end{itemize}
 
 \head{11. What this is not}

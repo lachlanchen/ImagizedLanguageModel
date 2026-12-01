@@ -248,3 +248,4 @@ open IlmTheory
 #print axioms IlmTheory.Mixer.unit_within_best_fixed_weights
 #print axioms IlmTheory.Mixer.bound_with_the_best_step
 #print axioms IlmTheory.Mixer.excess_per_answer_vanishes
+#print axioms IlmTheory.Mixer.join_within_best_view

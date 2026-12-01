@@ -2241,6 +2241,14 @@
    "audited": false
   },
   {
+   "id": "join_within_best_view",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "**A joining unit is never far behind its best view.** When the inputs are the views' own estimates in log odds, the fixed weights \"all on view `i`\" say exactly what view `i` says. So over any text the joining unit's total loss exceeds that of any single view by at most the same bound.",
+   "statement": "theorem join_within_best_view {n : ℕ} (x : ℕ → EuclideanSpace ℝ (Fin n)) (y : ℕ → ℝ) (w : ℕ → EuclideanSpace ℝ (Fin n)) (i : Fin n) {η X : ℝ} (hη : 0 < η) (hy : ∀ t, 0 ≤ y t ∧ y t ≤ 1) (hx : ∀ t, ‖x t‖ ≤ X) (hstep : ∀ t, w (t + 1) = w t - η • ((squash ⟪w t, x t⟫ - y t) • x t)) (T : ℕ) : ∑ t in range T, loss (y t) ⟪w t, x t⟫ - ∑ t in range T, loss (y t) (x t i) ≤ ‖w 0 - EuclideanSpace.single i (1 : ℝ)‖ ^ 2 / (2 * η) + η * T * X ^ 2 / 2",
+   "audited": false
+  },
+  {
    "id": "bound_with_the_best_step",
    "module": "Mixer",
    "kind": "theorem",
@@ -2873,9 +2881,13 @@
   {
    "source": "steps_telescope",
    "target": "unit_within_best_fixed_weights"
+  },
+  {
+   "source": "unit_within_best_fixed_weights",
+   "target": "join_within_best_view"
   }
  ],
- "audited": 243,
+ "audited": 244,
  "sorry_free": true,
  "modules": [
   "Information",
