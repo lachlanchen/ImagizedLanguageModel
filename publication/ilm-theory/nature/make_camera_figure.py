@@ -80,15 +80,18 @@ def main():
     for b, level in enumerate(("medium", "heavy")):
         gray = e56.camera(page, seed=k, **e56.LEVELS[level])
         images, seen = lines.photograph_to_lines(gray, own_height, eye, known, sense, details=True)
-        first, after = lines.read_lines(images, eye, known, reader.mem, eps, n, space, e53.WEIGHT, ink_mean, printed, reference=reference, dirt=e56.DIRT, **e54.CHANGED)
-        got = 1 - sum(e53.distance(t, "".join(vocab[x] for x in sg)) for t, sg in zip(truth, after)) / total
+        found = len(images) == len(truth)  # the registered rule: a page whose 24 lines are not all found scores zero
+        after, got = None, 0.0
+        if found:
+            first, after = lines.read_lines(images, eye, known, reader.mem, eps, n, space, e53.WEIGHT, ink_mean, printed, reference=reference, dirt=e56.DIRT, **e54.CHANGED)
+            got = 1 - sum(e53.distance(t, "".join(vocab[x] for x in sg)) for t, sg in zip(truth, after)) / total
         registered = res["faces"][name]["pages"][level]["after"]
         if abs(got - registered) > 1e-12:
             raise SystemExit(f"{name} {level}: read {got} here, registered {registered}")
         cleaned = lines.level(lines.clean_page(gray, floor=seen["floor"], quiet=0.04, ramp=0.3), seen["tilt"])
         y = 2 + b * block
         d.text((8, y + 4), f"{level}", font=bold, fill=(0, 0, 0))
-        d.text((left, y + 4), f"{WORDS[level]}: {100 * got:.1f}% of the page's {total:,} characters read right", font=label, fill=(0, 0, 0))
+        d.text((left, y + 4), f"{WORDS[level]}: {100 * got:.1f}% of the page's {total:,} characters read right" if found else f"{WORDS[level]}: the reader found {len(images)} lines where there are {len(truth)}; by the registered rule the page scores zero", font=label, fill=(0, 0, 0))
         y += head
         for tag, im in ((("as given", "to the reader"), gray), (("as the reader", "sees it"), 255 - cleaned)):
             crop = np.full((CROP_H, CROP_W), 255, np.uint8)
@@ -100,10 +103,13 @@ def main():
             d.text((8, y + 32), tag[1], font=label, fill=GREY)
             y += CROP_H + gap
         d.text((8, y + 2), "its reading", font=label, fill=GREY)
-        for row in range(SHOWN):
-            marked(d, left, y + row * 34, "".join(vocab[x] for x in after[row]), truth[row], mono)
-        out["levels"][level] = dict(after=got, tilt_measured=seen["tilt"], floor=seen["floor"], grain_measured=seen["grain"],
-                                    shown_wrong=int(sum(e53.distance(truth[r], "".join(vocab[x] for x in after[r])) for r in range(SHOWN))), shown_characters=int(sum(len(truth[r]) for r in range(SHOWN))))
+        if found:
+            for row in range(SHOWN):
+                marked(d, left, y + row * 34, "".join(vocab[x] for x in after[row]), truth[row], mono)
+        else:
+            d.text((left, y + 2), "(none: the lines were not all found)", font=label, fill=ORANGE)
+        out["levels"][level] = dict(after=got, lines_found=len(images), tilt_measured=seen["tilt"], floor=seen["floor"], grain_measured=seen["grain"],
+                                    shown_wrong=int(sum(e53.distance(truth[r], "".join(vocab[x] for x in after[r])) for r in range(SHOWN))) if found else None, shown_characters=int(sum(len(truth[r]) for r in range(SHOWN))))
     sheet.save(HERE / "figures/camera.png")
     (HERE / "figures/camera.json").write_text(json.dumps(out, indent=1) + "\n")
     print(sheet.size, out)

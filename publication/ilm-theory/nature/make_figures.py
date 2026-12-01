@@ -826,10 +826,13 @@ def main():
     if cj.exists():
         J = json.loads(cj.read_text())
         num("CamShowFace", J["face"].replace("-", " "))
+        notes = []
         for tag, lv in (("Medium", "medium"), ("Heavy", "heavy")):
-            num(f"CamShow{tag}", 100 * J["levels"][lv]["after"], "{:.1f}")
-            num(f"CamShow{tag}Wrong", J["levels"][lv]["shown_wrong"], "{:d}")
-            num(f"CamShow{tag}Floor", J["levels"][lv]["floor"], "{:.1f}")
+            v = J["levels"][lv]
+            num(f"CamShow{tag}", 100 * v["after"], "{:.1f}")
+            notes.append(f"at the {lv} level {v['shown_wrong']} of the {v['shown_characters']} characters shown are wrong and the whole page was read at {100 * v['after']:.1f}\\%" if v["shown_wrong"] is not None
+                         else f"at the {lv} level the reader found {v['lines_found']} lines where there are 24, which by the registered rule scores zero")
+        num("CamShowNote", "; ".join(notes))
         num("CamShowChars", J["levels"]["medium"]["shown_characters"], "{:d}")
     lj = HERE / "figures/lines.json"
     if lj.exists():
