@@ -2209,6 +2209,30 @@
    "audited": false
   },
   {
+   "id": "all_texts_sum_to_one",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "If after every history the scores of the next signs sum to one, the scores of all texts of any length sum to one: the predictor is a model of texts.",
+   "statement": "theorem all_texts_sum_to_one {α : Type*} [Fintype α] (q : List α → α → ℝ) (hq : ∀ h, ∑ a, q h a = 1) (n : ℕ) (h : List α) : total q n h = 1",
+   "audited": false
+  },
+  {
+   "id": "any_view_of_the_past_is_a_model",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "**Any view of the past keeps the learner a model.** Whatever is computed from the signs already read (the last few signs, the passage, how long the clause has run, what is open, which class of signs was last met) may choose the distribution of the next sign. The result is a model of texts.",
+   "statement": "theorem any_view_of_the_past_is_a_model {α κ : Type*} [Fintype α] (view : List α → κ) (r : κ → α → ℝ) (hr : ∀ k, ∑ a, r k a = 1) (n : ℕ) (h : List α) : total (fun h a => r (view h) a) n h = 1",
+   "audited": false
+  },
+  {
+   "id": "overcount_compounds",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "Scores that overcount by `δ` at every step overcount a text of `n` signs by the factor `(1 + δ) ^ n`: the fault compounds with length.",
+   "statement": "theorem overcount_compounds {α : Type*} [Fintype α] (q : List α → α → ℝ) (δ : ℝ) (hq : ∀ h, ∑ a, q h a = 1 + δ) (n : ℕ) (h : List α) : total q n h = (1 + δ) ^ n",
+   "audited": false
+  },
+  {
    "id": "squash_pos",
    "module": "Mixer",
    "kind": "theorem",
@@ -2887,6 +2911,10 @@
    "target": "evidence_adds_in_the_exponent"
   },
   {
+   "source": "all_texts_sum_to_one",
+   "target": "any_view_of_the_past_is_a_model"
+  },
+  {
    "source": "squash_lt_one",
    "target": "loss_above_tangent"
   },
@@ -2919,7 +2947,7 @@
    "target": "join_within_best_view"
   }
  ],
- "audited": 248,
+ "audited": 251,
  "sorry_free": true,
  "modules": [
   "Information",
