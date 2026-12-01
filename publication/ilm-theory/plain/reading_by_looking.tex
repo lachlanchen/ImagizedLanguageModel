@@ -256,7 +256,7 @@ An old script is not a different typeface. It is a different set of shapes, and 
 \end{itemize}
 
 \head{9. What is proved, in plain words}
-The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 222 such results. Among them:
+The mathematical claims are checked line by line by a computer program (the proof assistant Lean), which accepts no gaps. There are 238 such results. Among them:
 \begin{itemize}[leftmargin=1.4em]
 \item Measuring position in ink ignores every stretching of the page. Stroke direction ignores how heavy the ink is.
 \item An eye with these properties needs \emph{one} example of each character. A reader that only memorises pictures needs one example for every character in every variation: the saving is the number of variations.
@@ -281,7 +281,29 @@ Everything so far gave the model its page already cut into boxes, one character 
 \medskip
 Our first attempt missed its bar: on \nLineFaces{} typefaces never seen it read \nLineUpright\% of the characters of a typical upright page, where we had asked for 98\%, and only \nLineUprightShare\% of pages reached 95\%. Wide and tightly spaced typefaces were being cut in the wrong places.\ifdefined\nCutUpright{} The repair was to offer the model \emph{more} places where a line might be cut and let shape and sense choose among them (we proved this can only help, because a needless cut earns nothing), and to judge the gaps between words more carefully. On \nCutFaces{} further typefaces never seen, the typical upright page was then read at \nCutUpright\% and the typical italic page at \nCutItalic\%, and \nCutUprightShare\% of upright pages reached 95\%. This time the bars we had set were met. (A typeface with hair-thin strokes was still read badly, at \nCutLowest\%.)\fi\ifdefined\nPageA
 
-Last, we stopped handing it lines at all and gave it a whole page as one picture, at four different sizes of print, in \nPageFaces{} more typefaces it had never seen. It finds the lines, works out how big the letters are, and reads: \nPageSmall\% of the characters of a typical page in small print (18 pixels a line) and \nPageA\% to \nPageC\% in larger print. All three of our predictions held. These pages were drawn cleanly by the computer; a crooked, shadowed photograph of a page is a further step we have not taken.\fi
+Last, we stopped handing it lines at all and gave it a whole page as one picture, at four different sizes of print, in \nPageFaces{} more typefaces it had never seen. It finds the lines, works out how big the letters are, and reads: \nPageSmall\% of the characters of a typical page in small print (18 pixels a line) and \nPageA\% to \nPageC\% in larger print. All three of our predictions held. These pages were drawn cleanly by the computer.\ifdefined\nCamMedium\else{} A crooked, shadowed photograph of a page is a further step we have not taken.\fi\fi
+\fi
+
+\ifdefined\nCamMedium
+\head{9b. A photograph of a page}
+A page lying on a desk under a lamp is not what a computer draws. One side is in shadow. The picture is grainy and a little out of focus. And nobody holds a camera perfectly straight. A person does not even notice. The model of the last section did: given such a picture it could not find a single line.
+
+Each of the four troubles has a simple cure, and none of the cures has to be learned from examples.
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Shadow.} A shadow makes everything under it darker by the same proportion, the paper and the print alike. So the model does not ask ``how dark is this spot?'' but ``how much darker is it than the paper around it?'' The answer is the same in sun and in shade.
+\item \textbf{Grain.} Grain is different at every dot of the picture; a stroke of a letter is the same right across its width. Averaging each dot with its neighbours therefore shrinks the grain and leaves the stroke alone. The model measures how grainy the picture is and averages just enough.
+\item \textbf{Tilt.} On a straight page, rows of print alternate with rows of white, like stripes. Turn the page a little and every row of the picture runs through both print and white, so the stripes fade. The model tries small turns and keeps the one that gives the sharpest stripes.
+\item \textbf{Blur.} Blur smears the edge of a stroke equally to both sides, so the place where the edge is half as dark as the stroke stays exactly where it was. The model turns what is dark enough into solid black, which gives crisp letters again. How dark is dark enough? It tries four levels and keeps the one at which the first few lines make the most sense.
+\end{itemize}
+A stray speck is handled by the reading itself: the model may leave a mark unread, but it has to pay for the ink it ignores. A speck costs next to nothing to ignore. A full stop has more ink and sits where a full stop is likely, so it is read. Every one of these statements is proved, like the rest of the mathematics in this paper, in a form that a proof-checking program accepts.
+
+\begin{center}
+\includegraphics[width=0.96\linewidth]{../nature/figures/camera.png}
+\end{center}
+{\small\textbf{A page as a camera gives it, in a typeface the model had never seen.} For each of two levels of damage: the top of the picture as it was given to the model; the same part after the model has measured the shadow, the grain and the tilt and made the strokes solid; and what it read in the first four lines. Blue matches the text; orange does not.}
+
+\medskip
+CAMPLAIN
 \fi
 
 \head{10. What did not work}

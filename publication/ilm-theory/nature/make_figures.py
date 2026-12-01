@@ -728,7 +728,44 @@ def main():
         for tag, size in (("Small", "18"), ("A", "28"), ("B", "36"), ("C", "48")):
             num(f"Page{tag}", 100 * A[size]["median"], "{:.1f}")
         num("PageSmallMean", 100 * A["18"]["mean"], "{:.1f}")
-        num("PageDecision", "yes" if e55["decisions"]["reads_a_page_image_at_any_size"] else "no")
+        num("WholePageDecision", "yes" if e55["decisions"]["reads_a_page_image_at_any_size"] else "no")
+    e56 = load("e56_camera_page/result.json")
+    if e56:
+        S = e56["summary"]
+        kinds = [f["kind"] for f in e56["faces"].values()]
+        num("CamFaces", len(kinds), "{:d}")
+        num("CamUprightFaces", kinds.count("upright"), "{:d}")
+        num("CamItalicFaces", kinds.count("italic"), "{:d}")
+        for tag, lv in (("Clean", "clean"), ("Mild", "mild"), ("Medium", "medium"), ("Heavy", "heavy")):
+            A = S[lv]["all"]
+            num(f"Cam{tag}", 100 * A["median"], "{:.1f}")
+            num(f"Cam{tag}Mean", 100 * A["mean"], "{:.1f}")
+            num(f"Cam{tag}Share", 100 * A["at_95_or_more"], "{:.0f}")
+            num(f"Cam{tag}Lowest", 100 * A["lowest"], "{:.0f}")
+            num(f"Cam{tag}First", 100 * S[lv]["first"]["median"], "{:.1f}")
+            num(f"Cam{tag}Floor", S[lv]["floor_mean"], "{:.2f}")
+            num(f"Cam{tag}Control", 100 * S[lv]["control"]["median"], "{:.1f}")
+            num(f"Cam{tag}ControlFound", 100 * S[lv]["control"]["lines_found"], "{:.0f}")
+            num(f"Cam{tag}Found", 100 * S[lv]["lines_found"], "{:.0f}")
+        num("CamHeavyBelow", 100 * S["heavy"]["all"]["below_90"], "{:.0f}")
+        num("CamHeavyUpright", 100 * S["heavy"]["upright"]["median"], "{:.1f}")
+        num("CamHeavyItalic", 100 * S["heavy"]["italic"]["median"], "{:.1f}")
+        num("CamTiltError", max(S[lv]["tilt_error_largest"] for lv in ("mild", "medium", "heavy")), "{:.2f}")
+        damaged = [f["pages"][lv]["control"]["lines_found"] == e56["lines"] for f in e56["faces"].values() for lv in ("mild", "medium", "heavy")]
+        num("CamControlDamaged", sum(damaged), "{:d}")
+        num("CamDamagedPages", len(damaged), "{:d}")
+        num("CamHeld", sum(bool(v) for v in e56["predictions"].values()), "{:d}")
+        num("CamPredictions", len(e56["predictions"]), "{:d}")
+        num("CamDecision", "yes" if e56["decisions"]["reads_a_page_as_this_camera_gives_it"] else "no")
+    cj = HERE / "figures/camera.json"
+    if cj.exists():
+        J = json.loads(cj.read_text())
+        num("CamShowFace", J["face"].replace("-", " "))
+        for tag, lv in (("Medium", "medium"), ("Heavy", "heavy")):
+            num(f"CamShow{tag}", 100 * J["levels"][lv]["after"], "{:.1f}")
+            num(f"CamShow{tag}Wrong", J["levels"][lv]["shown_wrong"], "{:d}")
+            num(f"CamShow{tag}Floor", J["levels"][lv]["floor"], "{:.1f}")
+        num("CamShowChars", J["levels"]["medium"]["shown_characters"], "{:d}")
     lj = HERE / "figures/lines.json"
     if lj.exists():
         J = json.loads(lj.read_text())
