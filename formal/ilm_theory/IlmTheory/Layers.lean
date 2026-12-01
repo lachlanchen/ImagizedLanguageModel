@@ -1,0 +1,221 @@
+/-
+Layers of signs, and meaning as a superposition.
+
+A text is a row of glyphs. A sign at one layer is a group of signs of the layer
+below: a word is a group of letters, a character a group of parts, a page a group of
+words. Each layer keeps its own memory, counted in its own units, and its own meaning
+images. These are the facts that make the layers one model.
+
+* A model of words is a model of letters: the letter probabilities it implies
+  multiply to the probability of the word, so both are measured in the same bits.
+* Two routes to a word (as a known word; letter by letter) can be joined. The joined
+  model is never more than `log (1 / a)` worse than the better route on any word, and
+  it is again a model of letters: each letter is predicted by the two routes in
+  proportion to how well each has predicted the word so far.
+* Meaning images superpose. Tilting a prediction by one image and then by another is
+  tilting once by their sum, in either order; the image of a page is the sum of the
+  images of its signs, in any order; and a constant added to an image changes nothing.
+* A layer whose signs say nothing about what follows has a flat image, and its tilt
+  changes nothing. The average fit of the sign that does follow is the mutual
+  information between a sign and what stood before it, which is never negative.
+-/
+import IlmTheory.Tilt
+import Mathlib.Data.List.Perm
+import Mathlib.Algebra.BigOperators.Group.List
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic
+
+open Finset Real
+
+namespace IlmTheory.Layers
+
+/-! ### A model of words is a model of letters -/
+
+/-- **The letters of a word multiply to the word.** Let `m k` be the probability, under
+a model of words, of all words that begin with the first `k` letters of this one (so
+`m 0` is everything and `m n` the word itself, its closing gap included). The letter
+probabilities the model implies, `m (k + 1) / m k`, multiply to `m n / m 0`. -/
+theorem letters_multiply_to_the_word (m : ℕ → ℝ) (n : ℕ) (hm : ∀ k, k ≤ n → m k ≠ 0) :
+    ∏ k in Finset.range n, m (k + 1) / m k = m n / m 0 := by
+  induction n with
+  | zero => simp [div_self (hm 0 le_rfl)]
+  | succ n ih =>
+    rw [Finset.prod_range_succ, ih (fun k hk => hm k (Nat.le_succ_of_le hk))]
+    have h := hm n (Nat.le_succ n)
+    have h0 := hm 0 (Nat.zero_le _)
+    field_simp
+    ring
+
+/-- **The same bits at either layer.** The letters' surprisals add up to the word's. -/
+theorem letter_bits_add_to_word_bits (m : ℕ → ℝ) (n : ℕ) (hm : ∀ k, k ≤ n → 0 < m k) :
+    ∑ k in Finset.range n, -Real.log (m (k + 1) / m k) = -Real.log (m n / m 0) := by
+  rw [← letters_multiply_to_the_word m n (fun k hk => (hm k hk).ne'), Finset.sum_neg_distrib,
+    Real.log_prod]
+  intro k hk
+  have hk' : k < n := Finset.mem_range.mp hk
+  exact (div_pos (hm (k + 1) hk') (hm k hk'.le)).ne'
+
+/-- The letter probabilities a word model implies after a beginning sum to one,
+when every word that begins with it goes on with some next letter (the closing gap
+counts as a letter). -/
+theorem implied_letters_sum_to_one {α : Type*} [Fintype α] (mass : List α → ℝ) (pre : List α)
+    (hpre : mass pre ≠ 0) (hsplit : mass pre = ∑ c, mass (pre ++ [c])) :
+    ∑ c, mass (pre ++ [c]) / mass pre = 1 := by
+  rw [← Finset.sum_div, ← hsplit, div_self hpre]
+
+/-! ### Two routes to a word -/
+
+/-- **Joined, never much worse than the letter route.** `pw`, `pl`: the probability
+of the word by the word route and by the letter route; `a`: the share given to the
+letter route. A word the word route does not know (`pw = 0`) costs `log (1 / a)` more
+than spelling it. -/
+theorem joined_within_letters {a pw pl : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) (hw : 0 ≤ pw) (hl : 0 < pl) :
+    -Real.log ((1 - a) * pw + a * pl) ≤ -Real.log pl + Real.log (1 / a) := by
+  have h1 : a * pl ≤ (1 - a) * pw + a * pl := by nlinarith
+  have h2 := Real.log_le_log (mul_pos ha0 hl) h1
+  rw [Real.log_mul ha0.ne' hl.ne'] at h2
+  rw [one_div, Real.log_inv]
+  linarith
+
+/-- **Joined, never much worse than the word route.** -/
+theorem joined_within_words {a pw pl : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) (hw : 0 < pw) (hl : 0 ≤ pl) :
+    -Real.log ((1 - a) * pw + a * pl) ≤ -Real.log pw + Real.log (1 / (1 - a)) := by
+  have h0 : 0 < 1 - a := by linarith
+  have h1 : (1 - a) * pw ≤ (1 - a) * pw + a * pl := by nlinarith
+  have h2 := Real.log_le_log (mul_pos h0 hw) h1
+  rw [Real.log_mul h0.ne' hw.ne'] at h2
+  rw [one_div, Real.log_inv]
+  linarith
+
+/-- **The joined model is a model of letters.** With `A`, `B` the probabilities the two
+routes gave to the word so far and `A'`, `B'` those with one more letter, the joined
+model's probability of that letter is the two routes' own predictions of it, weighted
+by how much of the joined probability so far each route holds. -/
+theorem joined_letter_by_letter {a A A' B B' : ℝ} (hA : 0 < A) (hB : 0 < B) (ha0 : 0 < a)
+    (ha1 : a < 1) :
+    ((1 - a) * A' + a * B') / ((1 - a) * A + a * B)
+      = (1 - a) * A / ((1 - a) * A + a * B) * (A' / A) + a * B / ((1 - a) * A + a * B) * (B' / B) := by
+  have h0 : 0 < 1 - a := by linarith
+  have hden : (1 - a) * A + a * B ≠ 0 := by positivity
+  field_simp [hden]
+  ring
+
+/-- The weights of the two routes are shares: they add up to one. -/
+theorem route_shares_add_to_one {a A B : ℝ} (hden : (1 - a) * A + a * B ≠ 0) :
+    (1 - a) * A / ((1 - a) * A + a * B) + a * B / ((1 - a) * A + a * B) = 1 := by
+  rw [← add_div, div_self hden]
+
+/-! ### Meaning images superpose -/
+
+variable {Y : Type*} [Fintype Y]
+
+/-- **Two images, one tilt.** Tilting a prediction by the fit to one meaning image and
+then by the fit to another is tilting once by the sum of the fits: evidence from two
+layers adds in the exponent. -/
+theorem tilts_superpose (q₀ r₁ r₂ : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) :
+    tilt (tilt q₀ r₁) r₂ = tilt q₀ (fun y => r₁ y + r₂ y) := by
+  have hZ : 0 < partition q₀ r₁ := partition_pos q₀ r₁ hq hq1
+  have hZ2 : 0 < partition q₀ (fun y => r₁ y + r₂ y) := partition_pos q₀ _ hq hq1
+  have hsum : partition (tilt q₀ r₁) r₂ = partition q₀ (fun y => r₁ y + r₂ y) / partition q₀ r₁ := by
+    show ∑ y, tilt q₀ r₁ y * Real.exp (r₂ y) = (∑ y, q₀ y * Real.exp (r₁ y + r₂ y)) / partition q₀ r₁
+    rw [Finset.sum_div]
+    refine Finset.sum_congr rfl (fun y _ => ?_)
+    show q₀ y * Real.exp (r₁ y) / partition q₀ r₁ * Real.exp (r₂ y) = _
+    rw [Real.exp_add]
+    ring
+  funext y
+  show tilt q₀ r₁ y * Real.exp (r₂ y) / partition (tilt q₀ r₁) r₂
+      = q₀ y * Real.exp (r₁ y + r₂ y) / partition q₀ (fun y => r₁ y + r₂ y)
+  rw [hsum]
+  show q₀ y * Real.exp (r₁ y) / partition q₀ r₁ * Real.exp (r₂ y)
+      / (partition q₀ (fun y => r₁ y + r₂ y) / partition q₀ r₁) = _
+  rw [Real.exp_add]
+  field_simp
+  ring
+
+/-- **The order of the layers does not matter.** -/
+theorem tilts_in_either_order (q₀ r₁ r₂ : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) :
+    tilt (tilt q₀ r₁) r₂ = tilt (tilt q₀ r₂) r₁ := by
+  have h : (fun y => r₁ y + r₂ y) = (fun y => r₂ y + r₁ y) := by
+    funext y
+    ring
+  rw [tilts_superpose q₀ r₁ r₂ hq hq1, tilts_superpose q₀ r₂ r₁ hq hq1, h]
+
+/-- **Only differences between candidates matter.** A constant added to an image
+leaves the tilted prediction as it was. -/
+theorem constant_changes_nothing (q₀ r : Y → ℝ) (c : ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) :
+    tilt q₀ (fun y => r y + c) = tilt q₀ r := by
+  have hZ : 0 < partition q₀ r := partition_pos q₀ r hq hq1
+  have hpart : partition q₀ (fun y => r y + c) = partition q₀ r * Real.exp c := by
+    show ∑ y, q₀ y * Real.exp (r y + c) = (∑ y, q₀ y * Real.exp (r y)) * Real.exp c
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl (fun y _ => ?_)
+    rw [Real.exp_add]
+    ring
+  funext y
+  show q₀ y * Real.exp (r y + c) / partition q₀ (fun y => r y + c) = q₀ y * Real.exp (r y) / partition q₀ r
+  rw [hpart, Real.exp_add]
+  field_simp
+  ring
+
+/-- **A flat image changes nothing.** -/
+theorem flat_image_changes_nothing (q₀ : Y → ℝ) (hq1 : ∑ y, q₀ y = 1) :
+    tilt q₀ (fun _ => 0) = q₀ := by
+  funext y
+  show q₀ y * Real.exp 0 / ∑ y, q₀ y * Real.exp 0 = q₀ y
+  simp [hq1]
+
+/-- **The fit of a candidate to a page is the sum of its fits to the page's signs.**
+`image u a`: the image of sign `u` at anchor `a`; `T a`: the candidate's image. -/
+theorem fit_of_superposition {U A : Type*} (page : Finset U) (anchors : Finset A)
+    (image : U → A → ℝ) (T : A → ℝ) :
+    ∑ a in anchors, (∑ u in page, image u a) * T a = ∑ u in page, ∑ a in anchors, image u a * T a := by
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun a _ => ?_)
+  rw [Finset.sum_mul]
+
+/-- **The image of a page does not depend on the order of its signs.** -/
+theorem page_image_any_order {U : Type*} (image : U → ℝ) {l₁ l₂ : List U} (h : l₁.Perm l₂) :
+    (l₁.map image).sum = (l₂.map image).sum :=
+  (h.map image).sum_eq
+
+/-- Reading one more sign adds its image to the page's. -/
+theorem page_image_grows_by_one {U : Type*} (image : U → ℝ) (l : List U) (u : U) :
+    ((u :: l).map image).sum = image u + (l.map image).sum := by
+  simp
+
+/-! ### Where the meaning is -/
+
+/-- **A sign that says nothing about what follows has a flat image.** If a candidate
+follows a sign exactly as often as it occurs at all (`n = nh * pc`), its entry in the
+sign's image, the log of the ratio, is zero. -/
+theorem independent_sign_has_flat_image {n nh pc : ℝ} (hnh : 0 < nh) (hpc : 0 < pc)
+    (h : n = nh * pc) : Real.log (n / (nh * pc)) = 0 := by
+  rw [h, div_self (mul_pos hnh hpc).ne', Real.log_one]
+
+variable {H C : Type*} [Fintype H] [Fintype C]
+
+/-- **The average fit of the sign that follows is the mutual information.** With
+`P h c` the share of places where sign `h` stands before and `c` follows, the mean
+over those places of the image's entry `log (P h c / (P h · P c))` is the divergence
+of `P` from the product of its margins: never negative. A layer has meaning to offer
+exactly as far as its signs and what follows them are not independent. -/
+theorem mean_fit_is_mutual_information (P : H → C → ℝ) (hP : ∀ h c, 0 ≤ P h c)
+    (hP1 : ∑ hc : H × C, P hc.1 hc.2 = 1) :
+    0 ≤ kl (fun hc : H × C => P hc.1 hc.2) (fun hc => (∑ c, P hc.1 c) * (∑ h, P h hc.2)) := by
+  refine gibbs _ _ (fun hc => hP hc.1 hc.2)
+    (fun hc => mul_nonneg (Finset.sum_nonneg fun c _ => hP hc.1 c) (Finset.sum_nonneg fun h _ => hP h hc.2))
+    (fun hc hpos => ?_) hP1 ?_
+  · have h1 : P hc.1 hc.2 ≤ ∑ c, P hc.1 c :=
+      Finset.single_le_sum (f := fun c => P hc.1 c) (fun c _ => hP hc.1 c) (Finset.mem_univ hc.2)
+    have h2 : P hc.1 hc.2 ≤ ∑ h, P h hc.2 :=
+      Finset.single_le_sum (f := fun h => P h hc.2) (fun h _ => hP h hc.2) (Finset.mem_univ hc.1)
+    exact mul_pos (lt_of_lt_of_le hpos h1) (lt_of_lt_of_le hpos h2)
+  · have hmarg : ∑ hc : H × C, (∑ c, P hc.1 c) * (∑ h, P h hc.2)
+        = (∑ h, ∑ c, P h c) * (∑ c, ∑ h, P h c) := by
+      rw [Fintype.sum_prod_type, Finset.sum_mul_sum]
+    have htot : ∑ h, ∑ c, P h c = 1 := by rw [← hP1, Fintype.sum_prod_type]
+    have htot' : ∑ c, ∑ h, P h c = 1 := by rw [Finset.sum_comm, htot]
+    rw [hmarg, htot, htot', mul_one]
+
+end IlmTheory.Layers

@@ -1903,6 +1903,134 @@
    "doc": "A gap below the cap is left as it is.",
    "statement": "theorem cap_keeps_the_rest {g c : ℝ} (hg : g ≤ c) : min g c = g",
    "audited": false
+  },
+  {
+   "id": "letters_multiply_to_the_word",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**The letters of a word multiply to the word.** Let `m k` be the probability, under a model of words, of all words that begin with the first `k` letters of this one (so `m 0` is everything and `m n` the word itself, its closing gap included). The letter probabilities the model implies, `m (k + 1) / m k`, multiply to `m n / m 0`.",
+   "statement": "theorem letters_multiply_to_the_word (m : ℕ → ℝ) (n : ℕ) (hm : ∀ k, k ≤ n → m k ≠ 0) : ∏ k in Finset.range n, m (k + 1) / m k = m n / m 0",
+   "audited": false
+  },
+  {
+   "id": "letter_bits_add_to_word_bits",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**The same bits at either layer.** The letters' surprisals add up to the word's.",
+   "statement": "theorem letter_bits_add_to_word_bits (m : ℕ → ℝ) (n : ℕ) (hm : ∀ k, k ≤ n → 0 < m k) : ∑ k in Finset.range n, -Real.log (m (k + 1) / m k) = -Real.log (m n / m 0)",
+   "audited": false
+  },
+  {
+   "id": "implied_letters_sum_to_one",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "The letter probabilities a word model implies after a beginning sum to one, when every word that begins with it goes on with some next letter (the closing gap counts as a letter).",
+   "statement": "theorem implied_letters_sum_to_one {α : Type*} [Fintype α] (mass : List α → ℝ) (pre : List α) (hpre : mass pre ≠ 0) (hsplit : mass pre = ∑ c, mass (pre ++ [c])) : ∑ c, mass (pre ++ [c]) / mass pre = 1",
+   "audited": false
+  },
+  {
+   "id": "joined_within_letters",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**Joined, never much worse than the letter route.** `pw`, `pl`: the probability of the word by the word route and by the letter route; `a`: the share given to the letter route. A word the word route does not know (`pw = 0`) costs `log (1 / a)` more than spelling it.",
+   "statement": "theorem joined_within_letters {a pw pl : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) (hw : 0 ≤ pw) (hl : 0 < pl) : -Real.log ((1 - a) * pw + a * pl) ≤ -Real.log pl + Real.log (1 / a)",
+   "audited": false
+  },
+  {
+   "id": "joined_within_words",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**Joined, never much worse than the word route.**",
+   "statement": "theorem joined_within_words {a pw pl : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) (hw : 0 < pw) (hl : 0 ≤ pl) : -Real.log ((1 - a) * pw + a * pl) ≤ -Real.log pw + Real.log (1 / (1 - a))",
+   "audited": false
+  },
+  {
+   "id": "joined_letter_by_letter",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**The joined model is a model of letters.** With `A`, `B` the probabilities the two routes gave to the word so far and `A'`, `B'` those with one more letter, the joined model's probability of that letter is the two routes' own predictions of it, weighted by how much of the joined probability so far each route holds.",
+   "statement": "theorem joined_letter_by_letter {a A A' B B' : ℝ} (hA : 0 < A) (hB : 0 < B) (ha0 : 0 < a) (ha1 : a < 1) : ((1 - a) * A' + a * B') / ((1 - a) * A + a * B) = (1 - a) * A / ((1 - a) * A + a * B) * (A' / A) + a * B / ((1 - a) * A + a * B) * (B' / B)",
+   "audited": false
+  },
+  {
+   "id": "route_shares_add_to_one",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "The weights of the two routes are shares: they add up to one.",
+   "statement": "theorem route_shares_add_to_one {a A B : ℝ} (hden : (1 - a) * A + a * B ≠ 0) : (1 - a) * A / ((1 - a) * A + a * B) + a * B / ((1 - a) * A + a * B) = 1",
+   "audited": false
+  },
+  {
+   "id": "tilts_superpose",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**Two images, one tilt.** Tilting a prediction by the fit to one meaning image and then by the fit to another is tilting once by the sum of the fits: evidence from two layers adds in the exponent.",
+   "statement": "theorem tilts_superpose (q₀ r₁ r₂ : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) : tilt (tilt q₀ r₁) r₂ = tilt q₀ (fun y => r₁ y + r₂ y)",
+   "audited": false
+  },
+  {
+   "id": "tilts_in_either_order",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**The order of the layers does not matter.**",
+   "statement": "theorem tilts_in_either_order (q₀ r₁ r₂ : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) : tilt (tilt q₀ r₁) r₂ = tilt (tilt q₀ r₂) r₁",
+   "audited": false
+  },
+  {
+   "id": "constant_changes_nothing",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**Only differences between candidates matter.** A constant added to an image leaves the tilted prediction as it was.",
+   "statement": "theorem constant_changes_nothing (q₀ r : Y → ℝ) (c : ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) : tilt q₀ (fun y => r y + c) = tilt q₀ r",
+   "audited": false
+  },
+  {
+   "id": "flat_image_changes_nothing",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**A flat image changes nothing.**",
+   "statement": "theorem flat_image_changes_nothing (q₀ : Y → ℝ) (hq1 : ∑ y, q₀ y = 1) : tilt q₀ (fun _ => 0) = q₀",
+   "audited": false
+  },
+  {
+   "id": "fit_of_superposition",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**The fit of a candidate to a page is the sum of its fits to the page's signs.** `image u a`: the image of sign `u` at anchor `a`; `T a`: the candidate's image.",
+   "statement": "theorem fit_of_superposition {U A : Type*} (page : Finset U) (anchors : Finset A) (image : U → A → ℝ) (T : A → ℝ) : ∑ a in anchors, (∑ u in page, image u a) * T a = ∑ u in page, ∑ a in anchors, image u a * T a",
+   "audited": false
+  },
+  {
+   "id": "page_image_any_order",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**The image of a page does not depend on the order of its signs.**",
+   "statement": "theorem page_image_any_order {U : Type*} (image : U → ℝ) {l₁ l₂ : List U} (h : l₁.Perm l₂) : (l₁.map image).sum = (l₂.map image).sum",
+   "audited": false
+  },
+  {
+   "id": "page_image_grows_by_one",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "Reading one more sign adds its image to the page's.",
+   "statement": "theorem page_image_grows_by_one {U : Type*} (image : U → ℝ) (l : List U) (u : U) : ((u :: l).map image).sum = image u + (l.map image).sum",
+   "audited": false
+  },
+  {
+   "id": "independent_sign_has_flat_image",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**A sign that says nothing about what follows has a flat image.** If a candidate follows a sign exactly as often as it occurs at all (`n = nh * pc`), its entry in the sign's image, the log of the ratio, is zero.",
+   "statement": "theorem independent_sign_has_flat_image {n nh pc : ℝ} (hnh : 0 < nh) (hpc : 0 < pc) (h : n = nh * pc) : Real.log (n / (nh * pc)) = 0",
+   "audited": false
+  },
+  {
+   "id": "mean_fit_is_mutual_information",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**The average fit of the sign that follows is the mutual information.** With `P h c` the share of places where sign `h` stands before and `c` follows, the mean over those places of the image's entry `log (P h c / (P h · P c))` is the divergence of `P` from the product of its margins: never negative. A layer has meaning to offer exactly as far as its signs and what follows them are not independent.",
+   "statement": "theorem mean_fit_is_mutual_information (P : H → C → ℝ) (hP : ∀ h c, 0 ≤ P h c) (hP1 : ∑ hc : H × C, P hc.1 hc.2 = 1) : 0 ≤ kl (fun hc : H × C => P hc.1 hc.2) (fun hc => (∑ c, P hc.1 c) * (∑ h, P h hc.2))",
+   "audited": false
   }
  ],
  "edges": [
@@ -2461,9 +2589,29 @@
   {
    "source": "sq_mean_le_mean_sq",
    "target": "tilt_blunts_rows"
+  },
+  {
+   "source": "letters_multiply_to_the_word",
+   "target": "letter_bits_add_to_word_bits"
+  },
+  {
+   "source": "partition_pos",
+   "target": "tilts_superpose"
+  },
+  {
+   "source": "tilts_superpose",
+   "target": "tilts_in_either_order"
+  },
+  {
+   "source": "partition_pos",
+   "target": "constant_changes_nothing"
+  },
+  {
+   "source": "gibbs",
+   "target": "mean_fit_is_mutual_information"
   }
  ],
- "audited": 199,
+ "audited": 215,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -2490,6 +2638,7 @@
   "Line",
   "Slant",
   "PageDecides",
-  "Camera"
+  "Camera",
+  "Layers"
  ]
 }
