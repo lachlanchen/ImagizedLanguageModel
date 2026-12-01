@@ -161,6 +161,18 @@ Registered as [E69](passage_superposed_protocol.md), running.
 
 **In English, letter by letter, superposing words adds nothing** ([evidence](evidence/minimind_baseline/english_words_superposed.json)): the last 16 or 32 long words of the passage superposed (`bag_words=`) read the English validation text at 1.5803 and 1.5845 bits per character against 1.5798 without. A word of the passage says something about the next word, but a learner that predicts letters is asked about it only at the first letter of a word, and there the word views already carry most of it. For English the superposition belongs at the layer of words (E57), not of letters.
 
+## 7h. Is the rest copying from similar passages? No (development)
+
+If MiniMind's long-range lead were recall of passages it has seen before, a memory of passages addressed by their content would close it. [`scripts/dev_similar_passages.py`](../scripts/dev_similar_passages.py) ([evidence](evidence/minimind_baseline/similar_passages.json)) reduces each of the 2,061,529 passages before the slice to the set of its content tokens, finds for each passage of the slice the earlier passage with the most content tokens in common (MinHash, 16 values in 8 bands), and sorts the slice's tokens by how alike that passage is:
+
+| Best earlier passage | Share of tokens | Learner, bits per token | MiniMind |
+|---|---:|---:|---:|
+| none with a Jaccard overlap of 0.3 | 79.4% | 4.69 | 3.45 |
+| overlap 0.3 to 0.6 | 15.8% | 3.75 | 3.09 |
+| overlap 0.6 or more | 4.9% | 2.13 | 2.05 |
+
+Where the text holds a passage very like the one being read, the learner is level with the network. Nine tenths of the gap is in passages that have no such twin: the network foresees new passages better from their first few hundred tokens, by what it has generalised, not by what it has stored. That is the open question of section 4, now located exactly. The next view to try follows from the owner's picture: superpose the vectors by company of the passage's signs into one meaning vector, cut it by a few random hyperplanes into a class, and count by that class, so that two passages with different words but a like meaning share their counts.
+
 ## 8. The next steps this note commits to
 
 1. Done (E64, section 7d): the fixed shares are replaced by units that learn, over many views.
