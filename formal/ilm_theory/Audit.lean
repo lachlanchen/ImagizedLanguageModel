@@ -220,3 +220,6 @@ open IlmTheory
 #print axioms Layers.page_image_grows_by_one
 #print axioms Layers.independent_sign_has_flat_image
 #print axioms Layers.mean_fit_is_mutual_information
+#print axioms Layers.counts_do_not_depend_on_names
+#print axioms Layers.estimate_does_not_depend_on_names
+#print axioms Layers.finer_signs_cost_no_less

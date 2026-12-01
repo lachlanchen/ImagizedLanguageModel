@@ -218,4 +218,40 @@ theorem mean_fit_is_mutual_information (P : H → C → ℝ) (hP : ∀ h c, 0 �
     have htot' : ∑ c, ∑ h, P h c = 1 := by rw [Finset.sum_comm, htot]
     rw [hmarg, htot, htot', mul_one]
 
+/-! ### Signs without names
+
+A learner that is given only pictures of text has to number its signs itself. These
+are the facts that make the numbering harmless. -/
+
+/-- **Counting does not depend on what the signs are called.** Renaming the signs by
+any one-to-one rule leaves every count as it was. -/
+theorem counts_do_not_depend_on_names {α β : Type*} [DecidableEq α] [DecidableEq β]
+    (φ : α → β) (hφ : Function.Injective φ) (data : List α) (x : α) :
+    (data.map φ).count (φ x) = data.count x :=
+  List.count_map_of_injective data φ hφ x
+
+/-- **Nor does what is learned from the counts.** An event is a context together with
+the sign that follows it. The share of a context's occurrences at which a given sign
+follows, a count of events over a count of contexts, is the same under any one-to-one
+renaming of events and of contexts. A learner whose own forms correspond one to one
+to the characters therefore learns exactly what a learner given the characters learns. -/
+theorem estimate_does_not_depend_on_names {α β γ δ : Type*} [DecidableEq α] [DecidableEq β]
+    [DecidableEq γ] [DecidableEq δ] (φ : α → β) (ψ : γ → δ) (hφ : Function.Injective φ)
+    (hψ : Function.Injective ψ) (events : List α) (contexts : List γ) (x : α) (c : γ) :
+    (((events.map φ).count (φ x) : ℕ) : ℝ) / (((contexts.map ψ).count (ψ c) : ℕ) : ℝ)
+      = ((events.count x : ℕ) : ℝ) / ((contexts.count c : ℕ) : ℝ) := by
+  rw [List.count_map_of_injective _ φ hφ, List.count_map_of_injective _ ψ hψ]
+
+/-- **Finer signs cost no less than the characters they are.** If several of the
+learner's forms are one character (`m` sends a form to its character), the character
+is at least as probable as any one of its forms: read back as characters, the
+learner's predictions cost no more bits than they cost on its own forms. -/
+theorem finer_signs_cost_no_less {F C : Type*} [Fintype F] [DecidableEq C] (P : F → ℝ) (m : F → C)
+    (hP : ∀ f, 0 ≤ P f) (f : F) (hf : 0 < P f) :
+    -Real.log (∑ g in Finset.univ.filter (fun g => m g = m f), P g) ≤ -Real.log (P f) := by
+  have h : P f ≤ ∑ g in Finset.univ.filter (fun g => m g = m f), P g :=
+    Finset.single_le_sum (f := P) (fun g _ => hP g) (by simp)
+  have := Real.log_le_log hf h
+  linarith
+
 end IlmTheory.Layers
