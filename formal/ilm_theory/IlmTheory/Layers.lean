@@ -328,4 +328,39 @@ theorem whole_text_within_best_route {ι : Type*} [Fintype ι] (w joint : ι →
   rw [one_div, Real.log_inv]
   linarith
 
+/-! ### What a mixer can gain, and what larger units can save -/
+
+/-- **An even join is within one bit of the better part at every token.** Whatever two
+routes say of a token, joining them half and half loses at most `log 2` against the
+better of the two. Choosing the right part at every token, which no mixer can do, is
+therefore never worth more than one bit per token over the even join. -/
+theorem even_join_within_one_bit {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hpos : 0 < max p q) :
+    -Real.log ((p + q) / 2) ≤ -Real.log (max p q) + Real.log 2 := by
+  have h1 : max p q / 2 ≤ (p + q) / 2 := by
+    rcases le_total p q with h | h
+    · rw [max_eq_right h]; linarith
+    · rw [max_eq_left h]; linarith
+  have h2 := Real.log_le_log (by positivity : 0 < max p q / 2) h1
+  rw [Real.log_div hpos.ne' (by norm_num : (2 : ℝ) ≠ 0)] at h2
+  linarith
+
+/-- **Larger units save only the body.** A reader spends `body` per position and
+`spell` per sign on spelling the unit out. With `k` signs per position its cost per
+sign is `body / k + spell`. Against one sign per position that is a saving, and the
+cost never falls below the spelling: however large the unit, the share `spell / (body
++ spell)` of the cost remains. -/
+theorem larger_units_save_only_the_body {body spell : ℝ} {k : ℕ} (hb : 0 ≤ body)
+    (hk : 1 ≤ k) : spell ≤ body / k + spell ∧ body / k + spell ≤ body + spell := by
+  have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  constructor
+  · have : 0 ≤ body / k := div_nonneg hb (by linarith)
+    linarith
+  · have : body / k ≤ body := div_le_self hb hk'
+    linarith
+
+/-- With nothing spent on spelling, `k` signs per position cost exactly a `k`-th. -/
+theorem units_divide_the_body {body : ℝ} {k : ℕ} (hk : 0 < k) : body / k * k = body := by
+  have : (k : ℝ) ≠ 0 := by exact_mod_cast hk.ne'
+  field_simp
+
 end IlmTheory.Layers

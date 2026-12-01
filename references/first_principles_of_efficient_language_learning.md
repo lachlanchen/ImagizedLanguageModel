@@ -73,6 +73,8 @@ On the rest of the test text ([result](network_plus_memory_result.md)): network 
 
 One logistic unit with a weight per context cell and two running averages of who has been right lately, every weight moved a small step after each token and nothing fitted beforehand, joins the same network and memory on fresh text at 4.593 bits per character against 4.666 for one fixed share ([result](online_mixer_result.md); all four predictions held). The better of the two at each token is 4.074. Step 1 of section 8 is done in its first form: local, online, one pass, and better than fixed shares.
 
+Two bounds proved since (`Layers.lean`). An even join is within one bit per token of the better part at every token (`even_join_within_one_bit`): the headroom measured in E60 and E62, about half a bit per token, is half of the most there can ever be, and no mixer can gain more than that bit. And larger units save only the body: with k signs per position the cost per sign is the body's over k plus the spelling, never below the spelling (`larger_units_save_only_the_body`); E63 measures how much quality the spelling part keeps at k = 4.
+
 ## 8. The next steps this note commits to
 
 1. Replace the fixed shares by an online mixer with context-dependent weights, over the views already built (counts of each order, cache, copy, word layer, page image), and add views (skips, classes). Measure against the present model on Chinese and English.

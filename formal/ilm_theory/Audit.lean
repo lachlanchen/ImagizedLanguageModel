@@ -232,3 +232,6 @@ open IlmTheory
 #print axioms Gist.longer_page_forgives_more
 #print axioms Layers.following_success_is_one_mixture
 #print axioms Layers.whole_text_within_best_route
+#print axioms Layers.even_join_within_one_bit
+#print axioms Layers.larger_units_save_only_the_body
+#print axioms Layers.units_divide_the_body
