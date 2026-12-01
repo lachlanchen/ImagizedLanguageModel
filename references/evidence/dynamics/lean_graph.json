@@ -2073,6 +2073,22 @@
    "audited": false
   },
   {
+   "id": "following_success_is_one_mixture",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**Following success is one mixture over the whole text.** The joined probability of the next sign, given the text so far, is the routes' own predictions of it, each weighted by its share of the joined probability so far: the share of a route rises and falls with how well it has predicted, with no rule added.",
+   "statement": "theorem following_success_is_one_mixture {ι : Type*} [Fintype ι] (w : ι → ℝ) (joint p : ℕ → ι → ℝ) (hstep : ∀ t i, joint (t + 1) i = joint t i * p t i) (t : ℕ) (hmix : ∑ i, w i * joint t i ≠ 0) : (∑ i, w i * joint (t + 1) i) / (∑ i, w i * joint t i) = ∑ i, (w i * joint t i / ∑ j, w j * joint t j) * p t i",
+   "audited": false
+  },
+  {
+   "id": "whole_text_within_best_route",
+   "module": "Layers",
+   "kind": "theorem",
+   "doc": "**Over any text, within the log of its share of the best route.** The mixture of the routes over the whole text loses, against any one route, at most the log of one over that route's starting share, however long the text.",
+   "statement": "theorem whole_text_within_best_route {ι : Type*} [Fintype ι] (w joint : ι → ℝ) (i : ι) (hw : ∀ j, 0 ≤ w j) (hj : ∀ j, 0 ≤ joint j) (hwi : 0 < w i) (hji : 0 < joint i) : -Real.log (∑ j, w j * joint j) ≤ -Real.log (joint i) + Real.log (1 / w i)",
+   "audited": false
+  },
+  {
    "id": "fit_is_a_readout_of_the_field",
    "module": "Gist",
    "kind": "theorem",
@@ -2699,7 +2715,7 @@
    "target": "longer_page_forgives_more"
   }
  ],
- "audited": 225,
+ "audited": 227,
  "sorry_free": true,
  "modules": [
   "Information",

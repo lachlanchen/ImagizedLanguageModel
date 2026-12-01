@@ -230,3 +230,5 @@ open IlmTheory
 #print axioms Gist.gist_survives_skipping
 #print axioms Gist.gist_survives_misreading
 #print axioms Gist.longer_page_forgives_more
+#print axioms Layers.following_success_is_one_mixture
+#print axioms Layers.whole_text_within_best_route

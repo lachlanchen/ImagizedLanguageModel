@@ -63,6 +63,8 @@ A second local rule, tried on the saved probabilities: the share follows each ro
 
 The tracking rule is not a general gain. Between the two layers of our own English model (word route and letter route, validation text) it does worse than one share, 1.783 against 1.761 bits per character (the better of the two at each word: 1.683). Which layer is right does not come in streaks; which of a general network and a memory of the present subject is right does.
 
+Proved for the join of routes over a whole text (`Layers.lean`): predicting each sign with the routes weighted by their share of the joined probability so far is one mixture of the routes over the whole text (`following_success_is_one_mixture`), and over any text that mixture is within the log of one over a route's starting share of that route (`whole_text_within_best_route`).
+
 ## 8. The next steps this note commits to
 
 1. Replace the fixed shares by an online mixer with context-dependent weights, over the views already built (counts of each order, cache, copy, word layer, page image), and add views (skips, classes). Measure against the present model on Chinese and English.

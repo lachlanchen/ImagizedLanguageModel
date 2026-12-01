@@ -294,4 +294,38 @@ theorem orthogonal_superposition_is_exact {U ι : Type*} [DecidableEq U] [Fintyp
   rw [zero_mul] at h
   exact sub_eq_zero.mp (abs_nonpos_iff.mp h)
 
+/-! ### A share that follows success
+
+Several routes predict the same text. `joint t i` is the probability route `i` gave to
+the first `t` signs, and `w i` its share at the start. -/
+
+/-- **Following success is one mixture over the whole text.** The joined probability
+of the next sign, given the text so far, is the routes' own predictions of it, each
+weighted by its share of the joined probability so far: the share of a route rises
+and falls with how well it has predicted, with no rule added. -/
+theorem following_success_is_one_mixture {ι : Type*} [Fintype ι] (w : ι → ℝ)
+    (joint p : ℕ → ι → ℝ) (hstep : ∀ t i, joint (t + 1) i = joint t i * p t i) (t : ℕ)
+    (hmix : ∑ i, w i * joint t i ≠ 0) :
+    (∑ i, w i * joint (t + 1) i) / (∑ i, w i * joint t i)
+      = ∑ i, (w i * joint t i / ∑ j, w j * joint t j) * p t i := by
+  rw [Finset.sum_div]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [hstep t i]
+  field_simp
+  ring
+
+/-- **Over any text, within the log of its share of the best route.** The mixture
+of the routes over the whole text loses, against any one route, at most the log of
+one over that route's starting share, however long the text. -/
+theorem whole_text_within_best_route {ι : Type*} [Fintype ι] (w joint : ι → ℝ) (i : ι)
+    (hw : ∀ j, 0 ≤ w j) (hj : ∀ j, 0 ≤ joint j) (hwi : 0 < w i) (hji : 0 < joint i) :
+    -Real.log (∑ j, w j * joint j) ≤ -Real.log (joint i) + Real.log (1 / w i) := by
+  have h1 : w i * joint i ≤ ∑ j, w j * joint j :=
+    Finset.single_le_sum (f := fun j => w j * joint j) (fun j _ => mul_nonneg (hw j) (hj j))
+      (Finset.mem_univ i)
+  have h2 := Real.log_le_log (mul_pos hwi hji) h1
+  rw [Real.log_mul hwi.ne' hji.ne'] at h2
+  rw [one_div, Real.log_inv]
+  linarith
+
 end IlmTheory.Layers
