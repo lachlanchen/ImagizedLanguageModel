@@ -182,6 +182,8 @@ Where the text holds a passage very like the one being read, the learner is leve
 
 Vectors by the passages a sign stands in are the better image of meaning, as they should be, and their classes add a little to the superposition; it is a small part of the gap. A class cut from one vector by a few hyperplanes is too coarse a notion of alike to carry what the network has.
 
+**The passage and the local context together (development).** Keeping each passage sign's counts apart for each kind of last sign (`bag_last_depth=6`: 64 kinds) halves the superposition's gain (−0.058 against −0.144 bits per token by 16 million tokens) and the gain fades as the text grows. The superposition works because it pools what a sign says over every local context; the interaction of the two is what a network computes and what counts split this way are too thin to hold.
+
 **A network beside the learner (theory, `IlmTheory.Beside`).** Trained on the loss of the join `a P_memory + (1 - a) P_network`, the network's gradient is its own gradient weighted by its responsibility for the token, `(1 - a) P_network / (a P_memory + (1 - a) P_network)`, which lies in [0, 1] and falls as the memory's probability rises: a token the memory already predicts asks little of the network. Registered at this machine's size as [E71](beside_the_mixer_on_cpu_protocol.md).
 
 ## 8. The next steps this note commits to
