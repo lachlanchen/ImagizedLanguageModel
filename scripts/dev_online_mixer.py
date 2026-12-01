@@ -42,7 +42,8 @@ def following(pn,pm,alpha=0.1,eta=0.25):
     for t in range(len(pn)):
         p[t]=w*pm[t]+(1-w)*pn[t]; a,b=w*pm[t]**eta,(1-w)*pn[t]**eta; w=a/(a+b); w=(1-alpha)*w+alpha*(1-w)
     return p
-if sys.argv[1]=='cache': cache(sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5]))
+if __name__!='__main__': pass
+elif sys.argv[1]=='cache': cache(sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5]))
 else:
     for name in sys.argv[2:]:
         z=np.load(OUT/f'tokens_{name}.npz'); pn,pm,cell,chars=z['pn'],z['pm'],z['cell'],float(z['chars']); b=lambda p: round(float(-np.log2(p).sum()/chars),4)
