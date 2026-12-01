@@ -100,6 +100,14 @@ Two mistakes of measurement were caught after the test ran, both in the learner'
 
 Running now, registered as [E65](view_mixer_at_scale_protocol.md): the same learner over the whole of MiniMind's pretraining text, 488 million characters, in one pass. That is the comparison at equal text.
 
+## 7e. Where a sentence stands (E67)
+
+Sorting the gap to MiniMind by token gave a sharper answer than "use of the passage". Most of it is on the comma, the full stop, closing brackets and quotation marks, and function words; on the first token of a sentence the learner and the network are level. What the network has is the state of the sentence. State of that kind can be tracked by something very simple and then counted on, and any function of the signs already read may be a view without the learner ceasing to be a model (`any_view_of_the_past_is_a_model`).
+
+The learner finds the trackers itself ([result](sentence_structure_result.md), `ilm/structure.py`). Every branch of its code by company is a candidate class; a class is worth tracking if knowing how long ago its last member stood, or what followed it, helps to foresee the kind of the next sign, measured by counting. Told nothing about any script it kept the full stop, the comma and the line end every time, and among MiniMind's tokens a class of discourse openers. Views over its marks lower the loss by 0.083 bits per character on Chinese Wikipedia, 0.060 with MiniMind's tokens and 0.026 with characters on MiniMind's text; marks given by hand, with the punctuation named, give 0.115, 0.084 and 0.059. Five of seven predictions held and the registered decision is not met: with characters on MiniMind's text the gain is under the registered 0.04 and under 60% of the hand-made gain. In English the marks add nothing.
+
+This bears on the open question of section 4. Part of what was called structure is state that a few counters hold, and which counters to keep can itself be found by counting. It is a small part: the learner with marks is still more than a bit per character behind MiniMind.
+
 ## 8. The next steps this note commits to
 
 1. Done (E64, section 7d): the fixed shares are replaced by units that learn, over many views.

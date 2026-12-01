@@ -977,6 +977,22 @@ def main():
 %s
 \end{tikzpicture}
 """ % (plots, ", ".join(n for n, _, _ in bars), where)).replace("\\", "\\"))
+    e67 = load("e67_sentence_structure/result.json")
+    if e67:
+        L, J = e67["learners"], e67["joined_with_minimind"]
+        for tag, k in (("Zh", "zh"), ("Mm", "mm"), ("Tok", "tok")):
+            a, d = L[k]["arms"], L[k]["minus_none"]
+            num(f"Str{tag}None", a["none"]["bits_per_character"])
+            num(f"Str{tag}Found", a["found"]["bits_per_character"])
+            num(f"Str{tag}Given", a["given"]["bits_per_character"])
+            num(f"Str{tag}Gain", -d["found"]["mean"])
+            num(f"Str{tag}GainGiven", -d["given"]["mean"])
+            num(f"Str{tag}Share", 100 * L[k]["share_of_the_given_gain"], "{:.0f}")
+        num("StrJoinNone", J["gain_over_the_network"]["none"])
+        num("StrJoinFound", J["gain_over_the_network"]["found"])
+        num("StrHeld", sum(bool(v) for v in e67["predictions"].values()), "{:d}")
+        num("StrPredictions", len(e67["predictions"]), "{:d}")
+        num("StrDecision", "Yes" if e67["decisions"]["the_state_of_a_sentence_can_be_found_and_counted_on"] else "Not by the registered rule")
     e65 = load("e65_view_mixer_at_scale/result.json")
     if e65:
         sl, nw, tl = e65["slice"], e65["network"], e65["token_learner"]

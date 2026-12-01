@@ -1,0 +1,779 @@
+{
+ "protocol": "references/sentence_structure_protocol.md",
+ "cells_log2": 22,
+ "learners": {
+  "zh": {
+   "name": "characters, Chinese Wikipedia",
+   "characters": 262145,
+   "signs_read": {
+    "training": 8388609,
+    "test": 262145
+   },
+   "arms": {
+    "none": {
+     "bits_per_character": 5.457697868347168,
+     "training_text_bits_per_sign": 5.45428991317749,
+     "views": 31,
+     "cells": 318767104,
+     "cpu_seconds": 283.9
+    },
+    "found": {
+     "bits_per_character": 5.37498140335083,
+     "training_text_bits_per_sign": 5.396003723144531,
+     "views": 55,
+     "cells": 570425344,
+     "cpu_seconds": 516.1
+    },
+    "given": {
+     "bits_per_character": 5.342353343963623,
+     "training_text_bits_per_sign": 5.366317272186279,
+     "views": 44,
+     "cells": 448790528,
+     "cpu_seconds": 419.2
+    }
+   },
+   "minus_none": {
+    "found": {
+     "mean": -0.08271703235148571,
+     "lo": -0.08646531819325602,
+     "hi": -0.07904084901394726
+    },
+    "given": {
+     "mean": -0.11534453948404194,
+     "lo": -0.11970269272036921,
+     "hi": -0.11116681242304503
+    }
+   },
+   "share_of_the_given_gain": 0.7171300238528389,
+   "found": {
+    "since": [
+     {
+      "depth": 3,
+      "share": 0.12407337140162332,
+      "saved": 0.06264072475190607,
+      "signs": 202,
+      "most_frequent": [
+       "，",
+       "。",
+       "、",
+       "和",
+       "為",
+       "不",
+       "了",
+       "之",
+       "出",
+       "他",
+       "“",
+       "自"
+      ]
+     },
+     {
+      "depth": 6,
+      "share": 0.013329385122134076,
+      "saved": 0.06113112560574363,
+      "signs": 3,
+      "most_frequent": [
+       "e",
+       "a",
+       "o"
+      ]
+     },
+     {
+      "depth": 6,
+      "share": 0.015704987561108164,
+      "saved": 0.06049705384266302,
+      "signs": 12,
+      "most_frequent": [
+       "n",
+       "r",
+       "s",
+       "l",
+       "m",
+       "f",
+       "w",
+       "x",
+       "绝",
+       "ï",
+       "ż",
+       "ǝ"
+      ]
+     },
+     {
+      "depth": 5,
+      "share": 0.03145551306539618,
+      "saved": 0.0574632211774726,
+      "signs": 87,
+      "most_frequent": [
+       "n",
+       "r",
+       "t",
+       "s",
+       "l",
+       "h",
+       "c",
+       "d",
+       "m",
+       "p",
+       "g",
+       "f"
+      ]
+     },
+     {
+      "depth": 6,
+      "share": 0.018445131964071756,
+      "saved": 0.053454667593614946,
+      "signs": 1,
+      "most_frequent": [
+       " "
+      ]
+     },
+     {
+      "depth": 3,
+      "share": 0.12562201909756432,
+      "saved": 0.0472810627609781,
+      "signs": 276,
+      "most_frequent": [
+       "的",
+       "中",
+       "人",
+       "国",
+       "國",
+       "成",
+       "上",
+       "其",
+       "》",
+       "学",
+       "學",
+       "而"
+      ]
+     }
+    ],
+    "after": [
+     {
+      "depth": 6,
+      "share": 0.02351593690920628,
+      "saved": 0.04398455919908306,
+      "signs": 1,
+      "most_frequent": [
+       "\n"
+      ]
+     },
+     {
+      "depth": 5,
+      "share": 0.03145551306539618,
+      "saved": 0.04320722406497923,
+      "signs": 87,
+      "most_frequent": [
+       "n",
+       "r",
+       "t",
+       "s",
+       "l",
+       "h",
+       "c",
+       "d",
+       "m",
+       "p",
+       "g",
+       "f"
+      ]
+     },
+     {
+      "depth": 5,
+      "share": 0.030949112063752164,
+      "saved": 0.04012095421654038,
+      "signs": 368,
+      "most_frequent": [
+       "e",
+       "i",
+       "a",
+       "o",
+       "u",
+       "y",
+       "战",
+       "過",
+       "|",
+       "E",
+       ";",
+       "活"
+      ]
+     },
+     {
+      "depth": 6,
+      "share": 0.018445131964071756,
+      "saved": 0.03840026103142824,
+      "signs": 1,
+      "most_frequent": [
+       " "
+      ]
+     },
+     {
+      "depth": 6,
+      "share": 0.0155808907054793,
+      "saved": 0.03669074310748188,
+      "signs": 2,
+      "most_frequent": [
+       "0",
+       "2"
+      ]
+     },
+     {
+      "depth": 5,
+      "share": 0.03140067679873981,
+      "saved": 0.03639325036376029,
+      "signs": 371,
+      "most_frequent": [
+       "行",
+       "部",
+       "斯",
+       "使",
+       "工",
+       "S",
+       "口",
+       "P",
+       "布",
+       "提",
+       "帝",
+       "展"
+      ]
+     }
+    ]
+   },
+   "a_since_class_holds_the_full_stop_or_comma": true,
+   "candidates": 443,
+   "finding_cpu_seconds": 215.7
+  },
+  "mm": {
+   "name": "characters, MiniMind's text",
+   "characters": 262145,
+   "signs_read": {
+    "training": 8388606,
+    "test": 262145
+   },
+   "arms": {
+    "none": {
+     "bits_per_character": 3.8788084088407286,
+     "training_text_bits_per_sign": 4.367144584655762,
+     "views": 31,
+     "cells": 318767104,
+     "cpu_seconds": 249.8
+    },
+    "found": {
+     "bits_per_character": 3.8525234757505187,
+     "training_text_bits_per_sign": 4.33928918838501,
+     "views": 55,
+     "cells": 570425344,
+     "cpu_seconds": 440.5
+    },
+    "given": {
+     "bits_per_character": 3.8197895585141906,
+     "training_text_bits_per_sign": 4.297144889831543,
+     "views": 44,
+     "cells": 448790528,
+     "cpu_seconds": 377.2
+    }
+   },
+   "minus_none": {
+    "found": {
+     "mean": -0.02628533634623299,
+     "lo": -0.028034575899727857,
+     "hi": -0.024587143029835182
+    },
+    "given": {
+     "mean": -0.059019137812819464,
+     "lo": -0.06190349968246535,
+     "hi": -0.056309236994987945
+    }
+   },
+   "share_of_the_given_gain": 0.4453697109164409,
+   "found": {
+    "since": [
+     {
+      "depth": 5,
+      "share": 0.030813224509531143,
+      "saved": 0.08183544843682444,
+      "signs": 27,
+      "most_frequent": [
+       "n",
+       "t",
+       "r",
+       "s",
+       "m",
+       "c",
+       "p",
+       "y",
+       "g",
+       "f",
+       "b",
+       "v"
+      ]
+     },
+     {
+      "depth": 6,
+      "share": 0.0148919856290783,
+      "saved": 0.07731322481254477,
+      "signs": 4,
+      "most_frequent": [
+       "a",
+       "o",
+       "i",
+       "ú"
+      ]
+     },
+     {
+      "depth": 5,
+      "share": 0.03138602528238899,
+      "saved": 0.07451706080119935,
+      "signs": 69,
+      "most_frequent": [
+       "e",
+       "a",
+       "o",
+       "i",
+       "l",
+       "u",
+       "A",
+       "短",
+       "黑",
+       "女",
+       "E",
+       "朋"
+      ]
+     },
+     {
+      "depth": 6,
+      "share": 0.022885447236406144,
+      "saved": 0.07380888164379229,
+      "signs": 1,
+      "most_frequent": [
+       " "
+      ]
+     },
+     {
+      "depth": 5,
+      "share": 0.03133524211293271,
+      "saved": 0.07198559623632184,
+      "signs": 78,
+      "most_frequent": [
+       " ",
+       "-",
+       ")",
+       "(",
+       "|",
+       "/",
+       "'",
+       "读",
+       "孩",
+       "[",
+       "慢",
+       "班"
+      ]
+     },
+     {
+      "depth": 3,
+      "share": 0.12640848789417455,
+      "saved": 0.06906593721877163,
+      "signs": 113,
+      "most_frequent": [
+       "，",
+       "。",
+       "是",
+       "：",
+       "了",
+       "下",
+       "于",
+       "地",
+       "方",
+       "将",
+       "对",
+       "自"
+      ]
+     }
+    ],
+    "after": [
+     {
+      "depth": 5,
+      "share": 0.030439145669733443,
+      "saved": 0.04719382036161024,
+      "signs": 374,
+      "most_frequent": [
+       "h",
+       "作",
+       "d",
+       "品",
+       "意",
+       "者",
+       "《",
+       "结",
+       "括",
+       "别",
+       "利",
+       "论"
+      ]
+     },
+     {
+      "depth": 5,
+      "share": 0.030834205349494298,
+      "saved": 0.04670196895111056,
+      "signs": 403,
+      "most_frequent": [
+       "他",
+       "进",
+       "力",
+       "合",
+       "电",
+       "工",
+       "公",
+       "回",
+       "欢",
+       "花",
+       "节",
+       "件"
+      ]
+     },
+     {
+      "depth": 5,
+      "share": 0.03138602528238899,
+      "saved": 0.042179644165023955,
+      "signs": 69,
+      "most_frequent": [
+       "e",
+       "a",
+       "o",
+       "i",
+       "l",
+       "u",
+       "A",
+       "短",
+       "黑",
+       "女",
+       "E",
+       "朋"
+      ]
+     },
+     {
+      "depth": 5,
+      "share": 0.030813224509531143,
+      "saved": 0.04079879148389587,
+      "signs": 27,
+      "most_frequent": [
+       "n",
+       "t",
+       "r",
+       "s",
+       "m",
+       "c",
+       "p",
+       "y",
+       "g",
+       "f",
+       "b",
+       "v"
+      ]
+     },
+     {
+      "depth": 5,
+      "share": 0.03133524211293271,
+      "saved": 0.039419580092902695,
+      "signs": 78,
+      "most_frequent": [
+       " ",
+       "-",
+       ")",
+       "(",
+       "|",
+       "/",
+       "'",
+       "读",
+       "孩",
+       "[",
+       "慢",
+       "班"
+      ]
+     },
+     {
+      "depth": 4,
+      "share": 0.06255556644333993,
+      "saved": 0.03720150941583045,
+      "signs": 417,
+      "most_frequent": [
+       " ",
+       "成",
+       "物",
+       "最",
+       "-",
+       "提",
+       "么",
+       "明",
+       ")",
+       "(",
+       "|",
+       "推"
+      ]
+     }
+    ]
+   },
+   "a_since_class_holds_the_full_stop_or_comma": true,
+   "candidates": 436,
+   "finding_cpu_seconds": 218.0
+  },
+  "tok": {
+   "name": "MiniMind's tokens, MiniMind's text",
+   "characters": 262145,
+   "signs_read": {
+    "training": 6477372,
+    "test": 184243
+   },
+   "arms": {
+    "none": {
+     "bits_per_character": 3.961000919342041,
+     "training_text_bits_per_sign": 5.795626163482666,
+     "views": 31,
+     "cells": 318767104,
+     "cpu_seconds": 226.6
+    },
+    "found": {
+     "bits_per_character": 3.9013686180114746,
+     "training_text_bits_per_sign": 5.719921112060547,
+     "views": 55,
+     "cells": 570425344,
+     "cpu_seconds": 421.9
+    },
+    "given": {
+     "bits_per_character": 3.8772456645965576,
+     "training_text_bits_per_sign": 5.680749416351318,
+     "views": 44,
+     "cells": 448790528,
+     "cpu_seconds": 314.0
+    }
+   },
+   "minus_none": {
+    "found": {
+     "mean": -0.059632129310120276,
+     "lo": -0.06177323615178215,
+     "hi": -0.057360472223310824
+    },
+    "given": {
+     "mean": -0.08375526091767152,
+     "lo": -0.08690016131768155,
+     "hi": -0.08071773132614546
+    }
+   },
+   "share_of_the_given_gain": 0.7119807001584839,
+   "found": {
+    "since": [
+     {
+      "depth": 5,
+      "share": 0.03170267200957425,
+      "saved": 0.02677922728615112,
+      "signs": 1,
+      "most_frequent": [
+       "。"
+      ]
+     },
+     {
+      "depth": 5,
+      "share": 0.046211951390162556,
+      "saved": 0.018371357198306182,
+      "signs": 1,
+      "most_frequent": [
+       "，"
+      ]
+     },
+     {
+      "depth": 3,
+      "share": 0.12525558204778112,
+      "saved": 0.018106049391216406,
+      "signs": 243,
+      "most_frequent": [
+       "，",
+       "。",
+       "：",
+       "一",
+       "为",
+       "小",
+       "以",
+       "（",
+       "那",
+       "那么",
+       "但",
+       "因为"
+      ]
+     },
+     {
+      "depth": 7,
+      "share": 0.010471067587286944,
+      "saved": 0.01139438778023516,
+      "signs": 1,
+      "most_frequent": [
+       "\n"
+      ]
+     },
+     {
+      "depth": 8,
+      "share": 0.006152032027803869,
+      "saved": 0.010982892646328235,
+      "signs": 1,
+      "most_frequent": [
+       "."
+      ]
+     },
+     {
+      "depth": 6,
+      "share": 0.015430486314511504,
+      "saved": 0.009266837239460646,
+      "signs": 31,
+      "most_frequent": [
+       "\n",
+       "如果",
+       "技术",
+       "其中",
+       "比如",
+       " 3",
+       "首先",
+       " 5",
+       " 4",
+       "�",
+       "�",
+       "鲜"
+      ]
+     }
+    ],
+    "after": [
+     {
+      "depth": 5,
+      "share": 0.03170267200957425,
+      "saved": 0.011283338567074974,
+      "signs": 1,
+      "most_frequent": [
+       "。"
+      ]
+     },
+     {
+      "depth": 3,
+      "share": 0.12525558204778112,
+      "saved": 0.007195122128429432,
+      "signs": 243,
+      "most_frequent": [
+       "，",
+       "。",
+       "：",
+       "一",
+       "为",
+       "小",
+       "以",
+       "（",
+       "那",
+       "那么",
+       "但",
+       "因为"
+      ]
+     },
+     {
+      "depth": 2,
+      "share": 0.24999505972483904,
+      "saved": 0.006375404412888308,
+      "signs": 1044,
+      "most_frequent": [
+       "，",
+       "。",
+       "和",
+       "是",
+       "：",
+       "？",
+       "一",
+       "为",
+       "一个",
+       "地",
+       "需要",
+       "小"
+      ]
+     },
+     {
+      "depth": 8,
+      "share": 0.006152032027803869,
+      "saved": 0.004626280277139738,
+      "signs": 1,
+      "most_frequent": [
+       "."
+      ]
+     },
+     {
+      "depth": 8,
+      "share": 0.004294025416480635,
+      "saved": 0.0034634005085298902,
+      "signs": 12,
+      "most_frequent": [
+       "好的",
+       "同时",
+       "此外",
+       "对于",
+       "最后",
+       "另外",
+       "然而",
+       "其次",
+       "总之",
+       "总的来说",
+       "综上所述",
+       "综上"
+      ]
+     },
+     {
+      "depth": 7,
+      "share": 0.0077424918624405085,
+      "saved": 0.0033565502339305553,
+      "signs": 32,
+      "most_frequent": [
+       ".",
+       "段",
+       "工作",
+       "位于",
+       "方向",
+       "尺",
+       "做出",
+       "#",
+       "居",
+       "腐",
+       " #",
+       "设施"
+      ]
+     }
+    ]
+   },
+   "a_since_class_holds_the_full_stop_or_comma": true,
+   "candidates": 457,
+   "finding_cpu_seconds": 229.2
+  }
+ },
+ "joined_with_minimind": {
+  "network_bits_per_character": 2.3345697527164457,
+  "share_of_the_learner": 0.2,
+  "joined": {
+   "none": 2.2851491941163165,
+   "found": 2.280817589397938,
+   "given": 2.2786720850475763
+  },
+  "found_minus_none": {
+   "mean": -0.004331604718378043,
+   "lo": -0.004728540515257206,
+   "hi": -0.003913880799808451
+  },
+  "gain_over_the_network": {
+   "none": 0.04942055860012934,
+   "found": 0.053752163318507816,
+   "given": 0.05589766766886933
+  }
+ },
+ "predictions": {
+  "chinese_wikipedia_characters": true,
+  "minimind_characters": false,
+  "minimind_tokens": true,
+  "finding_is_nearly_as_good_as_being_told": false,
+  "what_is_found_is_punctuation": true,
+  "closer_to_the_baseline": true,
+  "cost": true
+ },
+ "decisions": {
+  "the_state_of_a_sentence_can_be_found_and_counted_on": false
+ }
+}

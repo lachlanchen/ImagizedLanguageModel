@@ -85,6 +85,7 @@ In answer: [`first_principles_of_efficient_language_learning.md`](first_principl
 * **The visual part, measured inside it:** a code for the characters built only from the pictures of their glyphs reads Chinese Wikipedia 0.027 bits per character better than a code by frequency, 78% of what a code by the company characters keep gives.
 * **Where MiniMind is ahead:** its lead grows with every character of a passage. That is what a network is still needed for.
 * **Two mistakes of mine, caught and corrected in the result:** unknown characters had not been charged for; and my first way of joining the learner to MiniMind was not a valid model and overstated the gain (0.161 where the valid join gives 0.057).
+* **Structure found from the text itself (E67), the point the owner called the best part:** told nothing about punctuation, the learner finds which signs structure a sentence (the full stop, the comma, the line end, words that open a new point) and reads better for keeping track of them. It finds most of what hand-made punctuation rules give in two of three tests.
 * Running: E65, the same learner over all 488 million characters of MiniMind's pretraining text.
 
 ## Next, in order (revised 1 December 2026, end of day)

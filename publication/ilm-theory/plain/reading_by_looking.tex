@@ -385,6 +385,12 @@ The committee still knows a little that MiniMind does not. When the two guess to
 \fi
 \fi
 
+\ifdefined\nStrTokGain
+\textbf{Where a sentence stands.} When we looked at exactly which pieces MiniMind guessed better, the answer surprised us. It was mostly commas, full stops, closing brackets and little words. At the first word of a sentence the two were level. MiniMind knows where it is inside a sentence: how long the clause has been going, whether a bracket is still open. Our committee had no member who kept track of that.
+
+So we added such members, and we let the committee choose them. It was not told what a comma or a full stop is. It looked at its own grouping of signs and asked, for each group, whether keeping track of ``how long since one of these'' helps to guess what comes next. On Chinese text it picked the full stop, the comma and the end of the line by itself, and also a group of words that open a new point (first, moreover, finally, however). With those members the committee improved by \nStrZhGain{} bits per character on Wikipedia and \nStrTokGain{} on MiniMind's text. When we told it the punctuation ourselves it improved by \nStrZhGainGiven{} and \nStrTokGainGiven, so it found most of it alone. In one of three tests it found less than half, and that test missed its pass mark. In English these members did not help.
+\fi
+
 \textbf{What comes next.} The natural step is to train a network beside the committee, so that the network has to learn only what the committee cannot count. It should then be smaller and quicker to train. That test is written down and ready to run. It needs a graphics card, which the machine used for this work did not have.
 \fi
 \fi
