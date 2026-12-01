@@ -969,6 +969,43 @@ def main():
 %s
 \end{tikzpicture}
 """ % (plots, ", ".join(n for n, _, _ in bars), where)).replace("\\", "\\"))
+    e65 = load("e65_view_mixer_at_scale/result.json")
+    if e65:
+        sl, nw, tl = e65["slice"], e65["network"], e65["token_learner"]
+        num("ScaleChars", e65["stream"]["characters"] / 1e6, "{:.0f}")
+        num("ScaleBefore", sl["read_after_characters"] / 1e6, "{:.0f}")
+        num("ScaleSlice", sl["bits_per_character"])
+        num("ScaleSliceSmall", sl["in_e64_after_two_percent"])
+        num("ScaleAbove", sl["bits_per_character"] - nw["network_bits_per_character"], "{:.2f}")
+        num("ScaleToken", tl["bits_per_character_on_the_slice"])
+        num("ScaleTokenSmall", tl["in_e64_after_two_percent"])
+        num("ScaleJoined", nw["joined_bits_per_character"])
+        num("ScaleJoinGain", -nw["joined_minus_network"]["mean"])
+        num("ScaleJoinGainLo", -nw["joined_minus_network"]["hi"])
+        num("ScaleJoinGainHi", -nw["joined_minus_network"]["lo"])
+        num("ScaleShare", nw["share_of_the_learner"], "{:g}")
+        num("ScaleLearnerBetter", 100 * nw["share_of_tokens_where_the_learner_is_better"], "{:.0f}")
+        num("ScaleHours", e65["cost"]["cpu_seconds"] / 3600, "{:.1f}")
+        num("ScaleTokenHours", tl["cpu_seconds"] / 3600, "{:.1f}")
+        num("ScalePeak", e65["cost"]["peak_gb"], "{:.1f}")
+        num("ScaleHeld", sum(bool(v) for v in e65["predictions"].values()), "{:d}")
+        num("ScalePredictions", len(e65["predictions"]), "{:d}")
+        cv = sorted((int(k), v) for k, v in e65["curve_on_the_slice"].items())
+        num("ScaleFirst", cv[0][1])
+        num("ScaleLast", cv[-1][1])
+        num("ScaleLastStep", cv[-2][1] - cv[-1][1])
+        num("ScaleDecision", "Yes" if e65["decisions"]["one_pass_local_learning_keeps_improving_at_the_baselines_scale"] else "Not by the registered rule")
+        pts = [(round(float(np.log2(n)), 3), round(v, 3)) for n, v in cv] + [(round(float(np.log2(sl["read_after_characters"])), 3), round(sl["bits_per_character"], 3))]
+        (FIG / "fig_scale.tex").write_text(r"""\begin{tikzpicture}
+\begin{axis}[width=0.62\linewidth, height=46mm, xlabel={characters of the baseline's text read before the slice}, ylabel={bits per character on the slice}, ymin=2, ymax=4.4,
+  xtick={20,22,24,26,28}, xticklabels={1M,4M,16M,64M,256M}, legend style={at={(0.97,0.97)}, anchor=north east, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left,
+  tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
+\addplot[mark=*, mark size=1.3pt, thick, color=%s] coordinates {%s};
+\addplot[thick, dashed, color=%s, domain=20:28.7] {%s};
+\legend{view mixer, one pass, MiniMind (trained on all of it)}
+\end{axis}
+\end{tikzpicture}
+""".replace("\\\\", "\\") % (BLUE, coords(pts), RED, round(nw["network_bits_per_character"], 3)))
     pg = HERE / "figures/passage.json"
     if pg.exists() and e64:
         G = json.loads(pg.read_text())
