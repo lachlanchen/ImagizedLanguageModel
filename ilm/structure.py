@@ -177,3 +177,74 @@ def hand_marks(ids, strings, end=END, pause=PAUSE):
     views = [((0,), 0, ()), ((0,), 0, (1,)), ((1,), 0, ()), ((1,), 0, (1,)), ((0, 1), 0, ()), ((2,), 0, ()), ((2,), 0, (1,)), ((2, 1), 0, ()),
              ((3,), 0, (1,)), ((4,), 0, (1,)), ((5,), 0, (1,)), ((3, 4), 0, ()), ((5, 1), 0, ())]
     return out, views
+
+
+def find_pairs(sample, counts, top=500, close=0.85, tolerance=0.2):
+    """Pairs of signs of which the second closes the first, by counting alone: the two are about equally frequent, and among
+    their occurrences they alternate (after an opener the next of the two is the closer, before a closer the last of the two
+    was the opener) at least `close` of the time. Returns [(opener, closer, score), ...]."""
+    counts = np.asarray(counts)
+    frequent = np.argsort(-counts, kind="stable")[:top]
+    where = {int(s): np.flatnonzero(sample == s) for s in frequent}
+    out = []
+    for i, a in enumerate(frequent):
+        for b in frequent[i + 1 :]:
+            a, b = int(a), int(b)
+            pa, pb = where[a], where[b]
+            if len(pa) < 20 or len(pb) < 20 or abs(len(pa) - len(pb)) > tolerance * max(len(pa), len(pb)):
+                continue
+            both = np.concatenate([pa, pb])
+            order = np.argsort(both, kind="stable")
+            is_b = (np.arange(len(both)) >= len(pa))[order]
+            for first, second, flag in ((a, b, is_b), (b, a, ~is_b)):  # is `second` the closer of `first`?
+                opens, closes = ~flag[:-1], flag[1:]
+                after_open = float((opens & closes).sum() / max(opens.sum(), 1))  # after an opener, the next of the two is the closer
+                before_close = float((opens & closes).sum() / max(closes.sum(), 1))  # before a closer, the last of the two was the opener
+                starts_open = not flag[0]
+                if after_open >= close and before_close >= close and starts_open:
+                    out.append((first, second, min(after_open, before_close)))
+    return sorted(out, key=lambda t: -t[2])
+
+
+def find_toggles(sample, counts, line_end, top=500, even=0.85, least=30):
+    """Signs that open and close with the same sign, by counting alone: in the lines that hold the sign at all, it stands an even
+    number of times at least `even` of the time (and at least twice in most of them). Returns [(sign, share of even lines), ...]."""
+    counts = np.asarray(counts)
+    line = np.cumsum(sample == line_end)
+    out = []
+    for s in np.argsort(-counts, kind="stable")[:top]:
+        s = int(s)
+        if s == line_end:
+            continue
+        per = np.bincount(line[sample == s])
+        per = per[per > 0]
+        if len(per) >= least and float((per % 2 == 0).mean()) >= even:
+            out.append((s, float((per % 2 == 0).mean())))
+    return sorted(out, key=lambda t: -t[1])
+
+
+def open_marks(ids, pairs, toggles, line_end, n):
+    """What is open at every position, from the pairs and toggles found: the innermost opener not yet closed, and a toggle met
+    an odd number of times in this line. One mark (0: nothing open) and the views over it: alone, with the last sign."""
+    opener, closer, toggle = np.zeros(n, np.int64), np.zeros(n, np.int64), np.zeros(n, np.int64)
+    for k, (a, b, _) in enumerate(pairs):
+        if opener[a] == 0 and closer[b] == 0:
+            opener[a], closer[b] = k + 1, k + 1
+    for k, (s, _) in enumerate(toggles):
+        if opener[s] == 0 and closer[s] == 0:
+            toggle[s] = k + 1
+    out = np.zeros(len(ids), np.int64)
+    stack, odd = [], set()
+    for t in range(len(ids)):
+        out[t] = (stack[-1] if stack else 0) + 1000 * (max(odd) if odd else 0)
+        s = ids[t]
+        if s == line_end:
+            stack, odd = [], set()
+        elif opener[s]:
+            stack = (stack + [int(opener[s])])[-8:]
+        elif closer[s]:
+            if stack and stack[-1] == closer[s]:
+                stack.pop()
+        elif toggle[s]:
+            odd.symmetric_difference_update({int(toggle[s])})
+    return out
