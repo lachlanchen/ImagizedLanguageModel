@@ -855,6 +855,116 @@ def main():
         for tag, v in zip(("Italic", "Black", "Cursive"), D["faces"].values()):
             num(f"Show{tag}First", 100 * v["first"], "{:.0f}")
             num(f"Show{tag}", 100 * v["after"], "{:.1f}")
+    e13 = load("e13_cuneiform/summary.json")
+    if e13:
+        g, k = e13["G_minus_T"], e13["knn_family"]
+        num("CunGlyphUnseen", -g["0"]["mean"], "{:.1f}")
+        num("CunGlyphRare", -g["1-9"]["mean"], "{:.1f}")
+        num("CunGlyphMid", g["100-999"]["mean"], "{:.1f}")
+        num("CunFamily", 100 * k["G"], "{:.1f}")
+        num("CunFamilyBase", 100 * k["base_rate"], "{:.1f}")
+        num("CunFamilyTable", 100 * k["T_on_seen"], "{:.1f}")
+    # ---------------- against a trained network (MiniMind), and the view mixer
+    mini = load("minimind_baseline/first_scores.json")
+    if mini:
+        own = [m for m in mini["minimind"] if m["text"] == "test_own.txt"][0]
+        num("MiniOwn", own["bits_per_character"])
+        num("MiniParams", own["parameters"] / 1e6, "{:.0f}")
+        num("MiniOursOwn", mini["ours_trained_on_minimind_text"]["own"]["bits_per_character"])
+    e60, e62 = load("e60_network_plus_memory/result.json"), load("e62_online_mixer/result.json")
+    if e60:
+        b, d = e60["bits_per_character"], e60["differences"]
+        num("PairNetwork", b["network"])
+        num("PairMemory", b["memory"])
+        num("PairJoined", b["one_share"])
+        num("PairGain", -d["one_share_minus_network"]["mean"])
+        num("PairGainLo", -d["one_share_minus_network"]["hi"])
+        num("PairGainHi", -d["one_share_minus_network"]["lo"])
+        num("PairBetter", b["better_of_the_two"])
+        num("PairMemoryCPU", e60["memory_cpu_seconds"], "{:.0f}")
+        num("PairHeld", sum(bool(v) for v in e60["predictions"].values()), "{:d}")
+    if e62:
+        b, d = e62["bits_per_character"], e62["differences"]
+        num("UnitNetwork", b["network"])
+        num("UnitMemory", b["memory"])
+        num("UnitShare", b["one_share"])
+        num("UnitUnit", b["unit"])
+        num("UnitGain", -d["unit_minus_one_share"]["mean"])
+        num("UnitBetter", b["better_of_the_two"])
+    e64 = load("e64_view_mixer/result.json")
+    miss, miss0 = load("minimind_baseline/what_counting_misses.json"), load("minimind_baseline/what_counting_misses_without_passage_views.json")
+    if e64:
+        T = e64["texts"]
+        for tag, k in (("En", "en"), ("Zh", "zh"), ("Mm", "mm")):
+            a, d = T[k]["arms"], T[k]["arm_minus_main"]
+            num(f"Mix{tag}", a["main"]["bits_per_character"])
+            num(f"Mix{tag}Frozen", a["frozen"]["bits_per_character"])
+            num(f"Mix{tag}Ref", T[k]["reference"])
+            num(f"Mix{tag}Counts", e64["count_system"][k])
+            num(f"Mix{tag}BelowCounts", e64["count_system"][k] - a["main"]["bits_per_character"], "{:.2f}")
+            num(f"Mix{tag}Cpu", a["main"]["cpu_seconds"], "{:.0f}")
+            num(f"Mix{tag}Views", a["main"]["views"], "{:d}")
+            num(f"Mix{tag}Likeness", d["frequency"]["mean"])
+            num(f"Mix{tag}Passage", d["no_passage"]["mean"])
+            num(f"Mix{tag}Learning", d["frozen"]["mean"], "{:.2f}")
+            num(f"Mix{tag}Chars", T[k]["characters"]["test"], "{:,d}")
+            if "no_content" in d:
+                num(f"Mix{tag}Content", d["no_content"]["mean"])
+        dz = T["zh"]["arm_minus_main"]
+        num("MixShape", -dz["shape_minus_frequency"]["mean"])
+        num("MixShapeLo", -dz["shape_minus_frequency"]["hi"])
+        num("MixShapeHi", -dz["shape_minus_frequency"]["lo"])
+        num("MixShapeBits", T["zh"]["arms"]["shape"]["bits_per_character"])
+        num("MixFreqBits", T["zh"]["arms"]["frequency"]["bits_per_character"])
+        num("MixBothBits", T["zh"]["arms"]["both"]["bits_per_character"])
+        net = T["mm"]["network"]
+        num("MixNet", net["network_bits_per_character"])
+        num("MixJoined", net["joined_bits_per_character"])
+        num("MixJoinGain", -net["joined_minus_network"]["mean"])
+        num("MixJoinGainLo", -net["joined_minus_network"]["hi"])
+        num("MixJoinGainHi", -net["joined_minus_network"]["lo"])
+        num("MixBetterOfTwo", net["better_of_the_two_at_each_token"])
+        num("MixLearnerBetter", 100 * net["share_of_tokens_where_the_learner_is_better"], "{:.0f}")
+        num("MixAbove", T["mm"]["arms"]["main"]["bits_per_character"] - net["network_bits_per_character"], "{:.2f}")
+        num("MixDecision", "Yes" if e64["decisions"]["the_view_mixer_replaces_the_count_system"] else "No by the registered rule")
+        num("MixHeld", sum(bool(v) for v in e64["predictions"].values()), "{:d}")
+        num("MixPredictions", len(e64["predictions"]), "{:d}")
+        bars = [("count system", [e64["count_system"][k] for k in ("en", "zh", "mm")], GREY), ("reference compressor", [T[k]["reference"] for k in ("en", "zh", "mm")], ORANGE),
+                ("view mixer, frozen", [T[k]["arms"]["frozen"]["bits_per_character"] for k in ("en", "zh", "mm")], PURPLE), ("view mixer", [T[k]["arms"]["main"]["bits_per_character"] for k in ("en", "zh", "mm")], BLUE)]
+        plots = "\n".join("\\addplot[fill=%s!70, draw=%s] coordinates {%s};" % (c, c, coords(zip(("English", "Wikipedia", "MiniMind"), v))) for _, v, c in bars)
+        where = ""
+        if miss:
+            rows = miss["tables"][0]["rows"]
+            xs = ["0--15", "16--63", "64--255", "256+"]
+            where = (r"""\begin{axis}[at={(0.56\linewidth,0)}, width=0.47\linewidth, height=42mm, symbolic x coords={%s}, xtick=data, ymin=2, ymax=4.6, xlabel={characters into the passage}, ylabel={bits per character},
+  legend style={at={(0.03,0.03)}, anchor=south west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
+\addplot[mark=*, mark size=1.3pt, thick, color=%s] coordinates {%s};
+\addplot[mark=square*, mark size=1.3pt, thick, color=%s] coordinates {%s};
+\legend{view mixer, MiniMind}
+\node[font=\sffamily\scriptsize\bfseries, anchor=north west] at (rel axis cs:-0.22,1.12) {b};
+\end{axis}""" % (",".join(xs), BLUE, coords(zip(xs, [round(r["mixer_bits_per_character"], 3) for r in rows])), RED, coords(zip(xs, [round(r["network_bits_per_character"], 3) for r in rows])))).replace("\\", "\\")
+            num("MissStartMixer", rows[0]["mixer_bits_per_character"], "{:.2f}")
+            num("MissStartNet", rows[0]["network_bits_per_character"], "{:.2f}")
+            num("MissLateMixer", rows[2]["mixer_bits_per_character"], "{:.2f}")
+            num("MissLateNet", rows[2]["network_bits_per_character"], "{:.2f}")
+            num("MissMixer", miss["mixer_bits_per_character"])
+            num("MissNet", miss["network_bits_per_character"])
+            num("MissJoined", miss["joined_with_one_share_of_the_mixer"]["0.2"])
+            sure = miss["tables"][4]["rows"][0]
+            num("MissSureShare", 100 * sure["share_of_characters"], "{:.0f}")
+            num("MissSureMixer", sure["mixer_bits_per_character"], "{:.2f}")
+            num("MissSureNet", sure["network_bits_per_character"], "{:.2f}")
+            num("MissChars", miss["characters"], "{:,d}")
+        (FIG / "fig_mixer.tex").write_text((r"""\begin{tikzpicture}
+\begin{axis}[width=0.52\linewidth, height=42mm, ybar, bar width=4.2pt, symbolic x coords={English,Wikipedia,MiniMind}, xtick=data, enlarge x limits=0.25, ymin=0, ymax=6.4, ylabel={bits per character},
+  legend style={at={(0.02,0.98)}, anchor=north west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
+%s
+\legend{%s}
+\node[font=\sffamily\scriptsize\bfseries, anchor=north west] at (rel axis cs:-0.2,1.12) {a};
+\end{axis}
+%s
+\end{tikzpicture}
+""" % (plots, ", ".join(n for n, _, _ in bars), where)).replace("\\", "\\"))
     with open(HERE / "numbers.tex", "w") as f:
         f.write("% generated by make_figures.py from the frozen result files; do not edit\n")
         for k, v in sorted(N.items()):
