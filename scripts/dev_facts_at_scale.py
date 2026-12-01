@@ -5,6 +5,7 @@ with tables a quarter the size, and its loss is taken on the last half of what i
     longer    the last 1 to 8 tokens
     chain     the same memory laid out otherwise: four times the cells for the views of the last 2 to 5 tokens, a quarter for every view that joins
               a mark (a content token met earlier, the passage, the stretch) with the last tokens
+    opening   views of how the passage began (its first and second sign), alone and with the last signs
     bag       the last 32 (bag16: 16) different content tokens of the passage superposed (`bag=`); with wide, whatever passage they stood in
     admit     compact, and a sign that would take the place of a cell that has counted more than once lowers its count instead
     facts     memories of what followed the last 6, 8 and 12 tokens (one cell a context: the token and how often)
@@ -52,7 +53,7 @@ def main():
     S = e64.CHINESE
     v = dict(S["views"])
     extra = {}
-    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars") for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening") for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:
@@ -67,6 +68,18 @@ def main():
         extra["bag_passage"] = False
     if "admit" in parts:  # compact cells, and a newcomer ages a resident cell instead of taking its place
         extra["compact"] = 2
+    aux = None
+    if "opening" in parts:  # marks of how the passage began: its first and its second sign (the genre of a record is set at its start)
+        line = info["line_end_token"]
+        starts = np.flatnonzero(ids == line) + 1
+        begin = np.zeros(len(ids), np.int64)
+        begin[starts[starts < len(ids)]] = starts[starts < len(ids)]
+        begin = np.maximum.accumulate(begin)  # where the current passage began
+        pos = np.arange(len(ids))
+        aux = np.zeros((len(ids), 2), np.int64)
+        aux[:, 0] = np.where(pos > begin, ids[np.minimum(begin, len(ids) - 1)] + 1, 0)  # known once the first sign has been read
+        aux[:, 1] = np.where(pos > begin + 1, ids[np.minimum(begin + 1, len(ids) - 1)] + 1, 0)
+        v["aux"] = [((0,), 0, ()), ((0,), 0, (1,)), ((0, 1), 0, ()), ((0, 1), 0, (1,)), ((0,), 0, (1, 2))]
     table = mixer.views(**v)
     if "chain" in parts:  # the same memory laid out otherwise
         order = (table["offs"] > 0).sum(1)
@@ -78,7 +91,7 @@ def main():
     got = np.zeros(len(ids), np.float32)
     step = 1 << 22
     for a in range(0, len(ids), step):
-        got[a : a + step] = m.read(ids, a, a + step)
+        got[a : a + step] = m.read(ids, a, a + step, aux=aux)
         print(json.dumps(dict(arm=arm, tokens=a + step, last=round(float(got[a : a + step].mean()), 4), cpu_seconds=round(time.process_time() - t0))), flush=True)
     np.save(WORK / f"{arm}_{lg}_{bits}.npy", got)
     half = len(ids) // 2

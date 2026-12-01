@@ -125,7 +125,7 @@ def neighbour_vectors(ids, n, dim=64, seed=0):
     return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
 
 
-def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, recent_with_last=0, recent_words=0, recent_words_with_word=0, page=(), stretch=(), since=0, after=0, aux=(), width=12):
+def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, recent_with_last=0, recent_words=0, recent_words_with_word=0, page=(), stretch=(), since=0, after=0, aux=(), opening=(), width=12):
     """The table of views. orders: the last k signs (a chain, each refining the one before).
     skips: tuples of distances back, e.g. (2,), (2, 3), (1, 3). classes: tuples of (distance, depth):
     the sign that far back, known only to `depth` questions of its code. words: 1 the word so far,
@@ -138,7 +138,9 @@ def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, rece
     text (a fixed number of signs). since, after: so many classes of signs that the model keeps track of (given to
     `Mixer` as `trackers`, from `ilm.structure.find_trackers`): for a `since` class the signs since its last member
     (alone, with the last sign) and which member it was (with the count); for an `after` class the sign that
-    followed its last member (with the last sign). aux: (columns of the caller's own marks, words, signs back)."""
+    followed its last member (with the last sign). aux: (columns of the caller's own marks, words, signs back).
+    opening: views of how the passage began, each (which of its first two signs, signs back), e.g. ((0,), (1,)): the first
+    sign of the passage together with the last sign."""
     rows = [(tuple((d, 0) for d in range(1, k + 1)), 0, 1, ()) for k in orders]
     rows += [(tuple((d, 0) for d in s), 0, 0, ()) for s in skips]
     rows += [(tuple(c), 0, 0, ()) for c in classes]
@@ -149,6 +151,7 @@ def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, rece
     rows += [((), 1, 0, (-(100 + k + 1),)) for k in range(recent_words_with_word)]
     rows += [(tuple((d, 0) for d in back), w, 0, (-200,)) for w, back in page]
     rows += [(tuple((d, 0) for d in back), w, 0, (-201,)) for w, back in stretch]
+    rows += [(tuple((d, 0) for d in back), 0, 0, tuple(-202 - c for c in cols)) for cols, back in opening]
     for k in range(since):  # marks of class k: -(300 + 3k) its count, -(301 + 3k) which member, -(302 + 3k) what followed
         rows += [((), 0, 0, (-(300 + 3 * k),)), (((1, 0),), 0, 0, (-(300 + 3 * k),)), ((), 0, 0, (-(300 + 3 * k), -(301 + 3 * k)))]
     rows += [(((1, 0),), 0, 0, (-(302 + 3 * (since + k)),)) for k in range(after)]
@@ -251,6 +254,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
     L, fold, match_min, refine, gap, word_min = par[0], par[1], par[2], par[3], par[4], par[5]
     lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
     page_sign, page_len, page, stretch_len = par[8], par[9], si[3], par[10]
+    pstart = si[4]  # where the passage being read began
     R = runs.shape[0]  # memories of what followed the last k signs: one cell a context
     rbits = par[11]
     B, bbits, bscope = par[12], par[13], par[14]  # the content signs of the passage, superposed: so many of them, the cells of their table, and 1 if only those of this passage count
@@ -289,8 +293,10 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
         if page_sign >= 0:  # which passage this is: a new one after every passage-ending sign, or every `page_len` signs
             if t > 0 and ids[t - 1] == page_sign:
                 page += 1
+                pstart = t
         else:
             page = t // page_len
+            pstart = page * page_len
         u = t - gap  # the content signs met on the page, most recent first
         if u >= 0 and cur.shape[0] > 0 and content[ids[u]] > 0:
             m = ids[u] + 1
@@ -331,6 +337,10 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     val = np.uint64(page)
                 elif a == -201:
                     val = np.uint64(t // stretch_len)
+                elif a == -202:  # the first sign of the passage, once it has been read
+                    val = np.uint64(ids[pstart] + 1) if t > pstart else np.uint64(0)
+                elif a == -203:  # its second sign
+                    val = np.uint64(ids[pstart + 1] + 1) if t > pstart + 1 else np.uint64(0)
                 else:  # a mark of a class of signs the model keeps track of
                     k, kind = (-a - 300) // 3, (-a - 300) % 3
                     at = last_member[k]
@@ -889,7 +899,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
             pw1 = wh
             wh = np.uint64(0)
             wl = 0
-    si[0], si[1], si[2], si[3] = mptr, mlen, wl, page
+    si[0], si[1], si[2], si[3], si[4] = mptr, mlen, wl, page, pstart
     su[0], su[1], su[2] = wh, pw1, pw2
     return bits
 
@@ -976,7 +986,7 @@ class Mixer:
         ramp = 1.0 / (1.0 + np.exp(-(np.arange(RB) - 16) * 0.5))
         self.Ra, self.Rb = np.tile(ramp, (nodes, 1)), np.tile(ramp, (1 << 18, 1))
         self.mtab = np.full(1 << 22, -1, np.int64)
-        self.si, self.su = np.array([-1, 0, 0, 0], np.int64), np.zeros(4, np.uint64)
+        self.si, self.su = np.array([-1, 0, 0, 0, 0], np.int64), np.zeros(4, np.uint64)
         recent = [-c for c in auxc.ravel() if -100 < c < 0]
         words = [-c - 100 for c in auxc.ravel() if -200 < c <= -100]
         self.cur, self.curw = np.zeros(max(max(recent, default=0), int(bag)), np.int64), np.zeros(max(max(words, default=0), int(bag_words)), np.uint64)
@@ -1025,6 +1035,8 @@ class Mixer:
         for k in cls.STATE:
             if (folder / f"{k}.npy").exists():
                 setattr(m, k, np.load(folder / f"{k}.npy", mmap_mode="r+" if mmap else None))
+        if len(m.si) < 5:  # saved before the model knew where its passage began
+            m.si = np.concatenate([m.si, np.zeros(5 - len(m.si), np.int64)])
         if len(m.bfam) > 1:  # a model whose signs speak for their families
             m.par[15] = 1
         if not hasattr(m, "curp"):  # absent from states saved before the passage's signs could be superposed
