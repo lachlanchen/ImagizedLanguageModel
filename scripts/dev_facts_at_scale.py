@@ -9,7 +9,8 @@ with tables a quarter the size, and its loss is taken on the last half of what i
     admit     compact, and a sign that would take the place of a cell that has counted more than once lowers its count instead
     facts     memories of what followed the last 6, 8 and 12 tokens (one cell a context: the token and how often)
     compact   an unbranched tail of a context's questions kept in one cell (`compact=True`): the same counts in fewer cells
-An arm is one of these or several joined by "+", e.g. compact+longer.
+An arm is one of these or several joined by "+", e.g. compact+longer; with "+chars" the learner reads MiniMind's characters
+(data/e65/ids.raw, the stream of E65's first learner) in place of its tokens.
     python3 scripts/dev_facts_at_scale.py <arm> [log2 of the tokens read, default 25] [bits, default 22]
 Only the first 2^26 tokens of the stream are ever read here; the later stretches are kept for a registered test.
 """
@@ -36,15 +37,22 @@ def main():
     assert lg <= 26
     tag = sys.argv[4] if len(sys.argv) > 4 else ""
     WORK.mkdir(parents=True, exist_ok=True)
-    info = json.loads((E / "tokens.json").read_text())
-    ids = np.array(np.memmap(E / "tokens.raw", dtype=np.int64, mode="r")[: 1 << lg])  # a copy: the library wants an array it may write to
-    first = np.load(M / "train_tokens.npy").astype(np.int64)
+    parts = arm.replace("both", "longer+facts").split("+")
+    if "chars" in parts:  # MiniMind's characters: the stream, the code from its first 8,388,606 characters, and the line end, as in E65
+        stream = json.loads((E / "stream.json").read_text())
+        ids = np.array(np.memmap(E / "ids.raw", dtype=np.int64, mode="r")[: 1 << lg])
+        first = ids[:8388606]
+        vocab = ["<new>"] + sorted(set((M / "train.txt").read_text(encoding="utf-8")))
+        info = dict(signs=stream["signs"], line_end_token=vocab.index("\n"))
+    else:
+        info = json.loads((E / "tokens.json").read_text())
+        ids = np.array(np.memmap(E / "tokens.raw", dtype=np.int64, mode="r")[: 1 << lg])  # a copy: the library wants an array it may write to
+        first = np.load(M / "train_tokens.npy").astype(np.int64)
     counts = np.bincount(first, minlength=info["signs"])
     S = e64.CHINESE
     v = dict(S["views"])
     extra = {}
-    parts = arm.replace("both", "longer+facts").split("+")
-    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide") for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars") for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:

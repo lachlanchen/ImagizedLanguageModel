@@ -88,8 +88,17 @@ In answer: [`first_principles_of_efficient_language_learning.md`](first_principl
 * **Structure found from the text itself (E67), the point the owner called the best part:** told nothing about punctuation, the learner finds which signs structure a sentence (the full stop, the comma, the line end, words that open a new point) and reads better for keeping track of them. It finds most of what hand-made punctuation rules give in two of three tests.
 * Running: E65, the same learner over all 488 million characters of MiniMind's pretraining text.
 
+## Evening of 1 December 2026: what the gap to MiniMind is made of
+
+* **E11b finished** ([result](zh_long_transformer_result.md)): a two-million-parameter transformer given ten scheduled passes over Chinese Wikipedia (121,392 CPU-seconds) still does not reach the count memory built in 14. By the protocol: more than 950 times less computation; in CPU-seconds more than 8,765.
+* **E65's token learner has read all 298.7 million tokens** of MiniMind's text before the slice, in 3.2 CPU-hours. It reads the slice at 3.10 bits per character; MiniMind at 2.33. Taken apart ([first principles, 7f](first_principles_of_efficient_language_learning.md)):
+  * **Locally the counting learner is as good as the network.** MiniMind given only the last eight tokens is a bit per token worse than the learner, and level with it given sixteen. Its whole lead is made by what stands sixteen to a few hundred tokens back.
+  * **Part of it is memory used badly.** Exact counts of all the text, laid over the learner, gain 0.18 bits per character, almost all from contexts of two to four tokens: the learner's tables overflow at this scale. Keeping a context that has met one follower in one cell (compact cells; proved to keep the same counts in `IlmTheory.Compact`) and giving the short contexts more of the same memory gain 0.2 to 0.25 bits per token in development. Registered as [E68](memory_used_better_protocol.md), running.
+  * **The rest is the meaning of the passage.** Half of what long context gives MiniMind is on tokens new to the passage. This is the owner's picture made into a counted view: every content sign of the passage says, by its own counts, what tends to follow in passages where it stands, and what they say is superposed in the exponent (`bag=` in the library; `IlmTheory.Passage` proves that for independent signs this is exact, in any order and for any number of signs). In development it lowers the loss by a steady 0.14 bits per token, and with the memory used better by 0.39.
+* Tried and not helping: contexts kept by the classes of their signs (+0.018), memories of the single follower of long contexts (+0.018 at full scale), longer contexts (+0.003).
+
 ## Next, in order (revised 1 December 2026, end of day)
 
 1. **On a GPU (the owner's 4090, or a session that has one):** a network of MiniMind's shape trained beside the cheap learner against the same network trained alone, same text, bits per character against seconds (E61; to be given the view mixer as its memory once E65 has finished). This is the test that bears most directly on the goal.
-2. **On this machine:** E65 (running): the view mixer at the baseline's scale. Then: views that use the passage better, since that is where the gap is.
+2. **On this machine:** E65 (running) and E68 (registered, running): the learner at the baseline's scale, with its memory used better. Then the passage superposed (development done, to be registered as E69), since the network's lead is made beyond the last sixteen tokens.
 3. **Support, parked:** writing in historical forms of Chinese; structure from the texts of dead languages; the one-pass gist reader; Khitan and Tangut if text can be had under a licence that allows it.
