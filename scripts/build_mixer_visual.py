@@ -1,6 +1,7 @@
 """Assemble publication/ilm-theory/visual/mixer.json and the interactive page mixer.html (mixer_template.html with the data inside), from frozen evidence only:
 E64 (the view mixer on three texts; the token-by-token comparison with MiniMind on a slice of MiniMind's text),
-E67 (marks of sentence structure) and, when it exists, E65 (the mixer over the whole of MiniMind's text).
+E67 (marks of sentence structure), E65 (the mixer over the whole of MiniMind's text) when it exists, and the development probe of
+how far back MiniMind's lead reaches.
 The passages shown are the first six of the slice with at least 200 characters; up to 360 characters of each.
 """
 
@@ -86,6 +87,9 @@ def main():
         data["scale"] = dict(curve=[dict(characters=int(k), bits=round(v, 3)) for k, v in sorted(e65["curve_on_the_slice"].items(), key=lambda kv: int(kv[0]))],
                              final=dict(characters=e65["slice"]["read_after_characters"], bits=round(e65["slice"]["bits_per_character"], 3)), network=round(e65["network"]["network_bits_per_character"], 3),
                              joined=round(e65["network"]["joined_bits_per_character"], 3), cpu_hours=round(e65["cost"]["cpu_seconds"] / 3600, 1))
+    reach = read("minimind_baseline/network_by_context_length.json")
+    if reach:  # development: MiniMind given only the last k tokens
+        data["reach"] = dict(points=[dict(k=int(k), bits=round(v, 3)) for k, v in sorted(reach["by_context_length"].items(), key=lambda kv: int(kv[0]))], learner=round(reach["full_context"]["learner"], 3))
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
     page = (OUT.parent / "mixer_template.html").read_text(encoding="utf-8").replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     (OUT.parent / "mixer.html").write_text(page, encoding="utf-8")  # the page with its data inside, so that it opens from a folder

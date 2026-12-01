@@ -129,6 +129,12 @@ footer { color: var(--muted); font-size: 0.9rem; display: grid; gap: 8px; }
   <div class="plate"><div id="scale"></div><details><summary>Table</summary><div id="scale-t"></div></details></div>
 </section>
 
+<section id="reach-s" hidden>
+  <h2>How far back MiniMind looks</h2>
+  <p>MiniMind given only the last <i>k</i> tokens before each of 12,000 tokens of the slice, against the token mixer that has read all the text before the slice and uses the whole passage. Close up, counting is as good as the network; its lead is made further back.</p>
+  <div class="plate"><div id="reach"></div><details><summary>Table</summary><div id="reach-t"></div></details></div>
+</section>
+
 <footer>
   <p id="foot"></p>
   <p>Every number is read from a frozen result file of the repository (<code>references/evidence/e64_view_mixer</code>, <code>e67_sentence_structure</code>, <code>e65_view_mixer_at_scale</code>). Two faults in how the first test was measured were found after it ran and are corrected here; both had favoured the mixer.</p>
@@ -258,6 +264,23 @@ if (D.scale) {
   svg.appendChild(txt("characters read before the slice", { x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle" }));
   $("scale").appendChild(svg);
   table("scale-t", ["Characters read", "Bits per character on the slice"], pts.map((p) => [p.characters.toLocaleString(), f(p.bits, 3)]));
+}
+if (D.reach) {
+  $("reach-s").hidden = false;
+  const pts = D.reach.points, W = 760, H = 300, L = 46, R = 150, T = 16, B = 44;
+  const x = (k) => L + (W - L - R) * Math.log2(k) / 7, y = (v) => T + (H - T - B) * (1 - (v - 2) / 10);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+  for (let v = 2; v <= 12; v += 2) { svg.appendChild(el("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v) })); svg.appendChild(txt(f(v, 0), { x: L - 8, y: y(v) + 4, "text-anchor": "end" })); }
+  pts.forEach((p) => svg.appendChild(txt(String(p.k), { x: x(p.k), y: H - B + 20, "text-anchor": "middle" })));
+  svg.appendChild(el("line", { x1: L, x2: W - R, y1: y(D.reach.learner), y2: y(D.reach.learner), stroke: "var(--mixer)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
+  svg.appendChild(txt("view mixer " + f(D.reach.learner, 2), { x: W - R + 8, y: y(D.reach.learner) + 4, class: "lab" }));
+  svg.appendChild(el("polyline", { points: pts.map((p) => `${x(p.k)},${y(p.bits)}`).join(" "), fill: "none", stroke: "var(--network)", "stroke-width": 2 }));
+  pts.forEach((p) => { const c = el("circle", { cx: x(p.k), cy: y(p.bits), r: 5, fill: "var(--network)", stroke: "var(--surface)", "stroke-width": 2 }); const h = el("circle", { cx: x(p.k), cy: y(p.bits), r: 16, fill: "transparent" });
+    h.addEventListener("mousemove", (e) => show(e, `MiniMind given the last ${p.k} token${p.k > 1 ? "s" : ""}<br>${f(p.bits, 2)} bits per token`)); h.addEventListener("mouseleave", hide); svg.appendChild(c); svg.appendChild(h); });
+  svg.appendChild(txt("MiniMind " + f(pts[pts.length - 1].bits, 2), { x: W - R + 8, y: y(pts[pts.length - 1].bits) + 4, class: "lab" }));
+  svg.appendChild(txt("tokens of context given to MiniMind", { x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle" }));
+  $("reach").appendChild(svg);
+  table("reach-t", ["Tokens of context", "MiniMind, bits per token"], pts.map((p) => [String(p.k), f(p.bits, 2)]).concat([["the mixer, with everything", f(D.reach.learner, 2)]]));
 }
 $("foot").textContent = `The slice is ${S.characters.toLocaleString()} characters (${S.tokens.toLocaleString()} of MiniMind's tokens). The mixer was the surer of the two on ${Math.round(100 * S.learner_better)}% of tokens. ${D.predictions.held} of ${D.predictions.of} predictions registered for the first test held` + (D.structure ? `, and ${D.structure.held} of ${D.structure.of} for the test of sentence marks.` : ".");
 </script>
