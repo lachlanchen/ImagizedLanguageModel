@@ -559,7 +559,7 @@ def level(ink, tilt):
     return ink if abs(tilt) < 0.05 else np.asarray(Image.fromarray(ink).rotate(tilt, resample=Image.BICUBIC))
 
 
-def photograph_to_lines(gray, own_height, eye, known, sense, floors=(0.2, 0.3, 0.4, 0.5), quiet=0.04, ramp=0.3):
+def photograph_to_lines(gray, own_height, eye, known, sense, floors=(0.2, 0.3, 0.4, 0.5), quiet=0.04, ramp=0.3, details=False):
     """A grey photograph of a page as lines in the reader's frame (E56). Everything is
     measured from the page itself: its ground (the lighting), its grain (the page is
     smoothed until the grain is the share `quiet` of the darkness of the print), and
@@ -568,16 +568,21 @@ def photograph_to_lines(gray, own_height, eye, known, sense, floors=(0.2, 0.3, 0
     floor is the one choice left, and it is judged by sense: `sense(images)` is the
     mean log-probability per sign of a first reading of the page's first lines, and
     the floor under which the page reads most sensibly is kept. A sharp page keeps
-    its fine strokes at a low floor; a blurred or grainy one needs a higher one."""
+    its fine strokes at a low floor; a blurred or grainy one needs a higher one.
+    With details=True returns (lines, what was measured: grain, tilt, the floor kept
+    and the sense and number of lines at every floor)."""
     tilt = page_tilt(clean_page(gray, quiet=quiet))
-    best = None
+    best, tried = None, {}
     for floor in floors:
         got = page_to_lines(level(clean_page(gray, floor=floor, quiet=quiet, ramp=ramp), tilt), own_height, eye, known, share=0.04)
-        if got:
-            score = sense(got)
-            if best is None or score > best[0]:
-                best = (score, got)
-    return best[1] if best else []
+        score = float(sense(got)) if got else float("-inf")
+        tried[str(floor)] = dict(lines=len(got), sense=score if np.isfinite(score) else None)
+        if got and (best is None or score > best[0]):
+            best = (score, got, floor)
+    lines_found = best[1] if best else []
+    if details:
+        return lines_found, dict(grain=page_grain(gray), tilt=tilt, floor=best[2] if best else None, floors=tried)
+    return lines_found
 
 
 def sense_of_first_lines(eye, known, mem, eps, n_vocab, space, weight, ink_mean, count=6, dirt=0.0, parts=False):
