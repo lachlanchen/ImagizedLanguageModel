@@ -144,6 +144,21 @@ The learner reads the same tokens at 4.42. Given eight tokens MiniMind is a bit 
 
 What follows. (a) At this scale part of the gap, about 0.2 bits per character, is the memory's size, and the cure is to keep the same counts in fewer cells (compact cells, below). (b) The rest, about 0.55, is the use of the passage beyond the last few tokens: locally the learner is as good as the network, and the network's lead is made 16 to a few hundred tokens back. Half of it is on tokens new to the passage, which only a sense of what the passage is about can foresee. That is the owner's idea of the meaning of a context as the superposition of the meanings of its signs, and it is the next thing to build: every content sign met in the passage says, by its own counts, what tends to follow in passages where it stands, and what they say is added in the exponent (`bag=` in the library).
 
+## 7g. The passage superposed (development, 1 December 2026, evening)
+
+The view built for (b) above: every content sign of the passage keeps, for each question of the code, how it has been answered after passages in which that sign stood, and what the last 16 such signs say is added in the exponent (`bag=16`; exact for signs independent given the answer, `IlmTheory.Passage`). On the first 2²⁴ signs of MiniMind's text, tables of 2²⁰ cells a view:
+
+| | Superposed minus plain, bits per sign |
+|---|---:|
+| MiniMind's tokens | −0.144, steady from the first 4 million tokens on |
+| MiniMind's characters | −0.047 |
+| Chinese Wikipedia characters (8.4M training, development text) | −0.049 [−0.052, −0.046] |
+| Tokens, with the memory used better as well | −0.415 by 16 million tokens |
+
+Registered as [E69](passage_superposed_protocol.md), running.
+
+**What the signs look like does not add to it** ([evidence](evidence/minimind_baseline/passage_family_zh.json)). Each character of the passage may also speak for its family: a branch of the code by glyph shape (241 or 1,309 families) or, for comparison, of the code by company (230 or 1,222). On Chinese Wikipedia the four variants gain 0.0003 to 0.0015 bits per character over the superposition by characters alone. With 8.4 million characters of text the characters themselves have been met often enough; a family pooled by shape or by company says little that the character does not. Where shape helped (E64, the code by glyph shape, 78% of what the code by company gives) it helped the local statistics of rare characters, not the sense of a passage.
+
 ## 8. The next steps this note commits to
 
 1. Done (E64, section 7d): the fixed shares are replaced by units that learn, over many views.

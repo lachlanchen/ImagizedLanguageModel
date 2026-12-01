@@ -1,0 +1,69 @@
+{
+ "text": "Chinese Wikipedia, 8,388,609 training characters then the 262,144 development characters",
+ "cells_log2": 20,
+ "arms": [
+  {
+   "arm": "plain",
+   "families": 0,
+   "bits_per_character": 5.1727,
+   "cpu_seconds": 262.6
+  },
+  {
+   "arm": "bag",
+   "families": 0,
+   "bits_per_character": 5.1236,
+   "cpu_seconds": 297.2
+  },
+  {
+   "arm": "shape8",
+   "families": 241,
+   "bits_per_character": 5.1233,
+   "cpu_seconds": 364.7
+  },
+  {
+   "arm": "shape11",
+   "families": 1309,
+   "bits_per_character": 5.1222,
+   "cpu_seconds": 337.4
+  },
+  {
+   "arm": "company8",
+   "families": 230,
+   "bits_per_character": 5.1232,
+   "cpu_seconds": 334.2
+  },
+  {
+   "arm": "company11",
+   "families": 1222,
+   "bits_per_character": 5.1222,
+   "cpu_seconds": 338.7
+  }
+ ],
+ "minus_bag": {
+  "plain": {
+   "mean": 0.04907018143928852,
+   "lo": 0.04615713647443782,
+   "hi": 0.05216022824200492
+  },
+  "shape8": {
+   "mean": -0.0003104309799728182,
+   "lo": -0.0008214054029824673,
+   "hi": 0.00018543430079096055
+  },
+  "shape11": {
+   "mean": -0.0014702131664276203,
+   "lo": -0.0019259128813724695,
+   "hi": -0.001008216325618433
+  },
+  "company8": {
+   "mean": -0.00041529511856748584,
+   "lo": -0.0009310526704011378,
+   "hi": 8.087395549292497e-05
+  },
+  "company11": {
+   "mean": -0.0013955889252347223,
+   "lo": -0.0018310531554561263,
+   "hi": -0.0009621770442811633
+  }
+ }
+}
