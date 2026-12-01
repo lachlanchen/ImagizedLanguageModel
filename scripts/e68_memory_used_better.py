@@ -40,6 +40,16 @@ def save(m, folder, done, cpu):
     (folder / "saving").unlink()
 
 
+def cell_shares(cell, step=1 << 26):
+    """The share of cells in use and of cells that keep one follower, counted a piece at a time (the whole table at once would need several times its memory)."""
+    used = one = 0
+    for a in range(0, len(cell), step):
+        c = np.asarray(cell[a : a + step])
+        used += int(np.count_nonzero(c))
+        one += int(np.count_nonzero(c >> np.uint32(31)))
+    return used / len(cell), one / len(cell)
+
+
 def layout(table):
     """Four times the cells for the views of the last 2 to 5 tokens; a fourth for every view that joins a mark (a content token met earlier, the passage, the stretch) with the last tokens."""
     order = (table["offs"] > 0).sum(1)
@@ -78,9 +88,9 @@ def run(arm):
         if stop < T:
             save(m, state, done, cpu)
         print(json.dumps(dict(arm=arm, tokens_done=done, of=T, cpu_seconds=round(cpu), last_bits_per_token=float(bits[max(0, done - SAVE_EVERY) : done].mean()), peak_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2))), flush=True)
-    used = float((m.cell != 0).mean())
+    used, one = cell_shares(m.cell)
     (WORK / f"{arm}_finished.json").write_text(json.dumps(dict(cpu_seconds=cpu, peak_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, cells=int(len(m.cell)), cells_used=used,
-                                                               cells_keeping_one_follower=float(((m.cell & np.uint32(0x80000000)) != 0).mean()))) + "\n")
+                                                               cells_keeping_one_follower=one)) + "\n")
     save(m, state, done, cpu)  # the learner that has read everything: it can go on reading, or write
 
 

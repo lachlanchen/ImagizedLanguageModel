@@ -63,7 +63,7 @@ def run():
         if stop < T:
             e68.save(m, state, done, cpu)
         print(json.dumps(dict(tokens_done=done, of=T, cpu_seconds=round(cpu), last_bits_per_token=float(bits[max(0, done - SAVE_EVERY) : done].mean()), peak_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2))), flush=True)
-    (WORK / "finished.json").write_text(json.dumps(dict(cpu_seconds=cpu, peak_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, cells=int(m.start[-1]), cells_used=float((m.cell != 0).mean()))) + "\n")
+    (WORK / "finished.json").write_text(json.dumps(dict(cpu_seconds=cpu, peak_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, cells=int(m.start[-1]), cells_used=e68.cell_shares(m.cell)[0])) + "\n")
     e68.save(m, state, done, cpu)  # the learner that has read everything
 
 

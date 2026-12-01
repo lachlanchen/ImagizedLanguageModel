@@ -1017,20 +1017,24 @@ def main():
         num("ScalePredictions", len(e65["predictions"]), "{:d}")
         cv = sorted((int(k), v) for k, v in e65["curve_on_the_slice"].items())
         num("ScaleFirst", cv[0][1])
+        for k, v in cv:  # the slice after 2^k characters: ScaleAtXX ... ScaleAtXXVIII
+            num("ScaleAt" + {20: "XX", 21: "XXI", 22: "XXII", 23: "XXIII", 24: "XXIV", 25: "XXV", 26: "XXVI", 27: "XXVII", 28: "XXVIII"}[int(np.log2(k))], v)
         num("ScaleLast", cv[-1][1])
         num("ScaleLastStep", cv[-2][1] - cv[-1][1])
         num("ScaleDecision", "Yes" if e65["decisions"]["one_pass_local_learning_keeps_improving_at_the_baselines_scale"] else "Not by the registered rule")
-        pts = [(round(float(np.log2(n)), 3), round(v, 3)) for n, v in cv] + [(round(float(np.log2(sl["read_after_characters"])), 3), round(sl["bits_per_character"], 3))]
+        pts = [(round(float(np.log2(n)), 3), round(v, 3)) for n, v in cv]
+        here = (round(float(np.log2(sl["read_after_characters"])), 3), round(sl["bits_per_character"], 3))
         (FIG / "fig_scale.tex").write_text(r"""\begin{tikzpicture}
-\begin{axis}[width=0.62\linewidth, height=46mm, xlabel={characters of the baseline's text read before the slice}, ylabel={bits per character on the slice}, ymin=2, ymax=4.4,
-  xtick={20,22,24,26,28}, xticklabels={1M,4M,16M,64M,256M}, legend style={at={(0.97,0.97)}, anchor=north east, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left,
+\begin{axis}[width=\linewidth, height=50mm, xlabel={characters of the baseline's text read before the slice}, ylabel={bits per character on the slice}, ymin=2, ymax=4.4,
+  xtick={20,22,24,26,28}, xticklabels={1M,4M,16M,64M,256M}, legend style={at={(0.03,0.2)}, anchor=south west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left,
   tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
 \addplot[mark=*, mark size=1.3pt, thick, color=%s] coordinates {%s};
+\addplot[only marks, mark=diamond*, mark size=2.4pt, color=%s] coordinates {%s};
 \addplot[thick, dashed, color=%s, domain=20:28.7] {%s};
-\legend{{view mixer, one pass}, {MiniMind, trained on all of it}}
+\legend{{after the first $2^k$ characters}, {in place, after all before it}, {MiniMind, trained on all of it}}
 \end{axis}
 \end{tikzpicture}
-""".replace("\\\\", "\\") % (BLUE, coords(pts), RED, round(nw["network_bits_per_character"], 3)))
+""".replace("\\\\", "\\") % (BLUE, coords(pts), BLUE, coords([here]), RED, round(nw["network_bits_per_character"], 3)))
     reach = load("minimind_baseline/network_by_context_length.json")
     if reach:  # development: how far back the network's lead reaches
         byk = sorted((int(k), v) for k, v in reach["by_context_length"].items())

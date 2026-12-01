@@ -5,6 +5,7 @@ with tables a quarter the size, and its loss is taken on the last half of what i
     longer    the last 1 to 8 tokens
     chain     the same memory laid out otherwise: four times the cells for the views of the last 2 to 5 tokens, a quarter for every view that joins
               a mark (a content token met earlier, the passage, the stretch) with the last tokens
+    topicK    the same with vectors of the passages a sign stands in (random indexing) in place of its company
     meaningK  views of the class of the passage's meaning (its content signs' vectors of company superposed, cut by K hyperplanes)
     opening   views of how the passage began (its first and second sign), alone and with the last signs
     bag       the last 32 (bag16: 16) different content tokens of the passage superposed (`bag=`); with wide, whatever passage they stood in
@@ -34,6 +35,18 @@ M, E, WORK = ROOT / "data/minimind", ROOT / "data/e65", ROOT / "data/dev/facts"
 RUNS = (6, 8, 12)
 
 
+def topic_vectors(ids, n, line, dim=64, seed=0):
+    """Each sign the sum of a random vector for every passage it stands in (once a passage), so that signs met in the same passages get like vectors."""
+    from scipy import sparse
+
+    passage = np.concatenate([[0], np.cumsum(ids[:-1] == line)])
+    pairs = np.unique(passage.astype(np.int64) * n + ids)
+    rows, cols = pairs % n, pairs // n
+    A = sparse.csr_matrix((np.ones(len(pairs)), (rows, cols)), shape=(n, int(passage[-1]) + 1))
+    R = np.random.default_rng(seed).standard_normal((int(passage[-1]) + 1, dim))
+    return np.asarray(A @ R)
+
+
 def main():
     arm, lg, bits = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 25, int(sys.argv[3]) if len(sys.argv) > 3 else 22
     assert lg <= 26
@@ -54,7 +67,7 @@ def main():
     S = e64.CHINESE
     v = dict(S["views"])
     extra = {}
-    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12") for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic8", "topic12") for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:
@@ -82,6 +95,9 @@ def main():
         aux[:, 1] = np.where(pos > begin + 1, ids[np.minimum(begin + 1, len(ids) - 1)] + 1, 0)
         v["aux"] = [((0,), 0, ()), ((0,), 0, (1,)), ((0, 1), 0, ()), ((0, 1), 0, (1,)), ((0,), 0, (1, 2))]
     for x in parts:
+        if x.startswith("topic"):  # the same, the signs' vectors made from the passages they stand in (random indexing): signs of one topic get like vectors
+            v["meaning"] = [(), (1,), (1, 2)]
+            extra.update(meaning_vectors=topic_vectors(first, info["signs"], info["line_end_token"]), meaning_bits=int(x[5:]))
         if x.startswith("meaning"):  # the passage's content signs superposed by their vectors of company, cut into 2^k classes
             v["meaning"] = [(), (1,), (1, 2)]
             extra.update(meaning_vectors=mixer.neighbour_vectors(first, info["signs"]), meaning_bits=int(x[7:]))

@@ -1,0 +1,89 @@
+{
+ "protocol": "references/view_mixer_at_scale_protocol.md",
+ "stream": {
+  "characters": 487761944,
+  "slice_start": 401818515,
+  "signs": 5713,
+  "unknown_characters": 1219997,
+  "unknown_in_slice": 426
+ },
+ "slice": {
+  "characters": 262145,
+  "read_after_characters": 401818515,
+  "bits_per_character": 3.162473078346181,
+  "without_the_charge_for_unknown_characters": 3.129829849711751,
+  "in_e64_after_two_percent": 3.8077839909635314
+ },
+ "curve_on_the_slice": {
+  "1048576": 4.2196810513734215,
+  "2097152": 4.0693472442554945,
+  "4194304": 3.936394179993269,
+  "8388608": 3.8070240384609595,
+  "16777216": 3.710376718453197,
+  "33554432": 3.7109442553034837,
+  "67108864": 3.632591542486004,
+  "134217728": 3.3961054615233515,
+  "268435456": 3.4797772449700557
+ },
+ "fall_per_doubling": {
+  "20_to_21": 0.150333807117927,
+  "21_to_22": 0.13295306426222542,
+  "22_to_23": 0.12937014153230963,
+  "23_to_24": 0.09664732000776244,
+  "24_to_25": -0.000567536850286654,
+  "25_to_26": 0.07835271281747991,
+  "26_to_27": 0.23648608096265233,
+  "27_to_28": -0.08367178344670423
+ },
+ "running": {
+  "mean_bits_per_character_over_the_whole_pass": 3.074569351105098,
+  "last_sixteenth": 1.5181857304792454
+ },
+ "token_learner": {
+  "tokens_read": 298838002,
+  "bits_per_character_on_the_slice": 3.104142687917701,
+  "in_e64_after_two_percent": 3.859778615887076,
+  "development": {
+   "network": 2.3993909366039423,
+   "learner": 3.171681666106994,
+   "joined_by_share": {
+    "0.1": 2.261380958325692,
+    "0.2": 2.2506709977219588,
+    "0.3": 2.2630637689036694,
+    "0.4": 2.290799683777792,
+    "0.5": 2.33235020619816,
+    "0.6": 2.388947302130686
+   }
+  },
+  "cpu_seconds": 11489.348399708,
+  "peak_gb": 7.348048
+ },
+ "network": {
+  "network_bits_per_character": 2.3345697527164457,
+  "share_of_the_learner": 0.2,
+  "joined_bits_per_character": 2.1884035611533306,
+  "better_of_the_two_at_each_token": 1.8932733693698285,
+  "share_of_tokens_where_the_learner_is_better": 0.2735951976465863,
+  "joined_minus_network": {
+   "mean": -0.14616619156311558,
+   "lo": -0.1544443619416393,
+   "hi": -0.1378711331893361
+  },
+  "gain_in_e64": 0.05692043965453277
+ },
+ "cost": {
+  "cpu_seconds": 15602.20213111,
+  "peak_gb": 7.048052
+ },
+ "predictions": {
+  "more_text_keeps_paying": false,
+  "the_slice": true,
+  "still_not_the_baseline": true,
+  "joined_better_than_before": true,
+  "cost": true
+ },
+ "decisions": {
+  "one_pass_local_learning_keeps_improving_at_the_baselines_scale": false,
+  "it_reaches_the_baselines_quality": false
+ }
+}

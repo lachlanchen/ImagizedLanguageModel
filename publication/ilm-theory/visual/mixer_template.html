@@ -125,7 +125,7 @@ footer { color: var(--muted); font-size: 0.9rem; display: grid; gap: 8px; }
 
 <section id="scale-s" hidden>
   <h2>With all of the baseline's text</h2>
-  <p>The same mixer reading MiniMind's whole pretraining text once, in order. Loss on the same slice after each doubling of what it has read.</p>
+  <p>The same mixer reading MiniMind's whole pretraining text once, in order. Circles: loss on the same slice after each doubling of what it has read (the learner's state saved, the slice read, the state restored). Diamond: the slice read in place, after the records that stand just before it; the file is not shuffled, and neighbouring records are alike.</p>
   <div class="plate"><div id="scale"></div><details><summary>Table</summary><div id="scale-t"></div></details></div>
 </section>
 
@@ -257,10 +257,15 @@ if (D.scale) {
   pts.forEach((p, i) => { if (i % 2 === 0 || i === pts.length - 1) svg.appendChild(txt((p.characters / 1e6 >= 10 ? Math.round(p.characters / 1e6) : f(p.characters / 1e6, 0)) + "M", { x: x(p.characters), y: H - B + 20, "text-anchor": "middle" })); });
   svg.appendChild(el("line", { x1: L, x2: W - R, y1: y(D.scale.network), y2: y(D.scale.network), stroke: "var(--network)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
   svg.appendChild(txt("MiniMind " + f(D.scale.network, 3), { x: W - R + 8, y: y(D.scale.network) + 4, class: "lab" }));
-  svg.appendChild(el("polyline", { points: pts.map((p) => `${x(p.characters)},${y(p.bits)}`).join(" "), fill: "none", stroke: "var(--mixer)", "stroke-width": 2 }));
-  pts.forEach((p) => { const c = el("circle", { cx: x(p.characters), cy: y(p.bits), r: 5, fill: "var(--mixer)", stroke: "var(--surface)", "stroke-width": 2 }); const h = el("circle", { cx: x(p.characters), cy: y(p.bits), r: 16, fill: "transparent" });
+  const curve = pts.slice(0, -1), fin = pts[pts.length - 1];
+  svg.appendChild(el("polyline", { points: curve.map((p) => `${x(p.characters)},${y(p.bits)}`).join(" "), fill: "none", stroke: "var(--mixer)", "stroke-width": 2 }));
+  const dx = x(fin.characters), dy = y(fin.bits);
+  svg.appendChild(el("polygon", { points: `${dx},${dy - 8} ${dx + 7},${dy} ${dx},${dy + 8} ${dx - 7},${dy}`, fill: "var(--mixer)", stroke: "var(--surface)", "stroke-width": 2 }));
+  curve.forEach((p) => { const c = el("circle", { cx: x(p.characters), cy: y(p.bits), r: 5, fill: "var(--mixer)", stroke: "var(--surface)", "stroke-width": 2 }); const h = el("circle", { cx: x(p.characters), cy: y(p.bits), r: 16, fill: "transparent" });
     h.addEventListener("mousemove", (e) => show(e, `after ${(p.characters / 1e6).toFixed(1)} million characters<br>${f(p.bits, 3)} bits per character`)); h.addEventListener("mouseleave", hide); svg.appendChild(c); svg.appendChild(h); });
-  svg.appendChild(txt("view mixer " + f(D.scale.final.bits, 3), { x: W - R + 8, y: y(D.scale.final.bits) + 4, class: "lab" }));
+  svg.appendChild(txt("in place " + f(D.scale.final.bits, 3), { x: W - R + 8, y: y(D.scale.final.bits) + 4, class: "lab" }));
+  const hf = el("circle", { cx: dx, cy: dy, r: 16, fill: "transparent" });
+  hf.addEventListener("mousemove", (e) => show(e, `read in place, after ${(fin.characters / 1e6).toFixed(1)} million characters<br>${f(fin.bits, 3)} bits per character`)); hf.addEventListener("mouseleave", hide); svg.appendChild(hf);
   svg.appendChild(txt("characters read before the slice", { x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle" }));
   $("scale").appendChild(svg);
   table("scale-t", ["Characters read", "Bits per character on the slice"], pts.map((p) => [p.characters.toLocaleString(), f(p.bits, 3)]));

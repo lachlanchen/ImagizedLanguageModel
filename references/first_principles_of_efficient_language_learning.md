@@ -98,7 +98,7 @@ What was learned beyond the table:
 
 Two mistakes of measurement were caught after the test ran, both in the learner's favour, and corrected in its result: characters the training text never showed were not charged for being named; and the join with MiniMind as registered was not a model, because a token cannot be given "the bits of its characters" when tokens are pieces of bytes (that computation said 0.161).
 
-Running now, registered as [E65](view_mixer_at_scale_protocol.md): the same learner over the whole of MiniMind's pretraining text, 488 million characters, in one pass. That is the comparison at equal text.
+Done, registered as [E65](view_mixer_at_scale_protocol.md) ([result](view_mixer_at_scale_result.md)): the same learner over the whole of MiniMind's pretraining text, 488 million characters, in one pass (4.3 CPU-hours, 7 GB). It reads the slice at 3.162 bits per character (3.808 after 2%); MiniMind 2.335. More text paid for the first sixteen million characters and then stopped paying at this table size. The token learner joined with MiniMind lowers the network's loss by 0.146 bits per character (0.057 after 2%). 4 of 5 predictions held; the steady fall with more text did not.
 
 ## 7e. Where a sentence stands (E67)
 

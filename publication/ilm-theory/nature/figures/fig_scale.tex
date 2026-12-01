@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=50mm, xlabel={characters of the baseline's text read before the slice}, ylabel={bits per character on the slice}, ymin=2, ymax=4.4,
+  xtick={20,22,24,26,28}, xticklabels={1M,4M,16M,64M,256M}, legend style={at={(0.03,0.2)}, anchor=south west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left,
+  tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
+\addplot[mark=*, mark size=1.3pt, thick, color=ilmblue] coordinates {(20.0,4.22) (21.0,4.069) (22.0,3.936) (23.0,3.807) (24.0,3.71) (25.0,3.711) (26.0,3.633) (27.0,3.396) (28.0,3.48)};
+\addplot[only marks, mark=diamond*, mark size=2.4pt, color=ilmblue] coordinates {(28.582,3.162)};
+\addplot[thick, dashed, color=ilmred, domain=20:28.7] {2.335};
+\legend{{after the first $2^k$ characters}, {in place, after all before it}, {MiniMind, trained on all of it}}
+\end{axis}
+\end{tikzpicture}
