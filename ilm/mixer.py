@@ -391,7 +391,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
             x[V] = s0
             last = s0
             for v in range(V):
-                if trie[v] == 1:
+                if trie[v] != 0:
                     if vm[v] == 0:
                         i, ck, there = _slot(cell, start[v], hv[v], j, vbits[v])
                         slot[v], tk[v] = i, ck
@@ -506,7 +506,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     ev = y - pv[v]
                     w_prev[v, st_] += lr_unit * ev * sv[v]
                     w_own[v, st_] += lr_unit * ev
-                    if trie[v] == 1:
+                    if trie[v] != 0:
                         m = vm[v]
                         if m == 0:
                             _count(cell, slot[v], tk[v], y, L, fold)
@@ -610,11 +610,27 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
         bits[t - begin] = total
         if learn:
             for v in range(V):
-                if trie[v] == 1:
+                if trie[v] != 0:
                     if vm[v] == 1:  # the follower kept was this sign: once more
                         c = lc[v] + 1 if lc[v] < L else L
                         cell[ls[v]] = lck[v] | (np.uint32(lf[v]) << np.uint32(8)) | (np.uint32(c) << np.uint32(24)) | LEAF
                     elif vm[v] == 2:  # a follower not met here before: one cell keeps it
+                        e = cell[pi[v]]
+                        if trie[v] == 2 and e != 0:  # the cell it would take has counted more than once: that one stays, a little less surely
+                            if (e & LEAF) != 0:
+                                c = np.int64((e >> np.uint32(24)) & np.uint32(127))
+                                if c > 1:
+                                    cell[pi[v]] = (e & np.uint32(0x80FFFFFF)) | (np.uint32(c - 1) << np.uint32(24))
+                                    continue
+                            else:
+                                a0, a1 = np.int64((e >> np.uint32(8)) & np.uint32(255)), np.int64((e >> np.uint32(16)) & np.uint32(255))
+                                if a0 + a1 > 1:
+                                    if a0 >= a1:
+                                        a0 -= 1
+                                    else:
+                                        a1 -= 1
+                                    cell[pi[v]] = (e & np.uint32(255)) | (np.uint32(a0) << np.uint32(8)) | (np.uint32(a1) << np.uint32(16))
+                                    continue
                         cell[pi[v]] = pk[v] | (np.uint32(s) << np.uint32(8)) | (np.uint32(1) << np.uint32(24)) | LEAF
             for r in range(R):  # the fact itself: after this context came s
                 if ri[r] < 0:
@@ -690,11 +706,13 @@ class Mixer:
     compact: where, below some question, a context has met one follower only, one cell keeps that follower in place
     of a cell for every further question on its path, and the path is opened into cells when a second follower comes.
     The counts are the same as without it; a context costs about two cells a follower instead of a path a follower,
-    and is looked up only as deep as its followers differ."""
+    and is looked up only as deep as its followers differ. With compact=2 a sign that would take the place of a cell that
+    has counted more than once lowers that cell's count by one instead. more_bits: for each view, so many doublings
+    more (or fewer) of its table than `bits` and `high` give."""
 
     STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth")
 
-    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
@@ -714,18 +732,20 @@ class Mixer:
         if int(-auxc.min()) >= 300 + 3 * len(self.tracked):
             raise ValueError("the views use classes of signs that the model was not given (trackers=)")
         self.vbits = np.array([bits + (high if ((chain[v] == 1 and order[v] >= 3) or joint[v]) else 0) for v in range(V)], np.int64)
+        if more_bits is not None:  # for each view, so many doublings more (or fewer) of its table
+            self.vbits = self.vbits + np.asarray(more_bits, np.int64)
         self.start = np.concatenate([[0], np.cumsum(np.int64(1) << self.vbits)]).astype(np.int64)
         links = np.flatnonzero(chain == 1)
         a = int(links[min(anchor, len(links)) - 1]) if anchor > 0 and len(links) else -1
         self.anchor = np.array([-1 if chain[v] == 1 else a for v in range(V)], np.int64)
         self.runs = np.array(sorted(int(k) for k in runs), np.int64)
-        self.trie = np.full(V, 1 if compact else 0, np.int64)
+        self.trie = np.full(V, int(compact), np.int64)  # 1: compact cells; 2: and a newcomer ages a resident cell instead of taking its place
         if compact and (n > 65536 or limit > 127):
             raise ValueError("compact cells keep a sign below 65,536 and counts up to 127")
         if len(self.runs) and n > 65536:
             raise ValueError("the memories of what followed (runs=) hold signs below 65,536")
         self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits], np.int64)
-        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=bool(compact))
+        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits])
         self.rtab, self.rworth = np.zeros((len(self.runs), (1 << run_bits) if len(self.runs) else 1), np.uint32), np.full((len(self.runs), 8), 0.75)
         if not allocate:
             return

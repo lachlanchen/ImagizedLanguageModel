@@ -3,6 +3,9 @@
 with tables a quarter the size, and its loss is taken on the last half of what it read. Arms:
     base      the views of E64 (the last 1 to 5 tokens, ...)
     longer    the last 1 to 8 tokens
+    chain     the same memory laid out otherwise: four times the cells for the views of the last 2 to 5 tokens, a quarter for every view that joins
+              a mark (a content token met earlier, the passage, the stretch) with the last tokens
+    admit     compact, and a sign that would take the place of a cell that has counted more than once lowers its count instead
     facts     memories of what followed the last 6, 8 and 12 tokens (one cell a context: the token and how often)
     compact   an unbranched tail of a context's questions kept in one cell (`compact=True`): the same counts in fewer cells
 An arm is one of these or several joined by "+", e.g. compact+longer.
@@ -30,6 +33,7 @@ RUNS = (6, 8, 12)
 def main():
     arm, lg, bits = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 25, int(sys.argv[3]) if len(sys.argv) > 3 else 22
     assert lg <= 26
+    tag = sys.argv[4] if len(sys.argv) > 4 else ""
     WORK.mkdir(parents=True, exist_ok=True)
     info = json.loads((E / "tokens.json").read_text())
     ids = np.array(np.memmap(E / "tokens.raw", dtype=np.int64, mode="r")[: 1 << lg])  # a copy: the library wants an array it may write to
@@ -39,15 +43,23 @@ def main():
     v = dict(S["views"])
     extra = {}
     parts = arm.replace("both", "longer+facts").split("+")
-    assert all(x in ("base", "longer", "facts", "compact") for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain") for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:
         extra["runs"] = RUNS
     if "compact" in parts:
         extra["compact"] = True
+    if "admit" in parts:  # compact cells, and a newcomer ages a resident cell instead of taking its place
+        extra["compact"] = 2
+    table = mixer.views(**v)
+    if "chain" in parts:  # the same memory laid out otherwise
+        order = (table["offs"] > 0).sum(1)
+        with_mark = (table["auxc"] < 0).any(1) & (order > 0)  # a content token met earlier, the passage or the stretch, together with the last tokens
+        extra["more_bits"] = [2 if (table["chain"][i] == 1 and order[i] >= 2) else (-2 if with_mark[i] else 0) for i in range(len(order))]
     t0 = time.process_time()
-    m = mixer.Mixer(mixer.tree_by_likeness(counts, mixer.neighbour_vectors(first, info["signs"])), mixer.views(**v), content=mixer.content_signs(counts), page_sign=info["line_end_token"], **dict(S["model"], bits=bits), **extra)
+    m = mixer.Mixer(mixer.tree_by_likeness(counts, mixer.neighbour_vectors(first, info["signs"])), table, content=mixer.content_signs(counts), page_sign=info["line_end_token"], **dict(S["model"], bits=bits), **extra)
+    print(json.dumps(dict(arm=arm, cells=int(m.start[-1]), megabytes=round(int(m.start[-1]) * 4 / 1e6))), flush=True)
     got = np.zeros(len(ids), np.float32)
     step = 1 << 22
     for a in range(0, len(ids), step):

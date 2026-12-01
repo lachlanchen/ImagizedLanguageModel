@@ -256,3 +256,7 @@ open IlmTheory
 #print axioms IlmTheory.Mixer.all_texts_sum_to_one
 #print axioms IlmTheory.Mixer.any_view_of_the_past_is_a_model
 #print axioms IlmTheory.Mixer.overcount_compounds
+#print axioms IlmTheory.Compact.answers_cons
+#print axioms IlmTheory.Compact.one_cell_stands_for_the_tail
+#print axioms IlmTheory.Compact.nothing_off_the_path
+#print axioms IlmTheory.Compact.opening_the_path
