@@ -107,6 +107,7 @@ SETS["all"] = SETS["length"] + SETS["open"] + SETS["starts"]
 SETS["opened"] = SETS["all"] + [((2, 6), 0, ()), ((2, 6), 0, (1,))]  # how long the bracket or quote has been open
 SETS["lists"] = SETS["all"] + [((7,), 0, ()), ((7, 0), 0, ()), ((8, 0), 0, ()), ((8,), 0, (1,))]  # sentences so far in the passage; the last number that began a sentence
 SETS["second"] = SETS["all"] + [((3, 9), 0, ()), ((3, 9), 0, (1,)), ((9,), 0, (1,))]  # the first two tokens of the sentence
+SETS["classes"] = SETS["all"] + [((2, 10), 0, ()), ((2, 11), 0, ()), ((0, 10), 0, ()), ((1, 11), 0, ()), ((3, 11), 0, ()), ((2, 6, 10), 0, ())]  # structure together with the class of the last token
 SETS["more"] = SETS["opened"] + SETS["lists"][len(SETS["all"]):] + SETS["second"][len(SETS["all"]):]
 
 
@@ -123,9 +124,11 @@ def main():
     z = np.load(M / "dev_network_bits_131072.npz")
     held, bn = z["ids"].astype(np.int64), z["bits"]
     ids = np.concatenate([train, held])
-    aux = marks(ids, strings)
     counts = np.bincount(train, minlength=n)
     tree = mixer.tree_by_likeness(counts, mixer.neighbour_vectors(train, n))
+    kind_of = lambda depth: np.where(tree["length"] > depth, tree["node"][:, depth], tree["nodes"] + np.arange(n))  # the class of a token: its branch at that depth of the code
+    prev = np.concatenate([[0], ids[:-1]])
+    aux = np.concatenate([marks(ids, strings), kind_of(5)[prev][:, None], kind_of(8)[prev][:, None]], axis=1)  # columns 10 and 11: the class of the last token, coarse and finer
     line_end = tok("\n", add_special_tokens=False)["input_ids"][0]
     res = {}
     for name in names:
