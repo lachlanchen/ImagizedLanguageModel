@@ -2375,6 +2375,54 @@
    "doc": "A sign that is as likely under either answer moves nothing: its factor is one.",
    "statement": "theorem a_silent_sign_changes_nothing {π x : ℝ} (hπ : 0 < π) (hπ' : π < 1) (hx : 0 < x) : ((π * x) / ((1 - π) * x)) / (π / (1 - π)) = 1",
    "audited": false
+  },
+  {
+   "id": "joined_log_derivative",
+   "module": "Beside",
+   "kind": "theorem",
+   "doc": "The derivative of the log of the joined probability, as the network's probability moves.",
+   "statement": "theorem joined_log_derivative {a m : ℝ} {n : ℝ → ℝ} {n' θ : ℝ} (hn : HasDerivAt n n' θ) (hpos : 0 < a * m + (1 - a) * n θ) : HasDerivAt (fun x => Real.log (a * m + (1 - a) * n x)) ((1 - a) * n' / (a * m + (1 - a) * n θ)) θ",
+   "audited": false
+  },
+  {
+   "id": "joined_gradient_is_weighted",
+   "module": "Beside",
+   "kind": "theorem",
+   "doc": "That derivative is the network's own (of the log of its probability) times its responsibility.",
+   "statement": "theorem joined_gradient_is_weighted {a m n n' : ℝ} (hn : 0 < n) (hpos : 0 < a * m + (1 - a) * n) : (1 - a) * n' / (a * m + (1 - a) * n) = responsibility a m n * (n' / n)",
+   "audited": false
+  },
+  {
+   "id": "responsibility_nonneg",
+   "module": "Beside",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem responsibility_nonneg {a m n : ℝ} (ha : a ≤ 1) (hn : 0 ≤ n) (hpos : 0 < a * m + (1 - a) * n) : 0 ≤ responsibility a m n",
+   "audited": false
+  },
+  {
+   "id": "responsibility_le_one",
+   "module": "Beside",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem responsibility_le_one {a m n : ℝ} (ha0 : 0 ≤ a) (hm : 0 ≤ m) (hpos : 0 < a * m + (1 - a) * n) : responsibility a m n ≤ 1",
+   "audited": false
+  },
+  {
+   "id": "responsibility_antitone",
+   "module": "Beside",
+   "kind": "theorem",
+   "doc": "The better the memory predicts the token, the less the token asks of the network.",
+   "statement": "theorem responsibility_antitone {a m₁ m₂ n : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hn : 0 ≤ n) (h : m₁ ≤ m₂) (hpos : 0 < a * m₁ + (1 - a) * n) : responsibility a m₂ n ≤ responsibility a m₁ n",
+   "audited": false
+  },
+  {
+   "id": "responsibility_without_memory",
+   "module": "Beside",
+   "kind": "theorem",
+   "doc": "Without a memory the network carries the whole loss.",
+   "statement": "theorem responsibility_without_memory {m n : ℝ} (hn : 0 < n) : responsibility 0 m n = 1",
+   "audited": false
   }
  ],
  "edges": [
@@ -3015,7 +3063,7 @@
    "target": "opening_the_path"
   }
  ],
- "audited": 258,
+ "audited": 264,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -3047,6 +3095,7 @@
   "Gist",
   "Mixer",
   "Compact",
-  "Passage"
+  "Passage",
+  "Beside"
  ]
 }

@@ -28,3 +28,4 @@ import IlmTheory.Gist
 import IlmTheory.Mixer
 import IlmTheory.Compact
 import IlmTheory.Passage
+import IlmTheory.Beside

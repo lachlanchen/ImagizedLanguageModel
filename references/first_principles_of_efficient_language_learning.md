@@ -173,6 +173,17 @@ If MiniMind's long-range lead were recall of passages it has seen before, a memo
 
 Where the text holds a passage very like the one being read, the learner is level with the network. Nine tenths of the gap is in passages that have no such twin: the network foresees new passages better from their first few hundred tokens, by what it has generalised, not by what it has stored. That is the open question of section 4, now located exactly. The next view to try follows from the owner's picture: superpose the vectors by company of the passage's signs into one meaning vector, cut it by a few random hyperplanes into a class, and count by that class, so that two passages with different words but a like meaning share their counts.
 
+**Passages alike in meaning, counted together (development).** The view proposed above, built (`meaning=` in the library): the content signs of the passage are superposed by their vectors into one meaning vector, which random hyperplanes cut into a class, and three views count by that class (alone, with the last sign, with the last two). On the first 2²⁴ tokens of MiniMind's text, tables of 2²⁰ cells a view, bits per token against the plain learner:
+
+| Vectors of the signs | 8 hyperplanes | 12 hyperplanes | On top of the passage superposed |
+|---|---:|---:|---:|
+| by company (the signs beside them) | −0.009 | −0.002 | |
+| by the passages they stand in (random indexing) | −0.021, growing | | −0.015 (−0.159 against −0.144) |
+
+Vectors by the passages a sign stands in are the better image of meaning, as they should be, and their classes add a little to the superposition; it is a small part of the gap. A class cut from one vector by a few hyperplanes is too coarse a notion of alike to carry what the network has.
+
+**A network beside the learner (theory, `IlmTheory.Beside`).** Trained on the loss of the join `a P_memory + (1 - a) P_network`, the network's gradient is its own gradient weighted by its responsibility for the token, `(1 - a) P_network / (a P_memory + (1 - a) P_network)`, which lies in [0, 1] and falls as the memory's probability rises: a token the memory already predicts asks little of the network. Registered at this machine's size as [E71](beside_the_mixer_on_cpu_protocol.md).
+
 ## 8. The next steps this note commits to
 
 1. Done (E64, section 7d): the fixed shares are replaced by units that learn, over many views.

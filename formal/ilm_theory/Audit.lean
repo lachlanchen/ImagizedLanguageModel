@@ -263,3 +263,9 @@ open IlmTheory
 #print axioms IlmTheory.Passage.many_odds_multiply
 #print axioms IlmTheory.Passage.many_evidence_adds_in_the_exponent
 #print axioms IlmTheory.Passage.a_silent_sign_changes_nothing
+#print axioms IlmTheory.Beside.joined_log_derivative
+#print axioms IlmTheory.Beside.joined_gradient_is_weighted
+#print axioms IlmTheory.Beside.responsibility_nonneg
+#print axioms IlmTheory.Beside.responsibility_le_one
+#print axioms IlmTheory.Beside.responsibility_antitone
+#print axioms IlmTheory.Beside.responsibility_without_memory
