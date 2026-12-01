@@ -257,6 +257,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
     lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
     page_sign, page_len, page, stretch_len = par[8], par[9], si[3], par[10]
     pstart = si[4]  # where the passage being read began
+    BLD = par[18]  # if > 0, each content sign's evidence is also kept by the class of the last sign, to this depth of the code
     MB_ = par[17]  # hyperplanes that cut the passage's meaning vector into classes (0: none)
     R = runs.shape[0]  # memories of what followed the last k signs: one cell a context
     rbits = par[11]
@@ -413,6 +414,10 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
             c = ids[t - 1]
             prev_sign = c
             prev_class = (node[c, 9] if length[c] > 9 else nodes + c) & 1023
+        last_kind = 0
+        if BLD > 0 and t > 0:
+            c = ids[t - 1]
+            last_kind = (node[c, BLD] if length[c] > BLD else nodes + c) + 1
         total = 0.0
         s = ids[t] if given else -1
         j, d = root, 0
@@ -503,6 +508,8 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     if c == 0 or (bscope == 1 and curp[q] != page):
                         continue
                     h = ((np.uint64(c) * K1) ^ np.uint64(j + 1)) * K3
+                    if BLD > 0:  # what the sign has seen follow, in passages where it stood, after a last sign of this kind
+                        h = (h ^ (np.uint64(last_kind) * K2)) * K1
                     h ^= h >> np.uint64(32)
                     i = np.int64(h >> np.uint64(64 - bbits))
                     ck = np.uint32((h & np.uint64(255)) | np.uint64(1))
@@ -951,11 +958,13 @@ class Mixer:
     different long words met (`word_min` letters or more; needs `letter`) are superposed in the same way, in a table of
     their own: for scripts whose meaning stands in words. meaning_vectors: for each sign a vector (for instance its company,
     `neighbour_vectors`); the content signs of the passage are superposed into one meaning vector, which `meaning_bits`
-    random hyperplanes cut into a class for the `meaning` views: passages of a like meaning share their counts."""
+    random hyperplanes cut into a class for the `meaning` views: passages of a like meaning share their counts.
+    bag_last_depth: if d > 0, what each content sign of the passage says is kept apart for each kind of last sign (its
+    branch at depth d of the code): the passage's meaning and the local context, together."""
 
     STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp", "bfam", "fcell", "wf_prev", "wf_own", "wcell", "ww_prev", "ww_own", "mvec", "mstate")
 
-    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, bag_last_depth=0, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
@@ -987,8 +996,8 @@ class Mixer:
             raise ValueError("compact cells keep a sign below 65,536 and counts up to 127")
         if len(self.runs) and n > 65536:
             raise ValueError("the memories of what followed (runs=) hold signs below 65,536")
-        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage)), int(bag_family is not None), int(bag_words), int(meaning_bits) if meaning_vectors is not None else 0], np.int64)
-        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words), meaning_bits=int(meaning_bits))
+        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage)), int(bag_family is not None), int(bag_words), int(meaning_bits) if meaning_vectors is not None else 0, int(bag_last_depth)], np.int64)
+        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words), meaning_bits=int(meaning_bits), bag_last_depth=int(bag_last_depth))
         if meaning_vectors is None:
             self.mvecs, self.mplanes = np.zeros((1, 1)), np.zeros((1, 1))
         else:  # the signs' vectors, each of length one, and hyperplanes drawn once

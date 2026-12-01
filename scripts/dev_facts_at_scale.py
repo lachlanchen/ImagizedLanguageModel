@@ -7,6 +7,7 @@ with tables a quarter the size, and its loss is taken on the last half of what i
               a mark (a content token met earlier, the passage, the stretch) with the last tokens
     topicK    the same with vectors of the passages a sign stands in (random indexing) in place of its company
     meaningK  views of the class of the passage's meaning (its content signs' vectors of company superposed, cut by K hyperplanes)
+    bldD      with bag: each passage sign's evidence kept apart by the kind of the last sign (its branch at depth D)
     opening   views of how the passage began (its first and second sign), alone and with the last signs
     bag       the last 32 (bag16: 16) different content tokens of the passage superposed (`bag=`); with wide, whatever passage they stood in
     admit     compact, and a sign that would take the place of a cell that has counted more than once lowers its count instead
@@ -67,7 +68,7 @@ def main():
     S = e64.CHINESE
     v = dict(S["views"])
     extra = {}
-    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12") for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12", "bld4", "bld6") for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:
@@ -78,6 +79,9 @@ def main():
         extra.update(bag=32, bag_bits=24)
     if "bag16" in parts:
         extra.update(bag=16, bag_bits=24)
+    for x in parts:
+        if x.startswith("bld"):  # each passage sign's evidence kept by the kind of the last sign
+            extra["bag_last_depth"] = int(x[3:])
     if "wide" in parts:  # the content tokens counted whatever passage they stood in
         extra["bag_passage"] = False
     if "admit" in parts:  # compact cells, and a newcomer ages a resident cell instead of taking its place
