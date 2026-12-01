@@ -192,7 +192,7 @@ Vectors by the passages a sign stands in are the better image of meaning, as the
 | the field, step 0.03 | −0.100 | −0.121 | −0.131 | −0.139 |
 | the field, step 0.1 | −0.124 | −0.141 | −0.150 | −0.156 |
 
-Unlike every counted view tried, its gain grows as the text grows: what the units learn about one context is used for every context that stands near it in the field. It is measured here early in the stream, which overstated E69 two to three times; it is to be registered on a later stretch, at the scale of its test.
+Variants on the same tokens: a step of 0.3 gives the same as 0.1 (−0.153); vectors by company and by the passages a sign stands in, side by side, are worse (−0.105); the field together with the passage superposed gives −0.229 (each alone −0.156 and −0.144, so they overlap by about a third). Unlike every counted view tried, its gain grows as the text grows: what the units learn about one context is used for every context that stands near it in the field. It is measured here early in the stream, which overstated E69 two to three times; it is to be registered on a later stretch, at the scale of its test.
 
 **A network beside the learner (theory, `IlmTheory.Beside`).** Trained on the loss of the join `a P_memory + (1 - a) P_network`, the network's gradient is its own gradient weighted by its responsibility for the token, `(1 - a) P_network / (a P_memory + (1 - a) P_network)`, which lies in [0, 1] and falls as the memory's probability rises: a token the memory already predicts asks little of the network. Registered at this machine's size as [E71](beside_the_mixer_on_cpu_protocol.md).
 
