@@ -1,0 +1,132 @@
+{
+ "protocol": "references/signs_above_the_character_protocol.md",
+ "min_count": 16,
+ "min_pmi_bits": 4.0,
+ "passes": 2,
+ "signs_found": [
+  17409,
+  17960
+ ],
+ "signs": 57667,
+ "characters_per_sign_in_training": 1.5922341135498626,
+ "most_frequent_signs": [
+  "200",
+  "19",
+  "20",
+  "201",
+  "10",
+  "中国",
+  "，但",
+  "使用",
+  "2年",
+  "以及",
+  "政府",
+  "主要",
+  "0年",
+  "中國",
+  "文化",
+  "包括",
+  "美國",
+  "16",
+  "其中",
+  "17",
+  "日本",
+  "（19",
+  "研究",
+  "198",
+  "美国",
+  "18",
+  "可以",
+  "194",
+  "一个",
+  "不同",
+  "国家",
+  "，並",
+  "197",
+  "196",
+  "195",
+  "政治",
+  "其他",
+  "9年",
+  "人口",
+  "一些",
+  "國家",
+  "世界",
+  "因此",
+  "城市",
+  "1月",
+  "5年",
+  "地区",
+  "香港",
+  "建立",
+  "开始",
+  "共和国",
+  "4年",
+  "部分",
+  "193",
+  "6年",
+  "例如",
+  "地區",
+  "代表",
+  "一個",
+  "所有"
+ ],
+ "share_letter_route": 0.9,
+ "development": {
+  "pages": 4094,
+  "character_system": 5.103600931006426,
+  "sign_system": 5.60817907471728,
+  "joined": {
+   "0.3": 5.096805221037328,
+   "0.5": 5.087832026681413,
+   "0.7": 5.08258868057047,
+   "0.9": 5.080271248569217
+  }
+ },
+ "sign_system": {
+  "training_characters": 5268452,
+  "vocabulary": 57667,
+  "pruned": false,
+  "memory_bytes": 379357236,
+  "build_cpu_seconds": 10.2,
+  "fit_cpu_seconds": 19.1,
+  "development_bits": 8.586723230644404,
+  "wall_seconds": 38.1,
+  "copy_memory_bytes": 42147616,
+  "copy_cpu_seconds": 8.6,
+  "development_bits_with_copy": 8.571002567860456
+ },
+ "test": {
+  "pages": 4095,
+  "characters": 262080,
+  "character_system": 5.405434337325668,
+  "sign_system": 5.8879980298826755,
+  "joined": 5.384378257686658,
+  "better_of_the_two_per_page": 5.376374810562277,
+  "pages_where_signs_better": 0.13382173382173382,
+  "share_of_text_inside_signs": 0.5793498168498169,
+  "signs_per_character": 0.6752052307128906
+ },
+ "differences": {
+  "joined_minus_characters": {
+   "mean": -0.021056079639010652,
+   "lo": -0.024334321749206356,
+   "hi": -0.018204235009415343
+  },
+  "signs_minus_characters": {
+   "mean": 0.482563692557007,
+   "lo": 0.46273749602112546,
+   "hi": 0.5036926286387023
+  }
+ },
+ "predictions": {
+  "signs_alone_worse": true,
+  "joined_helps_a_little": true,
+  "far_less_than_english": true,
+  "signs_are_common": false
+ },
+ "decisions": {
+  "the_character_is_the_layer_of_meaning": true
+ },
+ "seconds": 178
+}
