@@ -79,9 +79,8 @@ In answer: [`first_principles_of_efficient_language_learning.md`](first_principl
 * Reading of real photographs, of Chinese lines without cells, of Khitan or Tangut.
 * Writing in historical forms.
 
-## Next, in order
+## Next, in order (revised 1 December 2026, end of day)
 
-1. Structure discovered from the text itself in a dead language: given Egyptian hieroglyphic sentences as bare rows of signs, find the words, the classes of words and which different spellings are one word, and score each against the Egyptologists' annotation.
-2. Writing in a chosen historical form of Chinese from the stored images of each stage.
-3. A measured efficiency comparison at equal quality against a network trained by gradient descent on the same task, on this machine.
-4. Khitan and Tangut, if text can be obtained under a licence that allows it.
+1. **On a GPU (the owner's 4090, or a session that has one):** E61, a network of MiniMind's shape trained beside the one-pass memory against the same network trained alone, same text, bits per character against seconds. Prepared and smoke-tested: `scripts/gpu/README.md`, protocol `training_beside_memory_protocol.md`. This is the test that bears most directly on the goal.
+2. **On this machine:** the online mixer that learns when to trust which part (0.6 bits per character of headroom measured in E60); what the image of a sign saves a network in training, at small size.
+3. **Support, parked:** writing in historical forms of Chinese; structure from the texts of dead languages; the one-pass gist reader; Khitan and Tangut if text can be had under a licence that allows it.
