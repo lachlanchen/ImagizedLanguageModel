@@ -37,7 +37,7 @@ Find a way for a machine to learn and digest language directly from visual mater
 | 1. Language as image, meaning as image | Each sign has a meaning image counted from text; a page's image is the sum of its signs' images. Worth 0.117 bits per character in Chinese, 0.009 on English words, 0.003 on English letters. | E34 `page_image_result.md`, E57 `layers_of_signs_result.md` |
 | 2. Glyph strings or whole pages | Both are read: cells, uncut lines, whole page images at any size, pages turned, blurred and grainy by a program. No real photograph yet. | E49 to E56 |
 | 3. Superposition | Proved: images superpose in any order, layers add in the exponent, a superposition can be read back, a reading of the gist survives skipped and misread words. A one-pass gist reader exists in development. | `Layers.lean`, `Gist.lean`, `ilm/gist.py` |
-| 4. Efficiency | The count system learns with no gradient step. Chinese: 5.86 bits per character in 77 CPU-seconds; a small transformer trained here had reached 6.21 after 65,483 seconds and was still behind. English: two layers built and scored in minutes, 1.779 bits per character. **Not shown:** any comparison with a large language model, or equal quality with one. A count model has a quality ceiling well below theirs. | E14, E15, E22, E57 |
+| 4. Efficiency | **The view mixer (E64): one pass, no gradient through anything, each unit learning from its own error.** English 1.529 bits per character in 92 CPU-seconds (count system 1.769, a standard compressor 1.567); Chinese Wikipedia 5.316 (5.405; 5.626); MiniMind's text 3.808 (4.508; 4.055). Still 1.47 behind MiniMind on MiniMind's text. Before it: the count system learns with no gradient step. Chinese: 5.86 bits per character in 77 CPU-seconds; a small transformer trained here had reached 6.21 after 65,483 seconds and was still behind. English: two layers built and scored in minutes, 1.779 bits per character. **Not shown:** any comparison with a large language model, or equal quality with one. A count model has a quality ceiling well below theirs. | E14, E15, E22, E57 |
 | 5. Solid mathematics | 283 results in Lean 4 with Mathlib, none with an unproved step, 244 audited to the three standard axioms. | `formal/ilm_theory` |
 | 6. Writing glyphs, historical forms | The tool writes its continuation as a page image in its own print. Historical forms are read (seal script and others from modern print, 62% to 84%, bars missed) but not yet written. | `ilm.reader write`, E52 |
 | 7. Any language, dead ones | Chinese, English, Sumerian cuneiform and Egyptian hieroglyphs are in the dataset and in tests. Khitan and Tangut: nothing yet; no corpus is in the repository. | `datasets/ilm_etym` |
@@ -79,8 +79,16 @@ In answer: [`first_principles_of_efficient_language_learning.md`](first_principl
 * Reading of real photographs, of Chinese lines without cells, of Khitan or Tangut.
 * Writing in historical forms.
 
+## Later the same day: the view mixer, and two corrections
+
+* Built and tested (E64, [result](view_mixer_result.md)): many counted views of the context, mixed by units that learn while they read. It is the best cheap learner the project has. It does not reach MiniMind.
+* **The visual part, measured inside it:** a code for the characters built only from the pictures of their glyphs reads Chinese Wikipedia 0.027 bits per character better than a code by frequency, 78% of what a code by the company characters keep gives.
+* **Where MiniMind is ahead:** its lead grows with every character of a passage. That is what a network is still needed for.
+* **Two mistakes of mine, caught and corrected in the result:** unknown characters had not been charged for; and my first way of joining the learner to MiniMind was not a valid model and overstated the gain (0.161 where the valid join gives 0.057).
+* Running: E65, the same learner over all 488 million characters of MiniMind's pretraining text.
+
 ## Next, in order (revised 1 December 2026, end of day)
 
-1. **On a GPU (the owner's 4090, or a session that has one):** E61, a network of MiniMind's shape trained beside the one-pass memory against the same network trained alone, same text, bits per character against seconds. Prepared and smoke-tested: `scripts/gpu/README.md`, protocol `training_beside_memory_protocol.md`. This is the test that bears most directly on the goal.
-2. **On this machine:** the online mixer that learns when to trust which part (0.6 bits per character of headroom measured in E60); what the image of a sign saves a network in training, at small size.
+1. **On a GPU (the owner's 4090, or a session that has one):** a network of MiniMind's shape trained beside the cheap learner against the same network trained alone, same text, bits per character against seconds (E61; to be given the view mixer as its memory once E65 has finished). This is the test that bears most directly on the goal.
+2. **On this machine:** E65 (running): the view mixer at the baseline's scale. Then: views that use the passage better, since that is where the gap is.
 3. **Support, parked:** writing in historical forms of Chinese; structure from the texts of dead languages; the one-pass gist reader; Khitan and Tangut if text can be had under a licence that allows it.

@@ -75,8 +75,34 @@ One logistic unit with a weight per context cell and two running averages of who
 
 Two bounds proved since (`Layers.lean`). An even join is within one bit per token of the better part at every token (`even_join_within_one_bit`): the headroom measured in E60 and E62, about half a bit per token, is half of the most there can ever be, and no mixer can gain more than that bit. And larger units save only the body: with k signs per position the cost per sign is the body's over k plus the spelling, never below the spelling (`larger_units_save_only_the_body`); E63 measures how much quality the spelling part keeps at k = 4.
 
+## 7d. Many views, mixed by units that learn (E64)
+
+Item 4 of section 5 is built and tested ([result](view_mixer_result.md); `ilm/mixer.py`). A sign is a path of yes/no questions through a tree in which alike signs share a branch. A view keeps two small counts for its context and each question. Units add the views in the exponent, and each unit moves its own weights one step after every answer. One pass; nothing is propagated backward; each unit's loss is convex and each unit is within a proved bound of the best fixed weights, and of its best single view, over any text (`Mixer.lean`).
+
+| Bits per character on the test text | View mixer | Count system | Reference compressor | CPU-seconds |
+|---|---:|---:|---:|---:|
+| English | 1.529 | 1.769 | 1.567 | 92 |
+| Chinese Wikipedia | 5.316 | 5.405 | 5.626 | 282 |
+| MiniMind's text | 3.808 | 4.508 | 4.055 | 266 |
+
+Eight of ten predictions held. The two that failed: on Chinese Wikipedia the margin over the count system is 0.09 where 0.15 was registered; and the gain from joining the learner to MiniMind (below).
+
+What was learned beyond the table:
+
+* **Counts must fade.** Halving the count of the other answer was worth 0.115 bits per character in English development. Recency inside a count matters as much as the count.
+* **Likeness can be put in the code.** A tree in which signs that keep the same company share a branch is worth 0.034 and 0.036 on the two Chinese texts over a code by frequency. A tree built from the glyphs' pictures alone, with no statistic of the text but frequency, gives 0.027 on Chinese Wikipedia: 78% of what company gives. This is item 2 of section 5 measured inside the cheap learner: the image of a sign supplies likeness for nothing.
+* **The passage being read is a view.** Counting within the current passage, at two scales, is worth 0.19 on both Chinese texts.
+* **A cheap learner can study the page in front of it.** Frozen at the end of the training text the learner loses 0.34 (English), 0.91 (Wikipedia) and 0.98 (MiniMind's text). A network cannot afford this; a counter can.
+* **It is not the baseline's quality.** On MiniMind's text it is 1.47 bits per character behind MiniMind. Compared token by token (a learner of the same kind reading MiniMind's tokens), MiniMind leads from the first characters of a passage on that slice (4.21 against 5.79 bits per token) and its lead grows through the passage (2.99 against 5.25 beyond 256 characters): the network gains 1.22 bits per token from the passage, the learner 0.54. Seven tenths of the gap is on tokens new to the passage. On development text next to what the learner had read, the two started a passage level. What is left for a network is the use of the passage so far, and whatever comes of having read the whole file.
+* **Joined validly, the learner adds little to the baseline on the baseline's own text:** 0.057 bits per character [0.051, 0.063] at a fiftieth of the text. 0.10 was predicted.
+
+Two mistakes of measurement were caught after the test ran, both in the learner's favour, and corrected in its result: characters the training text never showed were not charged for being named; and the join with MiniMind as registered was not a model, because a token cannot be given "the bits of its characters" when tokens are pieces of bytes (that computation said 0.161).
+
+Running now, registered as [E65](view_mixer_at_scale_protocol.md): the same learner over the whole of MiniMind's pretraining text, 488 million characters, in one pass. That is the comparison at equal text.
+
 ## 8. The next steps this note commits to
 
-1. Replace the fixed shares by an online mixer with context-dependent weights, over the views already built (counts of each order, cache, copy, word layer, page image), and add views (skips, classes). Measure against the present model on Chinese and English.
-2. Register and repeat the network-plus-memory measurement on the full test text, with the mixer in place of one share.
-3. Measure what the image of a sign saves a network in training, at the size this machine allows.
+1. Done (E64, section 7d): the fixed shares are replaced by units that learn, over many views.
+2. Done in part (E64): the join with the network on its own text, done validly, gains 0.057. At the baseline's scale: E65, running.
+3. **The test that decides the main question,** on a graphics card: a network of MiniMind's shape trained beside the learner, its loss computed on the join, against the same network alone ([E61](training_beside_memory_protocol.md) with the view mixer as the memory; the learner's pass over the whole text needs 5 GB whatever the size of the text). What the learner cannot do is located: the use of the passage so far. A network asked only for that should be smaller or sooner trained. Not yet shown.
+4. What the image of a sign saves a network in training (E63, four characters per position, is running; the code by glyph shape of section 7d is the first measured saving in a cheap learner).

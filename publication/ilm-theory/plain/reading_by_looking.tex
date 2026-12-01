@@ -374,6 +374,15 @@ The committee reads English at \nMixEn{} bits per character where our earlier mo
 \textbf{What the real model can do that ours cannot.} We compared the two piece by piece. On text next to what our committee had studied, the two were equally good at the very beginning of a passage (\nMissStartMixer{} and \nMissStartNet{} bits per character). Then MiniMind pulled ahead as the passage went on, because it uses everything the passage has said so far: \nMissLateMixer{} against \nMissLateNet{} by the middle. On the test text, which comes from a far part of MiniMind's own study material, MiniMind was ahead from the first word, and its lead grew in the same way. That growing lead is the heart of the gap. MiniMind follows what a passage is about. Our committee mostly remembers.
 
 The committee still knows a little that MiniMind does not. When the two guess together on MiniMind's own home text, they need \nMixJoined{} bits per character, against \nMixNet{} for MiniMind alone. The gain, \nMixJoinGain, is real and small, and smaller than the 0.10 we had written down as our prediction. Our first way of adding the two guesses together gave a larger gain, but it was not a fair sum: it gave the committee credit it had not earned. We threw it out and report the fair one.
+
+\ifdefined\nPassNetLast
+\begin{center}
+\includegraphics[width=\linewidth]{../nature/figures/passage.png}
+\end{center}
+{\small\textbf{One passage, read by both.} A question about how to make a caff\`e latte, and the beginning of its answer. Behind each piece of text is a colour. Blue means MiniMind found that piece easier to guess than our committee did; orange means the committee found it easier; pale means they were level. The table shows how many bits per character each needed in each quarter of the passage. MiniMind's number falls from \nPassNetFirst{} to \nPassNetLast{} as it reads on. The committee's falls only from \nPassMixerFirst{} to \nPassMixerLast.}
+
+\medskip
+\fi
 \fi
 
 \textbf{What comes next.} The natural step is to train a network beside the committee, so that the network has to learn only what the committee cannot count. It should then be smaller and quicker to train. That test is written down and ready to run. It needs a graphics card, which the machine used for this work did not have.
@@ -391,6 +400,7 @@ Every experiment was written down, with its pass mark, before it was run, and fa
 \item Getting used to a page took five rules to get right (sections 3 and 3a). The four that failed are kept with their numbers.
 \ifdefined\nLineUpright\item Reading whole lines, where the model has to find the letters itself, missed its bar at the first attempt (section 9a).\fi
 \ifdefined\nPairJoined\item Putting a ready-made network and our counting memory together on text new to both helped by \nPairGain{} bits per character. We had written down 0.8 as the pass mark, so that test failed by its own rule, although the two together beat either alone.\fi
+\ifdefined\nMixEn\item The committee of section 9e beat our earlier counting model on Chinese Wikipedia by \nMixZhBelowCounts{} bits; we had written down 0.15. Its gain when added to MiniMind was \nMixJoinGain; we had written down 0.10. And two of our own ways of measuring it turned out to be wrong after the test had run, each in the committee's favour. Both were corrected, and the corrected numbers are the ones reported.\fi
 \ifdefined\nMiniOwn\item Against a real language model on its own text our counting model was far behind (section 9e). Three attempts to close the gap by counting more things (classes of words, more meaning pictures, a small network on top) each gained less than a hundredth of a bit.\fi
 \end{itemize}
 

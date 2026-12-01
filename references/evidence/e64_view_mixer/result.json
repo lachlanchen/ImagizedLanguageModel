@@ -1,0 +1,260 @@
+{
+ "protocol": "references/view_mixer_protocol.md",
+ "block": 512,
+ "count_system": {
+  "en": 1.769,
+  "zh": 5.405,
+  "mm": 4.508
+ },
+ "texts": {
+  "en": {
+   "characters": {
+    "training": 10892990,
+    "test": 1285622,
+    "signs": 1014
+   },
+   "arms": {
+    "main": {
+     "bits_per_character": 1.5278972387313843,
+     "training_text_bits_per_character": 1.635107398033142,
+     "cpu_seconds": 92.5,
+     "views": 22,
+     "cells": 369098752
+    },
+    "frozen": {
+     "bits_per_character": 1.8639237880706787,
+     "training_text_bits_per_character": 1.635107398033142,
+     "cpu_seconds": 89.7,
+     "views": 22,
+     "cells": 369098752
+    },
+    "frequency": {
+     "bits_per_character": 1.5320543050765991,
+     "training_text_bits_per_character": 1.6402273178100586,
+     "cpu_seconds": 90.9,
+     "views": 22,
+     "cells": 369098752
+    },
+    "no_passage": {
+     "bits_per_character": 1.5386546850204468,
+     "training_text_bits_per_character": 1.644950032234192,
+     "cpu_seconds": 73.2,
+     "views": 16,
+     "cells": 268435456
+    }
+   },
+   "reference": 1.5665693337544007,
+   "arm_minus_main": {
+    "frozen": {
+     "mean": 0.3360266096730146,
+     "lo": 0.32872469566233664,
+     "hi": 0.3439263336233075
+    },
+    "frequency": {
+     "mean": 0.004157048956273793,
+     "lo": 0.0033210438107286666,
+     "hi": 0.00498761581001261
+    },
+    "no_passage": {
+     "mean": 0.010757362667466673,
+     "lo": 0.010245284546887744,
+     "hi": 0.01126497204058461
+    }
+   }
+  },
+  "zh": {
+   "characters": {
+    "training": 8388609,
+    "test": 262145,
+    "signs": 22298
+   },
+   "arms": {
+    "main": {
+     "bits_per_character": 5.3164496421813965,
+     "training_text_bits_per_character": 5.391361713409424,
+     "cpu_seconds": 282.4,
+     "views": 31,
+     "cells": 1275068416
+    },
+    "frozen": {
+     "bits_per_character": 6.2233500480651855,
+     "training_text_bits_per_character": 5.391361713409424,
+     "cpu_seconds": 291.2,
+     "views": 31,
+     "cells": 1275068416
+    },
+    "frequency": {
+     "bits_per_character": 5.350558757781982,
+     "training_text_bits_per_character": 5.428150653839111,
+     "cpu_seconds": 294.4,
+     "views": 31,
+     "cells": 1275068416
+    },
+    "no_passage": {
+     "bits_per_character": 5.503279685974121,
+     "training_text_bits_per_character": 5.572083950042725,
+     "cpu_seconds": 223.9,
+     "views": 25,
+     "cells": 973078528
+    },
+    "no_content": {
+     "bits_per_character": 5.3778581619262695,
+     "training_text_bits_per_character": 5.425786972045898,
+     "cpu_seconds": 129.2,
+     "views": 15,
+     "cells": 603979776
+    },
+    "shape": {
+     "bits_per_character": 5.323925495147705,
+     "training_text_bits_per_character": 5.402410984039307,
+     "cpu_seconds": 274.0,
+     "views": 31,
+     "cells": 1275068416
+    },
+    "both": {
+     "bits_per_character": 5.312868595123291,
+     "training_text_bits_per_character": 5.388952732086182,
+     "cpu_seconds": 267.1,
+     "views": 31,
+     "cells": 1275068416
+    }
+   },
+   "reference": 5.6260771710313,
+   "arm_minus_main": {
+    "frozen": {
+     "mean": 0.9069002657671115,
+     "lo": 0.8579660583738591,
+     "hi": 0.9621908159453679
+    },
+    "frequency": {
+     "mean": 0.03410890863028197,
+     "lo": 0.02894943858475232,
+     "hi": 0.0391118847589934
+    },
+    "no_passage": {
+     "mean": 0.18683011628098348,
+     "lo": 0.17400796812483293,
+     "hi": 0.19964463925692394
+    },
+    "no_content": {
+     "mean": 0.061408501245171714,
+     "lo": 0.05753009103111344,
+     "hi": 0.0656520778654835
+    },
+    "shape": {
+     "mean": 0.007475890572823597,
+     "lo": 0.002539710823287799,
+     "hi": 0.012323361879265231
+    },
+    "both": {
+     "mean": -0.0035811778510141724,
+     "lo": -0.008526173965766244,
+     "hi": 0.0013722608260639247
+    },
+    "shape_minus_frequency": {
+     "mean": -0.026633018057458376,
+     "lo": -0.03127444585437447,
+     "hi": -0.021738231235038954
+    }
+   }
+  },
+  "mm": {
+   "characters": {
+    "training": 8388606,
+    "test": 262145,
+    "signs": 5713
+   },
+   "arms": {
+    "main": {
+     "bits_per_character": 3.7751407623291016,
+     "training_text_bits_per_character": 4.302068710327148,
+     "cpu_seconds": 265.7,
+     "views": 31,
+     "cells": 1275068416
+    },
+    "frozen": {
+     "bits_per_character": 4.755725860595703,
+     "training_text_bits_per_character": 4.302068710327148,
+     "cpu_seconds": 254.9,
+     "views": 31,
+     "cells": 1275068416
+    },
+    "frequency": {
+     "bits_per_character": 3.8114686012268066,
+     "training_text_bits_per_character": 4.334649562835693,
+     "cpu_seconds": 256.1,
+     "views": 31,
+     "cells": 1275068416
+    },
+    "no_passage": {
+     "bits_per_character": 3.968154191970825,
+     "training_text_bits_per_character": 4.440013408660889,
+     "cpu_seconds": 209.8,
+     "views": 25,
+     "cells": 973078528
+    },
+    "no_content": {
+     "bits_per_character": 3.8221323490142822,
+     "training_text_bits_per_character": 4.361170768737793,
+     "cpu_seconds": 119.0,
+     "views": 15,
+     "cells": 603979776
+    }
+   },
+   "reference": 4.054610997730264,
+   "arm_minus_main": {
+    "frozen": {
+     "mean": 0.9805849187594093,
+     "lo": 0.9311586232310147,
+     "hi": 1.033626988862502
+    },
+    "frequency": {
+     "mean": 0.03632779167318248,
+     "lo": 0.03178332769238138,
+     "hi": 0.04046864701148903
+    },
+    "no_passage": {
+     "mean": 0.19301359016166958,
+     "lo": 0.1822545097985482,
+     "hi": 0.20373445787536254
+    },
+    "no_content": {
+     "mean": 0.046991641839732645,
+     "lo": 0.04484455890390439,
+     "hi": 0.049078591398763555
+    }
+   },
+   "network": {
+    "tokens": 184243,
+    "characters": 262145,
+    "network_bits_per_character": 2.3345697527164457,
+    "learner_bits_per_character": 3.7751407340253973,
+    "share_of_the_learner": 0.2,
+    "joined_bits_per_character": 2.174039426242093,
+    "better_of_the_two_at_each_token": 1.859695780800541,
+    "share_of_tokens_where_the_learner_is_better": 0.23582985513696586,
+    "joined_minus_network": {
+     "mean": -0.16053032647435328,
+     "lo": -0.17172800564155452,
+     "hi": -0.149873578485798
+    }
+   }
+  }
+ },
+ "predictions": {
+  "english": true,
+  "chinese_wikipedia": false,
+  "minimind_text": true,
+  "likeness_in_the_code": true,
+  "likeness_from_the_image_alone": true,
+  "the_passage": true,
+  "learning_while_reading": true,
+  "cost": true,
+  "not_the_baselines_quality": true,
+  "adds_to_the_baseline_on_its_own_text": true
+ },
+ "decisions": {
+  "the_view_mixer_replaces_the_count_system": false,
+  "a_signs_image_carries_likeness_prediction_can_use": true
+ }
+}
