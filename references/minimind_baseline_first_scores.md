@@ -20,3 +20,10 @@ What the table does and does not say:
 So the efficiency that has been shown is efficiency at the count model's level of quality. The baseline's quality is not reached. Reaching it at a fraction of the baseline's computation is the open problem, and it needs what counting lacks: a learner for which a context it has not met is like the contexts it has.
 
 MiniMind's 64-million-parameter model is being scored; its numbers are added to the evidence file when they arrive.
+
+## Added later the same day (development)
+
+* With two layers of signs, characters and MiniMind's own tokens, each a count memory and the two joined unit by unit (`scripts/dev_two_layers_on_minimind_text.py`; the first 131,072 characters of the held-back slice): characters 4.498 bits per character, tokens 4.467, joined 4.228 with one share and 4.223 with the online unit of E62. MiniMind's 26M model: 2.335. The token memory took 43 CPU-seconds to write.
+* MiniMind's 64-million-parameter model was not scored: the run was cut off by a time limit.
+* What a memory adds to MiniMind on text MiniMind was not trained on is measured in [E60](network_plus_memory_result.md) and [E62](online_mixer_result.md).
+
