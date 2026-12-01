@@ -2071,6 +2071,46 @@
    "doc": "With images that do not overlap, the weight is read back exactly.",
    "statement": "theorem orthogonal_superposition_is_exact {U ι : Type*} [DecidableEq U] [Fintype ι] (image : U → ι → ℝ) (hunit : ∀ u, ∑ i, image u i * image u i = 1) (horth : ∀ u v, u ≠ v → ∑ i, image u i * image v i = 0) (signs : Finset U) (weight : U → ℝ) (v : U) (hv : v ∈ signs) : ∑ i, (∑ u in signs, weight u * image u i) * image v i = weight v",
    "audited": false
+  },
+  {
+   "id": "fit_is_a_readout_of_the_field",
+   "module": "Gist",
+   "kind": "theorem",
+   "doc": "**A layer reads the passage's field.** The fit of a class to a passage, the sum over the passage's words of the class's image at each, is the sum over the distinct words of how often the word stands there times the image: the passage enters only through its field of counts.",
+   "statement": "theorem fit_is_a_readout_of_the_field [DecidableEq W] (passage : List W) (image : W → ℝ) : (passage.map image).sum = ∑ w in passage.toFinset, (passage.count w : ℝ) * image w",
+   "audited": false
+  },
+  {
+   "id": "same_field_same_reading",
+   "module": "Gist",
+   "kind": "theorem",
+   "doc": "Two passages with the same field are read alike by every layer.",
+   "statement": "theorem same_field_same_reading [DecidableEq W] (p q : List W) (image : W → ℝ) (h : ∀ w, p.count w = q.count w) : (p.map image).sum = (q.map image).sum",
+   "audited": false
+  },
+  {
+   "id": "gist_survives_skipping",
+   "module": "Gist",
+   "kind": "theorem",
+   "doc": "**The gist survives skipped words.** `d w` is what word `w` adds to the fit of one class over another. If the page as a whole favours the class by more than `B` for every word skipped, and no skipped word adds more than `B`, the words that were read still favour it.",
+   "statement": "theorem gist_survives_skipping [DecidableEq W] (page skipped : Finset W) (d : W → ℝ) (B : ℝ) (hsub : skipped ⊆ page) (hB : ∀ w ∈ skipped, d w ≤ B) (hmargin : B * skipped.card < ∑ w in page, d w) : 0 < ∑ w in page \\ skipped, d w",
+   "audited": false
+  },
+  {
+   "id": "gist_survives_misreading",
+   "module": "Gist",
+   "kind": "theorem",
+   "doc": "**The gist survives misread words.** If the words in `misread` are taken for others, each changing what it adds by at most `C`, and the rest are read as they are, a page that favoured a class by more than `C` for every misread word still favours it.",
+   "statement": "theorem gist_survives_misreading [DecidableEq W] (page misread : Finset W) (d d' : W → ℝ) (C : ℝ) (hsub : misread ⊆ page) (hC : ∀ w ∈ misread, |d' w - d w| ≤ C) (hsame : ∀ w ∈ page \\ misread, d' w = d w) (hmargin : C * misread.card < ∑ w in page, d w) : 0 < ∑ w in page, d' w",
+   "audited": false
+  },
+  {
+   "id": "longer_page_forgives_more",
+   "module": "Gist",
+   "kind": "theorem",
+   "doc": "**A longer page forgives more.** If every word of a page of `n` words adds at least `m > 0` in favour of a class and none adds more than `B`, any `k` words with `B * k < m * n` may be skipped: the number that may be skipped grows with the page.",
+   "statement": "theorem longer_page_forgives_more [DecidableEq W] (page skipped : Finset W) (d : W → ℝ) (m B : ℝ) (hsub : skipped ⊆ page) (hm : ∀ w ∈ page, m ≤ d w) (hB : ∀ w ∈ skipped, d w ≤ B) (hk : B * skipped.card < m * page.card) : 0 < ∑ w in page \\ skipped, d w",
+   "audited": false
   }
  ],
  "edges": [
@@ -2653,9 +2693,13 @@
   {
    "source": "superposition_reads_back",
    "target": "orthogonal_superposition_is_exact"
+  },
+  {
+   "source": "gist_survives_skipping",
+   "target": "longer_page_forgives_more"
   }
  ],
- "audited": 220,
+ "audited": 225,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -2683,6 +2727,7 @@
   "Slant",
   "PageDecides",
   "Camera",
-  "Layers"
+  "Layers",
+  "Gist"
  ]
 }

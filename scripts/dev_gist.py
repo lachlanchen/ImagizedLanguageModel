@@ -52,7 +52,23 @@ for name,(tr,dv) in sets.items():
     S=np.array([order.share(w) for w in read(mixed,font)]); St=np.array([text_order.share(t.split()) for t in mixed])
     def best(S,shuf,half=len(texts)//2):
         ths=np.unique(S[:half]); th=ths[int(np.argmax([np.mean((S[:half]<x)==shuf[:half]) for x in ths]))]; return float(np.mean((S[half:]<th)==shuf[half:])),float(th)
-    res[name]=dict(training_passages=len(tr),classes=int(y.max()+1),from_images=acc,from_text=acc_text,words_known_to_the_learner=known,unseen_face=acc_other,words_known_in_unseen_face=known_other,
+    slow={}
+    if len(sys.argv)>3:  # the letter-by-letter reader of E54 on a few of the same passages: its time, and the same readout from what it read
+        import e47_english as e47, e53_line_reading as e53
+        from ilm.reader import Reader, FONT, FONT_INDEX
+        if 'RD' not in globals():
+            RD=Reader.load(ROOT/'models/reader_en'); vocab=RD.vocab; nv=len(vocab); own=ImageFont.truetype(FONT,28,index=FONT_INDEX)
+            protos=lines.prototype_cells(vocab,own); known_=eye.look(protos); printed=protos.reshape(nv,-1).max(1)>0
+            uni=np.maximum(RD.mem.unigram[2:2+nv].astype(float),0)*printed; ink_mean=float((protos.reshape(nv,-1).sum(1)/255.0*uni).sum()/uni.sum())
+            sample=e47.text_of('train')[:64*60].replace('\n',' '); REF=lines.line_slant([lines.render_line(' '.join(sample[i:i+64].split()),own) for i in range(0,len(sample),64)])
+        n_slow=int(sys.argv[3]); t1=time.time(); got=[]
+        for t in texts[:n_slow]:
+            imgs=[lines.render_line(x,font) for x in gist.wrap(t)]
+            _,after=lines.read_lines(imgs,eye,known_,RD.mem,RD.par['eps'],nv,RD.index[' '],e53.WEIGHT,ink_mean,printed,reference=REF,**e54.CHANGED)
+            got.append(' '.join(''.join(vocab[x] for x in sg) for sg in after))
+        slow=dict(passages=n_slow,seconds_per_passage=(time.time()-t1)/n_slow,accuracy=float(np.mean([text_layer.read(t.split())==c for t,c in zip(got,yd[:n_slow])])),
+                  one_pass_accuracy_same_passages=float(np.mean([layer.read(w)==c for w,c in zip(D[:n_slow],yd[:n_slow])])))
+    res[name]=dict(letter_by_letter=slow,training_passages=len(tr),classes=int(y.max()+1),from_images=acc,from_text=acc_text,words_known_to_the_learner=known,unseen_face=acc_other,words_known_in_unseen_face=known_other,
                    order_from_images=best(S,shuf),order_from_text=best(St,shuf),seconds_per_passage_one_pass=fast/len(texts),majority=float(np.bincount(yd).max()/len(yd)))
     log(name,json.dumps(res[name]))
 print(json.dumps(res,indent=1))

@@ -225,3 +225,8 @@ open IlmTheory
 #print axioms Layers.finer_signs_cost_no_less
 #print axioms Layers.superposition_reads_back
 #print axioms Layers.orthogonal_superposition_is_exact
+#print axioms Gist.fit_is_a_readout_of_the_field
+#print axioms Gist.same_field_same_reading
+#print axioms Gist.gist_survives_skipping
+#print axioms Gist.gist_survives_misreading
+#print axioms Gist.longer_page_forgives_more

@@ -24,3 +24,4 @@ import IlmTheory.Slant
 import IlmTheory.PageDecides
 import IlmTheory.Camera
 import IlmTheory.Layers
+import IlmTheory.Gist
