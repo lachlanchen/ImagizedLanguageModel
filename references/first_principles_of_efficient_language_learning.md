@@ -184,6 +184,16 @@ Vectors by the passages a sign stands in are the better image of meaning, as the
 
 **The passage and the local context together (development).** Keeping each passage sign's counts apart for each kind of last sign (`bag_last_depth=6`: 64 kinds) halves the superposition's gain (−0.058 against −0.144 bits per token by 16 million tokens) and the gain fades as the text grows. The superposition works because it pools what a sign says over every local context; the interaction of the two is what a network computes and what counts split this way are too thin to hold.
 
+**A field of meaning images, read by learned units (development, 1 December, night).** What the measurements leave for a network is generalisation over the passage: telling contexts never met from contexts like ones met. The smallest principled device that does that is continuous rather than counted. Every sign read adds its vector (its company, from `neighbour_vectors`) to a field that decays at four time scales (factors 0.5, 0.9, 0.98, 0.995: about 2, 10, 50 and 200 signs), a bank of leaky integrators, the simplest damped linear system; at every question of the code a linear unit reads the field, normalised scale by scale, and takes one gradient step on its own logistic loss after the answer (`field_vectors=`, `field_scales=`, `field_rate=` in the library). The field is the superposition of the signs' vectors weighted by the decay raised to their age, it obeys the superposition principle and it is bounded whatever the text (`IlmTheory.Field`), so each unit solves a convex problem on bounded inputs and the regret bound of section 7d applies. On the first 2²⁴ tokens, tables of 2²⁰ cells, against the plain learner (bits per token, by stretches of 4.2 million tokens):
+
+| | 0–4.2M | 4.2–8.4M | 8.4–12.6M | 12.6–16.8M |
+|---|---:|---:|---:|---:|
+| the passage superposed (counts) | −0.138 | −0.146 | −0.145 | −0.144 |
+| the field, step 0.03 | −0.100 | −0.121 | −0.131 | −0.139 |
+| the field, step 0.1 | −0.124 | −0.141 | −0.150 | −0.156 |
+
+Unlike every counted view tried, its gain grows as the text grows: what the units learn about one context is used for every context that stands near it in the field. It is measured here early in the stream, which overstated E69 two to three times; it is to be registered on a later stretch, at the scale of its test.
+
 **A network beside the learner (theory, `IlmTheory.Beside`).** Trained on the loss of the join `a P_memory + (1 - a) P_network`, the network's gradient is its own gradient weighted by its responsibility for the token, `(1 - a) P_network / (a P_memory + (1 - a) P_network)`, which lies in [0, 1] and falls as the memory's probability rises: a token the memory already predicts asks little of the network. Registered at this machine's size as [E71](beside_the_mixer_on_cpu_protocol.md).
 
 ## 8. The next steps this note commits to
