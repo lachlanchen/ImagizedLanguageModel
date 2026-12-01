@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=48mm, xmode=log, log basis x=2, xlabel={tokens of context given to MiniMind}, ylabel={bits per token}, ymin=2, ymax=11.5,
+  xtick={1,2,4,8,16,32,64,128}, xticklabels={1,2,4,8,16,32,64,128}, legend style={at={(0.97,0.97)}, anchor=north east, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left,
+  tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
+\addplot[mark=*, mark size=1.3pt, thick, color=ilmred] coordinates {(1,11.019) (2,8.490) (4,6.668) (8,5.434) (16,4.538) (32,3.908) (64,3.474) (128,3.243)};
+\addplot[thick, dashed, color=ilmblue, domain=1:128] {4.422};
+\legend{{MiniMind, last $k$ tokens}, {view mixer, whole passage}}
+\end{axis}
+\end{tikzpicture}

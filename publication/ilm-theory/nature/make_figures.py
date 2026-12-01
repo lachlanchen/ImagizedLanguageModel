@@ -1027,10 +1027,51 @@ def main():
   tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
 \addplot[mark=*, mark size=1.3pt, thick, color=%s] coordinates {%s};
 \addplot[thick, dashed, color=%s, domain=20:28.7] {%s};
-\legend{view mixer, one pass, MiniMind (trained on all of it)}
+\legend{{view mixer, one pass}, {MiniMind, trained on all of it}}
 \end{axis}
 \end{tikzpicture}
 """.replace("\\\\", "\\") % (BLUE, coords(pts), RED, round(nw["network_bits_per_character"], 3)))
+    reach = load("minimind_baseline/network_by_context_length.json")
+    if reach:  # development: how far back the network's lead reaches
+        byk = sorted((int(k), v) for k, v in reach["by_context_length"].items())
+        num("ReachLearner", reach["full_context"]["learner"], "{:.2f}")
+        num("ReachNetwork", reach["full_context"]["network"], "{:.2f}")
+        for k, v in byk:
+            num("ReachK" + "ABCDEFGHIJ"[int(np.log2(k))], v, "{:.2f}")
+        num("ReachPositions", reach["positions"], "{:,d}")
+        (FIG / "fig_reach.tex").write_text(r"""\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=48mm, xmode=log, log basis x=2, xlabel={tokens of context given to MiniMind}, ylabel={bits per token}, ymin=2, ymax=11.5,
+  xtick={1,2,4,8,16,32,64,128}, xticklabels={1,2,4,8,16,32,64,128}, legend style={at={(0.97,0.97)}, anchor=north east, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left,
+  tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
+\addplot[mark=*, mark size=1.3pt, thick, color=%s] coordinates {%s};
+\addplot[thick, dashed, color=%s, domain=1:128] {%s};
+\legend{{MiniMind, last $k$ tokens}, {view mixer, whole passage}}
+\end{axis}
+\end{tikzpicture}
+""".replace("\\\\", "\\") % (RED, " ".join(f"({k},{v:.3f})" for k, v in byk), BLUE, round(reach["full_context"]["learner"], 3)))
+    e68 = load("e68_memory_used_better/result.json")
+    if e68 and "full" in e68["arms"]:
+        A = e68["arms"]
+        num("UseFullStretch", -A["full"]["stretch_minus_e65"]["mean"], "{:.3f}")
+        num("UseHalfStretch", -A["half"]["stretch_minus_e65"]["mean"], "{:.3f}")
+        num("UseSlice", A["full"]["slice_bits_per_character"])
+        num("UseSliceBase", A["e65"]["slice_bits_per_character"])
+        num("UseJoined", A["full"]["joined_with_minimind_bits_per_character"])
+        num("UseJoinGain", A["full"]["gain_over_minimind"])
+        num("UseHeld", sum(bool(v) for v in e68["predictions"].values()), "{:d}")
+        num("UsePredictions", len(e68["predictions"]), "{:d}")
+    e69 = load("e69_passage_superposed/result.json")
+    if e69:
+        D = e69["differences"]
+        num("BagTok", -D["tok_bag_minus_plain"]["mean"], "{:.3f}")
+        num("BagTokLo", -D["tok_bag_minus_plain"]["hi"], "{:.3f}")
+        num("BagTokHi", -D["tok_bag_minus_plain"]["lo"], "{:.3f}")
+        num("BagChr", -D["chr_bag_minus_plain"]["mean"], "{:.3f}")
+        num("BagChrLo", -D["chr_bag_minus_plain"]["hi"], "{:.3f}")
+        num("BagChrHi", -D["chr_bag_minus_plain"]["lo"], "{:.3f}")
+        num("BagBoth", -D["tok_both_minus_plain"]["mean"], "{:.3f}")
+        num("BagHeld", sum(bool(v) for v in e69["predictions"].values()), "{:d}")
+        num("BagPredictions", len(e69["predictions"]), "{:d}")
     pg = HERE / "figures/passage.json"
     if pg.exists() and e64:
         G = json.loads(pg.read_text())
