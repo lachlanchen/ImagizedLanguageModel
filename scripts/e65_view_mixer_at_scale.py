@@ -33,7 +33,7 @@ import e64_view_mixer as e64  # noqa: E402
 M = ROOT / "data/minimind"
 WORK = ROOT / "data/e65"
 EVID = ROOT / "references/evidence/e65_view_mixer_at_scale"
-FIRST, SLICE, BYTE, SAVE_EVERY = 8388606, 262145, 1_100_000_000, 1 << 24
+FIRST, SLICE, BYTE, SAVE_EVERY = 8388606, 262145, 1_100_000_000, 1 << 26  # a state is 5 GB: saved every 67 million signs
 POWERS = tuple(range(20, 29))
 UNKNOWN = math.log2(1114112)
 SHARES = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6)
@@ -97,15 +97,18 @@ def new_model(ids):
 
 
 def save(m, done, cpu, name="state"):
-    tmp = WORK / f"{name}_tmp"
-    if tmp.exists():
-        shutil.rmtree(tmp)
-    m.save(tmp)
-    (tmp / "progress.json").write_text(json.dumps(dict(done=int(done), cpu_seconds=cpu)) + "\n")
-    old = WORK / name
-    if old.exists():
-        shutil.rmtree(old)
-    tmp.rename(old)
+    """One copy only: the disk does not hold two. A marker stands while the files are written; a state with the marker is not used."""
+    d = WORK / name
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "saving").write_text("")
+    m.save(d)
+    (d / "progress.json").write_text(json.dumps(dict(done=int(done), cpu_seconds=cpu)) + "\n")
+    (d / "saving").unlink()
+
+
+def usable(name):
+    d = WORK / name
+    return (d / "progress.json").exists() and not (d / "saving").exists()
 
 
 def run():
@@ -115,7 +118,7 @@ def run():
     bits = np.lib.format.open_memmap(WORK / "bits.npy", mode="r+" if (WORK / "bits.npy").exists() else "w+", dtype=np.float32, shape=(T,))
     curve = json.loads((WORK / "curve.json").read_text()) if (WORK / "curve.json").exists() else {}
     state = WORK / "state"
-    if state.exists():
+    if usable("state"):
         m = mixer.Mixer.load(state)
         prog = json.loads((state / "progress.json").read_text())
         done, cpu = prog["done"], prog["cpu_seconds"]
@@ -209,7 +212,7 @@ def run_tokens():
     ids = np.asarray(np.memmap(WORK / "tokens.raw", dtype=np.int64, mode="r+"))
     bits = np.lib.format.open_memmap(WORK / "token_bits.npy", mode="r+" if (WORK / "token_bits.npy").exists() else "w+", dtype=np.float32, shape=(T,))
     state = WORK / "token_state"
-    if state.exists():
+    if usable("token_state"):
         m = mixer.Mixer.load(state)
         prog = json.loads((state / "progress.json").read_text())
         done, cpu = prog["done"], prog["cpu_seconds"]

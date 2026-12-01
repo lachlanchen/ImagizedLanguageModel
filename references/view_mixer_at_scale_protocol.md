@@ -48,7 +48,7 @@ An equal-quality comparison: prediction 3 says in advance that the quality is no
 
 ## Running
 
-`scripts/e65_view_mixer_at_scale.py`, restart-safe: the model's state is saved every 16 million characters and at each 2ᵏ, and the pass resumes from the last saved state; the bits of every character are kept in `data/e65`. Then the same script without an argument assembles `references/evidence/e65_view_mixer_at_scale/result.json`.
+`scripts/e65_view_mixer_at_scale.py`, restart-safe: the model's state is saved every 67 million signs (16 million as first written; the disk could not hold two 5 GB states, so one copy is kept and saved less often; changed on 1 December 2026 during the run, after two processes had been stopped by the machine's memory and disk limits; nothing that is measured depends on it) and at each 2ᵏ, and the pass resumes from the last saved state; the bits of every character are kept in `data/e65`. Then the same script without an argument assembles `references/evidence/e65_view_mixer_at_scale/result.json`.
 
 ## Resources
 
