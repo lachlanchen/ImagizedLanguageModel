@@ -34,6 +34,8 @@ python3 scripts/gpu/train_with_memory.py --mode mixer  --train train.txt --heldo
     --hidden 512 --layers 8 --hours 2 --train-tokens 50000000 --out runs/mixer
 ```
 
+`--mixer-settings e70` gives the network the learner with the settings of E70 (compact cells, the passage superposed, how a passage began) in place of E64's; use it only once E70's result says these become the settings for a large text, and report it as a further arm beside the registered one.
+
 `--train-tokens` caps the text the arms learn from, because the count memory of step 3 is held in RAM; 50 million tokens want roughly 32 GB. Lower it on a smaller machine and use the same number for every arm. The view mixer of step 4 has no such limit; steps 2 and 4 may be repeated with `--train-tokens 0` (the whole text; the mixer then takes a few hours on one core before training starts) and reported as a second pair.
 
 If only two runs fit your time, run steps 2 and 4: the mixer is the better learner of the two memories ([E64](../../references/view_mixer_result.md)) and step 3 is optional.

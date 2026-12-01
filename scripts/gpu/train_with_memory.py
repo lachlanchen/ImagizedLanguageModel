@@ -66,17 +66,23 @@ def memory_probabilities(train, held, vocab, folds, log):
     return pm, score(build(train), held)
 
 
-def mixer_probabilities(train, held, vocab, tok, log, bits=24):
+def mixer_probabilities(train, held, vocab, tok, log, bits=24, settings="e64"):
     """P_mixer of every training token and then of every held-out token: what the view mixer gave the token before learning from it."""
     from ilm import mixer
 
     first = train[: min(len(train), 6477372)]  # the signs' code is built from the first tokens only
     counts = np.bincount(first, minlength=vocab)
     same = [(0, ()), (0, (1,)), (0, (1, 2))]
-    table = mixer.views(orders=(1, 2, 3, 4, 5), skips=[(2,), (3,), (2, 3), (1, 3)], recent=8, recent_with_last=8, page=same, stretch=same)
+    opening = [((0,), ()), ((0,), (1,)), ((0, 1), ()), ((0, 1), (1,)), ((0,), (1, 2))] if settings == "e70" else ()
+    table = mixer.views(orders=(1, 2, 3, 4, 5), skips=[(2,), (3,), (2, 3), (1, 3)], recent=8, recent_with_last=8, page=same, stretch=same, opening=opening)
+    extra = {}
+    if settings == "e70":  # the settings of E70 for a large text: compact cells with E68's layout, the passage superposed, how the passage began
+        order = (table["offs"] > 0).sum(1)
+        with_mark = (table["auxc"] < 0).any(1) & (order > 0)
+        extra = dict(compact=2, more_bits=[2 if (table["chain"][i] == 1 and order[i] >= 2) else (-2 if with_mark[i] else 0) for i in range(len(order))], bag=16, bag_bits=24)
     line_end = tok("\n", add_special_tokens=False)["input_ids"]
     m = mixer.Mixer(mixer.tree_by_likeness(counts, mixer.neighbour_vectors(first, vocab)), table, content=mixer.content_signs(counts), page_sign=line_end[0] if len(line_end) == 1 else -1,
-                    bits=bits, high=2, match_min=4, stretch_len=4096)
+                    bits=bits, high=2, match_min=4, stretch_len=4096, **extra)
     ids = np.concatenate([train, held])
     got = np.zeros(len(ids), np.float32)
     step = 1 << 22
@@ -105,6 +111,7 @@ def main():
     ap.add_argument("--eval-minutes", type=float, default=5.0)
     ap.add_argument("--share", type=float, default=0.3, help="the memory's share a in the joined prediction during training")
     ap.add_argument("--folds", type=int, default=4)
+    ap.add_argument("--mixer-settings", choices=("e64", "e70"), default="e64", help="the view mixer's settings in --mode mixer: e64 as registered for E66, or e70 (for a large text, once E70 has decided)")
     ap.add_argument("--mixer-bits", type=int, default=24, help="log2 of the cells of a view's table in --mode mixer (24: about 5 GB in all; 22 for a small machine or a toy run)")
     ap.add_argument("--train-tokens", type=int, default=0, help="use only the first N training tokens (0: all)")
     ap.add_argument("--heldout-tokens", type=int, default=65536)
@@ -136,7 +143,7 @@ def main():
             z = np.load(cache)
             pm_train, pm_held = z["train"], z["held"]
         else:
-            pm_train, pm_held = memory_probabilities(train, held, vocab, a.folds, log) if a.mode == "memory" else mixer_probabilities(train, held, vocab, tok, log, a.mixer_bits)
+            pm_train, pm_held = memory_probabilities(train, held, vocab, a.folds, log) if a.mode == "memory" else mixer_probabilities(train, held, vocab, tok, log, a.mixer_bits, a.mixer_settings)
             np.savez(cache, train=pm_train, held=pm_held)
         memory_seconds = time.time() - t0
         log(f"memory written and all tokens scored in {memory_seconds:.0f} s; its bits per character on held-out text: {float(-np.log2(np.maximum(pm_held[1:], 1e-12)).mean()) / chars_per_token:.3f}")
