@@ -59,6 +59,13 @@ So the order of work is: (1) the model and its mathematics, for efficiency of le
 * **MiniMind** (github.com/jingyaogong/minimind, Apache-2.0), as read from its README on 1 December 2026: a conventional GPT with a 6,400-token BPE vocabulary; sizes 26M parameters (8 layers, width 512) and 64M (8 layers, width 768); pretraining text `pretrain_t2t_mini.jsonl`, 1.2 GB, mostly Chinese; about 1.2 hours of pretraining and 2.3 hours for pretraining plus fine-tuning on one RTX 3090. Its README reports no loss or perplexity as numbers; on C-Eval the 64M model scores 24.9%, which is chance for four choices.
 * **The comparison that follows from this:** the same training text, the same held-out text, one measure (bits per character), and the computation each learner used. This machine has four CPU cores and no GPU, so MiniMind cannot be trained here at its size; its released model can be scored here, and the scripts for our side run anywhere.
 
+## Later instructions the same day
+
+* "You don't have to use the superposition. You just need to find the most efficient algorithm and model. You first find the method, math and model, then work on it."
+* "You focus on the problem from the first principle."
+
+In answer: [`first_principles_of_efficient_language_learning.md`](first_principles_of_efficient_language_learning.md) reasons the problem from the ground up and governs what follows. Its core: facts belong to a memory written once; structure needs a notion of which contexts are alike; whether that notion can be learned by local one-pass updates is the one open question.
+
 ## Development outcomes kept for the record (not registered tests)
 
 * **Structure from Egyptian sign rows alone** (`ilm/discover.py`, `scripts/dev_discover_egyptian.py`; 94,704 words, 302,214 signs; scored on the development sentences): word boundaries from how badly neighbouring signs foretell each other, F1 0.50 to 0.53 where 31% of places are boundaries; twelve classes of words from the company they keep, purity 42.5% against 28.0% for the most frequent part of speech; finding another spelling of the same word among 1,844 words, mean reciprocal rank 0.043 by company (chance 0.004) and 0.328 by shared signs. Weak on a corpus this small. Parked as support work.
