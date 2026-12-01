@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Readers, One Passage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Same notebook as index.html. The network is drawn in ink blue, the view mixer in ember; pale means level. */
+:root {
+  --paper: #f3f5f8; --surface: #ffffff; --ink: #131b2c; --muted: #5b6579; --rule: #d6dce5;
+  --network: #1f5fbf; --mixer: #cf4f1b; --quiet: #8a93a6; --ref: #b8860b; --frozen: #6a3fb5; --good: #1d7a4b;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-cjk: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  --measure: 68ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d121c; --surface: #141b28; --ink: #e5e9f1; --muted: #9aa3b6; --rule: #263146;
+    --network: #7aa9ff; --mixer: #ff8b58; --quiet: #7c869b; --ref: #e3b341; --frozen: #b89af6; --good: #5ccf93; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0d121c; --surface: #141b28; --ink: #e5e9f1; --muted: #9aa3b6; --rule: #263146;
+  --network: #7aa9ff; --mixer: #ff8b58; --quiet: #7c869b; --ref: #e3b341; --frozen: #b89af6; --good: #5ccf93; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; padding: 0 16px 72px; }
+main { max-width: 1040px; margin: 0 auto; display: grid; gap: 64px; }
+header { padding-top: 56px; display: grid; gap: 18px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; }
+p { margin: 0; max-width: var(--measure); }
+.eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.18rem; }
+.net { color: var(--network); font-weight: 600; } .mix { color: var(--mixer); font-weight: 600; }
+section { display: grid; gap: 18px; }
+.plate { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; display: grid; gap: 14px; overflow: hidden; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.tile .n { font-family: var(--font-display); font-size: 2.3rem; font-weight: 700; line-height: 1.1; }
+.tile .l { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.tile .d { font-size: 0.92rem; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button.chip { font: 500 0.8rem var(--font-mono); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+button.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+button.chip:focus-visible { outline: 2px solid var(--network); outline-offset: 2px; }
+.passage { font-family: var(--font-cjk); font-size: 1.22rem; line-height: 2.05; word-break: break-all; }
+.passage span { padding: 3px 0; border-radius: 3px; cursor: default; }
+.passage span:hover, .passage span:focus { outline: 2px solid var(--ink); outline-offset: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font: 0.78rem var(--font-mono); color: var(--muted); }
+.bar { width: 220px; height: 12px; border-radius: 6px; border: 1px solid var(--rule); }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.note { font-size: 0.93rem; color: var(--muted); }
+svg { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+svg .lab { fill: var(--ink); } svg .cjk { font-family: var(--font-cjk); font-size: 14px; fill: var(--ink); }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+details { font-size: 0.9rem; } summary { cursor: pointer; font: 0.78rem var(--font-mono); color: var(--muted); }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 0.9rem; }
+th, td { text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { font: 500 0.74rem var(--font-mono); color: var(--muted); }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font: 0.78rem/1.45 var(--font-mono); padding: 7px 10px; border-radius: 6px; opacity: 0; transition: opacity .08s; z-index: 10; max-width: 280px; }
+#tip b { font-family: var(--font-cjk); font-size: 1rem; }
+.classes { display: flex; flex-wrap: wrap; gap: 6px; }
+.classes span { font-family: var(--font-cjk); border: 1px solid var(--rule); border-radius: 6px; padding: 1px 8px; font-size: 0.95rem; }
+footer { color: var(--muted); font-size: 0.9rem; display: grid; gap: 8px; }
+</style>
+<body>
+<div id="tip" role="status"></div>
+<main>
+<header>
+  <div class="eyebrow">Imagized language model · tests E64, E65 and E67 · 1 December 2026</div>
+  <h1>Two readers, one passage</h1>
+  <p class="lede">A <span class="mix">view mixer</span> learns by counting, in one pass, on one processor. <span class="net">MiniMind</span> is a small transformer trained on a graphics card. Both guess every next token of the same text. Here is where each is the surer of the two.</p>
+</header>
+
+<section>
+  <div class="tiles" id="tiles"></div>
+  <p class="note">Bits per character on a slice of MiniMind's own training text; fewer is better. The mixer had read the first 2% of that text.</p>
+</section>
+
+<section>
+  <h2>Read a passage with both</h2>
+  <p>Each token is tinted by who needed fewer bits to guess it. Point at a token for the numbers.</p>
+  <div class="plate">
+    <div class="row" id="pick"></div>
+    <div class="row" id="mode"></div>
+    <div class="passage" id="passage" lang="zh"></div>
+    <div class="legend" id="legend"></div>
+    <p class="note" id="psum"></p>
+  </div>
+</section>
+
+<section>
+  <h2>The network's lead grows as the passage goes on</h2>
+  <p>Bits per token by how far into its passage a token stands. The network gains more from every character it has read.</p>
+  <div class="plate"><div id="place"></div><div class="legend"><span class="key"><i style="background:var(--mixer)"></i>view mixer</span><span class="key"><i style="background:var(--network)"></i>MiniMind</span></div><details><summary>Table</summary><div id="place-t"></div></details></div>
+</section>
+
+<section>
+  <h2>The gap is mostly punctuation and small words</h2>
+  <p>The fourteen tokens that carry most of the gap. The network knows where a sentence stands: when a clause ends, when a bracket closes.</p>
+  <div class="plate"><div id="carry"></div><div class="legend"><span class="key"><i style="background:var(--mixer)"></i>view mixer</span><span class="key"><i style="background:var(--network)"></i>MiniMind</span><span>bits per token</span></div><details><summary>Table</summary><div id="carry-t"></div></details></div>
+</section>
+
+<section id="structure-s">
+  <h2>So the mixer learned to keep track of sentences</h2>
+  <p>Told nothing about punctuation, it chose for itself which signs to keep track of, by counting. This is what that saved, beside what hand-made punctuation rules save.</p>
+  <div class="plate"><div id="structure"></div><div class="legend"><span class="key"><i style="background:var(--mixer)"></i>marks it found</span><span class="key"><i style="background:var(--frozen)"></i>marks given by hand</span><span>bits per character saved</span></div><details><summary>Table</summary><div id="structure-t"></div></details></div>
+</section>
+
+<section>
+  <h2>Three texts, four learners</h2>
+  <p>One pass over the training text, then the test text. The mixer goes on learning while it reads; frozen after training it is much worse.</p>
+  <div class="plate"><div id="texts"></div><div class="legend"><span class="key"><i style="background:var(--quiet)"></i>count system</span><span class="key"><i style="background:var(--ref)"></i>reference compressor</span><span class="key"><i style="background:var(--frozen)"></i>view mixer, frozen</span><span class="key"><i style="background:var(--mixer)"></i>view mixer</span><span>bits per character</span></div><details><summary>Table</summary><div id="texts-t"></div></details></div>
+</section>
+
+<section id="scale-s" hidden>
+  <h2>With all of the baseline's text</h2>
+  <p>The same mixer reading MiniMind's whole pretraining text once, in order. Loss on the same slice after each doubling of what it has read.</p>
+  <div class="plate"><div id="scale"></div><details><summary>Table</summary><div id="scale-t"></div></details></div>
+</section>
+
+<footer>
+  <p id="foot"></p>
+  <p>Every number is read from a frozen result file of the repository (<code>references/evidence/e64_view_mixer</code>, <code>e67_sentence_structure</code>, <code>e65_view_mixer_at_scale</code>). Two faults in how the first test was measured were found after it ran and are corrected here; both had favoured the mixer.</p>
+</footer>
+</main>
+<script>
+const D = /*DATA*/;
+const $ = (id) => document.getElementById(id);
+const tip = $("tip");
+const show = (e, html) => { tip.innerHTML = html; tip.style.opacity = 1; const w = tip.offsetWidth, x = Math.min(window.innerWidth - w - 8, e.clientX + 14); tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px"; };
+const hide = () => { tip.style.opacity = 0; };
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const f = (x, n = 2) => x.toFixed(n);
+const el = (tag, attrs = {}, kids = []) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); kids.forEach((c) => e.appendChild(c)); return e; };
+const txt = (s, attrs) => { const t = el("text", attrs); t.textContent = s; return t; };
+const table = (id, head, rows) => { $(id).innerHTML = "<table><tr>" + head.map((h) => `<th>${h}</th>`).join("") + "</tr>" + rows.map((r) => "<tr>" + r.map((c) => `<td>${c}</td>`).join("") + "</tr>").join("") + "</table>"; };
+
+// tiles
+const S = D.slice;
+$("tiles").innerHTML = [["MiniMind", f(S.network, 3), "26 million weights, about an hour on a graphics card", "net"], ["View mixer", f(S.learner_characters, 3), "one pass, a few minutes on one processor", "mix"], ["The two together", f(S.joined, 3), `${f(S.gain, 3)} better than MiniMind alone`, ""]]
+  .map(([l, n, d, c]) => `<div class="tile"><div class="l">${l}</div><div class="n ${c}">${n}</div><div class="d">${d}</div></div>`).join("");
+
+// passage
+let cur = 0, mode = "diff";
+const modes = [["diff", "who was surer"], ["m", "mixer's bits"], ["n", "MiniMind's bits"]];
+const tint = (t) => {
+  if (mode === "diff") { const d = Math.max(-8, Math.min(8, t.m - t.n)), a = Math.round(Math.pow(Math.abs(d) / 8, 0.7) * 62); return `color-mix(in srgb, var(${d > 0 ? "--network" : "--mixer"}) ${a}%, var(--surface))`; }
+  const a = Math.round(Math.pow(Math.min(t[mode], 16) / 16, 0.8) * 62); return `color-mix(in srgb, var(${mode === "m" ? "--mixer" : "--network"}) ${a}%, var(--surface))`;
+};
+function drawPassage() {
+  const P = D.passages[cur], box = $("passage"); box.innerHTML = "";
+  P.tokens.forEach((t) => {
+    const s = document.createElement("span"); s.textContent = t.t; s.tabIndex = 0; s.style.background = tint(t);
+    const html = `<b>${esc(t.t)}</b><br>view mixer ${f(t.m)} bits<br>MiniMind ${f(t.n)} bits<br>${t.at} characters into the passage`;
+    s.addEventListener("mousemove", (e) => show(e, html)); s.addEventListener("mouseleave", hide);
+    s.addEventListener("focus", () => { const r = s.getBoundingClientRect(); show({ clientX: r.left, clientY: r.bottom }, html); }); s.addEventListener("blur", hide);
+    box.appendChild(s);
+  });
+  $("psum").textContent = `First ${P.characters} characters of this passage: the view mixer needed ${f(P.mixer)} bits per character, MiniMind ${f(P.network)}.`;
+  $("legend").innerHTML = mode === "diff"
+    ? `<span class="mix">the mixer was surer</span><span class="bar" style="background:linear-gradient(90deg, color-mix(in srgb, var(--mixer) 62%, var(--surface)), var(--surface), color-mix(in srgb, var(--network) 62%, var(--surface)))"></span><span class="net">the network was surer</span><span>up to 8 bits either way</span>`
+    : `<span>0 bits</span><span class="bar" style="background:linear-gradient(90deg, var(--surface), color-mix(in srgb, var(${mode === "m" ? "--mixer" : "--network"}) 62%, var(--surface)))"></span><span>16 bits or more for the token</span>`;
+  [...$("pick").children].forEach((b, i) => b.setAttribute("aria-pressed", i === cur));
+  [...$("mode").children].forEach((b, i) => b.setAttribute("aria-pressed", modes[i][0] === mode));
+}
+D.passages.forEach((_, i) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = "passage " + (i + 1); b.onclick = () => { cur = i; drawPassage(); }; $("pick").appendChild(b); });
+modes.forEach(([k, l]) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = l; b.onclick = () => { mode = k; drawPassage(); }; $("mode").appendChild(b); });
+drawPassage();
+
+// line chart by place
+(function () {
+  const W = 760, H = 300, L = 46, R = 140, T = 16, B = 48, rows = D.place, ymax = 7;
+  const x = (i) => L + (W - L - R) * i / (rows.length - 1), y = (v) => T + (H - T - B) * (1 - v / ymax);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Bits per token by place in the passage" });
+  for (let v = 0; v <= ymax; v += 1) { svg.appendChild(el("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v), "stroke-opacity": v ? 0.6 : 1 })); svg.appendChild(txt(v, { x: L - 8, y: y(v) + 4, "text-anchor": "end" })); }
+  rows.forEach((r, i) => svg.appendChild(txt(r.kind.replace(" and more", "+"), { x: x(i), y: H - B + 18, "text-anchor": "middle" })));
+  svg.appendChild(txt("characters into the passage", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle" }));
+  svg.appendChild(txt("bits per token", { x: L, y: T - 4 }));
+  [["mixer", "--mixer", "view mixer"], ["network", "--network", "MiniMind"]].forEach(([k, c, name]) => {
+    svg.appendChild(el("polyline", { points: rows.map((r, i) => `${x(i)},${y(r[k])}`).join(" "), fill: "none", stroke: `var(${c})`, "stroke-width": 2 }));
+    rows.forEach((r, i) => { const d = el("circle", { cx: x(i), cy: y(r[k]), r: 5, fill: `var(${c})`, stroke: "var(--surface)", "stroke-width": 2 }); const h = el("circle", { cx: x(i), cy: y(r[k]), r: 16, fill: "transparent" });
+      h.addEventListener("mousemove", (e) => show(e, `${name}<br>${r.kind} characters in<br>${f(r[k])} bits per token<br>${f(100 * r.share, 1)}% of tokens`)); h.addEventListener("mouseleave", hide); svg.appendChild(d); svg.appendChild(h); });
+    const last = rows[rows.length - 1]; svg.appendChild(txt(`${name} ${f(last[k])}`, { x: x(rows.length - 1) + 10, y: y(last[k]) + 4, class: "lab" }));
+  });
+  $("place").appendChild(svg);
+  table("place-t", ["Characters into the passage", "Share of tokens", "View mixer", "MiniMind"], rows.map((r) => [r.kind, f(100 * r.share, 1) + "%", f(r.mixer), f(r.network)]));
+})();
+
+// dumbbells: tokens that carry the gap
+(function () {
+  const rows = D.carriers, W = 760, rh = 26, L = 70, R = 60, T = 24, H = T + rows.length * rh + 28, xmax = 8;
+  const x = (v) => L + (W - L - R) * v / xmax;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Tokens that carry the gap" });
+  for (let v = 0; v <= xmax; v += 2) { svg.appendChild(el("line", { class: "grid", x1: x(v), x2: x(v), y1: T, y2: H - 28 })); svg.appendChild(txt(v, { x: x(v), y: H - 10, "text-anchor": "middle" })); }
+  rows.forEach((r, i) => {
+    const y = T + i * rh + rh / 2;
+    svg.appendChild(txt(r.token.replace("\n", "↵"), { x: L - 12, y: y + 5, "text-anchor": "end", class: "cjk" }));
+    svg.appendChild(el("line", { x1: x(r.network), x2: x(r.mixer), y1: y, y2: y, stroke: "var(--rule)", "stroke-width": 3 }));
+    svg.appendChild(el("circle", { cx: x(r.network), cy: y, r: 5.5, fill: "var(--network)", stroke: "var(--surface)", "stroke-width": 2 }));
+    svg.appendChild(el("circle", { cx: x(r.mixer), cy: y, r: 5.5, fill: "var(--mixer)", stroke: "var(--surface)", "stroke-width": 2 }));
+    const h = el("rect", { x: 0, y: y - rh / 2, width: W, height: rh, fill: "transparent" });
+    h.addEventListener("mousemove", (e) => show(e, `<b>${esc(r.token)}</b> &nbsp;${r.count.toLocaleString()} times<br>view mixer ${f(r.mixer)} bits<br>MiniMind ${f(r.network)} bits<br>${f(100 * r.share, 1)}% of the whole gap`)); h.addEventListener("mouseleave", hide); svg.appendChild(h);
+  });
+  $("carry").appendChild(svg);
+  table("carry-t", ["Token", "Times in the slice", "View mixer", "MiniMind", "Share of the gap"], rows.map((r) => [esc(r.token), r.count.toLocaleString(), f(r.mixer), f(r.network), f(100 * r.share, 1) + "%"]));
+})();
+
+// grouped bars
+function bars(id, groups, series, ymin, ymax, step, tableId, head) {
+  const W = 760, H = 300, L = 46, R = 12, T = 16, B = 40, gw = (W - L - R) / groups.length, bw = Math.min(26, (gw - 28) / series.length - 2);
+  const y = (v) => T + (H - T - B) * (1 - (v - ymin) / (ymax - ymin));
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+  for (let v = ymin; v <= ymax + 1e-9; v += step) { svg.appendChild(el("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v) })); svg.appendChild(txt(f(v, step < 0.1 ? 2 : step < 1 ? 1 : 0), { x: L - 8, y: y(v) + 4, "text-anchor": "end" })); }
+  groups.forEach((g, i) => {
+    const x0 = L + gw * i + (gw - series.length * (bw + 2)) / 2;
+    series.forEach(([k, c, name], j) => {
+      const v = g[k]; if (v == null) return;
+      const r = el("path", { d: `M${x0 + j * (bw + 2)},${y(ymin)} V${y(v) + 4} q0,-4 4,-4 h${bw - 8} q4,0 4,4 V${y(ymin)} Z`, fill: `var(${c})` });
+      r.addEventListener("mousemove", (e) => show(e, `${g.name}<br>${name}<br>${f(v, 3)} bits per character`)); r.addEventListener("mouseleave", hide); svg.appendChild(r);
+    });
+    svg.appendChild(txt(g.name, { x: L + gw * i + gw / 2, y: H - B + 20, "text-anchor": "middle", class: "lab" }));
+  });
+  $(id).appendChild(svg);
+  table(tableId, head, groups.map((g) => [g.name].concat(series.map(([k]) => g[k] == null ? "" : f(g[k], 3)))));
+}
+bars("texts", D.texts, [["count_system", "--quiet", "count system"], ["reference", "--ref", "reference compressor"], ["frozen", "--frozen", "view mixer, frozen"], ["mixer", "--mixer", "view mixer"]], 0, 7, 1, "texts-t", ["Text", "Count system", "Reference", "Mixer, frozen", "Mixer"]);
+if (D.structure) {
+  const names = ["Chinese Wikipedia, characters", "MiniMind's text, tokens", "MiniMind's text, characters"];
+  const G = D.structure.learners.map((l, i) => ({ name: names[i], found: l.none - l.found, given: l.none - l.given, none: l.none }));
+  bars("structure", G, [["found", "--mixer", "marks it found"], ["given", "--frozen", "marks given by hand"]], 0, 0.14, 0.02, "structure-t", ["Learner", "Saved by marks it found", "Saved by marks given by hand"]);
+  const c = document.createElement("div"); c.className = "classes"; c.innerHTML = "<span style='border:none;font:0.78rem var(--font-mono);color:var(--muted)'>with MiniMind's tokens it chose to keep track of</span>" + D.structure.learners[1].found_classes.map((g) => "<span>" + g.map((s) => esc(s.replace("\n", "↵"))).join(" ") + "</span>").join("");
+  $("structure").appendChild(c);
+} else { $("structure-s").hidden = true; }
+if (D.scale) {
+  $("scale-s").hidden = false;
+  const pts = D.scale.curve.concat([D.scale.final]), W = 760, H = 300, L = 46, R = 120, T = 16, B = 44, lo = Math.log2(pts[0].characters), hi = Math.log2(pts[pts.length - 1].characters);
+  const x = (n) => L + (W - L - R) * (Math.log2(n) - lo) / (hi - lo), y = (v) => T + (H - T - B) * (1 - (v - 2) / 2.5);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+  for (let v = 2; v <= 4.5; v += 0.5) { svg.appendChild(el("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v) })); svg.appendChild(txt(f(v, 1), { x: L - 8, y: y(v) + 4, "text-anchor": "end" })); }
+  pts.forEach((p, i) => { if (i % 2 === 0 || i === pts.length - 1) svg.appendChild(txt((p.characters / 1e6 >= 10 ? Math.round(p.characters / 1e6) : f(p.characters / 1e6, 0)) + "M", { x: x(p.characters), y: H - B + 20, "text-anchor": "middle" })); });
+  svg.appendChild(el("line", { x1: L, x2: W - R, y1: y(D.scale.network), y2: y(D.scale.network), stroke: "var(--network)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
+  svg.appendChild(txt("MiniMind " + f(D.scale.network, 3), { x: W - R + 8, y: y(D.scale.network) + 4, class: "lab" }));
+  svg.appendChild(el("polyline", { points: pts.map((p) => `${x(p.characters)},${y(p.bits)}`).join(" "), fill: "none", stroke: "var(--mixer)", "stroke-width": 2 }));
+  pts.forEach((p) => { const c = el("circle", { cx: x(p.characters), cy: y(p.bits), r: 5, fill: "var(--mixer)", stroke: "var(--surface)", "stroke-width": 2 }); const h = el("circle", { cx: x(p.characters), cy: y(p.bits), r: 16, fill: "transparent" });
+    h.addEventListener("mousemove", (e) => show(e, `after ${(p.characters / 1e6).toFixed(1)} million characters<br>${f(p.bits, 3)} bits per character`)); h.addEventListener("mouseleave", hide); svg.appendChild(c); svg.appendChild(h); });
+  svg.appendChild(txt("view mixer " + f(D.scale.final.bits, 3), { x: W - R + 8, y: y(D.scale.final.bits) + 4, class: "lab" }));
+  svg.appendChild(txt("characters read before the slice", { x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle" }));
+  $("scale").appendChild(svg);
+  table("scale-t", ["Characters read", "Bits per character on the slice"], pts.map((p) => [p.characters.toLocaleString(), f(p.bits, 3)]));
+}
+$("foot").textContent = `The slice is ${S.characters.toLocaleString()} characters (${S.tokens.toLocaleString()} of MiniMind's tokens). The mixer was the surer of the two on ${Math.round(100 * S.learner_better)}% of tokens. ${D.predictions.held} of ${D.predictions.of} predictions registered for the first test held` + (D.structure ? `, and ${D.structure.held} of ${D.structure.of} for the test of sentence marks.` : ".");
+</script>
+</body>
+</html>

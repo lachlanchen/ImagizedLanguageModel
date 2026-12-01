@@ -14,7 +14,7 @@ STORED = {".gz", ".parquet", ".png", ".pdf", ".npz", ".safetensors", ".zip"}
 SCRIPTS = ["e5*.py", "e6*.py", "dev_*.py", "summarize_e13.py", "score_causal_lm.py", "gpu/*", "e1*.py", "e2*.py", "e3*.py", "e4*.py", "etym/*.py", "prepare_hand.py", "measure_reader.py", "relaunch_tests.sh", "train_zh_*.py", "train_cross_era.py", "train_cuneiform.py", "train_ptlm.py", "train_token_lm.py",
            "evaluate_ptlm.py", "prepare_zh_glyph.py", "prepare_evobc.py", "prepare_cuneiform.py", "prepare_ptlm*.py", "summarize_e4.py",
            "summarize_e6.py", "summarize_ptlm_efficiency.py", "summarize_frontier.py", "gate_auc.py", "prune_ptlm_memory.py", "build_mkn_memory.py",
-           "analyze_morphology_e5.py", "extract_dynamics_v3.py", "lean_graph.py", "build_theory_visual.py", "build_eras_block.py",
+           "analyze_morphology_e5.py", "extract_dynamics_v3.py", "lean_graph.py", "build_theory_visual.py", "build_mixer_visual.py", "build_eras_block.py",
            "write_e19_result.py", "make_bundle.py", "run_queue.sh", "build_reader_en.py", "build_eye_memory.py", "test_chain.sh"]
 DOCS = ["ptlm_*", "ilm_*theory*", "ilm_etymology_protocol*", "ilm_first_principles_*", "ilm_multiform_protocol*", "ilm_u_protocol*", "zh_*",
         "cuneiform_protocol*", "counts_cache_induction_*", "cross_era_*", "word_discovery_protocol*", "contextual_reading_*", "sound_in_shape_*",
