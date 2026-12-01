@@ -5,9 +5,9 @@
 \begin{tikzpicture}
 \pgfplotsset{every axis/.append style={label style={font=\scriptsize},tick label style={font=\scriptsize},legend style={font=\scriptsize,draw=none,fill=none},axis lines=left}}
 \begin{axis}[name=a0,width=10.2cm,height=6.4cm,xmode=log,xlabel={training cost (CPU-seconds)},ylabel={test bits per character},title={\small\textbf{a}\enspace Chinese Wikipedia},legend style={at={(0.98,0.98)},anchor=north east}]
-\addplot[tfm,thick,mark=*,mark size=1.6pt] coordinates {(4883.6,7.6825) (9055.2,6.8854) (22893.2,6.5879) (40040.6,6.4109) (54536.8,6.3022) (65483.0,6.2120) (78506.1,6.1560) (93163.3,6.1098)};
+\addplot[tfm,thick,mark=*,mark size=1.6pt] coordinates {(4883.6,7.6825) (9055.2,6.8854) (22893.2,6.5879) (40040.6,6.4109) (54536.8,6.3022) (65483.0,6.2120) (78506.1,6.1560) (93163.3,6.1098) (107017.1,6.0892) (121392.2,6.0884)};
 \addlegendentry{table transformer}
-\addplot[tfm,dashed,mark=o,mark size=1.4pt] coordinates {(122.1,9.8417) (244.2,9.8464) (488.4,9.4793) (976.7,8.9547) (1953.4,8.5197) (3906.9,7.6673)};
+\addplot[tfm,dashed,mark=o,mark size=1.4pt] coordinates {(152.6,9.8417) (305.2,9.8464) (610.5,9.4793) (1220.9,8.9547) (2441.8,8.5197) (4883.6,7.6673)};
 \addlegendentry{table transformer, within its first pass}
 \addplot[cnt,thick,mark=square,mark size=1.8pt] coordinates {(0.242,8.4158) (0.569,7.7222) (1.167,7.2476) (2.843,6.7856) (4.912,6.4039) (8.742,6.0783)};
 \addlegendentry{count memory on $2^{k}$ training symbols}

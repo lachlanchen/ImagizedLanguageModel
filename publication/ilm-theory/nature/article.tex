@@ -359,6 +359,7 @@ E6 & Can the count memory be pruned at matched quality? & Yes: 7.3 times smaller
 E7 & Does a copy gate that sees page statistics help? & No: no score moved beyond its interval \\
 E4 & Does a pixel lexicon beat a table for Chinese? & No overall ($+$1.32 bits); yes on unseen characters ($-$19.8 bits) \\
 E11 & Does a pixel model add more to counts than a table model does? & No overall ($+$0.062 bits; 0.044 to 0.083); yes on unseen characters ($-$6.7 bits) \\
+E11b & Does a two-million-parameter transformer given ten scheduled passes reach the count memory on Chinese Wikipedia? & No: \nTLastBits{} against \nKNBits{} after \nTLastCPU{} CPU-seconds of training; by the protocol, more than 950 times the memory's cost \\
 E12a & Does the pixel reader survive a change of typeface? & No: $+$4.8 bits in a serif face \\
 E12b & Does training on text discover radicals? & No: nearest-neighbour radical accuracy is 77\% for raw pixels, 75\% untrained, 66\% trained \\
 E12e & Is nearest-shape recognition enough for a two-part reader? & No: $+$1.41 bits against a bar of 0.5 \\

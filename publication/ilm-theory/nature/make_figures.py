@@ -92,6 +92,7 @@ def main():
     num("TPasses", len(passes), "{:d}")
     num("TLastBits", passes[-1]["all"])
     num("TLastCPU", t_cpu[-1][0], "{:,.0f}")
+    num("TLastHours", t_cpu[-1][0] / 3600, "{:.0f}")
     num("TFirstBits", passes[0]["all"])
     num("TFirstCPU", t_cpu[0][0], "{:,.0f}")
     # compute multiplier at the quality the transformer has reached: smallest count memory at or below it
