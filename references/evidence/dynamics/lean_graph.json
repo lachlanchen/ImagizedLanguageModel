@@ -2151,6 +2151,110 @@
    "doc": "**A longer page forgives more.** If every word of a page of `n` words adds at least `m > 0` in favour of a class and none adds more than `B`, any `k` words with `B * k < m * n` may be skipped: the number that may be skipped grows with the page.",
    "statement": "theorem longer_page_forgives_more [DecidableEq W] (page skipped : Finset W) (d : W → ℝ) (m B : ℝ) (hsub : skipped ⊆ page) (hm : ∀ w ∈ page, m ≤ d w) (hB : ∀ w ∈ skipped, d w ≤ B) (hk : B * skipped.card < m * page.card) : 0 < ∑ w in page \\ skipped, d w",
    "audited": false
+  },
+  {
+   "id": "paths_sum_to_one",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "The probabilities of all the signs of a tree sum to one, whatever the answers' probabilities are.",
+   "statement": "theorem paths_sum_to_one {α : Type} (t : Tree α) : (t.leaves.map Prod.snd).sum = 1",
+   "audited": false
+  },
+  {
+   "id": "odds_multiply",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "The odds of \"yes\" after seeing two things that are independent given the answer are the odds after each, multiplied, over the odds before either. `π`: probability of yes beforehand; `a₁ a₀`: how likely the first thing is under yes and under no; `b₁ b₀`: the second.",
+   "statement": "theorem odds_multiply {π a₁ a₀ b₁ b₀ : ℝ} (hπ : 0 < π) (hπ' : π < 1) (ha₀ : 0 < a₀) (hb₀ : 0 < b₀) : (π * a₁ * b₁) / ((1 - π) * a₀ * b₀) = ((π * a₁) / ((1 - π) * a₀)) * ((π * b₁) / ((1 - π) * b₀)) / (π / (1 - π))",
+   "audited": false
+  },
+  {
+   "id": "evidence_adds_in_the_exponent",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "The same in the exponent: the log odds given both are the log odds given each, added, less the log odds beforehand. This is what a unit with weights one computes.",
+   "statement": "theorem evidence_adds_in_the_exponent {π a₁ a₀ b₁ b₀ : ℝ} (hπ : 0 < π) (hπ' : π < 1) (ha₁ : 0 < a₁) (ha₀ : 0 < a₀) (hb₁ : 0 < b₁) (hb₀ : 0 < b₀) : Real.log ((π * a₁ * b₁) / ((1 - π) * a₀ * b₀)) = Real.log ((π * a₁) / ((1 - π) * a₀)) + Real.log ((π * b₁) / ((1 - π) * b₀)) - Real.log (π / (1 - π))",
+   "audited": false
+  },
+  {
+   "id": "squash_pos",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem squash_pos (z : ℝ) : 0 < squash z",
+   "audited": false
+  },
+  {
+   "id": "squash_lt_one",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem squash_lt_one (z : ℝ) : squash z < 1",
+   "audited": false
+  },
+  {
+   "id": "loss_of_yes",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "When the answer is yes the loss is the cost in nats of having said `squash z`.",
+   "statement": "theorem loss_of_yes (z : ℝ) : loss 1 z = -Real.log (squash z)",
+   "audited": false
+  },
+  {
+   "id": "loss_of_no",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "When the answer is no the loss is the cost in nats of having said `1 - squash z` for no.",
+   "statement": "theorem loss_of_no (z : ℝ) : loss 0 z = -Real.log (1 - squash z)",
+   "audited": false
+  },
+  {
+   "id": "loss_above_tangent",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "The loss lies above its tangent at every point: moving the sum from `a` to `b` costs at least the slope at `a`, which is `squash a - y`, times the move.",
+   "statement": "theorem loss_above_tangent (y a b : ℝ) : loss y a + (squash a - y) * (b - a) ≤ loss y b",
+   "audited": false
+  },
+  {
+   "id": "loss_convex",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "The loss is convex in the sum, hence in the weights (the sum is linear in them): between two sums it lies below the straight line.",
+   "statement": "theorem loss_convex (y a b θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1) : loss y (θ * a + (1 - θ) * b) ≤ θ * loss y a + (1 - θ) * loss y b",
+   "audited": false
+  },
+  {
+   "id": "steps_telescope",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "Steps `w (t+1) = w t - η • g t` telescope: what the directions `g t` gained against a fixed point `u` is the distance closed, over `2η`, plus `η/2` times the squared lengths of the steps' directions.",
+   "statement": "theorem steps_telescope (w g : ℕ → E) (u : E) {η : ℝ} (hη : 0 < η) (hstep : ∀ t, w (t + 1) = w t - η • g t) (T : ℕ) : ∑ t in range T, ⟪g t, w t - u⟫ = (‖w 0 - u‖ ^ 2 - ‖w T - u‖ ^ 2) / (2 * η) + η / 2 * ∑ t in range T, ‖g t‖ ^ 2",
+   "audited": false
+  },
+  {
+   "id": "unit_within_best_fixed_weights",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "**A unit is never far behind the best fixed weights.** Inputs `x t` no longer than `X`, answers `y t` between 0 and 1, and a unit that after every answer moves its weights by `η` times its error times its input. Then over any `T` answers, whatever they are, its total loss exceeds the total loss of any fixed weights `u` by at most `‖w 0 - u‖² / (2η) + η T X² / 2`.",
+   "statement": "theorem unit_within_best_fixed_weights (x : ℕ → E) (y : ℕ → ℝ) (w : ℕ → E) (u : E) {η X : ℝ} (hη : 0 < η) (hy : ∀ t, 0 ≤ y t ∧ y t ≤ 1) (hx : ∀ t, ‖x t‖ ≤ X) (hstep : ∀ t, w (t + 1) = w t - η • ((squash ⟪w t, x t⟫ - y t) • x t)) (T : ℕ) : ∑ t in range T, loss (y t) ⟪w t, x t⟫ - ∑ t in range T, loss (y t) ⟪u, x t⟫ ≤ ‖w 0 - u‖ ^ 2 / (2 * η) + η * T * X ^ 2 / 2",
+   "audited": false
+  },
+  {
+   "id": "bound_with_the_best_step",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "With the step chosen for the length of the text, a unit that starts from nothing is within `‖u‖ X √T` of any fixed weights `u`.",
+   "statement": "theorem bound_with_the_best_step {D X : ℝ} {T : ℕ} (hD : 0 < D) (hX : 0 < X) (hT : 0 < T) : D ^ 2 / (2 * (D / (X * Real.sqrt T))) + (D / (X * Real.sqrt T)) * T * X ^ 2 / 2 = D * X * Real.sqrt T",
+   "audited": false
+  },
+  {
+   "id": "excess_per_answer_vanishes",
+   "module": "Mixer",
+   "kind": "theorem",
+   "doc": "The excess over the best fixed weights, shared among the answers, goes to nothing: for any margin there is a length of text from which `D X √T / T` stays below it.",
+   "statement": "theorem excess_per_answer_vanishes {D X ε : ℝ} (hD : 0 ≤ D) (hX : 0 ≤ X) (hε : 0 < ε) : ∃ T₀ : ℕ, ∀ T : ℕ, T₀ ≤ T → 0 < T → D * X * Real.sqrt T / T ≤ ε",
+   "audited": false
   }
  ],
  "edges": [
@@ -2737,9 +2841,41 @@
   {
    "source": "gist_survives_skipping",
    "target": "longer_page_forgives_more"
+  },
+  {
+   "source": "odds_multiply",
+   "target": "evidence_adds_in_the_exponent"
+  },
+  {
+   "source": "squash_lt_one",
+   "target": "loss_above_tangent"
+  },
+  {
+   "source": "squash_pos",
+   "target": "loss_above_tangent"
+  },
+  {
+   "source": "loss_above_tangent",
+   "target": "loss_convex"
+  },
+  {
+   "source": "loss_above_tangent",
+   "target": "unit_within_best_fixed_weights"
+  },
+  {
+   "source": "squash_lt_one",
+   "target": "unit_within_best_fixed_weights"
+  },
+  {
+   "source": "squash_pos",
+   "target": "unit_within_best_fixed_weights"
+  },
+  {
+   "source": "steps_telescope",
+   "target": "unit_within_best_fixed_weights"
   }
  ],
- "audited": 230,
+ "audited": 243,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -2768,6 +2904,7 @@
   "PageDecides",
   "Camera",
   "Layers",
-  "Gist"
+  "Gist",
+  "Mixer"
  ]
 }

@@ -53,15 +53,35 @@ def main():
     n = len(vocab)
     counts = np.bincount(tr, minlength=n)
     kind = opt.get("tree", "frequency")
-    tree = mixer.tree_by_frequency(counts) if kind == "frequency" else mixer.tree_by_likeness(counts, mixer.neighbour_vectors(tr, n))
+    if kind == "frequency":
+        tree = mixer.tree_by_frequency(counts)
+    else:  # likeness: by the company a sign keeps; visual: by the shape of its glyph; both: the two side by side
+        parts = []
+        if kind in ("likeness", "both"):
+            parts.append(mixer.neighbour_vectors(tr, n))
+        if kind in ("visual", "both"):
+            G = np.load(ROOT / "data/zh_glyph/glyphs.npy")[:n].reshape(n, -1).astype(np.float64) / 255.0
+            G -= G.mean(0)
+            U, S, _ = np.linalg.svd(G, full_matrices=False)
+            V = U[:, :64] * S[:64]
+            parts.append(float(opt.get("visual_weight", 1.0)) * V / np.maximum(np.linalg.norm(V, axis=1, keepdims=True), 1e-9))
+        tree = mixer.tree_by_likeness(counts, np.concatenate(parts, axis=1))
+    ids = np.concatenate([tr, he])
     orders = tuple(range(1, int(opt.get("orders", 6)) + 1))
     skips = json.loads(opt.get("skips", "[]"))
     classes = json.loads(opt.get("classes", "[]"))
     words = json.loads(opt.get("words", "[1,2,3]" if what == "en" else "[]"))
-    table = mixer.views(orders=orders, skips=[tuple(s) for s in skips], classes=[tuple(tuple(c) for c in cl) for cl in classes], words=words)
-    ids = np.concatenate([tr, he])
+    aux, auxv = None, []
+    keep = int(opt.get("recent", 0))
+    if keep:  # the content signs met earlier on the page: every sign but the `common` most frequent
+        rank = np.empty(n, np.int64)
+        rank[np.argsort(-counts, kind="stable")] = np.arange(n)
+        marks = np.where(rank[ids] >= int(opt.get("common", 200)), ids + 1, 0)
+        aux = mixer.recent_marks(marks, keep, int(opt.get("gap", 2)))
+        auxv = [((k,), 0, ()) for k in range(keep)] + [((k,), 0, (1,)) for k in range(int(opt.get("recent_with_last", 0)))]
+    table = mixer.views(orders=orders, skips=[tuple(s) for s in skips], classes=[tuple(tuple(c) for c in cl) for cl in classes], words=words, aux=auxv)
     t0 = time.process_time()
-    bits = mixer.run(ids, tree, table, letter=mixer.letters_of(vocab) if what == "en" else None, bits=int(opt.get("bits", 22)), high=int(opt.get("high", 0)), anchor=int(opt.get("anchor", 2)),
+    bits = mixer.run(ids, tree, table, letter=mixer.letters_of(vocab) if what == "en" else None, aux=aux, bits=int(opt.get("bits", 22)), high=int(opt.get("high", 0)), anchor=int(opt.get("anchor", 2)),
                      limit=int(opt.get("limit", 30)), fold=int(opt.get("fold", 1)), lr_mix=float(opt.get("lr", 0.002)), lr_unit=float(opt.get("lrc", 0.004)), match_min=int(opt.get("match", 8)),
                      refine=opt.get("refine", "1") == "1")
     print(json.dumps(dict(train=len(tr), held=len(he), views=len(table["chain"]), mean_questions=float(tree["length"][he].mean()), held_bits_per_character=float(bits[len(tr):].mean()),

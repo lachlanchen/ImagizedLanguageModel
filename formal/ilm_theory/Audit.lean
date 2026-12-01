@@ -235,3 +235,16 @@ open IlmTheory
 #print axioms Layers.even_join_within_one_bit
 #print axioms Layers.larger_units_save_only_the_body
 #print axioms Layers.units_divide_the_body
+#print axioms IlmTheory.Mixer.paths_sum_to_one
+#print axioms IlmTheory.Mixer.odds_multiply
+#print axioms IlmTheory.Mixer.evidence_adds_in_the_exponent
+#print axioms IlmTheory.Mixer.squash_pos
+#print axioms IlmTheory.Mixer.squash_lt_one
+#print axioms IlmTheory.Mixer.loss_of_yes
+#print axioms IlmTheory.Mixer.loss_of_no
+#print axioms IlmTheory.Mixer.loss_above_tangent
+#print axioms IlmTheory.Mixer.loss_convex
+#print axioms IlmTheory.Mixer.steps_telescope
+#print axioms IlmTheory.Mixer.unit_within_best_fixed_weights
+#print axioms IlmTheory.Mixer.bound_with_the_best_step
+#print axioms IlmTheory.Mixer.excess_per_answer_vanishes

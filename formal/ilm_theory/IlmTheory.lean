@@ -25,3 +25,4 @@ import IlmTheory.PageDecides
 import IlmTheory.Camera
 import IlmTheory.Layers
 import IlmTheory.Gist
+import IlmTheory.Mixer

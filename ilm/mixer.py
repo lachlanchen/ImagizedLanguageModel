@@ -437,6 +437,30 @@ def run(ids, tree, table, letter=None, aux=None, bits=22, high=0, anchor=2, limi
                 lr_mix, lr_unit, match_min, bool(refine), learn_from, len(ids) if freeze_at is None else freeze_at)
 
 
+@njit(cache=True)
+def recent_marks(marks, keep, gap=1):
+    """For every position, the last `keep` different marks met at least `gap` places back (0 where there are none yet).
+    marks: for every position a positive number for a sign that says what the page is about, 0 for the rest."""
+    T = len(marks)
+    out = np.zeros((T, keep), np.int64)
+    cur = np.zeros(keep, np.int64)
+    for t in range(T):
+        u = t - gap
+        if u >= 0 and marks[u] > 0:
+            m = marks[u]
+            k = keep - 1
+            for i in range(keep):
+                if cur[i] == m:
+                    k = i
+                    break
+            for i in range(k, 0, -1):
+                cur[i] = cur[i - 1]
+            cur[0] = m
+        for i in range(keep):
+            out[t, i] = cur[i]
+    return out
+
+
 def letters_of(vocab):
     """For the word views: a number for each sign that is a letter, the same for its capital and small forms."""
     seen, out = {}, np.zeros(len(vocab), np.int64)
