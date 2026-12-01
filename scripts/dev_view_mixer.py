@@ -71,19 +71,24 @@ def main():
     skips = json.loads(opt.get("skips", "[]"))
     classes = json.loads(opt.get("classes", "[]"))
     words = json.loads(opt.get("words", "[1,2,3]" if what == "en" else "[]"))
-    aux, auxv = None, []
-    keep = int(opt.get("recent", 0))
-    if keep:  # the content signs met earlier on the page: every sign but the `common` most frequent
-        rank = np.empty(n, np.int64)
-        rank[np.argsort(-counts, kind="stable")] = np.arange(n)
-        marks = np.where(rank[ids] >= int(opt.get("common", 200)), ids + 1, 0)
-        aux = mixer.recent_marks(marks, keep, int(opt.get("gap", 2)))
-        auxv = [((k,), 0, ()) for k in range(keep)] + [((k,), 0, (1,)) for k in range(int(opt.get("recent_with_last", 0)))]
-    table = mixer.views(orders=orders, skips=[tuple(s) for s in skips], classes=[tuple(tuple(c) for c in cl) for cl in classes], words=words, aux=auxv)
+    keep, with_last = int(opt.get("recent", 0)), int(opt.get("recent_with_last", 0))
+    rw, rww = int(opt.get("recent_words", 0)), int(opt.get("recent_words_with_word", 0))
+    aux, pages = None, [(w, tuple(back)) for w, back in json.loads(opt.get("page_views", "[[0,[]],[0,[1]],[0,[1,2]]]"))] if "page" in opt else []
+    page_sign = vocab.index("\n") if opt.get("page") == "line" else -1
+    table = mixer.views(orders=orders, skips=[tuple(s) for s in skips], classes=[tuple(tuple(c) for c in cl) for cl in classes], words=words, recent=keep, recent_with_last=with_last,
+                        recent_words=rw, recent_words_with_word=rww, page=pages)
     t0 = time.process_time()
-    bits = mixer.run(ids, tree, table, letter=mixer.letters_of(vocab) if what == "en" else None, aux=aux, bits=int(opt.get("bits", 22)), high=int(opt.get("high", 0)), anchor=int(opt.get("anchor", 2)),
-                     limit=int(opt.get("limit", 30)), fold=int(opt.get("fold", 1)), lr_mix=float(opt.get("lr", 0.002)), lr_unit=float(opt.get("lrc", 0.004)), match_min=int(opt.get("match", 8)),
-                     refine=opt.get("refine", "1") == "1")
+    m = mixer.Mixer(tree, table, letter=mixer.letters_of(vocab) if what == "en" else None, content=mixer.content_signs(counts, int(opt.get("common", 200))) if keep else None,
+                    page_sign=page_sign, page_len=int(opt["page"]) if opt.get("page", "line") != "line" else 512,
+                    gap=int(opt.get("gap", 2)), word_min=int(opt.get("word_min", 5)), bits=int(opt.get("bits", 22)), high=int(opt.get("high", 0)), anchor=int(opt.get("anchor", 2)),
+                    limit=int(opt.get("limit", 30)), fold=int(opt.get("fold", 1)), lr_mix=float(opt.get("lr", 0.002)), lr_unit=float(opt.get("lrc", 0.004)), match_min=int(opt.get("match", 8)),
+                    refine=opt.get("refine", "1") == "1", first=float(opt.get("first", 0.25)))
+    bits = m.read(ids, 0, len(tr), aux=aux)
+    held = m.read(ids, len(tr), len(ids), aux=aux, learn=opt.get("frozen", "0") != "1")
+    bits = np.concatenate([bits, held])
+    if "write" in opt and what != "zh":
+        out = m.write(ids, int(opt["write"]), temperature=float(opt.get("temperature", 0.8)))
+        print(repr("".join(vocab[i] for i in ids[-80:])), "->", repr("".join(vocab[i] for i in out)))
     print(json.dumps(dict(train=len(tr), held=len(he), views=len(table["chain"]), mean_questions=float(tree["length"][he].mean()), held_bits_per_character=float(bits[len(tr):].mean()),
                           train_bits_per_character=float(bits[: len(tr)].mean()), cpu_seconds=round(time.process_time() - t0, 1), **opt)), flush=True)
 

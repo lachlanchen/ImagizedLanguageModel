@@ -10,10 +10,15 @@ views are joined in the exponent by units whose weights are picked by a small co
 and moved one small step after every answer. Nothing is fitted beforehand and nothing is
 propagated backward: one pass, each unit with its own convex problem.
 
-    bits = run(ids, tree, views(...), ...)      # bits for every position, learning as it goes
+    m = Mixer(tree, views(...))
+    bits = m.read(ids)                # bits for every position, learning as it goes
+    more = m.write(ids, 200)          # the signs it would write next
+    m.save(folder); m = Mixer.load(folder)
 """
 
 import heapq
+import json
+from pathlib import Path
 
 import numpy as np
 from numba import njit
@@ -37,7 +42,11 @@ def _paths(n, parent, side, root):
         length[s] = len(path)
         for d, (j, b) in enumerate(path):
             node[s, d], bit[s, d] = j, b
-    return dict(node=node, bit=bit, length=length, nodes=n - 1)
+    child = np.zeros((max(n - 1, 1), 2), np.int64)  # for a fork and an answer: the next fork, or -(sign + 1) at the end of a path
+    for x in range(2 * n - 1):
+        if x != root:
+            child[parent[x] - n, side[x]] = (x - n) if x >= n else -(x + 1)
+    return dict(node=node, bit=bit, length=length, nodes=n - 1, child=child, root=int(root - n))
 
 
 def tree_by_frequency(counts):
@@ -109,17 +118,26 @@ def neighbour_vectors(ids, n, dim=64, seed=0):
     return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
 
 
-def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), aux=(), width=12):
+def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, recent_with_last=0, recent_words=0, recent_words_with_word=0, page=(), aux=(), width=12):
     """The table of views. orders: the last k signs (a chain, each refining the one before).
     skips: tuples of distances back, e.g. (2,), (2, 3), (1, 3). classes: tuples of (distance, depth):
     the sign that far back, known only to `depth` questions of its code. words: 1 the word so far,
-    2 with the word before, 3 with the two before. aux: (columns of the caller's own marks, words, signs back),
-    e.g. ((0,), 1, ()) the mark in column 0 with the word so far."""
+    2 with the word before, 3 with the two before. recent: so many of the content signs last met on
+    the page, one view each; recent_with_last: the first so many of them again, each together with the
+    last sign. recent_words, recent_words_with_word: the same for the long words last met, alone and
+    together with the word so far. page: views that count within the passage being read, each (words, signs back):
+    (0, ()) what stands in this passage, (0, (1,)) what followed the last sign in this passage, (1, ()) the words of
+    this passage that begin like the word so far. aux: (columns of the caller's own marks, words, signs back)."""
     rows = [(tuple((d, 0) for d in range(1, k + 1)), 0, 1, ()) for k in orders]
     rows += [(tuple((d, 0) for d in s), 0, 0, ()) for s in skips]
     rows += [(tuple(c), 0, 0, ()) for c in classes]
     rows += [((), w, 0, ()) for w in words]
-    rows += [(tuple((d, 0) for d in back), w, 0, tuple(cols)) for cols, w, back in aux]
+    rows += [((), 0, 0, (-(k + 1),)) for k in range(recent)]
+    rows += [(((1, 0),), 0, 0, (-(k + 1),)) for k in range(recent_with_last)]
+    rows += [((), 0, 0, (-(100 + k + 1),)) for k in range(recent_words)]
+    rows += [((), 1, 0, (-(100 + k + 1),)) for k in range(recent_words_with_word)]
+    rows += [(tuple((d, 0) for d in back), w, 0, (-200,)) for w, back in page]
+    rows += [(tuple((d, 0) for d in back), w, 0, tuple(c + 1 for c in cols)) for cols, w, back in aux]
     V = len(rows)
     offs, pref, auxc = np.zeros((V, width), np.int32), np.zeros((V, width), np.int32), np.zeros((V, 4), np.int32)
     wordk, chain = np.zeros(V, np.int32), np.zeros(V, np.int32)
@@ -127,7 +145,7 @@ def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), aux=(), width=
         for i, (d, p) in enumerate(ctx):
             offs[v, i], pref[v, i] = d, p
         for i, c in enumerate(cols):
-            auxc[v, i] = c + 1
+            auxc[v, i] = c
         wordk[v], chain[v] = w, ch
     return dict(offs=offs, pref=pref, wordk=wordk, chain=chain, auxc=auxc)
 
@@ -155,39 +173,18 @@ def _clip(z, lim):
     return z
 
 
+MB, RB = 12, 33  # buckets of match length; steps of the final refinement
+
+
 @njit(cache=True)
-def _run(ids, aux, node, bit, length, nodes, offs, pref, wordk, chain, auxc, vbits, anchor, letter, fold, L, lr_mix, lr_unit, match_min, refine, learn_from, freeze_at):
-    T, V = len(ids), offs.shape[0]
-    S = (L + 1) * (L + 1)
-    start = np.zeros(V + 1, np.int64)
-    for v in range(V):
-        start[v + 1] = start[v] + (np.int64(1) << vbits[v])
-    cell = np.zeros(start[V], np.uint32)  # for every view: a check byte and two small counts per context and question
-    w_prev = np.ones((V, S))  # a view's unit: how far to follow the estimate it refines, by its own pair of counts
-    w_own = np.zeros((V, S))
-    base = np.full(nodes, 0.5)
-    base_n = np.zeros(nodes)
-    MB = 12  # buckets of match length
-    match_worth = np.full(MB, 0.75)
+def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, nodes, child, root, offs, pref, wordk, chain, auxc, vbits, start, anchor, letter, content,
+         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, learn):
+    V = offs.shape[0]
+    L, fold, match_min, refine, gap, word_min = par[0], par[1], par[2], par[3], par[4], par[5]
+    lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
+    page_sign, page_len, page = par[8], par[9], si[3]
     NI = V + 3  # views, the bare question, the match, a constant
-    NC = 0
-    for v in range(V):
-        NC += chain[v]
-    # three first units, each choosing its weights by a different small context; one unit joins them
-    Wa = np.full((nodes, NI), 0.25)
-    Wb = np.full(((NC + 1) * MB, NI), 0.25)
-    Wc = np.full((1024, NI), 0.25)
-    U = np.full(((NC + 1) * MB, 3), 1.0 / 3)
-    RB = 33
-    Ra = np.zeros((nodes, RB))
-    Rb = np.zeros((1 << 18, RB))
-    for i in range(RB):
-        q = _sq((i - 16) * 0.5)
-        Ra[:, i] = q
-        Rb[:, i] = q
-    mtab = np.full(1 << 22, -1, np.int64)
-    mptr, mlen = -1, 0
-    bits = np.zeros(T, np.float32)
+    bits = np.zeros(end - begin, np.float32)
     x = np.zeros(NI)
     slot = np.zeros(V, np.int64)
     state = np.zeros(V, np.int64)
@@ -196,10 +193,26 @@ def _run(ids, aux, node, bit, length, nodes, offs, pref, wordk, chain, auxc, vbi
     pv = np.zeros(V)
     sv = np.zeros(V)
     K1, K2, K3 = np.uint64(0x9E3779B97F4A7C15), np.uint64(0xC2B2AE3D27D4EB4F), np.uint64(0x165667B19E3779F9)
-    wh, pw1, pw2 = np.uint64(0), np.uint64(0), np.uint64(0)
-    for t in range(T):
-        s = ids[t]
-        learn = t >= learn_from and t < freeze_at
+    mptr, mlen = si[0], si[1]
+    wh, pw1, pw2, wl = su[0], su[1], su[2], si[2]
+    for t in range(begin, end):
+        given = t < write_from
+        if page_sign >= 0:  # which passage this is: a new one after every passage-ending sign, or every `page_len` signs
+            if t > 0 and ids[t - 1] == page_sign:
+                page += 1
+        else:
+            page = t // page_len
+        u = t - gap  # the content signs met on the page, most recent first
+        if u >= 0 and cur.shape[0] > 0 and content[ids[u]] > 0:
+            m = ids[u] + 1
+            k = cur.shape[0] - 1
+            for i in range(cur.shape[0]):
+                if cur[i] == m:
+                    k = i
+                    break
+            for i in range(k, 0, -1):
+                cur[i] = cur[i - 1]
+            cur[0] = m
         for v in range(V):  # the context of every view
             h = np.uint64(v + 1) * K1
             for i in range(offs.shape[1]):
@@ -217,7 +230,15 @@ def _run(ids, aux, node, bit, length, nodes, offs, pref, wordk, chain, auxc, vbi
                 a = auxc[v, i]
                 if a == 0:
                     break
-                h = (h ^ np.uint64(aux[t, a - 1] + 977 * a)) * K3
+                if a > 0:
+                    val = np.uint64(aux[t, a - 1])
+                elif a > -100:
+                    val = np.uint64(cur[-a - 1])
+                elif a > -200:
+                    val = curw[-a - 101]
+                else:
+                    val = np.uint64(page)
+                h = (h ^ (val + np.uint64(977 * (a + 300)))) * K3
                 h ^= h >> np.uint64(29)
             k = wordk[v]
             if k >= 1:
@@ -245,8 +266,10 @@ def _run(ids, aux, node, bit, length, nodes, offs, pref, wordk, chain, auxc, vbi
             prev_sign = c
             prev_class = (node[c, 9] if length[c] > 9 else nodes + c) & 1023
         total = 0.0
-        for d in range(length[s]):
-            j, y = node[s, d], bit[s, d]
+        s = ids[t] if given else -1
+        j, d = root, 0
+        while True:
+            y = bit[s, d] if given else 0
             top = 0  # how many views of the chain have met their context at this question
             p0 = base[j]
             if p0 < 1e-4:
@@ -310,7 +333,8 @@ def _run(ids, aux, node, bit, length, nodes, offs, pref, wordk, chain, auxc, vbi
             z = U[ib, 0] * za + U[ib, 1] * zb + U[ib, 2] * zc
             p = _sq(z)
             pf = p
-            if refine:  # two tables say what the joined estimate has been worth, by question and by the sign before
+            lo, fr, rb = 0, 0.0, 0
+            if refine == 1:  # two tables say what the joined estimate has been worth, by question and by the sign before
                 r = (_clip(z, 7.999) + 8.0) * 2.0
                 lo = np.int64(r)
                 fr = r - lo
@@ -322,6 +346,8 @@ def _run(ids, aux, node, bit, length, nodes, offs, pref, wordk, chain, auxc, vbi
                 pf = 1e-6
             if pf > 1 - 1e-6:
                 pf = 1 - 1e-6
+            if not given:
+                y = 1 if rnd[t - write_from, d] < _sq(_st(pf) / temperature) else 0
             total -= np.log2(pf) if y == 1 else np.log2(1.0 - pf)
             if learn:
                 e_ = y - p
@@ -333,7 +359,7 @@ def _run(ids, aux, node, bit, length, nodes, offs, pref, wordk, chain, auxc, vbi
                     Wa[ia, i] += lr_mix * ea * x[i]
                     Wb[ib, i] += lr_mix * eb * x[i]
                     Wc[ic, i] += lr_mix * ec * x[i]
-                if refine:
+                if refine == 1:
                     Ra[j, lo] += (y - Ra[j, lo]) * 0.02 * (1.0 - fr)
                     Ra[j, lo + 1] += (y - Ra[j, lo + 1]) * 0.02 * fr
                     Rb[rb, lo] += (y - Rb[rb, lo]) * 0.02 * (1.0 - fr)
@@ -387,7 +413,15 @@ def _run(ids, aux, node, bit, length, nodes, offs, pref, wordk, chain, auxc, vbi
                         match_worth[mb] = 0.5
             if agree and me != y:
                 agree = False
-        bits[t] = total
+            nx = child[j, y]
+            if nx < 0:
+                s = -nx - 1
+                break
+            j = nx
+            d += 1
+        if not given:
+            ids[t] = s
+        bits[t - begin] = total
         if mlen > 0 and ids[mptr] == s:  # the longest stretch met before
             mlen += 1
             mptr += 1
@@ -401,7 +435,7 @@ def _run(ids, aux, node, bit, length, nodes, offs, pref, wordk, chain, auxc, vbi
             mi = np.int64(h >> np.uint64(64 - 22))
             if mlen == 0:
                 cand = mtab[mi]
-                if cand >= 0:
+                if cand >= 0 and cand <= t:
                     m = 0
                     while m < 48 and cand - 1 - m >= 0 and ids[cand - 1 - m] == ids[t - m]:
                         m += 1
@@ -411,30 +445,125 @@ def _run(ids, aux, node, bit, length, nodes, offs, pref, wordk, chain, auxc, vbi
         if letter[s] > 0:  # the word so far and the words before it
             wh = (wh ^ np.uint64(letter[s])) * K2
             wh ^= wh >> np.uint64(29)
+            wl += 1
         elif wh != 0:
+            if word_min > 0 and wl >= word_min and curw.shape[0] > 0:  # a long word joins the words the page is about
+                k = curw.shape[0] - 1
+                for i in range(curw.shape[0]):
+                    if curw[i] == wh:
+                        k = i
+                        break
+                for i in range(k, 0, -1):
+                    curw[i] = curw[i - 1]
+                curw[0] = wh
             pw2 = pw1
             pw1 = wh
             wh = np.uint64(0)
+            wl = 0
+    si[0], si[1], si[2], si[3] = mptr, mlen, wl, page
+    su[0], su[1], su[2] = wh, pw1, pw2
     return bits
 
 
-def run(ids, tree, table, letter=None, aux=None, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, learn_from=0, freeze_at=None):
-    """Bits for every position of `ids`, predicting each sign from what came before and learning from it afterwards.
-    letter: for each sign 0, or a number the same for the capital and the small letter (the word views use it).
-    aux: the caller's own marks for every position, one column each. bits: log2 of the cells of a view's table
-    (`high` more for chain views of three signs and longer). anchor: the chain view the other views refine."""
+class Mixer:
+    """A model of the next sign that learns while it reads. tree: from `tree_by_frequency` or `tree_by_likeness`.
+    table: from `views`. letter: for each sign 0, or a number the same for the capital and the small letter (for the
+    word views). content: for each sign 1 if it says what a page is about (for the `recent` views). page_sign: the
+    sign that ends a passage (for the `page` views); without one a passage is `page_len` signs. bits: log2 of
+    the cells of a view's table (`high` more for views of three signs and longer and for views of two things at once).
+    anchor: the chain view that the other views refine."""
+
+    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw")
+
+    def __init__(self, tree, table, letter=None, content=None, page_sign=-1, page_len=512, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, allocate=True):
+        self.tree, self.table = tree, table
+        n, V = len(tree["length"]), len(table["chain"])
+        self.n, self.V = n, V
+        self.letter = np.zeros(n, np.int64) if letter is None else np.ascontiguousarray(letter, np.int64)
+        self.content = np.zeros(n, np.int64) if content is None else np.ascontiguousarray(content, np.int64)
+        chain, auxc = table["chain"], table["auxc"]
+        order = (table["offs"] > 0).sum(1)
+        joint = ((auxc != 0).sum(1) > 0) & ((order > 0) | (table["wordk"] > 0))
+        self.vbits = np.array([bits + (high if ((chain[v] == 1 and order[v] >= 3) or joint[v]) else 0) for v in range(V)], np.int64)
+        self.start = np.concatenate([[0], np.cumsum(np.int64(1) << self.vbits)]).astype(np.int64)
+        links = np.flatnonzero(chain == 1)
+        a = int(links[min(anchor, len(links)) - 1]) if anchor > 0 and len(links) else -1
+        self.anchor = np.array([-1 if chain[v] == 1 else a for v in range(V)], np.int64)
+        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len], np.int64)
+        self.config = dict(page_sign=page_sign, page_len=page_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first)
+        if not allocate:
+            return
+        S, NI, nodes, NC = (limit + 1) ** 2, V + 3, tree["nodes"], int(chain.sum())
+        self.cell = np.zeros(int(self.start[V]), np.uint32)
+        self.w_prev, self.w_own = np.ones((V, S)), np.zeros((V, S))
+        self.base, self.base_n, self.match_worth = np.full(nodes, 0.5), np.zeros(nodes), np.full(MB, 0.75)
+        self.Wa, self.Wb, self.Wc = np.full((nodes, NI), first), np.full(((NC + 1) * MB, NI), first), np.full((1024, NI), first)
+        self.U = np.full(((NC + 1) * MB, 3), 1.0 / 3)
+        ramp = 1.0 / (1.0 + np.exp(-(np.arange(RB) - 16) * 0.5))
+        self.Ra, self.Rb = np.tile(ramp, (nodes, 1)), np.tile(ramp, (1 << 18, 1))
+        self.mtab = np.full(1 << 22, -1, np.int64)
+        self.si, self.su = np.array([-1, 0, 0, 0], np.int64), np.zeros(4, np.uint64)
+        recent = [-c for c in auxc.ravel() if -100 < c < 0]
+        words = [-c - 100 for c in auxc.ravel() if -200 < c <= -100]
+        self.cur, self.curw = np.zeros(max(recent, default=0), np.int64), np.zeros(max(words, default=0), np.uint64)
+
+    def _go(self, ids, begin, end, write_from, rnd, temperature, aux, learn):
+        t, tb = self.tree, self.table
+        aux = np.zeros((1, 1), np.int64) if aux is None else np.ascontiguousarray(aux, np.int64)
+        return _run(ids, begin, end, write_from, rnd, temperature, aux, t["node"], t["bit"], t["length"], t["nodes"], t["child"], t["root"], tb["offs"], tb["pref"], tb["wordk"], tb["chain"], tb["auxc"],
+                    self.vbits, self.start, self.anchor, self.letter, self.content, self.par, self.cell, self.w_prev, self.w_own, self.base, self.base_n, self.match_worth,
+                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, learn)
+
+    def read(self, ids, begin=0, end=None, aux=None, learn=True):
+        """Bits for the signs ids[begin:end], each predicted from what came before it; with `learn`, learned from afterwards.
+        To go on with the same text later, pass the same array (or a longer one that begins with it) and the next `begin`."""
+        ids = np.ascontiguousarray(ids, np.int64)
+        return self._go(ids, begin, len(ids) if end is None else end, len(ids) + 1, np.zeros((1, 1)), 1.0, aux, learn)
+
+    def write(self, ids, n, temperature=1.0, seed=0, learn=False):
+        """The next `n` signs after `ids` (which it must have read up to its end), drawn question by question."""
+        ids = np.ascontiguousarray(ids, np.int64)
+        out = np.concatenate([ids, np.zeros(n, np.int64)])
+        keep = [a.copy() for a in (self.si, self.su, self.cur, self.curw)] if not learn else None
+        self._go(out, len(ids), len(out), len(ids), np.random.default_rng(seed).random((n, MAXD)), float(temperature), None, learn)
+        if keep is not None:  # the page it wrote is not part of what it has read
+            self.si[:], self.su[:], self.cur[:], self.curw[:] = keep
+        return out[len(ids):]
+
+    def save(self, folder):
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        for k in self.STATE:
+            np.save(folder / f"{k}.npy", getattr(self, k))
+        np.savez_compressed(folder / "shape.npz", letter=self.letter, content=self.content, **{f"tree_{k}": np.asarray(v) for k, v in self.tree.items()}, **{f"table_{k}": v for k, v in self.table.items()})
+        (folder / "config.json").write_text(json.dumps(self.config, indent=1) + "\n")
+
+    @classmethod
+    def load(cls, folder, mmap=False):
+        folder = Path(folder)
+        z = np.load(folder / "shape.npz")
+        tree = {k[5:]: (int(z[k]) if z[k].ndim == 0 else z[k]) for k in z.files if k.startswith("tree_")}
+        table = {k[6:]: z[k] for k in z.files if k.startswith("table_")}
+        m = cls(tree, table, letter=z["letter"], content=z["content"], allocate=False, **json.loads((folder / "config.json").read_text()))
+        for k in cls.STATE:
+            setattr(m, k, np.load(folder / f"{k}.npy", mmap_mode="r+" if mmap else None))
+        return m
+
+
+def run(ids, tree, table, letter=None, aux=None, learn_from=0, freeze_at=None, **settings):
+    """Bits for every position of `ids` in one go: a new model reads it, learning from position `learn_from` up to `freeze_at`."""
     ids = np.ascontiguousarray(ids, np.int64)
-    n, V = len(tree["length"]), len(table["chain"])
-    letter = np.zeros(n, np.int64) if letter is None else np.ascontiguousarray(letter, np.int64)
-    aux = np.zeros((len(ids), 1), np.int64) if aux is None else np.ascontiguousarray(aux, np.int64)
-    chain = table["chain"]
-    order = (table["offs"] > 0).sum(1)
-    vbits = np.array([bits + (high if (chain[v] == 1 and order[v] >= 3) else 0) for v in range(V)], np.int64)
-    links = np.flatnonzero(chain == 1)
-    a = int(links[min(anchor, len(links)) - 1]) if anchor > 0 and len(links) else -1
-    anch = np.array([-1 if chain[v] == 1 else a for v in range(V)], np.int64)
-    return _run(ids, aux, tree["node"], tree["bit"], tree["length"], tree["nodes"], table["offs"], table["pref"], table["wordk"], chain, table["auxc"], vbits, anch, letter, int(fold), limit,
-                lr_mix, lr_unit, match_min, bool(refine), learn_from, len(ids) if freeze_at is None else freeze_at)
+    m = Mixer(tree, table, letter=letter, **settings)
+    stops = [0, learn_from, len(ids) if freeze_at is None else freeze_at, len(ids)]
+    parts = [m.read(ids, a, b, aux=aux, learn=k == 1) for k, (a, b) in enumerate(zip(stops, stops[1:])) if b > a]
+    return np.concatenate(parts)
+
+
+def content_signs(counts, common=200):
+    """1 for every sign but the `common` most frequent: the signs that say what a page is about."""
+    rank = np.empty(len(counts), np.int64)
+    rank[np.argsort(-np.asarray(counts), kind="stable")] = np.arange(len(counts))
+    return (rank >= common).astype(np.int64)
 
 
 @njit(cache=True)
