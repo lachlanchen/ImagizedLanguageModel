@@ -912,6 +912,16 @@ Each content sign of the passage keeps, for each question, how it has been answe
 Give facts to counting, in many views, joined by units that each solve their own convex problem as the text goes by. Let the learner go on learning on the page it reads; it is cheap enough to. Build the signs' code from likeness, of which the glyph's image supplies a part for nothing. Let the learner find the signs that structure a sentence and keep track of them. Keep a context that has met one follower in one cell. Superpose what the signs of the passage say. Ask a network only for what is left, which the measurements locate: what stands sixteen to a few hundred signs back, beyond what the superposition holds, and the state of the sentence beyond what simple trackers hold.
 \end{design}
 
+What is left for a network can be asked of it directly: train it on the loss of the join.
+
+\begin{theorem}[A network beside a memory carries only its responsibility]\label{thm:beside}
+Let the joined probability of the token that came be $a\,m + (1-a)\,n(\theta)$, with $m$ the memory's probability and $n(\theta)$ the network's. Then
+\[ \frac{\partial}{\partial\theta}\log\bigl(a\,m + (1-a)\,n(\theta)\bigr) = r \,\frac{\partial}{\partial\theta}\log n(\theta), \qquad r = \frac{(1-a)\,n}{a\,m + (1-a)\,n} \in [0,1], \]
+and $r$ falls as $m$ rises; with no memory $r = 1$. (\texttt{IlmTheory.Beside})
+\end{theorem}
+
+A token the memory already predicts asks little of the network, which spends its capacity and its steps on the rest. Whether that makes it the better partner is registered twice: at MiniMind's size on a graphics card (E66) and at the size of this machine (E71: a network of width 256 and four layers, two hours an arm, beside the learner and alone).
+
 \begin{falsifier}
 A network of MiniMind's shape trained beside this learner (its loss computed on the join) that needs as much computation to reach a given quality as the same network trained alone. Registered as E61; it needs a graphics card and has not been run.
 \end{falsifier}
