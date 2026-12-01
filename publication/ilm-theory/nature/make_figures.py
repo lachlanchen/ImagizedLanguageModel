@@ -855,6 +855,14 @@ def main():
         for tag, v in zip(("Italic", "Black", "Cursive"), D["faces"].values()):
             num(f"Show{tag}First", 100 * v["first"], "{:.0f}")
             num(f"Show{tag}", 100 * v["after"], "{:.1f}")
+    c4 = load("e12_zh/chunk4.json")
+    if c4:
+        num("FourBits", c4["bpc"]["all"])
+        num("FourMinusOne", c4["four_minus_G"]["all"]["mean"])
+        num("FourMinusOneLo", c4["four_minus_G"]["all"]["lo"])
+        num("FourMinusOneHi", c4["four_minus_G"]["all"]["hi"])
+        num("FourMinusTwo", c4["four_minus_two"]["all"]["mean"])
+        num("FourSeconds", c4["seconds_per_update"], "{:.2f}")
     e13 = load("e13_cuneiform/summary.json")
     if e13:
         g, k = e13["G_minus_T"], e13["knn_family"]

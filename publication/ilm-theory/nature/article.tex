@@ -452,6 +452,9 @@ E58 & Does a layer above the character help in Chinese as the word layer does in
 \ifdefined\nPixSansJoined
 E59 & Is the language learned from page images alone, with no character codes? & \nPixDecision{} by the registered rule: own reading \nPixSerifJoined{} (serif) and \nPixSansJoined{} (sans) bits per character against \nPixSerifText{} and \nPixSansText{} for the learner given the text; \nPixHeld{} of \nPixPredictions{} predictions held \\
 \fi
+\ifdefined\nFourBits
+E63 & Does a reader of four characters per position stay within 0.3 bits of the one-character reader, at a quarter of the body positions? & Yes: \nFourBits{} bits per character, $+$\nFourMinusOne{} (\nFourMinusOneLo--\nFourMinusOneHi); $+$\nFourMinusTwo{} against two characters per position, as predicted; the predicted saving in seconds per update did not show on a crowded machine \\
+\fi
 \ifdefined\nCunFamily
 E13 & Does a lexicon that reads glyphs beat a table on unseen and rare cuneiform signs, and find sign families? & Yes: $-$\nCunGlyphUnseen{} and $-$\nCunGlyphRare{} bits per sign (6 and 48 targets); families at \nCunFamily\% against a base rate of \nCunFamilyBase\%; worse by \nCunGlyphMid{} bits on signs seen 100 to 999 times \\
 \fi

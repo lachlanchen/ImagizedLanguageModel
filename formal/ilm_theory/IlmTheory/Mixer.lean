@@ -14,6 +14,9 @@ Proved here:
   (`paths_sum_to_one`), so a tree of questions is a model of the next sign;
 * two views that are independent given the answer add in the exponent, exactly
   (`odds_multiply`, `evidence_adds_in_the_exponent`);
+* anything computed from the signs already read may choose the distribution of the next sign, and the
+  result is a model of texts (`any_view_of_the_past_is_a_model`); scores that overcount at each step
+  overcount a text by a factor that compounds with its length (`overcount_compounds`);
 * two learners may be mixed only over the same events: a mixture of two models is a model
   (`mixture_is_a_model`), and if one part's scores overcount by `δ` the mixture sums to `1 + a δ`
   (`mixture_with_overcount`), which is the mistake found and corrected in E64;
@@ -113,6 +116,40 @@ that begins with them. `P` is the probability of each continuation `c` of the st
 theorem a_beginning_is_at_least_any_longer_token {ι : Type*} (s : Finset ι) (P : ι → ℝ) (hP : ∀ i ∈ s, 0 ≤ P i)
     {c : ι} (hc : c ∈ s) : P c ≤ ∑ i in s, P i :=
   single_le_sum hP hc
+
+/-! ### Any view of the past keeps the learner a model -/
+
+/-- The total score a predictor gives to all continuations of `n` signs after a history `h` (most recent
+sign first): the sum, over the next sign, of its score times the total for what follows it. -/
+noncomputable def total {α : Type*} [Fintype α] (q : List α → α → ℝ) : ℕ → List α → ℝ
+  | 0, _ => 1
+  | n + 1, h => ∑ a, q h a * total q n (a :: h)
+
+/-- If after every history the scores of the next signs sum to one, the scores of all texts of any
+length sum to one: the predictor is a model of texts. -/
+theorem all_texts_sum_to_one {α : Type*} [Fintype α] (q : List α → α → ℝ) (hq : ∀ h, ∑ a, q h a = 1)
+    (n : ℕ) (h : List α) : total q n h = 1 := by
+  induction n generalizing h with
+  | zero => rfl
+  | succ n ih => simp [total, ih, hq]
+
+/-- **Any view of the past keeps the learner a model.** Whatever is computed from the signs already
+read (the last few signs, the passage, how long the clause has run, what is open, which class of signs
+was last met) may choose the distribution of the next sign. The result is a model of texts. -/
+theorem any_view_of_the_past_is_a_model {α κ : Type*} [Fintype α] (view : List α → κ) (r : κ → α → ℝ)
+    (hr : ∀ k, ∑ a, r k a = 1) (n : ℕ) (h : List α) : total (fun h a => r (view h) a) n h = 1 :=
+  all_texts_sum_to_one _ (fun h => hr (view h)) n h
+
+/-- Scores that overcount by `δ` at every step overcount a text of `n` signs by the factor
+`(1 + δ) ^ n`: the fault compounds with length. -/
+theorem overcount_compounds {α : Type*} [Fintype α] (q : List α → α → ℝ) (δ : ℝ)
+    (hq : ∀ h, ∑ a, q h a = 1 + δ) (n : ℕ) (h : List α) : total q n h = (1 + δ) ^ n := by
+  induction n generalizing h with
+  | zero => simp [total]
+  | succ n ih =>
+    simp only [total, ih]
+    rw [← Finset.sum_mul, hq]
+    ring
 
 /-! ### One unit -/
 

@@ -253,3 +253,6 @@ open IlmTheory
 #print axioms IlmTheory.Mixer.mixture_nonneg
 #print axioms IlmTheory.Mixer.mixture_with_overcount
 #print axioms IlmTheory.Mixer.a_beginning_is_at_least_any_longer_token
+#print axioms IlmTheory.Mixer.all_texts_sum_to_one
+#print axioms IlmTheory.Mixer.any_view_of_the_past_is_a_model
+#print axioms IlmTheory.Mixer.overcount_compounds
