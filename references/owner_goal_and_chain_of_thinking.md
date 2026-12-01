@@ -45,6 +45,17 @@ Find a way for a machine to learn and digest language directly from visual mater
 | 9. Chinese as much as alphabets | The character layer carries meaning (E58); in cells, a learner without codes has 9,301 pictures for 9,851 characters. Chinese lines without cells are not read yet. | E58, E59 |
 | 10. Documentation | This file; a result document per test; `AGENTS.md` for the working state. | `references/` |
 
+## A clarification from the owner (1 December 2026, later)
+
+"You can work on any other language, it's okay. But you can still focus on Chinese and English, so it can understand Chinese and English, and we can verify it. The main goal is you first try to find the more efficient model, the more efficient mathematics, that can learn language more efficiently than the current state-of-the-art large language model: the new algorithm, new model architecture, new mathematics. For this extinct language, it's okay, you can work on it, but it's not our main goal. It can be a support of our model. Our main goal is to truly find the model that is more efficient than the current state-of-the-art large language model, the next-generation large language model." The gist reader likewise: "I don't mean you have to switch to a gist reader. You can, but it doesn't have to."
+
+So the order of work is: (1) the model and its mathematics, for efficiency of learning, verified in Chinese and English; (2) everything else as support.
+
+## Development outcomes kept for the record (not registered tests)
+
+* **Structure from Egyptian sign rows alone** (`ilm/discover.py`, `scripts/dev_discover_egyptian.py`; 94,704 words, 302,214 signs; scored on the development sentences): word boundaries from how badly neighbouring signs foretell each other, F1 0.50 to 0.53 where 31% of places are boundaries; twelve classes of words from the company they keep, purity 42.5% against 28.0% for the most frequent part of speech; finding another spelling of the same word among 1,844 words, mean reciprocal rank 0.043 by company (chance 0.004) and 0.328 by shared signs. Weak on a corpus this small. Parked as support work.
+* **One-pass gist reader** (`ilm/gist.py`, `scripts/dev_gist.py`; 4,000 training tweets): emotion read from the passage image at 62.4% against 64.0% from the text (majority 34.9%), 57.0% in an unfamiliar typeface with no adaptation, word order 84.6% against 85.4%. Parked; its theorems are in `Gist.lean`.
+
 ## What has not been shown, plainly
 
 * That the model understands. It predicts, reads and groups; nothing more is claimed.
