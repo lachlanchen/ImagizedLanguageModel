@@ -3,10 +3,11 @@
 import argparse
 import fcntl
 import json
+from pathlib import Path
 import subprocess
 import time
 
-from scripts.train_discourse_twins import WORK, digest, save_json
+WORK = Path(__file__).resolve().parents[1] / "artifacts/discofuse_paired_writer"
 
 REPO = "lachlanchen/ImagizedLanguageModel"
 
@@ -19,6 +20,8 @@ def pane_exists(pane):
 
 
 def read_results():
+    from scripts.train_discourse_twins import digest
+
     out = {}
     for arm in ("ordinary", "paired"):
         run = WORK / arm
@@ -114,6 +117,8 @@ def main(owner):
         )
         tag = "<!-- discofuse-paired-terminal-" + arms["paired"]["sha256"][:16] + " -->"
         url = post_once("\n\n".join(parts), tag)
+        from scripts.train_discourse_twins import save_json
+
         save_json(delivery, dict(arms=arms, coordination_url=url))
 
 
