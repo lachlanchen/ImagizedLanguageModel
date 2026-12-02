@@ -1,0 +1,62 @@
+{
+  "boundary_document": {
+    "dev_tokens": 36,
+    "test_tokens": 38,
+    "zero_based_source_line": 341614
+  },
+  "dev_test_shared_content_hashes": 1,
+  "held_documents_used": 904,
+  "held_tokens_from_shared_content": {
+    "dev": 36,
+    "test": 38
+  },
+  "manifest": {
+    "boundary_line": 345232,
+    "characters": "the length of the decoded interval of tokens",
+    "dev_characters": 85580,
+    "dev_tokens": 65536,
+    "file_sha256": "6dd6716c84ab36897bdbfc7f88e04f4441c48c1ab7ecee88ce0b0e7d4685560c",
+    "held_out_lines": 3481,
+    "held_out_lines_used": 904,
+    "lines_read": 345500,
+    "protocol": "references/training_beside_the_mixer_like_text_protocol.md",
+    "rule": "held out when int(sha256(text)[:8], 16) % 100 == 0; held-out lines in the order of their full sha256",
+    "setting": "A",
+    "sha256": {
+      "dev_tokens": "619e3399ce548a3aafe578eddfd2afb94c58caca7902274b3de7a02dc260dc3d",
+      "test_tokens": "f9ce4e1ed3d4c8336ac0da41b4066d7af591ba7dc5d4d52934b5016a0e9ac5dd",
+      "train_tokens": "b16b4c8b377bf65a5a5bb1639cdb635614e1f24c01d605d5e44dc89d9cf2861b"
+    },
+    "smoke_test": false,
+    "test_characters": 84120,
+    "test_tokens": 65536,
+    "tokenizer_sha256": "d98595c6aef70d95f72748582fb9b4f53d76dd58c1ae1dd702ad7c84e1caf5e4",
+    "train_tokens": 50000000,
+    "training_lines": 341752
+  },
+  "reconstructed_token_counts": {
+    "dev": 65536,
+    "test": 65536,
+    "train": 50000000
+  },
+  "script": {
+    "dev": {
+      "ascii_letters": 9763,
+      "characters": 85580,
+      "han": 60534
+    },
+    "test": {
+      "ascii_letters": 8179,
+      "characters": 84120,
+      "han": 62396
+    },
+    "train": {
+      "ascii_letters": 5819618,
+      "characters": 63589629,
+      "han": 46888181
+    }
+  },
+  "script_count_method": "Source lines including line ends for training, partial final line decoded; complete decoded intervals for held scores. Han ranges and ASCII A-Z/a-z are counted.",
+  "setting": "A",
+  "training_and_held_digest_partitions_disjoint": true
+}
