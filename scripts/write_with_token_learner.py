@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 from ilm import mixer  # noqa: E402
 
 PROMPTS = ["请介绍一下长城的历史。", "如何保持健康的生活方式？", "Tell me about the moon.", "用Python写一个函数，计算两个数的和。"]
-KEEP = ("si", "su", "cur", "curw", "last_member", "mtab", "curp", "mvec", "mstate")
+KEEP = ("si", "su", "cur", "curw", "last_member", "mtab", "curp", "mvec", "mstate", "fstate")
 
 
 def main():
