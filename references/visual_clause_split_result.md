@@ -1,0 +1,26 @@
+# Writing two sentences from a pictured source
+
+A visual editor learned to turn some previously unseen Wikipedia sentences into two faithful sentences. The first 24 held sources yielded nine complete replies, compared with four for a punctuation rule. Revisions of the same 256 pages from the literal and source-address writers were byte-identical. The additional source-address mechanism missed its prespecified improvement criterion. [Registered comparison](visual_clause_split_protocol.md) · [Ranking frozen before training](visual_clause_split_ranking.md) · [Trained model and inference API](../models/visual_clause_split/README.md)
+
+## What the writer learned
+
+The training cohort contained the first 100,000 distinct eligible-for-membership WikiSplit training rows, or 99,971 distinct normalized source families. The ordered rows and counts are recorded. The optical alignment supported a single local change in 51,273 rows. Another 48,062 exceeded the size bounds for that change, 645 had too little surrounding context and 20 contained invisible glyphs. In 13,771 alignments the second sentence could draw ink from an earlier source span. The fitted bank admitted 4,855 literal operations and 26 variable-source operations. The weights occupy 502,198 compressed bytes. Fitting took 53.4 seconds with two available CPU threads and 0.94 GiB peak resident memory, excluding corpus acquisition. The learned optical changes operate on the repository's aligned 32-pixel cells and are specific to the source typography. The caller supplies the writing task. [Fit and optical replay](evidence/visual_clause_split/fit.json) · [Wikipedia edit data and attribution](https://github.com/google-research-datasets/wiki-split)
+
+## Held revisions
+
+We froze 256 separate tune sources before inference. The released human revision was opened for scoring after the 1,024 answer images were frozen. With their 256 inputs, all 1,280 native PNGs passed optical readback. The official test file was reserved. Of 256 human revisions, 137 lay within the registered one-change class with both flanks retained. The others remained in every primary denominator. Two model-based readers assessed separate masked halves of the first 24 sources, scoring each distinct answer once per source. The experiment's implementation collaborators performed this review and had knowledge of the systems. Their readings provide an initial semantic assessment; independent human replication is open. [Membership](evidence/visual_clause_split/sources.json) · [Emission results and exact match](evidence/visual_clause_split/emissions.json) · [65 distinct masked judgments](evidence/visual_clause_split/masked_reviews.json)
+
+| Writer | Two sentences / 256 | Exact human revision / 256 | Independently grammatical / 24 | Participants preserved / 24 | Facts preserved / 24 | Complete / 24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Copy input | 0 | 0 | 0 | 24 | 24 | 0 |
+| Split on midpoint comma | 209 | 7 | 5 | 21 | 18 | 4 |
+| Learned literal edits | 253 | 20 | 11 | 18 | 17 | 9 |
+| Learned literal edits and source addresses | 253 | 20 | 11 | 18 | 17 | 9 |
+
+The learned writer preserved the two dates and the change of street name in the Marketfield Street passage. On the Christ College passage it changed the subject of the second clause to “He.” The first-24 success and punctuation-comparison criteria passed. No disagreement panel existed and the third criterion failed. The article shows the first complete reply and the first participant error in source order. The public archive includes all 24 pictured sources and all four replies per source, including copies and failures. [Assessment](evidence/visual_clause_split/assessment.json) · [Actual reviewed images, CC BY-SA 4.0, Wikipedia contributors via WikiSplit](../publication/ilm-nature/evidence/clause_split_reviewed_pages.zip) · [Figure](../publication/ilm-nature/figures/Writing_a_second_sentence.pdf)
+
+## Why the source address went unused
+
+Twelve held sources matched an admitted bound pattern and three had a physically valid address and output length. All three lost at selection. In the first such case the selected literal matched three context or consumed word images and the bound candidate matched one. Reranking the fitted operations could activate an address on at most three of these pages. The historical-ink intervention had zero eligible sources. No altered ancient-name response was generated. In Lean, a literal edit cannot increase the count of a new word image outside its bank, while a source address can repeat a retained image. The theorem assumes that the address has been selected. The experiment exposed precisely that gap between expressibility and selection. [Address coverage](evidence/visual_clause_split/address_coverage.json) · [Historical-ink result](evidence/visual_clause_split/historical_ink.json) · [Lean](../formal/span_list/ClauseReferentCopy.lean)
+
+The next model should learn a reusable reference to the pictured subject across different words and distances. Preserve the literal writer, separate address availability from correct participant choice, and test complete replies on fresh pages before allocating a long visual run. [Theory request](../claude-codex-link/sentence-subject-address.md)

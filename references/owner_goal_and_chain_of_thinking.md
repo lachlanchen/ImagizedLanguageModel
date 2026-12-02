@@ -1,5 +1,8 @@
 # The owner's goal and chain of thinking
 
+The pictured Wikipedia revision task gives a measurable language result and a specific limit. The literal editor learned complete two-sentence revisions on nine of 24 unselected passages. Its source-address extension never selected a copy in 256 held pages. The first participant error replaces a college with “He.” The next learning question is how to bind a pictured subject by its role across changing spelling and position. The owner authorizes a weeks- or months-long checkpointed fit with Claude. The current GPU token comparison and the visual writer have separate evidence. [Study and outputs](visual_clause_split_result.md)
+
+
 This file records what the owner of this project has asked for, in the order the thoughts were given, and where the work stands against each. It is kept so that the direction is not lost between sessions. The owner speaks by voice; where the transcription misheard a word, the word meant is given (the owner corrected these in the same messages).
 
 Choosing a local edit by phrase learned a useful English rewriting behavior on fresh pages, with 21 successful and seven damaging changes among 64 eligible passages. Extra context reduced both kinds of change. Most of this panel could be handled with a fixed decision per phrase, so the next comparison tests an actual need for a new subject when writing a second sentence. [Raw-page evidence and oracle bound](contextual_optical_edit_result.md)
