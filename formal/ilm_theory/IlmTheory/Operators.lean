@@ -21,7 +21,10 @@ between and around the two.
   window carries (`flag_not_windowed`, `flag_two_states`).
 * **Superposition is the commuting case** (`op_perm_of_commute`, `noncommuting_carry_order`). A field
   read by a linear unit is a sum of terms, one for each past sign, and such a sum cannot tell whether two
-  past signs agree (`additive_cannot_read_agreement`).
+  past signs agree (`additive_cannot_read_agreement`). Conversely a score over collections of past signs in
+  which adding a sign always changes it by the same amount is exactly a linear reading of the superposed
+  image (`no_interaction_iff_sum`, `no_interaction_iff_reading_of_superposed`): where signs do not
+  interact, the superposition of their images holds all that they say.
 * **A keep for every sign** (`gated`). The field `f ← g x * f + v x` multiplies the past by the keeps
   of everything read since (`gated_append`); equal keeps give back the fading sum, keeps of one the plain
   sum in any order (`gated_keeps_one`, `gated_keeps_one_perm`); a keep of zero closes what came before
@@ -320,6 +323,57 @@ theorem additive_cannot_read_agreement (s t : σ → ℝ) (a b : σ) (θ : ℝ) 
     ¬ (θ < s a + t a ∧ θ < s b + t b ∧ s a + t b ≤ θ ∧ s b + t a ≤ θ) := by
   rintro ⟨h1, h2, h3, h4⟩
   linarith [additive_exchange s t a b]
+
+/-- A score over collections of past signs has no interaction when adding a sign changes it by the same
+amount whatever else is there. -/
+def NoInteraction {ι : Type*} (F : Multiset ι → ℝ) : Prop :=
+  ∀ (h : Multiset ι) (a b : ι), F (a ::ₘ b ::ₘ h) - F (b ::ₘ h) = F (a ::ₘ h) - F h
+
+/-- A score has no interaction exactly when it is a constant plus a term for each sign present. -/
+theorem no_interaction_iff_sum {ι : Type*} (F : Multiset ι → ℝ) :
+    NoInteraction F ↔ ∃ (c : ℝ) (w : ι → ℝ), ∀ h, F h = c + (h.map w).sum := by
+  constructor
+  · intro hF
+    have step : ∀ (h : Multiset ι) (a : ι), F (a ::ₘ h) - F h = F {a} - F 0 := by
+      intro h a
+      induction h using Multiset.induction with
+      | empty => rfl
+      | cons b h ih => rw [hF h a b, ih]
+    refine ⟨F 0, fun a => F {a} - F 0, fun h => ?_⟩
+    induction h using Multiset.induction with
+    | empty => simp
+    | cons a h ih =>
+      rw [Multiset.map_cons, Multiset.sum_cons]
+      linarith [step h a]
+  · rintro ⟨c, w, hF⟩ h a b
+    simp only [hF, Multiset.map_cons, Multiset.sum_cons]
+    ring
+
+/-- The superposed image of a collection of signs: how many times each sign is in it. -/
+def superposed {ι : Type*} [DecidableEq ι] (h : Multiset ι) : ι → ℝ := fun i => (h.count i : ℝ)
+
+/-- A sum of a term for each sign present is a linear reading of the superposed image. -/
+theorem sum_is_reading_of_superposed {ι : Type*} [Fintype ι] [DecidableEq ι] (w : ι → ℝ) (h : Multiset ι) :
+    (h.map w).sum = w ⬝ᵥ superposed h := by
+  rw [Finset.sum_multiset_map_count]
+  simp only [dotProduct, superposed, nsmul_eq_mul]
+  rw [Finset.sum_subset (Finset.subset_univ h.toFinset)]
+  · exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+  · intro i _ hi
+    have : h.count i = 0 := Multiset.count_eq_zero.mpr (by simpa using hi)
+    simp [this]
+
+/-- So a score without interaction is exactly a constant plus a linear reading of the superposed image:
+where signs do not interact, the superposition of their images holds all that they say. -/
+theorem no_interaction_iff_reading_of_superposed {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (F : Multiset ι → ℝ) :
+    NoInteraction F ↔ ∃ (c : ℝ) (w : ι → ℝ), ∀ h, F h = c + w ⬝ᵥ superposed h := by
+  rw [no_interaction_iff_sum]
+  constructor
+  · rintro ⟨c, w, hF⟩
+    exact ⟨c, w, fun h => by rw [hF, sum_is_reading_of_superposed]⟩
+  · rintro ⟨c, w, hF⟩
+    exact ⟨c, w, fun h => by rw [hF, sum_is_reading_of_superposed]⟩
 
 end Additive
 

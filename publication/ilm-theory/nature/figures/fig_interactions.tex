@@ -1,0 +1,16 @@
+\definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}\definecolor{vizaqua}{HTML}{00B894}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=18mm}, width=0.44\linewidth, height=56mm, xmode=log, ymode=log, log basis x=2,
+  xmin=0.8, xmax=64, ymin=0.0008, ymax=2.5, xtick={1,2,4,8,16,32}, xticklabels={1,2,4,8,16,32}, ytick={0.001,0.01,0.1,1}, yticklabels={$\le$0.001,0.01,0.1,1},
+  xlabel={signs back to the nearer of the two}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt},
+  axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25}, legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.98,0.98)}, anchor=north east, legend cell align=left}]
+\nextgroupplot[title={a What the two signs say together}, ylabel={bits a sign}]
+\addplot[vizblue, mark=*, mark size=1.2pt, line width=0.9pt] coordinates {(1,1.5506) (2,0.7757) (3,0.4023) (4,0.2105) (6,0.0858) (8,0.0308) (12,0.0098) (16,0.0070) (24,0.0051) (32,0.0025) (48,0.0010)}; \addlegendentry{English characters}
+\addplot[vizorange, mark=square*, mark size=1.2pt, line width=0.9pt] coordinates {(1,0.5377) (2,0.2180) (3,0.1213) (4,0.0590) (6,0.0343) (8,0.0211) (12,0.0147) (16,0.0111) (24,0.0089) (32,0.0056) (48,0.0025)}; \addlegendentry{Chinese tokens, kinds by place}
+\addplot[vizaqua, mark=triangle*, mark size=1.2pt, line width=0.9pt] coordinates {(1,0.7938) (2,0.4318) (3,0.3100) (4,0.2316) (6,0.1857) (8,0.1574) (12,0.1306) (16,0.1078) (24,0.0821) (32,0.0554) (48,0.0285)}; \addlegendentry{Chinese tokens, kinds by topic}
+\nextgroupplot[title={b The part a sum cannot say}, ylabel={bits a sign}]
+\addplot[vizblue, mark=*, mark size=1.2pt, line width=0.9pt] coordinates {(1,0.3142) (2,0.2743) (3,0.1661) (4,0.0937) (6,0.0360) (8,0.0071) (12,0.0013) (16,0.0010) (24,0.0010) (32,0.0010) (48,0.0010)};
+\addplot[vizorange, mark=square*, mark size=1.2pt, line width=0.9pt] coordinates {(1,0.2907) (2,0.1227) (3,0.0651) (4,0.0242) (6,0.0129) (8,0.0039) (12,0.0014) (16,0.0010) (24,0.0010) (32,0.0010) (48,0.0010)};
+\addplot[vizaqua, mark=triangle*, mark size=1.2pt, line width=0.9pt] coordinates {(1,0.2559) (2,0.1138) (3,0.0650) (4,0.0245) (6,0.0166) (8,0.0080) (12,0.0054) (16,0.0029) (24,0.0024) (32,0.0014) (48,0.0010)};
+\end{groupplot}
+\end{tikzpicture}

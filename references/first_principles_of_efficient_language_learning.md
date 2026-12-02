@@ -255,6 +255,36 @@ All on the first 2²⁴ tokens of MiniMind's token stream, second half, tables o
 
 **Attention.** The natural next device was tried and did not pay. Blocks beside the time scales in which the weights of the superposition come from the sign just read: its query against each earlier sign's key, plus a learned score for each distance back, through a softmax over the last 64 signs (`field_attention`; the mathematics is in `IlmTheory/Attention.lean`: it contains every time scale as a special case, and a lead of *m* in score keeps weight 1/(1+(n−1)e^−m) however many signs are in reach). In its first form it learned only to look at the sign just read, which the fast scale already holds, and its content scores never left their starting values: a product of two small random factors has almost no gradient. With keys taken from the signs' own vectors and queries learned from zero, it learned a profile over distance (recent signs most, then a plateau) and a little about content, for 0.004 bits. One pass over sixteen million tokens does not teach 6,400 queries which earlier signs matter; the time scales, which need nothing learned to weigh by distance, already give most of what a profile over distance can. Attention stays in the library, off.
 
+## 7k. Where the signs of the past interact, and where they only add (development, 2 December 2026, night)
+
+The field of sections 7g to 7j is a sum: each past sign adds its image, and a linear unit reads the total. Lean now states exactly what such a sum can hold (`IlmTheory/Operators.lean`): a score over the bag of past signs has no interaction (a sign adds the same whatever other sign is present) if and only if it is a constant plus a linear reading of the superposed image (`no_interaction_iff_reading_of_superposed`); and a sum of one term a sign cannot tell whether two signs agree (`additive_cannot_read_agreement`). So whether a superposed image is enough is a property of the text, and it can be measured.
+
+`scripts/measure_interactions_by_distance.py` does it. For two past places i < j it counts, on 2²⁵ signs, the table (kind i back, kind j back, kind of the next sign), fits the model with every pairwise term and no three-way term (iterative proportional fitting), and compares its loss on 2²² later signs with that of the full table smoothed toward it (strength chosen on a separate stretch). The difference *needs both* signs. Kinds are the first six turns of the learner's tree by likeness (62 or 63 kinds of MiniMind's 6,400 tokens), once by the company a sign keeps beside it (place) and once by its company 8 to 64 signs away (topic); English characters are taken as they are.
+
+Bits a sign, "said together / needs both":
+
+| the two places | English characters | tokens by place | tokens by topic |
+|---|---|---|---|
+| 1 and 2 back | 1.551 / 0.314 | 0.538 / 0.291 | 0.794 / 0.256 |
+| 2 and 3 | 0.776 / 0.274 | 0.218 / 0.123 | 0.432 / 0.114 |
+| 4 and 6 | 0.211 / 0.094 | 0.059 / 0.024 | 0.232 / 0.025 |
+| 8 and 12 | 0.031 / 0.007 | 0.021 / 0.004 | 0.157 / 0.008 |
+| 16 and 24 | 0.007 / 0.000 | 0.011 / 0.000 | 0.108 / 0.003 |
+| 32 and 48 | 0.002 / 0.000 | 0.006 / 0.000 | 0.055 / 0.001 |
+| 1 and 16 | 0.984 / 0.000 | 0.202 / 0.004 | 0.472 / 0.013 |
+
+What it says:
+
+1. **Two regimes.** Within about eight signs a fifth to a half of what two signs say is not a sum. Beyond about sixteen it is a sum to within 3% at every grain measured. The learner's two parts (counted contexts near, a superposed field far) are the two regimes of the text, and the theorem says the field loses nothing there that a table would keep.
+2. **The far part is topical and it is not small.** By topic, a pair sixteen and twenty-four signs back still says 0.108 bits; by place 0.011. What a far sign says is what the passage is about, not where the sentence stands.
+3. **The near part is not low in rank.** With rare contexts damped, the table of two-sign contexts against two-sign continuations needs at least 139 numbers (English) and 200 (tokens) for nine tenths of its held-out dependence; one sign needs 11 and 17. A small state cannot carry it; a table can. This is why counts are hard to beat near and why the gap to the network is not there (section 7f).
+4. **The one mixed term** is the last sign's place against a far sign's topic: 0.032 bits at eight signs, 0.015 at sixteen, 0.007 at thirty-two (`slot_topic.json`). That is the term the field's reading through the last sign's gains (E76) addresses.
+5. **Beyond about a hundred signs** the kind of a sign says nothing that holds on later text (the fitted table is slightly worse than none): a passage of MiniMind's text is a few hundred tokens.
+
+What it does not say: sixty kinds cannot show whether two particular words far apart interact (a name and a verb, a question's two content words). That needs another instrument; the gated field of `Operators.lean` (every sign also multiplies the field by a keep of its own; `gates_read_any_pair_table`) is the cheapest form that could read such a term, and it is not to be added before a measurement shows the term is there.
+
+Also proved the same day (`IlmTheory/Operators.lean`, `IlmTheory/Free.lean`): the futures of a context are the least sufficient state; if every sign acts on n numbers by a matrix, every table of the language has rank at most n and the matrices follow from such tables by one factorisation with no descent; a table of counts is the one-hot case; a paired preference between two replies says nothing about the reply written freely unless the pair also holds most of the mass. Evidence: `references/evidence/interactions_by_distance/`, `references/evidence/free_reply_conditions/`.
+
 ## 8. The next steps this note commits to (revised 2 December 2026, morning)
 
 1. Done (E64, section 7d): the fixed shares are replaced by units that learn, over many views.

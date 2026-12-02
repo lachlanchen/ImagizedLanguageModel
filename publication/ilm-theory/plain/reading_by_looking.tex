@@ -421,6 +421,10 @@ Next we let the pictures of meaning themselves learn. At first each sign's pictu
 \fi
 \ifdefined\nGainVsWide The readers that look at the pool were the most expensive part: one for each kind of sign that came last, at every one of the twenty questions. We replaced them by one reader whose eyes each sign adjusts with a small set of gains of its own, and spent the memory this saved on giving every picture of meaning twice as many numbers again. The result was better, by \nGainVsWide{} bits per piece, in less than half the memory.
 \fi
+
+\ifdefined\nIntEnNear
+\textbf{When is a pool enough?} A pool forgets who stood next to whom. Two words side by side often mean something that neither means alone: ``not'' and ``good'', ``New'' and ``York''. Two words a paragraph apart usually just add up: both say the passage is about cooking. We proved that a pool keeps everything exactly when the things dropped into it only add up, and then we measured real text to see where that is so. Take the two signs just before the one to be guessed. In English they say \nIntEnNearAll{} bits about it, and \nIntEnNear{} of those bits are lost if the two are only allowed to add up. Move the pair twelve signs back and the lost part is under 0.002 bits; Chinese behaves the same way. So the committee's two halves fit two kinds of text: counting, which remembers exact neighbours, for the last few signs, and the pool for what lies farther back. What this measurement cannot see is whether two particular words far apart work together, a name and what is said of it; that is the next thing to measure.
+\fi
 \fi
 
 \fi

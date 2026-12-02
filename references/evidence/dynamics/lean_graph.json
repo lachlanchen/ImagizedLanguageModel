@@ -3553,6 +3553,30 @@
    "audited": false
   },
   {
+   "id": "no_interaction_iff_sum",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "A score has no interaction exactly when it is a constant plus a term for each sign present.",
+   "statement": "theorem no_interaction_iff_sum {ι : Type*} (F : Multiset ι → ℝ) : NoInteraction F ↔ ∃ (c : ℝ) (w : ι → ℝ), ∀ h, F h = c + (h.map w).sum",
+   "audited": false
+  },
+  {
+   "id": "sum_is_reading_of_superposed",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "A sum of a term for each sign present is a linear reading of the superposed image.",
+   "statement": "theorem sum_is_reading_of_superposed {ι : Type*} [Fintype ι] [DecidableEq ι] (w : ι → ℝ) (h : Multiset ι) : (h.map w).sum = w ⬝ᵥ superposed h",
+   "audited": false
+  },
+  {
+   "id": "no_interaction_iff_reading_of_superposed",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "So a score without interaction is exactly a constant plus a linear reading of the superposed image: where signs do not interact, the superposition of their images holds all that they say.",
+   "statement": "theorem no_interaction_iff_reading_of_superposed {ι : Type*} [Fintype ι] [DecidableEq ι] (F : Multiset ι → ℝ) : NoInteraction F ↔ ∃ (c : ℝ) (w : ι → ℝ), ∀ h, F h = c + w ⬝ᵥ superposed h",
+   "audited": false
+  },
+  {
    "id": "gated_append",
    "module": "Operators",
    "kind": "theorem",
@@ -4751,6 +4775,14 @@
    "target": "additive_cannot_read_agreement"
   },
   {
+   "source": "no_interaction_iff_sum",
+   "target": "no_interaction_iff_reading_of_superposed"
+  },
+  {
+   "source": "sum_is_reading_of_superposed",
+   "target": "no_interaction_iff_reading_of_superposed"
+  },
+  {
    "source": "gated_keeps_one",
    "target": "gated_keeps_one_perm"
   },
@@ -4835,7 +4867,7 @@
    "target": "clean_sample_rule"
   }
  ],
- "audited": 447,
+ "audited": 450,
  "sorry_free": true,
  "modules": [
   "Information",

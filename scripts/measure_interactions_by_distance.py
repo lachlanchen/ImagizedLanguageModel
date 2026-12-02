@@ -3,6 +3,9 @@
   python3 scripts/measure_interactions_by_distance.py tokens     MiniMind's token stream, 64 kinds of sign
   python3 scripts/measure_interactions_by_distance.py tokens16   the same at 16 kinds
   python3 scripts/measure_interactions_by_distance.py english    WikiText-2, characters (the 63 commonest and one for the rest)
+  python3 scripts/measure_interactions_by_distance.py topics     the token stream, 64 kinds by far company (what a sign is about)
+  python3 scripts/measure_interactions_by_distance.py slot_topic the nearer sign by near company, the farther and the next by far company
+  python3 scripts/measure_interactions_by_distance.py text FILE NAME   the characters of any UTF-8 text file, written as NAME.json
 
 A measurement of the text, not a test of a learner. For two past positions at distances i < j from the sign to
 be read, three models of the next kind of sign are fitted on one stretch of text and scored on another:
@@ -20,7 +23,9 @@ A keep for every sign (IlmTheory.Operators.gates_read_interaction) can read it a
 reads it only inside its window.
 
 Kinds: the first six turns of each sign's path in the tree by likeness that the view mixer builds from the first
-6.5 million tokens (ilm.mixer.tree_by_likeness), so a kind holds about one sixty-fourth of the text.
+6.5 million tokens (ilm.mixer.tree_by_likeness), so a kind holds about one sixty-fourth of the text. Likeness by
+near company (the signs that stand next to a sign) gives kinds of place in a sentence; likeness by far company
+(the signs 8 to 64 places away) gives kinds of what a sign is about.
 
 Also written: the spectrum of the table of contexts against continuations, one sign each and two signs each (the
 canonical correlations, found on one stretch and measured on another, rare contexts damped), which says how many
@@ -43,14 +48,30 @@ DISTANCES = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256]
 KAPPAS = [0.25, 1, 4, 16, 64, 256, 1024, 4096, 16384]
 
 
-def token_kinds(depth):
+def far_vectors(first, n, dim=64, offsets=(8, 12, 16, 24, 32, 48, 64), seed=0):
+    """A vector for each sign from the signs that stand 8 to 64 places away: the positive part of the pointwise
+    mutual information of the co-occurrence table, reduced to `dim` numbers."""
+    C = np.zeros(n * n)
+    for d in offsets:
+        C += np.bincount(first[:-d] * n + first[d:], minlength=n * n)
+    C = C.reshape(n, n)
+    C = C + C.T
+    r = C.sum(1) + 1e-9
+    M = np.maximum(np.log((C + 1e-12) * r.sum() / np.outer(r, r)), 0.0) * (C > 0)
+    rng = np.random.default_rng(seed)
+    Q, _ = np.linalg.qr(M @ (M.T @ (M @ rng.standard_normal((n, dim + 16)))))
+    U, S, _ = np.linalg.svd(Q.T @ M, full_matrices=False)
+    return (Q @ U[:, :dim]) * np.sqrt(S[:dim])
+
+
+def token_kinds(depth, company="near"):
     from ilm import mixer
 
     info = json.loads((ROOT / "data/e65/tokens.json").read_text())
     n = info["signs"]
     first = np.load(ROOT / "data/minimind/train_tokens.npy").astype(np.int64)
     counts = np.bincount(first, minlength=n)
-    tree = mixer.tree_by_likeness(counts, mixer.neighbour_vectors(first, n))
+    tree = mixer.tree_by_likeness(counts, mixer.neighbour_vectors(first, n) if company == "near" else far_vectors(first, n))
     bit, length = tree["bit"], tree["length"]
     code = np.zeros(n, np.int64)
     for d in range(depth):  # a path shorter than `depth` is a kind of its own
@@ -60,14 +81,17 @@ def token_kinds(depth):
     ids = np.asarray(np.memmap(ROOT / "data/e65/tokens.raw", dtype=np.int64, mode="r")[:total])
     stream = kind_of[ids].astype(np.int64)
     mass = np.bincount(kind_of, weights=counts, minlength=len(kinds))
-    return stream, len(kinds), dict(signs=n, kinds=len(kinds), largest_kind_share=float(mass.max() / mass.sum()),
+    return stream, len(kinds), dict(signs=n, kinds=len(kinds), company=company, largest_kind_share=float(mass.max() / mass.sum()),
                                     smallest_kind_share=float(mass.min() / mass.sum()), fit=1 << 25, dev=1 << 22, test=1 << 22)
 
 
-def english_kinds():
-    import pandas as pd
+def english_kinds(path=None):
+    if path:
+        text = Path(path).read_text(encoding="utf-8", errors="replace")
+    else:
+        import pandas as pd
 
-    text = "\n".join(pd.read_parquet(ROOT / "data/en/raw/train.parquet")["text"].tolist())
+        text = "\n".join(pd.read_parquet(ROOT / "data/en/raw/train.parquet")["text"].tolist())
     chars, inverse = np.unique(np.frombuffer(text.encode("utf-32-le"), dtype=np.uint32), return_inverse=True)
     counts = np.bincount(inverse)
     order = np.argsort(-counts)
@@ -80,11 +104,13 @@ def english_kinds():
                             fit=n - dev - test, dev=dev, test=test)
 
 
-def tensor(stream, lo, hi, i, j, K):
-    """Counts of (sign at distance i, sign at distance j, next sign) for next-sign positions lo <= t < hi."""
+def tensor(streams, lo, hi, i, j, K):
+    """Counts of (sign at distance i, sign at distance j, next sign) for next-sign positions lo <= t < hi.
+    `streams` are the kinds of the nearer sign, of the farther sign and of the next sign; K their numbers."""
+    sx, sz, sy = streams
     t0 = max(lo, j)
-    y, x, z = stream[t0:hi], stream[t0 - i : hi - i], stream[t0 - j : hi - j]
-    return np.bincount((x * K + z) * K + y, minlength=K * K * K).reshape(K, K, K).astype(np.float64)
+    y, x, z = sy[t0:hi], sx[t0 - i : hi - i], sz[t0 - j : hi - j]
+    return np.bincount((x * K[1] + z) * K[2] + y, minlength=K[0] * K[1] * K[2]).reshape(K).astype(np.float64)
 
 
 def fit_sum(N, rounds=400, tol=1e-10):
@@ -106,10 +132,10 @@ def loss(M, cond):
     return float(-(M * np.log2(cond)).sum() / M.sum())
 
 
-def pair(stream, parts, i, j, K):
+def pair(streams, parts, i, j, K):
     (f0, f1), (d0, d1), (t0, t1) = parts
-    N = tensor(stream, f0, f1, i, j, K) + 0.01  # every cell possible
-    D, T = tensor(stream, d0, d1, i, j, K), tensor(stream, t0, t1, i, j, K)
+    N = tensor(streams, f0, f1, i, j, K) + 0.01  # every cell possible
+    D, T = tensor(streams, d0, d1, i, j, K), tensor(streams, t0, t1, i, j, K)
     uni = N.sum((0, 1)) / N.sum()
     px = N.sum(1) / N.sum((1, 2))[:, None]  # next given the sign at i
     pz = N.sum(0) / N.sum((0, 2))[:, None]  # next given the sign at j
@@ -122,7 +148,7 @@ def pair(stream, parts, i, j, K):
     dev = [loss(D, full(k)) for k in KAPPAS] + [loss(D, add)]
     best = int(np.argmin(dev))
     both = add if best == len(KAPPAS) else full(KAPPAS[best])
-    ones = np.ones((K, K, K))
+    ones = np.ones(K)
     out = dict(
         i=i, j=j, rounds=rounds, backoff=None if best == len(KAPPAS) else KAPPAS[best],
         none=loss(T, uni[None, None, :] * ones), near=loss(T, px[:, None, :] * ones), far=loss(T, pz[None, :, :] * ones),
@@ -178,23 +204,35 @@ def spectrum(stream, parts, K, keep=256, floor=64):
 
 def main():
     name = sys.argv[1]
+    path = None
+    if name == "text":  # any UTF-8 text: its 63 commonest characters and one kind for the rest
+        path, name = sys.argv[2], sys.argv[3]
     out = OUT / f"{name}.json"
     if out.exists():
         sys.exit(f"{out} exists")
     t = time.time()
-    if name == "english":
-        stream, K, info = english_kinds()
+    if name == "english" or path:
+        stream, k, info = english_kinds(path)
+        streams, K = (stream, stream, stream), (k, k, k)
+    elif name == "slot_topic":
+        near, kn, info = token_kinds(6)
+        far, kf, info_far = token_kinds(6, "far")
+        info = dict(info, nearer_sign="kinds by near company", farther_and_next_sign="kinds by far company", kinds_far=kf,
+                    largest_far_kind_share=info_far["largest_kind_share"])
+        streams, K = (near, far, far), (kn, kf, kf)
     else:
-        stream, K, info = token_kinds(4 if name == "tokens16" else 6)
+        stream, k, info = token_kinds(4 if name == "tokens16" else 6, "far" if name == "topics" else "near")
+        streams, K = (stream, stream, stream), (k, k, k)
     fit, dev, test = info["fit"], info["dev"], info["test"]
     parts = ((0, fit), (fit, fit + dev), (fit + dev, fit + dev + test))
     rows = []
     for a, i in enumerate(DISTANCES):
         for j in DISTANCES[a + 1 :]:
-            rows.append(pair(stream, parts, i, j, K))
+            rows.append(pair(streams, parts, i, j, K))
             print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in rows[-1].items()}), flush=True)
-    result = dict(what=__doc__.split("\n")[0], name=name, text=info, kinds=K, distances=DISTANCES, pairs=rows,
-                  spectrum=spectrum(stream, parts, K) if name != "tokens16" else None, seconds=round(time.time() - t))
+    one = name in ("english", "tokens", "topics") or bool(path)
+    result = dict(what=__doc__.split("\n")[0], name=name, text=info, kinds=list(K), distances=DISTANCES, pairs=rows,
+                  spectrum=spectrum(streams[0], parts, K[0]) if one else None, seconds=round(time.time() - t))
     OUT.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=1))
     print("written", out)

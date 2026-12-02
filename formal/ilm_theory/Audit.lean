@@ -452,3 +452,6 @@ open IlmTheory
 #print axioms IlmTheory.Free.witness_helps_iff
 #print axioms IlmTheory.Free.witness_resolves_iff
 #print axioms IlmTheory.Free.uninformative_witness_adds_nothing
+#print axioms IlmTheory.Operators.no_interaction_iff_sum
+#print axioms IlmTheory.Operators.sum_is_reading_of_superposed
+#print axioms IlmTheory.Operators.no_interaction_iff_reading_of_superposed
