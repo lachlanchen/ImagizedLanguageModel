@@ -1,0 +1,329 @@
+{
+  "experiment": "E66",
+  "protocol": "references/training_beside_the_mixer_protocol.md",
+  "protocol_sha256": "d79a3078845897c092090536c5e1d632299f2ece8a18c92e2748a87ecb94592e",
+  "character_audit_sha256": "81c227f19d37ae02dfd0e5dbb33bb28e6fea97a6cd92f1ff46c2881cc677492f",
+  "scorer_sha256": "62e307125701257602d3dc1a3ad068eec9c5b7ba41385cb85e9addaba9d0b57f",
+  "verified_sha256": {
+    "workstation": "1949bb96ebf13c5552ea2b8dc27c4de658927579322165fb8f4c171dcfcc6220",
+    "logs": {
+      "plain": "8540580bccab6260a5070d7ec22688f1ac4cb85013d481654d4d90f472991b19",
+      "mixer": "43994d8af1d1f77afb316153d3bb6cadaaf92629ab029020c13cf7c38ab544fc"
+    }
+  },
+  "inputs": {
+    "source_sha256": "6dd6716c84ab36897bdbfc7f88e04f4441c48c1ab7ecee88ce0b0e7d4685560c",
+    "train_tokens": 50000000,
+    "heldout_chars": 2000000,
+    "tokenizer_revision": "8c0c0de640cd532fee03d329b95a58c56591b5bc",
+    "prefix_sha256": "c0aef3417820af04ec651c7d33fae4b8a76e9cbb16226dddf63bfa9037df12e9"
+  },
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "model": "25,829,888 parameters, seeded from scratch, MiniMind tokenizer",
+  "units": {
+    "paired": {
+      "target_tokens": 32768,
+      "evaluated_unicode_characters": 95443,
+      "registered_to_literal_factor": 1.0021902810788423
+    },
+    "full": {
+      "target_tokens": 65535,
+      "evaluated_unicode_characters": 190383,
+      "registered_to_literal_factor": 1.0048227779013823
+    }
+  },
+  "primary_metrics": {
+    "plain": "network_second_half",
+    "mixer": "joined"
+  },
+  "endpoint_training_seconds": {
+    "plain": 7200.0,
+    "mixer": 7200.0
+  },
+  "measured_memory_seconds": [
+    2655.5
+  ],
+  "evaluation": "The join fits its share on the first half. P1–P4 compare the same held second-half positions in the registered units.",
+  "predictions": {
+    "P1": {
+      "status": "pass",
+      "tested_checkpoints": 24,
+      "ahead_count": 24,
+      "failed_nominal_seconds": [],
+      "failed_after_half_hour": [],
+      "minimum_lead_registered_bpc": 0.5013694651518323,
+      "pairing": "Pair by scheduled training checkpoint. The initial evaluation at zero is first and is excluded.",
+      "max_actual_time_difference_seconds": 0.1,
+      "observations": [
+        {
+          "nominal_training_seconds": 0,
+          "plain_seconds": 0.0,
+          "mixer_seconds": 0.0,
+          "plain_registered_bpc": 4.376866449268339,
+          "joined_registered_bpc": 1.745541944137256,
+          "plain_minus_joined_registered_bpc": 2.631324505131083
+        },
+        {
+          "nominal_training_seconds": 300,
+          "plain_seconds": 300.1,
+          "mixer_seconds": 300.1,
+          "plain_registered_bpc": 2.2415739249050137,
+          "joined_registered_bpc": 1.662012484495868,
+          "plain_minus_joined_registered_bpc": 0.5795614404091457
+        },
+        {
+          "nominal_training_seconds": 600,
+          "plain_seconds": 600.1,
+          "mixer_seconds": 600.1,
+          "plain_registered_bpc": 2.1587423668753263,
+          "joined_registered_bpc": 1.6293621483340324,
+          "plain_minus_joined_registered_bpc": 0.5293802185412939
+        },
+        {
+          "nominal_training_seconds": 900,
+          "plain_seconds": 900.2,
+          "mixer_seconds": 900.2,
+          "plain_registered_bpc": 2.1175809054203505,
+          "joined_registered_bpc": 1.6162114402685182,
+          "plain_minus_joined_registered_bpc": 0.5013694651518323
+        },
+        {
+          "nominal_training_seconds": 1200,
+          "plain_seconds": 1200.2,
+          "mixer_seconds": 1200.2,
+          "plain_registered_bpc": 2.1356629742292275,
+          "joined_registered_bpc": 1.6171077208237932,
+          "plain_minus_joined_registered_bpc": 0.5185552534054343
+        },
+        {
+          "nominal_training_seconds": 1500,
+          "plain_seconds": 1500.2,
+          "mixer_seconds": 1500.2,
+          "plain_registered_bpc": 2.1765622439313383,
+          "joined_registered_bpc": 1.6199207146943027,
+          "plain_minus_joined_registered_bpc": 0.5566415292370356
+        },
+        {
+          "nominal_training_seconds": 1800,
+          "plain_seconds": 1800.2,
+          "mixer_seconds": 1800.3,
+          "plain_registered_bpc": 2.1863986167142375,
+          "joined_registered_bpc": 1.6240452083056007,
+          "plain_minus_joined_registered_bpc": 0.5623534084086368
+        },
+        {
+          "nominal_training_seconds": 2100,
+          "plain_seconds": 2100.3,
+          "mixer_seconds": 2100.3,
+          "plain_registered_bpc": 2.199107608958481,
+          "joined_registered_bpc": 1.625541339095029,
+          "plain_minus_joined_registered_bpc": 0.573566269863452
+        },
+        {
+          "nominal_training_seconds": 2400,
+          "plain_seconds": 2400.4,
+          "mixer_seconds": 2400.3,
+          "plain_registered_bpc": 2.2808070368992572,
+          "joined_registered_bpc": 1.6353937290472123,
+          "plain_minus_joined_registered_bpc": 0.6454133078520449
+        },
+        {
+          "nominal_training_seconds": 2700,
+          "plain_seconds": 2700.4,
+          "mixer_seconds": 2700.4,
+          "plain_registered_bpc": 2.3072238354131476,
+          "joined_registered_bpc": 1.635817822702549,
+          "plain_minus_joined_registered_bpc": 0.6714060127105986
+        },
+        {
+          "nominal_training_seconds": 3000,
+          "plain_seconds": 3000.5,
+          "mixer_seconds": 3000.4,
+          "plain_registered_bpc": 2.366058153635338,
+          "joined_registered_bpc": 1.647723486414459,
+          "plain_minus_joined_registered_bpc": 0.718334667220879
+        },
+        {
+          "nominal_training_seconds": 3300,
+          "plain_seconds": 3300.5,
+          "mixer_seconds": 3300.5,
+          "plain_registered_bpc": 2.4140585368685703,
+          "joined_registered_bpc": 1.6492106202155417,
+          "plain_minus_joined_registered_bpc": 0.7648479166530286
+        },
+        {
+          "nominal_training_seconds": 3600,
+          "plain_seconds": 3600.5,
+          "mixer_seconds": 3600.6,
+          "plain_registered_bpc": 2.4653183187599756,
+          "joined_registered_bpc": 1.6548871917929713,
+          "plain_minus_joined_registered_bpc": 0.8104311269670043
+        },
+        {
+          "nominal_training_seconds": 3900,
+          "plain_seconds": 3900.5,
+          "mixer_seconds": 3900.6,
+          "plain_registered_bpc": 2.535050395857708,
+          "joined_registered_bpc": 1.6621281406014425,
+          "plain_minus_joined_registered_bpc": 0.8729222552562655
+        },
+        {
+          "nominal_training_seconds": 4200,
+          "plain_seconds": 4200.6,
+          "mixer_seconds": 4200.7,
+          "plain_registered_bpc": 2.5913587989360494,
+          "joined_registered_bpc": 1.664651505075197,
+          "plain_minus_joined_registered_bpc": 0.9267072938608524
+        },
+        {
+          "nominal_training_seconds": 4500,
+          "plain_seconds": 4500.6,
+          "mixer_seconds": 4500.7,
+          "plain_registered_bpc": 2.7033023558868705,
+          "joined_registered_bpc": 1.6731238976027234,
+          "plain_minus_joined_registered_bpc": 1.0301784582841471
+        },
+        {
+          "nominal_training_seconds": 4800,
+          "plain_seconds": 4800.7,
+          "mixer_seconds": 4800.7,
+          "plain_registered_bpc": 2.7691644655591197,
+          "joined_registered_bpc": 1.6783191783199942,
+          "plain_minus_joined_registered_bpc": 1.0908452872391254
+        },
+        {
+          "nominal_training_seconds": 5100,
+          "plain_seconds": 5100.7,
+          "mixer_seconds": 5100.8,
+          "plain_registered_bpc": 2.8160323696272513,
+          "joined_registered_bpc": 1.677775079678409,
+          "plain_minus_joined_registered_bpc": 1.1382572899488423
+        },
+        {
+          "nominal_training_seconds": 5400,
+          "plain_seconds": 5400.7,
+          "mixer_seconds": 5400.8,
+          "plain_registered_bpc": 2.900374218347973,
+          "joined_registered_bpc": 1.684821932855219,
+          "plain_minus_joined_registered_bpc": 1.215552285492754
+        },
+        {
+          "nominal_training_seconds": 5700,
+          "plain_seconds": 5700.8,
+          "mixer_seconds": 5700.8,
+          "plain_registered_bpc": 2.9586311457790573,
+          "joined_registered_bpc": 1.6868013477191839,
+          "plain_minus_joined_registered_bpc": 1.2718297980598734
+        },
+        {
+          "nominal_training_seconds": 6000,
+          "plain_seconds": 6000.8,
+          "mixer_seconds": 6000.9,
+          "plain_registered_bpc": 3.012319769697105,
+          "joined_registered_bpc": 1.6906442532672543,
+          "plain_minus_joined_registered_bpc": 1.3216755164298506
+        },
+        {
+          "nominal_training_seconds": 6300,
+          "plain_seconds": 6300.8,
+          "mixer_seconds": 6300.9,
+          "plain_registered_bpc": 3.089413063088094,
+          "joined_registered_bpc": 1.6933293880826994,
+          "plain_minus_joined_registered_bpc": 1.3960836750053947
+        },
+        {
+          "nominal_training_seconds": 6600,
+          "plain_seconds": 6600.9,
+          "mixer_seconds": 6600.9,
+          "plain_registered_bpc": 3.1193139787666846,
+          "joined_registered_bpc": 1.6950403164248056,
+          "plain_minus_joined_registered_bpc": 1.424273662341879
+        },
+        {
+          "nominal_training_seconds": 6900,
+          "plain_seconds": 6900.9,
+          "mixer_seconds": 6900.9,
+          "plain_registered_bpc": 3.1699058844731134,
+          "joined_registered_bpc": 1.6972764302756784,
+          "plain_minus_joined_registered_bpc": 1.472629454197435
+        },
+        {
+          "nominal_training_seconds": 7200,
+          "plain_seconds": 7200.0,
+          "mixer_seconds": 7200.0,
+          "plain_registered_bpc": 3.2025567806805877,
+          "joined_registered_bpc": 1.6982592686582083,
+          "plain_minus_joined_registered_bpc": 1.5042975120223794
+        }
+      ]
+    },
+    "P2": {
+      "status": "pass",
+      "comparison": "first logged plain score <= the 15-minute joined score",
+      "mixer_trained_seconds": 900.2,
+      "memory_seconds_charged_once": 2655.5,
+      "mixer_total_seconds": 3555.7,
+      "twice_mixer_total_seconds": 7111.4,
+      "target_registered_bpc": 1.6162114402685182,
+      "target_literal_bpc": 1.6197513976055469,
+      "plain_checkpoints": 25,
+      "plain_best": {
+        "trained_seconds": 900.2,
+        "step": 13599,
+        "registered_bpc": 2.1175809054203505
+      },
+      "plain_followup_seconds": 7200.0,
+      "qualifying_plain_checkpoints": 0,
+      "first_observed_plain_hit_seconds": null,
+      "right_censored": true,
+      "observed_plain_time": {
+        "relation": ">",
+        "seconds": 7200.0
+      },
+      "observed_plain_to_mixer_ratio": {
+        "relation": ">",
+        "value": 2.024917737716905
+      },
+      "resolution": "Five-minute evaluations. Between-checkpoint crossings are unobserved; a censored time has no measured upper bound."
+    },
+    "P3": {
+      "status": "pass",
+      "required_registered_lead": 0.05,
+      "required_equivalent_literal_lead": 0.05010951405394212,
+      "plain_registered_bpc": 3.2025567806805877,
+      "joined_registered_bpc": 1.6982592686582083,
+      "plain_literal_bpc": 3.2095712802012306,
+      "joined_literal_bpc": 1.701978933801319,
+      "plain_minus_joined_registered_bpc": 1.5042975120223794,
+      "plain_minus_joined_literal_bpc": 1.5075923463999117,
+      "fitted_memory_share": 0.8135680010426608
+    },
+    "P4": {
+      "status": "pass",
+      "paired": {
+        "mixer_network_registered_bpc": 3.4548103676706288,
+        "plain_network_registered_bpc": 3.2025567806805877,
+        "mixer_minus_plain_registered_bpc": 0.2522535869900411,
+        "mixer_network_literal_bpc": 3.462377373449926,
+        "plain_network_literal_bpc": 3.2095712802012306,
+        "mixer_minus_plain_literal_bpc": 0.25280609324869546
+      },
+      "full_positions_supplement": {
+        "mixer_network_registered_bpc": 3.4471946469787222,
+        "plain_network_registered_bpc": 3.176555571206375,
+        "mixer_minus_plain_registered_bpc": 0.2706390757723472,
+        "mixer_network_literal_bpc": 3.4638197011439344,
+        "plain_network_literal_bpc": 3.191875393217702,
+        "mixer_minus_plain_literal_bpc": 0.2719443079262326
+      }
+    },
+    "P5": {
+      "status": "untested",
+      "reason": "No optional count-memory arm in the verified receipt."
+    }
+  },
+  "decision": "more_efficient_at_equal_quality_on_the_registered_observations",
+  "efficiency_P2_and_P3": true,
+  "failure_after_half_hour": false,
+  "scope": "Same-prefix token prediction with an online mixer. Training time excludes periodic evaluations; P2 includes mixer preparation."
+}

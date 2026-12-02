@@ -1,0 +1,54 @@
+{
+  "protocol": "8301848233a78cdc03cee565eda741d839a717c8fb99e96bde65ae78eedc7e28",
+  "source": "9c2e8e10b85c78625e08bbb0e986a474452743b66d7331e29d2b5296df3639ce",
+  "memory": "d0761af8477f34a4c54636f580138dc7d782760baa83a7349142ae9b7b9b5247",
+  "hardware": "NVIDIA GeForce RTX 4090 D",
+  "peak_cuda_bytes": 146973696,
+  "paired_targets": 32768,
+  "chars": 95443,
+  "arms": {
+    "plain": {
+      "step": 108183,
+      "network": 3.2025567806805877,
+      "joined": 1.704886069390932,
+      "share": 0.8140645473178527,
+      "training_seconds": 7200.0,
+      "checkpoint": "40885b27a5403271d30db6f7c652937fc739fe6f61dd974d04e9cf226146a25f"
+    },
+    "mixer": {
+      "step": 105720,
+      "network": 3.4548103676706288,
+      "joined": 1.6982592686582083,
+      "share": 0.8135680010426608,
+      "training_seconds": 7200.0,
+      "checkpoint": "ec2dbc10e91d5cca042dd5bfd2fdf6777ea43a3553d8565a6c9c42de46beb7ff"
+    }
+  },
+  "common_memory_seconds": 2655.5,
+  "gain_joint_training_bpc": 0.0066268007327235255,
+  "positive_means": "lower joined loss from joint training",
+  "block_gains_bpc": [
+    -0.013319861652021335,
+    0.024355424997711872,
+    0.030257537127613005,
+    0.004155736736015889,
+    0.009602294978994142,
+    -0.0072545357723455646,
+    0.006512390204580957,
+    0.0012536371737062145,
+    0.004754172512777315,
+    0.0037512635244215733,
+    0.0029072140639869954,
+    0.00892595058292583,
+    0.0033077469978625724,
+    0.012726892718564786,
+    0.007248128712612584,
+    0.006844818816169579
+  ],
+  "max_endpoint_drift": 0.0,
+  "replay_valid": true,
+  "clears_margin": false,
+  "margin": 0.02,
+  "probabilities": "9db0fd00525126eb866b167860281b1a686c81a21bf531d791879ee24f707a77",
+  "seconds": 9.74233998451382
+}

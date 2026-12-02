@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[width=.77\linewidth,height=57mm,xmin=0,xmax=170,ymin=1.4,ymax=4.6,
+xlabel={Training and preparation (minutes)},ylabel={Registered bits per character},
+legend style={at={(0.98,0.98)},anchor=north east,draw=none,font=\sffamily\scriptsize},
+tick label style={font=\sffamily\scriptsize},label style={font=\sffamily\small}]
+\addplot[ilmblue,thick,mark=*,mark size=1pt] coordinates {(0.00000,4.376866) (5.00167,2.241574) (10.00167,2.158742) (15.00333,2.117581) (20.00333,2.135663) (25.00333,2.176562) (30.00333,2.186399) (35.00500,2.199108) (40.00667,2.280807) (45.00667,2.307224) (50.00833,2.366058) (55.00833,2.414059) (60.00833,2.465318) (65.00833,2.535050) (70.01000,2.591359) (75.01000,2.703302) (80.01167,2.769164) (85.01167,2.816032) (90.01167,2.900374) (95.01333,2.958631) (100.01333,3.012320) (105.01333,3.089413) (110.01500,3.119314) (115.01500,3.169906) (120.00000,3.202557)};
+\addlegendentry{Network alone}
+\addplot[ilmorange,thick,mark=*,mark size=1pt] coordinates {(44.25833,1.745542) (49.26000,1.662012) (54.26000,1.629362) (59.26167,1.616211) (64.26167,1.617108) (69.26167,1.619921) (74.26333,1.624045) (79.26333,1.625541) (84.26333,1.635394) (89.26500,1.635818) (94.26500,1.647723) (99.26667,1.649211) (104.26833,1.654887) (109.26833,1.662128) (114.27000,1.664652) (119.27000,1.673124) (124.27000,1.678319) (129.27167,1.677775) (134.27167,1.684822) (139.27167,1.686801) (144.27333,1.690644) (149.27333,1.693329) (154.27333,1.695040) (159.27333,1.697276) (164.25833,1.698259)};
+\addlegendentry{Jointly trained network and memory}
+\addplot[only marks,ilmgreen,mark=x,mark size=4pt,very thick] coordinates {(164.25833,1.704886)};
+\addlegendentry{Plain endpoint given the same memory}
+\end{axis}
+\end{tikzpicture}
