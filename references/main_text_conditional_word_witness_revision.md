@@ -1,0 +1,7 @@
+# Revision of the paired-word diagnosis in Figure 13
+
+The preceding 25-page edition at `31ffd97b` reports complete-answer preferences and the failure of both writers to bind the exchanged words in free writing. Keep those family-level results, the fixed duodenum excerpts, the complete Grishaverse answer and the separate Wikipedia reference-reachability result.
+
+Revise the chart on page 13 to show four outcomes per writer across 104 positions. Two page versions and two clause positions come from each of 26 familiar families. Identify which outcomes use supplied reference histories and which use archived free replies. Report the unresolved ranks, the absence of any exact second-clause history in free writing and the limits of matching one reviewed word. Update the abstract and discussion only where this distinction changes the interpretation. The frozen input is `references/evidence/conditional_word_witness/result.json`, SHA-256 `fd710e21f4787ba7c962ee8c6620f632ede309a8fa57c94374d0750e773acf93`.
+
+Archive the preceding reading PDF. Recount the figure data from the position records and check the new comparison against the family roster, archived images and likelihood replay. Verify the native PowerPoint chart and its workbook, printed chart, all twelve original ink strips and the PNG export. Build both current PDF names with the canonical script, inspect the affected pages, compare the earlier figures and synchronize the single local Nutstore latest alias. The experiment report, model and research handoff are separately owned.
