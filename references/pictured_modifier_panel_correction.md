@@ -1,0 +1,5 @@
+# Independent wording qualification before scoring
+
+The three new visual readers are frozen at 7c034400. Inspection of the local author's first structured responses found repeated bare WANT and OMIT placeholders in both languages and an English chronology exercise asking for one earliest or latest form of a named character. These messages do not specify the registered tasks. Score no reader on these invented labels. Keep the unedited Qwen draft and report its validity separately.
+
+Reserve a second, separately authored panel at the same task sizes. Ask a fresh author for four natural frames per language selecting one named specimen and excluding another, then exchange the specimen names. Request four minimal pairs for inclusion of the note and four for ordering all forms. Validate meaning and distinctness before scoring. If the second author is unavailable use the already archived independent request frames for stage selection, and obtain separate valid note and ordering pairs. Keep the writer, training instructions, weights, thresholds and family reservation unchanged. No prediction on either new panel has been seen.
