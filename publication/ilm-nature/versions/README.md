@@ -83,3 +83,5 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 The 22-page edition at `dd9d94aa` records the 46-answer spelling reachability result before training the source-conditioned speller. [Reading PDF](2026-12-03-dd9d94aa/reading.pdf)
 
 The 23-page edition at `a0ab3467` includes the free-answer and spelling-probability study in Fig. 12. [Reading PDF](2026-12-03-a0ab3467/reading.pdf)
+
+The 24-page edition at `030bb18a` contains the lexical derivation study and the earlier free-spelling Figure 12. [Reading PDF](2026-12-03-030bb18a/reading.pdf)
