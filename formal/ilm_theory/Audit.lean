@@ -281,3 +281,4 @@ open IlmTheory
 #print axioms IlmTheory.Field.readout_is_tied_bag
 #print axioms IlmTheory.Field.scales_combine
 #print axioms IlmTheory.Field.scales_place_any_weights
+#print axioms IlmTheory.Field.linrec_is_bank_of_fields

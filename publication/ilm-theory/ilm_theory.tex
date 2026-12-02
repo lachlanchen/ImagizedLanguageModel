@@ -940,6 +940,12 @@ Fields at decays $\lambda_1, \dots, \lambda_K$ combined with weights $c_k$ are o
 
 So a linear readout of the field at $K$ time scales can single out each of the last $K$ signs, as a view of the last $K$ signs does, while the slower scales carry the passage: the four scales of the learner hold the order of the last four signs and the gist of the last few hundred in one state.
 
+\begin{theorem}[The field is the canonical form of linear recurrent memory]\label{thm:linrec}
+Let a state in $\mathbb{R}^n$ be updated as $h_{t+1} = A h_t + u_t$ with $A = P\,\mathrm{diag}(d)\,P^{-1}$. Then $h_t = P\,g_t$, where each coordinate $g_{t,i}$ is the field of decay $d_i$ fed by the $i$-th coordinate of $P^{-1}u$. (\texttt{IlmTheory.Field})
+\end{theorem}
+
+Every linear recurrent memory whose transition can be diagonalised over the reals, and so every diagonal state-space model of recent machine learning, is a bank of leaky integrators seen in other coordinates. The field of meaning images is not one design among many linear memories: up to a change of coordinates it is all of them, and what distinguishes one from another is only which decays it keeps and what it adds.
+
 \begin{theorem}[A sign's vector moves the field by its share]\label{thm:fieldshare}
 Let the signs of the text be $x_0, x_1, \dots$ and change the vector of one sign $s$ by $\delta$. Then the field after $t$ signs changes by exactly $w_s(t)\,\delta$, where $w_s(t) = \sum_{k<t,\ x_k = s} \lambda^{t-1-k}$ is the sign's share in the field; a sign that has not stood in the text has no share. (\texttt{IlmTheory.Field})
 \end{theorem}

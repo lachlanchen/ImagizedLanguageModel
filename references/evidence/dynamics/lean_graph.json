@@ -2519,6 +2519,14 @@
    "doc": "With `K` distinct decays, weights on the scales can be chosen to give the last `K` signs any weights at all (a Vandermonde system): a linear readout of a field at `K` time scales can single out each of the last `K` signs, so the field carries their order as well as the gist of the passage.",
    "statement": "theorem scales_place_any_weights {K : ℕ} (lam : Fin K → ℝ) (hl : Function.Injective lam) (β : Fin K → ℝ) : ∃ c : Fin K → ℝ, ∀ a : Fin K, ∑ k, c k * lam k ^ (a : ℕ) = β a",
    "audited": false
+  },
+  {
+   "id": "linrec_is_bank_of_fields",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "Every linear recurrent memory whose matrix is diagonalisable over the reals, `A = P D P⁻¹`, is a bank of fields: in the coordinates of `P` its state is, coordinate by coordinate, a leaky integrator with decay `d i` fed by the `i`-th coordinate of `P⁻¹ u`. The field is the canonical form of such memories; a diagonal state-space model is a field of meaning images in other coordinates.",
+   "statement": "theorem linrec_is_bank_of_fields (A P : Matrix n n ℝ) (d : n → ℝ) (hP : IsUnit P.det) (hA : A = P * diagonal d * P⁻¹) (u : ℕ → n → ℝ) (t : ℕ) : linrec A u t = P *ᵥ (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) t)",
+   "audited": false
   }
  ],
  "edges": [
@@ -3183,7 +3191,7 @@
    "target": "scales_combine"
   }
  ],
- "audited": 276,
+ "audited": 277,
  "sorry_free": true,
  "modules": [
   "Information",

@@ -184,4 +184,46 @@ theorem scales_place_any_weights {K : ℕ} (lam : Fin K → ℝ) (hl : Function.
   have := congrFun h a
   simpa [Matrix.vecMul, Matrix.dotProduct, Matrix.vandermonde_apply] using this
 
+section Linear
+
+open Matrix
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- A linear recurrent memory: a state in `ℝⁿ` updated by a fixed matrix, `h (t + 1) = A h t + u t`. -/
+def linrec (A : Matrix n n ℝ) (u : ℕ → n → ℝ) : ℕ → n → ℝ
+  | 0 => 0
+  | t + 1 => A *ᵥ linrec A u t + u t
+
+/-- Every linear recurrent memory whose matrix is diagonalisable over the reals, `A = P D P⁻¹`, is a bank of fields:
+in the coordinates of `P` its state is, coordinate by coordinate, a leaky integrator with decay `d i` fed by the
+`i`-th coordinate of `P⁻¹ u`. The field is the canonical form of such memories; a diagonal state-space model is a field
+of meaning images in other coordinates. -/
+theorem linrec_is_bank_of_fields (A P : Matrix n n ℝ) (d : n → ℝ) (hP : IsUnit P.det)
+    (hA : A = P * diagonal d * P⁻¹) (u : ℕ → n → ℝ) (t : ℕ) :
+    linrec A u t = P *ᵥ (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) t) := by
+  induction t with
+  | zero =>
+    have h0 : (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) 0) = (0 : n → ℝ) := by
+      funext
+      simp [field]
+    rw [h0, mulVec_zero]
+    rfl
+  | succ t ih =>
+    rw [linrec, ih, hA]
+    have h1 : (P * diagonal d * P⁻¹) *ᵥ (P *ᵥ (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) t))
+        = P *ᵥ (diagonal d *ᵥ (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) t)) := by
+      rw [mulVec_mulVec, Matrix.mul_assoc, nonsing_inv_mul _ hP, Matrix.mul_one, ← mulVec_mulVec]
+    have h2 : u t = P *ᵥ (P⁻¹ *ᵥ u t) := by
+      rw [mulVec_mulVec, mul_nonsing_inv _ hP, one_mulVec]
+    have h3 : (diagonal d *ᵥ (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) t)) + P⁻¹ *ᵥ u t
+        = (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) (t + 1)) := by
+      funext i
+      simp only [Pi.add_apply, mulVec_diagonal, field, smul_eq_mul]
+    rw [h1]
+    conv_lhs => rw [h2]
+    rw [← mulVec_add, h3]
+
+end Linear
+
 end IlmTheory.Field
