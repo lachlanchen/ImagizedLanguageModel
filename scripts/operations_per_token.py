@@ -47,6 +47,7 @@ def main():
 
     best = learner(mixer.views(**S["views"], opening=e70.OPENING), tree, counts, extra_inputs=4, bag=16)
     with_field = learner(mixer.views(**S["views"], opening=e70.OPENING), tree, counts, extra_inputs=4, bag=16, field=(4, 128, 2, 16))  # E70 with the field of E72 and the vectors learned of E73
+    with_wide_field = learner(mixer.views(**S["views"], opening=e70.OPENING), tree, counts, extra_inputs=4, bag=16, field=(4, 256, 2, 16))  # and the vectors twice as wide (E75): E74's learner
     cfg = json.loads((M / "MiniMind2-Small/config.json").read_text())
     import torch  # noqa: F401
     from transformers import AutoModelForCausalLM
@@ -57,8 +58,8 @@ def main():
     attention = 6 * L * seq * d  # the attention scores and their use, forward and backward, a token (half a window on average, times two)
     train = 6 * N + attention
     res = dict(note="one operation: a multiply-add, comparison, table read or hash step; the learner's count is generous, the network's leaves out normalisation, softmax and the optimizer",
-               learner_e65=base, learner_e70=best, learner_e70_with_learned_field=with_field, network=dict(parameters=int(N), layers=L, width=d, window=seq, operations_per_token_to_train=float(train), operations_per_token_to_read=float(2 * N + attention / 3)),
-               ratio_to_train=dict(e65=float(train / base["operations_per_token"]), e70=float(train / best["operations_per_token"]), e70_with_learned_field=float(train / with_field["operations_per_token"])),
+               learner_e65=base, learner_e70=best, learner_e70_with_learned_field=with_field, learner_e74=with_wide_field, network=dict(parameters=int(N), layers=L, width=d, window=seq, operations_per_token_to_train=float(train), operations_per_token_to_read=float(2 * N + attention / 3)),
+               ratio_to_train=dict(e65=float(train / base["operations_per_token"]), e70=float(train / best["operations_per_token"]), e70_with_learned_field=float(train / with_field["operations_per_token"]), e74=float(train / with_wide_field["operations_per_token"])),
                measured=dict(learner_cpu_seconds_per_token_one_core=json.loads((E / "token_finished.json").read_text())["cpu_seconds"] / json.loads((E / "tokens.json").read_text())["tokens"]))
     OUT.write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))
