@@ -22,6 +22,41 @@ MODES = ("fragment", "ordered", "canonical-stage", "shared-stage")
 LABELS = ("Fragments", "Ordered context", "Canonical names", "Shared selection")
 
 
+def frame_chart(plate, labels, series, top=164):
+    """Draw six-frame counts as PDF rectangles and a native PowerPoint chart."""
+    colors = ("235970", "936142")
+    for k, ((lang, values), col) in enumerate(zip(series.items(), colors, strict=True)):
+        plate.text(312 + 80 * k, top, lang, 8.4, True, col)
+        for j, (name, num) in enumerate(zip(labels, values, strict=True)):
+            y = top + 19 + j * 21 + k * 7
+            if k == 0:
+                plate.text(0, y, name, 8.5)
+            plate.pdf.setFillColor(HexColor("#" + col))
+            plate.pdf.rect(134, plate.height - y - 4, 40 * num, 4, stroke=0, fill=1)
+            plate.pdf.setFont("Helvetica", 7)
+            plate.pdf.drawString(139 + 40 * num, plate.height - y - 5, str(num))
+    d = CategoryChartData()
+    d.categories = labels
+    for lang, values in series.items():
+        d.add_series(lang, values)
+    chart = plate.slide.shapes.add_chart(
+        XL_CHART_TYPE.BAR_CLUSTERED, Pt(125), Pt(top + 13), Pt(310), Pt(90), d
+    ).chart
+    chart.has_legend = False
+    chart.category_axis.reverse_order = True
+    for axis in (chart.category_axis, chart.value_axis):
+        axis.tick_label_position = XL_TICK_LABEL_POSITION.NONE
+    chart.value_axis.minimum_scale = 0
+    chart.value_axis.maximum_scale = 6.6
+    chart.value_axis.has_major_gridlines = False
+    chart.plots[0].has_data_labels = True
+    chart.plots[0].data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
+    chart.plots[0].data_labels.font.size = Pt(7)
+    for series_obj, col in zip(chart.series, colors, strict=True):
+        series_obj.format.fill.solid()
+        series_obj.format.fill.fore_color.rgb = RGBColor.from_string(col)
+
+
 def main():
     trial = json.loads((OUT / "result.json").read_text())
     key = next(
@@ -82,49 +117,19 @@ def main():
         "A frame earns one point if all six requests drawn from it select the intended stage.",
         8.4,
     )
-    colors = ("235970", "936142")
     series = {}
-    for k, (lang, col) in enumerate(zip(("en", "zh"), colors, strict=True)):
-        label = ("English", "Chinese")[k]
-        plate.text(312 + 80 * k, 164, label, 8.4, True, col)
+    for lang, label in (("en", "English"), ("zh", "Chinese")):
         values = []
-        for j, (mode, name) in enumerate(zip(MODES, LABELS, strict=True)):
+        for mode in MODES:
             rows = [
                 cnt
                 for key, cnt in trial["frames"].items()
                 if key.startswith(f"{mode}/{lang}/")
             ]
             assert len(rows) == 6 and all(row["n"] == 3 for row in rows)
-            num = sum(row["correct"] == 3 for row in rows)
-            values.append(num)
-            y = 183 + j * 21 + k * 7
-            if k == 0:
-                plate.text(0, y, name, 8.5)
-            plate.pdf.setFillColor(HexColor("#" + col))
-            plate.pdf.rect(134, plate.height - y - 4, 40 * num, 4, stroke=0, fill=1)
-            plate.pdf.setFont("Helvetica", 7)
-            plate.pdf.drawString(139 + 40 * num, plate.height - y - 5, str(num))
+            values.append(sum(row["correct"] == 3 for row in rows))
         series[label] = values
-    d = CategoryChartData()
-    d.categories = LABELS
-    for lang, values in series.items():
-        d.add_series(lang, values)
-    chart = plate.slide.shapes.add_chart(
-        XL_CHART_TYPE.BAR_CLUSTERED, Pt(125), Pt(177), Pt(310), Pt(90), d
-    ).chart
-    chart.has_legend = False
-    chart.category_axis.reverse_order = True
-    for axis in (chart.category_axis, chart.value_axis):
-        axis.tick_label_position = XL_TICK_LABEL_POSITION.NONE
-    chart.value_axis.minimum_scale = 0
-    chart.value_axis.maximum_scale = 6.6
-    chart.value_axis.has_major_gridlines = False
-    chart.plots[0].has_data_labels = True
-    chart.plots[0].data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
-    chart.plots[0].data_labels.font.size = Pt(7)
-    for series_obj, col in zip(chart.series, colors, strict=True):
-        series_obj.format.fill.solid()
-        series_obj.format.fill.fore_color.rgb = RGBColor.from_string(col)
+    frame_chart(plate, LABELS, series)
     plate.finish()
     write_json(
         OUT / "figure.json",

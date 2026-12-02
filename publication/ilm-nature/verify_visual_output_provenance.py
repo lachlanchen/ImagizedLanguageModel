@@ -253,8 +253,25 @@ def main():
     assert list(shared['series'].values())==stage_counts
     for j,answer in enumerate(stage_trial['examples'][shared['example']]['answers']):
         assert shared['items'][2*j+1]['member']==answer
-    plates.insert(2,(shared['file'],shared['items'],shared['file']+'.pptx'))
-    editable_comparisons[shared['file']]=(stage_counts,40)
+    inclusive=read(EVIDENCE/'named_example_history_v1/figure.json')
+    inclusive_result=EVIDENCE/'named_example_history_v1/result.json'
+    assert inclusive['result']==hash_file(inclusive_result)
+    assert hash_file(ARCHIVES/'selected_and_complete_outputs.zip')==inclusive['archive']
+    current=read(inclusive_result)
+    inclusive_counts=[[current['routes'][f'{mode}/{lang}/pairs/frame']['correct'] for mode in ('fragments','previous','unnamed','named')] for lang in ('en','zh')]
+    assert list(inclusive['series'].values())==inclusive_counts
+    prior_examples=stage_trial['examples']['zh-gain']['answers']
+    assert [i['member'] for i in inclusive['items'][:2]]==prior_examples
+    owner=PAPER.parents[1]/'models/named_example_history/examples'
+    files=[owner/'yan-named/question.png',owner/'yan-deployed/answer.png',owner/'yan-named/answer.png']
+    assert [i['sha256'] for i in inclusive['items'][2:5]]==[hash_file(p) for p in files]
+    with Image.open(files[1]) as full, ZipFile(ARCHIVES/'selected_and_complete_outputs.zip') as z:
+        for inset in inclusive['enlarged']:
+            j=inset['index']
+            with Image.open(BytesIO(z.read(inset['member']))) as excerpt:
+                assert np.array_equal(np.asarray(full.crop((32*j,0,32*(j+1),32)).convert('L')), np.asarray(excerpt.convert('L')))
+    plates.insert(2,(inclusive['file'],inclusive['items'],inclusive['file']+'.pptx'))
+    editable_comparisons[inclusive['file']]=(inclusive_counts,40)
     pdf=PAPER/'manuscript.pdf'
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
     index=[]
@@ -327,7 +344,7 @@ def main():
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
         assert '66,987' in paper[16].get_text() and '256 pairs' in ' '.join(paper[16].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=18,shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+    result=dict(paper=hash_file(pdf),pages=18,inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
     print(f'Verified {len(index)} figure panels against original output archives and checked the editable score charts.')
