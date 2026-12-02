@@ -62,4 +62,28 @@ No setting is changed after any number of this test is seen. The released MiniMi
 
 ## Running
 
-To be written after this protocol is committed: a prepare step that writes the training, development and test texts from the file by the hash rule and records their SHA-256, and options of `scripts/gpu/train_with_memory.py` for a development set, a frozen memory and the equal-memory arm. A smoke test on CPU at toy size will be disclosed and is not evidence.
+Written after this protocol was committed (`ae2f359e`); nothing above was changed.
+
+```
+# 1. the split by the hash rule (setting A; for B: --setting B and another folder)
+python3 scripts/gpu/prepare_like_text.py --jsonl pretrain_t2t_mini.jsonl --tokenizer ./tok --setting A --out runs/e66b_A/data
+
+# 2. the memory's one pass, then its frozen and its learning scores of the development and test tokens
+python3 scripts/gpu/train_beside_like_text.py --mode memory --data runs/e66b_A/data --tokenizer ./tok
+
+# 3. the two networks, two hours each
+python3 scripts/gpu/train_beside_like_text.py --mode plain  --data runs/e66b_A/data --tokenizer ./tok --out runs/e66b_A/plain
+python3 scripts/gpu/train_beside_like_text.py --mode beside --data runs/e66b_A/data --tokenizer ./tok --out runs/e66b_A/beside
+
+# 4. the registered reading
+python3 scripts/e66b_assemble.py --runs runs/e66b_A --setting A
+```
+
+Disclosures.
+
+* The trainer is a new file, `scripts/gpu/train_beside_like_text.py`, and not options of `scripts/gpu/train_with_memory.py` as first intended, because the workstation's full-corpus run binds that file. The network, optimiser, schedule, batches, loss and checkpoints are copied from it unchanged.
+* Each line is tokenised by itself with a line end after it. E66 tokenised the joined text; a line end is a piece of its own for this tokenizer.
+* "Frozen" means no count, weight or vector of the learner changes; a read is repeated and must give the same bits, or the run stops. The learner's views still see the held-out text it has read so far in that part, as the network sees its window of 512 tokens; the learner's window is the part so far. The development and the test tokens are each read straight after the training text.
+* The memory's share in a join is fitted on all development tokens and used unchanged on the test tokens.
+* Characters of an interval are the length of its decoded tokens.
+* A smoke test ran on CPU on 2 December 2026 at toy size (1,000,000 training tokens of the first lines of the file, 4,096 development and test tokens, a network of width 64 and two layers trained 90 seconds, tables of 2^18 cells). All four steps ran, the frozen read repeated exactly, and the assembler's recomputed scores agreed with the logged ones. Its numbers are not evidence and are not kept.
