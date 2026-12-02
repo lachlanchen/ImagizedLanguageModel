@@ -108,4 +108,26 @@ theorem projected_step_orthogonal {F : Type*} [NormedAddCommGroup F] [InnerProdu
   rw [inner_sub_right, real_inner_smul_right, real_inner_self_eq_norm_sq, hx]
   ring
 
+/-- Signs built from parts. If each sign's vector is the sum of the vectors of its parts (a character's components, a
+word's letters), the field of the signs is the superposition of the parts' vectors, each weighted by its own share: the
+decay raised to the age of every place where a sign containing it stood. A part met in many signs is one image, seen
+through all of them. -/
+theorem field_of_parts {σ π : Type*} [Fintype π] [DecidableEq π] (l : ℝ) (s : ℕ → σ) (P : σ → Finset π) (w : π → E)
+    (t : ℕ) :
+    field l (fun k => ∑ p in P (s k), w p) t
+      = ∑ p : π, (∑ k in range t, if p ∈ P (s k) then l ^ (t - 1 - k) else 0) • w p := by
+  rw [field_closed_form]
+  have h : ∀ k, l ^ (t - 1 - k) • ∑ p in P (s k), w p
+      = ∑ p : π, (if p ∈ P (s k) then l ^ (t - 1 - k) else 0) • w p := by
+    intro k
+    rw [Finset.smul_sum]
+    have e : ∀ p, (if p ∈ P (s k) then l ^ (t - 1 - k) else 0) • w p
+        = if p ∈ P (s k) then l ^ (t - 1 - k) • w p else 0 := by
+      intro p
+      split_ifs <;> simp
+    simp_rw [e]
+    rw [Finset.sum_ite_mem, Finset.univ_inter]
+  simp_rw [h, Finset.sum_smul]
+  exact Finset.sum_comm
+
 end IlmTheory.Field

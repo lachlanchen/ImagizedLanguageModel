@@ -94,6 +94,14 @@ def main():
             rows.append(dict(name="E68: the same memory used better", bits=round(e68["arms"]["full"]["slice_bits_per_character"], 3), joined=round(e68["arms"]["full"]["joined_with_minimind_bits_per_character"], 3)))
         rows.append(dict(name="E70: and the passage superposed", bits=round(e70["e70"]["slice_bits_per_character"], 3), joined=round(e70["e70"]["joined_with_minimind_bits_per_character"], 3)))
         data["built"] = dict(rows=rows, network=round(e70["minimind_bits_per_character"], 3))
+    e72, e73 = read("e72_field_of_meaning/result.json"), read("e73_vectors_learned/result.json")
+    if e72 and e73:  # the field of meaning images on the second half of the first 2^26 tokens
+        A2, A3 = e72["arms"], e73["arms"]
+        data["field"] = dict(rows=[dict(name="the learner (E64's settings)", bits=round(A2["tok_plain"]["bits_per_token"], 4)),
+                                   dict(name="with the passage superposed", bits=round(A2["tok_bag"]["bits_per_token"], 4)),
+                                   dict(name="with the field, fixed vectors", bits=round(A2["tok_field"]["bits_per_token"], 4)),
+                                   dict(name="with the field, vectors learned", bits=round(A3["tok_learn"]["bits_per_token"], 4)),
+                                   dict(name="learned field and passage", bits=round(A3["tok_learn_bag"]["bits_per_token"], 4))])
     reach = read("minimind_baseline/network_by_context_length.json")
     if reach:  # development: MiniMind given only the last k tokens
         data["reach"] = dict(points=[dict(k=int(k), bits=round(v, 3)) for k, v in sorted(reach["by_context_length"].items(), key=lambda kv: int(kv[0]))], learner=round(reach["full_context"]["learner"], 3))

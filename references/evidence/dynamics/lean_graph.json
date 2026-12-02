@@ -2479,6 +2479,14 @@
    "doc": "The readouts see each time scale's block of the field normalised to length one. A step `g` asked of the normalised block `x` is passed back to the field as `g - ⟨x, g⟩ x` (divided by the block's length): the part of `g` that would only lengthen `x` is removed. What is passed back is orthogonal to `x`, so to first order the step turns the block and does not stretch it.",
    "statement": "theorem projected_step_orthogonal {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (x g : F) (hx : ‖x‖ = 1) : (inner x (g - (inner x g : ℝ) • x) : ℝ) = 0",
    "audited": false
+  },
+  {
+   "id": "field_of_parts",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "Signs built from parts. If each sign's vector is the sum of the vectors of its parts (a character's components, a word's letters), the field of the signs is the superposition of the parts' vectors, each weighted by its own share: the decay raised to the age of every place where a sign containing it stood. A part met in many signs is one image, seen through all of them.",
+   "statement": "theorem field_of_parts {σ π : Type*} [Fintype π] [DecidableEq π] (l : ℝ) (s : ℕ → σ) (P : σ → Finset π) (w : π → E) (t : ℕ) : field l (fun k => ∑ p in P (s k), w p) t = ∑ p : π, (∑ k in range t, if p ∈ P (s k) then l ^ (t - 1 - k) else 0) • w p",
+   "audited": false
   }
  ],
  "edges": [
@@ -3125,9 +3133,13 @@
   {
    "source": "field_closed_form",
    "target": "field_moves_with_one_vector"
+  },
+  {
+   "source": "field_closed_form",
+   "target": "field_of_parts"
   }
  ],
- "audited": 271,
+ "audited": 272,
  "sorry_free": true,
  "modules": [
   "Information",

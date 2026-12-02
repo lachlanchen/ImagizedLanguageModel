@@ -1044,6 +1044,11 @@ def main():
         num("OpsLearner", round(ops["learner_e65"]["operations_per_token"], -3), "{:,.0f}")
         num("OpsNetwork", ops["network"]["operations_per_token_to_train"] / 1e6, "{:.0f}")
         num("OpsRatio", round(ops["ratio_to_train"]["e65"], -2), "{:,.0f}")
+        if "e70" in ops["ratio_to_train"]:
+            num("OpsRatioBuilt", round(ops["ratio_to_train"]["e70"], -2), "{:,.0f}")
+        if "e70_with_learned_field" in ops["ratio_to_train"]:
+            num("OpsRatioField", round(ops["ratio_to_train"]["e70_with_learned_field"], -2), "{:,.0f}")
+            num("OpsField", round(ops["learner_e70_with_learned_field"]["operations_per_token"], -3), "{:,.0f}")
     reach = load("minimind_baseline/network_by_context_length.json")
     if reach:  # development: how far back the network's lead reaches
         byk = sorted((int(k), v) for k, v in reach["by_context_length"].items())
@@ -1116,6 +1121,39 @@ def main():
         num("FieldPeak", A7["tok_field"]["peak_gb"], "{:.1f}")
         num("FieldHeld", sum(bool(v) for v in e72["predictions"].values()), "{:d}")
         num("FieldPredictions", len(e72["predictions"]), "{:d}")
+    e73 = load("e73_vectors_learned/result.json")
+    if e73:
+        D3, A3 = e73["differences"], e73["arms"]
+        num("LearnGain", -D3["learn_minus_field"]["mean"], "{:.3f}")
+        num("LearnBagGain", -D3["learn_bag_minus_field_bag"]["mean"], "{:.3f}")
+        num("LearnPlain", -D3["learn_minus_plain"]["mean"], "{:.3f}")
+        num("LearnBagPlain", -D3["learn_bag_minus_plain"]["mean"], "{:.3f}")
+        num("LearnThird", -D3["learn_minus_field_third_quarter"]["mean"], "{:.3f}")
+        num("LearnLast", -D3["learn_minus_field_last_quarter"]["mean"], "{:.3f}")
+        num("LearnCpu", A3["tok_learn"]["cpu_seconds"] / A3["tok_field"]["cpu_seconds"], "{:.2f}")
+        num("LearnHeld", sum(bool(v) for v in e73["predictions"].values()), "{:d}")
+        num("LearnPredictions", len(e73["predictions"]), "{:d}")
+    e75 = load("e75_wider_vectors/result.json")
+    if e75:
+        D5, A5 = e75["differences"], e75["arms"]
+        num("WideGain", -D5["wide_minus_learn"]["mean"], "{:.3f}")
+        num("WidePlain", -D5["wide_minus_plain"]["mean"], "{:.3f}")
+        num("WideCpu", A5["tok_wide"]["cpu_seconds"] / A5["tok_learn"]["cpu_seconds"], "{:.2f}")
+        num("WideHeld", sum(bool(v) for v in e75["predictions"].values()), "{:d}")
+        num("WidePredictions", len(e75["predictions"]), "{:d}")
+    if e72 and e73 and e75:  # the field's steps, bits per token on tokens 2^25 to 2^26: a horizontal bar each
+        steps = [("the learner (E64's settings)", e72["arms"]["tok_plain"]["bits_per_token"]), ("with the passage superposed (E69)", e72["arms"]["tok_bag"]["bits_per_token"]),
+                 ("with the field instead (E72)", e72["arms"]["tok_field"]["bits_per_token"]), ("its vectors learned (E73)", e73["arms"]["tok_learn"]["bits_per_token"]),
+                 ("and twice as wide (E75)", e75["arms"]["tok_wide"]["bits_per_token"])]
+        ys = " ".join(f"({v:.4f},{len(steps) - 1 - i})" for i, (_, v) in enumerate(steps))
+        labels = ",".join("{" + n + "}" for n, _ in reversed(steps))
+        (FIG / "fig_field.tex").write_text(r"""\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=44mm, xbar, xmin=4.3, xmax=4.9, xtick={4.3,4.4,4.5,4.6,4.7,4.8}, bar width=6pt, ytick={0,1,2,3,4}, yticklabels={%s}, xlabel={bits per token on tokens $2^{25}$ to $2^{26}$ of MiniMind's text},
+  nodes near coords, nodes near coords style={font=\sffamily\tiny, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=3}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, enlarge y limits=0.15, axis x line*=bottom, axis y line*=left]
+\addplot[fill=%s, draw=none] coordinates {%s};
+\end{axis}
+\end{tikzpicture}
+""" % (labels, GREEN, ys))
     pg = HERE / "figures/passage.json"
     if pg.exists() and e64:
         G = json.loads(pg.read_text())

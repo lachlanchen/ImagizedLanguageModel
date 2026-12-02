@@ -13,6 +13,10 @@ with tables a quarter the size, and its loss is taken on the last half of what i
     learnK_R  with a field: the vectors of the last K signs learn, step R/1000 (default 10)
     scales5   with a field: a fifth time scale, 0.999
     dimD      with a field: company vectors of D numbers a side (64 by default)
+    reset     with a field: it starts afresh after each passage-ending sign
+    sgain     with a field: a third readout whose weights are scaled by a learned gain vector of the last sign
+    glyph     with a field over characters (chars): each character's vector is its 32-by-32 picture (Noto Sans CJK SC)
+              along the 64 main directions of all the pictures; cglyph: that beside its company
     bldD      with bag: each passage sign's evidence kept apart by the kind of the last sign (its branch at depth D)
     opening   views of how the passage began (its first and second sign), alone and with the last signs
     bag       the last 32 (bag16: 16) different content tokens of the passage superposed (`bag=`); with wide, whatever passage they stood in
@@ -54,6 +58,25 @@ def topic_vectors(ids, n, line, dim=64, seed=0):
     return np.asarray(A @ R)
 
 
+def glyph_vectors():
+    """For each of MiniMind's characters (the vocabulary of the character stream), its picture: rendered at 32 by 32 in
+    Noto Sans CJK SC as for E4, along the 64 main directions of all the pictures, each of length one. Kept in data/dev/facts."""
+    out = ROOT / "data/dev/facts/mm_glyph_vectors.npy"
+    if out.exists():
+        return np.load(out)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import prepare_zh_glyph as pz
+    import e64_view_mixer as e64v
+
+    vocab = ["<new>"] + sorted(set((ROOT / "data/minimind/train.txt").read_text(encoding="utf-8")))
+    imgs = pz.render([pz.OTHER if c == "<new>" else c for c in vocab])
+    tmp = ROOT / "data/dev/facts/mm_glyphs.npy"
+    np.save(tmp, imgs if not isinstance(imgs, tuple) else imgs[0])
+    v = e64v.shape_vectors(tmp, len(vocab))
+    np.save(out, v)
+    return v
+
+
 def main():
     arm, lg, bits = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 25, int(sys.argv[3]) if len(sys.argv) > 3 else 22
     assert lg <= 26
@@ -62,7 +85,11 @@ def main():
     parts = arm.replace("both", "longer+facts").split("+")
     if "chars" in parts:  # MiniMind's characters: the stream, the code from its first 8,388,606 characters, and the line end, as in E65
         stream = json.loads((E / "stream.json").read_text())
-        ids = np.array(np.memmap(E / "ids.raw", dtype=np.int64, mode="r")[: 1 << lg])
+        if (E / "ids.raw").exists():
+            ids = np.array(np.memmap(E / "ids.raw", dtype=np.int64, mode="r")[: 1 << lg])
+        else:  # E65's character ids were removed for the disk (data/e65/IDS_DELETED.txt): the same first 17.4 million, rebuilt from the head of the file
+            ids = np.load(ROOT / "data/dev/facts/mm_chars_head.npy")[: 1 << lg]
+            assert len(ids) == 1 << lg, "only the first 17.4 million characters are at hand"
         first = ids[:8388606]
         vocab = ["<new>"] + sorted(set((M / "train.txt").read_text(encoding="utf-8")))
         info = dict(signs=stream["signs"], line_end_token=vocab.index("\n"))
@@ -74,7 +101,7 @@ def main():
     S = e64.CHINESE
     v = dict(S["views"])
     extra = {}
-    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12", "bld4", "bld6") or "field" in x or x.startswith(("gate", "learn")) or x == "scales5" or x.startswith("dim") for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12", "bld4", "bld6") or "field" in x or x.startswith(("gate", "learn")) or x in ("scales5", "reset", "glyph", "cglyph", "sgain") or x.startswith("dim") for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:
@@ -94,6 +121,13 @@ def main():
             extra["field_gate_depth"] = int(x[4:])
         if x.startswith("dim") and "field_vectors" in extra:  # with a field: company vectors of D numbers a side instead of 64
             extra["field_vectors"] = mixer.neighbour_vectors(first, info["signs"], dim=int(x[3:]))
+        if x in ("glyph", "cglyph") and "chars" in parts and "field_vectors" in extra:  # with a field over characters: vectors from each character's picture (alone, or beside its company)
+            g = glyph_vectors()
+            extra["field_vectors"] = g if x == "glyph" else np.concatenate([extra["field_vectors"], g], axis=1)
+        if x == "sgain":  # with a field: a third readout through a gain vector of the last sign
+            extra["field_sign_gain"] = True
+        if x == "reset":  # with a field: it starts afresh after each passage-ending sign
+            extra["field_reset"] = True
         if x == "scales5":  # with a field: a fifth, slower time scale (about 1,000 signs)
             extra["field_scales"] = (0.5, 0.9, 0.98, 0.995, 0.999)
         if x.startswith("learn"):  # with a field: the vectors of the last K signs learn (learnK or learnK_R, R the step in 1/1000)

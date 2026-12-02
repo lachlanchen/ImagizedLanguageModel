@@ -1,0 +1,122 @@
+{
+ "protocol": "references/vectors_learned_while_reading_protocol.md",
+ "signs_read": 67108864,
+ "measured": {
+  "first": 33554432,
+  "last": 67108863
+ },
+ "cells_log2": 22,
+ "field": {
+  "field_scales": [
+   0.5,
+   0.9,
+   0.98,
+   0.995
+  ],
+  "field_rate": 0.1,
+  "field_gate_depth": 7,
+  "field_learn": 16,
+  "field_vector_rate": 0.01
+ },
+ "controls": "E72's tok_field and tok_field_bag and E69's tok_plain, as frozen",
+ "arms": {
+  "tok_learn": {
+   "bits_per_token": 4.449981978415208,
+   "cpu_seconds": 3451.402710227,
+   "peak_gb": 3.937708,
+   "cells": 318767104,
+   "field_weights": 399707136
+  },
+  "tok_learn_bag": {
+   "bits_per_token": 4.443919077004061,
+   "cpu_seconds": 3835.619384301,
+   "peak_gb": 3.99418,
+   "cells": 318767104,
+   "field_weights": 399707136
+  },
+  "tok_field": {
+   "bits_per_token": 4.617061270727607,
+   "cpu_seconds": 3204.448811369,
+   "peak_gb": 4.105136,
+   "cells": 318767104,
+   "field_weights": 399707136
+  },
+  "tok_field_bag": {
+   "bits_per_token": 4.592140615055002,
+   "cpu_seconds": 3648.171717893,
+   "peak_gb": 4.002768,
+   "cells": 318767104,
+   "field_weights": 399707136
+  },
+  "tok_plain": {
+   "bits_per_token": 4.756452821580898,
+   "cpu_seconds": 2392.5827911799997,
+   "peak_gb": 2.287916,
+   "cells": 318767104,
+   "bag_cells": 2
+  }
+ },
+ "differences": {
+  "learn_minus_field": {
+   "mean": -0.16707929231239985,
+   "lo": -0.16750270410593956,
+   "hi": -0.16664819219310795
+  },
+  "learn_bag_minus_field_bag": {
+   "mean": -0.14822153805094115,
+   "lo": -0.1486021915237761,
+   "hi": -0.14781911735807304
+  },
+  "learn_minus_plain": {
+   "mean": -0.30647084316569023,
+   "lo": -0.3070752616053926,
+   "hi": -0.3058259514271706
+  },
+  "learn_bag_minus_plain": {
+   "mean": -0.31253374457683697,
+   "lo": -0.3131323588860175,
+   "hi": -0.31188401164774443
+  },
+  "learn_minus_field_third_quarter": {
+   "mean": -0.1652925664733047,
+   "lo": -0.16586884077910824,
+   "hi": -0.16469196594476393
+  },
+  "learn_minus_field_last_quarter": {
+   "mean": -0.168866018151495,
+   "lo": -0.1694395031916112,
+   "hi": -0.16828692618159666
+  }
+ },
+ "by_block_of_2_22": {
+  "learn": [
+   -0.18247181622021286,
+   -0.17329311857741853,
+   -0.15374255566871375,
+   -0.15166277542687367,
+   -0.13565780641409103,
+   -0.17332651778918623,
+   -0.18500650725949885,
+   -0.18147324114320382
+  ],
+  "learn_bag": [
+   -0.15909049641426515,
+   -0.15275863764770015,
+   -0.13443853836893827,
+   -0.1346275586859788,
+   -0.12145182047558126,
+   -0.155709655267145,
+   -0.1647574908527535,
+   -0.16293810669516706
+  ]
+ },
+ "predictions": {
+  "the_vectors_learned": true,
+  "with_the_passage_superposed": true,
+  "the_gain_does_not_fade": true,
+  "cost": true
+ },
+ "decisions": {
+  "learned_vectors_join_the_next_learner_at_scale": true
+ }
+}
