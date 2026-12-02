@@ -1,0 +1,68 @@
+{
+  "protocol_commit": "a9834115f98a39d12d1b8864ce192e902f30f96e",
+  "sha256": {
+    "formal/ilm_theory/IlmTheory/SpanGrammar.lean": "1119bb080867dee04beefb60d2942e331f072d7e2a025988bfe0a00c6a5aa26b",
+    "formal/ilm_theory/AuditSpanGrammar.lean": "db832f4cb5f7e0821e3dc28e4913484cdc34b9976d2be983b657eaed87b359fe",
+    "formal/ilm_theory/lean-toolchain": "e6930c662006db4d6dc76c651d60a608e4f6a18bcfd53e6b0167d70a125285d5",
+    "formal/ilm_theory/lake-manifest.json": "fe1cddeb51429fecb1cd7c687257004c3370007b7f98187fbf184d68a2ee6921",
+    "references/visual_span_grammar_protocol.md": "ab15debc36f0c4d74fd946d675afd933e90e446b4f247d031b3df971c60aa729"
+  },
+  "lean": "4.12.0 (dc2533473114)",
+  "mathlib": "809c3fb3b5c8f5d7dace56e200b426187516535a",
+  "cwd": "formal/ilm_theory",
+  "cpu_affinity_count": 1,
+  "virtual_memory_limit_kib": 3145728,
+  "commands": [
+    {
+      "command": "lake env lean -j1 -o .lake/build/lib/IlmTheory/SpanGrammar.olean IlmTheory/SpanGrammar.lean",
+      "elapsed_seconds": 1.84,
+      "user_seconds": 1.52,
+      "system_seconds": 0.31,
+      "peak_rss_kib": 821336,
+      "exit": 0
+    },
+    {
+      "command": "lake env lean -j1 AuditSpanGrammar.lean",
+      "elapsed_seconds": 0.88,
+      "user_seconds": 0.64,
+      "system_seconds": 0.22,
+      "peak_rss_kib": 780276,
+      "exit": 0
+    }
+  ],
+  "axioms": {
+    "IlmTheory.SpanGrammar.Expansion.mem_parses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IlmTheory.SpanGrammar.mem_parses_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IlmTheory.SpanGrammar.anchors_of_injective": [
+      "propext"
+    ],
+    "IlmTheory.SpanGrammar.parses_map": [
+      "propext",
+      "Quot.sound"
+    ],
+    "IlmTheory.SpanGrammar.emit_map": [
+      "propext",
+      "Quot.sound"
+    ],
+    "IlmTheory.SpanGrammar.applyRule_of_unique_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IlmTheory.SpanGrammar.applyRule_map": [
+      "propext",
+      "Quot.sound"
+    ],
+    "IlmTheory.SpanGrammar.ambiguous_anchor": [],
+    "IlmTheory.SpanGrammar.unique_capture_distinct_plans": []
+  },
+  "audit_stdout_sha256": "7d197a63ee9934ec8a8001e32f88ced3330ea3417a43fefb6cb5a72703a514bc"
+}

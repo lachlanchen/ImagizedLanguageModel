@@ -1,0 +1,814 @@
+{
+  "counts": {
+    "reader": {
+      "grounded": 14,
+      "two_sentences": 1,
+      "unsupported": 0,
+      "complete": 1,
+      "novel_complete": 0,
+      "standalone": 5,
+      "new_standalone": 0,
+      "paired": 8
+    },
+    "pooled": {
+      "grounded": 14,
+      "two_sentences": 1,
+      "unsupported": 0,
+      "complete": 1,
+      "novel_complete": 0,
+      "standalone": 12,
+      "new_standalone": 7,
+      "paired": 8
+    },
+    "context": {
+      "grounded": 14,
+      "two_sentences": 1,
+      "unsupported": 0,
+      "complete": 1,
+      "novel_complete": 0,
+      "standalone": 12,
+      "new_standalone": 7,
+      "paired": 8
+    }
+  },
+  "qualifies": false,
+  "cases": {
+    "00-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      }
+    },
+    "01-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "02-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": true,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": true,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": true,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": true,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": true,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": true,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "03-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "04-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      }
+    },
+    "05-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      }
+    },
+    "06-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "07-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      }
+    },
+    "08-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "09-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "10-natural": {
+      "reader": {
+        "grounded": false,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": false,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": false,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "11-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      }
+    },
+    "12-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      }
+    },
+    "13-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "14-natural": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      }
+    },
+    "15-natural": {
+      "reader": {
+        "grounded": false,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": false,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": false,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": false,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "00-changed": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      }
+    },
+    "01-changed": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "02-changed": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": true,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": true,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": true,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": true,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": true,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": true,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "03-changed": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "04-changed": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      }
+    },
+    "05-changed": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      }
+    },
+    "06-changed": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      }
+    },
+    "07-changed": {
+      "reader": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": false,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": false
+      },
+      "pooled": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      },
+      "context": {
+        "grounded": true,
+        "two_sentences": false,
+        "unsupported": false,
+        "changed_fact": true,
+        "standalone": true,
+        "complete": false,
+        "novel_complete": false,
+        "new_standalone": true
+      }
+    }
+  },
+  "reviews": {
+    "even": "d4c4c0d70b393a36503da71612071e2e3462a6573b8dc29ae5cf1b0a75c939dd",
+    "odd": "f4bb101c47269dbd4be72f46d7967417cdd96dbe8a4110797045bcbf37af3ff2"
+  },
+  "exploratory": "Standalone (one or more complete sentences) and new standalone were added after reading masked examples, before unmasking; excluded from the gate.",
+  "unique_judgments": 36,
+  "emissions": "0744eb89412fc0815aaea22c16adab9a248fa01d69a6c8b3cc04261c57668ef3",
+  "archive": "60b01d17a33785374453b8cabc4a781ae38e141b68eaa726e3953a88d5e4af5e",
+  "grading": "Two implementation collaborators graded disjoint masked answer sets once. No independent human adjudication."
+}

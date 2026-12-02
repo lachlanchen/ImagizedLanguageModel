@@ -1,0 +1,132 @@
+{
+  "active_cpu": [
+    0
+  ],
+  "archive_md5": "05434808a0dd6780685a2b3a5abea672",
+  "archive_sha256": "e8a5ec52cdd9820ce9b410b47c3a57a49a300470c976202cd7caab613658ebfe",
+  "attribution": "DiscoFuse Wikipedia, Mor Geva, Eric Malmi, Idan Szpektor and Jonathan Berant (2019), from Wikipedia contributors. CC BY-SA 3.0.",
+  "bank_sha256": "13e1dcb9c5134df6156546d00d90f8eee9e94b1bfb42b995315ad6ed3f8c6d60",
+  "code": {
+    "ilm/visual_lm/discourse_actions.py": "dde1c3139bd4707f667192eb9e48d2bdb8a85b64dfa93443a10c45ac72e324b1",
+    "ilm/visual_lm/natural_reason.py": "7c945a582aa0316b746b50faf27a37cbc1849d17c962cf8b98676972b137849a",
+    "scripts/etym/audit_discourse_coverage.py": "bb0431de007afab2ea1755a6b6559e63f01dec3dbf532ea9d64a44a0671c44c4",
+    "scripts/etym/dictionary_parts.py": "9a90ffa2118a82fb795487dee880e4f351e6027e138dd09410196a34a79e70c1",
+    "scripts/etym/dictionary_stream.py": "ca250c26ffa2cf23a3975708b59ce686f5ed147e46f51aff0d23549af2c4010f",
+    "scripts/etym/prepare_discourse_twins.py": "f9c8c862f468f97ecb15303cd34adb739780fcf38d622a76f1a52fbb1889cd36",
+    "scripts/natural_reason_data.py": "8799083f78428125fffde4af1867043cfbe94bc0e9e63996cef91a20df458efc"
+  },
+  "cpu_seconds": 189.85652659,
+  "cross_readings": "Exchange leaves the source and target word sets invariant. For deletion, test the full original target against the smaller twin source. Shared Edits.variants supplies exactly eight choices per anchor, preserving duplicate identity paths.",
+  "dev_pairs": 1024,
+  "edit_class_ast_sha256": "f8065a814a23edddf1aec0a031622d10d652de6a8886b460800903699809b885",
+  "files": {
+    "bank_ids.npy": "b9fe0457593ee8b6bb815dbfb9bdcb467ab3391b14766dc67a43042ebe27f6e9",
+    "dev.jsonl": "a95506c11c7c364c43ff6751f452498a87908ae42966334f6f5a52314d2c441e",
+    "dev.locators.jsonl.gz": "504cf006088c6aae9a32248ffc06fb8ebfbb99ea8b02d18b3ea801c7e2cb41a9",
+    "edits.json": "3629957831468d1c302952e3c2355dc7039e9753aea379db404107002200ae69",
+    "features.npy": "8952baf906b17a7ff0d3c5d613ee64ab14110ede141f50af78a64ea57eaac607",
+    "glyphs.npy": "540ebadb7d21bcdc1e669b7a04a7aba137b05c8878c58d9ab06ae9241bcb6513",
+    "train.jsonl": "efbb5c178d0f1d98737c316c6d90e552c0256d91683cbc9afce42d2929eedc4b",
+    "train.locators.jsonl.gz": "753e67dbeb575784f3d50da1cde2a3bf927a25de42bf4c2522ce426491168357",
+    "words.jsonl": "cc4c13873e9cacb949d58fe80dc9a27e664fe31680415fa4493c91fe42e541a1"
+  },
+  "files_schema": "JSONL id is global zero-based pair index. Word IDs address flat glyph-ID arrays on words.jsonl lines. Glyph IDs address glyphs.npy. features.npy uses natural_reason.shape on the corresponding concatenated native bitmaps. bank_ids.npy maps the original 3428 atlas positions. edits.json serializes Edits.as_dict().",
+  "generation": "1623877415596491",
+  "glyph_renderer_cache_info": "CacheInfo(hits=1796, misses=883, maxsize=4096, currsize=862)",
+  "glyphs": 936,
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "locators_schema": "One row per example: case id, one-based raw data row, zero-based byte offset including header, raw length, raw SHA256, normalized original and twin source SHA256, optional [marker,source position,clause,target position]. Positions zero-based.",
+  "nice": 10,
+  "peak_rss_bytes": 1825992704,
+  "protocol_sha256": "29a24c8486a5ed6c67f2e19f0516c96f635fcddde9081b86e19eb0ecd72a8c0b",
+  "reference": "https://aclanthology.org/N19-1348/",
+  "release": "https://github.com/google-research-datasets/discofuse",
+  "schema_version": 1,
+  "selection": "First structurally eligible target reserves NFKC/casefold/whitespace-normalized original source even if later filters fail. Keep distinct original pixels. Development originals and twins excluded against all accepted training originals and twins by normalized source and native surface sequence.",
+  "source": "https://storage.googleapis.com/gresearch/discofuse/discofuse_v1_wikipedia.zip",
+  "splits": {
+    "dev": {
+      "discourse_types": {
+        "SINGLE_APPOSITION": 67,
+        "SINGLE_CATAPHORA": 3,
+        "SINGLE_CONN_INNER": 57,
+        "SINGLE_CONN_INNER_ANAPHORA": 8,
+        "SINGLE_CONN_START": 13,
+        "SINGLE_RELATIVE": 37,
+        "SINGLE_S_COORD": 281,
+        "SINGLE_S_COORD_ANAPHORA": 66,
+        "SINGLE_VP_COORD": 492
+      },
+      "distinct_pictured_originals": 1024,
+      "excluded": {
+        "no_eligible_twin_with_four_routes": 4,
+        "not_one_source_two_targets": 683,
+        "original_unreachable": 36
+      },
+      "hedges": {
+        "may": 22
+      },
+      "kinds": {
+        "exchange": 1002,
+        "hedge": 22
+      },
+      "member": "discofuse_v1/wikipedia/dev.tsv",
+      "member_bytes": 62656350,
+      "member_sha256": "eb762c706593f0275b0b21950051cfd417001d23a29ddb22ffa1c795fb2d0482",
+      "pairs": 1024,
+      "raw_rows_scanned": 1747,
+      "reachability": {
+        "copy": 859,
+        "edit": 165
+      },
+      "selected_prefix_bytes": 641045
+    },
+    "train": {
+      "discourse_types": {
+        "SINGLE_APPOSITION": 52828,
+        "SINGLE_CATAPHORA": 6883,
+        "SINGLE_CONN_INNER": 77505,
+        "SINGLE_CONN_INNER_ANAPHORA": 23685,
+        "SINGLE_CONN_START": 17642,
+        "SINGLE_RELATIVE": 33111,
+        "SINGLE_S_COORD": 269832,
+        "SINGLE_S_COORD_ANAPHORA": 69482,
+        "SINGLE_VP_COORD": 449032
+      },
+      "distinct_pictured_originals": 1000000,
+      "excluded": {
+        "duplicate_normalized_source_first_target_reserved": 36,
+        "no_eligible_twin_with_four_routes": 5484,
+        "not_one_source_two_targets": 910439,
+        "original_unreachable": 52374,
+        "over_48_cells": 43,
+        "unequal_marker_counts": 3012
+      },
+      "hedges": {
+        "may": 18436,
+        "might": 2258,
+        "said to": 1080
+      },
+      "kinds": {
+        "exchange": 978226,
+        "hedge": 21774
+      },
+      "member": "discofuse_v1/wikipedia/train.tsv",
+      "member_bytes": 6084294697,
+      "member_sha256": "d398548d3d5559c7b6522bcea6c10b3f0e7f8a4569096a07be48d4c21e489d11",
+      "pairs": 1000000,
+      "raw_rows_scanned": 1971388,
+      "reachability": {
+        "copy": 772643,
+        "edit": 227357
+      },
+      "selected_prefix_bytes": 734377226
+    }
+  },
+  "stage_zero_result_sha256": "df6bcb796920f7bb332cac59d77a921df1d678121837e725ae41890e3549a98a",
+  "train_pairs": 1000000,
+  "twins": "Prefer hedge after exchange; prefer exchange after hedge. Fall back to other eligible kind. In source order delete the first whole-token occurrence of a marker present once on each side, retaining at least one source and one word per target clause. Exchange first eligible target word in each clause, each exclusive to its clause and present in source; switch all matching word images. Exclude words overlapping any registered marker from exchange.",
+  "wall_seconds": 195.29895114991814,
+  "words": 438372
+}

@@ -1,0 +1,69 @@
+{
+ "corpus": "artifacts/word_graph_v1/corpus.json",
+ "signs_are": "character codes",
+ "training_windows": 48588,
+ "held_windows": 6000,
+ "signs": 3701,
+ "training_signs": 2986582,
+ "held_glyphs_after_the_first": 356528,
+ "eligible_held_glyphs": 348396,
+ "table_cells_log2": 21,
+ "note": "bits per eligible held glyph; one pass over the training windows on one CPU core",
+ "arms": {
+  "plain": {
+   "training_cpu_seconds": 29.9,
+   "training_bits_per_sign_while_learning": 2.3529,
+   "frozen": {
+    "bits_per_eligible_glyph": 2.0245,
+    "by_source": {
+     "affix": 3.194,
+     "answers": 2.4273,
+     "questions": 2.8931,
+     "root": 3.596,
+     "word-origins": 1.7432
+    },
+    "cpu_seconds": 2.8
+   },
+   "learning_while_reading": {
+    "bits_per_eligible_glyph": 1.9647,
+    "by_source": {
+     "affix": 3.0382,
+     "answers": 2.4601,
+     "questions": 2.8473,
+     "root": 3.342,
+     "word-origins": 1.709
+    },
+    "cpu_seconds": 3.4
+   },
+   "peak_gb": 1.01
+  },
+  "field": {
+   "training_cpu_seconds": 51.7,
+   "training_bits_per_sign_while_learning": 2.3091,
+   "frozen": {
+    "bits_per_eligible_glyph": 1.9923,
+    "by_source": {
+     "affix": 3.1027,
+     "answers": 2.4385,
+     "questions": 2.8319,
+     "root": 3.4589,
+     "word-origins": 1.7266
+    },
+    "cpu_seconds": 4.4
+   },
+   "learning_while_reading": {
+    "bits_per_eligible_glyph": 1.9306,
+    "by_source": {
+     "affix": 2.9509,
+     "answers": 2.4457,
+     "questions": 2.7826,
+     "root": 3.2155,
+     "word-origins": 1.6891
+    },
+    "cpu_seconds": 6.6
+   },
+   "peak_gb": 1.51
+  }
+ },
+ "transcribed_latin_letter_views": true
+}

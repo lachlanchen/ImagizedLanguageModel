@@ -1,0 +1,491 @@
+{
+  "protocol": "87da6b47c84470eae241f42ee12cb5d5c1faf59993415ed5a47873567aeb080b",
+  "script": "ec3279f8db9a9b4a104bec314f0d6af1a067fe2ac96971098f67d989883f2959",
+  "pins": {
+    "references/standalone_etymology_confirmation_protocol.md": "87da6b47c84470eae241f42ee12cb5d5c1faf59993415ed5a47873567aeb080b",
+    "references/evidence/attested_openings/inputs.json": "ac7a84f56c9b9dcf8e767a11a506b4d724487bd5e0c769ea756428e0bb37c062",
+    "references/evidence/attested_openings/fit.json": "540b7c82f5c401d97330ebdc1d8659a6dbb98077c8d51f785521dac90611de5b",
+    "models/visual_reason_passage/contextual.npz": "c943f3f56e55b50e84f2b06384372addc5fd19637cf5eeb086a8cae384c54e06",
+    "ilm/visual_lm/reason_passage.py": "d3354836da6e6f9767bb82056a34ba817ebe66954711b90b9b1d2d4d1f8cb4fe",
+    "references/attested_clause_openings_protocol.md": "bfeb3f52c336ce35a71cf6c3bac9ac88a70b361486c327634441b428fd20a946",
+    "datasets/ilm_etym/en/etymology_text_00.jsonl.gz": "86aa4cfe5b478a2025b958a9c8b7de19dacf43da32ac25e5e716e11349dbbb9e",
+    "datasets/ilm_etym/origin_reasons/locators.jsonl": "a2358749b9456e7917a1d052c9749cd28a3eebbfa479e2188b9139700b6bd350",
+    "references/evidence/visual_boundary_origins/sources.json": "a42f70a77f5338476d3c9a9b175b14261bbbfd04e3c72a6043665daa0ca2e965",
+    "references/evidence/grounded_ink_eval/inputs.json": "5f138e613c7e3434aeb0f92161a9bd7d9aa2cd7a36c9ec24df8723dc384fc70e",
+    "datasets/ilm_etym/origin_sentences/pages.json": "e8d862ae908ffc4f6bba8e73cf31d300bf719821dcb98b06d1440aefcfbfda88",
+    "artifacts/visual_boundary_origins/training_pairs.json": "67768033ef033d320865a4cb0c817ecc7e0d0cbbf0d398a8deacf272d9932ebf",
+    "scripts/prepare_attested_opening_pages.py": "26856996d428c652906989b8fd14adcd8e55c27732efa29e66466f569945d6ba",
+    "models/attested_openings/openings.json.gz": "0b40ff77b9ca0fc3483c0b81dd5636c6b7d8f2b131510c73e2ee22a1600ded46",
+    "artifacts/attested_openings/inputs/pages.json": "b6b25ae94dd164ac5bb3918a15ec4c4274344aa12a1c9ba3e92e7a9c5326fb5b",
+    "artifacts/attested_openings/inputs/question.png": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+    "artifacts/attested_openings/fit/training.jsonl": "1cf4353758a698d26e17ee48875f7b747ce7f91aa341e9608ad8981e8668f5cc",
+    "artifacts/attested_openings/fit/holdout.json": "145f4783d3633b2c93f7adc252e8adb0722c21b7c5c14b267daa82e12a3f7b15",
+    "ilm/visual_lm/attested_openings.py": "3ae2f35232feeb5524a7b705861d56ce703b94b70e73574286ba95adc7b41a57",
+    "ilm/visual_lm/natural_reason.py": "7c945a582aa0316b746b50faf27a37cbc1849d17c962cf8b98676972b137849a",
+    "scripts/natural_reason_data.py": "8799083f78428125fffde4af1867043cfbe94bc0e9e63996cef91a20df458efc"
+  },
+  "release": {
+    "name": "ILM-Etym",
+    "version": "0.2.0",
+    "built": "2026-12-02",
+    "manifest_sha256": "ba24b3afb1bdbfafd8ec62170dd91efe4e502511708ea99d2e3316a639b1098e",
+    "shard": {
+      "bytes": 9599353,
+      "sha256": "86aa4cfe5b478a2025b958a9c8b7de19dacf43da32ac25e5e716e11349dbbb9e",
+      "records": 384181,
+      "licence": "CC BY-SA 4.0 (Wiktionary via Wiktextract)"
+    },
+    "upstream": {
+      "group": "wiktionary_en",
+      "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl",
+      "licence": "CC BY-SA 4.0 and GFDL (Wiktionary via Wiktextract)",
+      "description": "English entries with etymology templates",
+      "bytes": 3431211190,
+      "sha256": "ce2b80e5ad1132f14cedd2f531a606e1f0c6aeab422d50515e88db13a16a59a7",
+      "retrieved": "2026-11-30"
+    },
+    "attribution": "Wiktionary contributors via Wiktextract and Kaikki, CC BY-SA 4.0",
+    "card": "datasets/ilm_etym/README.md"
+  },
+  "counts": {
+    "previous_distinct": 412,
+    "first_skipped": 16,
+    "remaining_eligible": 391,
+    "excluded_rows": [
+      {
+        "prior_rank": 27,
+        "reasons": [
+          "mechanism_head",
+          "mechanism_paragraph",
+          "mechanism_authored_clause"
+        ]
+      },
+      {
+        "prior_rank": 39,
+        "reasons": [
+          "mechanism_head",
+          "mechanism_paragraph",
+          "mechanism_authored_clause"
+        ]
+      },
+      {
+        "prior_rank": 48,
+        "reasons": [
+          "mechanism_head",
+          "mechanism_paragraph",
+          "mechanism_authored_clause"
+        ]
+      },
+      {
+        "prior_rank": 224,
+        "reasons": [
+          "fit_authored_clause"
+        ]
+      },
+      {
+        "prior_rank": 266,
+        "reasons": [
+          "mechanism_head",
+          "mechanism_paragraph",
+          "mechanism_authored_clause"
+        ]
+      }
+    ],
+    "overlapping_reasons": {
+      "mechanism_head": 4,
+      "mechanism_paragraph": 4,
+      "mechanism_authored_clause": 4,
+      "fit_authored_clause": 1
+    },
+    "ban_sizes": {
+      "fit": {
+        "heads": 105,
+        "paragraphs": 105,
+        "authored_clauses": 103
+      },
+      "mechanism": {
+        "heads": 29,
+        "paragraphs": 29,
+        "authored_clauses": 29
+      }
+    }
+  },
+  "original_exclusions": {
+    "shard_rows": 384181,
+    "bucket_counts": {
+      "0": 76684,
+      "1": 76992,
+      "2": 77020,
+      "3": 76535,
+      "4": 76950
+    },
+    "cue_and_length_in_bucket_4": 547,
+    "prior_reason_records": 826,
+    "resolved_prior_distinct_raw_sources": 825,
+    "previous_distinct_heads": 64,
+    "annotated_dictionary_source_pages": 48,
+    "classification_in_priority_order": {
+      "training_bucket": 307231,
+      "source_length": 67457,
+      "no_registered_reason_cue": 8946,
+      "reason_head": 126,
+      "reason_paragraph": 0,
+      "transfer_head": 6,
+      "transfer_paragraph": 0,
+      "annotated_head": 0,
+      "annotated_paragraph": 0,
+      "previous_hypothetical_paragraph": 0,
+      "reviewed_wikisplit_source": 0,
+      "unrenderable": 0,
+      "duplicate_head": 3,
+      "duplicate_paragraph": 0
+    },
+    "population_sizes": {
+      "reason_head": 824,
+      "reason_paragraph": 825,
+      "transfer_head": 64,
+      "transfer_paragraph": 64,
+      "annotated_head": 48,
+      "annotated_paragraph": 48,
+      "previous_hypothetical_paragraph": 8,
+      "reviewed_wikisplit_source": 24
+    },
+    "overlap_before_priority": {
+      "reason_head": 126,
+      "reason_paragraph": 126,
+      "transfer_head": 6,
+      "transfer_paragraph": 6,
+      "annotated_head": 9,
+      "annotated_paragraph": 9,
+      "previous_hypothetical_paragraph": 0,
+      "reviewed_wikisplit_source": 0
+    },
+    "eligible_distinct": 412,
+    "eligible_after_first_16": 396,
+    "natural": 16,
+    "changed": 8,
+    "pairs": 8
+  },
+  "bucket": "Unsigned big-endian SHA256 of UTF-8 normalized head modulo 5; held bucket 4",
+  "order": "SHA256(UTF-8('attested-optical-opening-1|' + normalized paragraph + LF + normalized head)); zero-based release row breaks ties",
+  "question": "What explanation does this dictionary entry give for the name or sense?",
+  "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+  "roster": [
+    {
+      "head": "Grishaverse",
+      "sense": 1,
+      "release_row": 129574,
+      "order_sha256": "0a8307e725dcb23bc2bf273b7a14116e005d7d8ec4e19b58862f581104fe8879",
+      "family": "aa36e82111096716789a351a6ebbc6f4a179d5c514313b697248ec295fb2d878",
+      "normalized_source_sha256": "a16d8a48572931faa52fbeb463f0e2fb337a94e55ec4e8ee7bf5217aa1e1027e",
+      "source_sha256": "0ff3947f0f73fee7bdbed4ef0bd610d3f37f1459982ac9a8249285699350c27d",
+      "prior_rank": 17,
+      "case": "s00",
+      "member": "000/source.png",
+      "png_sha256": "64a36f5d0bf214152299078d4f8280897f8e5b3980fbe00d6477ad3af785bfcf"
+    },
+    {
+      "head": "kolovratite",
+      "sense": 1,
+      "release_row": 169235,
+      "order_sha256": "0ab31b2563a96b357b8ff0ff6233687b201d55d60c8abb5832647d2f4832bf6a",
+      "family": "e751302ef50a0a60df41525f018604f8fae8d45175cf33283d8204cafff045d6",
+      "normalized_source_sha256": "40b2a67a3ed9d48317f23e0d9d211e931e2bc56b5a21d9b1ed64e5a78869702f",
+      "source_sha256": "58c4990938d661bc544518c9dac93604767ba433806e52ff522dbfecd812e4e2",
+      "prior_rank": 18,
+      "case": "s01",
+      "member": "001/source.png",
+      "png_sha256": "5178c3b37491acf617577e2a45860c7c462acb7137f5fa792c1ed871a85917d4"
+    },
+    {
+      "head": "brownleeite",
+      "sense": 1,
+      "release_row": 44104,
+      "order_sha256": "0ae56de61e1d9f5a28337a7bc61f51cad9e03ee087ccfc13c7af8b100dce1fc1",
+      "family": "0424146a5153c4e267c2a5107f02566b27f5ad1ba66b24101d29a597716ce11a",
+      "normalized_source_sha256": "789e914c5c1cc775ba07765c77a2e160973ae67ed6859dd01e66f8d29b374c28",
+      "source_sha256": "909f2e7428dc6fb8e9709588eb5b12a984c617b2f0591eefa940b6d53d92f4ea",
+      "prior_rank": 19,
+      "case": "s02",
+      "member": "002/source.png",
+      "png_sha256": "25d32420fc6908f024526bd8065cfd1e45334e7b28efe6b929ff9edf02b17e62"
+    },
+    {
+      "head": "guilleminite",
+      "sense": 1,
+      "release_row": 130558,
+      "order_sha256": "0b246c9d0db6a249fb714ee507130c92c15ba1b4560c984073b47907f1ba5897",
+      "family": "e537a983b9576de4d1882793bf1cb897c3cfdc501a93766242c3757891d674f7",
+      "normalized_source_sha256": "c1417b0c52414dde02b579191d84e929a11b47494e7be882281859bf7d2a734f",
+      "source_sha256": "6424d6059cf0b75a95d54223e05abdc4d03649974a7455ebba2b39f2693114fc",
+      "prior_rank": 20,
+      "case": "s03",
+      "member": "003/source.png",
+      "png_sha256": "874801cba1e8215d4b03a601226915c09bd4a6086c236e3cba477b843bd4111a"
+    },
+    {
+      "head": "Edgar",
+      "sense": 1,
+      "release_row": 96068,
+      "order_sha256": "0f40db57c89b1950bfe7d5f1559a2c140c614e448940333793cd01b1be1e3d1a",
+      "family": "8849853b957fe153b7056d0e7d65f99fb21070daf5122ddf1d7c942d4643c33d",
+      "normalized_source_sha256": "1fc5d9cb43c4f0168f156fddb6075d78c20f7ec7317b7464ded8c20b1f4fd817",
+      "source_sha256": "d305bf398d60b56cfd33fd80d3a223cfe5bad11658484547188c01fdab8c7378",
+      "prior_rank": 21,
+      "case": "s04",
+      "member": "004/source.png",
+      "png_sha256": "7f0f42003392d4e57a51b91f80fb43689707a7fc4b0beeebcdf30a187a0f2881"
+    },
+    {
+      "head": "Bonifacio",
+      "sense": 1,
+      "release_row": 40171,
+      "order_sha256": "0fbb4ba3fd4e5cd8086a65b82435886156bb06dd36f071c763a88c1cde4b7048",
+      "family": "13fddfce82e8c4e48203b5d1e549fec5b3a1dcba6fadb94711e7842822da2cb3",
+      "normalized_source_sha256": "ce676c730ea1705ecc4fb866c47515f2a7ad069ed1ce41b81e2b6ecd5ce708ba",
+      "source_sha256": "9eb5e0fffd7984c19680aa6086d98dcc1469a15225aaf3b947b10f461713717c",
+      "prior_rank": 22,
+      "case": "s05",
+      "member": "005/source.png",
+      "png_sha256": "09f7859ef3acfb02d7a07f527d7e3fed95a2be3ddce046b8098984bbcff15ec5"
+    },
+    {
+      "head": "Saint Petersburg",
+      "sense": 1,
+      "release_row": 290174,
+      "order_sha256": "10960efa35b3e7de386a62ea4c9897cf22e313b35e5dfbe02b6a7907f9a856ae",
+      "family": "0033a564d939ca1ac36b4eebaed21a22f1fadc93ce81a10ad5e1dc957ef7e153",
+      "normalized_source_sha256": "d901b8d44e6c1f4824282c53e549d01381b0621ae473d9a1ff886686a56687c8",
+      "source_sha256": "1607ff0bdbb9f8d17859c93d239105591791b5051244883b7f4bd4a78154c60b",
+      "prior_rank": 23,
+      "case": "s06",
+      "member": "006/source.png",
+      "png_sha256": "1463be84223789e5d84a50c2cab8755e4683f4619c4b2e7912c5c2f8714ced73"
+    },
+    {
+      "head": "bosey",
+      "sense": 1,
+      "release_row": 40957,
+      "order_sha256": "127b8fb4fd6ef65d8744947a1eee38e5be5d5b33d6fa0b025a5ee31b06a2d700",
+      "family": "dc60bc0749589e6d701aed04a942457ac85f69fa16066da2985d9739dafb02e8",
+      "normalized_source_sha256": "cdee1c6a26d9ff67fe9a078ea67ed033304632383580fd06626373e49e623578",
+      "source_sha256": "0990eb53fb38b0b12eaa360ee195aaffe1102f637105abefd1af90b54db5d545",
+      "prior_rank": 24,
+      "case": "s07",
+      "member": "007/source.png",
+      "png_sha256": "9d095e9b9e230f153774551a20417cf2fcfe07cbbd0be72e386f4275b5cb8cd5"
+    },
+    {
+      "head": "Digby",
+      "sense": 1,
+      "release_row": 85592,
+      "order_sha256": "12823519047b5654cde6b5bf2b7baf8c0e39eca19a39137a4db0e4d6642608f8",
+      "family": "736a0e859144f3036be9576f3c1dab5f8e8d280b9cab3a3e08484d47d0808baa",
+      "normalized_source_sha256": "afa7f42e7b1f83b5e0b7c0133361f5dfa04842d6b40967457589701a76d354ef",
+      "source_sha256": "68f6c1e5263e3d3ecec7efc1967e698543098da6de80b8a32c4a4cfa1226fde9",
+      "prior_rank": 25,
+      "case": "s08",
+      "member": "008/source.png",
+      "png_sha256": "7438094eea53f8562b9df6f1e62b605dedf98c96849dc0950ff0605ad86307ea"
+    },
+    {
+      "head": "flapjack",
+      "sense": 1,
+      "release_row": 113011,
+      "order_sha256": "1297b9ff7defd3ea0f3f0a7646574668725c619cf73648762db49ea84080b5cc",
+      "family": "8e17bec7a7e77fb6425373bb2c8ff3802d46c8134943e0e4fb89ad3dc61e46e4",
+      "normalized_source_sha256": "21e90c5ed3af292a572b318a48f0de55af441fb9cc36bbe0ef80eed0042e8782",
+      "source_sha256": "6c406ce7d39033868d01fede5195e0b09b9b4ad2c576062b12e31f881c0d0498",
+      "prior_rank": 26,
+      "case": "s09",
+      "member": "009/source.png",
+      "png_sha256": "65e1be6c7f778fbe6ce022f756d56bdf6156f90b42cfcc460be1a254ec3499eb"
+    },
+    {
+      "head": "sompoi",
+      "sense": 1,
+      "release_row": 309657,
+      "order_sha256": "142a3344e6f5b480cf285e52ea5aab65e6f1a288ce6a621d3acd6de7aeaa9bcd",
+      "family": "f4b00b2411af1cda209de34b9ff4db295cfca176a564fb97463b34a25adb2d6c",
+      "normalized_source_sha256": "4051b7b6d456a762546d6c27bf69f89f5d1f55b19b588dde3c0014c591aaacc5",
+      "source_sha256": "05a728d2ec9271084c6e20e58324e720c40ccf0e7d03bcd9a156650d5eedb96d",
+      "prior_rank": 28,
+      "case": "s10",
+      "member": "010/source.png",
+      "png_sha256": "56b855e51415933bba806c4cc4a4939cc41aa0752f337fb4a6081d497fb61640"
+    },
+    {
+      "head": "steamer",
+      "sense": 1,
+      "release_row": 315198,
+      "order_sha256": "1467eb73df5da72af8a8f15c0efc995474105d6aab2a0a8e0ad26fd29060fa3a",
+      "family": "a09c46a3ad12246df63d1d1aed76d2ed8573c6a9da3486d277b3971b3741b207",
+      "normalized_source_sha256": "32d8720afebf5caa340b169c56019a4f6c8511347baa87422532f8ff9cdb1021",
+      "source_sha256": "cd02b1189535aa38230ab8805c3becaac0d5e437cc2dd46a88a3dd6d2fda98ac",
+      "prior_rank": 29,
+      "case": "s11",
+      "member": "011/source.png",
+      "png_sha256": "dc030b4e003e883e17587cf492a476a0331d84bcfb4b80b7f1799cabedf6d84a"
+    },
+    {
+      "head": "Elgin",
+      "sense": 1,
+      "release_row": 98114,
+      "order_sha256": "14d0d83b50a50f68ea853c790f79da52c79255b2f77fe4818c715f07fce5ae22",
+      "family": "5501df6d79703ff44f36642e467294c21e6c9848b7b07c64b8d91478242014de",
+      "normalized_source_sha256": "2638bb5e5820a199a68ea922c115406eb0db22842ab64df393f80ad5eb67af5a",
+      "source_sha256": "ac47660c1e8b391b9e67b9f3487274f05de02d8dc466aa1497de501cc921f087",
+      "prior_rank": 30,
+      "case": "s12",
+      "member": "012/source.png",
+      "png_sha256": "1eb8f4e8ab871e6aa92c668c6230ccbe93c9d365b387e89de714d70938ff78d4"
+    },
+    {
+      "head": "Sachertorte",
+      "sense": 1,
+      "release_row": 289631,
+      "order_sha256": "14e0cc633dfa6427308b523de181a01e058f1755b6d7852ae232a7310ec0b696",
+      "family": "cfb40ee12490cf4d5509a1997e2cbedf706431d752760e5e2c48ecdc6bb3921e",
+      "normalized_source_sha256": "2007be5c120c7122615a6e64fa5e72e2cb58d04d1b971002764397f7227d831a",
+      "source_sha256": "65dd909a2a85689960eff9ca4a8a34a0fdd0c2ebd3051c074ad2ed853648daff",
+      "prior_rank": 31,
+      "case": "s13",
+      "member": "013/source.png",
+      "png_sha256": "0ad7b7dfedfe6a43efd269785ec1d9919438d5040d48162d21628215ddd4dc60"
+    },
+    {
+      "head": "spongecase",
+      "sense": 1,
+      "release_row": 312903,
+      "order_sha256": "157c05f09ec077b9965b963084fff200b1fd9d0c6c2faedfad880779be6f5d59",
+      "family": "89c12e0f5c6440d55299a6c93a57c00953cd0389b802d9a3fae407bb5d4d8cb4",
+      "normalized_source_sha256": "875169d38a355d76c942a01f4376ae034228a6604934530625c367b4741e7074",
+      "source_sha256": "a84c5e21701626c253ee9dc2e447b67859c7be37bb36de0eb7ca82e12e6f8422",
+      "prior_rank": 32,
+      "case": "s14",
+      "member": "014/source.png",
+      "png_sha256": "a896c5e0326bd101151f003bf77132b655ca2059b99bab8bcc0ad7ca6a9d8ecd"
+    },
+    {
+      "head": "Bajram Curri",
+      "sense": 1,
+      "release_row": 27189,
+      "order_sha256": "15f7c11ab41ac1ac09d944defa47d66df42016de566590e7b93fe43bfb2283fe",
+      "family": "765006cf094686ab792fa0265de551a9b7e667817dc5baf3e74c31752a1b91df",
+      "normalized_source_sha256": "4ff6f7813edac7f195bc63b2800e3a8f2c356d6259e6b7336e252c3366d3583e",
+      "source_sha256": "470b346534826d2a5a0b0752a1738210b092d71f898ea5f4f5e66fb089822c34",
+      "prior_rank": 33,
+      "case": "s15",
+      "member": "015/source.png",
+      "png_sha256": "c946d248094e44ecfe61f0e66ef1cd597e8979b3e30cd59f03c680121e2ddc6c"
+    },
+    {
+      "head": "Jammu",
+      "sense": 1,
+      "release_row": 161362,
+      "order_sha256": "166dfebbccb24171ed8cece79d36452c9cd1fa424566c986c3ef246104bec5bc",
+      "family": "577c568654b3877f7cae6b0f74a71b8f5cc09344595a88f4ca4183e73e469bba",
+      "normalized_source_sha256": "a8b9d0ff77766ed94a7b8d0fb091abbd6aee01c56d1aa8b593734151d1f4b833",
+      "source_sha256": "17c326749a639df8e65e470c41929e08d9fc8ae0aaeab88619404007f4bf6dc0",
+      "prior_rank": 34,
+      "case": "s16",
+      "member": "016/source.png",
+      "png_sha256": "0f0c5bda2a1b14b80b4d73c65fa1001d31f6a79a0c68e5341fa5441cc56a62d4"
+    },
+    {
+      "head": "Aydin",
+      "sense": 1,
+      "release_row": 25673,
+      "order_sha256": "16e6b4f188f943b092bd92e28a9b2929b77024782e775422b582cb6c24f0b781",
+      "family": "d54da0479ce32455207dfa15c108945d505a82eb1a6b0345333529cf69fa21c7",
+      "normalized_source_sha256": "a9d477882bb1c9025a94c65593d89b78e30426fbb1fa212e8e2a2621eb978984",
+      "source_sha256": "c979a41154b3c0de04c6df8d97ea4557b7f88202b4313cf692d2870142569849",
+      "prior_rank": 35,
+      "case": "s17",
+      "member": "017/source.png",
+      "png_sha256": "85087a899482bb00eac31ab169a9858f8f3d9a1b28c222053f3886051591f28f"
+    },
+    {
+      "head": "Westville",
+      "sense": 1,
+      "release_row": 374633,
+      "order_sha256": "17284a4d0edf6a6c801157ca23764e65b04d08d553bd56e4e35ac1841c342aa2",
+      "family": "07927c0e99f250ce72aebca28d6e15fd5fb374841b0244b03a9635a20b6ad74a",
+      "normalized_source_sha256": "cfe1cc698e09df14da69001db0f91391bb47f6b31b30a1724c5a85e1643b02f0",
+      "source_sha256": "11953aba69f84d61689ea6f6caa8fc3ff79221d7fbcaee1969d8c1f92b0dafb3",
+      "prior_rank": 36,
+      "case": "s18",
+      "member": "018/source.png",
+      "png_sha256": "1e42a1d0c2bfcf8914175d5aabf39480e223f6ab69ee54087154e4a30eb69e1c"
+    },
+    {
+      "head": "Galway",
+      "sense": 1,
+      "release_row": 120539,
+      "order_sha256": "18041f9413a5d7647373aeadf6112054f0bfbe064a0e33b50214913ddb538bf1",
+      "family": "1ee6638d8d4b85febf5ba9aff8894039ad741e5177bfaee3824b1bb4cef6a752",
+      "normalized_source_sha256": "b76669b8b5e5a7d754395ad4fd6de086eea444424a3f64e778887a24b236ec65",
+      "source_sha256": "1fcf6db76c88a4c874d24618f2e5e6c397b64550212ea0035572016cb20f9250",
+      "prior_rank": 37,
+      "case": "s19",
+      "member": "019/source.png",
+      "png_sha256": "08d9efa003344c186c4e757024fa44b5d688d3de713dd49fd3831e87d85cf459"
+    },
+    {
+      "head": "Quorn",
+      "sense": 1,
+      "release_row": 274625,
+      "order_sha256": "18ae7991e741fd8b0ee4e7845ddc9a8e9a344a9baf5eaccd3e5e9d853ce1f959",
+      "family": "ac4e25e909b9d3a735c09dd3147d509c3ce8ade558ce6fe7927c1708deb0b9b8",
+      "normalized_source_sha256": "2a4f5be78c7a24ea773a9cf11947b14742686d295dea68ecf414fdb51d3fb44d",
+      "source_sha256": "8eff4137e759f9bfbbdb11d3b16840cb1b9deb90b7276aba6f563256b0ed2139",
+      "prior_rank": 38,
+      "case": "s20",
+      "member": "020/source.png",
+      "png_sha256": "c3bad6dcd777f98ee8403c145e7827a1ecd51325a35dbc6e3ca89898cb50653c"
+    },
+    {
+      "head": "derris",
+      "sense": 1,
+      "release_row": 82834,
+      "order_sha256": "18c9e1860e7d4619ef0110dff14945e0ba97fb1c3a136878b5728b010bd3026c",
+      "family": "1a3394737a4f1ab91542cd9352ab3c03d6c42ef97f728d89b9229ec894a9c1ec",
+      "normalized_source_sha256": "f92e57854c55b148b8997c1c6ccb029c94fc26eb916f5cf54dec6190a71977e6",
+      "source_sha256": "890ff948345734fbb923ac361eb397480b13848f4a74a682baed1e84cc3c70cd",
+      "prior_rank": 40,
+      "case": "s21",
+      "member": "021/source.png",
+      "png_sha256": "62e0280981ac4b4e23d2aaf642082dcea2c8e10d87d70477b92b427fdb34ab4a"
+    },
+    {
+      "head": "dune cricket",
+      "sense": 1,
+      "release_row": 93181,
+      "order_sha256": "1926d148e72bb371cbe813cc20d98f33b61092af651d5b38fc443f4109bbc21c",
+      "family": "d692648597c24d6f3ccd8d327a3cd89beab8da63b2580d89578b51312e9248da",
+      "normalized_source_sha256": "9fc4c05d6c5347e4dc2e153d015e9522920cc0cbcfe66fdeb59bd9c063f03c75",
+      "source_sha256": "af46be2c2bc85f68eb16f4ba2bcbde5e47888e4c83925014b19dde62417c83f0",
+      "prior_rank": 41,
+      "case": "s22",
+      "member": "022/source.png",
+      "png_sha256": "ed192c19c893e3412e63cbffc20ea21544063a1f4fbe817471b8461a099ffacd"
+    },
+    {
+      "head": "Prowseton",
+      "sense": 1,
+      "release_row": 268621,
+      "order_sha256": "1a11d5c286cf2d5fa7f83b5b03b25c2c29ec26028ca97ebdd1bfa0be5536c40b",
+      "family": "9571e79a97410dde8cab3c8dbf7a55d240ee69455ae34b368ade71d6c93d01e5",
+      "normalized_source_sha256": "781db2136ab5b6a073cfc8c29d902d7405058e6d9aa6997cadb427ea40f4b88e",
+      "source_sha256": "d0e64f81be9d833bb61a014b5eed35f3d8b9f86c7214696992aec2e99eb81062",
+      "prior_rank": 42,
+      "case": "s23",
+      "member": "023/source.png",
+      "png_sha256": "5cb9d63fe61fd418d98f2073cefe210a93934b9116a53b7d6b6c4c63bbb83e76"
+    }
+  ],
+  "private": {
+    "inputs.zip": "851c1daf9ab69826da5dbfd2b1e9270d13477e0b164c7040e6e88cfdbb32a530",
+    "pages.json": "d3669469d6810eed9405c9652ef46919ae9283de05c7e12dfed1530f87f423f1"
+  }
+}

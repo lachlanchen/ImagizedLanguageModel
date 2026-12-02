@@ -1,0 +1,122 @@
+{
+ "corpus": "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/artifacts/dictionary_stream_v1/corpus.json",
+ "signs_are": "bitmaps of printed cells",
+ "training_windows": 60000,
+ "held_windows": 6000,
+ "signs": 7959,
+ "training_signs": 3398980,
+ "held_glyphs_after_the_first": 328543,
+ "eligible_held_glyphs": 321136,
+ "table_cells_log2": 21,
+ "note": "bits per eligible held glyph; one pass over the training windows on one CPU core",
+ "arms": {
+  "plain": {
+   "training_cpu_seconds": 46.7,
+   "training_bits_per_sign_while_learning": 2.5488,
+   "frozen": {
+    "bits_per_eligible_glyph": 2.1177,
+    "by_source": {
+     "ayto": 1.7418,
+     "en": 1.9418,
+     "jin-affix": 3.0645,
+     "jin-root": 3.4276,
+     "oracle-epub": 4.253,
+     "zh": 3.5638
+    },
+    "cpu_seconds": 3.9
+   },
+   "learning_while_reading": {
+    "bits_per_eligible_glyph": 2.0241,
+    "by_source": {
+     "ayto": 1.7019,
+     "en": 1.8431,
+     "jin-affix": 2.8837,
+     "jin-root": 3.1681,
+     "oracle-epub": 4.0177,
+     "zh": 3.1024
+    },
+    "cpu_seconds": 3.9
+   },
+   "peak_gb": 1.06
+  },
+  "field": {
+   "training_cpu_seconds": 72.0,
+   "training_bits_per_sign_while_learning": 2.4796,
+   "frozen": {
+    "bits_per_eligible_glyph": 2.0535,
+    "by_source": {
+     "ayto": 1.7144,
+     "en": 1.8877,
+     "jin-affix": 2.946,
+     "jin-root": 3.2618,
+     "oracle-epub": 3.9325,
+     "zh": 2.9901
+    },
+    "cpu_seconds": 4.4
+   },
+   "learning_while_reading": {
+    "bits_per_eligible_glyph": 1.967,
+    "by_source": {
+     "ayto": 1.6774,
+     "en": 1.7876,
+     "jin-affix": 2.7841,
+     "jin-root": 3.0227,
+     "oracle-epub": 3.748,
+     "zh": 2.6991
+    },
+    "cpu_seconds": 7.0
+   },
+   "peak_gb": 1.69
+  }
+ },
+ "transcribed_latin_letter_views": true,
+ "bitmap_audit": {
+  "training_code_points": 7962,
+  "training_shapes": 7957,
+  "distinct_scored_shapes": 511,
+  "all": {
+   "positions": 321136,
+   "merged_in_training": 80,
+   "merged_with_another_scored_class": 53,
+   "uniform_alias_bits": 0.0002491156394798465
+  },
+  "by_source": {
+   "en": {
+    "positions": 80227,
+    "merged_in_training": 0,
+    "merged_with_another_scored_class": 0,
+    "uniform_alias_bits": 0.0
+   },
+   "ayto": {
+    "positions": 175256,
+    "merged_in_training": 5,
+    "merged_with_another_scored_class": 5,
+    "uniform_alias_bits": 2.852969370520838e-05
+   },
+   "zh": {
+    "positions": 2860,
+    "merged_in_training": 0,
+    "merged_with_another_scored_class": 0,
+    "uniform_alias_bits": 0.0
+   },
+   "jin-affix": {
+    "positions": 29828,
+    "merged_in_training": 11,
+    "merged_with_another_scored_class": 10,
+    "uniform_alias_bits": 0.0003687810111304814
+   },
+   "jin-root": {
+    "positions": 27603,
+    "merged_in_training": 43,
+    "merged_with_another_scored_class": 17,
+    "uniform_alias_bits": 0.0015578016882222946
+   },
+   "oracle-epub": {
+    "positions": 5362,
+    "merged_in_training": 21,
+    "merged_with_another_scored_class": 21,
+    "uniform_alias_bits": 0.0039164490861618795
+   }
+  }
+ }
+}

@@ -1,0 +1,224 @@
+{
+  "address_space_ceiling_bytes": 4294967296,
+  "bindings": {
+    "artifacts/attested_openings/inputs/pages.json": "b6b25ae94dd164ac5bb3918a15ec4c4274344aa12a1c9ba3e92e7a9c5326fb5b",
+    "datasets/ilm_etym/en/etymology_text_00.jsonl.gz": "86aa4cfe5b478a2025b958a9c8b7de19dacf43da32ac25e5e716e11349dbbb9e",
+    "ilm/visual_lm/attested_openings.py": "3ae2f35232feeb5524a7b705861d56ce703b94b70e73574286ba95adc7b41a57",
+    "ilm/visual_lm/natural_reason.py": "7c945a582aa0316b746b50faf27a37cbc1849d17c962cf8b98676972b137849a",
+    "references/attested_clause_openings_protocol.md": "bfeb3f52c336ce35a71cf6c3bac9ac88a70b361486c327634441b428fd20a946",
+    "references/evidence/attested_openings/inputs.json": "ac7a84f56c9b9dcf8e767a11a506b4d724487bd5e0c769ea756428e0bb37c062",
+    "scripts/etym/dictionary_parts.py": "9a90ffa2118a82fb795487dee880e4f351e6027e138dd09410196a34a79e70c1",
+    "scripts/etym/dictionary_stream.py": "ca250c26ffa2cf23a3975708b59ce686f5ed147e46f51aff0d23549af2c4010f",
+    "scripts/fit_attested_openings.py": "ca1e80ec66a75abf84cf7b0bda4ee0fbdb577abe0b53711615717264945950d5",
+    "scripts/natural_reason_data.py": "8799083f78428125fffde4af1867043cfbe94bc0e9e63996cef91a20df458efc"
+  },
+  "checkpoint": "models/attested_openings/openings.json.gz",
+  "checkpoint_bytes": 19722,
+  "checkpoint_sha256": "0b40ff77b9ca0fc3483c0b81dd5636c6b7d8f2b131510c73e2ee22a1600ded46",
+  "counts": {
+    "held_beyond_256": 0,
+    "held_distinct_eligible": 29,
+    "held_grammar_candidates": 31,
+    "held_training_clause_or_erasure": 2,
+    "panel_excluded_bucket_4": 18,
+    "train_admitted": 106,
+    "train_grammar_candidates": 106,
+    "train_head_pointer": 4,
+    "train_participle": 80,
+    "train_preposition": 26,
+    "train_qualified_opening": 13,
+    "training_distinct_full_and_erased": 206,
+    "training_families": 105,
+    "training_paragraphs": 105
+  },
+  "cpu_affinity": [
+    0
+  ],
+  "cpu_seconds": 8.232574299,
+  "distinct_operations": 26,
+  "elapsed_seconds": 13.478392193093896,
+  "excluded_roster_families": 16,
+  "excluded_roster_paragraphs": 24,
+  "exclusions": "Every panel family and normalized paragraph is excluded from both sets. Mechanism excludes fitting families, paragraphs and exact normalized authored or erased training clauses.",
+  "fit_and_mining_seconds": 9.307471068575978,
+  "grammar": {
+    "auxiliaries": [
+      "is",
+      "was",
+      "are",
+      "were",
+      "has been",
+      "have been",
+      "had been"
+    ],
+    "origin_verbs": [
+      "comes",
+      "come",
+      "came",
+      "derives",
+      "derive",
+      "derived",
+      "originates",
+      "originate",
+      "originated",
+      "stems",
+      "stem",
+      "stemmed",
+      "gets its name",
+      "got its name",
+      "takes its name",
+      "took its name"
+    ],
+    "participles": [
+      "abbreviated",
+      "adapted",
+      "adopted",
+      "based",
+      "borrowed",
+      "called",
+      "calqued",
+      "christened",
+      "coined",
+      "contracted",
+      "corrupted",
+      "derived",
+      "formed",
+      "inherited",
+      "modeled",
+      "modelled",
+      "named",
+      "shortened",
+      "taken",
+      "translated"
+    ],
+    "prepositions": [
+      "from",
+      "because of",
+      "on account of",
+      "in reference to",
+      "in allusion to",
+      "in honor of",
+      "in honour of"
+    ],
+    "retained_modifiers": [
+      "apparently",
+      "commonly",
+      "directly",
+      "evidently",
+      "generally",
+      "indirectly",
+      "likely",
+      "originally",
+      "partly",
+      "perhaps",
+      "possibly",
+      "presumably",
+      "probably",
+      "seemingly",
+      "sometimes",
+      "tentatively",
+      "traditionally",
+      "ultimately"
+    ],
+    "subjects": [
+      "own headword (literal or initial capital)",
+      "it",
+      "its name",
+      "the expression",
+      "the name",
+      "the term",
+      "the word",
+      "this expression",
+      "this name",
+      "this term",
+      "this word"
+    ]
+  },
+  "holdout_pairs": 29,
+  "keys_by_context_words": {
+    "1": 25,
+    "2": 59,
+    "3": 125
+  },
+  "mechanism": {
+    "context": {
+      "erased": {
+        "cases": 29,
+        "exact": 13,
+        "opening": 13,
+        "original_suffix_including_case": 25,
+        "protected_suffix": 29,
+        "unchanged_input": 4
+      },
+      "intact": {
+        "cases": 29,
+        "exact": 29,
+        "opening": 29,
+        "original_suffix_including_case": 29,
+        "protected_suffix": 29,
+        "unchanged_input": 29
+      }
+    },
+    "pooled": {
+      "erased": {
+        "cases": 29,
+        "exact": 10,
+        "opening": 10,
+        "original_suffix_including_case": 25,
+        "protected_suffix": 29,
+        "unchanged_input": 4
+      },
+      "intact": {
+        "cases": 29,
+        "exact": 29,
+        "opening": 29,
+        "original_suffix_including_case": 29,
+        "protected_suffix": 29,
+        "unchanged_input": 29
+      }
+    },
+    "quotation": {
+      "erased": {
+        "cases": 29,
+        "exact": 0,
+        "opening": 0,
+        "original_suffix_including_case": 0,
+        "protected_suffix": 29,
+        "unchanged_input": 29
+      },
+      "intact": {
+        "cases": 29,
+        "exact": 29,
+        "opening": 29,
+        "original_suffix_including_case": 29,
+        "protected_suffix": 29,
+        "unchanged_input": 29
+      }
+    }
+  },
+  "method": "For paired intact and erased observations, choose the empirical modal edit at the longest observed prefix of up to three pictured words. The pooled control uses the first word only. Ties prefer identity. Unknown openings copy the input. Prefix pixels are attested literals or a live head pointer. Capitalization uses observed reversible first-glyph pairs.",
+  "nice": 10,
+  "observations_per_pair": 2,
+  "observed_lower_pairs": 14,
+  "observed_upper_pairs": 14,
+  "peak_rss_bytes": 737345536,
+  "private_files": {
+    "holdout.json": "145f4783d3633b2c93f7adc252e8adb0722c21b7c5c14b267daa82e12a3f7b15",
+    "mechanism.json": "b40dc86cf249fc3f1b7fb6d630317d458d5ad19710f421464220d54ddfcf6dd1",
+    "mechanism.zip": "5c3b9fb6bbcad97e6447099547c0e1e9bc131662bf614ea0abb70682c5dbca6f",
+    "training.jsonl": "1cf4353758a698d26e17ee48875f7b747ce7f91aa341e9608ad8981e8668f5cc"
+  },
+  "punctuation": "Split after words ending in depicted . ! ? optionally followed by closing punctuation. Keep trailing text as a group in inference. Only terminated clauses supervise training.",
+  "question": "What explanation does this dictionary entry give for the name or sense?",
+  "release_bucket_rows": {
+    "0": 76684,
+    "1": 76992,
+    "2": 77020,
+    "3": 76535,
+    "4": 76950
+  },
+  "selection": "attested-optical-opening-mechanism-1| + normalized authored clause + LF + normalized head + LF + normalized paragraph SHA-256; ascending full SHA-256, then release and clause index.",
+  "suffix": "Tail from the original authored clause, after the deletion site. Protected pixels exclude only its first glyph, which can change case. The whole original suffix including case is also scored.",
+  "training_pairs": 106,
+  "wall_ceiling_seconds": 1800
+}

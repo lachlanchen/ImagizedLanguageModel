@@ -271,11 +271,11 @@ It does not reach the network. On MiniMind's text it is still \nMixAbove{} bits 
 The learner still holds a little that the network does not. Mixed token by token with one fixed share, the two read the slice at \nMixJoined{} bits per character against \nMixNet{} for the network alone, \nMixJoinGain{} better (\nMixJoinGainLo--\nMixJoinGainHi), and the learner was the surer of the two on \nMixLearnerBetter\% of tokens. This is on the network's own training text, from a learner that had read a fiftieth of it in a few minutes on one processor. We had predicted at least 0.10, from a way of joining that turned out not to be a model (Methods), and that prediction failed. Whether a network trained beside such a learner, and asked only for what the learner cannot count, reaches the same quality with less computation was registered as a test and run on a collaborator's workstation.
 
 \ifdefined\nGPUJoined
-\textbf{Charging for the memory on one GPU.} We trained two randomly initialized 25.83-million-parameter networks for two hours each on one RTX 4090 D. Both used the same 50-million-token training prefix. The online memory required \nGPUPrep{} minutes of additional preparation. On the same 32,768 held targets the plain endpoint used \nGPUPlain{} registered bits per character and the jointly trained network with memory used \nGPUJoined{}. Giving the plain endpoint exactly the same memory at evaluation yielded \nGPUPostJoin{}. Mixture shares were estimated on the preceding 32,767 targets. The memory continued to learn from earlier held tokens. The scored interval contained 95,443 characters; multiplying all three losses by 1.002190 converts the registered full-source normalization into bits per evaluated character. The plain curve did not reach the 15-minute joined score at any saved checkpoint through two hours, including twice the combined preparation and 15-minute training cost. The jointly trained endpoint's additional gain over the same-memory comparison was only \nGPUTrainDelta{} bits per character, below the separate 0.02 criterion. These measurements concern sequential prediction with a tokenizer. Complete visual answers require their own matched assessment. The held targets of this test were not like its training text. They were taken from the end of the file, which is English (\nHeldLatin\% Latin letters and no Chinese character), while the 50-million-token prefix is Chinese (\nHeadChinese\% Chinese characters at the start of the file). The learner goes on learning as it reads and adapted to the held-out language; the networks could not, and the plain network was best after fifteen minutes and worsened from there. The registered predictions therefore held by their letter, and we withdraw the decision they were to support. A second test is registered (E66b): held-out lines are drawn by a hash of their text, the learner is scored without learning from them, and the plain network is joined with the same memory at every evaluation.
+\textbf{Training on mostly Chinese text and testing on English.} We trained two randomly initialized 25.83-million-parameter networks for two hours each on one RTX 4090 D. Of the characters in the 50-million-token training prefix, 73.77\% were Han. The English holdout contained two million characters, including 75.45\% ASCII letters and no Han characters. Network weights were fixed during evaluation, while the memory continued to learn from earlier English tokens. Its preparation took \nGPUPrep{} additional minutes. On 32,768 held targets the plain endpoint used \nGPUPlain{} registered bits per character. The jointly trained network with memory used \nGPUJoined{}, and the plain endpoint given the same memory used \nGPUPostJoin{}. Mixture shares were fitted on the preceding 32,767 targets. The scored interval contained 95,443 characters, giving a factor of 1.002190 to convert the registered losses to bits per evaluated character. Joint training gained \nGPUTrainDelta{} bits per character with memory matched, below the 0.02 criterion. No saved plain checkpoint reached the joined model's 15-minute score. All four tested predictions held. We withdrew the efficiency conclusion because the language shift leaves time to matched quality on text like the training data unresolved. In E66b a content hash selects held documents throughout the training distribution. The primary comparison freezes the memory during evaluation and joins the same memory to the plain network at every checkpoint.
 \begin{figure}[!ht]
 \centering
 \input{figures/fig_e66_workstation.tex}
-\caption{Consumer-GPU learning curves on the same held positions. Each dot is a saved evaluation. The horizontal axis includes the common memory preparation whenever memory is used. The cross gives the separately registered inference-only comparison with the plain endpoint. Evaluation and startup overhead are recorded separately in the workstation receipt.}
+\caption{English held-out loss after training on predominantly Chinese text. Each dot marks a saved evaluation on the same targets. Network weights were fixed during scoring, while the memory updated as it read the English text. The time axis includes preparation for both comparisons that use memory. The cross marks the plain endpoint evaluated with the same memory.}
 \label{fig:e66workstation}
 \end{figure}
 \fi
@@ -500,6 +500,22 @@ E49 & Does letting the page decide read faces never seen? & Yes: upright \nDecUp
 \ifdefined\nLenLine
 E50 & How much page does the reader need, and does the slant belong in the rule? & One line: text faces \nLenLine\% (mean), \nLenLineShare\% of pages at 98\% or better; italics at four lines \nLenItalicWithout\% without the slant, \nLenItalicWith\% with. All five predictions held \\
 \fi
+\fi
+\fi
+\bottomrule
+\end{tabularx}
+\caption*{\textbf{Extended Data Table 1 $|$ Registered tests and their outcomes.} Every test was written down with its decision rule before its code. Intervals are 95\%. Protocols and frozen results are in the repository under \texttt{references/}.}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\sffamily\fontsize{7.2}{8.8}\selectfont
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Test} & \textbf{Question registered before the test} & \textbf{Outcome} \\
+\midrule
+\ifdefined\nPoolMedian
+\ifdefined\nDecUpright
 \ifdefined\nPrintDecides
 E51 & Does the page deciding read handwriting from print alone? & Yes: \nPrintFirst\% at first reading, \nPrintDecides\% after (median of \nPrintPages{} pages; lowest \nPrintLowest\%). Failed: from stored examples \nStoredDecides\% against 97\%; the earlier rule passed 50\% on three pages \\
 \fi
@@ -547,7 +563,7 @@ E62 & Does one unit that learns while it reads join network and memory better th
 E64 & Do many counted views, mixed by units that learn while they read, replace the count system? & \nMixDecision: \nMixEn, \nMixZh{} and \nMixMm{} bits per character (English, Chinese Wikipedia, MiniMind's text) against \nMixEnCounts, \nMixZhCounts{} and \nMixMmCounts; better than the count system on all three but by less than the registered 0.15 on Chinese Wikipedia; \nMixAbove{} above MiniMind on its own text, and \nMixJoinGain{} below it when joined (0.10 was predicted); \nMixHeld{} of \nMixPredictions{} predictions held \\
 E65 & Does one pass over all of the baseline's text keep paying, and does the join with the network grow? & In part: the slice \nScaleSlice{} bits per character (\nScaleSliceSmall{} after 2\%), the steady fall failed; the join \nScaleJoinGain{} below MiniMind (0.057 before) \\
 \ifdefined\nGPUJoined
-E66 & Does a network trained beside an online memory reach a given quality sooner? & \nGPUOutcomes. Joint endpoint \nGPUJoined{} against \nGPUPlain{} alone and \nGPUPostJoin{} with the same memory after training. The held-out text was English and the training text Chinese, so the decision is withdrawn; E66b is registered on like text. \\
+E66 & Does a network trained beside an online memory reach a given quality sooner? & \nGPUOutcomes. Training was predominantly Chinese and evaluation was in English. The efficiency conclusion was withdrawn. E66b repeats the comparison on text drawn from the training distribution. With the same memory, the joint and plain endpoints scored \nGPUJoined{} and \nGPUPostJoin{}. \\
 \fi
 E68 & Does keeping a context's unbranched tail in one cell use the same memory better at the baseline's scale? & Half the memory as good as all of it; with all, \nUseFullStretch{} bits per token better (0.15 predicted) \\
 E69 & Does superposing what the passage's signs say lower the loss? & Yes, less than predicted: \nBagTok{} bits per token, \nBagChr{} per character (0.10 and 0.03 predicted) \\
@@ -589,7 +605,7 @@ E15 & Does a learned table correction add to the count system? & No after 1,024 
 \fi
 \bottomrule
 \end{tabularx}
-\caption*{\textbf{Extended Data Table 1 $|$ Registered tests and their outcomes.} Every test was written down with its decision rule before its code. Intervals are 95\%. Protocols and frozen results are in the repository under \texttt{references/}.}
+\caption*{\textbf{Extended Data Table 1 (continued)}}
 \end{table*}
 
 \head{Data and code availability}
