@@ -282,6 +282,9 @@ The learner still holds a little that the network does not. Mixed token by token
 \label{fig:scale}
 \end{figure}
 \fi
+\ifdefined\nUseFullStretch
+\textbf{The same memory, used better.} Most contexts in so much text are met with one follower only, and the learner had spent a cell on every question of that follower's path. Keeping such a tail in one cell keeps exactly the same counts (proved) in fewer cells; a new sign does not displace a cell that has counted more than once; and the short contexts get more of the memory. Registered over the same 298.8 million tokens, the learner with half of E65's memory reads the final stretch exactly as well as E65's with all of it (\nUseHalfStretch{} bits per token), and the learner with the same memory is \nUseFullStretch{} bits per token better there, reads the slice at \nUseSlice{} against \nUseSliceBase, and costs \nUseCpuRatio{} of the processor time. \nUseHeld{} of \nUsePredictions{} predictions held: development on smaller tables had promised half as much again.
+\fi
 \ifdefined\nReachKD
 \textbf{How far back the network's lead reaches.} With the token learner after all 298.7 million tokens before the slice, we gave MiniMind only the last $k$ tokens before each of \nReachPositions{} tokens of the slice, after its start-of-text token (Fig.~\ref{fig:reach}). With one token of context it needs \nReachKA{} bits per token, with eight \nReachKD, with sixteen \nReachKE, with 128 \nReachKH; the learner, with all it has read and the whole passage, needs \nReachLearner. Locally the counting learner is as good as the network: given eight tokens the network is a bit per token worse, given sixteen it is level, and its whole lead is made by what stands sixteen to a few hundred tokens back. A window cut from the middle of a passage is not what the network was trained on, so its short-context numbers understate it somewhat; this is a development measurement, not a registered test.
 \ifdefined\nBagTok
@@ -502,6 +505,7 @@ E62 & Does one unit that learns while it reads join network and memory better th
 \ifdefined\nMixEn
 E64 & Do many counted views, mixed by units that learn while they read, replace the count system? & \nMixDecision: \nMixEn, \nMixZh{} and \nMixMm{} bits per character (English, Chinese Wikipedia, MiniMind's text) against \nMixEnCounts, \nMixZhCounts{} and \nMixMmCounts; better than the count system on all three but by less than the registered 0.15 on Chinese Wikipedia; \nMixAbove{} above MiniMind on its own text, and \nMixJoinGain{} below it when joined (0.10 was predicted); \nMixHeld{} of \nMixPredictions{} predictions held \\
 E65 & Does one pass over all of the baseline's text keep paying, and does the join with the network grow? & In part: the slice \nScaleSlice{} bits per character (\nScaleSliceSmall{} after 2\%), the steady fall failed; the join \nScaleJoinGain{} below MiniMind (0.057 before) \\
+E68 & Does keeping a context's unbranched tail in one cell use the same memory better at the baseline's scale? & Half the memory as good as all of it; with all, \nUseFullStretch{} bits per token better (0.15 predicted) \\
 E69 & Does superposing what the passage's signs say lower the loss? & Yes, less than predicted: \nBagTok{} bits per token, \nBagChr{} per character (0.10 and 0.03 predicted) \\
 \fi
 \fi

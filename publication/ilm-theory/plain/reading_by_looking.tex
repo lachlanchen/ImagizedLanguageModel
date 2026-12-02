@@ -394,6 +394,8 @@ So we added such members, and we let the committee choose them. It was not told 
 \ifdefined\nScaleSlice
 \textbf{All of MiniMind's text.} We then let the committee read all \nScaleChars{} million characters MiniMind learned from, once, in \nScaleHours{} hours on one processor. On the held-back test it needed \nScaleSlice{} bits per character, where after the first 2\% of the text it had needed \nScaleSliceSmall; MiniMind needs \nMiniOwn. More text helped for the first sixteen million characters and then stopped helping, because the committee's memory is a fixed 5 gigabytes and fills up. Guessing together with MiniMind, a committee that reads MiniMind's own pieces now improves MiniMind by \nScaleJoinGain{} bits per character, nearly three times what it managed after 2\% of the text.
 
+We also taught the committee to use its memory better: when a situation has only ever been followed by one thing, it now keeps that in one place instead of a dozen. With half its memory it now does exactly as well as before with all of it; with all of it, a little better, and a quarter faster.
+
 How much cheaper is it? For each piece of text the committee does about \nOpsLearner{} small sums, learning included. Training a network of MiniMind's size does about \nOpsNetwork{} million for the same piece: some \nOpsRatio{} times more. The committee is still well behind in quality, so this is not yet the saving we are after, which is the same quality for less; but it shows where a saving can come from.
 
 \fi

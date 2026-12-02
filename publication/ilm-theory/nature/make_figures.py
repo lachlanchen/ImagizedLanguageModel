@@ -1063,6 +1063,8 @@ def main():
     if e68 and "full" in e68["arms"]:
         A = e68["arms"]
         num("UseFullStretch", -A["full"]["stretch_minus_e65"]["mean"], "{:.3f}")
+        num("UseCpuRatio", A["full"]["cpu_seconds"] / A["e65"]["cpu_seconds"], "{:.2f}")
+        num("UseHalfSlice", A["half"]["slice_bits_per_character"])
         num("UseHalfStretch", -A["half"]["stretch_minus_e65"]["mean"], "{:.3f}")
         num("UseSlice", A["full"]["slice_bits_per_character"])
         num("UseSliceBase", A["e65"]["slice_bits_per_character"])
