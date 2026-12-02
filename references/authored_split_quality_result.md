@@ -1,0 +1,14 @@
+# How often is a revised Wikipedia sentence worth teaching?
+
+Two reviewers assessed 24 training sentences selected by a fixed hash before either alternative was read. They saw the source and two separately masked candidates. Each candidate needed two grammatical sentences and preservation of participants, events, uncertainty and material discourse relations. The two model-based reviewers froze their decisions before the authoring method and optical reachability were revealed. [Protocol](authored_split_quality_protocol.md) · [Masked panel and original pictured sentences](evidence/authored_split_quality/sample.zip) · [Individual judgments A](evidence/authored_split_quality/review_A.json) · [Individual judgments B](evidence/authored_split_quality/review_B.json)
+
+| Criterion credited by both readers | Automatic split | Wikipedia revision |
+|---|---:|---:|
+| Grammatical sentences | 13/24 | 21/24 |
+| Preserves source meaning | 16/24 | 13/24 |
+| Both properties | 9/24 | 12/24 |
+| Both properties and writable by the current model | 9/24 | 11/24 |
+
+Both answers passed on five pages and both failed on eight. Only the revision passed on seven pages, six with a writable revision. Only the automatic answer passed on four pages, all with a writable automatic answer. The comparison met its prospective threshold of four writable revision-only gains and more gains than losses. In family 232067 the automatic answer duplicated an auxiliary while the revised version attributed the inquest to the correct official in grammatical English. In family 942797 the revision removed the participants’ names and introduced a payment condition absent from the source. Version history supplies genuine alternatives with competing strengths. The small sample and the use of model reviewers limit estimates of their frequency. [Joined results](evidence/authored_split_quality/result.json)
+
+Of 2,141 matched training pages, all automatic targets and 1,117 revised targets have complete paths under the frozen source-and-word-bank writer. Among 69,084 revised word occurrences, 2,373 fall outside its emission repertoire on their respective pages. Ten of eleven strictly preferred answers can train its ordinary image likelihood. Seven preferences permit likelihood comparison of both complete answers. All ten produced finite loss and finite nonzero gradients in the actual 510,898-parameter writer on a CPU, covering 577 scored surface positions including sentence breaks and stops. The check used the initialized writer and performed zero optimizer updates. Its result establishes training compatibility. A change in fresh free writing requires a separate fit and held answers. [Reachability](evidence/authored_split_quality/preparation.json) · [Writer integration](evidence/authored_split_quality/writer_integration.json) · [Downloadable pictured training corpus](../datasets/visual_split_alternatives/README.md)
