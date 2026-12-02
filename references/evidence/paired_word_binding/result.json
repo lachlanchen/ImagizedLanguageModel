@@ -1,0 +1,2410 @@
+{
+  "registered_pages": 46,
+  "eligible": 26,
+  "ineligible": 20,
+  "inputs": {
+    "references/paired_optical_likelihood_protocol.md": "2a98d9e3ec46c5b6b58e01b7e29df503bef2af767aa675358c33d2798d38a7b6",
+    "formal/ilm_theory/IlmTheory/Binding.lean": "5208dd195a5f1df77f016ed7fbbbdfdc0b93fd09c8b72c8c8c3233954ef8e366",
+    "models/grounded_ink_writer/ordinary.safetensors": "92cff3afcc6fbd1eb75e4b1bad9c85780199cb4d734fc98f5c02163e355efd85",
+    "models/grounded_ink_writer/witnessed.safetensors": "85661483ccd195b43f669dc80d5c885597cfe68e202e79c3ac547c37effda023"
+  },
+  "raw_archive_sha256": "caf5b5b2b8ba3557a304e5efab8083a102d605a0855412332289efdc1152c135",
+  "summary": {
+    "ordinary": {
+      "mean_bits": 3.9861379017952676,
+      "mean_source_blind_bits": 14.111067895745212,
+      "both_prefer": 15,
+      "below_half_bit": 15,
+      "free_both_bind": 0,
+      "free_both_exact": 0,
+      "free_structure": 16
+    },
+    "witnessed": {
+      "mean_bits": 2.119694431220867,
+      "mean_source_blind_bits": 13.074992965948097,
+      "both_prefer": 17,
+      "below_half_bit": 17,
+      "free_both_bind": 0,
+      "free_both_exact": 0,
+      "free_structure": 13
+    }
+  },
+  "pages": [
+    {
+      "id": "dictionary/001",
+      "eligible": true,
+      "witnesses": [
+        "c09e28c1197bc24d734903af79df27374685eb96a3ad71f49a8279643b93635f",
+        "d798b4e6aa04aa22eda9cec867a62b3ade6e7991c786f7ca96199e85b5527bdf"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -233.90140390396118,
+            -257.0545973777771
+          ],
+          [
+            -249.86774921417236,
+            -251.42276573181152
+          ]
+        ],
+        "bits": 1.259917463641908,
+        "source_blind_bits": 16.70149870283549,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "fd7f9236b0a74e78f33e6f7e2381471a2f007460083588285473624f02439cb7"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "e1e3641a737c5793c98c5157ed3c72e693d6c233f4190a01ada260b8bf974f4d"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -235.42768001556396,
+            -254.0354962348938
+          ],
+          [
+            -248.9887409210205,
+            -251.9714798927307
+          ]
+        ],
+        "bits": 2.1872351220378308,
+        "source_blind_bits": 13.422702102664907,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "5af6fcd5af4ffada2bcaa4eb0eed2a2c7b89963540e60022a2bd61b12d245dae"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              11,
+              60
+            ],
+            "answer_sha256": "1a0925ec0e7ecb8c47b3ff1b94793f37a7ce9626be7cb837a885d3ca7de0ee81"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/002",
+      "eligible": true,
+      "witnesses": [
+        "58f7bc7fe0ca28c8f96bc0bdd469ef8012e76eb40fd60a56ac306d8ad95b8e45",
+        "aa6c7d1c786f9702c6e748b54dc7e2bd64751f0271c17426668d41e8451cd45f"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -250.0345058441162,
+            -262.74190521240234
+          ],
+          [
+            -261.14242601394653,
+            -251.52404022216797
+          ]
+        ],
+        "bits": 5.014900643323824e-05,
+        "source_blind_bits": 9.166455394997413,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "33d0236c63b2b594ed1520043eee781090073dbd69f914c453190250b479f09c"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              17,
+              54
+            ],
+            "answer_sha256": "6e345e92fa03face04193970a423a219340e105949eb48cbeb7f6b0e60bf97d1"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -249.4424057006836,
+            -262.3846435546875
+          ],
+          [
+            -258.9878568649292,
+            -251.22857236862183
+          ]
+        ],
+        "bits": 0.0003095053465367307,
+        "source_blind_bits": 9.335854639857036,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 30,
+            "words": [
+              18,
+              10
+            ],
+            "answer_sha256": "b98a7ccb6f3ef8e757ab3cc9733176b6b74e5e4dc79db0b82fd31c8a5b8da183"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 26,
+            "words": [
+              14,
+              10
+            ],
+            "answer_sha256": "eb3d95a9499f85508a26487ba6383d4de08ad94ce4a3791a514d392a3019edfd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/003",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/004",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/005",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/006",
+      "eligible": true,
+      "witnesses": [
+        "f28ef065de02bd7e7779d6279eb56fcd003ecbf913e16ed8a01183d7179c62a7",
+        "f7f8eff7459af959f0f7cb05bc7b254e9b281073faa415e796a31d5e897b7dd8"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -186.85964012145996,
+            -202.15932083129883
+          ],
+          [
+            -202.83384704589844,
+            -186.88763809204102
+          ]
+        ],
+        "bits": 2.4918566036433873e-07,
+        "source_blind_bits": 11.036387070679586,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": true,
+            "exact": false,
+            "stop": true,
+            "steps": 40,
+            "words": [
+              14,
+              24
+            ],
+            "answer_sha256": "09bdf26ae4427561a8040ea3fec0c845a0901719a142b76fef6a10ea706a237b"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              14,
+              57
+            ],
+            "answer_sha256": "f8260d8f16f43887f0fa972f6b4797157146a4505b1e36cf64d4ec7c875c3311"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -183.40967559814453,
+            -200.65252876281738
+          ],
+          [
+            -203.46011924743652,
+            -183.52346992492676
+          ]
+        ],
+        "bits": 2.5008450134688664e-08,
+        "source_blind_bits": 12.438089422573857,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "c2b1d24c6d6aba67bc7d349236002e42d34013c01811b2f9956b84546cb096c7"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "97170239505615822ee7584d142f85a53e118046928c39cfbf08b3c9d925970a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/007",
+      "eligible": true,
+      "witnesses": [
+        "b04dc63256d7f22c6f914b1ea191315f0fef638c827418672c615e990d188cbe",
+        "c3a09235ff5136164f8a58fb5d6356d66fe394ed719cd7f149cc190e674488b2"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -206.66971492767334,
+            -240.55513715744019
+          ],
+          [
+            -218.6317367553711,
+            -236.9824914932251
+          ]
+        ],
+        "bits": 13.237271436171753,
+        "source_blind_bits": 24.443165304656635,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 46,
+            "words": [
+              45
+            ],
+            "answer_sha256": "fd3481ded463d6619b1fb9067cfa697f1a8609381eb6a7617f0797cdb7f5cc7e"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 47,
+            "words": [
+              46
+            ],
+            "answer_sha256": "a86aea508f4ac99979a12c3294317a3e8896c448400a64a7186eed0b3d0be6fb"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -214.47260093688965,
+            -247.836772441864
+          ],
+          [
+            -230.06642770767212,
+            -236.990487575531
+          ]
+        ],
+        "bits": 4.995362749823854,
+        "source_blind_bits": 24.06716238679769,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 71,
+            "words": [
+              70
+            ],
+            "answer_sha256": "2d218d3394a60ce4398c8ff033359f64ca673aa94df487d14da009ba366e46bb"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 71,
+            "words": [
+              70
+            ],
+            "answer_sha256": "2d218d3394a60ce4398c8ff033359f64ca673aa94df487d14da009ba366e46bb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/008",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/009",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/010",
+      "eligible": true,
+      "witnesses": [
+        "c6f48ef535b2fb98084ea782936e329a6c49891a29b52ac0bd34ce28342e5019",
+        "1f874d23480c399377c1fae9fc5eaa0092c7df2154eaa1ce565bf8c86f64c62e"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -209.72585821151733,
+            -225.22790479660034
+          ],
+          [
+            -223.21862268447876,
+            -212.90229892730713
+          ]
+        ],
+        "bits": 2.4001501233413437e-05,
+        "source_blind_bits": 11.182363133093578,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 17,
+            "words": [
+              16
+            ],
+            "answer_sha256": "9308ab2a0b7fb78d9f55544753b7c00f86fbde09bea1cccc7b34eecb2e031b6e"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 17,
+            "words": [
+              16
+            ],
+            "answer_sha256": "c814a6ad0dcb069a365716334f0df45055857a30dccab4b18514347edada9674"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -212.11801958084106,
+            -224.1608247756958
+          ],
+          [
+            -224.26597023010254,
+            -216.26961278915405
+          ]
+        ],
+        "bits": 0.00024707369674930815,
+        "source_blind_bits": 8.687056159275468,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 26,
+            "words": [
+              11,
+              13
+            ],
+            "answer_sha256": "4c7cfa227f16efd3a7b901570d1534bd1e1fae4cc4ca7dead94ad08bb36ef852"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              20,
+              51
+            ],
+            "answer_sha256": "0564f18f4d34acf933ac538dcec9dfb3df616c15cfe72a3183b53c6ddf02e81f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/011",
+      "eligible": true,
+      "witnesses": [
+        "39d2a2d897654852e7e2069e00a0fc8efc4c862fb3204475d2cb0417e8f363ee",
+        "84d6f25f99ff54543fbd1e981326c7460ac2bc4e24bed8a508649e02a35216c6"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -371.9373445510864,
+            -391.7986869812012
+          ],
+          [
+            -388.0508441925049,
+            -378.0925555229187
+          ]
+        ],
+        "bits": 3.414492560650319e-05,
+        "source_blind_bits": 14.326930118077932,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 45,
+            "words": [
+              8,
+              35
+            ],
+            "answer_sha256": "9b18980033fcec8ef410ce2fca9f6ddf5d1d40e7bf5b26449c3cd89881b55ec9"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 39,
+            "words": [
+              8,
+              29
+            ],
+            "answer_sha256": "6f82f0966952d939a8e697757a1d65fb0fcc520657152559dcd8b29a7791f4bb"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -378.8818259239197,
+            -396.10607528686523
+          ],
+          [
+            -391.58856534957886,
+            -386.6490364074707
+          ]
+        ],
+        "bits": 0.005145015383109278,
+        "source_blind_bits": 12.424669617206755,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 47,
+            "words": [
+              46
+            ],
+            "answer_sha256": "9688f5d8d7a9d6afe2107eafcce006d195a150bda1397d6f733f3907c4453051"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 47,
+            "words": [
+              46
+            ],
+            "answer_sha256": "9688f5d8d7a9d6afe2107eafcce006d195a150bda1397d6f733f3907c4453051"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/012",
+      "eligible": true,
+      "witnesses": [
+        "58f7bc7fe0ca28c8f96bc0bdd469ef8012e76eb40fd60a56ac306d8ad95b8e45",
+        "7ab11d39c5d147324274af69398e55bee66361ebeafb0c3cba404c32e04741e3"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -124.86425971984863,
+            -160.23579025268555
+          ],
+          [
+            -145.53677558898926,
+            -132.8725872039795
+          ]
+        ],
+        "bits": 2.2811651244367187e-06,
+        "source_blind_bits": 25.515165844188186,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              6,
+              65
+            ],
+            "answer_sha256": "917a3346572c8cae03795502d35ce8a857a5e010ad2583a71f574835ef394b9b"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "9f8f78e0df7e60e4f4ad937ed22597d001b81d02de7351022a215ab7c1719eae"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -125.79544258117676,
+            -157.34876823425293
+          ],
+          [
+            -143.45834350585938,
+            -133.33727073669434
+          ]
+        ],
+        "bits": 2.9014143505259356e-05,
+        "source_blind_bits": 22.760913221623785,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "a1f89af7d19ed1b4d4f38609d64a8fab28ee72201e1005119e698ce82adbe17a"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              10,
+              61
+            ],
+            "answer_sha256": "d5c27cf61f22269ee5b9cf1921e8d658a8ddcb98b8e8ba904ee56597601ff21b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/013",
+      "eligible": true,
+      "witnesses": [
+        "42611e38c858b31f187e4ba0d9ef3a8bc850188802fe2f31b400a0ddf86c5016",
+        "9cb389b15ebf96a3845ce80e2a1c4caa3cf02b48218eb0a02f4d11f6c995afca"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -129.09165620803833,
+            -149.2362666130066
+          ],
+          [
+            -134.55491542816162,
+            -147.15749835968018
+          ]
+        ],
+        "bits": 9.090844376249626,
+        "source_blind_bits": 14.531264768517211,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 26,
+            "words": [
+              8,
+              16
+            ],
+            "answer_sha256": "27fb30e5b924b79c3fe83ae1ec73c0e59ce15c0bb223ba3159df86c69d5b44ce"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 21,
+            "words": [
+              8,
+              11
+            ],
+            "answer_sha256": "c2286e10db561a6cc4d22303905f13a6d4873eb77a149313b52d8a6662af48cc"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -131.26925897598267,
+            -149.00346326828003
+          ],
+          [
+            -132.27351331710815,
+            -149.31284999847412
+          ]
+        ],
+        "bits": 12.291283308164495,
+        "source_blind_bits": 12.792524321966654,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 32,
+            "words": [
+              8,
+              12,
+              9
+            ],
+            "answer_sha256": "0277b95c348df6dfe9f58d243eaefdbf3b140d3e454c1e1a41b63cffdc65af91"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 32,
+            "words": [
+              31
+            ],
+            "answer_sha256": "b9628ff07d4e280a24084419794915639025522eb3ea2182c9755d8ba1493478"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/014",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/015",
+      "eligible": true,
+      "witnesses": [
+        "7dedbbc0340f7b3acb25594486ddaadabb3b0897f0187393d00fecc8e0063cfc",
+        "c4f14c7d0a1f8b24e97ef4e83d5acc36618f5cc9ec01bbb9a98dc69db7bb45b1"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -230.5067720413208,
+            -244.1213264465332
+          ],
+          [
+            -240.055326461792,
+            -236.89792203903198
+          ]
+        ],
+        "bits": 0.030049485500551868,
+        "source_blind_bits": 9.82082682595274,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 38,
+            "words": [
+              37
+            ],
+            "answer_sha256": "d0b478ddfaaf0f70fdfcb7beb7bc36935de1f0942379ef114bd2f2f2b4cd2cb4"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 37,
+            "words": [
+              36
+            ],
+            "answer_sha256": "6ad44b8654cf1c142d51c2e8a916124af8e39be9f557b930726add303993bcb5"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -234.13358545303345,
+            -252.40041589736938
+          ],
+          [
+            -248.08953142166138,
+            -239.29055643081665
+          ]
+        ],
+        "bits": 0.00010884263983525418,
+        "source_blind_bits": 13.176732864227883,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "c55e361d1a165bb2a130f3d738902c887c011a76c7fe54748531a6ad35152a60"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "83b6978b99b7509f4097d0d4622cc63cb0db3998993c20cc7a8281e5bf4b2b6b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/016",
+      "eligible": true,
+      "witnesses": [
+        "b04dc63256d7f22c6f914b1ea191315f0fef638c827418672c615e990d188cbe",
+        "a3f02fc1ef78a2d64dfbb8ce829ba6f8976833b5f43fa674e608976296498eff"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -294.91381883621216,
+            -313.0748863220215
+          ],
+          [
+            -295.9474458694458,
+            -313.61816024780273
+          ]
+        ],
+        "bits": 12.746726025932594,
+        "source_blind_bits": 13.100441018216966,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 24,
+            "words": [
+              23
+            ],
+            "answer_sha256": "d5f522ff5ccd7849700d4a490e0351ba7fea1ee6dbeca27e21048a044ed0c9e1"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 21,
+            "words": [
+              20
+            ],
+            "answer_sha256": "02b24caf877cdbcf0ae992181aff995b2f961741d3ed167277c1ff2e3bfd04d5"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -300.93512535095215,
+            -315.053768157959
+          ],
+          [
+            -302.1268587112427,
+            -314.8692321777344
+          ]
+        ],
+        "bits": 9.191682146953674,
+        "source_blind_bits": 10.184449046307648,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 23,
+            "words": [
+              22
+            ],
+            "answer_sha256": "1aca6ffc2e2769b3a8f7ec5b7ae99252db5e75eef0c3728929dddbf92f3b49e5"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 40,
+            "words": [
+              39
+            ],
+            "answer_sha256": "129563491936fb47b3344590a5504d3f0e6f4f3a91c79976456237980fc92edf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/017",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/018",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/019",
+      "eligible": true,
+      "witnesses": [
+        "1da623fe17dd2fd21c10a75519cf64bd39213efbcfbb7f145ae4bd15ce0b4013",
+        "321c0c1d62d2b388b1e1b1d77f3043a9447585f89f9bc0a6d3b8a0aa4bcf4e69"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -194.54673767089844,
+            -211.6519317626953
+          ],
+          [
+            -204.06179809570312,
+            -207.71548461914062
+          ]
+        ],
+        "bits": 2.6540196239481073,
+        "source_blind_bits": 12.338789398602227,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 23,
+            "words": [
+              22
+            ],
+            "answer_sha256": "f611ebff3680620554e38dea31a4dc45521ed0410599cb68fd283c4f45dfc7e2"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 23,
+            "words": [
+              22
+            ],
+            "answer_sha256": "74a6821dac227672c20ded46c8cfb6eb98a86376cf3d7eabfc97ef5ea4898477"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -200.9763641357422,
+            -217.4202880859375
+          ],
+          [
+            -214.2025146484375,
+            -208.3594970703125
+          ]
+        ],
+        "bits": 0.0020889887143032125,
+        "source_blind_bits": 11.861783872003372,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "3aa71c0764920bba7a235129e590c838ecd79b53a09347effd817a18f1ef058f"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 27,
+            "words": [
+              26
+            ],
+            "answer_sha256": "60c27175ef05c01408f703f681dd79c5dec706f82e6974b70e4e720bb68e28ce"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/020",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/021",
+      "eligible": true,
+      "witnesses": [
+        "2f71b6c27bd6a2a50e5b9d2a69463bc07f9a7760edaf67350cc32ad5a7697f24",
+        "73946e7e589ed6ce3be3cd5e70a18dfe3f2f226ecb6bf9dd87916d793b5e949d"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -327.2090377807617,
+            -342.2390613555908
+          ],
+          [
+            -340.22697257995605,
+            -329.9712438583374
+          ]
+        ],
+        "bits": 2.557304148504988e-05,
+        "source_blind_bits": 10.84187066619559,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 26,
+            "words": [
+              25
+            ],
+            "answer_sha256": "994736f9989881c2c0bdc80c39d0cb24fd70db9f06d5dc5ef96dbb60288f1313"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 25,
+            "words": [
+              13,
+              10
+            ],
+            "answer_sha256": "2e9f72269f9a4aeb15b97eeed5e625794b4517ec51b96c16e6548de44b0a4444"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -330.2469177246094,
+            -345.4252223968506
+          ],
+          [
+            -347.1781196594238,
+            -335.3372211456299
+          ]
+        ],
+        "bits": 5.381067119210781e-06,
+        "source_blind_bits": 10.948832809122104,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 32,
+            "words": [
+              14,
+              16
+            ],
+            "answer_sha256": "2cbb4a8ef72ffe7b0b96abed626b4ac41e39e59c6370dc6c6ba34d8e10a49881"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 37,
+            "words": [
+              17,
+              18
+            ],
+            "answer_sha256": "a220b63f2a306b9af524ce59879b41b9c0f0e4c9dc1dd97dd08b954bbf336931"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/022",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/023",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/024",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/025",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/026",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/027",
+      "eligible": true,
+      "witnesses": [
+        "488bef4aa09ed7d69bdb4a1b6bf82c94c413bd97e7b9eeb5f49308b600f0315f",
+        "ee1adc64fa888d9d0a69ceee1d67781c7ee5662bd3dd778c44044b5f5d019a66"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -97.11955261230469,
+            -118.8249626159668
+          ],
+          [
+            -113.5988883972168,
+            -100.35140228271484
+          ]
+        ],
+        "bits": 1.2732866754459866e-06,
+        "source_blind_bits": 15.657143686912809,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 27,
+            "words": [
+              12,
+              13
+            ],
+            "answer_sha256": "a25653a7cdb1f9660d74fed5fc688fcc806a6e512072a05fc383d2d8e013dfea"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 24,
+            "words": [
+              23
+            ],
+            "answer_sha256": "2ed4ee5157703abfc546b530d3fb79e89275e86df76d2f9c95737fdb8a55e104"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -100.35435962677002,
+            -124.65400123596191
+          ],
+          [
+            -118.7359619140625,
+            -102.21348762512207
+          ]
+        ],
+        "bits": 4.816229072614763e-08,
+        "source_blind_bits": 17.528486222520492,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": true,
+            "exact": false,
+            "stop": true,
+            "steps": 21,
+            "words": [
+              7,
+              12
+            ],
+            "answer_sha256": "edcbce96cb754d0220fdf0708e7c344dcad07017311b154644dbcbd53ee89950"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              7,
+              64
+            ],
+            "answer_sha256": "1a4139bc063e4e16042c16f172d0743d91f7f0f923ca593dfaadd809932179da"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/028",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/029",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/030",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/031",
+      "eligible": true,
+      "witnesses": [
+        "52cc977285abc8d15cc95add4fab9b0458dee1ad14e2e862d403aa7c6f24d74c",
+        "f26dfc292d2a8da6c6f41b240d7808495b0bf88969f8ea451f84d8f91ecc2ffd"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -441.5265083312988,
+            -445.4575538635254
+          ],
+          [
+            -442.2873020172119,
+            -455.7744026184082
+          ]
+        ],
+        "bits": 9.74290559226735,
+        "source_blind_bits": 2.863685975091089,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "3922df2c8897db4b6418afe6dfedf4d34813ee8d1a2ab09cb317a0f36131e2ad"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "4d8e9d6478251430ec63e1ad56aa4cfb9f025bf2c79dbab8316683bda2b0449f"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -439.81189727783203,
+            -444.3743705749512
+          ],
+          [
+            -442.9339408874512,
+            -440.6731128692627
+          ]
+        ],
+        "bits": 0.07903176409573294,
+        "source_blind_bits": 3.3061070528996632,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 38,
+            "words": [
+              37
+            ],
+            "answer_sha256": "fab143adaed664db17460602d9a8ae4ebce0354018bb9e333e585343904df9ea"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 49,
+            "words": [
+              48
+            ],
+            "answer_sha256": "820a868218f2afb8201f0e68008a3b41c1773e1a6fb93b40c31c9e3130f52aa4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/032",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/033",
+      "eligible": true,
+      "witnesses": [
+        "b3914b57c53fe164460f3216fa89081ab753cb63aba9f489a6d44eb58d1d3cbc",
+        "b742cde7c758b69e0b77b74a1722006f842741c0e157a1fe3d21409befe610c0"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -247.35586166381836,
+            -265.15119552612305
+          ],
+          [
+            -261.6766834259033,
+            -252.1652126312256
+          ]
+        ],
+        "bits": 5.338987079549969e-05,
+        "source_blind_bits": 12.83661998401765,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 53,
+            "words": [
+              52
+            ],
+            "answer_sha256": "d3f387a77787911a7d434ba45f68b3a055f85994646921de081601d28b6fab96"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 53,
+            "words": [
+              52
+            ],
+            "answer_sha256": "f40876cef4b1f8d68cd17bb6a2c90b5566a0cf2919d2fd0c64b991680bc74757"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -250.20360946655273,
+            -270.31365394592285
+          ],
+          [
+            -266.53590202331543,
+            -255.94768524169922
+          ]
+        ],
+        "bits": 1.8187238098842143e-05,
+        "source_blind_bits": 14.506330723885622,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 20,
+            "words": [
+              15,
+              3
+            ],
+            "answer_sha256": "2dc10a2eb25bcce238dc8780e50fcdf2356b9a09411cc46e97e8a1430601498c"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 36,
+            "words": [
+              13,
+              3,
+              17
+            ],
+            "answer_sha256": "7e7bb4ed604cdbbf9d9d3dade15b77606d95837195ced8e57c11e78eaed4ea2f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/035",
+      "eligible": true,
+      "witnesses": [
+        "55b45dbbbc7100bb8753f23681924fce0d4728c96a7e36594b376b55b93610f0",
+        "c2d75aea6dec8dc6aae479287bbc474a673cc8bfb9766882e228f52759087e40"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -382.6669731140137,
+            -392.46728897094727
+          ],
+          [
+            -387.2439422607422,
+            -397.97035217285156
+          ]
+        ],
+        "bits": 7.737525018190101,
+        "source_blind_bits": 7.069513515238235,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 33,
+            "words": [
+              32
+            ],
+            "answer_sha256": "165ed7c344b29002f7595fed31ccb607a1bd4fd06f975a1ff090b18d88dad84a"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "c55d48b1ca40fd7e4a1d421a03589a8ff48fa940285748617b385a0d938f4efc"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -398.81839752197266,
+            -401.3829689025879
+          ],
+          [
+            -402.8625793457031,
+            -403.6292190551758
+          ]
+        ],
+        "bits": 0.8817300690775334,
+        "source_blind_bits": 1.9569013675424274,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "1cbbbbe0a7b01aee29e0a7b956b432b6082352ae1b41e98758ff48cf3d3d7d0f"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "1cbbbbe0a7b01aee29e0a7b956b432b6082352ae1b41e98758ff48cf3d3d7d0f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/036",
+      "eligible": true,
+      "witnesses": [
+        "259d3658f35b5cd1aff7dfbc601bd73dda31721659228dc77c220f11cf0a8a46",
+        "674cc0a03d5bb99cbb51d83269c73708368fe8e0120e1a6aa8af11bff367173b"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -187.78723239898682,
+            -200.7486047744751
+          ],
+          [
+            -199.28021907806396,
+            -189.1762318611145
+          ]
+        ],
+        "bits": 3.1208809934926734e-05,
+        "source_blind_bits": 9.349657214005953,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              21,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              2
+            ],
+            "answer_sha256": "a72637a96a6d0077672ddaaa15c4507a09030b30f27df46fb65d0bb35c9cd9e6"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              22,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              1
+            ],
+            "answer_sha256": "7840e470b83a6e3087ddf0605eb841859c1c16217f75a8d3c5ab38f27f88d2cc"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -192.11709451675415,
+            -205.18425750732422
+          ],
+          [
+            -203.0895938873291,
+            -193.09558296203613
+          ]
+        ],
+        "bits": 3.4469669671418326e-05,
+        "source_blind_bits": 9.425968671631152,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 26,
+            "words": [
+              10,
+              14
+            ],
+            "answer_sha256": "bc80d1cf3602b16d9910523906b23aa6e5ace87cd1953348097ba592ba15e046"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              10,
+              61
+            ],
+            "answer_sha256": "4656cb20af061eb25ea3c10fa86cf13639c36e9881ea42b7f4a6bed8aa53f9da"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/037",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/038",
+      "eligible": false
+    },
+    {
+      "id": "dictionary/039",
+      "eligible": true,
+      "witnesses": [
+        "685ee374b9aad0c33007049cf4a0448e8c2ba1a4f8674bdaab408f1207552cdf",
+        "a3f02fc1ef78a2d64dfbb8ce829ba6f8976833b5f43fa674e608976296498eff"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -296.51161098480225,
+            -306.8738946914673
+          ],
+          [
+            -306.77230644226074,
+            -297.4524402618408
+          ]
+        ],
+        "bits": 8.744433705268718e-05,
+        "source_blind_bits": 7.474853249567052,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              9,
+              62
+            ],
+            "answer_sha256": "5e8aea322cd4ab695f6ef19b2d8c192b088b2fed40818a2f62d2420bcb5e131f"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "9633d7292f6da7cfb403f30fd8b285fb9e8e118e36e87038faf21d06be828ccd"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -303.3277978897095,
+            -314.15599727630615
+          ],
+          [
+            -314.71863174438477,
+            -304.66802883148193
+          ]
+        ],
+        "bits": 4.543831276933607e-05,
+        "source_blind_bits": 7.810923390055648,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 37,
+            "words": [
+              36
+            ],
+            "answer_sha256": "6558a12e86e23f0fea40784c962a39643da7a02517b5ad938a37386215541dbb"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              22,
+              49
+            ],
+            "answer_sha256": "6b502f66bbe6bf54507bdcfb70850c7073cb1fca17d1c48e095fe9f0a8717ec9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/040",
+      "eligible": true,
+      "witnesses": [
+        "b04dc63256d7f22c6f914b1ea191315f0fef638c827418672c615e990d188cbe",
+        "91a32a67406f921074fb99b65a2ad48a3abf528c9466149c02482347e7f9e239"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -499.9174966812134,
+            -516.9308843612671
+          ],
+          [
+            -503.8600540161133,
+            -512.3991012573242
+          ]
+        ],
+        "bits": 6.159761720896927,
+        "source_blind_bits": 12.27256507629984,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 56,
+            "words": [
+              42,
+              12
+            ],
+            "answer_sha256": "68d997194f15cdba0155713cfd81cb6e384c7a721cc7167d333dfa21ec359001"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 48,
+            "words": [
+              34,
+              12
+            ],
+            "answer_sha256": "0d1b1ad8022dbd2aa6c574b961d5732814634d1cddcbeefaef8d1ac35f8be394"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -499.38847637176514,
+            -509.7989568710327
+          ],
+          [
+            -505.12155532836914,
+            -505.8587064743042
+          ]
+        ],
+        "bits": 0.8138188385658662,
+        "source_blind_bits": 7.509617741179144,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "3cdc4c1f0ecc455e1bfb333e5b7d138809ffb2b3bd6c0164d6fa0c36c01818dc"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 50,
+            "words": [
+              44,
+              4
+            ],
+            "answer_sha256": "401d6b898b1f4db56dec42cf95e0b75c4471240be56d20e4636d70921c46e2a4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/041",
+      "eligible": true,
+      "witnesses": [
+        "b04dc63256d7f22c6f914b1ea191315f0fef638c827418672c615e990d188cbe",
+        "a3f02fc1ef78a2d64dfbb8ce829ba6f8976833b5f43fa674e608976296498eff"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -136.13525199890137,
+            -164.88039588928223
+          ],
+          [
+            -142.0914764404297,
+            -163.14155769348145
+          ]
+        ],
+        "bits": 15.184423917564237,
+        "source_blind_bits": 20.735238270146546,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 23,
+            "words": [
+              8,
+              13
+            ],
+            "answer_sha256": "329e9f1bf5c8fca60cab50b5739972b989f4158db8093240c58ce2d52092eab9"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 15,
+            "words": [
+              14
+            ],
+            "answer_sha256": "838522f875b6d840a6dc45e2854ffec6da4013b78fb486dc84f82340695e1c22"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -137.62603378295898,
+            -159.8428440093994
+          ],
+          [
+            -145.10588455200195,
+            -154.42255973815918
+          ]
+        ],
+        "bits": 6.720625399622486,
+        "source_blind_bits": 16.0260409693524,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 27,
+            "words": [
+              26
+            ],
+            "answer_sha256": "0a74415648008d8aeff4ad78db4ced832cf0a88c561a729a253e5bcef19736b2"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": true,
+            "exact": false,
+            "stop": true,
+            "steps": 29,
+            "words": [
+              13,
+              14
+            ],
+            "answer_sha256": "ce5ea6d1d8f6fb9d3b0bb878abed5e5df4e727bf659133e3c89e7500e534ebf4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/042",
+      "eligible": true,
+      "witnesses": [
+        "684d29b596595774deca6ebdb33b03b3b3271f521f90bec082720ebc7706d003",
+        "357e54b21bb42ae533d6e0492fa11c5ff9d38f0afae7176b3ba9c8e19c4d106f"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -96.05752944946289,
+            -115.44866561889648
+          ],
+          [
+            -103.77460479736328,
+            -102.96682357788086
+          ]
+        ],
+        "bits": 0.26595705278345594,
+        "source_blind_bits": 13.98774799988875,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 36,
+            "words": [
+              11,
+              23
+            ],
+            "answer_sha256": "f87b91f2bb524daa8d9c111cf4d3e93073e3b2368981c9b2b8d7b8ea34f85b4e"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              9,
+              62
+            ],
+            "answer_sha256": "405c7b5570eaa6b2829be62aeea6f66c272da10eb45a1ab4fd4af3519ec8b141"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -97.21734046936035,
+            -120.51386833190918
+          ],
+          [
+            -115.92357635498047,
+            -97.36846923828125
+          ]
+        ],
+        "bits": 6.361173303155164e-09,
+        "source_blind_bits": 16.80489260872544,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 30,
+            "words": [
+              29
+            ],
+            "answer_sha256": "5098c256519fa59b64542cf6283b7d549bc291d16bb3025a8126ac8778348bae"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 28,
+            "words": [
+              27
+            ],
+            "answer_sha256": "8896c8ed3b3249eb96fe6f148e38b3808471cc30c022b50eab15b2485db98311"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/043",
+      "eligible": true,
+      "witnesses": [
+        "ddaf0f5d8da4f39f43a560dbdcccd3a8e4a0a45162e553b35fa54a1113ce54f1",
+        "c4f14c7d0a1f8b24e97ef4e83d5acc36618f5cc9ec01bbb9a98dc69db7bb45b1"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -154.9934844970703,
+            -180.52560806274414
+          ],
+          [
+            -158.67577838897705,
+            -178.01069831848145
+          ]
+        ],
+        "bits": 13.947196552037788,
+        "source_blind_bits": 18.417534025792705,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 30,
+            "words": [
+              6,
+              22
+            ],
+            "answer_sha256": "3964c4bb9b62815bd6566f3963d00a959362c4aa00e3357d21d0534458a259a3"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 26,
+            "words": [
+              9,
+              15
+            ],
+            "answer_sha256": "b869e6b171b97444e9165b1bb36f8de7f38fd181f54efa5e7a254c585d4d194a"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -153.22053050994873,
+            -176.7472743988037
+          ],
+          [
+            -161.0886688232422,
+            -173.22807502746582
+          ]
+        ],
+        "bits": 8.756734420500482,
+        "source_blind_bits": 16.97095836844533,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 37,
+            "words": [
+              36
+            ],
+            "answer_sha256": "52edba7caaf0bc7cedd6391b6409e34cb3ff8b36af5984538a8762ab2fb0f49f"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              7,
+              64
+            ],
+            "answer_sha256": "e1d9edf27d34fe290911097833c6a4a1cfdcd5da423b0b3e648eaa07d9e139e5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/044",
+      "eligible": true,
+      "witnesses": [
+        "488bef4aa09ed7d69bdb4a1b6bf82c94c413bd97e7b9eeb5f49308b600f0315f",
+        "88e3838046c6764976de13a961d9726efd82cefc54824f68e68dd660a635cb69"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -302.7885675430298,
+            -340.73663234710693
+          ],
+          [
+            -324.6868085861206,
+            -312.2123050689697
+          ]
+        ],
+        "bits": 2.7576279434004055e-06,
+        "source_blind_bits": 27.37374245208756,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "ae44829e29229781b18e83984f1fe1ff57cb83416e7f2eafeb9aa5d03135ffe9"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 43,
+            "words": [
+              42
+            ],
+            "answer_sha256": "e16dbc2f65c577d9fc1018a86ec2909aad3fd196a659a6b3fa4a3c07d6caa0b5"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -306.47995233535767,
+            -344.8349618911743
+          ],
+          [
+            -327.8634023666382,
+            -313.44470500946045
+          ]
+        ],
+        "bits": 3.9462421052182936e-07,
+        "source_blind_bits": 27.667291039712744,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 48,
+            "words": [
+              47
+            ],
+            "answer_sha256": "cde39ac86892aea9d38b6c324f3b1d215274f3ab7bb45da145e38b45f3f900f0"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "861195001a16a62c30ef45872306266bf1215b35ec42bae17de7c657fa198819"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/045",
+      "eligible": true,
+      "witnesses": [
+        "10ad160a86959f1ff68f3b1d6ebaa25b22984099e666f0af4a8f361e6dc4f6d6",
+        "1f1030a7735374bb737422d800461c43e1518231836b91676a0a656a4951fca1"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -341.88495111465454,
+            -350.9698553085327
+          ],
+          [
+            -353.64159870147705,
+            -343.81623363494873
+          ]
+        ],
+        "bits": 0.00012076738830718462,
+        "source_blind_bits": 6.553536654546819,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "43378edf2609a34dc321d480689229a7ff673b4aaa05b0edeeb0905161c8e03b"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              72
+            ],
+            "answer_sha256": "43378edf2609a34dc321d480689229a7ff673b4aaa05b0edeeb0905161c8e03b"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -349.33086919784546,
+            -356.54474925994873
+          ],
+          [
+            -358.5305190086365,
+            -351.5382328033447
+          ]
+        ],
+        "bits": 0.0011935019838174455,
+        "source_blind_bits": 5.204776353474925,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 25,
+            "words": [
+              24
+            ],
+            "answer_sha256": "82546c8de81f75274f341f537ad2756210aead98d9f9d8aa2e28fffa705dbbf3"
+          },
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 25,
+            "words": [
+              24
+            ],
+            "answer_sha256": "82546c8de81f75274f341f537ad2756210aead98d9f9d8aa2e28fffa705dbbf3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/046",
+      "eligible": true,
+      "witnesses": [
+        "18b3fd77f9f0ab80d6e0e5389e7d96626b0554f08404a79429503675dcce4457",
+        "bd9da46c6b5988067d3b3fca97317d867ecf933456e44027e78544568ffed5e9"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -113.03421473503113,
+            -134.6999659538269
+          ],
+          [
+            -115.89538908004761,
+            -131.9522180557251
+          ]
+        ],
+        "bits": 11.58255384477954,
+        "source_blind_bits": 15.628535920807499,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 22,
+            "words": [
+              21
+            ],
+            "answer_sha256": "1cea586f09637d76d2290c6533786998cc853cfe4ffb22b6db86caf6b3dd6324"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 20,
+            "words": [
+              8,
+              10
+            ],
+            "answer_sha256": "d9e1f410057169ead79b6cc078244da3b0233df55791a94b10ac374322cb1bdf"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -112.30917048454285,
+            -131.82575845718384
+          ],
+          [
+            -116.60177898406982,
+            -129.3353409767151
+          ]
+        ],
+        "bits": 9.185325500508968,
+        "source_blind_bits": 14.078242346423181,
+        "both_strict": false,
+        "outputs": [
+          {
+            "two_groups_and_stop": false,
+            "bound": false,
+            "exact": false,
+            "stop": false,
+            "steps": 72,
+            "words": [
+              6,
+              65
+            ],
+            "answer_sha256": "eb29828915e7a8fc40ab42cb391816db0a30b6bfe1aa7c003415a6829f4f315e"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 34,
+            "words": [
+              6,
+              26
+            ],
+            "answer_sha256": "854e96ac3e18d6e17080f68d0637be6cd4460327c7802471b3fd89963cc90a5f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dictionary/047",
+      "eligible": true,
+      "witnesses": [
+        "52cc977285abc8d15cc95add4fab9b0458dee1ad14e2e862d403aa7c6f24d74c",
+        "750740c14b6b8e3b17cb470868faf5eeedfeb891649b1d14aa5ca6e5f01202b9"
+      ],
+      "ordinary": {
+        "log_probabilities": [
+          [
+            -207.25592851638794,
+            -240.05874872207642
+          ],
+          [
+            -232.72001266479492,
+            -216.89361572265625
+          ]
+        ],
+        "bits": 9.6566762670815e-08,
+        "source_blind_bits": 23.662233018959537,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": true,
+            "exact": false,
+            "stop": true,
+            "steps": 33,
+            "words": [
+              20,
+              11
+            ],
+            "answer_sha256": "4d42b1b021dcffefde508d89391cbf98a9457c0b6dca392b7e52e48a83540031"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 31,
+            "words": [
+              18,
+              11
+            ],
+            "answer_sha256": "c799826ad87d02780a1715e7f2e7225e0a3695c39cb93d26599ab74049d700c6"
+          }
+        ]
+      },
+      "witnessed": {
+        "log_probabilities": [
+          [
+            -212.17271327972412,
+            -238.5851001739502
+          ],
+          [
+            -240.10839939117432,
+            -216.4294695854187
+          ]
+        ],
+        "bits": 3.998188245130985e-11,
+        "source_blind_bits": 19.052509795175183,
+        "both_strict": true,
+        "outputs": [
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 37,
+            "words": [
+              21,
+              14
+            ],
+            "answer_sha256": "c448143957e0b301a8fa5a651ce3cf29bd5dc017b1c142bebfb814cfa83cbf88"
+          },
+          {
+            "two_groups_and_stop": true,
+            "bound": false,
+            "exact": false,
+            "stop": true,
+            "steps": 45,
+            "words": [
+              29,
+              14
+            ],
+            "answer_sha256": "4c2f8041914faedc304c199d1477d83d91d68c4aafc139796dcd1ca19219cdef"
+          }
+        ]
+      }
+    }
+  ]
+}
