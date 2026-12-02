@@ -1,0 +1,28 @@
+# Choosing a word after learning how to spell it
+
+The passage reader retained the reason for a name on all 16 new dictionary entries and on both versions of all eight source edits. Both free writers lost the origin on every natural entry. None of the three gave a complete two-sentence explanation. The comparison missed every qualification threshold. The 46/46 result for supplied wordings in the previous study established that the output pixels were expressible. Here the networks had to decide what to say. [Protocol](grounded_ink_writer_protocol.md) · [72 complete original replies, all 24 source pages and the question](../publication/ilm-nature/evidence/grounded_ink_pages.zip)
+
+| Free answer measure | Passage reader | Ordinary writer | Witness-trained writer |
+|---|---:|---:|---:|
+| Correct origin on natural entries | 16/16 | 0/16 | 0/16 |
+| Complete two-sentence answer on natural entries | 0/16 | 0/16 | 0/16 |
+| Answers with unsupported or extraneous claims | 0/16 | 11/16 | 13/16 |
+| Natural answers ending before the limit | 16/16 | 10/16 | 9/16 |
+| Both original and changed fact preserved | 8/8 | 0/8 | 0/8 |
+| Paired pages producing different pixels | 8/8 | 7/8 | 8/8 |
+
+The reader ends at the selected passage boundary. The writers learn a stop action and time out at 72 decisions. The first held page derives *-caine* from a German word for cocaine, whose former use as a local anaesthetic explains the naming. The hypothetical edit inserts “possibly” before the causal clause. The reader quotes that qualification. The witness-trained writer changes its opening and repeats “in German” until the decision limit in both versions. [Original question and answers](../models/grounded_ink_writer/examples/caine/) · [Native figure and chart](../publication/ilm-nature/figures/Learning_to_spell_from_a_dictionary_page.pptx)
+
+## What the networks learned
+
+The two 542,008-parameter networks inherited the ordinary English optical writer. Both used the same 3,428-word atlas, 172 glyph images, initial parameters and 24 passes over 46 cross-reviewed dictionary pairs and 12 individually accepted WikiSplit revisions. The whole word could be copied from any matching input address, retrieved from the bank, or spelled through a conditional glyph GRU. Break and stop were learned decisions. Word-level negative log likelihood summed the mass of all compatible paths. Only the witnessed fit added an attention objective on the annotated source span. Its weight was 0.25. Both fits completed 360 optimizer updates. Preparation and both adaptations together took 49.65 seconds on one CPU thread with peak process RSS of 811 MiB. This excludes producing the datasets, inherited learned weights, evaluation and review. [Cohort, costs and per-batch objectives](evidence/grounded_ink_writer/fit.json) · [Inference, checkpoints and dependencies](../models/grounded_ink_writer/)
+
+Mean negative log likelihood during the first and last training epochs fell from 13.38 to 5.34 nats per supervised word or structural decision in the ordinary fit and from 13.34 to 5.41 in the witnessed fit. These are online training losses with the previous answer supplied. On free generation neither writer emitted a word outside the input and the bank. The recorded source/bank labels describe surface membership. A word in either set can also receive probability through spelling.
+
+## Where the spelling probability went
+
+For every training word requiring spelling, we restored the correct preceding answer and computed its exact probability including word end. All **322/322** targets in each fit already lost to a different whole word before adding that competitor’s spelling probability. The three-prefix spelling search proposed zero reference words. The median gap to the competing whole word was 18.96 nats for the ordinary network and 18.89 for the witnessed one. The median spelling gates were 0.283 and 0.281. A larger search can find additional competitors, but cannot make any of these reference words the most probable word under the frozen law. [Registered diagnosis](grounded_ink_spelling_use_protocol.md) · [All 644 conditional comparisons](evidence/grounded_ink_writer/spelling_use.json)
+
+Lean proves the exact surface-likelihood factorization for an arbitrary sequence with a terminal stop, assuming every nonzero route to a given surface produces the same next state. A two-route counterexample shows how remembering a hidden address can change stop probability behind identical ink. A separate numerical check explicitly sums duplicated source addresses, a stored word, letter spelling and stopping and checks the actual loss and gradients. [Lean proof](../formal/span_list/GroundedInkLikelihood.lean) · [Numerical check](../tests/test_grounded_ink_writer.py)
+
+The 16 entries had explicit reason cues and used one fixed pictured English question. On the 24 source versions, two implementation collaborators read disjoint halves of the 72 unique masked choices. Every displayed reading reproduced its original word pixels. There was no independent human adjudication or inter-rater agreement estimate. The panel tests neither general conversational ability nor a speed advantage at matched answer quality. Preserve the successful passage-selection default. A separate lexical experiment asks whether a writer can learn transformations that carry most of an unfamiliar word directly from the pictured argument. [All masked judgments](evidence/grounded_ink_eval/assessment.json) · [First reviewer](evidence/grounded_ink_eval/grade_even.json) · [Second reviewer](evidence/grounded_ink_eval/grade_odd.json) · [Word-formation protocol](optical_word_derivation_protocol.md)

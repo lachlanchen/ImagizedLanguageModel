@@ -178,7 +178,9 @@ await finalizePresentation({workspaceDir:dir,candidatePath:candidate,finalPath:f
 """
 
 
-def render(stage, details, series):
+def render(stage, details, series, *, name=NAME, slide=SLIDE, categories=CATEGORIES,
+           title="Answering from a dictionary page", subject="Zero-shot transfer to English etymologies"):
+    """Export a single 656×560 native editable chart plate with original ink excerpts."""
     deps = Path(os.getenv("ILM_PRESENTATION_DEPENDENCIES", Path.home() /
                           ".cache/codex-runtimes/codex-primary-runtime/dependencies"))
     if selected := os.getenv("ILM_PRESENTATION_SKILL"):
@@ -187,12 +189,12 @@ def render(stage, details, series):
         skills = Path.home() / ".codex/plugins/cache/openai-primary-runtime/presentations"
         skill = max(skills.glob("*/skills/presentations"), key=lambda p: p.stat().st_mtime)
     (stage / "node_modules").symlink_to(deps / "node/node_modules", target_is_directory=True)
-    (stage / "slide.mjs").write_text(SLIDE)
-    write_json(stage / "layout.json", dict(size=SIZE, name=NAME, details=details,
-                                           categories=CATEGORIES, series=series))
+    (stage / "slide.mjs").write_text(slide)
+    write_json(stage / "layout.json", dict(size=SIZE, name=name, details=details,
+                                           categories=categories, series=series))
     subprocess.run([deps / "node/bin/node", stage / "slide.mjs", stage, skill, deps / "python/bin/python"],
                    cwd=stage, check=True, env={**os.environ, "RUNTIME_NODE_MODULES": str(deps / "node/node_modules")})
-    deck = stage / (NAME + ".pptx")
+    deck = stage / (name + ".pptx")
     (stage / "output" / deck.name).replace(deck)
     with ZipFile(deck) as z:
         books = [k for k in z.namelist() if k.startswith("ppt/embeddings/") and k.endswith(".xlsx")]
@@ -202,7 +204,7 @@ def render(stage, details, series):
         for index, (label, counts) in enumerate(series.items()):
             offset = 2 * index
             require(values[0][offset + 1] == label and
-                    [r[offset:offset + 2] for r in values[1:]] == list(zip(CATEGORIES, counts, strict=True)),
+                    [r[offset:offset + 2] for r in values[1:]] == list(zip(categories, counts, strict=True)),
                     f"Chart workbook data mismatch: {values}")
         media = {hash_bytes(z.read(k)) for k in z.namelist() if k.startswith("ppt/media/")}
         require(all(d["display_sha256"] in media for d in details), "Changed embedded excerpt PNG")
@@ -213,19 +215,19 @@ def render(stage, details, series):
     pdf_filter = "pdf:impress_pdf_Export:" + json.dumps(pdf_options)
     subprocess.run(["soffice", "-env:UserInstallation=" + (stage / "lo").as_uri(), "--headless",
                     "--convert-to", pdf_filter, "--outdir", stage, deck], cwd=stage, check=True, timeout=90)
-    pdf = stage / (NAME + ".pdf")
+    pdf = stage / (name + ".pdf")
     with fitz.open(pdf) as doc:
         target = fitz.Rect(0, 0, 492, 420)
         require(len(doc) == 1 and all(abs(x-y) < 0.1 for x,y in zip(doc[0].rect, target)),
                 f"Unexpected PDF page box {doc[0].rect}")
         # Impress rounds page dimensions to hundredths of a millimetre.
         doc[0].set_mediabox(target)
-        doc.set_metadata({**{k: v for k, v in doc.metadata.items() if k not in ("format", "encryption")}, "title": "Answering from a dictionary page",
-                          "author": "", "subject": "Zero-shot transfer to English etymologies"})
+        doc.set_metadata({**{k: v for k, v in doc.metadata.items() if k not in ("format", "encryption")}, "title": title,
+                          "author": "", "subject": subject})
         doc.saveIncr()
         bitmap = doc[0].get_pixmap(matrix=fitz.Matrix(4, 4))
         bitmap.set_dpi(288, 288)
-        bitmap.save(stage / (NAME + ".png"))
+        bitmap.save(stage / (name + ".png"))
         return dict(png_px=[bitmap.width, bitmap.height], pdf_pt=[492, 420],
                     pptx_emu=[s * 9525 for s in SIZE], slides=1, png_dpi=288)
 
