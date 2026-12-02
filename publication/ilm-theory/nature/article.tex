@@ -305,11 +305,14 @@ The learner still holds a little that the network does not. Mixed token by token
 \ifdefined\nWideGain
 Making the vectors twice as wide (128 numbers for what stands before a sign and 128 for after) lowers the loss by a further \nWideGain{} bits per token, growing through the stream (\nWideHeld{} of \nWidePredictions{} predictions held): the wide learned field is \nWidePlain{} bits per token below the plain learner, for \nWideCpu{} times the processor time of the narrower one. On characters, starting the vectors from each character's printed picture was worse than starting from its company, and the picture beside the company was no better than company of the same width: the meaning image that helps here is learned from use, not drawn from the glyph.
 \fi
+\ifdefined\nGainVsWide
+The units by kind of last sign are most of the field's memory. A second unit at each question whose weights are scaled, number by number, by a learned gain vector of the last sign reads the field differently after every one of the 6{,}400 signs for one vector a sign; with the memory saved spent on width (256 numbers a side) it is \nGainVsWide{} bits per token better than the units by kind and growing, in \nGainPeak{} GB instead of \nGainWidePeak{} (\nGainHeld{} of \nGainPredictions{} predictions held): the field is now \nGainPlain{} bits per token below the plain learner.
+\fi
 \ifdefined\nWideGain
 \begin{figure}[!ht]
 \centering
 \input{figures/fig_field.tex}
-\caption{\textbf{A field of meaning images, step by step.} Bits per token on the second half of the first $2^{26}$ tokens of MiniMind's text, every token predicted before it is learned from, tables of $2^{22}$ cells. The passage superposed by counts (E69) and the field (E72) are each added to the plain learner; the field's vectors are then learned while reading (E73) and made twice as wide (E75). Each step was registered before it was run.}
+\caption{\textbf{A field of meaning images, step by step.} Bits per token on the second half of the first $2^{26}$ tokens of MiniMind's text, every token predicted before it is learned from, tables of $2^{22}$ cells. The passage superposed by counts (E69) and the field (E72) are each added to the plain learner; the field's vectors are then learned while reading (E73), made twice as wide (E75), and read through each sign's gains at twice that width again (E76). Each step was registered before it was run.}
 \label{fig:field}
 \end{figure}
 \fi
@@ -544,6 +547,9 @@ E73 & Does learning the field's vectors while reading add to the field at the sc
 \fi
 \ifdefined\nWideGain
 E75 & Do wider vectors help the learned field at the scale of its test? & Yes: \nWideGain{} bits per token (0.02 predicted), growing; all three predictions held \\
+\fi
+\ifdefined\nGainVsWide
+E76 & Can each sign's gains replace the units by kind, and the memory saved buy width? & Yes: \nGainVsWide{} bits per token better in less than half the memory; all four predictions held \\
 \fi
 \fi
 \fi
