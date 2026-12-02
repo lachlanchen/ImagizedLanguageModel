@@ -230,6 +230,126 @@
     5.75539,
     5.68901
    ]
+  },
+  "bag16+bld6_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    6.20108,
+    5.80547,
+    5.71566,
+    5.65149
+   ]
+  },
+  "base_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    6.26939,
+    5.86726,
+    5.77518,
+    5.70985
+   ]
+  },
+  "base_25_21": {
+   "tokens": 33554432,
+   "mean_by_block_of_2_22": [
+    6.08715,
+    5.60985,
+    5.50087,
+    5.42578,
+    5.40193,
+    5.09908,
+    5.37731,
+    4.92524
+   ]
+  },
+  "bfield100_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    6.19157,
+    5.77302,
+    5.67442,
+    5.60464
+   ]
+  },
+  "field100+bag16_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    6.05589,
+    5.64216,
+    5.54716,
+    5.48093
+   ]
+  },
+  "field100+gate5_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    6.10104,
+    5.64565,
+    5.52658,
+    5.44277
+   ]
+  },
+  "field100+gate5_25_21": {
+   "tokens": 33554432,
+   "mean_by_block_of_2_22": [
+    5.96559,
+    5.47051,
+    5.34837,
+    5.26334,
+    5.2316,
+    4.95527,
+    5.25205,
+    4.76581
+   ]
+  },
+  "field100+gate7_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    6.07201,
+    5.59897,
+    5.47074,
+    5.38026
+   ]
+  },
+  "field100_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    6.14573,
+    5.72641,
+    5.62563,
+    5.5543
+   ]
+  },
+  "field100_25_21": {
+   "tokens": 33554432,
+   "mean_by_block_of_2_22": [
+    5.99433,
+    5.52024,
+    5.40893,
+    5.33162,
+    5.30637,
+    5.00897,
+    5.28714,
+    4.83558
+   ]
+  },
+  "field300_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    6.1415,
+    5.72639,
+    5.62702,
+    5.55717
+   ]
+  },
+  "field30_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    6.16968,
+    5.74612,
+    5.64376,
+    5.57064
+   ]
   }
  },
  "results": [
@@ -408,6 +528,110 @@
    "second_half_bits_per_token": 5.5834,
    "last_eighth": 5.5371,
    "cpu_seconds": 651
+  },
+  {
+   "arm": "base",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.7425,
+   "last_eighth": 5.6963,
+   "cpu_seconds": 493
+  },
+  {
+   "arm": "bag16",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.5977,
+   "last_eighth": 5.552,
+   "cpu_seconds": 576
+  },
+  {
+   "arm": "bag16+bld6",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.6836,
+   "last_eighth": 5.6379,
+   "cpu_seconds": 630
+  },
+  {
+   "arm": "field30",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.6072,
+   "last_eighth": 5.5556,
+   "cpu_seconds": 575
+  },
+  {
+   "arm": "field100",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.59,
+   "last_eighth": 5.5395,
+   "cpu_seconds": 558
+  },
+  {
+   "arm": "bfield100",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.6395,
+   "last_eighth": 5.5903,
+   "cpu_seconds": 651
+  },
+  {
+   "arm": "field100+bag16",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.514,
+   "last_eighth": 5.4668,
+   "cpu_seconds": 689
+  },
+  {
+   "arm": "field300",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.5921,
+   "last_eighth": 5.5426,
+   "cpu_seconds": 573
+  },
+  {
+   "arm": "base",
+   "tokens": 33554432,
+   "bits": 21,
+   "second_half_bits_per_token": 5.2009,
+   "last_eighth": 4.9252,
+   "cpu_seconds": 950
+  },
+  {
+   "arm": "field100",
+   "tokens": 33554432,
+   "bits": 21,
+   "second_half_bits_per_token": 5.1095,
+   "last_eighth": 4.8356,
+   "cpu_seconds": 1169
+  },
+  {
+   "arm": "field100+gate5",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.4847,
+   "last_eighth": 5.4253,
+   "cpu_seconds": 714
+  },
+  {
+   "arm": "field100+gate7",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.4255,
+   "last_eighth": 5.3617,
+   "cpu_seconds": 722
+  },
+  {
+   "arm": "field100+gate5",
+   "tokens": 33554432,
+   "bits": 21,
+   "second_half_bits_per_token": 5.0512,
+   "last_eighth": 4.7658,
+   "cpu_seconds": 1407
   }
  ]
 }
