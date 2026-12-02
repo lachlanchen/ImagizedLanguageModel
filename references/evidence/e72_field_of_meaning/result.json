@@ -1,0 +1,108 @@
+{
+ "protocol": "references/field_of_meaning_protocol.md",
+ "signs_read": 67108864,
+ "measured": {
+  "first": 33554432,
+  "last": 67108863
+ },
+ "cells_log2": 22,
+ "field": {
+  "field_scales": [
+   0.5,
+   0.9,
+   0.98,
+   0.995
+  ],
+  "field_rate": 0.1,
+  "field_gate_depth": 7
+ },
+ "controls": "E69's tok_plain and tok_bag, as frozen",
+ "arms": {
+  "tok_field": {
+   "bits_per_token": 4.617061270727607,
+   "cpu_seconds": 3204.448811369,
+   "peak_gb": 4.105136,
+   "cells": 318767104,
+   "field_weights": 399707136
+  },
+  "tok_field_bag": {
+   "bits_per_token": 4.592140615055002,
+   "cpu_seconds": 3648.171717893,
+   "peak_gb": 4.002768,
+   "cells": 318767104,
+   "field_weights": 399707136
+  },
+  "tok_plain": {
+   "bits_per_token": 4.756452821580898,
+   "cpu_seconds": 2392.5827911799997,
+   "peak_gb": 2.287916,
+   "cells": 318767104,
+   "bag_cells": 2
+  },
+  "tok_bag": {
+   "bits_per_token": 4.702383268321157,
+   "cpu_seconds": 2774.54317068,
+   "peak_gb": 2.382492,
+   "cells": 318767104,
+   "bag_cells": 16777216
+  }
+ },
+ "differences": {
+  "field_minus_plain": {
+   "mean": -0.1393915508532904,
+   "lo": -0.13972137035916377,
+   "hi": -0.13904978025218062
+  },
+  "field_bag_minus_bag": {
+   "mean": -0.11024265326615493,
+   "lo": -0.1105337029825679,
+   "hi": -0.10994294312108847
+  },
+  "field_bag_minus_plain": {
+   "mean": -0.16431220652589584,
+   "lo": -0.1646757970205293,
+   "hi": -0.16394048639660042
+  },
+  "field_minus_plain_third_quarter": {
+   "mean": -0.13618128661690573,
+   "lo": -0.1366429082860438,
+   "hi": -0.13571808196324872
+  },
+  "field_minus_plain_last_quarter": {
+   "mean": -0.1426018150896751,
+   "lo": -0.14308032268209417,
+   "hi": -0.14210809234977262
+  }
+ },
+ "by_block_of_2_22": {
+  "field": [
+   -0.1405763603368193,
+   -0.13142838841330773,
+   -0.1349320103564529,
+   -0.13778838736104299,
+   -0.11797673001036034,
+   -0.14536883031860687,
+   -0.14956859746147072,
+   -0.15749310256826243
+  ],
+  "field_bag": [
+   -0.10985915722307601,
+   -0.10609939141438386,
+   -0.09886158922837654,
+   -0.10680720732984983,
+   -0.09009851794707316,
+   -0.11847282854653439,
+   -0.1226222016876945,
+   -0.1291203327522512
+  ]
+ },
+ "predictions": {
+  "the_field": true,
+  "on_top_of_the_superposition": true,
+  "the_gain_does_not_fade": true,
+  "cost": false
+ },
+ "decisions": {
+  "the_field_joins_the_next_learner_at_scale": true
+ }
+}
