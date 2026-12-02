@@ -163,14 +163,22 @@ def main():
     verify_consecutive_strips(consecutive, results)
     optical = read(EVIDENCE/'optical_field_v1/figure.json')
     verify_optical_field(optical)
-    plates[:0] = [(v['file'], v['items'], v['file']+'.pptx') for v in (optical,consecutive['panels'][0])]
+    dictionary=read(EVIDENCE/'dictionary_parts_v1/figure.json')
+    assert dictionary['archive']==hash_file(ARCHIVES/'dictionary_typeface_answers.zip')
+    with ZipFile(ARCHIVES/'dictionary_typeface_answers.zip') as records:
+        samples=[json.loads(line) for line in records.open('predictions.jsonl')]
+        for example in dictionary['examples']:
+            correct=example['reference']==example['two_faces']
+            selected=next(r for r in samples if r['condition']==example['condition'] and (r['reference']==r['two_faces'])==correct)
+            assert all(selected[k]==v for k,v in example.items())
+    plates[:0] = [(v['file'], v['items'], v['file']+'.pptx') for v in (dictionary,optical,consecutive['panels'][0])]
     plates.append(('Pictured_path_origins',[r for r in raw_origins['items'] if r['type']=='strip'],'Pictured_source_paths.pptx'))
     pdf=PAPER/'manuscript.pdf'
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==6, len(paper)
-        for page,(filename,items,deck) in zip((0,1,2,3,5),plates,strict=True):
+        assert len(paper)==8, len(paper)
+        for page,(filename,items,deck) in zip((0,2,3,4,5,7),plates,strict=True):
             expected=Counter()
             for row in items:
                 with ZipFile(ARCHIVES/row['archive']) as original:
@@ -182,7 +190,7 @@ def main():
                 media={bitmap(slides.read(n)) for n in slides.namelist() if n.startswith('ppt/media/')}
                 assert set(expected)<=media
                 assert f'Fig. {len(index)+1}' in ' '.join(paper[page].get_text().split())
-                if page==2:
+                if page==4:
                     source=read(folder/'prose.json')['scores']
                     series=[[source[arm+'_'+stage]['bits'] for arm in ('baseline','scrambled','intact')] for stage in ('prior','adapted')]
                     assert series==list(charts[0]['series'].values())
@@ -194,7 +202,7 @@ def main():
                     workbook=load_workbook(BytesIO(slides.read(next(n for n in slides.namelist() if n.endswith('.xlsx')))),read_only=True)
                     rows=list(workbook.active.values)[1:];workbook.close()
                     assert all(abs(r[j+1]-series[j][i])<1e-12 for i,r in enumerate(rows) for j in range(2))
-                if page==1:
+                if page==3:
                     series = []
                     for arm in ('endpoint','dense','counts'):
                         values = []
@@ -217,11 +225,11 @@ def main():
                     assert all(abs(r[k+1]-series[k][j])<1e-12 for j,r in enumerate(data) for k in range(3))
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
-        assert '66,987' in paper[4].get_text() and '256 pairs' in ' '.join(paper[4].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=6,figures=index,optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+        assert '66,987' in paper[6].get_text() and '256 pairs' in ' '.join(paper[6].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=8,figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
-    print('Verified five figure panels against their output archives and both editable prediction charts.')
+    print('Verified six figure panels against their output archives and both editable prediction charts.')
 
 
 if __name__=='__main__':

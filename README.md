@@ -2,6 +2,10 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+A trained scan reader recovered **1,485/1,538** previously unseen printed headwords from two English dictionaries. Coupled to the visual dictionary-part classifier it wrote **60/71** annotated final segments from Jin scans and **21/24** parts from additional *Word Origins* word images. On a separate Chinese test the book-initialized reader wrote the attested phonetic component for **419/567** characters in the training face. [Trained reader](models/dictionary_parts/) · [Public dataset and private shelf coverage](datasets/ilm_etym/pictured_parts/) · [Article](publication/ilm-nature/manuscript.pdf)
+
+![Actual word images and predicted parts in a held typeface](publication/ilm-nature/figures/Reading_dictionary_parts.png)
+
 On **32 unseen English books**, a writer reading 256 pictured glyphs predicted the next glyph slightly better than one reading five. When each model continued from its own output, the long reader reproduced the first two published words on **11/998** passages and the short reader on **13/998**. On questions where changing the premise reversed the answer, the long reader selected both correct alternatives on **6/500** pairs. The first figure shows the actual greedy and sampled images from the same prompt. [Paper](publication/ilm-nature/manuscript.pdf) · [Model and CLI](models/optical_field/) · [Scores and raw outputs](references/optical_field_result.md)
 
 ![Original continuation, greedy output and sampled output from the same pictured passage](publication/ilm-nature/figures/Writing_from_a_glyph_field.png)

@@ -1,6 +1,6 @@
 # ILM-Etym: writing and its history, as data for an imagized language model
 
-Version 0.1.0 · built 30 November 2026 · 39 files, 80 MB · rebuilt by `scripts/etym/`
+Version 0.2.0 · 2 December 2026. The pictured dictionary-part release contains 58,456 English headwords and 3,284 Chinese characters. Its companion shelf records cover all eleven supplied book paths, including two duplicate editions or files. [Training files, licences and book-by-book coverage](pictured_parts/README.md)
 
 ILM-Etym joins what is known about where written forms come from with the forms themselves:
 
@@ -106,7 +106,7 @@ g = etym.glyphs(stage="seal")        # every seal-script image, as arrays
 
 ## The private tier (not in this repository)
 
-Three books supplied by the project's owner were parsed into the same shapes. They are under copyright, so their text is kept out of the repository and goes only to the owner's Drive folder. `private_tier_stats.json` holds counts only.
+In the first extraction, three books were parsed into the same shapes. They are under copyright, so their text is kept out of the repository and goes only to the owner's Drive folder. `private_tier_stats.json` holds counts only.
 
 | Book | Parsed into | Records |
 |---|---|---:|
@@ -119,7 +119,7 @@ An analysis counts as validated when its morphemes are found in the word in orde
 ## What is not here, and why
 
 * **Richard Sears' collection (hanziyuan.net, "Uncle Hanzi").** The site's own source repository states that its content is protected from hot-linking and crawlers, so it was not fetched. Wikimedia Commons hosts a large released subset (the Ancient Chinese Characters project) but rate-limited this build's shared address. `scripts/etym/build_glyphs.py` stores any glyph set in the same format, so a local copy of that collection can be added without changing anything else.
-* **Two scanned books** in the owner's folder (*Hanzi ziyuan* and *Hanzi yanbian wubai li*) exceed the 10 MB limit of the Drive connector and have no text layer.
+* **Two scanned books** in the owner's folder (*Hanzi ziyuan* and *Hanzi yanbian wubai li*) were inaccessible through the earlier Drive connector. The local shelf now includes their image regions and confidence-filtered transcriptions.
 * **Egyptian and cuneiform images.** The text is here; sign shapes come from Unicode fonts. Photographs of tablets and reliefs are a later addition.
 
 ## Known limits

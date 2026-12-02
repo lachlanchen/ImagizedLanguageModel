@@ -1,0 +1,23 @@
+\pageheading{From dictionary scans to a written answer}
+\begin{multicols}{2}
+\section*{Books, training and supervision}
+The private shelf supplies 751,543 eligible image regions after size, duplicate and damaged-page checks. These include text fragments and illustrations. The self-supervised phase used 2,000 batches of 128 with balanced source sampling. A convolutional encoder predicted missing ink. Supervised training used 46,578 English headwords and 2,717 Chinese headwords, with six presentations per Chinese record for every English pass. We used the final weights after 30 epochs on one RTX 4090~D. The 753,536-parameter classifier has 212 English and 220 Chinese answer shapes.
+\columnbreak
+\section*{Typeface transfer}
+In the training face, omitting masked reconstruction reduced English accuracy from 98.5\% to 98.4\% and Chinese accuracy from 73.9\% to 70.0\%. The Chinese gain was 3.9 percentage points (paired 95\% interval, 1.6--6.2). On Noto Serif English print the same initialization reduced accuracy from 72.3\% to 63.2\%. We therefore compared eight further passes using one or two training faces. On additional faces, the improvement was 12.1 points in English and 8.2 in Chinese. Sixty-five Chinese test characters lacked coverage in the additional face.
+\end{multicols}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Held input to the part classifier & Eligible & One training face & Two training faces \\ \midrule
+English, original sans & 11,878 & 11,700 & 11,685 \\
+English, Liberation Serif & 11,878 & 5,214 & 6,649 \\
+Chinese, original sans & 567 & 414 & 403 \\
+Chinese, AR PL UMing & 502 & 22 & 63 \\ \bottomrule
+\end{tabular}\end{center}
+\begin{multicols}{2}
+\section*{Learning proportional print}
+We trained an optical sequence reader on 8,717 word crops from other Jin entries and 10,000 synthetic spellings. A convolutional encoder and bidirectional recurrent layer predict a sequence of letter shapes using a CTC loss. The source contains a cropped, proportionally spaced word. Reassembling the selected letters at canonical advances supplies the frozen two-face part classifier. The visual reader uses discrete letter identities internally. At inference the crop supplies the spelling. The task and the word boundary are given.
+\columnbreak
+\section*{What transfers to physical pages?}
+On 1,538 held Jin spellings the front end read 1,485 exactly. Of the 71 earlier segment probes it read 66 exactly. Part recovery rose from 0 to 60; supplying the verified spelling gave 65. On 24 additional headword crops from \emph{Word Origins}, all 24 spellings and 21 parts were correct. The same classifier given the known spellings also earned 21. These are selected dictionary entries with known analyses. Unlabeled pretraining included imagery from these books. Historical specimens, natural questions and unconstrained continuations pose different tests.
+\end{multicols}
