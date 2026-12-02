@@ -1057,8 +1057,8 @@ class Mixer:
             self.fvec = np.ascontiguousarray(v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-12))
             self.fdec = np.asarray(field_scales, np.float64)
         self.fstate = np.zeros((len(self.fdec), self.fvec.shape[1]))
-        self.fw = np.zeros((max(tree["nodes"], 1) if len(self.fdec) else 1, len(self.fdec) * self.fvec.shape[1] if len(self.fdec) else 1))
-        self.fgw = np.zeros((self.fw.shape[0] * G, self.fw.shape[1]) if G else (1, 1))
+        self.fw = np.zeros((max(tree["nodes"], 1) if len(self.fdec) else 1, len(self.fdec) * self.fvec.shape[1] if len(self.fdec) else 1), np.float32)  # the readouts' weights, in single precision
+        self.fgw = np.zeros((self.fw.shape[0] * G, self.fw.shape[1]) if G else (1, 1), np.float32)
         if meaning_vectors is None:
             self.mvecs, self.mplanes = np.zeros((1, 1)), np.zeros((1, 1))
         else:  # the signs' vectors, each of length one, and hyperplanes drawn once
