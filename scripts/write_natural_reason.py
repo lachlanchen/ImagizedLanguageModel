@@ -26,6 +26,8 @@ def main():
             "minimal",
             "crop",
             "whole",
+            "ordinary",
+            "paired",
         ),
         default="editorial",
     )
@@ -43,6 +45,10 @@ def main():
                     a.model or MODELS.with_name("visual_suffix_writer"),
                     a.arm,
                     atlas_path=MODELS / "atlas.zip",
+                )
+            elif a.arm in {"ordinary", "paired"}:
+                writer = VisualAnswerer.load(
+                    a.model or MODELS.with_name("paired_reason_revision"), a.arm
                 )
             else:
                 writer = VisualAnswerer.load(a.model or MODELS, a.arm)

@@ -2,6 +2,8 @@
 
 This file records what the owner of this project has asked for, in the order the thoughts were given, and where the work stands against each. It is kept so that the direction is not lost between sessions. The owner speaks by voice; where the transcription misheard a word, the word meant is given (the owner corrected these in the same messages).
 
+The owner authorizes weeks or months of persistent training with Claude. Our immediate evidence is a source-change test on real etymologies and explicitly hypothetical alternative reasons. Two matched free writers each answered one of sixteen pages completely. Changing the wording and pixels did not yield any complete headword pairs. The prior crop writer preserved four pairs by quotation. The learned passage reader and the independent GPU comparison retain their own scope. [All model answers](paired_reason_revision_result.md)
+
 On natural English dictionary pages the passage reader now produces a usable answer by selecting original ink. It gave 24 complete quotations on 24 new development families, tied with returning the whole source. The writer composing word images freely gave zero complete replies on both sets of 24. Learning a one-glyph crop improved complete free replies to nine versus one on a third 24-family panel. All nine were contiguous quotations. Demonstrating new wording that preserves the relation remains the central writing test. [Matched trial](visual_suffix_writing_result.md) [Measurements and actual outputs](natural_reason_writing_result.md)
 
 Last updated 3 December 2026.
