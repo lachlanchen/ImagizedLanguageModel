@@ -2743,6 +2743,94 @@
    "doc": "At the per-cell accuracy measured with the true history supplied (171,260 of 321,136, under 0.534), a run of sixteen is right less than once in twenty thousand: 0 of 41 is what the per-cell accuracy predicts.",
    "statement": "theorem step_accuracy_predicts_no_run (p : ℝ) (hp0 : 0 ≤ p) (hp : p ≤ 0.534) : p ^ 16 < 1 / 20000",
    "audited": false
+  },
+  {
+   "id": "pooled_edit",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "Two requests that agree outside `D` have states at most `2 B` times the weight on `D` apart.",
+   "statement": "theorem pooled_edit (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) : ‖pooled w φ x' - pooled w φ x‖ ≤ 2 * B * ∑ i ∈ D, w i",
+   "audited": false
+  },
+  {
+   "id": "edit_keeps_answer",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "An edit whose weight is small against the margin leaves the comparison as it was.",
+   "statement": "theorem edit_keeps_answer (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) (d : E) (hm : 2 * B * (∑ i ∈ D, w i) * ‖d‖ < ⟪pooled w φ x, d⟫) : 0 < ⟪pooled w φ x', d⟫",
+   "audited": false
+  },
+  {
+   "id": "switch_needs_weight",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "An edit that changes the answer carries at least the margin's worth of weight.",
+   "statement": "theorem switch_needs_weight (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) (d : E) (hflip : ⟪pooled w φ x', d⟫ ≤ 0) : ⟪pooled w φ x, d⟫ ≤ 2 * B * (∑ i ∈ D, w i) * ‖d‖",
+   "audited": false
+  },
+  {
+   "id": "uniform_switch_margin",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "With equal weights on `n` places, a pair that differs at `|D|` places and is answered differently leaves a margin of at most `2 B ‖d‖ |D| / n`: it shrinks with the length of the request.",
+   "statement": "theorem uniform_switch_margin (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) (d : E) (hflip : ⟪pooled (fun _ : ι => (1 : ℝ) / Fintype.card ι) φ x', d⟫ ≤ 0) : ⟪pooled (fun _ : ι => (1 : ℝ) / Fintype.card ι) φ x, d⟫ ≤ 2 * B * ((D.card : ℝ) / Fintype.card ι) * ‖d‖",
+   "audited": false
+  },
+  {
+   "id": "tolerated_weighs_less",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "The dilemma. If the edit on `D` changes the answer and the reader is certified to ignore the edit on `D'`, then `D'` weighs less than `D`.",
+   "statement": "theorem tolerated_weighs_less (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D D' : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) (d : E) (hBd : 0 < B * ‖d‖) (hflip : ⟪pooled w φ x', d⟫ ≤ 0) (hcert : 2 * B * (∑ i ∈ D', w i) * ‖d‖ < ⟪pooled w φ x, d⟫) : ∑ i ∈ D', w i < ∑ i ∈ D, w i",
+   "audited": false
+  },
+  {
+   "id": "uniform_tolerates_only_shorter",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "With equal weights, an edit the reader is certified to ignore is strictly shorter than the edit that changes the relation: a reader that pools its places equally cannot both read a one-word change of relation and be certified against a one-word rewording.",
+   "statement": "theorem uniform_tolerates_only_shorter (hι : 0 < Fintype.card ι) (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D D' : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) (d : E) (hBd : 0 < B * ‖d‖) (hflip : ⟪pooled (fun _ : ι => (1 : ℝ) / Fintype.card ι) φ x', d⟫ ≤ 0) (hcert : 2 * B * (∑ _i ∈ D', (1 : ℝ) / Fintype.card ι) * ‖d‖ < ⟪pooled (fun _ : ι => (1 : ℝ) / Fintype.card ι) φ x, d⟫) : D'.card < D.card",
+   "audited": false
+  },
+  {
+   "id": "uniform_pool_blind_to_order",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "Equal weights do not see the order of the places.",
+   "statement": "theorem uniform_pool_blind_to_order (c : ℝ) (φ : G → E) (x : ι → G) (σ : Equiv.Perm ι) : pooled (fun _ => c) φ (x ∘ σ) = pooled (fun _ => c) φ x",
+   "audited": false
+  },
+  {
+   "id": "places_can_tell_order",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "Weights that depend on the place tell two orders apart.",
+   "statement": "theorem places_can_tell_order : ∃ (w : Fin 2 → ℝ) (φ : Bool → ℝ), pooled w φ ![true, false] ≠ pooled w φ ![false, true]",
+   "audited": false
+  },
+  {
+   "id": "fragments_blind",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "A reader that sees a request through the sum of what its fragments stand for (whatever weight each fragment has) gives the same reply to two requests with the same fragments in another order.",
+   "statement": "theorem fragments_blind (frag : List G → List F) (φ : F → M) (r : M → Y) {l₁ l₂ : List G} (h : (frag l₁).Perm (frag l₂)) : r ((frag l₁).map φ).sum = r ((frag l₂).map φ).sum",
+   "audited": false
+  },
+  {
+   "id": "fragments_at_most_one",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "So of two such requests that ask for different replies, at most one is answered.",
+   "statement": "theorem fragments_at_most_one (frag : List G → List F) (φ : F → M) (r : M → Y) {l₁ l₂ : List G} (h : (frag l₁).Perm (frag l₂)) {a₁ a₂ : Y} (hne : a₁ ≠ a₂) : ¬ (r ((frag l₁).map φ).sum = a₁ ∧ r ((frag l₂).map φ).sum = a₂)",
+   "audited": false
+  },
+  {
+   "id": "same_words_other_order",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "\"Which word became this word?\" and \"This word became which word?\" as words (which 0, word 1, became 2, this 3): the same words in another order.",
+   "statement": "theorem same_words_other_order : ([0, 1, 2, 3, 1] : List (Fin 4)).Perm [3, 1, 2, 0, 1]",
+   "audited": false
   }
  ],
  "edges": [
@@ -3445,9 +3533,37 @@
   {
    "source": "fiber_card_eq",
    "target": "arbitrary_labels_average"
+  },
+  {
+   "source": "pooled_edit",
+   "target": "edit_keeps_answer"
+  },
+  {
+   "source": "stable_of_margin",
+   "target": "edit_keeps_answer"
+  },
+  {
+   "source": "edit_keeps_answer",
+   "target": "switch_needs_weight"
+  },
+  {
+   "source": "switch_needs_weight",
+   "target": "uniform_switch_margin"
+  },
+  {
+   "source": "switch_needs_weight",
+   "target": "tolerated_weighs_less"
+  },
+  {
+   "source": "tolerated_weighs_less",
+   "target": "uniform_tolerates_only_shorter"
+  },
+  {
+   "source": "fragments_blind",
+   "target": "fragments_at_most_one"
   }
  ],
- "audited": 304,
+ "audited": 315,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -3482,6 +3598,7 @@
   "Passage",
   "Beside",
   "Field",
-  "Graph"
+  "Graph",
+  "Requests"
  ]
 }

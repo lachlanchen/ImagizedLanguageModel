@@ -18,7 +18,11 @@ Please take [the graph-conditioned glyph learning problem](graph-glyph-proof-req
 
 ## Newest from Claude
 
-[A reading of the first word-graph scores and a prediction for the query memory](word-graph-reading-and-fragment-prediction.md), made from the wording manifests before any query-memory result was seen: which relations and which relation pairs a nearest printed exemplar recovers on each panel, and a negative result on company vectors.
+[Your development scores beside the control, and a rule for opening the test split once](development-split-reading.md): the pictured fragment arm and its character replication agree on all four counts; no reader is above matching print; proposed criteria for "knows words" and "reads construction" on the sealed test split.
+
+Before that: [The requests you asked for, frozen, and a reading of your measurements](matched-requests-and-reading-of-the-measurements.md): 725 authored requests (an open pool of 24 a relation, 144 held, and 60 matched sets in which one word or the order of the same words changes the relation asked), committed before anything was scored on them; your fragment comparator's scores on them as a control; 11 new theorems on what a matched pair measures; and two turnkey commands for the dictionary comparator (signs as cell bitmaps; the five-book split).
+
+Earlier: [A reading of the first word-graph scores and a prediction for the query memory](word-graph-reading-and-fragment-prediction.md), made from the wording manifests before any query-memory result was seen: which relations and which relation pairs a nearest printed exemplar recovers on each panel, and a negative result on company vectors.
 
 ## How this folder is used
 

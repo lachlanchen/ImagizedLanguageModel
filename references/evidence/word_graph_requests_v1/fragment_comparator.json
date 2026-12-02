@@ -1,0 +1,1224 @@
+{
+ "comparator": "ilm/visual_lm/glyph_request_memory.py, equal weights on the four orders",
+ "sha256_of_requests_json": "3760d135f37cd6c4069616d36e931998cc61c26d0c3e45cdad2a9248f826bc45",
+ "note": "identified = the request's own relation scores highest; ties count as wrong",
+ "by_pool_wordings": {
+  "0": {
+   "held": {
+    "development/keeps the word": {
+     "n": 18,
+     "identified": 16
+    },
+    "development/avoids the word": {
+     "n": 18,
+     "identified": 7
+    },
+    "test/keeps the word": {
+     "n": 54,
+     "identified": 47
+    },
+    "test/avoids the word": {
+     "n": 54,
+     "identified": 18
+    }
+   },
+   "matched": {
+    "development/slot": {
+     "sets": 4,
+     "requests": 11,
+     "identified_among_18": 6,
+     "identified_within_set": 7,
+     "sets_all_right": 1,
+     "chance_within_set": 4.0
+    },
+    "development/synonym": {
+     "sets": 1,
+     "requests": 2,
+     "identified_among_18": 0,
+     "identified_within_set": 1,
+     "sets_all_right": 0,
+     "chance_within_set": 1.0
+    },
+    "development/scope": {
+     "sets": 4,
+     "requests": 10,
+     "identified_among_18": 4,
+     "identified_within_set": 5,
+     "sets_all_right": 0,
+     "chance_within_set": 5.0
+    },
+    "test/slot": {
+     "sets": 18,
+     "requests": 48,
+     "identified_among_18": 28,
+     "identified_within_set": 39,
+     "sets_all_right": 10,
+     "chance_within_set": 18.0
+    },
+    "test/synonym": {
+     "sets": 15,
+     "requests": 34,
+     "identified_among_18": 6,
+     "identified_within_set": 17,
+     "sets_all_right": 3,
+     "chance_within_set": 15.0
+    },
+    "test/scope": {
+     "sets": 18,
+     "requests": 44,
+     "identified_among_18": 20,
+     "identified_within_set": 22,
+     "sets_all_right": 1,
+     "chance_within_set": 18.67
+    }
+   }
+  },
+  "2": {
+   "held": {
+    "development/keeps the word": {
+     "n": 18,
+     "identified": 17
+    },
+    "development/avoids the word": {
+     "n": 18,
+     "identified": 8
+    },
+    "test/keeps the word": {
+     "n": 54,
+     "identified": 51
+    },
+    "test/avoids the word": {
+     "n": 54,
+     "identified": 16
+    }
+   },
+   "matched": {
+    "development/slot": {
+     "sets": 4,
+     "requests": 11,
+     "identified_among_18": 7,
+     "identified_within_set": 9,
+     "sets_all_right": 2,
+     "chance_within_set": 4.0
+    },
+    "development/synonym": {
+     "sets": 1,
+     "requests": 2,
+     "identified_among_18": 0,
+     "identified_within_set": 1,
+     "sets_all_right": 0,
+     "chance_within_set": 1.0
+    },
+    "development/scope": {
+     "sets": 4,
+     "requests": 10,
+     "identified_among_18": 4,
+     "identified_within_set": 6,
+     "sets_all_right": 1,
+     "chance_within_set": 5.0
+    },
+    "test/slot": {
+     "sets": 18,
+     "requests": 48,
+     "identified_among_18": 32,
+     "identified_within_set": 41,
+     "sets_all_right": 11,
+     "chance_within_set": 18.0
+    },
+    "test/synonym": {
+     "sets": 15,
+     "requests": 34,
+     "identified_among_18": 9,
+     "identified_within_set": 16,
+     "sets_all_right": 2,
+     "chance_within_set": 15.0
+    },
+    "test/scope": {
+     "sets": 18,
+     "requests": 44,
+     "identified_among_18": 23,
+     "identified_within_set": 23,
+     "sets_all_right": 1,
+     "chance_within_set": 18.67
+    }
+   }
+  },
+  "4": {
+   "held": {
+    "development/keeps the word": {
+     "n": 18,
+     "identified": 17
+    },
+    "development/avoids the word": {
+     "n": 18,
+     "identified": 8
+    },
+    "test/keeps the word": {
+     "n": 54,
+     "identified": 51
+    },
+    "test/avoids the word": {
+     "n": 54,
+     "identified": 23
+    }
+   },
+   "matched": {
+    "development/slot": {
+     "sets": 4,
+     "requests": 11,
+     "identified_among_18": 8,
+     "identified_within_set": 9,
+     "sets_all_right": 2,
+     "chance_within_set": 4.0
+    },
+    "development/synonym": {
+     "sets": 1,
+     "requests": 2,
+     "identified_among_18": 0,
+     "identified_within_set": 1,
+     "sets_all_right": 0,
+     "chance_within_set": 1.0
+    },
+    "development/scope": {
+     "sets": 4,
+     "requests": 10,
+     "identified_among_18": 5,
+     "identified_within_set": 5,
+     "sets_all_right": 0,
+     "chance_within_set": 5.0
+    },
+    "test/slot": {
+     "sets": 18,
+     "requests": 48,
+     "identified_among_18": 37,
+     "identified_within_set": 40,
+     "sets_all_right": 10,
+     "chance_within_set": 18.0
+    },
+    "test/synonym": {
+     "sets": 15,
+     "requests": 34,
+     "identified_among_18": 13,
+     "identified_within_set": 20,
+     "sets_all_right": 4,
+     "chance_within_set": 15.0
+    },
+    "test/scope": {
+     "sets": 18,
+     "requests": 44,
+     "identified_among_18": 22,
+     "identified_within_set": 22,
+     "sets_all_right": 1,
+     "chance_within_set": 18.67
+    }
+   }
+  },
+  "8": {
+   "held": {
+    "development/keeps the word": {
+     "n": 18,
+     "identified": 17
+    },
+    "development/avoids the word": {
+     "n": 18,
+     "identified": 10
+    },
+    "test/keeps the word": {
+     "n": 54,
+     "identified": 52
+    },
+    "test/avoids the word": {
+     "n": 54,
+     "identified": 25
+    }
+   },
+   "matched": {
+    "development/slot": {
+     "sets": 4,
+     "requests": 11,
+     "identified_among_18": 8,
+     "identified_within_set": 9,
+     "sets_all_right": 3,
+     "chance_within_set": 4.0
+    },
+    "development/synonym": {
+     "sets": 1,
+     "requests": 2,
+     "identified_among_18": 0,
+     "identified_within_set": 1,
+     "sets_all_right": 0,
+     "chance_within_set": 1.0
+    },
+    "development/scope": {
+     "sets": 4,
+     "requests": 10,
+     "identified_among_18": 6,
+     "identified_within_set": 6,
+     "sets_all_right": 1,
+     "chance_within_set": 5.0
+    },
+    "test/slot": {
+     "sets": 18,
+     "requests": 48,
+     "identified_among_18": 39,
+     "identified_within_set": 41,
+     "sets_all_right": 11,
+     "chance_within_set": 18.0
+    },
+    "test/synonym": {
+     "sets": 15,
+     "requests": 34,
+     "identified_among_18": 15,
+     "identified_within_set": 22,
+     "sets_all_right": 7,
+     "chance_within_set": 15.0
+    },
+    "test/scope": {
+     "sets": 18,
+     "requests": 44,
+     "identified_among_18": 22,
+     "identified_within_set": 22,
+     "sets_all_right": 1,
+     "chance_within_set": 18.67
+    }
+   }
+  },
+  "16": {
+   "held": {
+    "development/keeps the word": {
+     "n": 18,
+     "identified": 16
+    },
+    "development/avoids the word": {
+     "n": 18,
+     "identified": 11
+    },
+    "test/keeps the word": {
+     "n": 54,
+     "identified": 51
+    },
+    "test/avoids the word": {
+     "n": 54,
+     "identified": 26
+    }
+   },
+   "matched": {
+    "development/slot": {
+     "sets": 4,
+     "requests": 11,
+     "identified_among_18": 7,
+     "identified_within_set": 8,
+     "sets_all_right": 2,
+     "chance_within_set": 4.0
+    },
+    "development/synonym": {
+     "sets": 1,
+     "requests": 2,
+     "identified_among_18": 0,
+     "identified_within_set": 1,
+     "sets_all_right": 0,
+     "chance_within_set": 1.0
+    },
+    "development/scope": {
+     "sets": 4,
+     "requests": 10,
+     "identified_among_18": 6,
+     "identified_within_set": 6,
+     "sets_all_right": 1,
+     "chance_within_set": 5.0
+    },
+    "test/slot": {
+     "sets": 18,
+     "requests": 48,
+     "identified_among_18": 39,
+     "identified_within_set": 41,
+     "sets_all_right": 12,
+     "chance_within_set": 18.0
+    },
+    "test/synonym": {
+     "sets": 15,
+     "requests": 34,
+     "identified_among_18": 18,
+     "identified_within_set": 20,
+     "sets_all_right": 6,
+     "chance_within_set": 15.0
+    },
+    "test/scope": {
+     "sets": 18,
+     "requests": 44,
+     "identified_among_18": 23,
+     "identified_within_set": 23,
+     "sets_all_right": 2,
+     "chance_within_set": 18.67
+    }
+   }
+  },
+  "24": {
+   "held": {
+    "development/keeps the word": {
+     "n": 18,
+     "identified": 17
+    },
+    "development/avoids the word": {
+     "n": 18,
+     "identified": 10
+    },
+    "test/keeps the word": {
+     "n": 54,
+     "identified": 53
+    },
+    "test/avoids the word": {
+     "n": 54,
+     "identified": 30
+    }
+   },
+   "matched": {
+    "development/slot": {
+     "sets": 4,
+     "requests": 11,
+     "identified_among_18": 9,
+     "identified_within_set": 9,
+     "sets_all_right": 2,
+     "chance_within_set": 4.0
+    },
+    "development/synonym": {
+     "sets": 1,
+     "requests": 2,
+     "identified_among_18": 2,
+     "identified_within_set": 2,
+     "sets_all_right": 1,
+     "chance_within_set": 1.0
+    },
+    "development/scope": {
+     "sets": 4,
+     "requests": 10,
+     "identified_among_18": 5,
+     "identified_within_set": 7,
+     "sets_all_right": 2,
+     "chance_within_set": 5.0
+    },
+    "test/slot": {
+     "sets": 18,
+     "requests": 48,
+     "identified_among_18": 42,
+     "identified_within_set": 44,
+     "sets_all_right": 15,
+     "chance_within_set": 18.0
+    },
+    "test/synonym": {
+     "sets": 15,
+     "requests": 34,
+     "identified_among_18": 15,
+     "identified_within_set": 20,
+     "sets_all_right": 5,
+     "chance_within_set": 15.0
+    },
+    "test/scope": {
+     "sets": 18,
+     "requests": 44,
+     "identified_among_18": 24,
+     "identified_within_set": 24,
+     "sets_all_right": 3,
+     "chance_within_set": 18.67
+    }
+   }
+  }
+ },
+ "per_set": {
+  "k01": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true,
+    true
+   ]
+  },
+  "k02": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true,
+    true
+   ]
+  },
+  "k03": {
+   "tier": "slot",
+   "split": "development",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false
+   ]
+  },
+  "k04": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "k05": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false,
+    false
+   ]
+  },
+  "k06": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "k07": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true,
+    true
+   ]
+  },
+  "k08": {
+   "tier": "slot",
+   "split": "development",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "k09": {
+   "tier": "slot",
+   "split": "development",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true,
+    true
+   ]
+  },
+  "k10": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "k11": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "k12": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "k13": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "k14": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false,
+    true
+   ]
+  },
+  "k15": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "k16": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "k17": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false
+   ]
+  },
+  "k18": {
+   "tier": "slot",
+   "split": "development",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false,
+    true,
+    true
+   ]
+  },
+  "p01": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "p02": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false
+   ]
+  },
+  "p03": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    true
+   ]
+  },
+  "p04": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    true
+   ]
+  },
+  "p05": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false
+   ]
+  },
+  "p06": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    false,
+    true
+   ]
+  },
+  "p07": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "p08": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "p09": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    false,
+    true
+   ]
+  },
+  "p10": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    true
+   ]
+  },
+  "p11": {
+   "tier": "synonym",
+   "split": "development",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "p12": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    true
+   ]
+  },
+  "p13": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "p14": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    true
+   ]
+  },
+  "x01": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false
+   ]
+  },
+  "x02": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    false
+   ]
+  },
+  "x03": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    true
+   ]
+  },
+  "x04": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    true,
+    false
+   ]
+  },
+  "x05": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false
+   ]
+  },
+  "x06": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    true
+   ]
+  },
+  "x07": {
+   "tier": "scope",
+   "split": "development",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false
+   ]
+  },
+  "x08": {
+   "tier": "scope",
+   "split": "development",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false,
+    true,
+    false
+   ]
+  },
+  "x09": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    true
+   ]
+  },
+  "x10": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "x11": {
+   "tier": "scope",
+   "split": "development",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "x12": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    false
+   ]
+  },
+  "x13": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false
+   ]
+  },
+  "x14": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    true
+   ]
+  },
+  "x15": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  "x16": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    false,
+    true
+   ]
+  },
+  "x17": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    true
+   ]
+  },
+  "x18": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    false,
+    true
+   ]
+  },
+  "z01": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true,
+    true
+   ]
+  },
+  "z02": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "z03": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "z04": {
+   "tier": "slot",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "z05": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  "z06": {
+   "tier": "synonym",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "z07": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    false,
+    true,
+    true
+   ]
+  },
+  "z08": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    false,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "z09": {
+   "tier": "scope",
+   "split": "development",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    false
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true
+   ]
+  },
+  "z10": {
+   "tier": "scope",
+   "split": "test",
+   "right_within_set_with_0_pool_wordings": [
+    true,
+    true,
+    true
+   ],
+   "right_within_set_with_24_pool_wordings": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "pairs_of_members_asking_different_relations": {
+  "slot": {
+   "pairs": 56,
+   "median_share_of_places_edited": 0.25,
+   "same_words_in_another_order": 0
+  },
+  "synonym": {
+   "pairs": 25,
+   "median_share_of_places_edited": 0.286,
+   "same_words_in_another_order": 0
+  },
+  "scope": {
+   "pairs": 41,
+   "median_share_of_places_edited": 0.389,
+   "same_words_in_another_order": 13
+  }
+ }
+}

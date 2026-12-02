@@ -11,7 +11,16 @@ than the 512 classes, so the comparison is slightly unfavourable to it.
 
     python3 -W ignore scripts/score_dictionary_stream_with_mixer.py                       both arms, default paths
     python3 -W ignore scripts/score_dictionary_stream_with_mixer.py --arms plain          the counting learner alone
+    python3 -W ignore scripts/score_dictionary_stream_with_mixer.py --pixels --out X      a sign is the bitmap of its
+                                                   printed cell (scripts.etym.dictionary_parts.cell, face 0): the
+                                                   learner is told only which cells are alike, as a reader of clean
+                                                   print can see for itself; no character code reaches it
     python3 -W ignore scripts/score_dictionary_stream_with_mixer.py --corpus X --out Y
+    python3 -W ignore scripts/score_dictionary_stream_with_mixer.py --corpus artifacts/word_graph_v1/corpus.json \
+        --classes-from artifacts/dictionary_stream_v1/corpus.json --out references/evidence/word_graph_v1/mixer_comparator.json
+                                                   the five-book windows of the word-graph study, scored on the 512
+                                                   classes the causal network kept from the earlier corpus (expected
+                                                   eligible positions: 348,406)
 
 Arms: `plain` (counted views, joined by units that learn; E64's settings for English with Latin-letter word views) and
 `field` (the same with the field of meaning images as registered in E76/E77: the signs' vectors at four time scales,
@@ -22,6 +31,7 @@ it reads the held windows (every glyph still predicted before it is learned from
 
 import argparse
 import copy
+import hashlib
 import json
 import resource
 import sys
@@ -41,44 +51,66 @@ SEP, NEW = 0, 1
 FIELD = dict(field_scales=(0.5, 0.9, 0.98, 0.995), field_rate=0.1, field_learn=16, field_vector_rate=0.01, field_sign_gain=True, field_pairs=18, field_reset=True)
 
 
-def stream(windows, index):
-    """The windows as one sign stream, each closed by the separator; which positions are scored; each position's source."""
-    ids, scored, source = [], [], []
+def stream(windows, index, ident, classes):
+    """The windows as one sign stream, each closed by the separator; which positions are scored (after a window's
+    first glyph, as for the recurrent predictor), which of those are of the 512 classes; each position's source."""
+    ids, scored, eligible, source = [], [], [], []
     for src, w in windows:
-        ids.extend(index.get(c, NEW) for c in w)
+        ids.extend(index.get(ident(c), NEW) for c in w)
         ids.append(SEP)
-        scored.extend([False] + [True] * (len(w) - 1) + [False])  # a window's first glyph is given, as for the recurrent predictor
+        scored.extend([False] + [True] * (len(w) - 1) + [False])
+        eligible.extend([False] + [c in classes for c in w[1:]] + [False])
         source.extend([src] * (len(w) + 1))
-    return np.asarray(ids, np.int64), np.asarray(scored, bool), np.asarray(source)
+    return np.asarray(ids, np.int64), np.asarray(scored, bool), np.asarray(eligible, bool), np.asarray(source)
+
+
+def windows_of(path):
+    """Training and held windows as (source, text): the dictionary stream ("lm") or the word-graph study ("windows")."""
+    data = json.loads(Path(path).read_text())
+    if "lm" in data:
+        return data["lm"]
+    w = data["windows"]
+    return [(r[0], r[-1]) for r in w["train"]], [(r[0], r[-1]) for r in w["development"]]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--corpus", default=str(ROOT / "artifacts/dictionary_stream_v1/corpus.json"))
     ap.add_argument("--out", default=str(ROOT / "references/evidence/dictionary_stream_v1/mixer_comparator.json"))
+    ap.add_argument("--classes-from", default="", help="a corpus whose training windows fix the 512 scored classes (default: the corpus itself)")
+    ap.add_argument("--pixels", action="store_true", help="identify a sign by the bitmap of its printed cell instead of its character code")
     ap.add_argument("--arms", nargs="+", default=["plain", "field"], choices=["plain", "field"])
     ap.add_argument("--bits", type=int, default=21, help="log2 of the cells of a view's table")
     ap.add_argument("--dim", type=int, default=64, help="numbers a side of the field's vectors")
     a = ap.parse_args()
-    train, held = json.loads(Path(a.corpus).read_text())["lm"]
+    train, held = windows_of(a.corpus)
     counts_c = Counter("".join(w for _, w in train))
-    classes = set(sorted(counts_c, key=lambda c: (-counts_c[c], c))[:512])  # the recurrent predictor's 512 target classes
-    vocab = ["<sep>", "<new>"] + sorted(counts_c)
+    counts_k = Counter("".join(w for _, w in windows_of(a.classes_from)[0])) if a.classes_from else counts_c
+    classes = set(sorted(counts_k, key=lambda c: (-counts_k[c], c))[:512])  # the recurrent predictor's 512 target classes
+    ident = lambda c: c
+    if a.pixels:  # a sign is a cell's bitmap: nothing of the transcription reaches the learner but which cells are alike
+        from scripts.etym.dictionary_parts import cell
+        bitmap = {}
+        ident = lambda c: bitmap[c] if c in bitmap else bitmap.setdefault(c, hashlib.sha256(np.asarray(cell(c, 0)).tobytes()).hexdigest())
+    shown = {}
+    for c in sorted(counts_c):
+        shown.setdefault(ident(c), c)  # one character to stand for each sign (for the word views only)
+    vocab = ["<sep>", "<new>"] + sorted(shown)
     index = {c: i for i, c in enumerate(vocab)}
     n = len(vocab)
-    tr, _, _ = stream(train, index)
-    he, he_scored, he_source = stream(held, index)
-    eligible = he_scored & np.isin(he, [index[c] for c in classes])
+    tr, _, _, _ = stream(train, index, ident, classes)
+    he, he_scored, eligible, he_source = stream(held, index, ident, classes)
     ids = np.concatenate([tr, he])
     counts = np.bincount(tr, minlength=n)
     letter = np.zeros(n, np.int64)  # word views over Latin letters only (a run of Chinese characters is not a word)
     seen = {}
-    for i, c in enumerate(vocab):
+    for i, k in enumerate(vocab[2:], 2):
+        c = shown[k]
         if len(c) == 1 and ord(c) < 0x250 and (c.isalpha() or c == "'"):
             letter[i] = seen.setdefault(c.lower(), len(seen) + 1)
     S = e64.ENGLISH
     table = mixer.views(**S["views"])
-    res = dict(corpus=str(a.corpus), training_windows=len(train), held_windows=len(held), signs=n, training_signs=int(len(tr)), held_glyphs_after_the_first=int(he_scored.sum()),
+    res = dict(corpus=str(a.corpus), signs_are="bitmaps of printed cells" if a.pixels else "character codes", training_windows=len(train), held_windows=len(held), signs=n, training_signs=int(len(tr)), held_glyphs_after_the_first=int(he_scored.sum()),
                eligible_held_glyphs=int(eligible.sum()), table_cells_log2=a.bits, note="bits per eligible held glyph; one pass over the training windows on one CPU core", arms={})
     for arm in a.arms:
         extra = dict(FIELD, field_vectors=mixer.neighbour_vectors(tr, n, dim=a.dim)) if arm == "field" else {}
@@ -99,7 +131,7 @@ def main():
         print(json.dumps({arm: out}), flush=True)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
-    print("eligible held glyphs:", res["eligible_held_glyphs"], "(the recurrent predictor's count: 321,136 of 328,543)")
+    print("eligible held glyphs:", res["eligible_held_glyphs"], "(the recurrent predictors' counts: 321,136 on the dictionary stream, 348,406 on the five-book windows)")
 
 
 if __name__ == "__main__":
