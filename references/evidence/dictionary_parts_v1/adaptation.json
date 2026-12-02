@@ -1,0 +1,181 @@
+{
+  "fit": {
+    "other_face_unavailable": 369,
+    "parent": "e5ec0c1bb14c667b5b41bcfc8a0c4cfea0faa9ba80cb4838e50b05700107607a",
+    "arms": {
+      "one_face": {
+        "losses": [
+          0.0027608674901132366,
+          0.002490365899549489,
+          0.0011851064424781702,
+          0.0005325604941098745,
+          0.00014107670189466792,
+          0.00011152752483164081,
+          0.00010120833799735887,
+          9.585990553897149e-05
+        ],
+        "seconds": 9.063514329493046,
+        "peak_bytes": 745191424,
+        "weights": "af63aee8985a0b8de94fd04d96df3a7269a561ac363d681b90ceeaa9e820dbcd"
+      },
+      "two_faces": {
+        "losses": [
+          0.4153039519720102,
+          0.1083808646553952,
+          0.03328047502435194,
+          0.015578311211583571,
+          0.009762294662514413,
+          0.007259302406213969,
+          0.0062814130127884955,
+          0.00551575619452479
+        ],
+        "seconds": 8.069467318244278,
+        "peak_bytes": 744143360,
+        "weights": "a04fc32b612f26c31023fe009c472bcb10070e859117782b4cafc74a27ee923c"
+      }
+    },
+    "font_hashes": {
+      "DejaVuSerif.ttf": "8f2c103bfa3fd5de71f1b92b18f21906b5a26871fb7e19a9a4c9af539c3cc7ab",
+      "ukai.ttc": "cfc758e69386a21bade8cb3b373fda20d7f2fac6e8904ced2ded98588b63e274",
+      "LiberationSerif-Regular.ttf": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65",
+      "uming.ttc": "fe952e55617275142d9cefd4d79eade4df446517b0478b2567d9bc7df49f70e2"
+    }
+  },
+  "conditions": {
+    "en-sans": {
+      "one_face": {
+        "correct": 11700,
+        "n": 11878,
+        "accuracy": 0.9850143121737667,
+        "macro_recall": 0.9481314591794034,
+        "represented_labels": 204
+      },
+      "two_faces": {
+        "correct": 11685,
+        "n": 11878,
+        "accuracy": 0.9837514733120054,
+        "macro_recall": 0.9391764959817889,
+        "represented_labels": 204
+      },
+      "omitted": 0,
+      "paired95": [
+        -0.0026052992847327206,
+        8.482830663540605e-05
+      ],
+      "delta": -0.0012628388617612393
+    },
+    "en-serif": {
+      "one_face": {
+        "correct": 7464,
+        "n": 11878,
+        "accuracy": 0.6283886176123926,
+        "macro_recall": 0.4432863811564014,
+        "represented_labels": 204
+      },
+      "two_faces": {
+        "correct": 10474,
+        "n": 11878,
+        "accuracy": 0.881798282539148,
+        "macro_recall": 0.745212259065679,
+        "represented_labels": 204
+      },
+      "omitted": 0,
+      "paired95": [
+        0.24480935304798515,
+        0.26208476382038953
+      ],
+      "delta": 0.2534096649267554
+    },
+    "en-transfer": {
+      "one_face": {
+        "correct": 5214,
+        "n": 11878,
+        "accuracy": 0.4389627883482068,
+        "macro_recall": 0.18577919712493746,
+        "represented_labels": 204
+      },
+      "two_faces": {
+        "correct": 6649,
+        "n": 11878,
+        "accuracy": 0.559774372790032,
+        "macro_recall": 0.28404942177906795,
+        "represented_labels": 204
+      },
+      "omitted": 0,
+      "paired95": [
+        0.11320202002507322,
+        0.1289779379808799
+      ],
+      "delta": 0.12081158444182523
+    },
+    "zh-sans": {
+      "one_face": {
+        "correct": 414,
+        "n": 567,
+        "accuracy": 0.7301587301587301,
+        "macro_recall": 0.7261086565210276,
+        "represented_labels": 194
+      },
+      "two_faces": {
+        "correct": 403,
+        "n": 567,
+        "accuracy": 0.7107583774250441,
+        "macro_recall": 0.7199599083619702,
+        "represented_labels": 194
+      },
+      "omitted": 0,
+      "paired95": [
+        -0.04409171075837742,
+        0.0018077601410932337
+      ],
+      "delta": -0.019400352733686066
+    },
+    "zh-serif": {
+      "one_face": {
+        "correct": 251,
+        "n": 567,
+        "accuracy": 0.4426807760141093,
+        "macro_recall": 0.4355915562101129,
+        "represented_labels": 194
+      },
+      "two_faces": {
+        "correct": 272,
+        "n": 567,
+        "accuracy": 0.47971781305114636,
+        "macro_recall": 0.4854197349042709,
+        "represented_labels": 194
+      },
+      "omitted": 0,
+      "paired95": [
+        -4.4091710758374914e-05,
+        0.07231040564373897
+      ],
+      "delta": 0.037037037037037035
+    },
+    "zh-transfer": {
+      "one_face": {
+        "correct": 22,
+        "n": 502,
+        "accuracy": 0.043824701195219126,
+        "macro_recall": 0.03755175983436853,
+        "represented_labels": 184
+      },
+      "two_faces": {
+        "correct": 63,
+        "n": 502,
+        "accuracy": 0.1254980079681275,
+        "macro_recall": 0.13234989648033124,
+        "represented_labels": 184
+      },
+      "omitted": 65,
+      "paired95": [
+        0.053784860557768925,
+        0.10956175298804781
+      ],
+      "delta": 0.08167330677290836
+    },
+    "en-passes": true,
+    "zh-passes": true
+  },
+  "pixels": "ac7762d19ce81066b4f6593b330eb28f68ddd5d228bee6c627b8c3fe92c38b51"
+}

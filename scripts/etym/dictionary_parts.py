@@ -36,9 +36,27 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-@lru_cache(maxsize=8)
+def typeface(face,latin):
+    if face < 2:
+        return FONTS[face],2
+    base=Path('/usr/share/fonts/truetype')
+    paths={2: ('dejavu/DejaVuSerif.ttf','arphic/ukai.ttc'),
+           3: ('liberation/LiberationSerif-Regular.ttf','arphic/uming.ttc')}
+    return base/paths[face][0 if latin else 1],0
+
+
+@lru_cache(maxsize=16)
 def font(face,size):
-    return ImageFont.truetype(str(FONTS[face]),size,index=2)
+    path,index=typeface(face,size==16)
+    return ImageFont.truetype(str(path),size,index=index)
+
+
+@lru_cache(maxsize=8)
+def coverage(face,latin):
+    path,index=typeface(face,latin)
+    with TTFont(path,fontNumber=index) as ttf:
+        return frozenset(ttf.getBestCmap())
+
 
 
 @lru_cache(maxsize=24000)
