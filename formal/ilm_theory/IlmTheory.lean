@@ -30,3 +30,4 @@ import IlmTheory.Compact
 import IlmTheory.Passage
 import IlmTheory.Beside
 import IlmTheory.Field
+import IlmTheory.Graph
