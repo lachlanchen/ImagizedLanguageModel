@@ -234,12 +234,21 @@ def main():
         assert row['member']==row['sha256']+'.png'
     plates.insert(0,(inventory['file'],inventory['items'],inventory['file']+'.pptx'))
     editable_comparisons[inventory['file']]=(inventory_counts,270/32)
+    modifier=read(EVIDENCE/'pictured_modifiers_v1/figure.json')
+    modifier_result=EVIDENCE/'pictured_modifiers_v1/result.json'
+    assert modifier['result']==hash_file(modifier_result)
+    trial=read(modifier_result)
+    assert hash_file(ARCHIVES/'pictured_modifier_outputs.zip')==modifier['archive']
+    modifier_counts=[[sum(trial['routes'][f'{mode}/{lang}/{kind}']['correct'] for kind in ('stage','order','gloss')) for mode in ('fragment','local','pooled','ordered')] for lang in ('en','zh')]
+    assert list(modifier['series'].values())==modifier_counts
+    plates.insert(1,(modifier['file'],modifier['items'],modifier['file']+'.pptx'))
+    editable_comparisons[modifier['file']]=(modifier_counts,250/20)
     pdf=PAPER/'manuscript.pdf'
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==16, len(paper)
-        for page,(filename,items,deck) in zip((0,1,2,3,4,5,6,7,8,10,11,12,13,15),plates,strict=True):
+        assert len(paper)==17, len(paper)
+        for page,(filename,items,deck) in zip((0,1,2,3,4,5,6,7,8,9,11,12,13,14,16),plates,strict=True):
             expected=Counter()
             for row in items:
                 with ZipFile(ARCHIVES/row['archive']) as original:
@@ -305,11 +314,11 @@ def main():
                     assert all(abs(r[k+1]-series[k][j])<1e-12 for j,r in enumerate(data) for k in range(3))
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
-        assert '66,987' in paper[14].get_text() and '256 pairs' in ' '.join(paper[14].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=16,page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+        assert '66,987' in paper[15].get_text() and '256 pairs' in ' '.join(paper[15].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=17,pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
-    print('Verified fourteen figure panels against original output archives and checked the editable score charts.')
+    print('Verified fifteen figure panels against original output archives and checked the editable score charts.')
 
 
 if __name__=='__main__':

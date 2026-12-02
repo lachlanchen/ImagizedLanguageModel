@@ -2,6 +2,10 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+Changing a pictured question from “show oracle” to “show bronze” should change the specimen in the answer. A new CPU reader followed both sides of 8/20 English and 6/20 Chinese request pairs. The figure shows the same incorrect oracle reply surviving the change on 寮. The previous writer remains available for full histories. [Original outputs and comparison](references/pictured_modifier_result.md) · [Replay the model](models/pictured_modifiers/) · [Current paper](publication/ilm-nature/manuscript.pdf)
+
+![Original Chinese prompts and model replies as the wanted and excluded specimens exchange places](publication/ilm-nature/figures/Reading_which_form_was_requested.png)
+
 A visual writer with 226,612 parameters can answer from a pictured Chinese etymology entry, including handwritten historical forms supplied on the page. On 16 fresh three-stage entries it answered two full-history questions in each language correctly across all six page versions. The same model followed Chinese requests to omit the gloss on only 2/64 original pages and wordings. The first figure shows its actual English output before and after calibrating the printed instruction. [Run the model on the bundled page](models/page_inventory/) · [Measurements and scope failure](references/page_inventory_result.md) · [Current article](publication/ilm-nature/manuscript.pdf)
 
 ![Two raw replies to the same English question about a Chinese character and the scores on six page edits](publication/ilm-nature/figures/When_a_specimen_is_absent.png)

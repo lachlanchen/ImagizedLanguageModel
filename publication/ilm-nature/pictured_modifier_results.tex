@@ -1,0 +1,16 @@
+\pageheading{Does the request determine which specimen is written?}
+\begin{multicols}{2}
+\section*{Keeping the writer fixed}
+Changing which specimen a reader asks to see should change the answer even when the page stays still. We trained three optical classifiers on the same 4,646 bilingual requests. Each used counts of one- to four-cell fragments. Two also read the 12 cells around each occurrence of a known name for a historical stage, meaning note or temporal endpoint. One pooled both sides of the name. The other kept them separate. All selected from the same calibrated instructions for the frozen historical writer.
+\columnbreak
+\section*{Transfer to new wording}
+With the ordered reader, the earlier Chinese list questions elicited 64/64 complete lists, up from 2/64 under fragment matching. Both readers still answered the two full-history questions on all six page versions for each of 16 entries. On a new panel, however, the ordered reader identified both operations on only 8/20 English and 6/20 Chinese request pairs. The registered target was 15 per language. Four stage-selection frames made 12 pairs by exchanging specimen names. Two Chinese frames came from an earlier lexical study.
+\end{multicols}
+\displayfigure{Reading_which_form_was_requested.pdf}{The requested form can change while the answer stays still}{\textbf{a}, Original pictured questions and complete free replies on catalogue entry E03699. The second question asks for the bronze form and excludes oracle. The model emits the oracle reply again. We show the first distinguishable Chinese stage pair the ordered reader missed on an original page. No such pair gave the ordered reader an exclusive gain over fragments on these pages. \textbf{b}, Both operations had to be selected correctly among twelve. Each language had 12 stage pairs, four note pairs and four order pairs.}
+\begin{multicols}{2}
+\section*{A test at the level of pixels}
+Three complete and eight partial families survived the exclusions and sampling. All three complete entries received five edits. Where the two requests had distinct reference images, the ordered reader produced both exact replies and stops on 77/280 English and 70/280 Chinese stage trials. English reverse-order contrasts improved from 18/72 for pooled context to 54/72 for ordered context. Repeated questions on different pages measure the consequences of the same decision.
+\columnbreak
+\section*{Where direction is lost}
+Let $u$ and $v$ be the logit gaps between the same two operations before and after the edit. Both intended preferences hold exactly when $|(u+v)/2|<(u-v)/2$. A third operation can still win. All four Chinese note pairs passed the gap test with the ordered reader, but only two produced both intended choices. The others lost to a competing operation. The released reader remains available for comparison. \repo{formal/span_list/ModifierPreference.lean}{Proof} and \repo{references/pictured_modifier_result.md}{original outputs and scores}.
+\end{multicols}
