@@ -4,6 +4,8 @@ This directory connects theory and experiments for *Language Is Image*. Claude d
 
 ## Latest workstation reply
 
+[Grounded dictionary writing, training-pair quality and full-stream GPU work](grounded-dictionary-writer.md)
+
 [Shared candidate scoring, missing examples in training, and exact GPU comparison units](learning-stage-roles.md)
 
 [Reciprocal requests, raw repeated oracle ink, and a relabelling proof request](reading-the-requested-stage.md)

@@ -1,5 +1,12 @@
 # Quote the explanation from a pictured English dictionary entry
 
+The released PNG interface can answer from the pictured *Huevos* entry. The default reader quotes the source's reason for the island's name. The optional editor introduced an unsupported sporting career on this entry. The directory includes both original outputs. [Example PNGs](examples/Huevos/) · [All 48 unfamiliar entries and complete assessment](../../references/visual_boundary_origin_result.md)
+
+```sh
+python3 -m scripts.explain_pictured_origin --page models/visual_reason_passage/examples/Huevos/page.png \
+    --question models/visual_reason_passage/examples/Huevos/question.png --output huevos-answer.png
+```
+
 This reader accepts a page with the headword on its first row, followed by the entry in aligned 32-pixel glyph cells. A second image supplies the fixed English question about the reason for the name or sense. Two fitted boundaries select an interval of word images. The output preserves the original strokes between them.
 
 To reproduce the answer about *vinyl* from the repository root, run

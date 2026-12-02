@@ -412,10 +412,34 @@ def main():
     assert list(boundary['series'].values())==bc
     plates.insert(9,(boundary['file'],boundary['items'],boundary['file']+'.pptx'))
     editable_comparisons[boundary['file']]=(bc,9)
+    origin_dir=EVIDENCE/'visual_boundary_origins'
+    origins=read(origin_dir/'figure.json')
+    oa=read(origin_dir/'assessment.json')
+    assert origins['assessment']==hash_file(origin_dir/'assessment.json')
+    assert origins['archive']==oa['archive']==hash_file(ARCHIVES/'visual_boundary_origins.zip')
+    assert origins['strips']==hash_file(ARCHIVES/'visual_origin_figure_ink.zip')
+    from scripts.figure_natural_reasons import tighten
+    from scripts.evaluate_visual_clause_split import as_png
+    with ZipFile(ARCHIVES/'visual_boundary_origins.zip') as raw, ZipFile(ARCHIVES/'visual_origin_figure_ink.zip') as display:
+        for detail in origins['details']:
+            spec=detail['original']
+            full=raw.read(spec['member'])
+            assert sha256(full).hexdigest()==spec['sha256']
+            with Image.open(BytesIO(full)) as im:
+                strip=as_png(im.crop(spec['box_xyxy']))
+            assert strip==display.read(detail['native'])
+            assert tighten(strip)==display.read(detail['display'])
+    arm_order=('reader','literal','learned')
+    counts_origin=[[oa['counts'][arm][key] for arm in arm_order] for key in ('grounded','complete')]
+    assert list(origins['series'].values())==counts_origin
+    for suffix in ('.pdf','.png','.pptx'):
+        name=origins['file']+suffix
+        assert hash_file(FIG/name)==origins['outputs'][name]
+    plates.insert(10,(origins['file'],origins['items'],origins['file']+'.pptx'))
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==21, len(paper)
-        for page,(filename,items,deck) in zip((0,1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17,18,20),plates,strict=True):
+        assert len(paper)==22, len(paper)
+        for page,(filename,items,deck) in zip((0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,21),plates,strict=True):
             expected=Counter()
             for row in items:
                 with ZipFile(ARCHIVES/row['archive']) as original:
@@ -437,6 +461,15 @@ def main():
                     book=load_workbook(BytesIO(slides.read(next(n for n in slides.namelist() if n.endswith('.xlsx')))),read_only=True)
                     rows=list(book.active.values)[1:];book.close()
                     assert all(r[j+1]==numeric[j][i] for i,r in enumerate(rows) for j in range(2))
+                if filename==origins['file']:
+                    chart_xml, = [n for n in slides.namelist() if '/charts/' in n and n.endswith('/chart1.xml')]
+                    chart=etree.fromstring(slides.read(chart_xml))
+                    vals=[[int(v.text) for v in r.xpath('.//*[local-name()="val"]//*[local-name()="pt"]/*[local-name()="v"]')] for r in chart.xpath('//*[local-name()="ser"]')]
+                    assert vals==counts_origin
+                    workbook=load_workbook(BytesIO(slides.read(next(n for n in slides.namelist() if n.endswith('.xlsx')))),read_only=True)
+                    rows=list(workbook.active.values);workbook.close()
+                    assert rows[0][1::2]==tuple(origins['series'])
+                    assert rows[1:]==[(k,a,k,b) for k,a,b in zip(origins['categories'],*counts_origin,strict=True)]
                 if filename==transfer['file']:
                     rects=[d['rect'].width for d in plate[0].get_drawings() if d['type']=='f']
                     assert len(rects)==6 and all(abs(w-300*n/1776)<.002 for w,n in zip(rects,sum(counts,[]),strict=True))
@@ -482,7 +515,7 @@ def main():
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
         assert '66,987' in paper[-2].get_text() and '256 pairs' in ' '.join(paper[-2].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=21,whole_source_boundary=boundary['study'],subject_selection=pointer['research'],clause_splitting=clause['assessment'],contextual_edits=ctx['study'],paired_reasons=paired['result'],natural_reasons=natural['result'],inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+    result=dict(paper=hash_file(pdf),pages=22,origin_transfer=origins['assessment'],whole_source_boundary=boundary['study'],subject_selection=pointer['research'],clause_splitting=clause['assessment'],contextual_edits=ctx['study'],paired_reasons=paired['result'],natural_reasons=natural['result'],inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
     print(f'Verified {len(index)} figure panels against original output archives and checked the editable score charts.')

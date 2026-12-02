@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "file": "Answering_from_a_dictionary_page",
+  "dimensions": {
+    "png_px": [
+      1968,
+      1680
+    ],
+    "pdf_pt": [
+      492,
+      420
+    ],
+    "pptx_emu": [
+      6248400,
+      5334000
+    ],
+    "slides": 1,
+    "png_dpi": 288
+  },
+  "panel": 24,
+  "arms": [
+    "reader",
+    "literal",
+    "learned"
+  ],
+  "categories": [
+    "Passage reader",
+    "Literal boundary",
+    "Learned boundary"
+  ],
+  "series": {
+    "Grounded explanation": [
+      22,
+      15,
+      18
+    ],
+    "Complete two-sentence answer": [
+      0,
+      0,
+      0
+    ]
+  },
+  "picks": [
+    "origin/000",
+    "origin/001"
+  ],
+  "details": [
+    {
+      "case": "origin/000",
+      "label": "Page and reader",
+      "arm": "page",
+      "original": {
+        "member": "origin/000/page.png",
+        "sha256": "151b1efe5eb07e0860ca9f0e728330b476e6d3e61f90ee016e8310aee00370ac",
+        "original_size_px": [
+          2528,
+          160
+        ],
+        "box_xyxy": [
+          544,
+          64,
+          2112,
+          96
+        ]
+      },
+      "equivalent": [
+        {
+          "member": "origin/000/reader.png",
+          "sha256": "12b1807547162c04e99e7b4abd8205ac9b2be7e3b97cf9d2dc01c50e2a73af89",
+          "original_size_px": [
+            2528,
+            128
+          ],
+          "box_xyxy": [
+            544,
+            32,
+            2112,
+            64
+          ]
+        }
+      ],
+      "readback": "It may also come from the alleged Columbus quote,",
+      "native": "origin/000/00-native.png",
+      "native_sha256": "7934c4309ae2ac9609a6ba522e198c9adb0397792890fe5d043e6cbaa245b40f",
+      "native_size_px": [
+        1568,
+        32
+      ],
+      "display": "origin/000/00-display.png",
+      "display_sha256": "18b61196ae21f9f921f669751f01c1ccc95384368bdaaed77862d67ba8eff9b3",
+      "display_size_px": [
+        427,
+        32
+      ]
+    },
+    {
+      "case": "origin/000",
+      "label": "First group ends",
+      "arm": "learned",
+      "original": {
+        "member": "origin/000/learned.png",
+        "sha256": "755ddbb3586b1d39cd3117bd385614153c99db22b669ad68f57c8da29502bf57",
+        "original_size_px": [
+          2496,
+          192
+        ],
+        "box_xyxy": [
+          544,
+          32,
+          1280,
+          64
+        ]
+      },
+      "equivalent": [],
+      "readback": "It may also come from .",
+      "native": "origin/000/01-native.png",
+      "native_sha256": "d7e040c15e996b40f6975236c5d158414d242fc626cc2a3de68c1ca0f0d9b4a7",
+      "native_size_px": [
+        736,
+        32
+      ],
+      "display": "origin/000/01-display.png",
+      "display_sha256": "33d7d3817b17a1f4b9b7e39f4dd9cd0d7fcd2183b1499515b1bbb962f32e479f",
+      "display_size_px": [
+        189,
+        32
+      ]
+    },
+    {
+      "case": "origin/000",
+      "label": "Second group starts",
+      "arm": "learned",
+      "original": {
+        "member": "origin/000/learned.png",
+        "sha256": "755ddbb3586b1d39cd3117bd385614153c99db22b669ad68f57c8da29502bf57",
+        "original_size_px": [
+          2496,
+          192
+        ],
+        "box_xyxy": [
+          0,
+          96,
+          864,
+          128
+        ]
+      },
+      "equivalent": [],
+      "readback": "The alleged Columbus quote,",
+      "native": "origin/000/02-native.png",
+      "native_sha256": "be7e988f1b0b7528d54aaa42c5ab98b56b05c74272045f27a67ba53d7e4240d9",
+      "native_size_px": [
+        864,
+        32
+      ],
+      "display": "origin/000/02-display.png",
+      "display_sha256": "ccd32d43ce5fccbbef2613b3656a9b34f8d1832f25a3b70147963cc7376b00ac",
+      "display_size_px": [
+        244,
+        32
+      ]
+    },
+    {
+      "case": "origin/001",
+      "label": "Dictionary page",
+      "arm": "page",
+      "original": {
+        "member": "origin/001/page.png",
+        "sha256": "9b079d402178d5ac7b733d4514d8c270e58a606969e5709e0a9961bf82255d97",
+        "original_size_px": [
+          2496,
+          96
+        ],
+        "box_xyxy": [
+          1024,
+          32,
+          1728,
+          64
+        ]
+      },
+      "equivalent": [],
+      "readback": "Spanish huevo (“egg”).",
+      "native": "origin/001/03-native.png",
+      "native_sha256": "e38b36663463dd8af861d84c9169c10b9f287fb48373fac322bc8e93d4a30fd1",
+      "native_size_px": [
+        704,
+        32
+      ],
+      "display": "origin/001/03-display.png",
+      "display_sha256": "66ef8a16fbf7002c262fcf511d53fcd26c0172cc1d4a72a35e00848f989df349",
+      "display_size_px": [
+        203,
+        32
+      ]
+    },
+    {
+      "case": "origin/001",
+      "label": "Passage reader",
+      "arm": "reader",
+      "original": {
+        "member": "origin/001/reader.png",
+        "sha256": "06883adafe1cd29fe998fec7ad2a174c1cfbd7ba967c4e64b6e7ad1619053f2c",
+        "original_size_px": [
+          2336,
+          32
+        ],
+        "box_xyxy": [
+          0,
+          0,
+          2336,
+          32
+        ]
+      },
+      "equivalent": [],
+      "readback": "The island is named for the ease of gathering iguana and bird eggs there.",
+      "native": "origin/001/04-native.png",
+      "native_sha256": "06883adafe1cd29fe998fec7ad2a174c1cfbd7ba967c4e64b6e7ad1619053f2c",
+      "native_size_px": [
+        2336,
+        32
+      ],
+      "display": "origin/001/04-display.png",
+      "display_sha256": "fb626e81856d7a6cbce420feebf0fda3e119dabf5a9b6b9f1953dd927fa90202",
+      "display_size_px": [
+        629,
+        32
+      ]
+    },
+    {
+      "case": "origin/001",
+      "label": "First group ends",
+      "arm": "learned",
+      "original": {
+        "member": "origin/001/learned.png",
+        "sha256": "8b3e1e511ee15cab76d83f7bdbd3ef27c3f05fffc535b00712a39c9a37cde32b",
+        "original_size_px": [
+          2464,
+          96
+        ],
+        "box_xyxy": [
+          640,
+          0,
+          1632,
+          32
+        ]
+      },
+      "equivalent": [
+        {
+          "member": "origin/001/literal.png",
+          "sha256": "8b3e1e511ee15cab76d83f7bdbd3ef27c3f05fffc535b00712a39c9a37cde32b",
+          "original_size_px": [
+            2464,
+            96
+          ],
+          "box_xyxy": [
+            640,
+            0,
+            1632,
+            32
+          ]
+        }
+      ],
+      "readback": "who is currently a free agent .",
+      "native": "origin/001/05-native.png",
+      "native_sha256": "cb19e334652610af1f76e7aad94c203d8585d37c5aa5ac9ac1cb1d00fa965885",
+      "native_size_px": [
+        992,
+        32
+      ],
+      "display": "origin/001/05-display.png",
+      "display_sha256": "2cf92129b8a338eaf27197d2ba49f47a8e09e4e8c3bb4ef013cce2e86ee352ae",
+      "display_size_px": [
+        258,
+        32
+      ]
+    },
+    {
+      "case": "origin/001",
+      "label": "Second group starts",
+      "arm": "learned",
+      "original": {
+        "member": "origin/001/learned.png",
+        "sha256": "8b3e1e511ee15cab76d83f7bdbd3ef27c3f05fffc535b00712a39c9a37cde32b",
+        "original_size_px": [
+          2464,
+          96
+        ],
+        "box_xyxy": [
+          0,
+          64,
+          864,
+          96
+        ]
+      },
+      "equivalent": [
+        {
+          "member": "origin/001/literal.png",
+          "sha256": "8b3e1e511ee15cab76d83f7bdbd3ef27c3f05fffc535b00712a39c9a37cde32b",
+          "original_size_px": [
+            2464,
+            96
+          ],
+          "box_xyxy": [
+            0,
+            64,
+            864,
+            96
+          ]
+        }
+      ],
+      "readback": "He most recently played for",
+      "native": "origin/001/06-native.png",
+      "native_sha256": "1e1419d9e50486140fc33963b0356f0bdf7d8f0a60c20280b8b716e71fa53d8e",
+      "native_size_px": [
+        864,
+        32
+      ],
+      "display": "origin/001/06-display.png",
+      "display_sha256": "144325ac4a3aba39d9c52fab017e9d5cdc770af39b6de709ada45bb53cd251d6",
+      "display_size_px": [
+        239,
+        32
+      ]
+    }
+  ],
+  "items": [
+    {
+      "archive": "visual_origin_figure_ink.zip",
+      "member": "origin/000/00-display.png",
+      "sha256": "18b61196ae21f9f921f669751f01c1ccc95384368bdaaed77862d67ba8eff9b3"
+    },
+    {
+      "archive": "visual_origin_figure_ink.zip",
+      "member": "origin/000/01-display.png",
+      "sha256": "33d7d3817b17a1f4b9b7e39f4dd9cd0d7fcd2183b1499515b1bbb962f32e479f"
+    },
+    {
+      "archive": "visual_origin_figure_ink.zip",
+      "member": "origin/000/02-display.png",
+      "sha256": "ccd32d43ce5fccbbef2613b3656a9b34f8d1832f25a3b70147963cc7376b00ac"
+    },
+    {
+      "archive": "visual_origin_figure_ink.zip",
+      "member": "origin/001/03-display.png",
+      "sha256": "66ef8a16fbf7002c262fcf511d53fcd26c0172cc1d4a72a35e00848f989df349"
+    },
+    {
+      "archive": "visual_origin_figure_ink.zip",
+      "member": "origin/001/04-display.png",
+      "sha256": "fb626e81856d7a6cbce420feebf0fda3e119dabf5a9b6b9f1953dd927fa90202"
+    },
+    {
+      "archive": "visual_origin_figure_ink.zip",
+      "member": "origin/001/05-display.png",
+      "sha256": "2cf92129b8a338eaf27197d2ba49f47a8e09e4e8c3bb4ef013cce2e86ee352ae"
+    },
+    {
+      "archive": "visual_origin_figure_ink.zip",
+      "member": "origin/001/06-display.png",
+      "sha256": "144325ac4a3aba39d9c52fab017e9d5cdc770af39b6de709ada45bb53cd251d6"
+    }
+  ],
+  "selection": [
+    "First grounded learned reply with failed two-sentence form",
+    "First grounded reader reply losing grounding after the learned edit"
+  ],
+  "selection_order": "First 24 in frozen source roster order",
+  "assessment": "2ecf709f95a40a7a0bfbf17611bff4091b65bbce053c72292d65ae399d057b7d",
+  "archive": "b2ec980a1948d604e2af5fcf9078f5000d3a631bc19a2c93e238c552f9eb5de2",
+  "original_archive": "publication/ilm-nature/evidence/visual_boundary_origins.zip",
+  "strips": "7080aaed04d0626c8e88048a52b59e68c6c342561280b0ef75d4e9a08853ed65",
+  "excerpt_archive": "publication/ilm-nature/evidence/visual_origin_figure_ink.zip",
+  "attribution": "Wiktionary contributors via Wiktextract and Kaikki, CC BY-SA 4.0",
+  "outputs": {
+    "Answering_from_a_dictionary_page.pdf": "c15db60e44a9b18d5741b5aa425d44753081246c8e217da5268879f5721bebd7",
+    "Answering_from_a_dictionary_page.png": "0b83c47d8058a79e8d47e294c719861b9a829fe4292310bf3950f61227a6663e",
+    "Answering_from_a_dictionary_page.pptx": "5310426064e8dcc120a6e7dbb496e6820ece897b1d5b62e2b6c45ceb008bb984"
+  },
+  "builder_sha256": "08c69a96f94004320604036ade1f27e370879a9458e7321249845fe116dd960b",
+  "crop_coordinates": "Pixels from top left of original PNG, x0 y0 x1 y1, exclusive upper bounds",
+  "display_transform": "32-pixel cells in reading order; trim white side bearings, place 2 white columns between characters and 7 between words. Preserve all ink intensities."
+}
