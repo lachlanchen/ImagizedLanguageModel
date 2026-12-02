@@ -2,6 +2,10 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+An independent 202,036-parameter writer can answer a pictured question about **言** with three original inscription images and the source gloss. Its full historical captions were exact on 126/128 requests in each prompt language across 64 held-out entries. Deleting one pictured stage reduced performance to 42/64. The example below is the actual output on 言, a training-family entry. [Run the model](models/sourced_history/) · [Held results and original failures](references/sourced_history_result.md) · [Current paper](publication/ilm-nature/manuscript.pdf)
+
+![One complete ILM answer with oracle, bronze and small-seal specimens for 言](models/sourced_history/examples/yan/answer.png)
+
 This 696,309-parameter writer learned from 28,469 English dictionary entries. Given a pictured question and pictured facts, it wrote *From Latin infundibulum.* On 237 of 240 held word families it included both independently changed source values and stopped on all four page variants. Nine of the first twelve replies added unsupported detail. The current checkpoint runs on CPU. [Run the writer](models/pictured_origin_prose/) · [PDF](publication/ilm-nature/manuscript.pdf)
 
 ![ILM](publication/ilm-nature/figures/Writing_from_two_source_facts.png)
