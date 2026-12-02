@@ -1,0 +1,5 @@
+# Character denominator of the workstation language comparison
+
+The E66 evaluator normalizes the mean token loss by the average number of Unicode characters per token in all two million held characters. Its actual paired score covers the second half of the first 65,535 predictable positions. A fixed common factor preserves rankings between arms on the same positions, but can shift absolute bits per character and any fixed margin expressed in these units.
+
+Before examining that interval's actual length, reconstruct its boundaries using the pinned tokenizer and the original held text. Report the complete held ratio, the ratio over scored positions, the corresponding scale factors for both the full and second-half scores, and whether token boundaries cut a character. Verify that the local text agrees with decoding within those boundaries or report any normalization and byte-split uncertainty. Apply the factor to the finished plain curve without changing any registered curve, source or threshold. Collect no new model predictions. Communicate the effect on absolute units to Claude before interpreting the paired run.
