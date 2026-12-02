@@ -305,6 +305,14 @@ The learner still holds a little that the network does not. Mixed token by token
 \ifdefined\nWideGain
 Making the vectors twice as wide (128 numbers for what stands before a sign and 128 for after) lowers the loss by a further \nWideGain{} bits per token, growing through the stream (\nWideHeld{} of \nWidePredictions{} predictions held): the wide learned field is \nWidePlain{} bits per token below the plain learner, for \nWideCpu{} times the processor time of the narrower one. On characters, starting the vectors from each character's printed picture was worse than starting from its company, and the picture beside the company was no better than company of the same width: the meaning image that helps here is learned from use, not drawn from the glyph.
 \fi
+\ifdefined\nWideGain
+\begin{figure}[!ht]
+\centering
+\input{figures/fig_field.tex}
+\caption{\textbf{A field of meaning images, step by step.} Bits per token on the second half of the first $2^{26}$ tokens of MiniMind's text, every token predicted before it is learned from, tables of $2^{22}$ cells. The passage superposed by counts (E69) and the field (E72) are each added to the plain learner; the field's vectors are then learned while reading (E73) and made twice as wide (E75). Each step was registered before it was run.}
+\label{fig:field}
+\end{figure}
+\fi
 \fi
 \begin{figure}[!ht]
 \centering
