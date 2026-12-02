@@ -299,6 +299,10 @@ The learner still holds a little that the network does not. Mixed token by token
 
 \textbf{A field of meaning images.} Counts cannot generalise: a count belongs to one context, and a passage with no twin in the text is a run of contexts never met. The smallest device that can generalise is continuous. Every sign read adds its vector (its company: what stands before and after it, 128 numbers) to a field that decays at four time scales, about 2, 10, 50 and 200 signs: a bank of leaky integrators, the simplest damped linear system. The field is the superposition of the signs' vectors weighted by the decay raised to their age, it obeys the superposition principle, and it is bounded whatever the text (proved), so the linear units that read it at every question of the code, one shared and one for each kind of last sign, each solve a convex problem on bounded inputs and learn online. Registered on the first $2^{26}$ tokens of MiniMind's text and measured on the second half, the field lowers the loss by \nFieldGain{} bits per token against the plain learner, by \nFieldOnBag{} on top of the passage superposed (\nFieldBoth{} for both), and its gain grows through the stream (\nFieldThird{} over the third quarter, \nFieldLast{} over the last). Development one doubling earlier had shown three quarters as much again, where the counted views kept only a third to a half of theirs: what a unit learns about one context serves every context near it in the field. It costs \nFieldCpu{} times the processor time and \nFieldPeak{} GB, over the 4 GB predicted (\nFieldHeld{} of \nFieldPredictions{} predictions held).
 \fi
+\ifdefined\nLearnGain
+
+\textbf{Vectors learned while reading.} The field's vectors were fixed before reading, each sign's company. Changing one sign's vector moves the field by exactly that sign's share in it, the decay raised to the age of each place where it stood (proved), so the gradient of the readouts' loss with respect to a vector is its share times what the readouts wanted of the field. After each sign the vectors of the last sixteen signs take one such step. Registered on the same tokens, this lowers the loss by a further \nLearnGain{} bits per token against the fixed vectors (\nLearnBagGain{} with the passage superposed), steady through the stream (\nLearnThird{} over the third quarter, \nLearnLast{} over the last), for \nLearnCpu{} times the processor time: the learned field is \nLearnPlain{} bits per token below the plain learner. All \nLearnPredictions{} predictions held, and the test kept nine tenths of the gain development had shown one doubling earlier. With its vectors learned the field is a small recurrent model trained by one step a token, beside counts that keep the facts, and the first part of the learner that generalises over the passage.
+\fi
 \begin{figure}[!ht]
 \centering
 \input{figures/fig_reach.tex}
@@ -520,6 +524,9 @@ E70 & Do the memory used better and the passage superposed, together over all of
 \fi
 \ifdefined\nFieldGain
 E72 & Does a field of the signs' vectors, decaying at several time scales and read by learned units, lower the loss at the scale of its test? & Yes: \nFieldGain{} bits per token (0.10 predicted), \nFieldOnBag{} on top of the passage superposed, growing; memory over its bound \\
+\fi
+\ifdefined\nLearnGain
+E73 & Does learning the field's vectors while reading add to the field at the scale of its test? & Yes: \nLearnGain{} bits per token against fixed vectors (0.06 predicted), \nLearnPlain{} against the plain learner; all four predictions held \\
 \fi
 \fi
 \fi
