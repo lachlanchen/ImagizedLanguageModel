@@ -21,7 +21,7 @@ from scripts.train_dictionary_parts import write_json
 def main():
     r = json.loads((OUT / "result.json").read_text())
     assert sha(WORK / "emissions.zip") == r["archive"]
-    p = Plate("Binding_visual_instructions", 265)
+    p = Plate("Binding_visual_instructions", 352)
     p.text(0, 0, "a   Reversing the requested inscription", 12, True)
     p.text(
         0,
@@ -117,10 +117,37 @@ def main():
     for series_obj, color in zip(chart.series, ("86644C", "235970")):
         series_obj.format.fill.solid()
         series_obj.format.fill.fore_color.rgb = RGBColor.from_string(color)
+    ladder = json.loads(
+        (OUT.parent / "scope_ladder_v1/frozen_writers.json").read_text()
+    )
+    p.text(0, 271, "c   Exchanging two field names at five distances", 12, True)
+    p.text(0, 289, "Correct pairs (out of three)", 8.5)
+    for i, caption in enumerate(("Closest", "2", "3", "4", "Furthest")):
+        p.text(214 + 51 * i, 292, caption, 8, True)
+    for j, (arm, lang) in enumerate(
+        (("local", "en"), ("persistent", "en"), ("local", "zh"), ("persistent", "zh"))
+    ):
+        y = 304 + 11 * j
+        p.text(
+            0,
+            y,
+            ("English" if lang == "en" else "Chinese")
+            + (", local windows" if arm == "local" else ", persistent field"),
+            8,
+        )
+        for i in range(5):
+            n = ladder["groups"][f"{arm}/{lang}/{i}"]["both"]
+            p.text(218 + 51 * i, y, str(n), 8, bool(n))
     p.finish()
     write_json(
         OUT / "figure.json",
-        dict(file=p.name, series=series, items=p.sources, archive=sha(archive)),
+        dict(
+            file=p.name,
+            series=series,
+            items=p.sources,
+            archive=sha(archive),
+            ladder=sha(OUT.parent / "scope_ladder_v1/frozen_writers.json"),
+        ),
     )
 
 

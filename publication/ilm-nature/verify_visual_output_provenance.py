@@ -207,6 +207,7 @@ def main():
     scope=read(EVIDENCE/'scope_field_v1/figure.json')
     field=read(EVIDENCE/'scope_field_v1/result.json')
     scope_counts=[[field['scores'][f'{arm}/natural/{lang}/{domain}']['hit'] for domain in ('origin','historical') for lang in ('en','zh')] for arm in ('local','persistent')]
+    assert scope['ladder']==hash_file(EVIDENCE/'scope_ladder_v1/frozen_writers.json')
     history=read(EVIDENCE/'sourced_history_v1/figure.json')
     written=read(EVIDENCE/'sourced_history_v1/result.json')
     history_counts=[[written['stats'][f'repeated/new/{lang}/{kind}/original']['exact'] for kind in ('full','list','reverse')] for lang in ('en','zh')]
