@@ -1387,7 +1387,7 @@ class Mixer:
         m.last_member = np.full(len(m.tracked), -1, np.int64)  # absent from states saved before the model kept track of classes
         for k in cls.STATE:
             if (folder / f"{k}.npy").exists():
-                setattr(m, k, np.load(folder / f"{k}.npy", mmap_mode="r+" if mmap else None))
+                setattr(m, k, np.load(folder / f"{k}.npy", mmap_mode=(mmap if isinstance(mmap, str) else "r+") if mmap else None))  # mmap="c": pages changed stay in memory, the files are never written
         if "fvec" in z.files and len(z["fdec"]):  # a model that keeps a field of its signs' vectors
             m.fvec, m.fdec = z["fvec"], z["fdec"]
             if "fkind" in z.files:
