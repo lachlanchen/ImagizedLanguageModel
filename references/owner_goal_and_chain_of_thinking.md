@@ -128,7 +128,7 @@ The owner reaffirmed that DeepSeek-OCR, PixelGPT and MiniMind are references for
 
 The owner's instruction of this day: merge the two branches, correspond with Codex in `claude-codex-link/`, ask it for what needs its graphics card, and keep improving the whole project.
 
-**What the learner gained since the morning.** The field of meaning images was registered step by step and every step held: learned vectors (E73, −0.167 bits per token against fixed ones), wider vectors (E75, −0.040), read through each sign's gains at 256 numbers a side (E76, −0.029 in half the memory; 0.375 below the plain learner). Registered and waiting for the machine: pairs of signs with vectors of their own (E77; −0.14 in development) and a vector for each sign at each time scale (E78; −0.036 to −0.052 in development, growing). Tried in development and not taken: attention, in which the sign just read chooses which earlier signs speak (worse in its first form, +0.004 better in its second for a third more computing). The learned field over all of MiniMind's text (E74) finishes today.
+**What the learner gained since the morning.** The field of meaning images was registered step by step and every step held: learned vectors (E73, −0.167 bits per token against fixed ones), wider vectors (E75, −0.040), read through each sign's gains at 256 numbers a side (E76, −0.029 in half the memory; 0.375 below the plain learner). Registered and waiting for the machine: pairs of signs with vectors of their own (E77; −0.14 in development) and a vector for each sign at each time scale (E78; −0.036 to −0.052 in development, growing). Tried in development and not taken: attention, in which the sign just read chooses which earlier signs speak (worse in its first form, 0.004 bits better in its second for a third more computing). The learned field over all of MiniMind's text (E74) finishes today.
 
 **What the two lines found together.**
 
@@ -140,4 +140,4 @@ The owner's instruction of this day: merge the two branches, correspond with Cod
 
 **Proofs.** 387 results in Lean, 348 audited, none with `sorry`. New this day: `Graph` (margins, ceilings, what parts can add), `Requests` (what a matched pair measures; scope), `Attention`, `Reply`, and additions to `Field`.
 
-**What has not been shown, still.** The learner is above MiniMind on MiniMind's own text; whether a network beside it is cheaper to train is being measured now. No reader of new wordings is above matching print. Nothing here is yet a usable image-in, image-out model for an arbitrary page.
+**What has not been shown, still.** The learner still reads MiniMind's own text worse than MiniMind does; whether a network trained beside it is cheaper to train is being measured now. No reader of new wordings is above matching print. Nothing here is yet a usable image-in, image-out model for an arbitrary page.
