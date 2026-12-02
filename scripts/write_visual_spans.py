@@ -13,7 +13,9 @@ def main():
     parser.add_argument("answer", type=Path)
     parser.add_argument("--model", type=Path, default=MODEL)
     parser.add_argument(
-        "--arm", choices=("flexible", "fixed", "reader", "reviewed"), default="flexible"
+        "--arm",
+        choices=("flexible", "fixed", "reader", "reviewed", "ordered", "pooled"),
+        default="flexible",
     )
     parser.add_argument(
         "--chooser",
@@ -21,8 +23,21 @@ def main():
         default=MODEL.parent / "reviewed_span_choice/chooser.json.gz",
         help="Fitted selector for the reviewed arm",
     )
+    parser.add_argument(
+        "--finite-model",
+        type=Path,
+        default=MODEL.parent / "finite_subject_writer/reader.npz",
+        help="Treebank-trained finite-clause reader",
+    )
     opts = parser.parse_args()
-    if opts.arm == "reviewed":
+    if opts.arm in ("ordered", "pooled"):
+        from ilm.visual_lm.finite_clause_writer import FiniteClauseWriter
+
+        reader = FiniteClauseWriter(opts.finite_model, opts.chooser, opts.model)
+
+        def write(page):
+            return reader.answer(page, ordered=opts.arm == "ordered")
+    elif opts.arm == "reviewed":
         from ilm.visual_lm.reviewed_span_choice import ReviewedWriter
 
         write = ReviewedWriter(opts.chooser, opts.model).answer
