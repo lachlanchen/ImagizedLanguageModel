@@ -129,6 +129,12 @@ footer { color: var(--muted); font-size: 0.9rem; display: grid; gap: 8px; }
   <div class="plate"><div id="scale"></div><details><summary>Table</summary><div id="scale-t"></div></details></div>
 </section>
 
+<section id="built-s" hidden>
+  <h2>The token learner, made better</h2>
+  <p>Each learner read all 298.8 million tokens of MiniMind's text once and then the held-back slice in place. Bars: the learner alone; ticks: the learner and MiniMind guessing together, token by token. Dashed: MiniMind alone, trained on all of it.</p>
+  <div class="plate"><div id="built"></div><details><summary>Table</summary><div id="built-t"></div></details></div>
+</section>
+
 <section id="reach-s" hidden>
   <h2>How far back MiniMind looks</h2>
   <p>MiniMind given only the last <i>k</i> tokens before each of 12,000 tokens of the slice, against the token mixer that has read all the text before the slice and uses the whole passage. Close up, counting is as good as the network; its lead is made further back.</p>
@@ -269,6 +275,26 @@ if (D.scale) {
   svg.appendChild(txt("characters read before the slice", { x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle" }));
   $("scale").appendChild(svg);
   table("scale-t", ["Characters read", "Bits per character on the slice"], pts.map((p) => [p.characters.toLocaleString(), f(p.bits, 3)]));
+}
+if (D.built) {
+  $("built-s").hidden = false;
+  const rows = D.built.rows, W = 760, rh = 34, L = 250, R = 70, T = 28, H = T + rows.length * rh + 34, x0 = 2, x1 = 3.3;
+  const x = (v) => L + (W - L - R) * (v - x0) / (x1 - x0);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+  for (let v = 2; v <= 3.3001; v += 0.25) { svg.appendChild(el("line", { class: "grid", x1: x(v), x2: x(v), y1: T, y2: H - 30 })); svg.appendChild(txt(f(v, 2), { x: x(v), y: H - 14, "text-anchor": "middle" })); }
+  rows.forEach((r, i) => {
+    const yy = T + i * rh;
+    svg.appendChild(txt(r.name, { x: L - 10, y: yy + 19, "text-anchor": "end" }));
+    svg.appendChild(el("rect", { x: x(x0), y: yy + 6, width: x(r.bits) - x(x0), height: rh - 14, rx: 4, fill: "var(--mixer)" }));
+    svg.appendChild(el("line", { x1: x(r.joined), x2: x(r.joined), y1: yy + 2, y2: yy + rh - 4, stroke: "var(--ink)", "stroke-width": 2 }));
+    svg.appendChild(txt(f(r.bits, 3), { x: x(r.bits) + 6, y: yy + 19, class: "lab" }));
+    const hit = el("rect", { x: L, y: yy, width: W - L - R, height: rh, fill: "transparent" });
+    hit.addEventListener("mousemove", (e) => show(e, `${r.name}<br>alone ${f(r.bits, 3)}, with MiniMind ${f(r.joined, 3)} bits per character`)); hit.addEventListener("mouseleave", hide); svg.appendChild(hit);
+  });
+  svg.appendChild(el("line", { x1: x(D.built.network), x2: x(D.built.network), y1: T - 22, y2: H - 30, stroke: "var(--network)", "stroke-width": 2, "stroke-dasharray": "6 5" }));
+  svg.appendChild(txt("MiniMind " + f(D.built.network, 3), { x: x(D.built.network) + 6, y: T - 10, class: "lab" }));
+  $("built").appendChild(svg);
+  table("built-t", ["Learner", "Alone", "With MiniMind"], rows.map((r) => [r.name, f(r.bits, 3), f(r.joined, 3)]).concat([["MiniMind alone", f(D.built.network, 3), ""]]));
 }
 if (D.reach) {
   $("reach-s").hidden = false;

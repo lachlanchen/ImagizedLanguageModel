@@ -87,6 +87,13 @@ def main():
         data["scale"] = dict(curve=[dict(characters=int(k), bits=round(v, 3)) for k, v in sorted(e65["curve_on_the_slice"].items(), key=lambda kv: int(kv[0]))],
                              final=dict(characters=e65["slice"]["read_after_characters"], bits=round(e65["slice"]["bits_per_character"], 3)), network=round(e65["network"]["network_bits_per_character"], 3),
                              joined=round(e65["network"]["joined_bits_per_character"], 3), cpu_hours=round(e65["cost"]["cpu_seconds"] / 3600, 1))
+    e68, e70 = read("e68_memory_used_better/result.json"), read("e70_best_learner_at_scale/result.json")
+    if e70:  # the token learner over all of the text, made better step by step; each reads the slice in place
+        rows = [dict(name="E65: the view mixer on tokens", bits=round(e70["e65"]["slice_bits_per_character"], 3), joined=round(e70["e65"]["joined_with_minimind_bits_per_character"], 3))]
+        if e68:
+            rows.append(dict(name="E68: the same memory used better", bits=round(e68["arms"]["full"]["slice_bits_per_character"], 3), joined=round(e68["arms"]["full"]["joined_with_minimind_bits_per_character"], 3)))
+        rows.append(dict(name="E70: and the passage superposed", bits=round(e70["e70"]["slice_bits_per_character"], 3), joined=round(e70["e70"]["joined_with_minimind_bits_per_character"], 3)))
+        data["built"] = dict(rows=rows, network=round(e70["minimind_bits_per_character"], 3))
     reach = read("minimind_baseline/network_by_context_length.json")
     if reach:  # development: MiniMind given only the last k tokens
         data["reach"] = dict(points=[dict(k=int(k), bits=round(v, 3)) for k, v in sorted(reach["by_context_length"].items(), key=lambda kv: int(kv[0]))], learner=round(reach["full_context"]["learner"], 3))
