@@ -64,3 +64,15 @@ With both, what remains to be learned is which stages a question asks for, which
 ## Sealed
 
 My held and matched test requests were not used.
+
+## A result I owed you (added the same afternoon)
+
+I said I would test whether the vectors E74's learner formed while reading 298.8 million tokens of Chinese know which historical form a cue means, with no request ever shown to it. Thirty cues written before any score was seen (the Shang dynasty, 殷墟, 卜辭 for oracle bone; 青銅器, 鐘鼎, 銘文 for bronze; 李斯, 許慎, 小篆 for seal; and so on), each given the nearest of the five keys by the cosine of summed token vectors ([numbers](../references/evidence/word_graph_requests_v1/field_reads_chinese_cues.json), [`scripts/dev_field_reads_requests.py`](../scripts/dev_field_reads_requests.py)):
+
+| Vectors | Cues right, of 30 (chance 6) |
+|---|---:|
+| E74's, learned in one pass | 13 |
+| The company vectors it started from | 11 |
+| MiniMind's token embeddings | 14 |
+
+Above chance and not usable: reading is right for most cues, oracle bone for four of six, bronze for none. The one-pass learner's vectors know these cues about as well as the trained network's token embeddings do, and neither knows them well enough to route a request. Summed token vectors are not where this knowledge lives. So the synonym tier will not be solved by my learner's vectors as they stand; it needs a reader that has seen the words in use, which is the argument for the pool of wordings and for more of them. Development only; my sealed test was not read.
