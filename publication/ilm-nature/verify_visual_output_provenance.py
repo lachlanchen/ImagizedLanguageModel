@@ -176,12 +176,22 @@ def main():
     stream=read(EVIDENCE/'dictionary_stream_v1/figure.json')
     assert stream['archive']==hash_file(ARCHIVES/'dictionary_stream_replays.zip')
     plates.insert(0,(stream['file'],stream['items'],stream['file']+'.pptx'))
+    graph=read(EVIDENCE/'word_graph_v1/figure.json')
+    free=read(EVIDENCE/'word_graph_v1/free_replay.json')
+    lexical=ARCHIVES/'word_graph_samples.zip'
+    assert hash_file(lexical)==graph['archive']
+    assert hash_file(ARCHIVES/'word_graph_continuations.zip')==free['archive']
+    with ZipFile(lexical) as z:
+        sample=json.loads(z.read('cases.json'))
+        assert sample['hit']['rank']==1 and sample['miss']['rank']>1
+        assert sample['card']['pred']==sample['card']['target'][::-1]
+    plates.insert(0,(graph['file'],graph['items'],graph['file']+'.pptx'))
     pdf=PAPER/'manuscript.pdf'
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==9, len(paper)
-        for page,(filename,items,deck) in zip((0,1,3,4,5,6,8),plates,strict=True):
+        assert len(paper)==10, len(paper)
+        for page,(filename,items,deck) in zip((0,1,2,4,5,6,7,9),plates,strict=True):
             expected=Counter()
             for row in items:
                 with ZipFile(ARCHIVES/row['archive']) as original:
@@ -228,11 +238,11 @@ def main():
                     assert all(abs(r[k+1]-series[k][j])<1e-12 for j,r in enumerate(data) for k in range(3))
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
-        assert '66,987' in paper[7].get_text() and '256 pairs' in ' '.join(paper[7].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=9,dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+        assert '66,987' in paper[8].get_text() and '256 pairs' in ' '.join(paper[8].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=10,graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
-    print('Verified seven figure panels against their output archives and both editable prediction charts.')
+    print('Verified eight figure panels against their output archives and both editable prediction charts.')
 
 
 if __name__=='__main__':

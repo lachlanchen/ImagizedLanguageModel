@@ -2,6 +2,10 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+Training on five LocalKnowledgeTerminal books lowered the visual language model’s held loss from **2.776 to 2.410 bits per eligible glyph**. With a labelled source card it can return an attested origin or historical image. It answered both familiar questions on **2,097/2,097** held cards, falling to **277/2,097** under rewording. Figure 1 shows the actual correct and incorrect images alongside a free continuation. [Run the trained reader](models/word_graph/) · [Scores and controls](references/word_graph_result.md) · [Paper](publication/ilm-nature/manuscript.pdf) · [Claude–Codex proofs and measurements](claude-codex-link/)
+
+![Word origins returned from the pictured evidence and the model’s free continuation](publication/ilm-nature/figures/Reading_lexical_relations.png)
+
 A 381,682-parameter reader trained on English and Chinese dictionary prose predicts the next eligible glyph at **2.50 bits**, compared with **3.85** for a two-glyph count model. Given familiar pictured questions about one held entry, it copied both the ancestor **ambulō** and its gloss **to walk**. Across held entries it answered both questions for 1,102/1,144 English and 515/516 Chinese entries. The first reserved rewordings yielded zero complete pairs. [Run the trained model](models/dictionary_stream/) · [All scores and raw pixels](references/dictionary_stream_result.md)
 
 ![Original answer spans under changed question wording and a freely generated continuation](publication/ilm-nature/figures/Reading_dictionary_stream.png)
