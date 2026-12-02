@@ -78,14 +78,19 @@ def pixels(s):
     return rendered(s)
 
 
-def rows(split):
-    sql = """SELECT e.headword,e.entry_id,e.family,e.fields,f.stage,f.label,i.pixels32
+def rows(split=None, *, headword=None, database=DB):
+    """Read a training partition or look up one headword using the same catalogue and raster rules."""
+    if (split is None) == (headword is None):
+        raise ValueError("Specify either a split or a headword")
+    selection = "e.split=?" if split is not None else "e.headword=?"
+    value = split if split is not None else headword
+    sql = f"""SELECT e.headword,e.entry_id,e.family,e.fields,f.stage,f.label,i.pixels32
        FROM entry e JOIN form f USING(headword,entry_id) JOIN image i USING(svg_sha)
-       WHERE e.split=? AND f.has_ink=1 AND f.stage IN ('oracle','bronze','seal')
+       WHERE {selection} AND f.has_ink=1 AND f.stage IN ('oracle','bronze','seal')
        ORDER BY e.headword,e.entry_id,f.stage,f.label"""
     records = {}
-    with sqlite3.connect(f"file:{DB}?mode=ro", uri=True) as c:
-        for head, eid, family, raw, stage, label, bits in c.execute(sql, (split,)):
+    with sqlite3.connect(Path(database).resolve().as_uri() + "?mode=ro", uri=True) as c:
+        for head, eid, family, raw, stage, label, bits in c.execute(sql, (value,)):
             if eid not in records:
                 note = " ".join((json.loads(raw).get("original_meaning") or "").split())
                 note = note if note.startswith("Meaning ") and len(note) <= 128 else ""
