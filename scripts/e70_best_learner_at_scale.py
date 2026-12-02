@@ -23,7 +23,7 @@ import e68_memory_used_better as e68  # noqa: E402
 
 M, E65, WORK = ROOT / "data/minimind", ROOT / "data/e65", ROOT / "data/e70"
 EVID = ROOT / "references/evidence/e70_best_learner_at_scale"
-SAVE_EVERY, SLICE, STRETCH, SHARES = 1 << 26, 262145, 1 << 25, (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5)
+SAVE_EVERY, SLICE, STRETCH, SHARES = 1 << 25, 262145, 1 << 25, (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5)
 OPENING = [((0,), ()), ((0,), (1,)), ((0, 1), ()), ((0, 1), (1,)), ((0,), (1, 2))]
 BAG = dict(bag=16, bag_bits=24, bag_passage=True)
 
@@ -102,7 +102,7 @@ def assemble():
     res = dict(protocol="references/best_learner_at_scale_protocol.md", tokens=T, minimind_bits_per_character=net, e65=B, e70=N,
                stretch_minus_e65=e64.interval(e64.blocks(a), e64.blocks(np.ones(len(a)))), slice_minus_e65=e64.interval(e64.blocks(bm1 - bm0), per(len(bm1))),
                joined_minus_e65_joined=e64.interval(e64.blocks(j1 - j0), per(len(j1))),
-               by_block_of_2_26_tokens=[float(np.asarray(new[k : k + SAVE_EVERY], np.float64).mean() - np.asarray(base[k : k + SAVE_EVERY], np.float64).mean()) for k in range(0, T, SAVE_EVERY)])
+               by_block_of_2_26_tokens=[float(np.asarray(new[k : k + (1 << 26)], np.float64).mean() - np.asarray(base[k : k + (1 << 26)], np.float64).mean()) for k in range(0, T, 1 << 26)])
     res["predictions"] = dict(the_slice=bool(N["slice_bits_per_character"] <= 2.90), still_not_the_baseline=bool(N["slice_bits_per_character"] - net >= 0.3),
                               closer_to_the_baseline=bool(N["gain_over_minimind"] >= B["gain_over_minimind"] + 0.04),
                               the_stretch=bool(res["stretch_minus_e65"]["mean"] <= -0.30 and res["stretch_minus_e65"]["hi"] < 0),
