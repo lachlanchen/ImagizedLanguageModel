@@ -2487,6 +2487,22 @@
    "doc": "Signs built from parts. If each sign's vector is the sum of the vectors of its parts (a character's components, a word's letters), the field of the signs is the superposition of the parts' vectors, each weighted by its own share: the decay raised to the age of every place where a sign containing it stood. A part met in many signs is one image, seen through all of them.",
    "statement": "theorem field_of_parts {σ π : Type*} [Fintype π] [DecidableEq π] (l : ℝ) (s : ℕ → σ) (P : σ → Finset π) (w : π → E) (t : ℕ) : field l (fun k => ∑ p in P (s k), w p) t = ∑ p : π, (∑ k in range t, if p ∈ P (s k) then l ^ (t - 1 - k) else 0) • w p",
    "audited": false
+  },
+  {
+   "id": "field_is_shares",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "The field is the superposition of the signs' vectors, each weighted by its share: what has been read enters only through how much of each sign is still present.",
+   "statement": "theorem field_is_shares {σ : Type*} [Fintype σ] [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → E) (t : ℕ) : field l (fun k => v (s k)) t = ∑ x : σ, share l s x t • v x",
+   "audited": false
+  },
+  {
+   "id": "readout_is_tied_bag",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "A linear readout `w` of the field is a model of the decayed bag of signs read so far whose weight for each sign is `⟨w, v x⟩`: one weight a sign, but tied through the signs' vectors, a factorisation of rank at most the dimension of the vectors. What a readout learns about one sign it has learned, in proportion, about every sign whose vector lies near it: the mathematical form of the field's generalisation.",
+   "statement": "theorem readout_is_tied_bag {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {σ : Type*} [Fintype σ] [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → F) (w : F) (t : ℕ) : (inner w (field l (fun k => v (s k)) t) : ℝ) = ∑ x : σ, share l s x t * (inner w (v x) : ℝ)",
+   "audited": false
   }
  ],
  "edges": [
@@ -3137,9 +3153,17 @@
   {
    "source": "field_closed_form",
    "target": "field_of_parts"
+  },
+  {
+   "source": "field_of_parts",
+   "target": "field_is_shares"
+  },
+  {
+   "source": "field_is_shares",
+   "target": "readout_is_tied_bag"
   }
  ],
- "audited": 272,
+ "audited": 274,
  "sorry_free": true,
  "modules": [
   "Information",

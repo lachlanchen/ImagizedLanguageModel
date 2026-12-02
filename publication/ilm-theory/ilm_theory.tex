@@ -928,6 +928,12 @@ If each sign's vector is the sum of the vectors of its parts, $u(x) = \sum_{p \i
 
 So a character's components, or a word's letters, can carry the meaning images, and a part met in many signs is one image seen through all of them; the field of a page is then the field of its parts.
 
+\begin{theorem}[What a readout of the field is]\label{thm:tiedbag}
+For signs from a finite set with vectors $v_x$ in a real inner product space, $h_t = \sum_x w_x(t)\, v_x$ with $w_x(t)$ the share of sign $x$, and a linear readout $u$ of the field is $\langle u, h_t\rangle = \sum_x w_x(t)\,\langle u, v_x\rangle$. (\texttt{IlmTheory.Field})
+\end{theorem}
+
+A readout of the field is therefore a model of the decayed bag of signs read so far, with one weight per sign, but the weights are tied: the weight of sign $x$ is $\langle u, v_x\rangle$, a factorisation of rank at most the dimension of the vectors. Whatever a readout learns about one sign it has learned, in proportion, about every sign whose vector lies near it. This is the precise sense in which the field generalises and counts do not: a count is a weight for one context and is tied to nothing.
+
 \begin{theorem}[A sign's vector moves the field by its share]\label{thm:fieldshare}
 Let the signs of the text be $x_0, x_1, \dots$ and change the vector of one sign $s$ by $\delta$. Then the field after $t$ signs changes by exactly $w_s(t)\,\delta$, where $w_s(t) = \sum_{k<t,\ x_k = s} \lambda^{t-1-k}$ is the sign's share in the field; a sign that has not stood in the text has no share. (\texttt{IlmTheory.Field})
 \end{theorem}

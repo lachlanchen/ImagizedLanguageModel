@@ -130,4 +130,34 @@ theorem field_of_parts {σ π : Type*} [Fintype π] [DecidableEq π] (l : ℝ) (
   simp_rw [h, Finset.sum_smul]
   exact Finset.sum_comm
 
+/-- The field is the superposition of the signs' vectors, each weighted by its share: what has been read enters only
+through how much of each sign is still present. -/
+theorem field_is_shares {σ : Type*} [Fintype σ] [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → E) (t : ℕ) :
+    field l (fun k => v (s k)) t = ∑ x : σ, share l s x t • v x := by
+  have h := field_of_parts l s (fun x => ({x} : Finset σ)) v t
+  simp only [Finset.sum_singleton, Finset.mem_singleton] at h
+  rw [h]
+  apply Finset.sum_congr rfl
+  intro x _
+  congr 1
+  unfold share
+  apply Finset.sum_congr rfl
+  intro k _
+  by_cases hx : s k = x
+  · simp [hx]
+  · have hx' : ¬ x = s k := fun e => hx e.symm
+    simp [hx, hx']
+
+/-- A linear readout `w` of the field is a model of the decayed bag of signs read so far whose weight for each sign is
+`⟨w, v x⟩`: one weight a sign, but tied through the signs' vectors, a factorisation of rank at most the dimension of the
+vectors. What a readout learns about one sign it has learned, in proportion, about every sign whose vector lies near it:
+the mathematical form of the field's generalisation. -/
+theorem readout_is_tied_bag {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {σ : Type*} [Fintype σ]
+    [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → F) (w : F) (t : ℕ) :
+    (inner w (field l (fun k => v (s k)) t) : ℝ) = ∑ x : σ, share l s x t * (inner w (v x) : ℝ) := by
+  rw [field_is_shares, inner_sum]
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [real_inner_smul_right]
+
 end IlmTheory.Field
