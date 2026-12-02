@@ -1144,10 +1144,10 @@ class Mixer:
         """The next `n` signs after `ids` (which it must have read up to its end), drawn question by question."""
         ids = np.ascontiguousarray(ids, np.int64)
         out = np.concatenate([ids, np.zeros(n, np.int64)])
-        keep = [a.copy() for a in (self.si, self.su, self.cur, self.curw, self.last_member, self.mtab, self.curp, self.mvec, self.mstate)] if not learn else None
+        keep = [a.copy() for a in (self.si, self.su, self.cur, self.curw, self.last_member, self.mtab, self.curp, self.mvec, self.mstate, self.fstate)] if not learn else None
         self._go(out, len(ids), len(out), len(ids), np.random.default_rng(seed).random((n, MAXD)), float(temperature), None, learn)
         if keep is not None:  # the page it wrote is not part of what it has read
-            self.si[:], self.su[:], self.cur[:], self.curw[:], self.last_member[:], self.mtab[:], self.curp[:], self.mvec[:], self.mstate[:] = keep
+            self.si[:], self.su[:], self.cur[:], self.curw[:], self.last_member[:], self.mtab[:], self.curp[:], self.mvec[:], self.mstate[:], self.fstate[:] = keep
         return out[len(ids):]
 
     def save(self, folder):
