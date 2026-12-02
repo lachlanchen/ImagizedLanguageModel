@@ -64,14 +64,14 @@ def main():
         report[bank] = [
             dict(
                 question=q,
-                lang=l,
+                lang=language,
                 requested=k,
                 slot=j,
                 chosen=route[q],
-                correct=route[q] == 6 * int(l == "zh") + TYPES.index(k),
+                correct=route[q] == 6 * int(language == "zh") + TYPES.index(k),
                 training_match=q in known,
             )
-            for l, g in qs.items()
+            for language, g in qs.items()
             for k, items in g.items()
             for j, q in enumerate(items)
         ]
@@ -119,11 +119,7 @@ def main():
                         for cells, actions in y:
                             stop = actions[-1] == 0
                             image = png(strip(cells)) if len(cells) else b""
-                            member = (
-                                sha256(image).hexdigest() + ".png"
-                                if image
-                                else ""
-                            )
+                            member = sha256(image).hexdigest() + ".png" if image else ""
                             if member and member not in emissions:
                                 out.writestr(member, image)
                                 emissions.add(member)

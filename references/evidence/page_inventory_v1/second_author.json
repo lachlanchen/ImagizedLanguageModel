@@ -1,0 +1,59 @@
+{
+  "model": "qwen3:8b-q4_K_M",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "questions": {
+    "en": {
+      "full": [
+        "Show all specimens in order and quote the original meaning note.",
+        "Display specimens from earliest to latest with the original meaning note."
+      ],
+      "list": [
+        "Show all specimens from earliest to latest without meaning note.",
+        "Display specimens in chronological order without meaning annotations."
+      ],
+      "reverse": [
+        "What is the specimen sequence, latest to earliest?",
+        "Provide the specimen sequence from latest to earliest."
+      ],
+      "oracle": [
+        "Show the oracle-bone form of this character.",
+        "Display the ancient form from oracle bones."
+      ],
+      "bronze": [
+        "Show only the bronze inscription form of this character.",
+        "Display the bronze inscription variant of this character."
+      ],
+      "seal": [
+        "Show the small-seal form of this character.",
+        "Display the small-seal version of this character."
+      ]
+    },
+    "zh": {
+      "full": [
+        "請展示所有已記錄的形體，按傳統最早至最新順序排列，並引用原文意義說明。",
+        "請依傳統時間順序展示所有形體，並引用原文意義註解。"
+      ],
+      "list": [
+        "請顯示所有形體從最早到最新，不附帶意義說明。",
+        "請按時間順序展示所有形體，不加註意義"
+      ],
+      "reverse": [
+        "請提供此字形的標本序列，由新至舊。",
+        "請列出該字的形體演變順序，最新至最早。"
+      ],
+      "oracle": [
+        "請顯示該字的甲骨文形體。",
+        "請僅展示此字的甲骨文字形。"
+      ],
+      "bronze": [
+        "請顯示此字在銅器銘文中的形體。",
+        "銅器銘文中此字的形狀是什麼？"
+      ],
+      "seal": [
+        "請顯示小篆形體。",
+        "只顯示小篆字形。"
+      ]
+    }
+  },
+  "note": "First two returned questions per operation and language. Generated without candidate weights, answers or training wordings."
+}
