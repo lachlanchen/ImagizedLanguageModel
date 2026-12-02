@@ -2,6 +2,10 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+A visual reader trained on pictured requests returned both answers for **240/240** fresh English headwords under direct questions. It also handled **120/240** when both fields were named and their roles exchanged. Across five English and Chinese contrasts, just **5/30 distinct two-slot wording pairs** yielded the right reciprocal preference. The new figure includes the actual selected images and a reversal. [Run the reader](models/lexical_request/) · [All scores](references/lexical_request_transfer_result.md) · [Paper](publication/ilm-nature/manuscript.pdf)
+
+![Visual request transfer and original selected images](publication/ilm-nature/figures/Interpreting_a_pictured_request.png)
+
 Training on five LocalKnowledgeTerminal books lowered the visual language model’s held loss from **2.776 to 2.410 bits per eligible glyph**. With a labelled source card it can return an attested origin or historical image. It answered both familiar questions on **2,097/2,097** held cards, falling to **277/2,097** under rewording. Figure 1 shows the actual correct and incorrect images alongside a free continuation. [Run the trained reader](models/word_graph/) · [Scores and controls](references/word_graph_result.md) · [Paper](publication/ilm-nature/manuscript.pdf) · [Claude–Codex proofs and measurements](claude-codex-link/)
 
 ![Word origins returned from the pictured evidence and the model’s free continuation](publication/ilm-nature/figures/Reading_lexical_relations.png)

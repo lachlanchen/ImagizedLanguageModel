@@ -1,0 +1,1561 @@
+{
+  "source": "3760d135f37cd6c4069616d36e931998cc61c26d0c3e45cdad2a9248f826bc45",
+  "split": "development",
+  "results": {
+    "direct": {
+      "metrics": {
+        "single": {
+          "n": 36,
+          "correct": 21
+        },
+        "slot": {
+          "n": 4,
+          "correct": 3
+        },
+        "synonym": {
+          "n": 1,
+          "correct": 0
+        },
+        "scope": {
+          "n": 4,
+          "correct": 1
+        }
+      },
+      "records": [
+        {
+          "text": "Say which root it has.",
+          "target": "root",
+          "prediction": "root"
+        },
+        {
+          "text": "Which stem holds the heart of it?",
+          "target": "root",
+          "prediction": "base"
+        },
+        {
+          "text": "Which prefix leads the word?",
+          "target": "prefix",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Which syllables were put first?",
+          "target": "prefix",
+          "prediction": "base"
+        },
+        {
+          "text": "Which piece was fastened to its end?",
+          "target": "suffix",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Please isolate the suffix.",
+          "target": "suffix",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Which word stands before the ending?",
+          "target": "base",
+          "prediction": "base"
+        },
+        {
+          "text": "Please isolate the base word.",
+          "target": "base",
+          "prediction": "base"
+        },
+        {
+          "text": "Which component is a word on its own?",
+          "target": "free",
+          "prediction": "ancestor"
+        },
+        {
+          "text": "Please isolate the free morpheme.",
+          "target": "free",
+          "prediction": "free"
+        },
+        {
+          "text": "What is this word about?",
+          "target": "sense",
+          "prediction": "root"
+        },
+        {
+          "text": "Which meaning belongs to the word?",
+          "target": "sense",
+          "prediction": "base"
+        },
+        {
+          "text": "What notion does the stem carry?",
+          "target": "root_gloss",
+          "prediction": "ancestor"
+        },
+        {
+          "text": "Please explain what its root means.",
+          "target": "root_gloss",
+          "prediction": "root_gloss"
+        },
+        {
+          "text": "Which word is its direct parent?",
+          "target": "ancestor",
+          "prediction": "fr"
+        },
+        {
+          "text": "Say which ancestor it has.",
+          "target": "ancestor",
+          "prediction": "zh"
+        },
+        {
+          "text": "Please give the language it came from.",
+          "target": "language",
+          "prediction": "language"
+        },
+        {
+          "text": "Which tongue is it taken from?",
+          "target": "language",
+          "prediction": "language"
+        },
+        {
+          "text": "Please give its later form.",
+          "target": "next",
+          "prediction": "next"
+        },
+        {
+          "text": "Which newer spelling continues it?",
+          "target": "next",
+          "prediction": "ancestor"
+        },
+        {
+          "text": "Could you give the Chinese translation of the word?",
+          "target": "zh",
+          "prediction": "zh"
+        },
+        {
+          "text": "What would a reader in Taipei call it?",
+          "target": "zh",
+          "prediction": "prefix"
+        },
+        {
+          "text": "Say the word in French.",
+          "target": "fr",
+          "prediction": "fr"
+        },
+        {
+          "text": "What would a reader in Marseille call it?",
+          "target": "fr",
+          "prediction": "zh"
+        },
+        {
+          "text": "How would a speaker in Osaka say it?",
+          "target": "ja",
+          "prediction": "base"
+        },
+        {
+          "text": "Please give it in Japanese.",
+          "target": "ja",
+          "prediction": "ja"
+        },
+        {
+          "text": "這個字的聲音是什麼？",
+          "target": "sound",
+          "prediction": "sound"
+        },
+        {
+          "text": "哪個讀音屬於這個字？",
+          "target": "sound",
+          "prediction": "sound"
+        },
+        {
+          "text": "哪個甲骨文字形屬於這個字？",
+          "target": "oracle",
+          "prediction": "oracle"
+        },
+        {
+          "text": "這個字最早刻在獸骨上的樣子是什麼？",
+          "target": "oracle",
+          "prediction": "oracle"
+        },
+        {
+          "text": "哪個金文字形屬於這個字？",
+          "target": "bronze",
+          "prediction": "bronze"
+        },
+        {
+          "text": "這個字鑄在青銅上的樣子是什麼？",
+          "target": "bronze",
+          "prediction": "bronze"
+        },
+        {
+          "text": "許慎書中的這個字是什麼形狀？",
+          "target": "seal",
+          "prediction": "liushutong"
+        },
+        {
+          "text": "可以給我這個字的篆書嗎？",
+          "target": "seal",
+          "prediction": "seal"
+        },
+        {
+          "text": "哪個六書通字形屬於這個字？",
+          "target": "liushutong",
+          "prediction": "liushutong"
+        },
+        {
+          "text": "這個字在那部明代篆字字典裡的樣子是什麼？",
+          "target": "liushutong",
+          "prediction": "seal"
+        },
+        {
+          "set": "k03",
+          "target": [
+            "language",
+            "ancestor"
+          ],
+          "prediction": [
+            "language",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "k08",
+          "target": [
+            "root_gloss",
+            "sense"
+          ],
+          "prediction": [
+            "root_gloss",
+            "sense"
+          ]
+        },
+        {
+          "set": "k09",
+          "target": [
+            "root",
+            "root_gloss",
+            "sense"
+          ],
+          "prediction": [
+            "root",
+            "root_gloss",
+            "sense"
+          ]
+        },
+        {
+          "set": "k18",
+          "target": [
+            "language",
+            "ancestor",
+            "root",
+            "next"
+          ],
+          "prediction": [
+            "language",
+            "ancestor",
+            "root",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "p11",
+          "target": [
+            "prefix",
+            "suffix"
+          ],
+          "prediction": [
+            "prefix",
+            "prefix"
+          ]
+        },
+        {
+          "set": "x07",
+          "target": [
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "x08",
+          "target": [
+            "ancestor",
+            "next",
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "ancestor",
+            "ancestor",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "x11",
+          "target": [
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "z09",
+          "target": [
+            "sound",
+            "seal"
+          ],
+          "prediction": [
+            "sound",
+            "seal"
+          ]
+        }
+      ]
+    },
+    "paired": {
+      "metrics": {
+        "single": {
+          "n": 36,
+          "correct": 26
+        },
+        "slot": {
+          "n": 4,
+          "correct": 3
+        },
+        "synonym": {
+          "n": 1,
+          "correct": 0
+        },
+        "scope": {
+          "n": 4,
+          "correct": 1
+        }
+      },
+      "records": [
+        {
+          "text": "Say which root it has.",
+          "target": "root",
+          "prediction": "root"
+        },
+        {
+          "text": "Which stem holds the heart of it?",
+          "target": "root",
+          "prediction": "next"
+        },
+        {
+          "text": "Which prefix leads the word?",
+          "target": "prefix",
+          "prediction": "prefix"
+        },
+        {
+          "text": "Which syllables were put first?",
+          "target": "prefix",
+          "prediction": "prefix"
+        },
+        {
+          "text": "Which piece was fastened to its end?",
+          "target": "suffix",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Please isolate the suffix.",
+          "target": "suffix",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Which word stands before the ending?",
+          "target": "base",
+          "prediction": "base"
+        },
+        {
+          "text": "Please isolate the base word.",
+          "target": "base",
+          "prediction": "base"
+        },
+        {
+          "text": "Which component is a word on its own?",
+          "target": "free",
+          "prediction": "sense"
+        },
+        {
+          "text": "Please isolate the free morpheme.",
+          "target": "free",
+          "prediction": "free"
+        },
+        {
+          "text": "What is this word about?",
+          "target": "sense",
+          "prediction": "prefix"
+        },
+        {
+          "text": "Which meaning belongs to the word?",
+          "target": "sense",
+          "prediction": "sense"
+        },
+        {
+          "text": "What notion does the stem carry?",
+          "target": "root_gloss",
+          "prediction": "next"
+        },
+        {
+          "text": "Please explain what its root means.",
+          "target": "root_gloss",
+          "prediction": "root_gloss"
+        },
+        {
+          "text": "Which word is its direct parent?",
+          "target": "ancestor",
+          "prediction": "fr"
+        },
+        {
+          "text": "Say which ancestor it has.",
+          "target": "ancestor",
+          "prediction": "ancestor"
+        },
+        {
+          "text": "Please give the language it came from.",
+          "target": "language",
+          "prediction": "language"
+        },
+        {
+          "text": "Which tongue is it taken from?",
+          "target": "language",
+          "prediction": "language"
+        },
+        {
+          "text": "Please give its later form.",
+          "target": "next",
+          "prediction": "next"
+        },
+        {
+          "text": "Which newer spelling continues it?",
+          "target": "next",
+          "prediction": "next"
+        },
+        {
+          "text": "Could you give the Chinese translation of the word?",
+          "target": "zh",
+          "prediction": "zh"
+        },
+        {
+          "text": "What would a reader in Taipei call it?",
+          "target": "zh",
+          "prediction": "next"
+        },
+        {
+          "text": "Say the word in French.",
+          "target": "fr",
+          "prediction": "fr"
+        },
+        {
+          "text": "What would a reader in Marseille call it?",
+          "target": "fr",
+          "prediction": "next"
+        },
+        {
+          "text": "How would a speaker in Osaka say it?",
+          "target": "ja",
+          "prediction": "ja"
+        },
+        {
+          "text": "Please give it in Japanese.",
+          "target": "ja",
+          "prediction": "ja"
+        },
+        {
+          "text": "這個字的聲音是什麼？",
+          "target": "sound",
+          "prediction": "sound"
+        },
+        {
+          "text": "哪個讀音屬於這個字？",
+          "target": "sound",
+          "prediction": "sound"
+        },
+        {
+          "text": "哪個甲骨文字形屬於這個字？",
+          "target": "oracle",
+          "prediction": "oracle"
+        },
+        {
+          "text": "這個字最早刻在獸骨上的樣子是什麼？",
+          "target": "oracle",
+          "prediction": "oracle"
+        },
+        {
+          "text": "哪個金文字形屬於這個字？",
+          "target": "bronze",
+          "prediction": "sound"
+        },
+        {
+          "text": "這個字鑄在青銅上的樣子是什麼？",
+          "target": "bronze",
+          "prediction": "bronze"
+        },
+        {
+          "text": "許慎書中的這個字是什麼形狀？",
+          "target": "seal",
+          "prediction": "liushutong"
+        },
+        {
+          "text": "可以給我這個字的篆書嗎？",
+          "target": "seal",
+          "prediction": "seal"
+        },
+        {
+          "text": "哪個六書通字形屬於這個字？",
+          "target": "liushutong",
+          "prediction": "liushutong"
+        },
+        {
+          "text": "這個字在那部明代篆字字典裡的樣子是什麼？",
+          "target": "liushutong",
+          "prediction": "sound"
+        },
+        {
+          "set": "k03",
+          "target": [
+            "language",
+            "ancestor"
+          ],
+          "prediction": [
+            "language",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "k08",
+          "target": [
+            "root_gloss",
+            "sense"
+          ],
+          "prediction": [
+            "root_gloss",
+            "sense"
+          ]
+        },
+        {
+          "set": "k09",
+          "target": [
+            "root",
+            "root_gloss",
+            "sense"
+          ],
+          "prediction": [
+            "root",
+            "root_gloss",
+            "sense"
+          ]
+        },
+        {
+          "set": "k18",
+          "target": [
+            "language",
+            "ancestor",
+            "root",
+            "next"
+          ],
+          "prediction": [
+            "language",
+            "ancestor",
+            "root",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "p11",
+          "target": [
+            "prefix",
+            "suffix"
+          ],
+          "prediction": [
+            "prefix",
+            "prefix"
+          ]
+        },
+        {
+          "set": "x07",
+          "target": [
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "x08",
+          "target": [
+            "ancestor",
+            "next",
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "ancestor",
+            "ancestor",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "x11",
+          "target": [
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "next"
+          ]
+        },
+        {
+          "set": "z09",
+          "target": [
+            "sound",
+            "seal"
+          ],
+          "prediction": [
+            "sound",
+            "seal"
+          ]
+        }
+      ]
+    },
+    "linked": {
+      "metrics": {
+        "single": {
+          "n": 36,
+          "correct": 12
+        },
+        "slot": {
+          "n": 4,
+          "correct": 1
+        },
+        "synonym": {
+          "n": 1,
+          "correct": 0
+        },
+        "scope": {
+          "n": 4,
+          "correct": 1
+        }
+      },
+      "records": [
+        {
+          "text": "Say which root it has.",
+          "target": "root",
+          "prediction": "root"
+        },
+        {
+          "text": "Which stem holds the heart of it?",
+          "target": "root",
+          "prediction": "next"
+        },
+        {
+          "text": "Which prefix leads the word?",
+          "target": "prefix",
+          "prediction": "base"
+        },
+        {
+          "text": "Which syllables were put first?",
+          "target": "prefix",
+          "prediction": "prefix"
+        },
+        {
+          "text": "Which piece was fastened to its end?",
+          "target": "suffix",
+          "prediction": "ancestor"
+        },
+        {
+          "text": "Please isolate the suffix.",
+          "target": "suffix",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Which word stands before the ending?",
+          "target": "base",
+          "prediction": "base"
+        },
+        {
+          "text": "Please isolate the base word.",
+          "target": "base",
+          "prediction": "base"
+        },
+        {
+          "text": "Which component is a word on its own?",
+          "target": "free",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Please isolate the free morpheme.",
+          "target": "free",
+          "prediction": "language"
+        },
+        {
+          "text": "What is this word about?",
+          "target": "sense",
+          "prediction": "base"
+        },
+        {
+          "text": "Which meaning belongs to the word?",
+          "target": "sense",
+          "prediction": "base"
+        },
+        {
+          "text": "What notion does the stem carry?",
+          "target": "root_gloss",
+          "prediction": "root_gloss"
+        },
+        {
+          "text": "Please explain what its root means.",
+          "target": "root_gloss",
+          "prediction": "root_gloss"
+        },
+        {
+          "text": "Which word is its direct parent?",
+          "target": "ancestor",
+          "prediction": "base"
+        },
+        {
+          "text": "Say which ancestor it has.",
+          "target": "ancestor",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Please give the language it came from.",
+          "target": "language",
+          "prediction": "language"
+        },
+        {
+          "text": "Which tongue is it taken from?",
+          "target": "language",
+          "prediction": "language"
+        },
+        {
+          "text": "Please give its later form.",
+          "target": "next",
+          "prediction": "ancestor"
+        },
+        {
+          "text": "Which newer spelling continues it?",
+          "target": "next",
+          "prediction": "next"
+        },
+        {
+          "text": "Could you give the Chinese translation of the word?",
+          "target": "zh",
+          "prediction": "base"
+        },
+        {
+          "text": "What would a reader in Taipei call it?",
+          "target": "zh",
+          "prediction": "next"
+        },
+        {
+          "text": "Say the word in French.",
+          "target": "fr",
+          "prediction": "root_gloss"
+        },
+        {
+          "text": "What would a reader in Marseille call it?",
+          "target": "fr",
+          "prediction": "next"
+        },
+        {
+          "text": "How would a speaker in Osaka say it?",
+          "target": "ja",
+          "prediction": "fr"
+        },
+        {
+          "text": "Please give it in Japanese.",
+          "target": "ja",
+          "prediction": "language"
+        },
+        {
+          "text": "這個字的聲音是什麼？",
+          "target": "sound",
+          "prediction": "sound"
+        },
+        {
+          "text": "哪個讀音屬於這個字？",
+          "target": "sound",
+          "prediction": "sound"
+        },
+        {
+          "text": "哪個甲骨文字形屬於這個字？",
+          "target": "oracle",
+          "prediction": "sound"
+        },
+        {
+          "text": "這個字最早刻在獸骨上的樣子是什麼？",
+          "target": "oracle",
+          "prediction": "sound"
+        },
+        {
+          "text": "哪個金文字形屬於這個字？",
+          "target": "bronze",
+          "prediction": "sound"
+        },
+        {
+          "text": "這個字鑄在青銅上的樣子是什麼？",
+          "target": "bronze",
+          "prediction": "sound"
+        },
+        {
+          "text": "許慎書中的這個字是什麼形狀？",
+          "target": "seal",
+          "prediction": "sound"
+        },
+        {
+          "text": "可以給我這個字的篆書嗎？",
+          "target": "seal",
+          "prediction": "liushutong"
+        },
+        {
+          "text": "哪個六書通字形屬於這個字？",
+          "target": "liushutong",
+          "prediction": "sound"
+        },
+        {
+          "text": "這個字在那部明代篆字字典裡的樣子是什麼？",
+          "target": "liushutong",
+          "prediction": "sound"
+        },
+        {
+          "set": "k03",
+          "target": [
+            "language",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "k08",
+          "target": [
+            "root_gloss",
+            "sense"
+          ],
+          "prediction": [
+            "root_gloss",
+            "root_gloss"
+          ]
+        },
+        {
+          "set": "k09",
+          "target": [
+            "root",
+            "root_gloss",
+            "sense"
+          ],
+          "prediction": [
+            "root",
+            "root_gloss",
+            "sense"
+          ]
+        },
+        {
+          "set": "k18",
+          "target": [
+            "language",
+            "ancestor",
+            "root",
+            "next"
+          ],
+          "prediction": [
+            "next",
+            "next",
+            "root",
+            "next"
+          ]
+        },
+        {
+          "set": "p11",
+          "target": [
+            "prefix",
+            "suffix"
+          ],
+          "prediction": [
+            "suffix",
+            "suffix"
+          ]
+        },
+        {
+          "set": "x07",
+          "target": [
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "x08",
+          "target": [
+            "ancestor",
+            "next",
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "ancestor",
+            "ancestor",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "x11",
+          "target": [
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "next",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "z09",
+          "target": [
+            "sound",
+            "seal"
+          ],
+          "prediction": [
+            "seal",
+            "seal"
+          ]
+        }
+      ]
+    },
+    "equal": {
+      "metrics": {
+        "single": {
+          "n": 36,
+          "correct": 23
+        },
+        "slot": {
+          "n": 4,
+          "correct": 1
+        },
+        "synonym": {
+          "n": 1,
+          "correct": 0
+        },
+        "scope": {
+          "n": 4,
+          "correct": 0
+        }
+      },
+      "records": [
+        {
+          "text": "Say which root it has.",
+          "target": "root",
+          "prediction": "root"
+        },
+        {
+          "text": "Which stem holds the heart of it?",
+          "target": "root",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Which prefix leads the word?",
+          "target": "prefix",
+          "prediction": "prefix"
+        },
+        {
+          "text": "Which syllables were put first?",
+          "target": "prefix",
+          "prediction": "prefix"
+        },
+        {
+          "text": "Which piece was fastened to its end?",
+          "target": "suffix",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Please isolate the suffix.",
+          "target": "suffix",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Which word stands before the ending?",
+          "target": "base",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Please isolate the base word.",
+          "target": "base",
+          "prediction": "base"
+        },
+        {
+          "text": "Which component is a word on its own?",
+          "target": "free",
+          "prediction": "free"
+        },
+        {
+          "text": "Please isolate the free morpheme.",
+          "target": "free",
+          "prediction": "free"
+        },
+        {
+          "text": "What is this word about?",
+          "target": "sense",
+          "prediction": "base"
+        },
+        {
+          "text": "Which meaning belongs to the word?",
+          "target": "sense",
+          "prediction": "sense"
+        },
+        {
+          "text": "What notion does the stem carry?",
+          "target": "root_gloss",
+          "prediction": "root_gloss"
+        },
+        {
+          "text": "Please explain what its root means.",
+          "target": "root_gloss",
+          "prediction": "root_gloss"
+        },
+        {
+          "text": "Which word is its direct parent?",
+          "target": "ancestor",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Say which ancestor it has.",
+          "target": "ancestor",
+          "prediction": "ancestor"
+        },
+        {
+          "text": "Please give the language it came from.",
+          "target": "language",
+          "prediction": "language"
+        },
+        {
+          "text": "Which tongue is it taken from?",
+          "target": "language",
+          "prediction": "language"
+        },
+        {
+          "text": "Please give its later form.",
+          "target": "next",
+          "prediction": "next"
+        },
+        {
+          "text": "Which newer spelling continues it?",
+          "target": "next",
+          "prediction": "next"
+        },
+        {
+          "text": "Could you give the Chinese translation of the word?",
+          "target": "zh",
+          "prediction": "zh"
+        },
+        {
+          "text": "What would a reader in Taipei call it?",
+          "target": "zh",
+          "prediction": "ancestor"
+        },
+        {
+          "text": "Say the word in French.",
+          "target": "fr",
+          "prediction": "fr"
+        },
+        {
+          "text": "What would a reader in Marseille call it?",
+          "target": "fr",
+          "prediction": "ancestor"
+        },
+        {
+          "text": "How would a speaker in Osaka say it?",
+          "target": "ja",
+          "prediction": "ja"
+        },
+        {
+          "text": "Please give it in Japanese.",
+          "target": "ja",
+          "prediction": "ja"
+        },
+        {
+          "text": "這個字的聲音是什麼？",
+          "target": "sound",
+          "prediction": "bronze"
+        },
+        {
+          "text": "哪個讀音屬於這個字？",
+          "target": "sound",
+          "prediction": "liushutong"
+        },
+        {
+          "text": "哪個甲骨文字形屬於這個字？",
+          "target": "oracle",
+          "prediction": "oracle"
+        },
+        {
+          "text": "這個字最早刻在獸骨上的樣子是什麼？",
+          "target": "oracle",
+          "prediction": "sound"
+        },
+        {
+          "text": "哪個金文字形屬於這個字？",
+          "target": "bronze",
+          "prediction": "liushutong"
+        },
+        {
+          "text": "這個字鑄在青銅上的樣子是什麼？",
+          "target": "bronze",
+          "prediction": "sound"
+        },
+        {
+          "text": "許慎書中的這個字是什麼形狀？",
+          "target": "seal",
+          "prediction": "sound"
+        },
+        {
+          "text": "可以給我這個字的篆書嗎？",
+          "target": "seal",
+          "prediction": "seal"
+        },
+        {
+          "text": "哪個六書通字形屬於這個字？",
+          "target": "liushutong",
+          "prediction": "liushutong"
+        },
+        {
+          "text": "這個字在那部明代篆字字典裡的樣子是什麼？",
+          "target": "liushutong",
+          "prediction": "sound"
+        },
+        {
+          "set": "k03",
+          "target": [
+            "language",
+            "ancestor"
+          ],
+          "prediction": [
+            "language",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "k08",
+          "target": [
+            "root_gloss",
+            "sense"
+          ],
+          "prediction": [
+            "root_gloss",
+            "root_gloss"
+          ]
+        },
+        {
+          "set": "k09",
+          "target": [
+            "root",
+            "root_gloss",
+            "sense"
+          ],
+          "prediction": [
+            "root_gloss",
+            "root_gloss",
+            "sense"
+          ]
+        },
+        {
+          "set": "k18",
+          "target": [
+            "language",
+            "ancestor",
+            "root",
+            "next"
+          ],
+          "prediction": [
+            "language",
+            "language",
+            "root",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "p11",
+          "target": [
+            "prefix",
+            "suffix"
+          ],
+          "prediction": [
+            "prefix",
+            "prefix"
+          ]
+        },
+        {
+          "set": "x07",
+          "target": [
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "next",
+            "next"
+          ]
+        },
+        {
+          "set": "x08",
+          "target": [
+            "ancestor",
+            "next",
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "next",
+            "next",
+            "next",
+            "next"
+          ]
+        },
+        {
+          "set": "x11",
+          "target": [
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "next",
+            "next"
+          ]
+        },
+        {
+          "set": "z09",
+          "target": [
+            "sound",
+            "seal"
+          ],
+          "prediction": [
+            "sound",
+            "sound"
+          ]
+        }
+      ]
+    },
+    "expanded": {
+      "metrics": {
+        "single": {
+          "n": 36,
+          "correct": 26
+        },
+        "slot": {
+          "n": 4,
+          "correct": 4
+        },
+        "synonym": {
+          "n": 1,
+          "correct": 0
+        },
+        "scope": {
+          "n": 4,
+          "correct": 1
+        }
+      },
+      "records": [
+        {
+          "text": "Say which root it has.",
+          "target": "root",
+          "prediction": "root_gloss"
+        },
+        {
+          "text": "Which stem holds the heart of it?",
+          "target": "root",
+          "prediction": "root_gloss"
+        },
+        {
+          "text": "Which prefix leads the word?",
+          "target": "prefix",
+          "prediction": "prefix"
+        },
+        {
+          "text": "Which syllables were put first?",
+          "target": "prefix",
+          "prediction": "prefix"
+        },
+        {
+          "text": "Which piece was fastened to its end?",
+          "target": "suffix",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Please isolate the suffix.",
+          "target": "suffix",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Which word stands before the ending?",
+          "target": "base",
+          "prediction": "suffix"
+        },
+        {
+          "text": "Please isolate the base word.",
+          "target": "base",
+          "prediction": "base"
+        },
+        {
+          "text": "Which component is a word on its own?",
+          "target": "free",
+          "prediction": "free"
+        },
+        {
+          "text": "Please isolate the free morpheme.",
+          "target": "free",
+          "prediction": "free"
+        },
+        {
+          "text": "What is this word about?",
+          "target": "sense",
+          "prediction": "sense"
+        },
+        {
+          "text": "Which meaning belongs to the word?",
+          "target": "sense",
+          "prediction": "sense"
+        },
+        {
+          "text": "What notion does the stem carry?",
+          "target": "root_gloss",
+          "prediction": "root_gloss"
+        },
+        {
+          "text": "Please explain what its root means.",
+          "target": "root_gloss",
+          "prediction": "root_gloss"
+        },
+        {
+          "text": "Which word is its direct parent?",
+          "target": "ancestor",
+          "prediction": "fr"
+        },
+        {
+          "text": "Say which ancestor it has.",
+          "target": "ancestor",
+          "prediction": "ancestor"
+        },
+        {
+          "text": "Please give the language it came from.",
+          "target": "language",
+          "prediction": "language"
+        },
+        {
+          "text": "Which tongue is it taken from?",
+          "target": "language",
+          "prediction": "language"
+        },
+        {
+          "text": "Please give its later form.",
+          "target": "next",
+          "prediction": "next"
+        },
+        {
+          "text": "Which newer spelling continues it?",
+          "target": "next",
+          "prediction": "next"
+        },
+        {
+          "text": "Could you give the Chinese translation of the word?",
+          "target": "zh",
+          "prediction": "zh"
+        },
+        {
+          "text": "What would a reader in Taipei call it?",
+          "target": "zh",
+          "prediction": "ancestor"
+        },
+        {
+          "text": "Say the word in French.",
+          "target": "fr",
+          "prediction": "fr"
+        },
+        {
+          "text": "What would a reader in Marseille call it?",
+          "target": "fr",
+          "prediction": "zh"
+        },
+        {
+          "text": "How would a speaker in Osaka say it?",
+          "target": "ja",
+          "prediction": "ja"
+        },
+        {
+          "text": "Please give it in Japanese.",
+          "target": "ja",
+          "prediction": "ja"
+        },
+        {
+          "text": "這個字的聲音是什麼？",
+          "target": "sound",
+          "prediction": "sound"
+        },
+        {
+          "text": "哪個讀音屬於這個字？",
+          "target": "sound",
+          "prediction": "liushutong"
+        },
+        {
+          "text": "哪個甲骨文字形屬於這個字？",
+          "target": "oracle",
+          "prediction": "oracle"
+        },
+        {
+          "text": "這個字最早刻在獸骨上的樣子是什麼？",
+          "target": "oracle",
+          "prediction": "oracle"
+        },
+        {
+          "text": "哪個金文字形屬於這個字？",
+          "target": "bronze",
+          "prediction": "liushutong"
+        },
+        {
+          "text": "這個字鑄在青銅上的樣子是什麼？",
+          "target": "bronze",
+          "prediction": "bronze"
+        },
+        {
+          "text": "許慎書中的這個字是什麼形狀？",
+          "target": "seal",
+          "prediction": "oracle"
+        },
+        {
+          "text": "可以給我這個字的篆書嗎？",
+          "target": "seal",
+          "prediction": "seal"
+        },
+        {
+          "text": "哪個六書通字形屬於這個字？",
+          "target": "liushutong",
+          "prediction": "liushutong"
+        },
+        {
+          "text": "這個字在那部明代篆字字典裡的樣子是什麼？",
+          "target": "liushutong",
+          "prediction": "sound"
+        },
+        {
+          "set": "k03",
+          "target": [
+            "language",
+            "ancestor"
+          ],
+          "prediction": [
+            "language",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "k08",
+          "target": [
+            "root_gloss",
+            "sense"
+          ],
+          "prediction": [
+            "root_gloss",
+            "sense"
+          ]
+        },
+        {
+          "set": "k09",
+          "target": [
+            "root",
+            "root_gloss",
+            "sense"
+          ],
+          "prediction": [
+            "root",
+            "root_gloss",
+            "sense"
+          ]
+        },
+        {
+          "set": "k18",
+          "target": [
+            "language",
+            "ancestor",
+            "root",
+            "next"
+          ],
+          "prediction": [
+            "language",
+            "ancestor",
+            "root",
+            "next"
+          ]
+        },
+        {
+          "set": "p11",
+          "target": [
+            "prefix",
+            "suffix"
+          ],
+          "prediction": [
+            "prefix",
+            "prefix"
+          ]
+        },
+        {
+          "set": "x07",
+          "target": [
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "x08",
+          "target": [
+            "ancestor",
+            "next",
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "next",
+            "next",
+            "next"
+          ]
+        },
+        {
+          "set": "x11",
+          "target": [
+            "next",
+            "ancestor"
+          ],
+          "prediction": [
+            "ancestor",
+            "ancestor"
+          ]
+        },
+        {
+          "set": "z09",
+          "target": [
+            "sound",
+            "seal"
+          ],
+          "prediction": [
+            "sound",
+            "seal"
+          ]
+        }
+      ]
+    }
+  }
+}

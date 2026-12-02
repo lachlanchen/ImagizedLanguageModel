@@ -186,12 +186,18 @@ def main():
         assert sample['hit']['rank']==1 and sample['miss']['rank']>1
         assert sample['card']['pred']==sample['card']['target'][::-1]
     plates.insert(0,(graph['file'],graph['items'],graph['file']+'.pptx'))
+    transfer=read(EVIDENCE/'lexical_request_transfer_v1/figure.json')
+    transfer_result=read(EVIDENCE/'lexical_request_transfer_v1/score.json')
+    assert hash_file(ARCHIVES/'lexical_request_replays.zip')==transfer['archive']
+    counts=[[transfer_result['groups'][p+'/'+a+'/all']['both'] for p in ('direct','contrast','scope')] for a in ('expanded','direct','paired')]
+    assert counts==list(transfer['series'].values())
+    plates.insert(0,(transfer['file'],transfer['items'],transfer['file']+'.pptx'))
     pdf=PAPER/'manuscript.pdf'
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==10, len(paper)
-        for page,(filename,items,deck) in zip((0,1,2,4,5,6,7,9),plates,strict=True):
+        assert len(paper)==11, len(paper)
+        for page,(filename,items,deck) in zip((0,1,2,3,5,6,7,8,10),plates,strict=True):
             expected=Counter()
             for row in items:
                 with ZipFile(ARCHIVES/row['archive']) as original:
@@ -203,6 +209,15 @@ def main():
                 media={bitmap(slides.read(n)) for n in slides.namelist() if n.startswith('ppt/media/')}
                 assert set(expected)<=media
                 assert f'Fig. {len(index)+1}' in ' '.join(paper[page].get_text().split())
+                if filename==transfer['file']:
+                    rects=[d['rect'].width for d in plate[0].get_drawings() if d['type']=='f']
+                    assert len(rects)==9 and all(abs(w-300*n/1776)<.002 for w,n in zip(rects,sum(counts,[]),strict=True))
+                    chart=etree.fromstring(slides.read('ppt/charts/chart1.xml'))
+                    vals=[[int(v.text) for v in r.xpath('.//*[local-name()="val"]//*[local-name()="pt"]/*[local-name()="v"]')] for r in chart.xpath('//*[local-name()="ser"]')]
+                    assert vals==counts
+                    book=load_workbook(BytesIO(slides.read(next(n for n in slides.namelist() if n.endswith('.xlsx')))),read_only=True)
+                    rows=list(book.active.values)[1:];book.close()
+                    assert all(r[j+1]==counts[j][i] for i,r in enumerate(rows) for j in range(3))
                 if filename=='Book_order_learning':
                     source=read(folder/'prose.json')['scores']
                     series=[[source[arm+'_'+stage]['bits'] for arm in ('baseline','scrambled','intact')] for stage in ('prior','adapted')]
@@ -238,11 +253,11 @@ def main():
                     assert all(abs(r[k+1]-series[k][j])<1e-12 for j,r in enumerate(data) for k in range(3))
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
-        assert '66,987' in paper[8].get_text() and '256 pairs' in ' '.join(paper[8].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=10,graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+        assert '66,987' in paper[9].get_text() and '256 pairs' in ' '.join(paper[9].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=11,lexical_transfer=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
-    print('Verified eight figure panels against their output archives and both editable prediction charts.')
+    print('Verified nine figure panels against their output archives and both editable prediction charts.')
 
 
 if __name__=='__main__':

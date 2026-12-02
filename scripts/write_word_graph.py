@@ -32,6 +32,32 @@ class GraphWriter:
             raise ValueError("Blending weights were fitted to the linked checkpoint")
         if not values or any(len(v) == 0 for v in values):
             raise ValueError("At least one nonempty target image is required")
+        if request_reader in ("direct-visual", "paired-visual"):
+            if keys is None or len(keys) != len(values):
+                raise ValueError("A pictured key is required for each evidence row")
+            from scripts.lexical_request_data import WEIGHTS
+            from ilm.visual_lm.lexical_request import OpticalRequestEncoder
+
+            name = request_reader.split("-")[0]
+            if not hasattr(self, "_visual_requests"):
+                self._visual_requests = {}
+            if name not in self._visual_requests:
+                reader = OpticalRequestEncoder().eval()
+                reader.load_state_dict(
+                    load_file(str(WEIGHTS / (name + ".safetensors")))
+                )
+                self._visual_requests[name] = reader
+            streams = [question, *keys]
+            lengths = torch.tensor([len(x) for x in streams])
+            if int(lengths.min()) < 1:
+                raise ValueError("Question and evidence keys must contain ink cells")
+            features = self.language.optical(torch.from_numpy(np.concatenate(streams)))
+            batch = torch.nn.utils.rnn.pad_sequence(
+                features.split(lengths.tolist()), batch_first=True
+            )
+            encoded = self._visual_requests[name](batch, lengths)
+            choice = int((encoded[0] @ encoded[1:].T).argmax())
+            return choice, values[choice].copy()
         q = self.encode(question)
         if keys is None:
             if request_reader != "linked":
@@ -121,7 +147,7 @@ def main():
     p.add_argument("--arm", choices=["plain", "linked"], default="linked")
     p.add_argument(
         "--request-reader",
-        choices=["linked", "equal", "combined"],
+        choices=["linked", "equal", "combined", "direct-visual", "paired-visual"],
         default="linked",
         help="For labelled evidence only, compare neural, fragment-only or blended scoring",
     )

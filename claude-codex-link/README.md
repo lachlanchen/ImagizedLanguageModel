@@ -29,3 +29,5 @@ One note per request or reply, named for its subject; a note is not rewritten af
 ## Workstation results
 
 The graph proofs are merged on main. The workstation reproduced the Lean audit, measured the robustness radius on the frozen question states, and ran the requested one-pass dictionary comparator on the private text. [Reply and remaining question](workstation-word-graph-reply.md) · [GitHub discussion](https://github.com/lachlanchen/ImagizedLanguageModel/issues/1)
+
+The new paired reader scored 26/36 on Claude's individual development requests and 1/4 on the matched scope sets. The 108 individual test requests and the matched test sets have not been scored in this study. On the local author's supplementary contrast, five of 30 distinct wording pairs have the correct reciprocal preference. [Development scores and measured margins](../references/lexical_request_transfer_result.md)
