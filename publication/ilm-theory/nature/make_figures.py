@@ -1028,6 +1028,10 @@ def main():
         built = load("e70_best_learner_at_scale/result.json")  # E70's token learner on the same slice, in place
         built_mark = ("\\addplot[only marks, mark=square*, mark size=1.6pt, color=%s] coordinates {%s};\n" % (GREEN, coords([(round(here[0] + 0.3, 3), round(built["e70"]["slice_bits_per_character"], 3))]))) if built else ""
         built_legend = ", {the learner of E70 (on tokens), in place}" if built else ""
+        full = load("e74_field_at_scale/result.json")  # E74: the same with the learned field
+        if built and full:
+            built_mark += "\\addplot[only marks, mark=triangle*, mark size=2.2pt, color=%s] coordinates {%s};\n" % (GREEN, coords([(round(here[0] + 0.6, 3), round(full["e74"]["slice_bits_per_character"], 3))]))
+            built_legend += ", {with the learned field (E74), in place}"
         (FIG / "fig_scale.tex").write_text(r"""\begin{tikzpicture}
 \begin{axis}[width=\linewidth, height=50mm, xlabel={characters of the baseline's text read before the slice}, ylabel={bits per character on the slice}, ymin=2, ymax=4.4,
   xtick={20,22,24,26,28}, xticklabels={1M,4M,16M,64M,256M}, legend style={at={(0.03,0.2)}, anchor=south west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left,
@@ -1109,6 +1113,23 @@ def main():
         num("BuiltPeak", E7["peak_gb"], "{:.1f}")
         num("BuiltHeld", sum(bool(v) for v in e70["predictions"].values()), "{:d}")
         num("BuiltPredictions", len(e70["predictions"]), "{:d}")
+    e74 = load("e74_field_at_scale/result.json")
+    if e74:
+        F4, P4 = e74["e74"], e74["e70"]
+        num("FullSlice", F4["slice_bits_per_character"])
+        num("FullSliceDiff", -e74["slice_minus_e70"]["mean"], "{:.3f}")
+        num("FullStretch", -e74["stretch_minus_e70"]["mean"], "{:.3f}")
+        num("FullStretchFirst", -e74["by_block_of_2_26_tokens"][0], "{:.3f}")
+        num("FullStretchLast", -e74["by_block_of_2_26_tokens"][-1], "{:.3f}")
+        num("FullJoinGain", F4["gain_over_minimind"])
+        num("FullJoinGainLo", F4["gain_over_minimind_interval"]["lo"])
+        num("FullJoinGainHi", F4["gain_over_minimind_interval"]["hi"])
+        num("FullAboveMini", F4["slice_bits_per_character"] - e74["minimind_bits_per_character"], "{:.2f}")
+        num("FullCpuRatio", F4["cpu_seconds"] / P4["cpu_seconds"], "{:.2f}")
+        num("FullHours", F4["cpu_seconds"] / 3600, "{:.1f}")
+        num("FullPeak", F4["peak_gb"], "{:.1f}")
+        num("FullHeld", sum(bool(v) for v in e74["predictions"].values()), "{:d}")
+        num("FullPredictions", len(e74["predictions"]), "{:d}")
     e72 = load("e72_field_of_meaning/result.json")
     if e72:
         D7, A7 = e72["differences"], e72["arms"]

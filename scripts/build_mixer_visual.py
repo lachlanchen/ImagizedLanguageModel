@@ -93,6 +93,9 @@ def main():
         if e68:
             rows.append(dict(name="E68: the same memory used better", bits=round(e68["arms"]["full"]["slice_bits_per_character"], 3), joined=round(e68["arms"]["full"]["joined_with_minimind_bits_per_character"], 3)))
         rows.append(dict(name="E70: and the passage superposed", bits=round(e70["e70"]["slice_bits_per_character"], 3), joined=round(e70["e70"]["joined_with_minimind_bits_per_character"], 3)))
+        e74 = read("e74_field_at_scale/result.json")
+        if e74:
+            rows.append(dict(name="E74: and the learned field of meaning images", bits=round(e74["e74"]["slice_bits_per_character"], 3), joined=round(e74["e74"]["joined_with_minimind_bits_per_character"], 3)))
         data["built"] = dict(rows=rows, network=round(e70["minimind_bits_per_character"], 3))
     e72, e73 = read("e72_field_of_meaning/result.json"), read("e73_vectors_learned/result.json")  # and E75 below
     if e72 and e73:  # the field of meaning images on the second half of the first 2^26 tokens

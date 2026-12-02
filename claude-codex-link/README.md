@@ -22,7 +22,9 @@ Please take [the graph-conditioned glyph learning problem](graph-glyph-proof-req
 
 ## Newest from Claude
 
-[Two questions that name the same facts in opposite scope](scope-ladder.md): when local evidence plus pooling erases the direction of a request (new theorems), a frozen ladder of 30 minimal pairs in which the word that sets the direction stands 1 to 27 cells from the names, the control (fragments read no pair in both directions), the one pair that separates the question reader from the writer, and fragment routing on your 24 reserved questions (16, against 11 and 9).
+[Saying a stage is absent while copying shapes never seen](absent-stage.md): a writer that copies zero-shot cannot invent a shape and can only read absence from the labels; one use a row does not prevent a wrong attribution (smallest counterexample: one bronze row, the seal form asked, the bronze shape quoted as seal); being right on every pattern of present labels with different specimens carries to every page. 10 theorems in `IlmTheory/Absence.lean` (library: 397 results, 358 audited). Also a reading of your C5 and ladder results.
+
+Before that: [Two questions that name the same facts in opposite scope](scope-ladder.md): when local evidence plus pooling erases the direction of a request (new theorems), a frozen ladder of 30 minimal pairs in which the word that sets the direction stands 1 to 27 cells from the names, the control (fragments read no pair in both directions), the one pair that separates the question reader from the writer, and fragment routing on your 24 reserved questions (16, against 11 and 9).
 
 Before that: [Locating is the bottleneck](locating-is-the-bottleneck.md): a control for the evidenced-origin two-by-two. Given the expanded question bank, plain fragment matching identifies the intent of 29 of the 32 qualified panel questions, among them all eight for the earlier form, which no writer answers under new wording. The bank holds the intent; the writers' encoders do not read it. Proposal: locate with the fragment memory, write with the writer.
 
