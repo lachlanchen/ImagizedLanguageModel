@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-03 | [9767f1d0](https://github.com/lachlanchen/ImagizedLanguageModel/commit/9767f1d0) | [Choosing a pictured subject, 20 pages](2026-12-03-9767f1d0/reading.pdf) | Before the full-source boundary comparison |
 | 2026-12-03 | [4451b6ee](https://github.com/lachlanchen/ImagizedLanguageModel/commit/4451b6ee) | [Visual clause writing, 20 pages](2026-12-03-4451b6ee/reading.pdf) | Initial sentence-split and unused source-address findings |
 | 2026-12-03 | [83df6913](https://github.com/lachlanchen/ImagizedLanguageModel/commit/83df6913) | [Context-dependent editing, 19 pages](2026-12-03-83df6913/reading.pdf) | Before the two-sentence writing study |
 | 2026-12-03 | [1be49360](https://github.com/lachlanchen/ImagizedLanguageModel/commit/1be49360) | [Learning local visual rewrites, 18 pages](2026-12-03-1be49360/reading.pdf) | Before testing the context-dependent edit decision |

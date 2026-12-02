@@ -42,3 +42,11 @@ The arm is `"literal"`, `"position"` or `"learned"`. Each successful answer cont
 `answer_at(page, supplied_splice)` returns the per-site winner regardless of its score. An unavailable supplied site returns one unchanged group and the reason `no_proposal_at_splice`. This lets an evaluation distinguish a boundary-selection error from a boundary where the literal bank supplies no edit.
 
 The model directory contains its own pathname for the immutable optical operation bank, hard-linked to the verified parent bank on the shared workstation. Its source revisions come from Wikipedia contributors via WikiSplit (Botha et al., 2018). Derived model assets use CC BY-SA 4.0. [Parent model and attribution](../visual_clause_split/README.md) · [License](https://creativecommons.org/licenses/by-sa/4.0/)
+
+Run the released checkpoint on an aligned English sentence PNG from the repository root.
+
+```sh
+python3 -m scripts.split_pictured_sentence --arm learned --input sentence.png --output revision.png
+```
+
+On the first 32 fresh pictured Wikipedia sentences this endpoint produced 14 complete two-sentence revisions, compared with 11 for the local edit rule and six for a position prior. The single-core CPU median was 7.91 ms per encoded PNG input and output. Example inputs and complete native replies are in the reviewed pages archive. [Held assessment and hardware](../../references/visual_clause_boundary_result.md) · [Example PNGs](../../publication/ilm-nature/evidence/visual_boundary_reviewed_pages.zip)

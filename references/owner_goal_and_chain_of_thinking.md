@@ -1,5 +1,7 @@
 # The owner's goal and chain of thinking
 
+Whole-sentence visual training improved three complete Wikipedia revisions on the first 32 sources. Across all 384 passages the permitted edits could reproduce only 42 reference pairs. The next test uses the trained reader and writer on unfamiliar English word-origin questions and measures whether the answer preserves the reason and writes it in two sentences. [Real outputs and timing](visual_clause_boundary_result.md) · [Registered transfer](visual_boundary_origin_transfer_protocol.md)
+
 A shared pointer printed real new historical ink inside an English reply on five of 16 preselected substitutions. Its English participant choice harmed six complete replies on the 32 triggered sources. The fixed-splice upper bound leaves only two additional exact human revisions across 384 sources. The next GPU fit reads the entire pictured sentence to choose where the idea changes. Preserve the independent language objective and verify free output meaning. [Pointer study](pictured_subject_pointer_result.md) · [Boundary study](visual_clause_boundary_protocol.md)
 
 
