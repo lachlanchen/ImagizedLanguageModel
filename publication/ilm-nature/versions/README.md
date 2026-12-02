@@ -85,3 +85,5 @@ The 22-page edition at `dd9d94aa` records the 46-answer spelling reachability re
 The 23-page edition at `a0ab3467` includes the free-answer and spelling-probability study in Fig. 12. [Reading PDF](2026-12-03-a0ab3467/reading.pdf)
 
 The 24-page edition at `030bb18a` contains the lexical derivation study and the earlier free-spelling Figure 12. [Reading PDF](2026-12-03-030bb18a/reading.pdf)
+
+The 24-page edition at `81eac639` reports the prospective dictionary explanation results before the paired word-binding and Wikipedia coverage studies. [Reading PDF](2026-12-03-81eac639/reading.pdf)
