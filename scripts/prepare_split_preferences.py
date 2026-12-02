@@ -102,7 +102,7 @@ def build(path):
     print(json.dumps(info, indent=2))
 
 
-def examples(path, motor, *, paired_only=False):
+def examples(path, motor, *, paired_only=False, expanded=False):
     """Yield reviewed optical preferences, or just pairs that the writer can score both ways."""
     integration = read(PUBLIC / "writer_integration.json")
     if digest(path) != integration["archive_sha256"]:
@@ -115,7 +115,13 @@ def examples(path, motor, *, paired_only=False):
                 sha256(palette).hexdigest() != info["palette_sha256"]):
             raise ValueError("Corrupt optical alternatives")
         tiles = np.load(BytesIO(palette), allow_pickle=False)
+    assessments = {}
+    if expanded:
+        from scripts.etym.export_reviewed_split_labels import records
+        assessments = {r["family"]: r["accepted"] for r in records()}
     for r in map(json.loads, payload.splitlines()):
+        if r["family"] in assessments:
+            r["accepted"] = assessments[r["family"]]
         if r["accepted"] is None or len(r["accepted"]) != 1:
             continue
         winner = r["accepted"][0]

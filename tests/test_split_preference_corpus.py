@@ -50,3 +50,19 @@ def test_complete_preferred_image_sequences():
         seen.add(family)
     assert seen == set(expected)
     assert sum(1 for _ in examples(CORPUS, ink, paired_only=True)) == 7
+
+
+@pytest.mark.skipif(not (DATA / "glyphs.npy").exists(), reason="Requires the registered optical index")
+def test_extended_reviews_are_usable_in_training():
+    from ilm.visual_lm.discourse_actions import WordImages, batch_for
+    from scripts.etym.export_reviewed_split_labels import OUT, records
+
+    assert list(map(json.loads, OUT.read_bytes().splitlines())) == list(records())
+    ink = WordImages(DATA)
+    total = paired = 0
+    for _, winner, options in examples(CORPUS, ink, expanded=True):
+        assert winner in options
+        batch_for(ink, list(options.values()))
+        paired += len(options) == 2
+        total += 1
+    assert (total, paired) == (33, 18)
