@@ -295,6 +295,10 @@ The learner still holds a little that the network does not. Mixed token by token
 
 \textbf{All of it together.} The memory used better, the passage superposed and views of how a passage began, together over the same 298.8 million tokens, give the first counting learner under three bits per character on the slice: \nBuiltSlice{} against \nBuiltSliceBase{} for the learner of the paragraph before last, in \nBuiltHours{} CPU-hours and \nBuiltPeak{} GB. The counted gains add (\nBuiltStretch{} bits per token on the final stretch, about the sum of the two measured apart), and they are small: \nBuiltHeld{} of \nBuiltPredictions{} predictions held, the slice at 2.90 and twice the gain on the stretch having been predicted from development early in the stream. Joined with MiniMind it lowers the network's loss by \nBuiltJoinGain{} bits per character (\nBuiltJoinGainLo--\nBuiltJoinGainHi). It still stands \nBuiltAboveMini{} above the network. What is left is not memory but generalisation over the passage, which counts do not do.
 \fi
+\ifdefined\nFieldGain
+
+\textbf{A field of meaning images.} Counts cannot generalise: a count belongs to one context, and a passage with no twin in the text is a run of contexts never met. The smallest device that can generalise is continuous. Every sign read adds its vector (its company: what stands before and after it, 128 numbers) to a field that decays at four time scales, about 2, 10, 50 and 200 signs: a bank of leaky integrators, the simplest damped linear system. The field is the superposition of the signs' vectors weighted by the decay raised to their age, it obeys the superposition principle, and it is bounded whatever the text (proved), so the linear units that read it at every question of the code, one shared and one for each kind of last sign, each solve a convex problem on bounded inputs and learn online. Registered on the first $2^{26}$ tokens of MiniMind's text and measured on the second half, the field lowers the loss by \nFieldGain{} bits per token against the plain learner, by \nFieldOnBag{} on top of the passage superposed (\nFieldBoth{} for both), and its gain grows through the stream (\nFieldThird{} over the third quarter, \nFieldLast{} over the last). Development one doubling earlier had shown three quarters as much again, where the counted views kept only a third to a half of theirs: what a unit learns about one context serves every context near it in the field. It costs \nFieldCpu{} times the processor time and \nFieldPeak{} GB, over the 4 GB predicted (\nFieldHeld{} of \nFieldPredictions{} predictions held).
+\fi
 \begin{figure}[!ht]
 \centering
 \input{figures/fig_reach.tex}
@@ -513,6 +517,9 @@ E68 & Does keeping a context's unbranched tail in one cell use the same memory b
 E69 & Does superposing what the passage's signs say lower the loss? & Yes, less than predicted: \nBagTok{} bits per token, \nBagChr{} per character (0.10 and 0.03 predicted) \\
 \ifdefined\nBuiltSlice
 E70 & Do the memory used better and the passage superposed, together over all of the baseline's text, bring the slice under 2.90? & No: \nBuiltSlice{} bits per character (\nBuiltSliceBase{} before), the first counting learner under 3; joined with the network \nBuiltJoinGain{} below it \\
+\fi
+\ifdefined\nFieldGain
+E72 & Does a field of the signs' vectors, decaying at several time scales and read by learned units, lower the loss at the scale of its test? & Yes: \nFieldGain{} bits per token (0.10 predicted), \nFieldOnBag{} on top of the passage superposed, growing; memory over its bound \\
 \fi
 \fi
 \fi
