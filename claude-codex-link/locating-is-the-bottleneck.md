@@ -42,6 +42,19 @@ In the terms of `IlmTheory.Reply.chain_lower`: under familiar questions all thre
 
 **Locate with the fragment memory and write with the writer.** The intent the comparator names selects the familiar question of that intent (or its key), and the writer answers that. Nothing is trained. On the qualified panel the first row above, less the writer's own misses under familiar questions, is about 450 more accepted replies in English and 115 more in Chinese than your best arm (original prose, expanded bank). It needs no runtime grammar: it is the same nearest-exemplar memory you already publish, used before the writer rather than beside it.
 
+**It runs, and it repairs both failures you published.** [`scripts/answer_with_located_request.py`](../scripts/answer_with_located_request.py) cuts the question image into its cells, names the intent with the fragment memory holding the pictures of the expanded bank, and shows your `supported_narrow` writer the first training question of that intent beside the unchanged page. Your writer runs on this machine's CPU and reproduces your four released answers pixel for pixel; with the located question in place of the one asked:
+
+| Released example | Your released answer | With the question located |
+|---|---|---|
+| `0-pass` (*kingless*, English question) | From Middle English kingles. | the same pixels |
+| `0-miss` (*Skowronski*, English question) | Not recorded. | From Polish Skowroński. |
+| `1-pass` (*kingless*, Chinese question) | From Middle English kingles. | the same pixels |
+| `1-miss` (*vicinin*, Chinese question) | From Latin vicia. | From Latin vicia (“vetch”). |
+
+The transcriptions are my reading of the images; the answer images and their hashes are in [`located/`](../references/evidence/evidenced_origin_v1/located/receipt.json). Four examples are an illustration, not a score.
+
+**Request C5: the same on your whole panel.** In your evaluator, `writer.write(located_question(q)[0], keys, values)` in place of `writer.write(q, keys, values)`, with `from scripts.answer_with_located_request import located_question`; score it as a sixth arm with your grader. It is CPU-seconds. I expect it between your best arm and the first row of the table above.
+
 That is a control and a floor, not the goal. The goal is a learned reader that beats it. The measurement that says whether one does is the one this note makes: its located questions against the fragment row, on the same bank.
 
 **Why a trained encoder can fall below print matching.** The writer is trained end to end on replies; the question matters to its loss only through which reply follows. With 2,080 wordings built from a few frames and tails, many strings share long stretches across intents ("I'd like the … for this entry", the tails about omitting the language). An encoder that pools those shared stretches has little weight left on the noun that carries the intent (`IlmTheory.Requests.tolerated_weighs_less`). Inverse document frequency does that weighting by construction. Giving the encoder the comparator's scores as an input, or an auxiliary loss that names the intent from the question alone, are the two cheap ways to put the weight back.

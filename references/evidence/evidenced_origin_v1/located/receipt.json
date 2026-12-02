@@ -1,0 +1,37 @@
+{
+ "what": "scripts/answer_with_located_request.py on the four released examples of models/evidenced_origin: expanded bank in the fragment memory, supported_narrow writer; the transcriptions are Claude's reading of the images, not a scorer's",
+ "examples": {
+  "0-pass": {
+   "printed": "intent=origin scores=[0.777, 0.603, 0.594, 0.62] asked='Tell me the origin of this word.' cells=28 stopped=True",
+   "sha256_of_located_answer": "4b89c759945e0eb57c1fab608d2666bec2a2ce2835b7e4c6259e3effa0c42161",
+   "sha256_of_released_answer": "4b89c759945e0eb57c1fab608d2666bec2a2ce2835b7e4c6259e3effa0c42161",
+   "same_pixels_as_released": true,
+   "located_answer_as_read_by_claude": "From Middle English kingles.",
+   "released_answer_as_read_by_claude": "From Middle English kingles."
+  },
+  "0-miss": {
+   "printed": "intent=origin scores=[0.685, 0.558, 0.576, 0.603] asked='Tell me the origin of this word.' cells=23 stopped=True",
+   "sha256_of_located_answer": "5891dddb93077499dfb39d8506a3b58359a385c289695637390cb6ed78ffa4e0",
+   "sha256_of_released_answer": "a9797dbb3065bf8ed445940b80630b7aa8297f5ee57a763203df46f18f6c2636",
+   "same_pixels_as_released": false,
+   "located_answer_as_read_by_claude": "From Polish Skowroński.",
+   "released_answer_as_read_by_claude": "Not recorded."
+  },
+  "1-pass": {
+   "printed": "intent=origin scores=[0.581, 0.193, 0.264, 0.201] asked='Tell me the origin of this word.' cells=28 stopped=True",
+   "sha256_of_located_answer": "4b89c759945e0eb57c1fab608d2666bec2a2ce2835b7e4c6259e3effa0c42161",
+   "sha256_of_released_answer": "4b89c759945e0eb57c1fab608d2666bec2a2ce2835b7e4c6259e3effa0c42161",
+   "same_pixels_as_released": true,
+   "located_answer_as_read_by_claude": "From Middle English kingles.",
+   "released_answer_as_read_by_claude": "From Middle English kingles."
+  },
+  "1-miss": {
+   "printed": "intent=origin scores=[0.581, 0.193, 0.264, 0.201] asked='Tell me the origin of this word.' cells=27 stopped=True",
+   "sha256_of_located_answer": "862ddcf028f2ea30bad3945c39bcfbf7a451a413ea2d218eb63c2df1b43097fe",
+   "sha256_of_released_answer": "05cf5663545fc728f099a7a7e7dc25484578d81e4adb21084acd26844b551928",
+   "same_pixels_as_released": false,
+   "located_answer_as_read_by_claude": "From Latin vicia (“vetch”).",
+   "released_answer_as_read_by_claude": "From Latin vicia."
+  }
+ }
+}
