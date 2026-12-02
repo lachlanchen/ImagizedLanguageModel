@@ -3095,6 +3095,86 @@
    "doc": "A writer that continues only when the chance of support is at least `τ` makes, in expectation, at most `n (1 - τ)` unsupported statements in `n` continuations.",
    "statement": "theorem expected_unsupported_le {n : ℕ} (s : Fin n → ℝ) (τ : ℝ) (h : ∀ k, τ ≤ s k) : ∑ k, (1 - s k) ≤ n * (1 - τ)",
    "audited": false
+  },
+  {
+   "id": "generic_map",
+   "module": "Absence",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem generic_map {V : Type} (p : L → Option V) : (fun l => (generic p l).map (shapeOf p)) = p",
+   "audited": false
+  },
+  {
+   "id": "equivariant_copies",
+   "module": "Absence",
+   "kind": "theorem",
+   "doc": "A writer that copies zero-shot cannot make a shape up: each claim is \"absent\" or the exact shape of a row that is on the page.",
+   "statement": "theorem equivariant_copies (W : Writer L) (hW : Equivariant W) (V : Type) (p : L → Option V) (s : L) : W V p s = none ∨ ∃ l, (p l).isSome ∧ W V p s = p l",
+   "audited": false
+  },
+  {
+   "id": "absence_depends_on_labels_only",
+   "module": "Absence",
+   "kind": "theorem",
+   "doc": "Whether it says \"absent\" depends only on which labels are present, not on the strokes.",
+   "statement": "theorem absence_depends_on_labels_only (W : Writer L) (hW : Equivariant W) (V V' : Type) (p : L → Option V) (p' : L → Option V') (h : ∀ l, (p l).isSome = (p' l).isSome) (s : L) : (W V p s).isSome = (W V' p' s).isSome",
+   "audited": false
+  },
+  {
+   "id": "faithful_of_distinct",
+   "module": "Absence",
+   "kind": "theorem",
+   "doc": "The condition. A writer that copies zero-shot and is right on every page whose present shapes are pairwise different is right on every page.",
+   "statement": "theorem faithful_of_distinct (W : Writer L) (hW : Equivariant W) (hd : ∀ (V : Type) (p : L → Option V), Distinct p → W V p = p) (V : Type) (p : L → Option V) : W V p = p",
+   "audited": false
+  },
+  {
+   "id": "fallback_equivariant",
+   "module": "Absence",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem fallback_equivariant : Equivariant fallback",
+   "audited": false
+  },
+  {
+   "id": "fallback_right_when_present",
+   "module": "Absence",
+   "kind": "theorem",
+   "doc": "It is right whenever the row asked for is there.",
+   "statement": "theorem fallback_right_when_present (V : Type) (p : Bool → Option V) (s : Bool) (h : (p s).isSome) : fallback V p s = p s",
+   "audited": false
+  },
+  {
+   "id": "fallback_misattributes",
+   "module": "Absence",
+   "kind": "theorem",
+   "doc": "The smallest counterexample: one row (bronze, `false`), the other stage (seal, `true`) asked for. The row is used once, the shape is copied exactly, and the caption says the seal form is the bronze one.",
+   "statement": "theorem fallback_misattributes (V : Type) (b : V) : fallback V (fun l => if l then none else some b) true = some b ∧ (fun l : Bool => if l then (none : Option V) else some b) true = none",
+   "audited": false
+  },
+  {
+   "id": "exchange_equivariant",
+   "module": "Absence",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem exchange_equivariant : Equivariant exchange",
+   "audited": false
+  },
+  {
+   "id": "exchange_uses_each_row_once",
+   "module": "Absence",
+   "kind": "theorem",
+   "doc": "It uses each row exactly once.",
+   "statement": "theorem exchange_uses_each_row_once : Function.Bijective fun s : Bool => !s",
+   "audited": false
+  },
+  {
+   "id": "exchange_misattributes",
+   "module": "Absence",
+   "kind": "theorem",
+   "doc": "And both its claims are false whenever the two rows differ.",
+   "statement": "theorem exchange_misattributes (V : Type) (p : Bool → Option V) (h : p false ≠ p true) : exchange V p ≠ p",
+   "audited": false
   }
  ],
  "edges": [
@@ -3877,9 +3957,17 @@
   {
    "source": "values_perm",
    "target": "both_copied_wrong_reading"
+  },
+  {
+   "source": "generic_map",
+   "target": "equivariant_copies"
+  },
+  {
+   "source": "generic_map",
+   "target": "faithful_of_distinct"
   }
  ],
- "audited": 348,
+ "audited": 358,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -3917,6 +4005,7 @@
   "Graph",
   "Requests",
   "Attention",
-  "Reply"
+  "Reply",
+  "Absence"
  ]
 }

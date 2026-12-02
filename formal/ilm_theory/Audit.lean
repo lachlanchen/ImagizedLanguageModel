@@ -353,3 +353,13 @@ open IlmTheory
 #print axioms IlmTheory.Reply.complete_extension
 #print axioms IlmTheory.Reply.continue_iff_threshold
 #print axioms IlmTheory.Reply.expected_unsupported_le
+#print axioms IlmTheory.Absence.generic_map
+#print axioms IlmTheory.Absence.equivariant_copies
+#print axioms IlmTheory.Absence.absence_depends_on_labels_only
+#print axioms IlmTheory.Absence.faithful_of_distinct
+#print axioms IlmTheory.Absence.fallback_equivariant
+#print axioms IlmTheory.Absence.fallback_right_when_present
+#print axioms IlmTheory.Absence.fallback_misattributes
+#print axioms IlmTheory.Absence.exchange_equivariant
+#print axioms IlmTheory.Absence.exchange_uses_each_row_once
+#print axioms IlmTheory.Absence.exchange_misattributes
