@@ -2919,6 +2919,150 @@
    "doc": "The attended vector is within `2 B (1 - weight)` of the vector of any sign in reach.",
    "statement": "theorem attend_near [Nonempty ι] (s : ι → ℝ) (v : ι → E) (B : ℝ) (hB : ∀ a, ‖v a‖ ≤ B) (j : ι) : ‖attend s v - v j‖ ≤ 2 * B * (1 - weight s j)",
    "audited": false
+  },
+  {
+   "id": "chain_lower",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "If a reply is right whenever the request was located, bound to the right rows and emitted without error, the items that fail are among those that failed one of the three.",
+   "statement": "theorem chain_lower (loc bind emit ok : I → Prop) (h : ∀ i, loc i → bind i → emit i → ok i) : Fintype.card I ≤ (univ.filter ok).card + (univ.filter fun i => ¬ loc i).card + (univ.filter fun i => ¬ bind i).card + (univ.filter fun i => ¬ emit i).card",
+   "audited": false
+  },
+  {
+   "id": "chain_upper",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "If a right reply needs the request located, except on pages where the wrong field holds the same value, the successes are at most the items located plus those pages.",
+   "statement": "theorem chain_upper (loc coll ok : I → Prop) (h : ∀ i, ok i → loc i ∨ coll i) : (univ.filter ok).card ≤ (univ.filter loc).card + (univ.filter coll).card",
+   "audited": false
+  },
+  {
+   "id": "mask_error_moves_state",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "A span is a mask over the places of the question. A wrong mask moves the state by at most `B` times the distance between the masks.",
+   "statement": "theorem mask_error_moves_state (φ : ι → E) (B : ℝ) (hB : ∀ i, ‖φ i‖ ≤ B) (m m' : ι → ℝ) : ‖∑ i, m' i • φ i - ∑ i, m i • φ i‖ ≤ B * ∑ i, |m' i - m i|",
+   "audited": false
+  },
+  {
+   "id": "mask_error_keeps_row",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "So the row chosen with the right span is still chosen with the wrong one while the masks' distance is small against the margin.",
+   "statement": "theorem mask_error_keeps_row (φ : ι → E) (B : ℝ) (hB : ∀ i, ‖φ i‖ ≤ B) (m m' : ι → ℝ) (d : E) (hm : B * (∑ i, |m' i - m i|) * ‖d‖ < ⟪∑ i, m i • φ i, d⟫) : 0 < ⟪∑ i, m' i • φ i, d⟫",
+   "audited": false
+  },
+  {
+   "id": "nearest_of_close",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "Decoding to the nearest of separated cells: a vector within half the separation of one cell is nearer to it than to any other.",
+   "statement": "theorem nearest_of_close {K : Type*} (u : K → E) (j : K) (c : E) (σ : ℝ) (hsep : ∀ k, k ≠ j → σ ≤ ‖u j - u k‖) (hc : ‖c - u j‖ < σ / 2) : ∀ k, k ≠ j → ‖c - u j‖ < ‖c - u k‖",
+   "audited": false
+  },
+  {
+   "id": "copy_exact_of_weight",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "A fact is copied exactly through a consultation of the source, whatever the other rows hold, when the weight on its row leaves less than a quarter of the cells' separation: `2 B (1 - weight) < σ / 2`.",
+   "statement": "theorem copy_exact_of_weight {ι K : Type*} [Fintype ι] [Nonempty ι] [DecidableEq ι] (s : ι → ℝ) (v : ι → E) (B : ℝ) (hB : ∀ a, ‖v a‖ ≤ B) (u : K → E) (g : ι → K) (hv : ∀ a, v a = u (g a)) (j : ι) (σ : ℝ) (hsep : ∀ k, k ≠ g j → σ ≤ ‖u (g j) - u k‖) (hw : 2 * B * (1 - Attention.weight s j) < σ / 2) : ∀ k, k ≠ g j → ‖Attention.attend s v - u (g j)‖ < ‖Attention.attend s v - u k‖",
+   "audited": false
+  },
+  {
+   "id": "symmetric_consultation_blind",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "A consultation that weighs two rows equally sees the same thing when the two facts change places.",
+   "statement": "theorem symmetric_consultation_blind {Y : Type*} (w : ℝ) (a b rest : E) (f : E → Y) : f (w • a + w • b + rest) = f (w • b + w • a + rest)",
+   "audited": false
+  },
+  {
+   "id": "symmetric_consultation_at_most_one",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "So where the reply must differ when the facts change places, at most one of the two pages is answered.",
+   "statement": "theorem symmetric_consultation_at_most_one {Y : Type*} (w : ℝ) (a b rest : E) (f : E → Y) {y₁ y₂ : Y} (hne : y₁ ≠ y₂) : ¬ (f (w • a + w • b + rest) = y₁ ∧ f (w • b + w • a + rest) = y₂)",
+   "audited": false
+  },
+  {
+   "id": "values_perm",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "Exchanging the roles of the values leaves the values what they were.",
+   "statement": "theorem values_perm (r : R → V) (π : Equiv.Perm R) : values (r ∘ π) = values r",
+   "audited": false
+  },
+  {
+   "id": "bag_credit_blind",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "Any credit computed from the copied values alone is the same for every reading of them.",
+   "statement": "theorem bag_credit_blind {C : Type*} (credit : Multiset V → C) (r : R → V) (π : Equiv.Perm R) : credit (values (r ∘ π)) = credit (values r)",
+   "audited": false
+  },
+  {
+   "id": "both_copied_wrong_reading",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "Both values copied, another thing said: two readings with the same values that differ.",
+   "statement": "theorem both_copied_wrong_reading (a b : V) (hab : a ≠ b) : ∃ r r' : Fin 2 → V, values r = values r' ∧ r ≠ r'",
+   "audited": false
+  },
+  {
+   "id": "paraphrase_same_verdict",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "Replies that state the same things get the same verdict: a paraphrase is as right as its original.",
+   "statement": "theorem paraphrase_same_verdict (S : Y → Set F) (req cl : Set F) (y y' : Y) (h : S y = S y') : correct S req cl y ↔ correct S req cl y'",
+   "audited": false
+  },
+  {
+   "id": "supported_target_shared",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "Items that show the same page and ask the same thing accept the same replies, however their reference sentences differ: under this target nothing is unavoidably missed.",
+   "statement": "theorem supported_target_shared {I O : Type*} (S : Y → Set F) (req cl : I → Set F) (o : I → O) (hreq : ∀ i j, o i = o j → req i = req j) (hcl : ∀ i j, o i = o j → cl i = cl j) (i j : I) (h : o i = o j) (y : Y) : correct S (req i) (cl i) y ↔ correct S (req j) (cl j) y",
+   "audited": false
+  },
+  {
+   "id": "unsupported_is_absorbing",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "Statements once made are not unmade: a reply that has said something unsupported stays wrong however it continues.",
+   "statement": "theorem unsupported_is_absorbing (S : List T → Set F) (hmono : ∀ y z, S y ⊆ S (y ++ z)) (cl : Set F) (y z : List T) (hy : ¬ S y ⊆ cl) : ¬ S (y ++ z) ⊆ cl",
+   "audited": false
+  },
+  {
+   "id": "must_stop_when_exhausted",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "When everything the page supports has been stated, any continuation that states something new is unsupported: the writer has to stop.",
+   "statement": "theorem must_stop_when_exhausted (S : List T → Set F) (cl : Set F) (y z : List T) (hfull : cl ⊆ S y) (hnew : ¬ S (y ++ z) ⊆ S y) : ¬ S (y ++ z) ⊆ cl",
+   "audited": false
+  },
+  {
+   "id": "complete_extension",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "Past a complete reply a continuation can only lose: it stays right exactly when what it adds is supported.",
+   "statement": "theorem complete_extension (S : List T → Set F) (hmono : ∀ y z, S y ⊆ S (y ++ z)) (req cl : Set F) (y z : List T) (hc : correct S req cl y) : correct S req cl (y ++ z) ↔ S (y ++ z) ⊆ cl",
+   "audited": false
+  },
+  {
+   "id": "continue_iff_threshold",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "Continuing with a statement that is supported with chance `s`, worth `g` if supported and costing `c` if not, pays exactly when `s` exceeds `c / (g + c)`.",
+   "statement": "theorem continue_iff_threshold (s g c : ℝ) (hg : 0 < g) (hc : 0 < c) : 0 < s * g - (1 - s) * c ↔ c / (g + c) < s",
+   "audited": false
+  },
+  {
+   "id": "expected_unsupported_le",
+   "module": "Reply",
+   "kind": "theorem",
+   "doc": "A writer that continues only when the chance of support is at least `τ` makes, in expectation, at most `n (1 - τ)` unsupported statements in `n` continuations.",
+   "statement": "theorem expected_unsupported_le {n : ℕ} (s : Fin n → ℝ) (τ : ℝ) (h : ∀ k, τ ≤ s k) : ∑ k, (1 - s k) ≤ n * (1 - τ)",
+   "audited": false
   }
  ],
  "edges": [
@@ -3665,9 +3809,37 @@
   {
    "source": "weight_sum",
    "target": "attend_near"
+  },
+  {
+   "source": "mask_error_moves_state",
+   "target": "mask_error_keeps_row"
+  },
+  {
+   "source": "stable_of_margin",
+   "target": "mask_error_keeps_row"
+  },
+  {
+   "source": "attend_near",
+   "target": "copy_exact_of_weight"
+  },
+  {
+   "source": "nearest_of_close",
+   "target": "copy_exact_of_weight"
+  },
+  {
+   "source": "symmetric_consultation_blind",
+   "target": "symmetric_consultation_at_most_one"
+  },
+  {
+   "source": "values_perm",
+   "target": "bag_credit_blind"
+  },
+  {
+   "source": "values_perm",
+   "target": "both_copied_wrong_reading"
   }
  ],
- "audited": 326,
+ "audited": 344,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -3704,6 +3876,7 @@
   "Field",
   "Graph",
   "Requests",
-  "Attention"
+  "Attention",
+  "Reply"
  ]
 }

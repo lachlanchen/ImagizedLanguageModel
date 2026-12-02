@@ -659,6 +659,24 @@
     5.0225
    ],
    "note": "first design of attention: queries and keys both learned from small random values, the last sign among the signs weighed (field_attention_keys='learned', field_attention_last=True in the library as it now stands)"
+  },
+  "field100+learn16+sgain+pairs18+svec+scales5_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    5.8199,
+    5.2522,
+    5.0869,
+    4.975
+   ]
+  },
+  "field100+learn16+sgain+pairs18+svec+reset_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    5.7946,
+    5.219,
+    5.0485,
+    4.9329
+   ]
   }
  },
  "results": [
@@ -1198,6 +1216,22 @@
    "last_eighth": 4.9991,
    "cpu_seconds": 1746,
    "note": "first design of attention: queries and keys both learned from small random values, the last sign among the signs weighed (field_attention_keys='learned', field_attention_last=True in the library as it now stands)"
+  },
+  {
+   "arm": "field100+learn16+sgain+pairs18+svec+scales5",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.0309,
+   "last_eighth": 4.9527,
+   "cpu_seconds": 1090
+  },
+  {
+   "arm": "field100+learn16+sgain+pairs18+svec+reset",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 4.9907,
+   "last_eighth": 4.9102,
+   "cpu_seconds": 1002
   }
  ]
 }
