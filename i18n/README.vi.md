@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+Trên 32 cuốn sách tiếng Anh ngoài tập huấn luyện, tăng ngữ cảnh từ 5 lên 256 hình chữ giúp dự đoán hình chữ tiếp theo chính xác hơn đôi chút. Khi tự viết tiếp, mô hình ngữ cảnh dài khớp hai từ đầu của nguyên tác ở 11 trong 998 đoạn, còn mô hình ngữ cảnh ngắn khớp 13 đoạn. Trong 500 cặp câu hỏi mà đáp án đảo ngược khi đổi tiền đề, mô hình ngữ cảnh dài trả lời đúng cả hai câu ở 6 cặp. Hình minh họa là hai đầu ra thực tế từ cùng một đoạn đầu vào. [PDF](../publication/ilm-nature/manuscript.pdf) · [Kết quả và ảnh đầu ra gốc](../references/optical_field_result.md)
+
+![Kết quả và ảnh đầu ra gốc](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)
+
 Sau khi học từ 864 cuốn sách, mô hình thị giác dự đoán đúng từ cuối trong 590 trên 3.949 đoạn LAMBADA. Mô hình trước đạt 109 và quy tắc dựa trên tần suất đạt 662. Khi dùng chính đầu ra để viết tiếp, mô hình không khớp đủ ba từ trong cả 402 trường hợp đủ điều kiện. Hình minh họa giữ nguyên các điểm ảnh do mô hình xuất ra. [PDF](../publication/ilm-nature/manuscript.pdf) · [CLI](../models/optical_passage_selector/)
 
 ![ILM](../publication/ilm-nature/figures/Learned_passage_words.png)

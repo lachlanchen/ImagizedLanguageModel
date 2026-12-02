@@ -1,0 +1,113 @@
+{
+  "training_seconds": 58.3453853353858,
+  "ncontexts": [
+    2,
+    67348,
+    529298,
+    786568
+  ],
+  "archive": "3022f37eada4f9544d1c4800d14a938908bfff663378600a1e70f7826c9a58bc",
+  "splits": {
+    "fiction": {
+      "prefix1": {
+        "n": 4608,
+        "correct": 780,
+        "dense": 704
+      },
+      "all": {
+        "n": 6912,
+        "correct": 1098,
+        "dense": 899
+      },
+      "absent": {
+        "n": 5011,
+        "correct": 595,
+        "dense": 186
+      },
+      "prefix2": {
+        "n": 4190,
+        "correct": 163,
+        "dense": 61
+      },
+      "prefix3": {
+        "n": 3795,
+        "correct": 21,
+        "dense": 6
+      }
+    },
+    "gutenberg": {
+      "prefix1": {
+        "n": 1536,
+        "correct": 178,
+        "dense": 200
+      },
+      "all": {
+        "n": 2304,
+        "correct": 210,
+        "dense": 246
+      },
+      "absent": {
+        "n": 1712,
+        "correct": 73,
+        "dense": 24
+      },
+      "prefix2": {
+        "n": 1428,
+        "correct": 31,
+        "dense": 24
+      },
+      "prefix3": {
+        "n": 1367,
+        "correct": 4,
+        "dense": 2
+      }
+    }
+  },
+  "combined": {
+    "prefix1": {
+      "n": 6144,
+      "count_correct": 958,
+      "neural_correct": 904,
+      "difference_ci": [
+        -0.01823323567708333,
+        0.0009765625
+      ]
+    },
+    "all": {
+      "n": 9216,
+      "count_correct": 1308,
+      "neural_correct": 1145,
+      "difference_ci": [
+        -0.0263671875,
+        -0.008897569444444444
+      ]
+    },
+    "absent": {
+      "n": 6723,
+      "count_correct": 668,
+      "neural_correct": 210,
+      "difference_ci": [
+        -0.07703792735102385,
+        -0.05901478607132388
+      ]
+    },
+    "prefix2": {
+      "n": 5618,
+      "count_correct": 194,
+      "neural_correct": 85,
+      "difference_ci": [
+        -0.026144200737094694,
+        -0.012911213300318358
+      ]
+    },
+    "prefix3": {
+      "n": 5162,
+      "count_correct": 25,
+      "neural_correct": 8,
+      "difference_ci": [
+        -0.00562888198757764,
+        -0.0009778851360350684
+      ]
+    }
+  }
+}

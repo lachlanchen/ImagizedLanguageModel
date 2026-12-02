@@ -2,7 +2,11 @@
 
 This file records what the owner of this project has asked for, in the order the thoughts were given, and where the work stands against each. It is kept so that the direction is not lost between sessions. The owner speaks by voice; where the transcription misheard a word, the word meant is given (the owner corrected these in the same messages).
 
-Last updated 1 December 2026.
+Last updated 2 December 2026.
+
+The reference shelf now covers all eleven supplied paths, representing nine distinct books. The first reader trained with that shelf selects written lexical parts. On 71 cropped Jin headwords it wrote 60 attested final segments after optical training on other words. The next question is whether it can read the evidence in an entry and explain an origin that its headword alone cannot determine. [Books, trained weights, successes and errors](dictionary_parts_result.md)
+
+A causal reader now uses the prepared book prose for next-glyph learning. It scored 2.504 bits against 3.848 for adjacent-glyph counts and can return two different visible answers to familiar requests about one entry. The reserved rewordings produced zero complete pairs, and further paraphrase training failed its transfer rule. The engineering goal now calls for an independent test of request interpretation. [Model, failures and samples](dictionary_stream_result.md)
 
 ## The goal, in one paragraph
 

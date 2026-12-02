@@ -12,6 +12,27 @@ theorem noFuture (step : σ → α → σ) (init : σ) (past a b : List α) :
     prefixState step init past.length (past ++ b) := by
   simp [prefixState]
 
+/-- An attention block is causal if equal observed prefixes give equal output
+prefixes for all suffixes. Such blocks, their readouts and pointwise motor
+layers may be composed without exposing a future target. -/
+def Causal (f : List α → List β) : Prop :=
+  ∀ n x y, x.take n = y.take n → (f x).take n = (f y).take n
+
+theorem causalComposition (f : List α → List β) (g : List β → List γ)
+    (hf : Causal f) (hg : Causal g) : Causal (g ∘ f) := by
+  intro n x y h
+  exact hg n (f x) (f y) (hf n x y h)
+
+theorem stackCausal (layers : List (List α → List α))
+    (h : ∀ f ∈ layers, Causal f) : Causal (fun xs => layers.foldl (fun a f => f a) xs) := by
+  induction layers with
+  | nil => intro n x y p; exact p
+  | cons f fs ih =>
+    have hf := h f (List.mem_cons_self ..)
+    have hs := ih (fun g hg => h g (List.mem_cons_of_mem f hg))
+    intro n x y p
+    exact hs n (f x) (f y) (hf n x y p)
+
 /-- An exposure is a (window, position) pair. One interval per pass covers all
 eligible positions exactly once even when a book-window length is not divisible by four. -/
 def quarter (n k : Nat) := (n*k)/4

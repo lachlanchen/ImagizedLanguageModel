@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+En 32 libros en inglés excluidos del entrenamiento, ampliar el contexto de cinco a 256 glifos mejoró ligeramente la predicción del siguiente glifo. Al continuar su propia escritura, el modelo de contexto largo reprodujo las dos primeras palabras de 11 de 998 pasajes, frente a 13 del modelo de contexto corto. De 500 pares de preguntas en los que cambiar la premisa invertía la respuesta correcta, acertó ambas en seis pares. La figura muestra dos salidas reales para el mismo pasaje. [PDF](../publication/ilm-nature/manuscript.pdf) · [Resultados e imágenes originales](../references/optical_field_result.md)
+
+![Resultados e imágenes originales](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)
+
 Tras entrenarse con 864 libros, el predictor visual acertó la palabra final en 590 de 3.949 pasajes de LAMBADA. El modelo anterior acertó 109 y una regla de frecuencia, 662. En la prueba de continuación, ninguna de las 402 secuencias de tres palabras coincidió por completo con el libro. La figura muestra los píxeles emitidos por el modelo. [PDF](../publication/ilm-nature/manuscript.pdf) · [CLI](../models/optical_passage_selector/)
 
 ![ILM](../publication/ilm-nature/figures/Learned_passage_words.png)

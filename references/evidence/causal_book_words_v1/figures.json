@@ -1,0 +1,101 @@
+{
+  "archive": "3022f37eada4f9544d1c4800d14a938908bfff663378600a1e70f7826c9a58bc",
+  "clips": "d9481708242eeb98c063d7d1b5395a324d209767aff3087d9441d4acf58d4bb8",
+  "examples": [
+    {
+      "dataset": "fiction",
+      "index": 482,
+      "mode": "dense",
+      "archive_index": 482,
+      "length": 3
+    },
+    {
+      "dataset": "fiction",
+      "index": 48,
+      "mode": "long",
+      "archive_index": 0,
+      "length": 12
+    },
+    {
+      "dataset": "gutenberg",
+      "index": 48,
+      "mode": "long",
+      "archive_index": 0,
+      "length": 12
+    }
+  ],
+  "panels": [
+    {
+      "file": "Consecutive_word_prediction",
+      "items": [
+        {
+          "archive": "causal_book_examples.zip",
+          "member": "fiction/dense/input.png",
+          "sha256": "63d79a599cf71bac35b40210334cfd44ed707834b7f2d9d7c8b45e616e6eac48"
+        },
+        {
+          "archive": "causal_book_examples.zip",
+          "member": "fiction/dense/gold.png",
+          "sha256": "7b00812284ce3d12bc9291377df43bcd31b2c7b05bf75e6b92520d36a95dcdf3"
+        },
+        {
+          "archive": "causal_book_examples.zip",
+          "member": "fiction/dense/output.png",
+          "sha256": "7b00812284ce3d12bc9291377df43bcd31b2c7b05bf75e6b92520d36a95dcdf3"
+        }
+      ],
+      "series": {
+        "Endpoint training": [
+          121.41927083333333,
+          9.255962976148096,
+          0.9686168151879117
+        ],
+        "Consecutive training": [
+          147.13541666666666,
+          15.12993948024208,
+          1.5497869043006587
+        ],
+        "Consecutive counts": [
+          155.92447916666666,
+          34.53186187255251,
+          4.843084075939558
+        ]
+      }
+    },
+    {
+      "file": "Self_written_book_passages",
+      "items": [
+        {
+          "archive": "causal_book_examples.zip",
+          "member": "fiction/long/input.png",
+          "sha256": "6feae1ca5bcf792377784e598475c4abf116e5e741b3d7d2da21e6ce93805805"
+        },
+        {
+          "archive": "causal_book_examples.zip",
+          "member": "fiction/long/gold.png",
+          "sha256": "9136dff7852b24ed672333c7c38cbb1cebde605a1d53ab29aa3eb03e8cc7bfa2"
+        },
+        {
+          "archive": "causal_book_examples.zip",
+          "member": "fiction/long/output.png",
+          "sha256": "09f1f7bc00a036f89d4110aa82bae89f2ba9bf83339e9973506599a2cbbf4a59"
+        },
+        {
+          "archive": "causal_book_examples.zip",
+          "member": "gutenberg/long/input.png",
+          "sha256": "79a28a06813b035de71dd0ec5f131e0066164459eea1ce3a08ed8107b75b6331"
+        },
+        {
+          "archive": "causal_book_examples.zip",
+          "member": "gutenberg/long/gold.png",
+          "sha256": "b995063f4a2a4b4210581a6407e8744a3e68ff3242021d0e6874d3c1c5ebacea"
+        },
+        {
+          "archive": "causal_book_examples.zip",
+          "member": "gutenberg/long/output.png",
+          "sha256": "6f67132abb4662725028a39bf463602ca48d0069ec1f9f21ca4695f80f530851"
+        }
+      ]
+    }
+  ]
+}

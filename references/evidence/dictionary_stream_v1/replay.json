@@ -1,0 +1,63 @@
+{
+  "bigram": {
+    "scored": 321136,
+    "bits": 3.848443433934542
+  },
+  "checks": {
+    "reader": {
+      "answers": 3320,
+      "pixel_mismatch": 0
+    },
+    "repeated": {
+      "answers": 19920,
+      "pixel_mismatch": 2
+    },
+    "varied": {
+      "answers": 19920,
+      "pixel_mismatch": 7
+    }
+  },
+  "continuations": {
+    "n": 41,
+    "exact_replay": 41
+  },
+  "examples": [
+    {
+      "prefix": "en-miss",
+      "lang": "en",
+      "head": "-ambulist",
+      "source_id": "1",
+      "good": false,
+      "probe": "new_1",
+      "component": 0
+    },
+    {
+      "prefix": "en-hit",
+      "lang": "en",
+      "head": "-ambulist",
+      "source_id": "1",
+      "good": true,
+      "probe": "new_3",
+      "component": 0
+    },
+    {
+      "prefix": "zh-miss",
+      "lang": "zh",
+      "head": "禛",
+      "source_id": "14",
+      "good": false,
+      "probe": "new_1",
+      "component": 1
+    },
+    {
+      "prefix": "zh-hit",
+      "lang": "zh",
+      "head": "䀣",
+      "source_id": "2116",
+      "good": true,
+      "probe": "new_1",
+      "component": 0
+    }
+  ],
+  "archive": "e890d61a4368082b01d032b0da45d42362cc27f65c9d23125faae9bf6bf9a6cc"
+}

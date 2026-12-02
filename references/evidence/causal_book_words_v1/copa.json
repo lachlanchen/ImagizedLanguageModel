@@ -1,0 +1,144 @@
+{
+  "scores": "0e554b418256bf2c8a0113062675a6e8fa7a6cd559fc617e0329bb65b6b02505",
+  "sources": {
+    "original.tgz": [
+      "https://asgordon.github.io/downloads/COPA-resources.tgz",
+      "5145348834d2081ad90da0397d1db3d70fa044e506bd8ce224194d24b04cdbbe"
+    ],
+    "balanced.xml": [
+      "https://raw.githubusercontent.com/Balanced-COPA/Balanced-COPA/92c2ec6d792b3e43a741d4e94ceb731b25f9a719/balanced-copa-dev-all.xml",
+      "2091dce8a2923b8530804644780ebe01fd1ae30342eb2562a3821786274b5b25"
+    ]
+  },
+  "primary": "calibrated",
+  "outcomes": {
+    "original_dense": {
+      "conditional": {
+        "correct": 240,
+        "ties": 0,
+        "n": 500,
+        "accuracy_ci": [
+          0.436,
+          0.522
+        ]
+      },
+      "neutral": {
+        "correct": 250,
+        "ties": 0,
+        "n": 500,
+        "accuracy_ci": [
+          0.456,
+          0.544
+        ]
+      },
+      "calibrated": {
+        "correct": 224,
+        "ties": 0,
+        "n": 500,
+        "accuracy_ci": [
+          0.406,
+          0.492
+        ]
+      }
+    },
+    "original_endpoint": {
+      "conditional": {
+        "correct": 251,
+        "ties": 0,
+        "n": 500,
+        "accuracy_ci": [
+          0.458,
+          0.544
+        ]
+      },
+      "neutral": {
+        "correct": 261,
+        "ties": 0,
+        "n": 500,
+        "accuracy_ci": [
+          0.478,
+          0.566
+        ]
+      },
+      "calibrated": {
+        "correct": 199,
+        "ties": 0,
+        "n": 500,
+        "accuracy_ci": [
+          0.356,
+          0.442
+        ]
+      }
+    },
+    "balanced_dense": {
+      "conditional": {
+        "correct": 497,
+        "ties": 0,
+        "n": 1000,
+        "accuracy_ci": [
+          0.487,
+          0.507
+        ],
+        "both": 12,
+        "interaction": 255
+      },
+      "neutral": {
+        "correct": 500,
+        "ties": 0,
+        "n": 1000,
+        "accuracy_ci": [
+          0.5,
+          0.5
+        ],
+        "both": 0,
+        "interaction": 169
+      },
+      "calibrated": {
+        "correct": 505,
+        "ties": 0,
+        "n": 1000,
+        "accuracy_ci": [
+          0.488,
+          0.522
+        ],
+        "both": 41,
+        "interaction": 256
+      }
+    },
+    "balanced_endpoint": {
+      "conditional": {
+        "correct": 500,
+        "ties": 0,
+        "n": 1000,
+        "accuracy_ci": [
+          0.49,
+          0.51
+        ],
+        "both": 12,
+        "interaction": 241
+      },
+      "neutral": {
+        "correct": 500,
+        "ties": 0,
+        "n": 1000,
+        "accuracy_ci": [
+          0.5,
+          0.5
+        ],
+        "both": 0,
+        "interaction": 169
+      },
+      "calibrated": {
+        "correct": 514,
+        "ties": 0,
+        "n": 1000,
+        "accuracy_ci": [
+          0.496,
+          0.532
+        ],
+        "both": 51,
+        "interaction": 241
+      }
+    }
+  }
+}

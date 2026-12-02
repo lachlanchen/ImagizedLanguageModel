@@ -1,0 +1,83 @@
+{
+  "arms": {
+    "short": {
+      "seconds": 5.222366972826421,
+      "peak_bytes": 1084426240,
+      "events_per_pass": 1572704,
+      "epochs": [
+        {
+          "rate": 0.001,
+          "schedule_sha256": "c66832d2b87085232e472f078f729b5dbcc36683f47a8f9664ac2239216b974e",
+          "mean_nll": 1.5519400026959937
+        },
+        {
+          "rate": 0.0006,
+          "schedule_sha256": "a2ce9f543aa977789bbfc66ee0b1053c6a49e3222767017ce714fe260454c2df",
+          "mean_nll": 1.5346837357824485
+        },
+        {
+          "rate": 0.0003,
+          "schedule_sha256": "a2536057adff3f5c3c27960e70472f5aeeee921244d81597bbf6a8abecd977aa",
+          "mean_nll": 1.529559758225324
+        }
+      ],
+      "parameters": 50016,
+      "weights": "780fd1fcb7c9ca5cf214101be7aa7867e7e1c7d5c1a64be0f126bfe52e7c3bc6",
+      "initial": "620665b593609d44a59a5608e6c10a4107746c07d2840c662cc53f9e47dd1fd6"
+    },
+    "long": {
+      "seconds": 6.28579593449831,
+      "peak_bytes": 1100807168,
+      "events_per_pass": 1572704,
+      "epochs": [
+        {
+          "rate": 0.001,
+          "schedule_sha256": "c66832d2b87085232e472f078f729b5dbcc36683f47a8f9664ac2239216b974e",
+          "mean_nll": 1.5498674575762508
+        },
+        {
+          "rate": 0.0006,
+          "schedule_sha256": "a2ce9f543aa977789bbfc66ee0b1053c6a49e3222767017ce714fe260454c2df",
+          "mean_nll": 1.5340908079333428
+        },
+        {
+          "rate": 0.0003,
+          "schedule_sha256": "a2536057adff3f5c3c27960e70472f5aeeee921244d81597bbf6a8abecd977aa",
+          "mean_nll": 1.5290264410849086
+        }
+      ],
+      "parameters": 50016,
+      "weights": "fb1b77df220f72c0ba726b3bebfd14ec079dc8da2087f454124d783726966a9d",
+      "initial": "620665b593609d44a59a5608e6c10a4107746c07d2840c662cc53f9e47dd1fd6"
+    }
+  },
+  "count_seconds": [
+    9.27244059741497,
+    15.141768516041338
+  ],
+  "files": {
+    "all_counts.npz": {
+      "sha256": "91057f34256023e98391c23870c1dc9a6061c3830f61818ec1a06d1e0352a789",
+      "bytes": 1910739
+    },
+    "counts.npz": {
+      "sha256": "44bbde2af8181e91f9d073c598d72d5b2be1093835d6b16dce0495f94b5468ad",
+      "bytes": 1501780
+    },
+    "ink.npy": {
+      "sha256": "ba8f76cc786331c1d9f5c720c655bb042769826f0c1cbbb38a280c515afb13b8",
+      "bytes": 12416
+    },
+    "long.safetensors": {
+      "sha256": "fb1b77df220f72c0ba726b3bebfd14ec079dc8da2087f454124d783726966a9d",
+      "bytes": 200664
+    },
+    "short.safetensors": {
+      "sha256": "780fd1fcb7c9ca5cf214101be7aa7867e7e1c7d5c1a64be0f126bfe52e7c3bc6",
+      "bytes": 200664
+    }
+  },
+  "alphabet": 96,
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "torch": "2.11.0+cu130"
+}

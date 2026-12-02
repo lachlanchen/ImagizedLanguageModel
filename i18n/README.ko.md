@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+훈련에 쓰지 않은 영어책 32권에서 앞선 글자 모양을 5개에서 256개로 늘리자 다음 글자 예측이 조금 개선됐다. 모델이 스스로 이어 썼을 때 원문의 첫 두 단어를 맞힌 경우는 998개 중 긴 문맥 모델이 11개, 짧은 문맥 모델이 13개였다. 전제를 바꾸면 정답이 뒤바뀌는 500쌍 중 긴 문맥 모델이 두 문제를 모두 맞힌 것은 6쌍이었다. 그림은 같은 입력에서 얻은 실제 출력이다. [PDF](../publication/ilm-nature/manuscript.pdf) · [결과 및 원본 출력](../references/optical_field_result.md)
+
+![결과 및 원본 출력](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)
+
 책 864권으로 학습한 시각 모델은 LAMBADA 지문 3,949개 중 590개에서 마지막 단어를 맞혔습니다. 이전 모델은 109개, 빈도 규칙은 662개를 맞혔습니다. 자신의 출력을 다시 입력한 실험에서는 평가 대상 402개 중 세 단어가 모두 원문과 일치한 사례가 없었습니다. 그림에는 모델이 출력한 픽셀을 실었습니다. [PDF](../publication/ilm-nature/manuscript.pdf) · [CLI](../models/optical_passage_selector/)
 
 ![ILM](../publication/ilm-nature/figures/Learned_passage_words.png)

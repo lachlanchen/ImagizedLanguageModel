@@ -1,0 +1,25 @@
+\pageheading{What survives when the model reads its own writing?}
+\begin{multicols}{2}
+\section*{A matched experiment across books}
+Both fits used the same starting weights, 245,723 windows, four passes and 7,680 updates. The dense fit predicted at 11,067,862 interior positions; its control used equally many repeated endpoints. We set aside 48 fiction and 16 PG-19 books and removed 37 training windows containing a reserved target and its preceding 16 words. The fits took 138 and 144 seconds on one RTX 4090 D, with peak allocations below 0.87 GiB. These measurements cover fitting. The reader also uses a stored document-frequency table.
+\columnbreak
+\section*{What exact continuation measures}
+Two-word recovery improved by 0.59 percentage points (paired 95\% book-bootstrap interval 0.36--0.84). The three-word difference was 0.06 points ($-0.06$ to $+0.19$). The preregistered composition criterion failed. On a reused LAMBADA panel the dense model recovered 1,008/3,949 endings; all were already visible somewhere in the passage.\cite{lambada} A frequency rule recovered 662. An alternative continuation may be valid English even when it differs from the author's words.
+\end{multicols}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Exact published output on new books & First word & Absent from page & First two & First three\\ \midrule
+Eligible prefixes & 9,216 & 6,723 & 5,618 & 5,162\\
+Endpoint training & 897 & 132 & 52 & 5\\
+Consecutive training & 1,145 & 210 & 85 & 8\\
+Counts on original endpoints & 992 & 477 & 92 & 6\\
+Counts on interior and endpoint positions & 1,308 & 668 & 194 & 25\\
+\bottomrule\end{tabular}\end{center}
+\displayfigure{Self_written_book_passages.pdf}{Twelve words of autonomous writing}{First ordinary prefix in each held corpus, selected before examining its output. Only the final input cells are pictured. Each published strip gives three subsequent runs. Each model strip contains the actual words written with its own previous output as context, up to the twelve-word limit.}
+\begin{multicols}{2}
+\section*{Errors in context and in the next choice}
+At the first position, the model assigned lower probability to the published word than to its own output on 8,070 of 8,071 misses. At the third position, replacing model history with the published history reduced mean reference loss from 8.51 to 6.77 nats in fiction and from 10.04 to 8.52 in PG-19. An independent CPU replay reproduced all 104 sampled output streams and stop decisions.
+\columnbreak
+\section*{Does changing a premise reverse a choice?}
+On COPA we scored two supplied alternatives as pictured continuations.\cite{copa,bcopa} After subtracting each alternative's premise-free score, the dense predictor chose correctly on 224/500 original items. Balanced COPA pairs premises with opposite answers: accuracy was 504/1,000 (paired interval 48.7--52.1\%), against 514 for endpoint training. We shared identical premise-free scores across mirrors and counted numerical ties as errors. Source changes often failed to reverse the choice.
+\end{multicols}

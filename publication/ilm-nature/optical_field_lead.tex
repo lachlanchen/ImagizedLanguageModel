@@ -1,0 +1,10 @@
+\pageheading{Does earlier print improve autonomous writing?}
+The dictionary tasks supply one requested relation and a finite set of output shapes. To test whether a visual predictor also learns to compose text, we compared two models on freely generated book continuations. Both had to select every successive glyph and decide when to end a paragraph.
+\begin{multicols}{2}
+\section*{Which parts of the page can help?}
+A local reader estimates the distribution of a following print cell using counts of the preceding zero to five cells. Both neural readers adjust its log probabilities using local ink and four exponentially weighted averages. For each scale $s$, a cell $j$ places back receives weight proportional to $\exp(-j/s)$. The averages span five cells in the control and up to 256 in the long reader. Earlier work models images of text directly.\cite{rust,tai,chai} This comparison holds the print inventory, training schedule and local law fixed.
+\columnbreak
+\section*{Writing from a distribution over shapes}
+Each output step selects one bitmap from 95 canonical print shapes or ends the paragraph. The emitted shape becomes input to the next step. Pixel contours come from the supplied inventory. The model learns the sequence in which to use them. The fixed example below shows the first held paragraph prefix, the author's next words, and two outputs from identical learned weights. The sampled line includes the printed form \emph{courselves}.
+\end{multicols}
+\displayfigure{Writing_from_a_glyph_field.pdf}{One pictured prompt, two ways of writing its continuation}{\textbf{a}, Last 64 cells of the 256-cell input and the next 80 cells in the book. \textbf{b}, Greedy generation and the first registered draw from the same model. The panels preserve the unmodified output bitmaps and their order. Each image wraps after 32 cells. The final visible cell may fall inside a word.}

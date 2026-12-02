@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+Sur 32 livres anglais écartés de l’entraînement, étendre le contexte de cinq à 256 glyphes a légèrement amélioré la prédiction du glyphe suivant. En poursuivant son propre texte, le modèle à contexte long a retrouvé les deux premiers mots de 11 passages sur 998, contre 13 pour le contexte court. Sur 500 paires de questions où un changement de prémisse inverse la bonne réponse, il a réussi les deux questions de six paires. La figure montre deux sorties réelles produites à partir du même passage. [PDF](../publication/ilm-nature/manuscript.pdf) · [Résultats et images originales](../references/optical_field_result.md)
+
+![Résultats et images originales](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)
+
 Entraîné sur 864 livres, le modèle visuel a retrouvé le dernier mot de 590 des 3 949 passages de LAMBADA. Le modèle précédent en retrouvait 109 et une règle de fréquence, 662. Aucune des 402 suites de trois mots ne correspond entièrement au texte publié. La figure montre les pixels produits par le modèle. [PDF](../publication/ilm-nature/manuscript.pdf) · [CLI](../models/optical_passage_selector/)
 
 ![ILM](../publication/ilm-nature/figures/Learned_passage_words.png)

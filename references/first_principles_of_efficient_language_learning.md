@@ -220,6 +220,10 @@ Learning the vectors doubles what the field gives over the plain learner (−0.3
 
 **A network beside the learner (theory, `IlmTheory.Beside`).** Trained on the loss of the join `a P_memory + (1 - a) P_network`, the network's gradient is its own gradient weighted by its responsibility for the token, `(1 - a) P_network / (a P_memory + (1 - a) P_network)`, which lies in [0, 1] and falls as the memory's probability rises: a token the memory already predicts asks little of the network. Registered at this machine's size as [E71](beside_the_mixer_on_cpu_protocol.md).
 
+**A task where the picture carries lexical evidence.** A convolutional reader trained to identify the phonetic component recorded by the Shuowen recovered 419 of 567 unseen characters in its original print face, against 397 after supervised training alone. Transfer to an additional Chinese typeface remained difficult, with 63 of 502 components recovered by a two-face fit. These measurements address part identity in a character and carry no estimate of next-sign loss. [Dataset, experiment and raw errors](dictionary_parts_result.md)
+
+**Causal prediction on dictionary prose.** A recurrent model using the book-trained eye reduced held loss from 3.848 bits per supported glyph for an adjacent-glyph count model to 2.504 bits. It recovered no complete 16-glyph continuation on 41 sufficiently long public prompts. The downstream reader could copy the two correct spans on familiar requests, yet under additional paraphrase training it copied the same one of the two correct spans twice in 2,058 of 2,064 Chinese transfer pairs. Request interpretation and causal prediction require separate tests. [Frozen experiment](dictionary_stream_result.md)
+
 ## 8. The next steps this note commits to (revised 2 December 2026, morning)
 
 1. Done (E64, section 7d): the fixed shares are replaced by units that learn, over many views.

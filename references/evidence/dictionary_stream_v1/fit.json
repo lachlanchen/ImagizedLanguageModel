@@ -1,0 +1,220 @@
+{
+  "corpus": "b11f50928cbcebed1a02e94fe73f160c488bf64067c64c1d4587308d722b8aaf",
+  "eye": "a04fc32b612f26c31023fe009c472bcb10070e859117782b4cafc74a27ee923c",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "seed": 261203,
+  "lm_sources": [
+    {
+      "ayto": 27870,
+      "jin-root": 5802,
+      "zh": 2791,
+      "jin-affix": 5586,
+      "en": 15871,
+      "oracle-epub": 2080
+    },
+    {
+      "en": 1568,
+      "ayto": 2830,
+      "zh": 257,
+      "jin-affix": 568,
+      "jin-root": 572,
+      "oracle-epub": 205
+    }
+  ],
+  "qa_sources": {
+    "en-train": 10441,
+    "en-test": 1144,
+    "zh-train": 4685,
+    "zh-test": 516
+  },
+  "parameters": 381682,
+  "before": {
+    "en": {
+      "scored": 80227,
+      "all_positions": 80315,
+      "bits": 9.049013191571296,
+      "unigram_bits": 5.028006233444422,
+      "top1": 0
+    },
+    "total": {
+      "scored": 321136,
+      "all_positions": 328543,
+      "bits": 9.049241757103042,
+      "unigram_bits": 5.2624741827186625,
+      "top1": 16
+    },
+    "ayto": {
+      "scored": 175256,
+      "all_positions": 175304,
+      "bits": 9.053724196258976,
+      "unigram_bits": 4.760300759467725,
+      "top1": 2
+    },
+    "zh": {
+      "scored": 2860,
+      "all_positions": 4061,
+      "bits": 8.929945398877551,
+      "unigram_bits": 10.321957645549642,
+      "top1": 0
+    },
+    "jin-affix": {
+      "scored": 29828,
+      "all_positions": 31937,
+      "bits": 9.049375305134857,
+      "unigram_bits": 6.009650729817425,
+      "top1": 5
+    },
+    "jin-root": {
+      "scored": 27603,
+      "all_positions": 30397,
+      "bits": 9.042124709914406,
+      "unigram_bits": 6.660236468234106,
+      "top1": 6
+    },
+    "oracle-epub": {
+      "scored": 5362,
+      "all_positions": 6529,
+      "bits": 9.005679417972644,
+      "unigram_bits": 11.133460477767086,
+      "top1": 3
+    }
+  },
+  "lm_epochs": [
+    {
+      "epoch": 1,
+      "loss": 2.62298321723938,
+      "seconds": 0.897425671108067
+    },
+    {
+      "epoch": 2,
+      "loss": 1.9475958347320557,
+      "seconds": 0.9823241587728262
+    },
+    {
+      "epoch": 3,
+      "loss": 1.8271247148513794,
+      "seconds": 0.9435545103624463
+    },
+    {
+      "epoch": 4,
+      "loss": 1.7616264820098877,
+      "seconds": 0.9553212085738778
+    }
+  ],
+  "after": {
+    "en": {
+      "scored": 80227,
+      "all_positions": 80315,
+      "bits": 2.3496524714576026,
+      "unigram_bits": 5.028006233444422,
+      "top1": 43840
+    },
+    "total": {
+      "scored": 321136,
+      "all_positions": 328543,
+      "bits": 2.5044992341171404,
+      "unigram_bits": 5.2624741827186625,
+      "top1": 171260
+    },
+    "ayto": {
+      "scored": 175256,
+      "all_positions": 175304,
+      "bits": 2.155603147235417,
+      "unigram_bits": 4.760300759467725,
+      "top1": 101443
+    },
+    "zh": {
+      "scored": 2860,
+      "all_positions": 4061,
+      "bits": 2.0967412145196143,
+      "unigram_bits": 10.321957645549642,
+      "top1": 2069
+    },
+    "jin-affix": {
+      "scored": 29828,
+      "all_positions": 31937,
+      "bits": 3.4984215631135847,
+      "unigram_bits": 6.009650729817425,
+      "top1": 11686
+    },
+    "jin-root": {
+      "scored": 27603,
+      "all_positions": 30397,
+      "bits": 3.766739073816479,
+      "unigram_bits": 6.660236468234106,
+      "top1": 10090
+    },
+    "oracle-epub": {
+      "scored": 5362,
+      "all_positions": 6529,
+      "bits": 4.415519420978784,
+      "unigram_bits": 11.133460477767086,
+      "top1": 2132
+    }
+  },
+  "qa_epochs": [
+    {
+      "epoch": 1,
+      "loss": 0.40127477049827576,
+      "seconds": 1.2086063483729959
+    },
+    {
+      "epoch": 2,
+      "loss": 0.0426734983921051,
+      "seconds": 0.8990439707413316
+    },
+    {
+      "epoch": 3,
+      "loss": 0.032872382551431656,
+      "seconds": 0.914281602948904
+    },
+    {
+      "epoch": 4,
+      "loss": 0.027862709015607834,
+      "seconds": 0.989672102034092
+    },
+    {
+      "epoch": 5,
+      "loss": 0.022461624816060066,
+      "seconds": 0.882148296572268
+    },
+    {
+      "epoch": 6,
+      "loss": 0.01924143359065056,
+      "seconds": 0.8303793361410499
+    },
+    {
+      "epoch": 7,
+      "loss": 0.014871014282107353,
+      "seconds": 0.7179766139015555
+    },
+    {
+      "epoch": 8,
+      "loss": 0.010479881428182125,
+      "seconds": 0.8628543699160218
+    },
+    {
+      "epoch": 9,
+      "loss": 0.007782820612192154,
+      "seconds": 0.8296875013038516
+    },
+    {
+      "epoch": 10,
+      "loss": 0.010046695359051228,
+      "seconds": 1.0068879937753081
+    },
+    {
+      "epoch": 11,
+      "loss": 0.007500057108700275,
+      "seconds": 0.7288599200546741
+    },
+    {
+      "epoch": 12,
+      "loss": 0.005750324577093124,
+      "seconds": 1.043419074267149
+    }
+  ],
+  "peak_bytes": 415104512,
+  "weights": "c04b2497c250c00aa08d537a42407a4144c18962a2f9c3e31278071ddfc2fb02",
+  "alphabet": "a55dd45236e1dec2210876b83e00391760a210b277bdfbc235ca800ff34bcda9"
+}
