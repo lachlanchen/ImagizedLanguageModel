@@ -6,7 +6,7 @@ import json
 
 from ilm.visual_lm.modifier_reader import ink_ids
 from scripts.author_pictured_modifiers import OUT as OLD
-from scripts.author_shared_stage_requests import NAMES, WORK, OUT, MODEL
+from scripts.author_shared_stage_requests import NAMES, OUT, MODEL
 from scripts.train_page_inventory import pixels, sha, write_json
 from scripts.train_pictured_modifiers import requests
 from scripts.train_sourced_history import STAGES
@@ -33,7 +33,7 @@ def main():
 
     result = dict(
         primary_author=MODEL,
-        additional_author="qwen3:30b-a3b-instruct-2507-q4_K_M",
+        additional_authors=["qwen3:30b-a3b-instruct-2507-q4_K_M","Codex independent question author"],
         review=sha(OUT / "review.json"),
         sources={},
         pairs=[],
@@ -45,9 +45,9 @@ def main():
             if len(chosen) != n:
                 raise ValueError((lang, task, len(chosen)))
             for slot, (filename, field, index) in enumerate(chosen):
-                raw = WORK / filename
+                raw = OUT / "authors" / filename
                 record = json.loads(raw.read_text())
-                source = json.loads(record["response"]["message"]["content"])
+                source = json.loads(record["content"])
                 result["sources"][filename] = sha(raw)
                 q = source[field][index]
                 if isinstance(q, dict) and len(q) == 1:

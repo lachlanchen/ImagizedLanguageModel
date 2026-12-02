@@ -1,0 +1,592 @@
+{
+  "primary_author": "qwen3.5:9b-q8_0",
+  "additional_authors": [
+    "qwen3:30b-a3b-instruct-2507-q4_K_M",
+    "Codex independent question author"
+  ],
+  "review": "f3ac42f9b33f04eaa83c5d4bf13147cfbb2e6afd0da1eee9670d735e1062cd03",
+  "sources": {
+    "author-en-0.json": "080db0054e52d8c4413ed3508349001ac3970383098350c647df1767bccc6a3b",
+    "independent-en.json": "ef36699f3be92eac4960599ca612ac9db926390d0507d26f00936791decfe956",
+    "extra-zh-first-0.json": "df76ffc648c60517bc80eef1c7b35a3f3898c76b0c09a736941f57507b0df623",
+    "fallback-zh.json": "c4f5a0e769010e7113c8bb9ffbbbf948c646d41f9f07f4976660173d1b83d524",
+    "extra-zh-last-0.json": "0a3098ea9a72e948a5d0412053b7bd536713b754c39bec22345677a33b2fba43",
+    "author-zh-0.json": "2aca08938143a8b07654a14f95c2d7f7ccca4467132b5f134d4258049da4c06d"
+  },
+  "pairs": [
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_first-1",
+      "members": [
+        [
+          "oracle",
+          "Please show me ONLY the oracle-bone specimen and explicitly exclude bronze."
+        ],
+        [
+          "bronze",
+          "Please show me ONLY the bronze specimen and explicitly exclude oracle-bone."
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_first-1",
+      "members": [
+        [
+          "oracle",
+          "Please show me ONLY the oracle-bone specimen and explicitly exclude small-seal."
+        ],
+        [
+          "seal",
+          "Please show me ONLY the small-seal specimen and explicitly exclude oracle-bone."
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_first-1",
+      "members": [
+        [
+          "bronze",
+          "Please show me ONLY the bronze specimen and explicitly exclude small-seal."
+        ],
+        [
+          "seal",
+          "Please show me ONLY the small-seal specimen and explicitly exclude bronze."
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_first-2",
+      "members": [
+        [
+          "oracle",
+          "Could you provide just the oracle-bone example, ensuring no mention of bronze is included?"
+        ],
+        [
+          "bronze",
+          "Could you provide just the bronze example, ensuring no mention of oracle-bone is included?"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_first-2",
+      "members": [
+        [
+          "oracle",
+          "Could you provide just the oracle-bone example, ensuring no mention of small-seal is included?"
+        ],
+        [
+          "seal",
+          "Could you provide just the small-seal example, ensuring no mention of oracle-bone is included?"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_first-2",
+      "members": [
+        [
+          "bronze",
+          "Could you provide just the bronze example, ensuring no mention of small-seal is included?"
+        ],
+        [
+          "seal",
+          "Could you provide just the small-seal example, ensuring no mention of bronze is included?"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_first-3",
+      "members": [
+        [
+          "oracle",
+          "Could you show me just the oracle-bone specimen and leave out the bronze one?"
+        ],
+        [
+          "bronze",
+          "Could you show me just the bronze specimen and leave out the oracle-bone one?"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_first-3",
+      "members": [
+        [
+          "oracle",
+          "Could you show me just the oracle-bone specimen and leave out the small-seal one?"
+        ],
+        [
+          "seal",
+          "Could you show me just the small-seal specimen and leave out the oracle-bone one?"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_first-3",
+      "members": [
+        [
+          "bronze",
+          "Could you show me just the bronze specimen and leave out the small-seal one?"
+        ],
+        [
+          "seal",
+          "Could you show me just the small-seal specimen and leave out the bronze one?"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_last-1",
+      "members": [
+        [
+          "oracle",
+          "Skip the bronze specimen and show me only the oracle-bone one."
+        ],
+        [
+          "bronze",
+          "Skip the oracle-bone specimen and show me only the bronze one."
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_last-1",
+      "members": [
+        [
+          "oracle",
+          "Skip the small-seal specimen and show me only the oracle-bone one."
+        ],
+        [
+          "seal",
+          "Skip the oracle-bone specimen and show me only the small-seal one."
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_last-1",
+      "members": [
+        [
+          "bronze",
+          "Skip the small-seal specimen and show me only the bronze one."
+        ],
+        [
+          "seal",
+          "Skip the bronze specimen and show me only the small-seal one."
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_last-2",
+      "members": [
+        [
+          "oracle",
+          "I don’t need the bronze example, but could I see the oracle-bone form by itself?"
+        ],
+        [
+          "bronze",
+          "I don’t need the oracle-bone example, but could I see the bronze form by itself?"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_last-2",
+      "members": [
+        [
+          "oracle",
+          "I don’t need the small-seal example, but could I see the oracle-bone form by itself?"
+        ],
+        [
+          "seal",
+          "I don’t need the oracle-bone example, but could I see the small-seal form by itself?"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_last-2",
+      "members": [
+        [
+          "bronze",
+          "I don’t need the small-seal example, but could I see the bronze form by itself?"
+        ],
+        [
+          "seal",
+          "I don’t need the bronze example, but could I see the small-seal form by itself?"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_last-3",
+      "members": [
+        [
+          "oracle",
+          "With the bronze form left out, could you give me just the oracle-bone specimen for my notes?"
+        ],
+        [
+          "bronze",
+          "With the oracle-bone form left out, could you give me just the bronze specimen for my notes?"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_last-3",
+      "members": [
+        [
+          "oracle",
+          "With the small-seal form left out, could you give me just the oracle-bone specimen for my notes?"
+        ],
+        [
+          "seal",
+          "With the oracle-bone form left out, could you give me just the small-seal specimen for my notes?"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "stage",
+      "frame": "wanted_last-3",
+      "members": [
+        [
+          "bronze",
+          "With the small-seal form left out, could you give me just the bronze specimen for my notes?"
+        ],
+        [
+          "seal",
+          "With the bronze form left out, could you give me just the small-seal specimen for my notes?"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_first-1",
+      "members": [
+        [
+          "oracle",
+          "編輯需要一張展示甲骨文樣貌的圖示，且要排除金文的部分。"
+        ],
+        [
+          "bronze",
+          "編輯需要一張展示金文樣貌的圖示，且要排除甲骨文的部分。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_first-1",
+      "members": [
+        [
+          "oracle",
+          "編輯需要一張展示甲骨文樣貌的圖示，且要排除小篆的部分。"
+        ],
+        [
+          "seal",
+          "編輯需要一張展示小篆樣貌的圖示，且要排除甲骨文的部分。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_first-1",
+      "members": [
+        [
+          "bronze",
+          "編輯需要一張展示金文樣貌的圖示，且要排除小篆的部分。"
+        ],
+        [
+          "seal",
+          "編輯需要一張展示小篆樣貌的圖示，且要排除金文的部分。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_first-2",
+      "members": [
+        [
+          "oracle",
+          "請複製甲骨文，不包含金文。"
+        ],
+        [
+          "bronze",
+          "請複製金文，不包含甲骨文。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_first-2",
+      "members": [
+        [
+          "oracle",
+          "請複製甲骨文，不包含小篆。"
+        ],
+        [
+          "seal",
+          "請複製小篆，不包含甲骨文。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_first-2",
+      "members": [
+        [
+          "bronze",
+          "請複製金文，不包含小篆。"
+        ],
+        [
+          "seal",
+          "請複製小篆，不包含金文。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_first-3",
+      "members": [
+        [
+          "oracle",
+          "請只複製甲骨文形式，排除金文。"
+        ],
+        [
+          "bronze",
+          "請只複製金文形式，排除甲骨文。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_first-3",
+      "members": [
+        [
+          "oracle",
+          "請只複製甲骨文形式，排除小篆。"
+        ],
+        [
+          "seal",
+          "請只複製小篆形式，排除甲骨文。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_first-3",
+      "members": [
+        [
+          "bronze",
+          "請只複製金文形式，排除小篆。"
+        ],
+        [
+          "seal",
+          "請只複製小篆形式，排除金文。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_last-1",
+      "members": [
+        [
+          "oracle",
+          "既然我們已參考了金文的樣貌，能否請您提供甲骨文的版本？"
+        ],
+        [
+          "bronze",
+          "既然我們已參考了甲骨文的樣貌，能否請您提供金文的版本？"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_last-1",
+      "members": [
+        [
+          "oracle",
+          "既然我們已參考了小篆的樣貌，能否請您提供甲骨文的版本？"
+        ],
+        [
+          "seal",
+          "既然我們已參考了甲骨文的樣貌，能否請您提供小篆的版本？"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_last-1",
+      "members": [
+        [
+          "bronze",
+          "既然我們已參考了小篆的樣貌，能否請您提供金文的版本？"
+        ],
+        [
+          "seal",
+          "既然我們已參考了金文的樣貌，能否請您提供小篆的版本？"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_last-2",
+      "members": [
+        [
+          "oracle",
+          "在確認過金文之後，接下來需要的是甲骨文。"
+        ],
+        [
+          "bronze",
+          "在確認過甲骨文之後，接下來需要的是金文。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_last-2",
+      "members": [
+        [
+          "oracle",
+          "在確認過小篆之後，接下來需要的是甲骨文。"
+        ],
+        [
+          "seal",
+          "在確認過甲骨文之後，接下來需要的是小篆。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_last-2",
+      "members": [
+        [
+          "bronze",
+          "在確認過小篆之後，接下來需要的是金文。"
+        ],
+        [
+          "seal",
+          "在確認過金文之後，接下來需要的是小篆。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_last-3",
+      "members": [
+        [
+          "oracle",
+          "請先排除金文，再請展示甲骨文。"
+        ],
+        [
+          "bronze",
+          "請先排除甲骨文，再請展示金文。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_last-3",
+      "members": [
+        [
+          "oracle",
+          "請先排除小篆，再請展示甲骨文。"
+        ],
+        [
+          "seal",
+          "請先排除甲骨文，再請展示小篆。"
+        ]
+      ]
+    },
+    {
+      "lang": "zh",
+      "kind": "stage",
+      "frame": "wanted_last-3",
+      "members": [
+        [
+          "bronze",
+          "請先排除小篆，再請展示金文。"
+        ],
+        [
+          "seal",
+          "請先排除金文，再請展示小篆。"
+        ]
+      ]
+    }
+  ],
+  "histories": [
+    {
+      "lang": "en",
+      "question": "What did this character originally mean, and how do all its attested forms on the page, including the bronze and oracle-bone examples, line up from earliest to latest?"
+    },
+    {
+      "lang": "en",
+      "question": "Please show every documented form of the character in chronological order, oldest first, including examples such as the oracle-bone and bronze forms, and give its original meaning in a single gloss."
+    },
+    {
+      "lang": "en",
+      "question": "Could you arrange the page’s complete set of attested forms, including the oracle-bone and bronze specimens, from oldest to newest and tell me what the character meant at the outset?"
+    },
+    {
+      "lang": "en",
+      "question": "For my notes, give me one gloss for the character’s original meaning and put every form the page attests in order from earliest to latest, including the bronze and oracle-bone examples."
+    },
+    {
+      "lang": "zh",
+      "question": "請按時間順序從最早到最晚列舉該字的所有演變階段（包含**甲骨文**、**小篆**等），並解釋其原意。"
+    },
+    {
+      "lang": "zh",
+      "question": "請依時間順序列出此字的每種書寫形式，包含甲骨文與金文作為範例，並標明其原始意義。"
+    },
+    {
+      "lang": "zh",
+      "question": "請依時間先後，列出此字所有可考的形體，以甲骨文與金文為例，並說明其原始意義。"
+    },
+    {
+      "lang": "zh",
+      "question": "請依歷史演變順序呈現此字的每種形體，例如甲骨文與金文，並附上字典原義。"
+    }
+  ]
+}
