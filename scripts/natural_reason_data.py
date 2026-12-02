@@ -85,7 +85,7 @@ def silver(row):
     return row["source"][lo:hi]
 
 
-def development():
+def development(start=0, count=24):
     rows = sorted(
         (r for r in records(DATA) if r["split"] == "development"),
         key=lambda r: sha256(
@@ -97,6 +97,6 @@ def development():
         if r["family"] not in families:
             chosen.append(r)
             families.add(r["family"])
-        if len(chosen) == 24:
-            return chosen
+        if len(chosen) == start + count:
+            return chosen[start:]
     raise ValueError("Insufficient distinct development families")
