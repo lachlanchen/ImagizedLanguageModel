@@ -1,0 +1,102 @@
+{
+ "protocol": "references/sign_gains_protocol.md",
+ "signs_read": 67108864,
+ "measured": {
+  "first": 33554432,
+  "last": 67108863
+ },
+ "cells_log2": 22,
+ "field": {
+  "field_scales": [
+   0.5,
+   0.9,
+   0.98,
+   0.995
+  ],
+  "field_rate": 0.1,
+  "field_gate_depth": 0,
+  "field_learn": 16,
+  "field_vector_rate": 0.01,
+  "field_sign_gain": true
+ },
+ "vector_numbers_a_side": 256,
+ "controls": "E75's tok_wide, E73's tok_learn, E72's tok_field and E69's tok_plain, as frozen",
+ "arms": {
+  "tok_gain": {
+   "bits_per_token": 4.3814025878307366,
+   "cpu_seconds": 8117.42282139,
+   "peak_gb": 2.4597,
+   "cells": 318767104,
+   "field_weights": 13105153
+  },
+  "tok_wide": {
+   "bits_per_token": 4.409930407175078,
+   "cpu_seconds": 4889.926770391,
+   "peak_gb": 5.606664,
+   "cells": 318767104,
+   "field_weights": 799414272
+  },
+  "tok_learn": {
+   "bits_per_token": 4.449981978415208,
+   "cpu_seconds": 3451.402710227,
+   "peak_gb": 3.937708,
+   "cells": 318767104,
+   "field_weights": 399707136
+  },
+  "tok_field": {
+   "bits_per_token": 4.617061270727607,
+   "cpu_seconds": 3204.448811369,
+   "peak_gb": 4.105136,
+   "cells": 318767104,
+   "field_weights": 399707136
+  },
+  "tok_plain": {
+   "bits_per_token": 4.756452821580898,
+   "cpu_seconds": 2392.5827911799997,
+   "peak_gb": 2.287916,
+   "cells": 318767104,
+   "bag_cells": 2
+  }
+ },
+ "differences": {
+  "gain_minus_wide": {
+   "mean": -0.02852781934434153,
+   "lo": -0.02879419142437626,
+   "hi": -0.02826627242253098
+  },
+  "gain_minus_plain": {
+   "mean": -0.37505023375016144,
+   "lo": -0.37578060054286394,
+   "hi": -0.37426634512161866
+  },
+  "gain_minus_wide_third_quarter": {
+   "mean": -0.02631866967459801,
+   "lo": -0.02669764283869556,
+   "hi": -0.025930567882663513
+  },
+  "gain_minus_wide_last_quarter": {
+   "mean": -0.030736969014085055,
+   "lo": -0.031136748028041287,
+   "hi": -0.030335324614506273
+  }
+ },
+ "by_block_of_2_22": [
+  -0.025386052863758498,
+  -0.027646592134682582,
+  -0.025647579612169742,
+  -0.026594454087781206,
+  -0.022420456313605567,
+  -0.028624148108798615,
+  -0.03268864602591818,
+  -0.03921462560801785
+ ],
+ "predictions": {
+  "no_worse": true,
+  "not_falling_behind": true,
+  "memory": true,
+  "cost": true
+ },
+ "decisions": {
+  "each_signs_gains_in_the_next_learner_at_scale": true
+ }
+}

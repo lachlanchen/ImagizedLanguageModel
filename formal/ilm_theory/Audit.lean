@@ -277,3 +277,8 @@ open IlmTheory
 #print axioms IlmTheory.Field.share_of_absent
 #print axioms IlmTheory.Field.projected_step_orthogonal
 #print axioms IlmTheory.Field.field_of_parts
+#print axioms IlmTheory.Field.field_is_shares
+#print axioms IlmTheory.Field.readout_is_tied_bag
+#print axioms IlmTheory.Field.scales_combine
+#print axioms IlmTheory.Field.scales_place_any_weights
+#print axioms IlmTheory.Field.linrec_is_bank_of_fields

@@ -1141,19 +1141,29 @@ def main():
         num("WideCpu", A5["tok_wide"]["cpu_seconds"] / A5["tok_learn"]["cpu_seconds"], "{:.2f}")
         num("WideHeld", sum(bool(v) for v in e75["predictions"].values()), "{:d}")
         num("WidePredictions", len(e75["predictions"]), "{:d}")
+    e76 = load("e76_sign_gains/result.json")
+    if e76:
+        D6, A6 = e76["differences"], e76["arms"]
+        num("GainVsWide", -D6["gain_minus_wide"]["mean"], "{:.3f}")
+        num("GainPlain", -D6["gain_minus_plain"]["mean"], "{:.3f}")
+        num("GainPeak", A6["tok_gain"]["peak_gb"], "{:.1f}")
+        num("GainWidePeak", A6["tok_wide"]["peak_gb"], "{:.1f}")
+        num("GainCpu", A6["tok_gain"]["cpu_seconds"] / A6["tok_wide"]["cpu_seconds"], "{:.2f}")
+        num("GainHeld", sum(bool(v) for v in e76["predictions"].values()), "{:d}")
+        num("GainPredictions", len(e76["predictions"]), "{:d}")
     if e72 and e73 and e75:  # the field's steps, bits per token on tokens 2^25 to 2^26: a horizontal bar each
         steps = [("the learner (E64's settings)", e72["arms"]["tok_plain"]["bits_per_token"]), ("with the passage superposed (E69)", e72["arms"]["tok_bag"]["bits_per_token"]),
                  ("with the field instead (E72)", e72["arms"]["tok_field"]["bits_per_token"]), ("its vectors learned (E73)", e73["arms"]["tok_learn"]["bits_per_token"]),
-                 ("and twice as wide (E75)", e75["arms"]["tok_wide"]["bits_per_token"])]
+                 ("and twice as wide (E75)", e75["arms"]["tok_wide"]["bits_per_token"])] + ([("read through each sign's gains (E76)", load("e76_sign_gains/result.json")["arms"]["tok_gain"]["bits_per_token"])] if load("e76_sign_gains/result.json") else [])
         ys = " ".join(f"({v:.4f},{len(steps) - 1 - i})" for i, (_, v) in enumerate(steps))
         labels = ",".join("{" + n + "}" for n, _ in reversed(steps))
         (FIG / "fig_field.tex").write_text(r"""\begin{tikzpicture}
-\begin{axis}[width=\linewidth, height=44mm, xbar, xmin=4.3, xmax=4.9, xtick={4.3,4.4,4.5,4.6,4.7,4.8}, bar width=6pt, ytick={0,1,2,3,4}, yticklabels={%s}, xlabel={bits per token on tokens $2^{25}$ to $2^{26}$ of MiniMind's text},
+\begin{axis}[width=\linewidth, height=44mm, xbar, xmin=4.3, xmax=4.9, xtick={4.3,4.4,4.5,4.6,4.7,4.8}, bar width=6pt, ytick={%s}, yticklabels={%s}, xlabel={bits per token on tokens $2^{25}$ to $2^{26}$ of MiniMind's text},
   nodes near coords, nodes near coords style={font=\sffamily\tiny, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=3}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, enlarge y limits=0.15, axis x line*=bottom, axis y line*=left]
 \addplot[fill=%s, draw=none] coordinates {%s};
 \end{axis}
 \end{tikzpicture}
-""" % (labels, GREEN, ys))
+""" % (",".join(str(i) for i in range(len(steps))), labels, GREEN, ys))
     pg = HERE / "figures/passage.json"
     if pg.exists() and e64:
         G = json.loads(pg.read_text())

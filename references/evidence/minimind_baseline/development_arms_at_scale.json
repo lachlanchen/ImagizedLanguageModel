@@ -542,6 +542,68 @@
     5.2766,
     5.1879
    ]
+  },
+  "field100+learn16+sgain+dim128_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    5.8766,
+    5.3408,
+    5.1868,
+    5.0826
+   ]
+  },
+  "field100+learn16+sgain+dim256_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    5.8667,
+    5.3145,
+    5.1448,
+    5.0299
+   ]
+  },
+  "field100+learn16+sgain+pairs18_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    5.8351,
+    5.2804,
+    5.119,
+    5.0091
+   ]
+  },
+  "field100+learn16+sgain+pairs18_25_21": {
+   "tokens": 33554432,
+   "mean_by_block_of_2_22": [
+    5.7457,
+    5.1826,
+    5.0269,
+    4.9206,
+    4.8724,
+    4.6811,
+    5.0593,
+    4.4436
+   ]
+  },
+  "field100+learn16+sgain_25_21": {
+   "tokens": 33554432,
+   "mean_by_block_of_2_22": [
+    5.7991,
+    5.2676,
+    5.1305,
+    5.0376,
+    5.0007,
+    4.7701,
+    5.1158,
+    4.5609
+   ]
+  },
+  "field100+learn16+sgain+pairs18+triples18_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    5.8236,
+    5.2615,
+    5.0951,
+    4.9819
+   ]
   }
  },
  "results": [
@@ -984,6 +1046,54 @@
    "second_half_bits_per_token": 5.2322,
    "last_eighth": 5.1697,
    "cpu_seconds": 944
+  },
+  {
+   "arm": "field100+learn16+sgain+dim128",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.1347,
+   "last_eighth": 5.061,
+   "cpu_seconds": 1256
+  },
+  {
+   "arm": "field100+learn16+sgain+dim256",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.0873,
+   "last_eighth": 5.0057,
+   "cpu_seconds": 1896
+  },
+  {
+   "arm": "field100+learn16+sgain+pairs18",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.0641,
+   "last_eighth": 4.9874,
+   "cpu_seconds": 1016
+  },
+  {
+   "arm": "field100+learn16+sgain+pairs18",
+   "tokens": 33554432,
+   "bits": 21,
+   "second_half_bits_per_token": 4.7641,
+   "last_eighth": 4.4436,
+   "cpu_seconds": 1923
+  },
+  {
+   "arm": "field100+learn16+sgain",
+   "tokens": 33554432,
+   "bits": 21,
+   "second_half_bits_per_token": 4.8619,
+   "last_eighth": 4.5609,
+   "cpu_seconds": 1846
+  },
+  {
+   "arm": "field100+learn16+sgain+pairs18+triples18",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.0385,
+   "last_eighth": 4.9593,
+   "cpu_seconds": 1016
   }
  ]
 }

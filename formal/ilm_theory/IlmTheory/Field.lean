@@ -130,4 +130,100 @@ theorem field_of_parts {σ π : Type*} [Fintype π] [DecidableEq π] (l : ℝ) (
   simp_rw [h, Finset.sum_smul]
   exact Finset.sum_comm
 
+/-- The field is the superposition of the signs' vectors, each weighted by its share: what has been read enters only
+through how much of each sign is still present. -/
+theorem field_is_shares {σ : Type*} [Fintype σ] [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → E) (t : ℕ) :
+    field l (fun k => v (s k)) t = ∑ x : σ, share l s x t • v x := by
+  have h := field_of_parts l s (fun x => ({x} : Finset σ)) v t
+  simp only [Finset.sum_singleton, Finset.mem_singleton] at h
+  rw [h]
+  apply Finset.sum_congr rfl
+  intro x _
+  congr 1
+  unfold share
+  apply Finset.sum_congr rfl
+  intro k _
+  by_cases hx : s k = x
+  · simp [hx]
+  · have hx' : ¬ x = s k := fun e => hx e.symm
+    simp [hx, hx']
+
+/-- A linear readout `w` of the field is a model of the decayed bag of signs read so far whose weight for each sign is
+`⟨w, v x⟩`: one weight a sign, but tied through the signs' vectors, a factorisation of rank at most the dimension of the
+vectors. What a readout learns about one sign it has learned, in proportion, about every sign whose vector lies near it:
+the mathematical form of the field's generalisation. -/
+theorem readout_is_tied_bag {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {σ : Type*} [Fintype σ]
+    [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → F) (w : F) (t : ℕ) :
+    (inner w (field l (fun k => v (s k)) t) : ℝ) = ∑ x : σ, share l s x t * (inner w (v x) : ℝ) := by
+  rw [field_is_shares, inner_sum]
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [real_inner_smul_right]
+
+/-- Fields at several time scales, combined with weights `c`, are one superposition whose weight for the sign read
+`a + 1` places back is `∑ₖ cₖ λₖ ^ a`: the scales mix into a single weighting by age. -/
+theorem scales_combine {K : ℕ} (lam : Fin K → ℝ) (c : Fin K → ℝ) (u : ℕ → E) (t : ℕ) :
+    ∑ k, c k • field (lam k) u t = ∑ j in range t, (∑ k, c k * lam k ^ (t - 1 - j)) • u j := by
+  simp_rw [field_closed_form, Finset.smul_sum, smul_smul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [← Finset.sum_smul]
+
+/-- With `K` distinct decays, weights on the scales can be chosen to give the last `K` signs any weights at all (a
+Vandermonde system): a linear readout of a field at `K` time scales can single out each of the last `K` signs, so the
+field carries their order as well as the gist of the passage. -/
+theorem scales_place_any_weights {K : ℕ} (lam : Fin K → ℝ) (hl : Function.Injective lam) (β : Fin K → ℝ) :
+    ∃ c : Fin K → ℝ, ∀ a : Fin K, ∑ k, c k * lam k ^ (a : ℕ) = β a := by
+  have hdet : IsUnit (Matrix.vandermonde lam).det := by
+    rw [isUnit_iff_ne_zero]
+    exact Matrix.det_vandermonde_ne_zero_iff.mpr hl
+  refine ⟨Matrix.vecMul β (Matrix.vandermonde lam)⁻¹, fun a => ?_⟩
+  have h : Matrix.vecMul (Matrix.vecMul β (Matrix.vandermonde lam)⁻¹) (Matrix.vandermonde lam) = β := by
+    rw [Matrix.vecMul_vecMul, Matrix.nonsing_inv_mul _ hdet, Matrix.vecMul_one]
+  have := congrFun h a
+  simpa [Matrix.vecMul, Matrix.dotProduct, Matrix.vandermonde_apply] using this
+
+section Linear
+
+open Matrix
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- A linear recurrent memory: a state in `ℝⁿ` updated by a fixed matrix, `h (t + 1) = A h t + u t`. -/
+def linrec (A : Matrix n n ℝ) (u : ℕ → n → ℝ) : ℕ → n → ℝ
+  | 0 => 0
+  | t + 1 => A *ᵥ linrec A u t + u t
+
+/-- Every linear recurrent memory whose matrix is diagonalisable over the reals, `A = P D P⁻¹`, is a bank of fields:
+in the coordinates of `P` its state is, coordinate by coordinate, a leaky integrator with decay `d i` fed by the
+`i`-th coordinate of `P⁻¹ u`. The field is the canonical form of such memories; a diagonal state-space model is a field
+of meaning images in other coordinates. -/
+theorem linrec_is_bank_of_fields (A P : Matrix n n ℝ) (d : n → ℝ) (hP : IsUnit P.det)
+    (hA : A = P * diagonal d * P⁻¹) (u : ℕ → n → ℝ) (t : ℕ) :
+    linrec A u t = P *ᵥ (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) t) := by
+  induction t with
+  | zero =>
+    have h0 : (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) 0) = (0 : n → ℝ) := by
+      funext
+      simp [field]
+    rw [h0, mulVec_zero]
+    rfl
+  | succ t ih =>
+    rw [linrec, ih, hA]
+    have h1 : (P * diagonal d * P⁻¹) *ᵥ (P *ᵥ (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) t))
+        = P *ᵥ (diagonal d *ᵥ (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) t)) := by
+      rw [mulVec_mulVec, Matrix.mul_assoc, nonsing_inv_mul _ hP, Matrix.mul_one, ← mulVec_mulVec]
+    have h2 : u t = P *ᵥ (P⁻¹ *ᵥ u t) := by
+      rw [mulVec_mulVec, mul_nonsing_inv _ hP, one_mulVec]
+    have h3 : (diagonal d *ᵥ (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) t)) + P⁻¹ *ᵥ u t
+        = (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) (t + 1)) := by
+      funext i
+      simp only [Pi.add_apply, mulVec_diagonal, field, smul_eq_mul]
+    rw [h1]
+    conv_lhs => rw [h2]
+    rw [← mulVec_add, h3]
+
+end Linear
+
 end IlmTheory.Field
