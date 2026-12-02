@@ -1,0 +1,66 @@
+{
+  "registration": "8c8fc7517deda537c0ab0ef0bf5b2c4b077040ce3e2693ed39560918af34bac6",
+  "bindings": {
+    "references/pictured_subject_pointer_protocol.md": "334b467efeb69c109c2a937328fa7a0eb1504c6d0ad4d613cf2f07d64606cd33",
+    "scripts/fit_pictured_subject_pointer.py": "be892cdad7d2a0f89b34bbcf6d7d49e1fe7bba0efdae8f54e26b7ef7a197bb9c",
+    "ilm/visual_lm/subject_pointer.py": "b19d846d885cc1766077e189383784b943f04cb5817c5b5df3b7fa08b682fdf1",
+    "ilm/visual_lm/clause_split.py": "9af473d882484337a5e6400a54f0ca75c952a1ba8b32f1a9c7f6379340007d74",
+    "scripts/fit_visual_clause_split.py": "4214e742f7dacd99ad98ee4103ec8f325012e5a4e8dcf8600bb999243bf2f912",
+    "scripts/natural_reason_data.py": "8799083f78428125fffde4af1867043cfbe94bc0e9e63996cef91a20df458efc",
+    "ilm/visual_lm/natural_reason.py": "7c945a582aa0316b746b50faf27a37cbc1849d17c962cf8b98676972b137849a",
+    "ilm/visual_lm/optical_rewrite.py": "837f60441e82dee9b15341506c962c9e56746e776fdea11de171f3f0c7cb1d02",
+    "references/evidence/visual_clause_split/fit.json": "01786c99b4b76b4547aacf9e19335470fedf26b23687f55a4aba4a64f0321ed2",
+    "models/visual_clause_split/operations.zip": "6faaf7d9e60dd72cff07179b9e667ee1685ed80f1c156e85dc50432da5b92cad",
+    "data/wiki_split_source/train.tsv.zip": "42234243209fbb8f11405372284d634728faf47eafd5799cefb932c06c7b3a54",
+    "artifacts/visual_clause_split/training/rows.jsonl.gz": "e428d792942df058e275119aea9f89cfaf4df3f94ebc3ee1ad7897b37a8ee521",
+    "artifacts/visual_clause_split/training/word_hashes.jsonl.gz": "00962e943170022232f3c39e5182f48aaa49c79d79884176f8123b048aa808bc"
+  },
+  "cohort_rows": 100000,
+  "counts": {
+    "no_matching_opening": 47992,
+    "ineligible_parent_middle_limits": 48062,
+    "supervised": 3268,
+    "allowed_addresses": 186696,
+    "positive_addresses": 3435,
+    "rows_with_multiple_positives": 144,
+    "one_cell_punctuation_only": 13,
+    "ineligible_parent_short_flank": 645,
+    "ineligible_parent_unrenderable_ink": 20
+  },
+  "structural_parent_eligible": 51273,
+  "parameters": 34441,
+  "objective_initial": 3.9056477682198127,
+  "objective_final": 0.3462677020470364,
+  "iterations": 45,
+  "objective_calls": 49,
+  "optimizer_stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+  "training_initial_top1": 1261,
+  "training_fitted_top1": 3147,
+  "training_restore_decisions": 3268,
+  "gradient_check_absolute_error": 6.295547416712566e-12,
+  "fitted_seconds": 1.424351543188095,
+  "elapsed_seconds": 11.455858608707786,
+  "weights": "d66bfb03fe79ef4e5d8ef308ba6a4115aed709a44e01e1235c066a6f928ac268",
+  "restore": {
+    "raw_logit_candidates_replayed": 7520,
+    "training_pngs": 128,
+    "triggered_training_pngs": 59,
+    "first_trigger": {
+      "training_rank": 25,
+      "splice": 15,
+      "address": [
+        10,
+        11
+      ],
+      "candidate_count": 54
+    }
+  },
+  "private": {
+    "fit_rows.jsonl.gz": "7834402279b5d6320136dabd7b81c9ce2be098b63e4112ff4783fc3d21dcc95f",
+    "word_features.npz": "d613ae878195b8321a7c7209a176f40c7f835085009d49184e4dde113bbca8af"
+  },
+  "peak_rss_kib": 1006452,
+  "address_space_limit": 6442450944,
+  "cpu_count": 2,
+  "supervision": "Exact repeated revision opening is a subject surrogate; grammatical roles were not annotated."
+}

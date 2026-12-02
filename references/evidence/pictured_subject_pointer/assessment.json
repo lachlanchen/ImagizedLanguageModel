@@ -1,0 +1,130 @@
+{
+  "protocol": "334b467efeb69c109c2a937328fa7a0eb1504c6d0ad4d613cf2f07d64606cd33",
+  "emissions": "78392f141f21d5c0f19901ae757343e46e687f55c53473522a13aa6b8303b13f",
+  "reviews": "68b00b349ac032a6c7eaedf794cf0ffed495837079dcdfc458105e1dc29f8085",
+  "masked": "37df42cf548233822b6a536d91e7f79314fc4afa46c4a5494967bc44634c7b4a",
+  "panels": {
+    "unselected": {
+      "literal": {
+        "grammatical_both": 10,
+        "participants": 29,
+        "facts": 29,
+        "complete": 10
+      },
+      "first": {
+        "grammatical_both": 8,
+        "participants": 26,
+        "facts": 26,
+        "complete": 7
+      },
+      "pointer": {
+        "grammatical_both": 10,
+        "participants": 27,
+        "facts": 27,
+        "complete": 9
+      }
+    },
+    "triggered": {
+      "literal": {
+        "grammatical_both": 17,
+        "participants": 21,
+        "facts": 20,
+        "complete": 14
+      },
+      "first": {
+        "grammatical_both": 10,
+        "participants": 13,
+        "facts": 13,
+        "complete": 7
+      },
+      "pointer": {
+        "grammatical_both": 12,
+        "participants": 14,
+        "facts": 13,
+        "complete": 8
+      }
+    }
+  },
+  "pairs": {
+    "unselected": {
+      "literal": {
+        "n": 32,
+        "both": 9,
+        "gained": 0,
+        "lost": 1,
+        "neither": 22,
+        "net": -1,
+        "difference": -0.03125,
+        "interval": [
+          -0.09375,
+          0.0
+        ],
+        "discordant_exact_p": 1.0
+      },
+      "first": {
+        "n": 32,
+        "both": 7,
+        "gained": 2,
+        "lost": 0,
+        "neither": 23,
+        "net": 2,
+        "difference": 0.0625,
+        "interval": [
+          0.0,
+          0.15625
+        ],
+        "discordant_exact_p": 0.5
+      }
+    },
+    "triggered": {
+      "literal": {
+        "n": 32,
+        "both": 8,
+        "gained": 0,
+        "lost": 6,
+        "neither": 18,
+        "net": -6,
+        "difference": -0.1875,
+        "interval": [
+          -0.34375,
+          -0.0625
+        ],
+        "discordant_exact_p": 0.03125
+      },
+      "first": {
+        "n": 32,
+        "both": 4,
+        "gained": 4,
+        "lost": 3,
+        "neither": 21,
+        "net": 1,
+        "difference": 0.03125,
+        "interval": [
+          -0.125,
+          0.1875
+        ],
+        "discordant_exact_p": 1.0
+      }
+    }
+  },
+  "overlap": [
+    "tune/000",
+    "tune/001",
+    "tune/004",
+    "tune/007",
+    "tune/010",
+    "tune/015",
+    "tune/023",
+    "tune/029"
+  ],
+  "unique_sources": 56,
+  "unique_outputs": 117,
+  "criteria": {
+    "unselected_over_literal": false,
+    "triggered_over_literal": false,
+    "triggered_over_first": false
+  },
+  "passed": false,
+  "interval": "Seeded paired source bootstrap, percentile 95%, 20,000 resamples within each panel; exact sign test on discordant cases.",
+  "readers": "Two implementation collaborators acting as model-based readers. Masked choices; disjoint halves. No human adjudication."
+}

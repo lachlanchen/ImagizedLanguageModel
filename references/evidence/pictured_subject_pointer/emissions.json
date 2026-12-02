@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "bindings": {
+    "sources": "b5d9648755aded9a49d3b191fd423a9e6a538e54758a6a39f2d22beaa3261d54",
+    "protocol": "334b467efeb69c109c2a937328fa7a0eb1504c6d0ad4d613cf2f07d64606cd33",
+    "fit": "50fbb3cd47480cd4dad3fcdadf597087c177485e730aac21fbc29e1734afe076",
+    "weights": "d66bfb03fe79ef4e5d8ef308ba6a4115aed709a44e01e1235c066a6f928ac268",
+    "registration": "8c8fc7517deda537c0ab0ef0bf5b2c4b077040ce3e2693ed39560918af34bac6",
+    "parent_fit": "01786c99b4b76b4547aacf9e19335470fedf26b23687f55a4aba4a64f0321ed2",
+    "parent_weights": "6faaf7d9e60dd72cff07179b9e667ee1685ed80f1c156e85dc50432da5b92cad",
+    "training_rows": 100000,
+    "training_families": 99971,
+    "training_tune_overlap": 0,
+    "parent_ordered_rows": "0103565f98f46f7085f7223f047477d239ea4b2ed438b0f22014c5ab6f76793b",
+    "evaluator": "bbe77888c360144b9d928692402651d8b5af69f2e816e7f2c106951814efeeae",
+    "shared_evaluation_code": "53528a37636ad5dcb05bf5daf0157d966468f38315942e7ea7d052f24c377dea"
+  },
+  "files": {
+    "inputs.json": "0eadbc64e596cb792269a55121ad4fa3b89cb7b7c34c2ed285e7a55faa170f6b",
+    "inputs.zip": "0c998f6ce5a32020d821b21aecb61e08cd89445b9d326377384720dea11a312a",
+    "emissions.zip": "686e9e8b06b7ea5b37b42c17b491d605550e36ea11573dc1d3815bd51397e310",
+    "ledger.json": "d254658b9fa31180ae5da1e124902a3d333cb575c60522a6a4ed976f207cd2dd",
+    "panels.json": "32f9cf69de00278caed160fcac27284ef43e3e4a1291dec2609d621901374103",
+    "blind.json": "37df42cf548233822b6a536d91e7f79314fc4afa46c4a5494967bc44634c7b4a",
+    "prediction_freeze.json": "9823cb35fa1a643cf39168a2bfeb98d92aa100ff2d644af125823e38e8f15578",
+    "exact.json": "6c393248c45b652a1d06cd850efda9115be748a799f7a87294cfd4652f5771e7"
+  },
+  "outputs": 1152,
+  "native_pngs": 1536,
+  "arms": {
+    "literal": {
+      "total": 384,
+      "one_sentence": 3,
+      "two_sentences": 381,
+      "changed_from_literal": 0,
+      "exact_first_group_of_two": 77,
+      "exact_second_group_of_two": 45,
+      "exact_two_sentence_match": 23
+    },
+    "first": {
+      "total": 384,
+      "one_sentence": 3,
+      "two_sentences": 381,
+      "changed_from_literal": 130,
+      "exact_first_group_of_two": 77,
+      "exact_second_group_of_two": 22,
+      "exact_two_sentence_match": 12
+    },
+    "pointer": {
+      "total": 384,
+      "one_sentence": 3,
+      "two_sentences": 381,
+      "changed_from_literal": 123,
+      "exact_first_group_of_two": 77,
+      "exact_second_group_of_two": 25,
+      "exact_two_sentence_match": 14
+    }
+  },
+  "reference_cases": {
+    "total": 384,
+    "triggered": 130,
+    "triggered_valid_reference": 130,
+    "eligible_alignment": 209,
+    "eligible_inserted_opening": 209,
+    "reference_bank_capture": 24,
+    "reference_bank_ambiguous": 0,
+    "triggered_eligible_alignment": 71,
+    "triggered_eligible_inserted_opening": 71,
+    "triggered_equal_splice": 27,
+    "triggered_equal_interval": 22,
+    "model_candidate_addresses": 7388,
+    "model_bank_capture": 21,
+    "model_bank_ambiguous": 1
+  },
+  "reference_reasons": {
+    "middle_exceeds_limit": 172,
+    "no_eligible_repeated_opening": 185,
+    "identifiable": 24,
+    "fewer_than_three_flank_words": 3
+  },
+  "conditional": {
+    "observed_opening_at_model_splice": {
+      "denominator": 21,
+      "unique": 20,
+      "ambiguous": 1,
+      "equivalent_addresses": 22,
+      "first": 0,
+      "pointer": 13
+    },
+    "eligible_reference_address": {
+      "denominator": 8,
+      "unique": 8,
+      "ambiguous": 0,
+      "equivalent_addresses": 8,
+      "first": 0,
+      "pointer": 5,
+      "emitted_opening_prefix_match": {
+        "literal": 1,
+        "first": 4,
+        "pointer": 5
+      },
+      "slot_ink_match": {
+        "literal": 1,
+        "first": 0,
+        "pointer": 5
+      }
+    },
+    "equal_splice_and_known_address": {
+      "denominator": 4,
+      "unique": 4,
+      "ambiguous": 0,
+      "equivalent_addresses": 4,
+      "first": 0,
+      "pointer": 4,
+      "emitted_opening_prefix_match": {
+        "literal": 0,
+        "first": 2,
+        "pointer": 4
+      },
+      "slot_ink_match": {
+        "literal": 0,
+        "first": 0,
+        "pointer": 4
+      }
+    },
+    "equal_consumed_interval_and_known_address": {
+      "denominator": 4,
+      "unique": 4,
+      "ambiguous": 0,
+      "equivalent_addresses": 4,
+      "first": 0,
+      "pointer": 4,
+      "emitted_opening_prefix_match": {
+        "literal": 0,
+        "first": 2,
+        "pointer": 4
+      },
+      "slot_ink_match": {
+        "literal": 0,
+        "first": 0,
+        "pointer": 4
+      }
+    }
+  },
+  "panels": {
+    "unselected": [
+      "tune/000",
+      "tune/001",
+      "tune/002",
+      "tune/003",
+      "tune/004",
+      "tune/005",
+      "tune/006",
+      "tune/007",
+      "tune/008",
+      "tune/009",
+      "tune/010",
+      "tune/011",
+      "tune/012",
+      "tune/013",
+      "tune/014",
+      "tune/015",
+      "tune/016",
+      "tune/017",
+      "tune/018",
+      "tune/019",
+      "tune/020",
+      "tune/021",
+      "tune/022",
+      "tune/023",
+      "tune/024",
+      "tune/025",
+      "tune/026",
+      "tune/027",
+      "tune/028",
+      "tune/029",
+      "tune/030",
+      "tune/031"
+    ],
+    "triggered": [
+      "tune/000",
+      "tune/001",
+      "tune/004",
+      "tune/007",
+      "tune/010",
+      "tune/015",
+      "tune/023",
+      "tune/029",
+      "tune/033",
+      "tune/034",
+      "tune/040",
+      "tune/044",
+      "tune/045",
+      "tune/052",
+      "tune/055",
+      "tune/066",
+      "tune/072",
+      "tune/074",
+      "tune/076",
+      "tune/078",
+      "tune/083",
+      "tune/084",
+      "tune/085",
+      "tune/093",
+      "tune/095",
+      "tune/098",
+      "tune/099",
+      "tune/102",
+      "tune/104",
+      "tune/107",
+      "tune/109",
+      "tune/111"
+    ],
+    "overlap": [
+      "tune/000",
+      "tune/001",
+      "tune/004",
+      "tune/007",
+      "tune/010",
+      "tune/015",
+      "tune/023",
+      "tune/029"
+    ],
+    "triggered_population": 130
+  },
+  "panel_exact": {
+    "unselected": {
+      "literal": 4,
+      "first": 2,
+      "pointer": 2
+    },
+    "triggered": {
+      "literal": 3,
+      "first": 0,
+      "pointer": 0
+    }
+  },
+  "review_cases": 56,
+  "review_choices": 117,
+  "reference_method": {
+    "full": "Equality of both complete ordered groups of word-image bytes.",
+    "addresses": "Zero-based half-open intervals of width 1–4 in the 32 words before each splice.",
+    "observed": "Longest matching prefix (up to 4 words) of actual second-sentence opening in the predicted bank, regardless of human alignment.",
+    "registered": "Longest opening inside the inserted part of the human second sentence at the registered one-splice alignment. Every optical occurrence of equal maximal width is correct.",
+    "conditional": "Each identifiable triggered case counts once. Equal splice matches the human splice start; equal interval also matches the consumed source width.",
+    "address_vs_ink": "Address match accepts every equivalent gold location. Slot ink compares only the replacement word or phrase; emitted opening prefix also permits words following the slot.",
+    "interpretation": "A repeated reference opening is an optical proxy for a subject. These counts measure reference agreement, not grammatical roles."
+  }
+}

@@ -1,5 +1,8 @@
 # The owner's goal and chain of thinking
 
+A shared pointer printed real new historical ink inside an English reply on five of 16 preselected substitutions. Its English participant choice harmed six complete replies on the 32 triggered sources. The fixed-splice upper bound leaves only two additional exact human revisions across 384 sources. The next GPU fit reads the entire pictured sentence to choose where the idea changes. Preserve the independent language objective and verify free output meaning. [Pointer study](pictured_subject_pointer_result.md) · [Boundary study](visual_clause_boundary_protocol.md)
+
+
 The pictured Wikipedia revision task gives a measurable language result and a specific limit. The literal editor learned complete two-sentence revisions on nine of 24 unselected passages. Its source-address extension never selected a copy in 256 held pages. The first participant error replaces a college with “He.” The next learning question is how to bind a pictured subject by its role across changing spelling and position. The owner authorizes a weeks- or months-long checkpointed fit with Claude. The current GPU token comparison and the visual writer have separate evidence. [Study and outputs](visual_clause_split_result.md)
 
 

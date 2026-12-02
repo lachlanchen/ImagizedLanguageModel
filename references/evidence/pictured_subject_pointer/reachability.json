@@ -1,0 +1,5127 @@
+{
+  "status": "post-hoc diagnostic on exposed tune sources and frozen collaborator grades",
+  "protocol": "d52c2b2e2e015d297cb71656a4e8f934afbe3e49488c3df4d1d9d5d008511e31",
+  "audit_script": "fc3b1e8980bf1e8579ddb51a3da5adfa23c012261d9cb9f3f982516ecf68c9b8",
+  "source_receipt": "b5d9648755aded9a49d3b191fd423a9e6a538e54758a6a39f2d22beaa3261d54",
+  "emission_receipt": "78392f141f21d5c0f19901ae757343e46e687f55c53473522a13aa6b8303b13f",
+  "assessment_receipt": "a59a0fade85cf9658517752bf05cd1d6dd75711b9fc544948e12493828eb23c5",
+  "masked_reviews": "68b00b349ac032a6c7eaedf794cf0ffed495837079dcdfc458105e1dc29f8085",
+  "frozen_files": {
+    "inputs.json": "0eadbc64e596cb792269a55121ad4fa3b89cb7b7c34c2ed285e7a55faa170f6b",
+    "inputs.zip": "0c998f6ce5a32020d821b21aecb61e08cd89445b9d326377384720dea11a312a",
+    "emissions.zip": "686e9e8b06b7ea5b37b42c17b491d605550e36ea11573dc1d3815bd51397e310",
+    "ledger.json": "d254658b9fa31180ae5da1e124902a3d333cb575c60522a6a4ed976f207cd2dd",
+    "panels.json": "32f9cf69de00278caed160fcac27284ef43e3e4a1291dec2609d621901374103",
+    "blind.json": "37df42cf548233822b6a536d91e7f79314fc4afa46c4a5494967bc44634c7b4a",
+    "prediction_freeze.json": "9823cb35fa1a643cf39168a2bfeb98d92aa100ff2d644af125823e38e8f15578",
+    "exact.json": "6c393248c45b652a1d06cd850efda9115be748a799f7a87294cfd4652f5771e7"
+  },
+  "tune_sha256": "67118f483438fc9f0ba12e63dc37f0eeff8bbad1873157509ced7e3e46582312",
+  "verification": {
+    "held_memberships": 384,
+    "source_pngs": 384,
+    "reply_pngs": 1152,
+    "per_target_hashes": 384,
+    "primary_exact_flags": 1152,
+    "reviewed_sources": 56,
+    "unique_reviewed_choices": 117
+  },
+  "exact": {
+    "all": {
+      "pages": 384,
+      "reachable": 25,
+      "unreachable": 359,
+      "actual": {
+        "literal": 23,
+        "first": 12,
+        "pointer": 14
+      },
+      "room": {
+        "literal": 2,
+        "first": 13,
+        "pointer": 11
+      },
+      "any_actual_exact": 25,
+      "only_unemitted_alternative": 0,
+      "source_addresses": 7388,
+      "categories": {
+        "different_first_sentence": 99,
+        "off_trigger_fixed": 242,
+        "literal_exact": 23,
+        "unavailable_opening": 8,
+        "incompatible_second_tail_or_length": 10,
+        "span_exact": 2
+      }
+    },
+    "triggered": {
+      "pages": 130,
+      "reachable": 13,
+      "unreachable": 117,
+      "actual": {
+        "literal": 11,
+        "first": 0,
+        "pointer": 2
+      },
+      "room": {
+        "literal": 2,
+        "first": 13,
+        "pointer": 11
+      },
+      "any_actual_exact": 13,
+      "only_unemitted_alternative": 0,
+      "source_addresses": 7388,
+      "categories": {
+        "different_first_sentence": 99,
+        "literal_exact": 11,
+        "unavailable_opening": 8,
+        "incompatible_second_tail_or_length": 10,
+        "span_exact": 2
+      }
+    }
+  },
+  "reviewed": {
+    "unselected": {
+      "pages": 32,
+      "actual": {
+        "literal": 10,
+        "first": 7,
+        "pointer": 9
+      },
+      "hindsight_complete": 10,
+      "room": {
+        "literal": 0,
+        "first": 3,
+        "pointer": 1
+      },
+      "none_complete": 22,
+      "complete_arm_patterns": {
+        "literal": 1,
+        "none": 22,
+        "literal+first+pointer": 7,
+        "literal+pointer": 2
+      }
+    },
+    "triggered": {
+      "pages": 32,
+      "actual": {
+        "literal": 14,
+        "first": 7,
+        "pointer": 8
+      },
+      "hindsight_complete": 14,
+      "room": {
+        "literal": 0,
+        "first": 7,
+        "pointer": 6
+      },
+      "none_complete": 18,
+      "complete_arm_patterns": {
+        "literal": 3,
+        "none": 18,
+        "literal+pointer": 4,
+        "literal+first+pointer": 4,
+        "literal+first": 3
+      }
+    }
+  },
+  "review_panel_overlap": 8,
+  "unreachable_trigger_priority": [
+    "different_first_sentence",
+    "incompatible_second_tail_or_length",
+    "unavailable_opening"
+  ],
+  "cases": [
+    {
+      "case": "tune/000",
+      "triggered": true,
+      "addresses": 30,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/001",
+      "triggered": true,
+      "addresses": 66,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/002",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/003",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/004",
+      "triggered": true,
+      "addresses": 6,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/005",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/006",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/007",
+      "triggered": true,
+      "addresses": 66,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/008",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/009",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/010",
+      "triggered": true,
+      "addresses": 62,
+      "exact": {
+        "literal": true,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/011",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/012",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/013",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/014",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/015",
+      "triggered": true,
+      "addresses": 6,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/016",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/017",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/018",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/019",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/020",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/021",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/022",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/023",
+      "triggered": true,
+      "addresses": 46,
+      "exact": {
+        "literal": true,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/024",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/025",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/026",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/027",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/028",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/029",
+      "triggered": true,
+      "addresses": 14,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "unavailable_opening"
+    },
+    {
+      "case": "tune/030",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/031",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/032",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/033",
+      "triggered": true,
+      "addresses": 106,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/034",
+      "triggered": true,
+      "addresses": 86,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/035",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/036",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/037",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/038",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/039",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/040",
+      "triggered": true,
+      "addresses": 30,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/041",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/042",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/043",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/044",
+      "triggered": true,
+      "addresses": 58,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/045",
+      "triggered": true,
+      "addresses": 42,
+      "exact": {
+        "literal": true,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/046",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/047",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/048",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/049",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/050",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/051",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/052",
+      "triggered": true,
+      "addresses": 22,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/053",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/054",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/055",
+      "triggered": true,
+      "addresses": 98,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/056",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/057",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/058",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/059",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/060",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/061",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/062",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/063",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/064",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/065",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/066",
+      "triggered": true,
+      "addresses": 50,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/067",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/068",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/069",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/070",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/071",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/072",
+      "triggered": true,
+      "addresses": 54,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "incompatible_second_tail_or_length"
+    },
+    {
+      "case": "tune/073",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/074",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/075",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/076",
+      "triggered": true,
+      "addresses": 102,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/077",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/078",
+      "triggered": true,
+      "addresses": 42,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/079",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/080",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/081",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/082",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/083",
+      "triggered": true,
+      "addresses": 10,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/084",
+      "triggered": true,
+      "addresses": 62,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/085",
+      "triggered": true,
+      "addresses": 74,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/086",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/087",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/088",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/089",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/090",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/091",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/092",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/093",
+      "triggered": true,
+      "addresses": 50,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/094",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/095",
+      "triggered": true,
+      "addresses": 66,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/096",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/097",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/098",
+      "triggered": true,
+      "addresses": 90,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/099",
+      "triggered": true,
+      "addresses": 46,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "incompatible_second_tail_or_length"
+    },
+    {
+      "case": "tune/100",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/101",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/102",
+      "triggered": true,
+      "addresses": 14,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/103",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/104",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/105",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/106",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/107",
+      "triggered": true,
+      "addresses": 46,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/108",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/109",
+      "triggered": true,
+      "addresses": 58,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/110",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/111",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/112",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/113",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/114",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/115",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/116",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/117",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/118",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/119",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/120",
+      "triggered": true,
+      "addresses": 62,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 1,
+      "category": "span_exact"
+    },
+    {
+      "case": "tune/121",
+      "triggered": true,
+      "addresses": 98,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/122",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/123",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/124",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/125",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/126",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/127",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/128",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/129",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/130",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/131",
+      "triggered": true,
+      "addresses": 114,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/132",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/133",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/134",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/135",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/136",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/137",
+      "triggered": true,
+      "addresses": 30,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "incompatible_second_tail_or_length"
+    },
+    {
+      "case": "tune/138",
+      "triggered": true,
+      "addresses": 38,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "unavailable_opening"
+    },
+    {
+      "case": "tune/139",
+      "triggered": true,
+      "addresses": 38,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/140",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/141",
+      "triggered": true,
+      "addresses": 10,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/142",
+      "triggered": true,
+      "addresses": 46,
+      "exact": {
+        "literal": true,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/143",
+      "triggered": true,
+      "addresses": 42,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/144",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/145",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/146",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/147",
+      "triggered": true,
+      "addresses": 50,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/148",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/149",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/150",
+      "triggered": true,
+      "addresses": 50,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/151",
+      "triggered": true,
+      "addresses": 110,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "unavailable_opening"
+    },
+    {
+      "case": "tune/152",
+      "triggered": true,
+      "addresses": 22,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "incompatible_second_tail_or_length"
+    },
+    {
+      "case": "tune/153",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/154",
+      "triggered": true,
+      "addresses": 18,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/155",
+      "triggered": true,
+      "addresses": 26,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/156",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/157",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/158",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/159",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/160",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/161",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/162",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/163",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/164",
+      "triggered": true,
+      "addresses": 30,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/165",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/166",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/167",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/168",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/169",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/170",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/171",
+      "triggered": true,
+      "addresses": 10,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/172",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/173",
+      "triggered": true,
+      "addresses": 86,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/174",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/175",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/176",
+      "triggered": true,
+      "addresses": 38,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/177",
+      "triggered": true,
+      "addresses": 38,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "unavailable_opening"
+    },
+    {
+      "case": "tune/178",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/179",
+      "triggered": true,
+      "addresses": 14,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/180",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/181",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/182",
+      "triggered": true,
+      "addresses": 86,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/183",
+      "triggered": true,
+      "addresses": 14,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/184",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/185",
+      "triggered": true,
+      "addresses": 54,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/186",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/187",
+      "triggered": true,
+      "addresses": 118,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/188",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/189",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/190",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/191",
+      "triggered": true,
+      "addresses": 46,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/192",
+      "triggered": true,
+      "addresses": 114,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/193",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/194",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/195",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/196",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/197",
+      "triggered": true,
+      "addresses": 90,
+      "exact": {
+        "literal": true,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/198",
+      "triggered": true,
+      "addresses": 34,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/199",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/200",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/201",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/202",
+      "triggered": true,
+      "addresses": 54,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/203",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/204",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/205",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/206",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/207",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/208",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/209",
+      "triggered": true,
+      "addresses": 14,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/210",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/211",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/212",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/213",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/214",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/215",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/216",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/217",
+      "triggered": true,
+      "addresses": 26,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/218",
+      "triggered": true,
+      "addresses": 38,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/219",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/220",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/221",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/222",
+      "triggered": true,
+      "addresses": 14,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/223",
+      "triggered": true,
+      "addresses": 86,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/224",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/225",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/226",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/227",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/228",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/229",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/230",
+      "triggered": true,
+      "addresses": 86,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/231",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/232",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/233",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/234",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/235",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/236",
+      "triggered": true,
+      "addresses": 62,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/237",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/238",
+      "triggered": true,
+      "addresses": 38,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "unavailable_opening"
+    },
+    {
+      "case": "tune/239",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/240",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/241",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/242",
+      "triggered": true,
+      "addresses": 26,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/243",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/244",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/245",
+      "triggered": true,
+      "addresses": 22,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "incompatible_second_tail_or_length"
+    },
+    {
+      "case": "tune/246",
+      "triggered": true,
+      "addresses": 66,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/247",
+      "triggered": true,
+      "addresses": 58,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/248",
+      "triggered": true,
+      "addresses": 70,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/249",
+      "triggered": true,
+      "addresses": 66,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/250",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/251",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/252",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/253",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/254",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/255",
+      "triggered": true,
+      "addresses": 66,
+      "exact": {
+        "literal": true,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/256",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/257",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/258",
+      "triggered": true,
+      "addresses": 26,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/259",
+      "triggered": true,
+      "addresses": 54,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/260",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/261",
+      "triggered": true,
+      "addresses": 18,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/262",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/263",
+      "triggered": true,
+      "addresses": 66,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "incompatible_second_tail_or_length"
+    },
+    {
+      "case": "tune/264",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/265",
+      "triggered": true,
+      "addresses": 22,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/266",
+      "triggered": true,
+      "addresses": 18,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/267",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/268",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/269",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/270",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/271",
+      "triggered": true,
+      "addresses": 118,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/272",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/273",
+      "triggered": true,
+      "addresses": 70,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/274",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/275",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/276",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/277",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/278",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/279",
+      "triggered": true,
+      "addresses": 66,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "unavailable_opening"
+    },
+    {
+      "case": "tune/280",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/281",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/282",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/283",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/284",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/285",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/286",
+      "triggered": true,
+      "addresses": 98,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/287",
+      "triggered": true,
+      "addresses": 58,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/288",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/289",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/290",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/291",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/292",
+      "triggered": true,
+      "addresses": 46,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "incompatible_second_tail_or_length"
+    },
+    {
+      "case": "tune/293",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/294",
+      "triggered": true,
+      "addresses": 42,
+      "exact": {
+        "literal": true,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/295",
+      "triggered": true,
+      "addresses": 18,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/296",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/297",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/298",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/299",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/300",
+      "triggered": true,
+      "addresses": 26,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/301",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/302",
+      "triggered": true,
+      "addresses": 70,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/303",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/304",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/305",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/306",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/307",
+      "triggered": true,
+      "addresses": 30,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/308",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/309",
+      "triggered": true,
+      "addresses": 18,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/310",
+      "triggered": true,
+      "addresses": 74,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/311",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/312",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/313",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/314",
+      "triggered": true,
+      "addresses": 10,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/315",
+      "triggered": true,
+      "addresses": 74,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/316",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/317",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/318",
+      "triggered": true,
+      "addresses": 90,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/319",
+      "triggered": true,
+      "addresses": 62,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/320",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/321",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/322",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/323",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/324",
+      "triggered": true,
+      "addresses": 30,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/325",
+      "triggered": true,
+      "addresses": 78,
+      "exact": {
+        "literal": true,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/326",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/327",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/328",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/329",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/330",
+      "triggered": true,
+      "addresses": 22,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/331",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/332",
+      "triggered": true,
+      "addresses": 38,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/333",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/334",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/335",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/336",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/337",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/338",
+      "triggered": true,
+      "addresses": 10,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/339",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/340",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/341",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/342",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/343",
+      "triggered": true,
+      "addresses": 22,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 1,
+      "category": "span_exact"
+    },
+    {
+      "case": "tune/344",
+      "triggered": true,
+      "addresses": 74,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/345",
+      "triggered": true,
+      "addresses": 98,
+      "exact": {
+        "literal": true,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/346",
+      "triggered": true,
+      "addresses": 90,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/347",
+      "triggered": true,
+      "addresses": 54,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/348",
+      "triggered": true,
+      "addresses": 22,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/349",
+      "triggered": true,
+      "addresses": 50,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "unavailable_opening"
+    },
+    {
+      "case": "tune/350",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/351",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/352",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/353",
+      "triggered": true,
+      "addresses": 34,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "incompatible_second_tail_or_length"
+    },
+    {
+      "case": "tune/354",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/355",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/356",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/357",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/358",
+      "triggered": true,
+      "addresses": 78,
+      "exact": {
+        "literal": true,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/359",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/360",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/361",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/362",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/363",
+      "triggered": true,
+      "addresses": 6,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/364",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": true,
+        "first": true,
+        "pointer": true
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/365",
+      "triggered": true,
+      "addresses": 22,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "incompatible_second_tail_or_length"
+    },
+    {
+      "case": "tune/366",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/367",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/368",
+      "triggered": true,
+      "addresses": 122,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/369",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/370",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/371",
+      "triggered": true,
+      "addresses": 42,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "unavailable_opening"
+    },
+    {
+      "case": "tune/372",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/373",
+      "triggered": true,
+      "addresses": 46,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    },
+    {
+      "case": "tune/374",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/375",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/376",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/377",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/378",
+      "triggered": true,
+      "addresses": 34,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "incompatible_second_tail_or_length"
+    },
+    {
+      "case": "tune/379",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/380",
+      "triggered": true,
+      "addresses": 34,
+      "exact": {
+        "literal": true,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": true,
+      "matching_span_addresses": 0,
+      "category": "literal_exact"
+    },
+    {
+      "case": "tune/381",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/382",
+      "triggered": false,
+      "addresses": 0,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "off_trigger_fixed"
+    },
+    {
+      "case": "tune/383",
+      "triggered": true,
+      "addresses": 46,
+      "exact": {
+        "literal": false,
+        "first": false,
+        "pointer": false
+      },
+      "reachable": false,
+      "matching_span_addresses": 0,
+      "category": "different_first_sentence"
+    }
+  ]
+}
