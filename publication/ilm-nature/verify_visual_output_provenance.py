@@ -272,6 +272,38 @@ def main():
                 assert np.array_equal(np.asarray(full.crop((32*j,0,32*(j+1),32)).convert('L')), np.asarray(excerpt.convert('L')))
     plates.insert(2,(inclusive['file'],inclusive['items'],inclusive['file']+'.pptx'))
     editable_comparisons[inclusive['file']]=(inclusive_counts,40)
+    natural=read(EVIDENCE/'visual_reason_passage_v1/figure.json')
+    natural_stats=read(EVIDENCE/'visual_reason_passage_v1/result.json')
+    assert natural['result']==hash_file(EVIDENCE/'visual_reason_passage_v1/result.json')
+    assert natural['packed']==hash_file(ARCHIVES/'natural_reason_display_crops.zip')
+    for study in ('natural_reason_writer_v1','visual_reason_passage_v1'):
+        assert hash_file(ARCHIVES/(study+'_outputs.zip'))==read(EVIDENCE/study/'result.json')['archive']
+    with ZipFile(ARCHIVES/'natural_reason_display_crops.zip') as display:
+        for transform in natural['transforms']:
+            with ZipFile(ARCHIVES/transform['archive']) as original:
+                raw=original.read(transform['member'])
+            assert sha256(raw).hexdigest()==transform['raw_sha']
+            with Image.open(BytesIO(raw)) as im:
+                pix=np.array(im.convert('L'))
+            cells=[]
+            for top in range(0,pix.shape[0],32):
+                gap=7
+                for x in range(0,pix.shape[1],32):
+                    block=pix[top:top+32,x:x+32]
+                    idx=np.flatnonzero(block.min(axis=0)<255)
+                    if not len(idx):
+                        gap=7
+                        continue
+                    if cells: cells.append(np.full((32,gap),255,dtype=np.uint8))
+                    cells.append(block[:,idx[0]:idx[-1]+1])
+                    gap=2
+            with Image.open(BytesIO(display.read(transform['compact']))) as im:
+                assert np.array_equal(np.array(im.convert('L')),np.concatenate(cells,axis=1))
+    readings=[[natural_stats['arms'][a][k] for a in natural['arms']] for k in ('full','partial')]
+    assert readings==list(natural['series'].values())
+    assert plates[6][0]==prose['file']
+    plates[6]=(natural['file'],natural['items'],natural['file']+'.pptx')
+    editable_comparisons[natural['file']]=(readings,10.5)
     pdf=PAPER/'manuscript.pdf'
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
     index=[]
@@ -344,7 +376,7 @@ def main():
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
         assert '66,987' in paper[16].get_text() and '256 pairs' in ' '.join(paper[16].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=18,inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+    result=dict(paper=hash_file(pdf),pages=18,natural_reasons=natural['result'],inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
     print(f'Verified {len(index)} figure panels against original output archives and checked the editable score charts.')

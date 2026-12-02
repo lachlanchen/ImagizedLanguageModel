@@ -2,6 +2,8 @@
 
 This file records what the owner of this project has asked for, in the order the thoughts were given, and where the work stands against each. It is kept so that the direction is not lost between sessions. The owner speaks by voice; where the transcription misheard a word, the word meant is given (the owner corrected these in the same messages).
 
+On natural English dictionary pages the passage reader now produces a usable answer by selecting original ink. It gave 24 complete quotations on 24 new development families, tied with returning the whole source. The writer composing word images freely gave zero complete replies on both sets of 24. Exact support for emitting partial words and factual composition from natural pages are current bottlenecks. [Measurements and actual outputs](natural_reason_writing_result.md)
+
 Last updated 3 December 2026.
 
 Filling the missing combination in the question bank helped some constructions and did not establish general understanding. The named and unnamed fits tied at four of six whole contexts in both languages. On the owner’s question about 言 the deployed reader returned all three real specimens; the newly fitted reader returned only the first. The current paper presents both original outputs together. [Image pairs and controls](named_example_history_result.md)

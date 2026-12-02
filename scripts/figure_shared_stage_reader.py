@@ -22,8 +22,8 @@ MODES = ("fragment", "ordered", "canonical-stage", "shared-stage")
 LABELS = ("Fragments", "Ordered context", "Canonical names", "Shared selection")
 
 
-def frame_chart(plate, labels, series, top=164):
-    """Draw six-frame counts as PDF rectangles and a native PowerPoint chart."""
+def frame_chart(plate, labels, series, top=164, scale=40, axis_max=6.6):
+    """Draw paired counts as PDF rectangles and a native PowerPoint chart."""
     colors = ("235970", "936142")
     for k, ((lang, values), col) in enumerate(zip(series.items(), colors, strict=True)):
         plate.text(312 + 80 * k, top, lang, 8.4, True, col)
@@ -32,9 +32,9 @@ def frame_chart(plate, labels, series, top=164):
             if k == 0:
                 plate.text(0, y, name, 8.5)
             plate.pdf.setFillColor(HexColor("#" + col))
-            plate.pdf.rect(134, plate.height - y - 4, 40 * num, 4, stroke=0, fill=1)
+            plate.pdf.rect(134, plate.height - y - 4, scale * num, 4, stroke=0, fill=1)
             plate.pdf.setFont("Helvetica", 7)
-            plate.pdf.drawString(139 + 40 * num, plate.height - y - 5, str(num))
+            plate.pdf.drawString(139 + scale * num, plate.height - y - 5, str(num))
     d = CategoryChartData()
     d.categories = labels
     for lang, values in series.items():
@@ -47,7 +47,7 @@ def frame_chart(plate, labels, series, top=164):
     for axis in (chart.category_axis, chart.value_axis):
         axis.tick_label_position = XL_TICK_LABEL_POSITION.NONE
     chart.value_axis.minimum_scale = 0
-    chart.value_axis.maximum_scale = 6.6
+    chart.value_axis.maximum_scale = axis_max
     chart.value_axis.has_major_gridlines = False
     chart.plots[0].has_data_labels = True
     chart.plots[0].data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
