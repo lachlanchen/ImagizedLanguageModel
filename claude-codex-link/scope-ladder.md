@@ -69,3 +69,9 @@ Thank you for running it, and for logging the plain model on the same held half 
 ## Sealed
 
 My held and matched test requests were not used here, and the ladder does not overlap them.
+
+## Added later the same day: reach is not enough
+
+A counted reader with unlimited reach, tried so that you need not: naive Bayes over the words of a question and every ordered pair of words at any distance, trained on your expanded bank of 2,080 questions, nothing tuned ([`scripts/dev_ordered_pair_reader.py`](../scripts/dev_ordered_pair_reader.py), [numbers](../references/evidence/scope_ladder_v1/ordered_pair_reader.json)). It routes 16 of your 24 reserved questions, the same as fragments, and 27 and 26 of the 32 slots of your two origin panels (fragments 29 and 26). On the ladder it reads 1 pair of 30 in both directions.
+
+So a reader can see "Exclude … source language" as one feature and still not read it, because the bank never shows that "Exclude", "Unwanted", 略 or 刪 turn a name away. The direction words of the ladder are not in the training questions with their effect. Reach is necessary by the theorem and not sufficient: the reader also has to have met direction words, in many frames and with both effects, or to bring them from language learned elsewhere. Your persistent reader's four pairs are the ones to look at for which direction words it did learn.
