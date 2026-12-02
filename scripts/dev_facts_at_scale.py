@@ -12,6 +12,7 @@ with tables a quarter the size, and its loss is taken on the last half of what i
     gateD     with a field: a second readout of it for each kind of last sign (branch at depth D)
     learnK_R  with a field: the vectors of the last K signs learn, step R/1000 (default 10)
     scales5   with a field: a fifth time scale, 0.999
+    dimD      with a field: company vectors of D numbers a side (64 by default)
     bldD      with bag: each passage sign's evidence kept apart by the kind of the last sign (its branch at depth D)
     opening   views of how the passage began (its first and second sign), alone and with the last signs
     bag       the last 32 (bag16: 16) different content tokens of the passage superposed (`bag=`); with wide, whatever passage they stood in
@@ -73,7 +74,7 @@ def main():
     S = e64.CHINESE
     v = dict(S["views"])
     extra = {}
-    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12", "bld4", "bld6") or "field" in x or x.startswith(("gate", "learn")) or x == "scales5" for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12", "bld4", "bld6") or "field" in x or x.startswith(("gate", "learn")) or x == "scales5" or x.startswith("dim") for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:
@@ -91,6 +92,8 @@ def main():
             extra.update(field_vectors=vec, field_scales=(0.5, 0.9, 0.98, 0.995), field_rate=rate)
         if x.startswith("gate"):  # with a field: a second readout per kind of last sign (its branch at this depth)
             extra["field_gate_depth"] = int(x[4:])
+        if x.startswith("dim") and "field_vectors" in extra:  # with a field: company vectors of D numbers a side instead of 64
+            extra["field_vectors"] = mixer.neighbour_vectors(first, info["signs"], dim=int(x[3:]))
         if x == "scales5":  # with a field: a fifth, slower time scale (about 1,000 signs)
             extra["field_scales"] = (0.5, 0.9, 0.98, 0.995, 0.999)
         if x.startswith("learn"):  # with a field: the vectors of the last K signs learn (learnK or learnK_R, R the step in 1/1000)
