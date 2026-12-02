@@ -320,10 +320,48 @@ def main():
     editable_comparisons[paired['file']]=(list(paired['series'].values()),29)
     pdf=PAPER/'manuscript.pdf'
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
+    ctx_folder=EVIDENCE/'contextual_optical_edit'
+    ctx=read(ctx_folder/'figure.json')
+    ctx_score=read(ctx_folder/'assessment.json')
+    assert ctx['study']==hash_file(ctx_folder/'assessment.json')
+    assert ctx['archive']==hash_file(ARCHIVES/'contextual_edit_reviewed_outputs.zip')
+    assert ctx['strips']==hash_file(ARCHIVES/'contextual_edit_figure_strips.zip')
+    with ZipFile(ARCHIVES/'contextual_edit_reviewed_outputs.zip') as full, ZipFile(ARCHIVES/'contextual_edit_figure_strips.zip') as crops:
+        for item in ctx['transforms']:
+            raw=full.read(item['full'])
+            assert sha256(raw).hexdigest()==item['raw']
+            with Image.open(BytesIO(raw)) as im:
+                pix=np.asarray(im.convert('L'))
+            runs=[]
+            for y in range(0,pix.shape[0],32):
+                run=[]
+                for x in range(0,pix.shape[1],32):
+                    block=pix[y:y+32,x:x+32]
+                    active=np.flatnonzero((block<255).any(axis=0))
+                    if len(active):
+                        run.append(block[:,active[0]:active[-1]+1])
+                    elif run:
+                        runs.append(run)
+                        run=[]
+                if run: runs.append(run)
+            a,b=item['range']
+            assert 0<=a<b<=len(runs)
+            excerpt=[]
+            for run in runs[a:b]:
+                if excerpt: excerpt.append(np.full((32,7),255,np.uint8))
+                for i,cell in enumerate(run):
+                    if i: excerpt.append(np.full((32,2),255,np.uint8))
+                    excerpt.append(cell)
+            with Image.open(BytesIO(crops.read(item['compact']))) as im:
+                assert np.array_equal(np.asarray(im.convert('L')),np.concatenate(excerpt,axis=1))
+    ctx_counts=[[ctx_score['arms'][arm][field] for arm in ctx['order']] for field in ('useful','damaging')]
+    assert list(ctx['series'].values())==ctx_counts
+    plates.insert(7,(ctx['file'],ctx['items'],ctx['file']+'.pptx'))
+    editable_comparisons[ctx['file']]=(ctx_counts,5.0)
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==18, len(paper)
-        for page,(filename,items,deck) in zip((0,1,2,3,4,5,6,7,8,9,10,12,13,14,15,17),plates,strict=True):
+        assert len(paper)==19, len(paper)
+        for page,(filename,items,deck) in zip((0,1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,18),plates,strict=True):
             expected=Counter()
             for row in items:
                 with ZipFile(ARCHIVES/row['archive']) as original:
@@ -389,8 +427,8 @@ def main():
                     assert all(abs(r[k+1]-series[k][j])<1e-12 for j,r in enumerate(data) for k in range(3))
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
-        assert '66,987' in paper[16].get_text() and '256 pairs' in ' '.join(paper[16].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=18,paired_reasons=paired['result'],natural_reasons=natural['result'],inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+        assert '66,987' in paper[-2].get_text() and '256 pairs' in ' '.join(paper[-2].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=19,contextual_edits=ctx['study'],paired_reasons=paired['result'],natural_reasons=natural['result'],inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
     print(f'Verified {len(index)} figure panels against original output archives and checked the editable score charts.')

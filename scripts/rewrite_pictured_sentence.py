@@ -33,8 +33,21 @@ def main():
         type=Path,
         help="Select the explanation on a dictionary page using the pictured training question",
     )
+    parser.add_argument(
+        "--gate",
+        choices=["always", "rule", "context"],
+        default="always",
+        help="Choose the learned apply-or-keep decision, or always apply matching substitutions",
+    )
     args = parser.parse_args()
-    editor = OpticalRewrite(args.rules)
+    if args.gate == "always":
+        editor = OpticalRewrite(args.rules)
+    else:
+        from ilm.visual_lm.contextual_rewrite import ContextualRewrite
+
+        editor = ContextualRewrite(
+            args.rules, MODELS / "contextual_optical_edit", args.gate
+        )
     with Image.open(args.input) as src:
         given = src.convert("L")
     if args.question:

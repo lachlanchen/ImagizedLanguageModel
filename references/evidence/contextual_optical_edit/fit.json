@@ -1,0 +1,87 @@
+{
+  "training_groups": 1600,
+  "training_pages": 1600,
+  "reference_alignments": 16000,
+  "verified_pngs": 17600,
+  "rules": 45,
+  "groups_with_opportunities": 368,
+  "occurrences": 442,
+  "scannable_opportunities": 442,
+  "class_counts": {
+    "censored": 1759,
+    "selected": 396,
+    "kept": 2265
+  },
+  "fitted_labels": 2661,
+  "completely_censored_occurrences": 8,
+  "scannable_class_counts": {
+    "censored": 1759,
+    "selected": 396,
+    "kept": 2265
+  },
+  "fit": "Binary sparse indicators, unscaled. Unpenalized intercept; L2 logistic regression, C=1, lbfgs. Each selected/kept reference has unit weight.",
+  "calibration": "Median apply logit across all scannable training occurrences, once per occurrence. Apply at or above threshold, including ties.",
+  "arms": {
+    "rule": {
+      "features": 45,
+      "nonzero_indicators": 442,
+      "threshold": -2.0647616950772454,
+      "below": 200,
+      "tied": 24,
+      "above": 218,
+      "edits_retained": 242,
+      "retained_fraction": 0.5475113122171946,
+      "rules_with_both_decisions": 0,
+      "iterations": 43,
+      "seconds": 0.021485458128154278,
+      "weights": "fdf7f645180cd4430396a930a888fcfca34d36bd8f42852f17e2f54aaa8ecad6"
+    },
+    "context": {
+      "features": 4558,
+      "nonzero_indicators": 10498,
+      "threshold": -2.1919081550985817,
+      "below": 221,
+      "tied": 0,
+      "above": 221,
+      "edits_retained": 221,
+      "retained_fraction": 0.5,
+      "rules_with_both_decisions": 33,
+      "iterations": 112,
+      "seconds": 0.10886082239449024,
+      "weights": "f454eb1e5e40d03a6a5066e3ec4b6b1737f0f5aa8f9139cd9e86a6e527ae9674"
+    }
+  },
+  "restore_checks": {
+    "png_arm_decisions": 3200,
+    "batch_logits_exact": true,
+    "rule_only_context_invariance": true,
+    "four_optical_neighbors": true,
+    "boundary_glyphs": true,
+    "source_edges": true,
+    "rule_interactions": true,
+    "nested_scan": true,
+    "forty_five_rule_recounts": true,
+    "supporting_group_sets_match": true
+  },
+  "private_training": {
+    "artifacts/contextual_optical_edit/training/opportunities.jsonl": "e16439247af61925f8298786ebc61549e6eb61ebe3b4ea31e92be210597a187a",
+    "artifacts/contextual_optical_edit/training/rule_matrix.npz": "62be1cf4a270ef3a88d950bbb03d1ae37626d36d2bfab3f67dd59a65dbdf90c1",
+    "artifacts/contextual_optical_edit/training/context_matrix.npz": "fe92101db47b83c615c8eea92760ad6746adfd06842d3f5a0f76ed5e4b6a796e"
+  },
+  "bindings": {
+    "models/grounded_optical_rewrite/rules.zip": "e50ee22f20a513423b67c2844bf890ed85d111c3c8565328d431468d78ff26b4",
+    "artifacts/grounded_optical_rewrite/split.json": "d0bd71e5905a3e26784f88f445780411aa1f5efb9ce4915ebd3e05e327dd7bd6",
+    "artifacts/grounded_optical_rewrite/training.zip": "a39406a1738cecef145db0f462d14de3d4f43df8ef26ac25b33c546a5a72a4cd",
+    "artifacts/grounded_optical_rewrite/training_pixels.json": "f6ab84c8cee3cf3f648bfcd34cc1fcda5b7def00bfdd0b2ec4ab11f1c109cb3e",
+    "references/contextual_optical_edit_protocol.md": "4c223572853aa63d35337a94fe00986fa50ede53088731dc4304b7cae83c0fb8",
+    "scripts/fit_contextual_optical_edit.py": "82e6037ba18dfcbb596051bb53e9ef674357e22626d398fde8779556adb94b71",
+    "references/evidence/grounded_optical_rewrite/fit.json": "4136412d76e2e8ec572d66c8547b59450de243323bbfc019a76b033b051d1505",
+    "references/evidence/grounded_optical_rewrite/vote_denominators.json": "1bf7f8342b386c86b1937fcd37216d9201f122f4b7691a08f9226a116e0cb1eb",
+    "ilm/visual_lm/contextual_rewrite.py": "c16f8ef3c3d0295873ea3191508465c5cf3a943554f45827fb0f1aa832872e76",
+    "ilm/visual_lm/optical_rewrite.py": "837f60441e82dee9b15341506c962c9e56746e776fdea11de171f3f0c7cb1d02",
+    "ilm/visual_lm/natural_reason.py": "7c945a582aa0316b746b50faf27a37cbc1849d17c962cf8b98676972b137849a"
+  },
+  "sklearn": "1.7.2",
+  "max_cpu_threads": 2,
+  "elapsed_seconds": 17.559338596649468
+}
