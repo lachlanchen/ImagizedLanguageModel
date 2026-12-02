@@ -1,0 +1,1177 @@
+{
+ "note": "nearest training string by cosine of idf-weighted runs of 1 to 4 glyphs, the four orders mixed equally; a prediction from the wordings alone",
+ "panels": {
+  "earlier_reserved/idf": {
+   "relations_identified": 12,
+   "of": 18,
+   "relation_pairs_recovered": 69,
+   "of_pairs": 88,
+   "pairs_lost": [
+    "root+root_gloss",
+    "root+ancestor",
+    "root+language",
+    "prefix+ancestor",
+    "suffix+ancestor",
+    "base+ancestor",
+    "free+ancestor",
+    "sense+ancestor",
+    "sense+zh",
+    "sense+fr",
+    "sense+ja",
+    "root_gloss+ancestor",
+    "ancestor+language",
+    "ancestor+next",
+    "sound+oracle",
+    "sound+bronze",
+    "oracle+seal",
+    "oracle+liushutong",
+    "bronze+liushutong"
+   ],
+   "rows": {
+    "root": {
+     "wording": "Name the underlying root.",
+     "picked": "language",
+     "right": false,
+     "own": 0.355,
+     "best_other": "language",
+     "other": 0.413,
+     "margin": -0.058
+    },
+    "prefix": {
+     "wording": "What prefix is attached?",
+     "picked": "prefix",
+     "right": true,
+     "own": 0.699,
+     "best_other": "suffix",
+     "other": 0.28,
+     "margin": 0.419
+    },
+    "suffix": {
+     "wording": "What suffix was added?",
+     "picked": "suffix",
+     "right": true,
+     "own": 0.635,
+     "best_other": "ancestor",
+     "other": 0.343,
+     "margin": 0.292
+    },
+    "base": {
+     "wording": "Which base carries this ending?",
+     "picked": "base",
+     "right": true,
+     "own": 0.501,
+     "best_other": "suffix",
+     "other": 0.312,
+     "margin": 0.188
+    },
+    "free": {
+     "wording": "Find the independent morpheme.",
+     "picked": "free",
+     "right": true,
+     "own": 0.544,
+     "best_other": "base",
+     "other": 0.425,
+     "margin": 0.118
+    },
+    "sense": {
+     "wording": "How is it defined?",
+     "picked": "zh",
+     "right": false,
+     "own": 0.224,
+     "best_other": "zh",
+     "other": 0.432,
+     "margin": -0.208
+    },
+    "root_gloss": {
+     "wording": "Explain the sense of its root.",
+     "picked": "root",
+     "right": false,
+     "own": 0.335,
+     "best_other": "root",
+     "other": 0.392,
+     "margin": -0.058
+    },
+    "ancestor": {
+     "wording": "Which earlier word did it come from?",
+     "picked": "language",
+     "right": false,
+     "own": 0.188,
+     "best_other": "language",
+     "other": 0.656,
+     "margin": -0.468
+    },
+    "language": {
+     "wording": "What language supplied the word?",
+     "picked": "language",
+     "right": true,
+     "own": 0.574,
+     "best_other": "base",
+     "other": 0.326,
+     "margin": 0.248
+    },
+    "next": {
+     "wording": "Which spelling came later?",
+     "picked": "next",
+     "right": true,
+     "own": 0.38,
+     "best_other": "language",
+     "other": 0.316,
+     "margin": 0.065
+    },
+    "zh": {
+     "wording": "What is its Chinese equivalent?",
+     "picked": "zh",
+     "right": true,
+     "own": 0.579,
+     "best_other": "base",
+     "other": 0.26,
+     "margin": 0.318
+    },
+    "fr": {
+     "wording": "What is its French equivalent?",
+     "picked": "fr",
+     "right": true,
+     "own": 0.544,
+     "best_other": "base",
+     "other": 0.241,
+     "margin": 0.303
+    },
+    "ja": {
+     "wording": "What is its Japanese equivalent?",
+     "picked": "ja",
+     "right": true,
+     "own": 0.632,
+     "best_other": "base",
+     "other": 0.253,
+     "margin": 0.379
+    },
+    "sound": {
+     "wording": "它的發音是什麼？",
+     "picked": "sound",
+     "right": true,
+     "own": 0.121,
+     "best_other": "liushutong",
+     "other": 0.036,
+     "margin": 0.084
+    },
+    "oracle": {
+     "wording": "卜辭裡的字形是哪一個？",
+     "picked": "liushutong",
+     "right": false,
+     "own": 0.08,
+     "best_other": "liushutong",
+     "other": 0.292,
+     "margin": -0.212
+    },
+    "bronze": {
+     "wording": "鐘鼎上的字怎麼寫？",
+     "picked": "sound",
+     "right": false,
+     "own": 0.058,
+     "best_other": "sound",
+     "other": 0.441,
+     "margin": -0.383
+    },
+    "seal": {
+     "wording": "小篆的樣子如何？",
+     "picked": "seal",
+     "right": true,
+     "own": 0.118,
+     "best_other": "liushutong",
+     "other": 0.099,
+     "margin": 0.018
+    },
+    "liushutong": {
+     "wording": "取出六書通所收的寫法。",
+     "picked": "liushutong",
+     "right": true,
+     "own": 0.642,
+     "best_other": "seal",
+     "other": 0.095,
+     "margin": 0.547
+    }
+   }
+  },
+  "fresh_1/idf": {
+   "relations_identified": 17,
+   "of": 18,
+   "relation_pairs_recovered": 87,
+   "of_pairs": 88,
+   "pairs_lost": [
+    "root+root_gloss"
+   ],
+   "rows": {
+    "root": {
+     "wording": "Show the root of this word.",
+     "picked": "root_gloss",
+     "right": false,
+     "own": 0.415,
+     "best_other": "root_gloss",
+     "other": 0.442,
+     "margin": -0.027
+    },
+    "prefix": {
+     "wording": "What is the prefix of the word?",
+     "picked": "prefix",
+     "right": true,
+     "own": 0.588,
+     "best_other": "base",
+     "other": 0.513,
+     "margin": 0.075
+    },
+    "suffix": {
+     "wording": "What is the suffix of the word?",
+     "picked": "suffix",
+     "right": true,
+     "own": 0.664,
+     "best_other": "base",
+     "other": 0.489,
+     "margin": 0.175
+    },
+    "base": {
+     "wording": "What was its base?",
+     "picked": "base",
+     "right": true,
+     "own": 0.586,
+     "best_other": "ancestor",
+     "other": 0.404,
+     "margin": 0.182
+    },
+    "free": {
+     "wording": "Show its free morpheme.",
+     "picked": "free",
+     "right": true,
+     "own": 0.896,
+     "best_other": "next",
+     "other": 0.214,
+     "margin": 0.681
+    },
+    "sense": {
+     "wording": "What is the meaning of this term?",
+     "picked": "sense",
+     "right": true,
+     "own": 0.576,
+     "best_other": "root_gloss",
+     "other": 0.508,
+     "margin": 0.068
+    },
+    "root_gloss": {
+     "wording": "What is the meaning of its root?",
+     "picked": "root_gloss",
+     "right": true,
+     "own": 0.647,
+     "best_other": "sense",
+     "other": 0.578,
+     "margin": 0.069
+    },
+    "ancestor": {
+     "wording": "Give the ancestral form of this word.",
+     "picked": "ancestor",
+     "right": true,
+     "own": 0.728,
+     "best_other": "next",
+     "other": 0.331,
+     "margin": 0.397
+    },
+    "language": {
+     "wording": "Name its source language.",
+     "picked": "language",
+     "right": true,
+     "own": 0.929,
+     "best_other": "suffix",
+     "other": 0.203,
+     "margin": 0.726
+    },
+    "next": {
+     "wording": "Show the later form of this word.",
+     "picked": "next",
+     "right": true,
+     "own": 0.677,
+     "best_other": "suffix",
+     "other": 0.347,
+     "margin": 0.33
+    },
+    "zh": {
+     "wording": "Give the Chinese translation.",
+     "picked": "zh",
+     "right": true,
+     "own": 0.88,
+     "best_other": "ja",
+     "other": 0.512,
+     "margin": 0.368
+    },
+    "fr": {
+     "wording": "Give the French translation.",
+     "picked": "fr",
+     "right": true,
+     "own": 0.875,
+     "best_other": "zh",
+     "other": 0.412,
+     "margin": 0.463
+    },
+    "ja": {
+     "wording": "Give the Japanese translation.",
+     "picked": "ja",
+     "right": true,
+     "own": 0.9,
+     "best_other": "zh",
+     "other": 0.53,
+     "margin": 0.37
+    },
+    "sound": {
+     "wording": "你能寫出它的讀音嗎？",
+     "picked": "sound",
+     "right": true,
+     "own": 0.373,
+     "best_other": "liushutong",
+     "other": 0.046,
+     "margin": 0.327
+    },
+    "oracle": {
+     "wording": "這個字的甲骨文字形是什麼？",
+     "picked": "oracle",
+     "right": true,
+     "own": 0.723,
+     "best_other": "bronze",
+     "other": 0.188,
+     "margin": 0.536
+    },
+    "bronze": {
+     "wording": "這個字的金文字形是什麼？",
+     "picked": "bronze",
+     "right": true,
+     "own": 0.729,
+     "best_other": "oracle",
+     "other": 0.196,
+     "margin": 0.533
+    },
+    "seal": {
+     "wording": "這個字的篆書字形是什麼？",
+     "picked": "seal",
+     "right": true,
+     "own": 0.748,
+     "best_other": "bronze",
+     "other": 0.201,
+     "margin": 0.547
+    },
+    "liushutong": {
+     "wording": "六書通收錄了什麼字形？",
+     "picked": "liushutong",
+     "right": true,
+     "own": 0.671,
+     "best_other": "sound",
+     "other": 0.107,
+     "margin": 0.565
+    }
+   }
+  },
+  "fresh_2/idf": {
+   "relations_identified": 7,
+   "of": 18,
+   "relation_pairs_recovered": 57,
+   "of_pairs": 88,
+   "pairs_lost": [
+    "root+sense",
+    "prefix+base",
+    "prefix+free",
+    "prefix+sense",
+    "prefix+root_gloss",
+    "prefix+ancestor",
+    "prefix+next",
+    "suffix+base",
+    "suffix+free",
+    "suffix+sense",
+    "suffix+root_gloss",
+    "suffix+ancestor",
+    "base+ancestor",
+    "base+language",
+    "base+next",
+    "sense+root_gloss",
+    "sense+ancestor",
+    "sense+language",
+    "sense+next",
+    "sense+zh",
+    "sense+fr",
+    "sense+ja",
+    "root_gloss+language",
+    "ancestor+language",
+    "ancestor+next",
+    "language+next",
+    "zh+fr",
+    "fr+ja",
+    "sound+seal",
+    "bronze+liushutong",
+    "seal+liushutong"
+   ],
+   "rows": {
+    "root": {
+     "wording": "Which stem is historically fundamental?",
+     "picked": "root",
+     "right": true,
+     "own": 0.311,
+     "best_other": "suffix",
+     "other": 0.264,
+     "margin": 0.047
+    },
+    "prefix": {
+     "wording": "Give the part placed before the stem.",
+     "picked": "ancestor",
+     "right": false,
+     "own": 0.219,
+     "best_other": "ancestor",
+     "other": 0.337,
+     "margin": -0.118
+    },
+    "suffix": {
+     "wording": "Give the ending attached to the stem.",
+     "picked": "sense",
+     "right": false,
+     "own": 0.243,
+     "best_other": "sense",
+     "other": 0.403,
+     "margin": -0.16
+    },
+    "base": {
+     "wording": "Which unmodified word takes the ending?",
+     "picked": "suffix",
+     "right": false,
+     "own": 0.284,
+     "best_other": "suffix",
+     "other": 0.464,
+     "margin": -0.18
+    },
+    "free": {
+     "wording": "Which component can stand on its own?",
+     "picked": "free",
+     "right": true,
+     "own": 0.544,
+     "best_other": "language",
+     "other": 0.239,
+     "margin": 0.304
+    },
+    "sense": {
+     "wording": "How would a dictionary define it?",
+     "picked": "zh",
+     "right": false,
+     "own": 0.153,
+     "best_other": "zh",
+     "other": 0.243,
+     "margin": -0.09
+    },
+    "root_gloss": {
+     "wording": "What idea did the stem originally convey?",
+     "picked": "language",
+     "right": false,
+     "own": 0.223,
+     "best_other": "language",
+     "other": 0.339,
+     "margin": -0.116
+    },
+    "ancestor": {
+     "wording": "What did people call it before this spelling arose?",
+     "picked": "language",
+     "right": false,
+     "own": 0.24,
+     "best_other": "language",
+     "other": 0.312,
+     "margin": -0.072
+    },
+    "language": {
+     "wording": "From which tongue was it borrowed?",
+     "picked": "base",
+     "right": false,
+     "own": 0.258,
+     "best_other": "base",
+     "other": 0.294,
+     "margin": -0.036
+    },
+    "next": {
+     "wording": "What spelling did this become?",
+     "picked": "language",
+     "right": false,
+     "own": 0.212,
+     "best_other": "language",
+     "other": 0.415,
+     "margin": -0.203
+    },
+    "zh": {
+     "wording": "How would you say this in Mandarin?",
+     "picked": "zh",
+     "right": true,
+     "own": 0.311,
+     "best_other": "fr",
+     "other": 0.304,
+     "margin": 0.006
+    },
+    "fr": {
+     "wording": "How would someone in Paris say this?",
+     "picked": "zh",
+     "right": false,
+     "own": 0.312,
+     "best_other": "zh",
+     "other": 0.327,
+     "margin": -0.015
+    },
+    "ja": {
+     "wording": "How would someone in Japan say this?",
+     "picked": "ja",
+     "right": true,
+     "own": 0.642,
+     "best_other": "zh",
+     "other": 0.26,
+     "margin": 0.381
+    },
+    "sound": {
+     "wording": "這個字念什麼？",
+     "picked": "sound",
+     "right": true,
+     "own": 0.319,
+     "best_other": "bronze",
+     "other": 0.192,
+     "margin": 0.127
+    },
+    "oracle": {
+     "wording": "請找刻在龜甲上的寫法。",
+     "picked": "oracle",
+     "right": true,
+     "own": 0.165,
+     "best_other": "bronze",
+     "other": 0.092,
+     "margin": 0.072
+    },
+    "bronze": {
+     "wording": "請找鑄在古代銅器上的寫法。",
+     "picked": "bronze",
+     "right": true,
+     "own": 0.247,
+     "best_other": "seal",
+     "other": 0.074,
+     "margin": 0.173
+    },
+    "seal": {
+     "wording": "秦人統一文字時怎樣寫它？",
+     "picked": "liushutong",
+     "right": false,
+     "own": 0.088,
+     "best_other": "liushutong",
+     "other": 0.382,
+     "margin": -0.294
+    },
+    "liushutong": {
+     "wording": "請取閔齊伋那部字書中的寫法。",
+     "picked": "seal",
+     "right": false,
+     "own": 0.119,
+     "best_other": "seal",
+     "other": 0.186,
+     "margin": -0.067
+    }
+   }
+  },
+  "earlier_reserved/plain": {
+   "relations_identified": 9,
+   "of": 18,
+   "relation_pairs_recovered": 58,
+   "of_pairs": 88,
+   "pairs_lost": [
+    "root+base",
+    "root+free",
+    "root+sense",
+    "root+root_gloss",
+    "root+ancestor",
+    "root+language",
+    "root+next",
+    "prefix+ancestor",
+    "suffix+base",
+    "suffix+ancestor",
+    "base+free",
+    "base+ancestor",
+    "base+language",
+    "free+ancestor",
+    "sense+ancestor",
+    "sense+zh",
+    "sense+fr",
+    "sense+ja",
+    "root_gloss+ancestor",
+    "ancestor+language",
+    "ancestor+next",
+    "ancestor+zh",
+    "ancestor+fr",
+    "ancestor+ja",
+    "language+next",
+    "sound+bronze",
+    "oracle+seal",
+    "oracle+liushutong",
+    "bronze+seal",
+    "bronze+liushutong"
+   ],
+   "rows": {
+    "root": {
+     "wording": "Name the underlying root.",
+     "picked": "root_gloss",
+     "right": false,
+     "own": 0.404,
+     "best_other": "root_gloss",
+     "other": 0.612,
+     "margin": -0.208
+    },
+    "prefix": {
+     "wording": "What prefix is attached?",
+     "picked": "prefix",
+     "right": true,
+     "own": 0.538,
+     "best_other": "base",
+     "other": 0.471,
+     "margin": 0.067
+    },
+    "suffix": {
+     "wording": "What suffix was added?",
+     "picked": "suffix",
+     "right": true,
+     "own": 0.537,
+     "best_other": "ancestor",
+     "other": 0.436,
+     "margin": 0.1
+    },
+    "base": {
+     "wording": "Which base carries this ending?",
+     "picked": "suffix",
+     "right": false,
+     "own": 0.482,
+     "best_other": "suffix",
+     "other": 0.602,
+     "margin": -0.12
+    },
+    "free": {
+     "wording": "Find the independent morpheme.",
+     "picked": "base",
+     "right": false,
+     "own": 0.535,
+     "best_other": "base",
+     "other": 0.585,
+     "margin": -0.051
+    },
+    "sense": {
+     "wording": "How is it defined?",
+     "picked": "zh",
+     "right": false,
+     "own": 0.401,
+     "best_other": "zh",
+     "other": 0.629,
+     "margin": -0.228
+    },
+    "root_gloss": {
+     "wording": "Explain the sense of its root.",
+     "picked": "root_gloss",
+     "right": true,
+     "own": 0.502,
+     "best_other": "root",
+     "other": 0.501,
+     "margin": 0.001
+    },
+    "ancestor": {
+     "wording": "Which earlier word did it come from?",
+     "picked": "language",
+     "right": false,
+     "own": 0.233,
+     "best_other": "language",
+     "other": 0.785,
+     "margin": -0.552
+    },
+    "language": {
+     "wording": "What language supplied the word?",
+     "picked": "base",
+     "right": false,
+     "own": 0.591,
+     "best_other": "base",
+     "other": 0.608,
+     "margin": -0.017
+    },
+    "next": {
+     "wording": "Which spelling came later?",
+     "picked": "language",
+     "right": false,
+     "own": 0.43,
+     "best_other": "language",
+     "other": 0.441,
+     "margin": -0.011
+    },
+    "zh": {
+     "wording": "What is its Chinese equivalent?",
+     "picked": "zh",
+     "right": true,
+     "own": 0.586,
+     "best_other": "base",
+     "other": 0.486,
+     "margin": 0.1
+    },
+    "fr": {
+     "wording": "What is its French equivalent?",
+     "picked": "fr",
+     "right": true,
+     "own": 0.566,
+     "best_other": "base",
+     "other": 0.454,
+     "margin": 0.112
+    },
+    "ja": {
+     "wording": "What is its Japanese equivalent?",
+     "picked": "ja",
+     "right": true,
+     "own": 0.598,
+     "best_other": "base",
+     "other": 0.48,
+     "margin": 0.118
+    },
+    "sound": {
+     "wording": "它的發音是什麼？",
+     "picked": "sound",
+     "right": true,
+     "own": 0.094,
+     "best_other": "bronze",
+     "other": 0.042,
+     "margin": 0.053
+    },
+    "oracle": {
+     "wording": "卜辭裡的字形是哪一個？",
+     "picked": "liushutong",
+     "right": false,
+     "own": 0.146,
+     "best_other": "liushutong",
+     "other": 0.331,
+     "margin": -0.185
+    },
+    "bronze": {
+     "wording": "鐘鼎上的字怎麼寫？",
+     "picked": "sound",
+     "right": false,
+     "own": 0.102,
+     "best_other": "sound",
+     "other": 0.384,
+     "margin": -0.282
+    },
+    "seal": {
+     "wording": "小篆的樣子如何？",
+     "picked": "seal",
+     "right": true,
+     "own": 0.088,
+     "best_other": "liushutong",
+     "other": 0.079,
+     "margin": 0.009
+    },
+    "liushutong": {
+     "wording": "取出六書通所收的寫法。",
+     "picked": "liushutong",
+     "right": true,
+     "own": 0.578,
+     "best_other": "seal",
+     "other": 0.126,
+     "margin": 0.452
+    }
+   }
+  },
+  "fresh_1/plain": {
+   "relations_identified": 14,
+   "of": 18,
+   "relation_pairs_recovered": 78,
+   "of_pairs": 88,
+   "pairs_lost": [
+    "root+suffix",
+    "root+base",
+    "root+root_gloss",
+    "prefix+suffix",
+    "prefix+base",
+    "prefix+root_gloss",
+    "prefix+ancestor",
+    "prefix+next",
+    "suffix+base",
+    "base+sense"
+   ],
+   "rows": {
+    "root": {
+     "wording": "Show the root of this word.",
+     "picked": "root_gloss",
+     "right": false,
+     "own": 0.408,
+     "best_other": "root_gloss",
+     "other": 0.542,
+     "margin": -0.134
+    },
+    "prefix": {
+     "wording": "What is the prefix of the word?",
+     "picked": "base",
+     "right": false,
+     "own": 0.404,
+     "best_other": "base",
+     "other": 0.777,
+     "margin": -0.372
+    },
+    "suffix": {
+     "wording": "What is the suffix of the word?",
+     "picked": "base",
+     "right": false,
+     "own": 0.588,
+     "best_other": "base",
+     "other": 0.766,
+     "margin": -0.179
+    },
+    "base": {
+     "wording": "What was its base?",
+     "picked": "base",
+     "right": true,
+     "own": 0.53,
+     "best_other": "ancestor",
+     "other": 0.499,
+     "margin": 0.031
+    },
+    "free": {
+     "wording": "Show its free morpheme.",
+     "picked": "free",
+     "right": true,
+     "own": 0.821,
+     "best_other": "prefix",
+     "other": 0.349,
+     "margin": 0.473
+    },
+    "sense": {
+     "wording": "What is the meaning of this term?",
+     "picked": "base",
+     "right": false,
+     "own": 0.595,
+     "best_other": "base",
+     "other": 0.615,
+     "margin": -0.02
+    },
+    "root_gloss": {
+     "wording": "What is the meaning of its root?",
+     "picked": "root_gloss",
+     "right": true,
+     "own": 0.647,
+     "best_other": "base",
+     "other": 0.58,
+     "margin": 0.066
+    },
+    "ancestor": {
+     "wording": "Give the ancestral form of this word.",
+     "picked": "ancestor",
+     "right": true,
+     "own": 0.705,
+     "best_other": "base",
+     "other": 0.47,
+     "margin": 0.235
+    },
+    "language": {
+     "wording": "Name its source language.",
+     "picked": "language",
+     "right": true,
+     "own": 0.842,
+     "best_other": "suffix",
+     "other": 0.361,
+     "margin": 0.481
+    },
+    "next": {
+     "wording": "Show the later form of this word.",
+     "picked": "next",
+     "right": true,
+     "own": 0.698,
+     "best_other": "base",
+     "other": 0.486,
+     "margin": 0.212
+    },
+    "zh": {
+     "wording": "Give the Chinese translation.",
+     "picked": "zh",
+     "right": true,
+     "own": 0.858,
+     "best_other": "ja",
+     "other": 0.706,
+     "margin": 0.152
+    },
+    "fr": {
+     "wording": "Give the French translation.",
+     "picked": "fr",
+     "right": true,
+     "own": 0.834,
+     "best_other": "zh",
+     "other": 0.625,
+     "margin": 0.209
+    },
+    "ja": {
+     "wording": "Give the Japanese translation.",
+     "picked": "ja",
+     "right": true,
+     "own": 0.864,
+     "best_other": "zh",
+     "other": 0.742,
+     "margin": 0.121
+    },
+    "sound": {
+     "wording": "你能寫出它的讀音嗎？",
+     "picked": "sound",
+     "right": true,
+     "own": 0.325,
+     "best_other": "bronze",
+     "other": 0.068,
+     "margin": 0.257
+    },
+    "oracle": {
+     "wording": "這個字的甲骨文字形是什麼？",
+     "picked": "oracle",
+     "right": true,
+     "own": 0.674,
+     "best_other": "bronze",
+     "other": 0.346,
+     "margin": 0.328
+    },
+    "bronze": {
+     "wording": "這個字的金文字形是什麼？",
+     "picked": "bronze",
+     "right": true,
+     "own": 0.681,
+     "best_other": "oracle",
+     "other": 0.365,
+     "margin": 0.316
+    },
+    "seal": {
+     "wording": "這個字的篆書字形是什麼？",
+     "picked": "seal",
+     "right": true,
+     "own": 0.715,
+     "best_other": "bronze",
+     "other": 0.382,
+     "margin": 0.333
+    },
+    "liushutong": {
+     "wording": "六書通收錄了什麼字形？",
+     "picked": "liushutong",
+     "right": true,
+     "own": 0.618,
+     "best_other": "seal",
+     "other": 0.13,
+     "margin": 0.487
+    }
+   }
+  },
+  "fresh_2/plain": {
+   "relations_identified": 7,
+   "of": 18,
+   "relation_pairs_recovered": 39,
+   "of_pairs": 88,
+   "pairs_lost": [
+    "root+prefix",
+    "root+suffix",
+    "root+sense",
+    "root+language",
+    "root+next",
+    "prefix+base",
+    "prefix+free",
+    "prefix+sense",
+    "prefix+root_gloss",
+    "prefix+ancestor",
+    "prefix+language",
+    "prefix+next",
+    "prefix+zh",
+    "prefix+fr",
+    "prefix+ja",
+    "suffix+base",
+    "suffix+free",
+    "suffix+sense",
+    "suffix+root_gloss",
+    "suffix+ancestor",
+    "suffix+language",
+    "suffix+next",
+    "suffix+zh",
+    "suffix+fr",
+    "suffix+ja",
+    "base+root_gloss",
+    "base+ancestor",
+    "base+next",
+    "sense+ancestor",
+    "sense+language",
+    "sense+next",
+    "sense+zh",
+    "sense+fr",
+    "sense+ja",
+    "root_gloss+ancestor",
+    "root_gloss+next",
+    "ancestor+language",
+    "ancestor+next",
+    "ancestor+zh",
+    "ancestor+fr",
+    "language+next",
+    "next+zh",
+    "next+fr",
+    "next+ja",
+    "zh+fr",
+    "fr+ja",
+    "oracle+liushutong",
+    "bronze+liushutong",
+    "seal+liushutong"
+   ],
+   "rows": {
+    "root": {
+     "wording": "Which stem is historically fundamental?",
+     "picked": "suffix",
+     "right": false,
+     "own": 0.374,
+     "best_other": "suffix",
+     "other": 0.483,
+     "margin": -0.109
+    },
+    "prefix": {
+     "wording": "Give the part placed before the stem.",
+     "picked": "ancestor",
+     "right": false,
+     "own": 0.256,
+     "best_other": "ancestor",
+     "other": 0.677,
+     "margin": -0.421
+    },
+    "suffix": {
+     "wording": "Give the ending attached to the stem.",
+     "picked": "sense",
+     "right": false,
+     "own": 0.282,
+     "best_other": "sense",
+     "other": 0.656,
+     "margin": -0.374
+    },
+    "base": {
+     "wording": "Which unmodified word takes the ending?",
+     "picked": "suffix",
+     "right": false,
+     "own": 0.493,
+     "best_other": "suffix",
+     "other": 0.601,
+     "margin": -0.108
+    },
+    "free": {
+     "wording": "Which component can stand on its own?",
+     "picked": "free",
+     "right": true,
+     "own": 0.458,
+     "best_other": "language",
+     "other": 0.434,
+     "margin": 0.025
+    },
+    "sense": {
+     "wording": "How would a dictionary define it?",
+     "picked": "zh",
+     "right": false,
+     "own": 0.258,
+     "best_other": "zh",
+     "other": 0.376,
+     "margin": -0.119
+    },
+    "root_gloss": {
+     "wording": "What idea did the stem originally convey?",
+     "picked": "base",
+     "right": false,
+     "own": 0.467,
+     "best_other": "base",
+     "other": 0.515,
+     "margin": -0.047
+    },
+    "ancestor": {
+     "wording": "What did people call it before this spelling arose?",
+     "picked": "sense",
+     "right": false,
+     "own": 0.391,
+     "best_other": "sense",
+     "other": 0.466,
+     "margin": -0.075
+    },
+    "language": {
+     "wording": "From which tongue was it borrowed?",
+     "picked": "language",
+     "right": true,
+     "own": 0.45,
+     "best_other": "next",
+     "other": 0.431,
+     "margin": 0.019
+    },
+    "next": {
+     "wording": "What spelling did this become?",
+     "picked": "language",
+     "right": false,
+     "own": 0.266,
+     "best_other": "language",
+     "other": 0.431,
+     "margin": -0.165
+    },
+    "zh": {
+     "wording": "How would you say this in Mandarin?",
+     "picked": "zh",
+     "right": true,
+     "own": 0.469,
+     "best_other": "ja",
+     "other": 0.461,
+     "margin": 0.008
+    },
+    "fr": {
+     "wording": "How would someone in Paris say this?",
+     "picked": "zh",
+     "right": false,
+     "own": 0.419,
+     "best_other": "zh",
+     "other": 0.443,
+     "margin": -0.024
+    },
+    "ja": {
+     "wording": "How would someone in Japan say this?",
+     "picked": "ja",
+     "right": true,
+     "own": 0.561,
+     "best_other": "zh",
+     "other": 0.384,
+     "margin": 0.177
+    },
+    "sound": {
+     "wording": "這個字念什麼？",
+     "picked": "sound",
+     "right": true,
+     "own": 0.467,
+     "best_other": "liushutong",
+     "other": 0.348,
+     "margin": 0.12
+    },
+    "oracle": {
+     "wording": "請找刻在龜甲上的寫法。",
+     "picked": "oracle",
+     "right": true,
+     "own": 0.161,
+     "best_other": "bronze",
+     "other": 0.136,
+     "margin": 0.025
+    },
+    "bronze": {
+     "wording": "請找鑄在古代銅器上的寫法。",
+     "picked": "bronze",
+     "right": true,
+     "own": 0.203,
+     "best_other": "seal",
+     "other": 0.126,
+     "margin": 0.077
+    },
+    "seal": {
+     "wording": "秦人統一文字時怎樣寫它？",
+     "picked": "liushutong",
+     "right": false,
+     "own": 0.136,
+     "best_other": "liushutong",
+     "other": 0.346,
+     "margin": -0.21
+    },
+    "liushutong": {
+     "wording": "請取閔齊伋那部字書中的寫法。",
+     "picked": "seal",
+     "right": false,
+     "own": 0.136,
+     "best_other": "seal",
+     "other": 0.204,
+     "margin": -0.068
+    }
+   }
+  }
+ }
+}
