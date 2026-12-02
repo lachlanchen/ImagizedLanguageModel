@@ -4,6 +4,8 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-03 | [c3cacfab](https://github.com/lachlanchen/ImagizedLanguageModel/commit/c3cacfab) | [Choosing between pictured splits, 27 pages](2026-12-03-c3cacfab/reading.pdf) | Reviewed choice and the twelve-source candidate ceiling |
+| 2026-12-03 | [b738053e](https://github.com/lachlanchen/ImagizedLanguageModel/commit/b738053e) | [Pictured spans and two-clause replies, 26 pages](2026-12-03-b738053e/reading.pdf) | Before selection from assessed revisions |
 | 2026-12-03 | [e22f98ae](https://github.com/lachlanchen/ImagizedLanguageModel/commit/e22f98ae) | [Grounded dictionary transfer, 22 pages](2026-12-03-e22f98ae/reading.pdf) | Before the training-target spelling audit |
 | 2026-12-03 | [75bcc7f9](https://github.com/lachlanchen/ImagizedLanguageModel/commit/75bcc7f9) | [Whole-sentence visual rewriting, 21 pages](2026-12-03-75bcc7f9/reading.pdf) | Before evaluation on unseen word-origin questions |
 | 2026-12-03 | [9767f1d0](https://github.com/lachlanchen/ImagizedLanguageModel/commit/9767f1d0) | [Choosing a pictured subject, 20 pages](2026-12-03-9767f1d0/reading.pdf) | Before the full-source boundary comparison |

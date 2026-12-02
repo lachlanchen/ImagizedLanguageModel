@@ -9,7 +9,11 @@ E69's tok_plain).
     python3 -W ignore scripts/e77_pair_vectors.py             assemble references/evidence/e77_pair_vectors/result.json
 """
 
+from contextlib import contextmanager
+import fcntl
 import json
+import os
+import shutil
 import resource
 import sys
 import time
@@ -36,35 +40,71 @@ ARMS = ("tok_pairs",)
 
 
 
-def recover(state):
-    """Leave one whole saved state in `state`, whatever a restart interrupted."""
-    import shutil
+@contextmanager
+def checkpoint_lock():
+    with (ROOT / "data/checkpoint.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
-    new, old = state.with_name(state.name + "_new"), state.with_name(state.name + "_old")
-    if not state.exists() and (new / "progress.json").exists():  # stopped between the two renames
-        new.rename(state)
-    shutil.rmtree(new, ignore_errors=True)
-    shutil.rmtree(old, ignore_errors=True)
+
+def sync_directory(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def recover(state):
+    """Restore a completed write or its predecessor after an interrupted exchange."""
+    new, old = (state.with_name(state.name + suffix) for suffix in ("_new", "_old"))
+    with checkpoint_lock():
+        if not state.exists():
+            complete = False
+            if (new / "part.npy").is_file() and (new / "progress.json").is_file():
+                try:
+                    progress = json.loads((new / "progress.json").read_bytes())
+                    complete = isinstance(progress, dict) and isinstance(progress.get("done"), int)
+                except (ValueError, UnicodeDecodeError):
+                    pass
+            if complete:
+                new.rename(state)
+            elif old.is_dir():
+                old.rename(state)
+            sync_directory(state.parent)
+        if state.is_dir() or not old.exists():
+            for obsolete in (new, old):
+                if obsolete.is_dir():
+                    shutil.rmtree(obsolete)
 
 
 def checkpoint(m, state, got, progress):
-    """A saved state that a restart cannot spoil: written beside the last one and exchanged for it, one arm at a
-    time (the disk holds one spare state). Since the third restart of 2 December 2026 it is written every 2^22
-    tokens instead of every 2^24; what is computed is unchanged."""
-    import fcntl
-    import shutil
-
-    with open(ROOT / "data/checkpoint.lock", "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        new, old = state.with_name(state.name + "_new"), state.with_name(state.name + "_old")
-        shutil.rmtree(new, ignore_errors=True)
+    """Persist model, scored positions and resume cursor together after each step."""
+    new, old = (state.with_name(state.name + suffix) for suffix in ("_new", "_old"))
+    with checkpoint_lock():
+        if old.exists():
+            raise RuntimeError("Recover the previous checkpoint exchange before saving")
+        if new.is_dir():
+            shutil.rmtree(new)
         m.save(new)
         np.save(new / "part.npy", got)
-        (new / "progress.json").write_text(json.dumps(progress) + "\n")
+        for file in new.iterdir():
+            with file.open("rb") as stream:
+                os.fsync(stream.fileno())
+        with (new / "progress.json").open("w") as stream:
+            json.dump(progress, stream)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        sync_directory(new)
+        sync_directory(state.parent)
         if state.exists():
             state.rename(old)
+            sync_directory(state.parent)
         new.rename(state)
-        shutil.rmtree(old, ignore_errors=True)
+        sync_directory(state.parent)
+        if old.is_dir():
+            shutil.rmtree(old)
 
 
 def run(arm):

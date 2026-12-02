@@ -1,0 +1,13 @@
+\pageheading{When does a different choice yield a better reply?}
+\displayfigure{Choosing_between_pictured_sentence_splits.pdf}{Learning which split preserves a pictured source}{\textbf{a}, For a complete reply, both masked readers must credit two grammatical standalone sentences and preservation of meaning. \textbf{b}, First changed family in held order (33027), irrespective of score. The initial rule repeats the date and writes “it was she returned”. Both readers credited the learned reply despite its lower-case \emph{she}. The source and both answers retain all original ink with white spacing reduced. \repo{references/evidence/reviewed_span_choice/answers.zip}{Original images}.}
+\begin{multicols}{2}
+\section*{Learning from two versions of a split}
+Two model readers assessed a DiscoFuse split and a WikiSplit revision for each of 72 pictured Wikipedia sentences. On 38 sources exactly one target passed. The companion neural writer could emit the preferred target on 33. We fitted separate logistic predictors of grammar and meaning to all 144 alternatives using source coverage, order, repetition and local fluency. Word and word-pair counts came from 32,699 training pages. \repo{datasets/visual_split_alternatives/README.md}{Paired training data}.
+
+On the first 32 eligible sources disjoint from fitting and preference data, the frozen grammar offered one to 12 replies, including a quotation if no rule matched. The initial choice used rule support. The learned choice maximized the product of the two predicted probabilities over the same candidates. \repo{references/evidence/reviewed_span_choice/fit.json}{Fit and emission}.
+\columnbreak
+\section*{Which failures can selection repair?}
+Two model readers graded transcriptions of 41 distinct source--reply pairs with the arm identities masked. Three sources gained a complete reply and one lost it ($P=0.625$, two-sided exact sign test). In the loss, dropping “the original was” left a clause without a subject. The net gain fell short of the four required with no net loss of meaning. \repo{references/evidence/reviewed_span_choice/result.json}{Paired results}.
+
+On the first 12 sources, two fresh masked model readers judged all 58 candidates and accepted 17. Under their ratings, rule support found a grammatical, faithful reply on two sources and the learned choice on four. Eight sources offered such a reply. Changing selection could repair four failures. On four other sources every candidate failed. This ceiling is specific to these pages, candidates and model ratings. Independent human judgments remain unavailable. \repo{references/evidence/reviewed_span_choice/repertoire_result.json}{Candidate outcomes}.
+\end{multicols}

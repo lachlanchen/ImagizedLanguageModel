@@ -1,0 +1,18 @@
+# A pictured sentence writer with a finite-clause reader
+
+The reader estimates whether a proposed clause contains both a grammatical subject and a finite verb. Its input is a sequence of native 32-pixel word images. A hidden state records a coarse part of speech and two flags. The state also tracks whether either role has appeared earlier in the clause. The forward algorithm sums over tag assignments that could have produced the observed ink. Training uses counts from 14,452 English sentences with dependency annotations and marked finite verbs. There are 30 distinct labelled states. Frequent words have their own ink class. Rare words share a class by the final two visible glyphs. [Training protocol and smoothing](../../references/finite_subject_fit_registration.md) · [Optical training data and exclusions](../../references/evidence/finite_subject_writer/preparation.json)
+
+At inference the existing grammar generates candidate sentences from a pictured page. The writer adds the log probability of both roles being present in each clause to the grammar and fidelity scores of the reviewed selector. The ordered reader conditions transitions on the preceding state. The pooled control uses the same optical emissions and ignores the previous tag. Both have the same repertoire of possible answers. A finite verb can occur before its subject. The reader needs the complete word ink and carries a distribution over roles, without looking up a Unicode transcription.
+
+From the repository root, provide an aligned sentence PNG and a new output path.
+
+```bash
+python -m scripts.write_visual_spans --arm ordered \
+  models/visual_span_grammar/examples/exact/0-source.png /tmp/finite-clause-answer.png
+```
+
+Use `--arm pooled` for the matched order-free control or `--arm reviewed` for the preceding learned chooser. The ordered mode loads the 338 KiB reader in this directory alongside the [reviewed chooser](../reviewed_span_choice/README.md) and the [grammar and literal ink](../visual_span_grammar/README.md). The intended task is splitting an English sentence. [Actual free replies](../../references/evidence/finite_subject_writer/answers.zip)
+
+On 32 new passages two masked assessors credited 14 ordered answers for both English grammar and source meaning. The previous chooser earned eight and the order-free model ten. Judged on fidelity alone, ordered reading earned 21 against 23 for the previous chooser. The first gain restored the grammatical subject and auxiliary of “was directed”. One regression turned “the band left” into “the band was left”. This experimental reader missed the registered fidelity requirement. [Complete assessment and original examples](../../references/finite_subject_writer_result.md)
+
+The UD English Web Treebank annotations are credited to the Board of Trustees of The Leland Stanford Junior University and released under CC BY-SA 4.0. The underlying documents have separate rights. The GUM treebank is credited to the Georgetown University Multilayer corpus contributors and released under CC BY-NC-SA 4.0. Source texts stay in their respective upstream corpora. The public preparation index gives file hashes and exact addresses and discloses where the training signals came from. Dependency and morphological features can include automatically converted annotations. The English test pages come from the Wikipedia portion of DiscoFuse, CC BY-SA 3.0. [EWT attribution](https://github.com/UniversalDependencies/UD_English-EWT/blob/4dc8e10cf32352e11ab2c46e024b19853b91546e/README.md) · [GUM terms](https://github.com/UniversalDependencies/UD_English-GUM/blob/34d01cb603867d0c085896e8286a0fe01229fa37/LICENSE.txt) · [DiscoFuse release](https://github.com/google-research-datasets/discofuse)
