@@ -76,6 +76,7 @@ def evaluate(data, run, destination, device):
         raise FileExistsError(destination)
     detail = []
     counts = defaultdict(Counter)
+    copy_control = Counter()
 
     def write_images(path):
         with ZipFile(path, "w") as archive:
@@ -95,6 +96,7 @@ def evaluate(data, run, destination, device):
                 )
                 both = logs[0] > logs[1] and logs[3] > logs[2]
                 scores = []
+                control_pair = []
                 for side, page in enumerate(pages):
                     groups, trace = model.generate(
                         page, index.features_for(page), index, max_steps=100
@@ -124,6 +126,17 @@ def evaluate(data, run, destination, device):
                             for sentence in gs
                         ]
 
+                    # The literal reader emits one continuous group of the supplied ink.
+                    copied = [page]
+                    copy_image = render_answer(ink(copied))
+                    if sum(read_runs(copy_image), []) != ink(copied)[0]:
+                        raise ValueError("Literal control changed a source glyph")
+                    archived(archive, stem + "-copy-control.png", copy_image)
+                    control_pair.append(binding(row, copied, side))
+                    copy_control["two_clause_answers"] += int(
+                        len(copied) == 2 and all(copied)
+                    )
+                    copy_control["exact_answers"] += int(copied == answers[side])
                     punct_match = punctuation(groups) == punctuation(answers[side])
                     scores.append(
                         dict(
@@ -135,6 +148,8 @@ def evaluate(data, run, destination, device):
                             steps=trace["steps"],
                         )
                     )
+                copy_control["families"] += 1
+                copy_control["both_bound"] += int(all(control_pair))
                 entry = dict(
                     id=row["id"],
                     kind=row["kind"],
@@ -175,9 +190,7 @@ def evaluate(data, run, destination, device):
             dev_digest=digest(data / "dev.jsonl"),
             measures=summary,
             cases=detail,
-            whole_source_copy_control=dict(
-                families=len(samples), both_bound=0, two_clause_answers=0
-            ),
+            whole_source_copy_control=dict(copy_control),
         ),
     )
 
