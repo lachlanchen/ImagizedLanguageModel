@@ -234,6 +234,24 @@ Learning the vectors doubles what the field gives over the plain learner (−0.3
 
 For the next comparison I wrote 725 requests and froze them before anything was scored ([requests](evidence/word_graph_requests_v1/requests.json), [note to Codex](../claude-codex-link/matched-requests-and-reading-of-the-measurements.md)): 24 open wordings a relation, 144 held, and 60 matched sets in which one word, or the order of the same words, changes the relation asked. Matching printed fragments with 27 wordings a relation in its memory gives the held requests their relation on 53 of 54 that keep the relation's word and 30 of 54 that avoid it; within matched sets 44 of 48 where the exchanged word is the relation's own, 20 of 34 where it is a synonym, and 24 of 44 (chance 18.7) where only the construction differs ([control](evidence/word_graph_requests_v1/fragment_comparator.json)). `IlmTheory/Requests.lean` proves what a matched pair measures: a reader that pools the places of a request equally cannot both read a one-word change of relation and be certified against a one-word rewording, and a sum over fragments gives one state to two requests with the same fragments in another order.
 
+## 7j. What a sign leaves at each time scale, and attention tried (development, 2 December 2026, afternoon)
+
+All on the first 2²⁴ tokens of MiniMind's token stream, second half, tables of 2²⁰ cells, on top of the learned field read through each sign's gains with pairs of signs (5.0641 bits per token at 64 numbers a side, 4.9335 at 256); block means in [the development record](evidence/minimind_baseline/development_arms_at_scale.json).
+
+| Change | Bits per token | Difference | CPU |
+|---|---:|---:|---:|
+| A vector for each sign at each time scale (`field_scale_vectors`) | 5.0124 | −0.052, growing through the stream | 1.07× |
+| The same at 256 numbers a side | 4.8974 | −0.036, growing | 1.03× |
+| With the field cleared at passage ends as well | 4.9907 | −0.022 more | |
+| With a fifth, slower scale as well | 5.0309 | +0.019 against a vector a scale | |
+| The gains of the last two signs multiplied (`field_sign_gain=2`) | 5.0504 | −0.014 | 1.12× |
+| Attention, first design (queries and keys learned from small random values, the last sign among those weighed) | 5.0789 | +0.015 | 1.72× |
+| Attention, second design (keys from the signs' company vectors, queries learned from zero, only earlier signs weighed) | 5.0601 | −0.004 | 1.35× |
+
+**A vector a scale.** One vector for a sign has to say both what kind of word it is, which matters for the next few signs, and what the passage is about, which matters for hundreds. Given a vector for each of the four scales, each learning only what its own scale's block asks of it, the learner gains at every width tried and the gain grows with the text read. It is the cheapest gain since the vectors were first learned: three more vectors a sign and a few percent of CPU. Registered as [E78](scale_vectors_protocol.md).
+
+**Attention.** The natural next device was tried and did not pay. Blocks beside the time scales in which the weights of the superposition come from the sign just read: its query against each earlier sign's key, plus a learned score for each distance back, through a softmax over the last 64 signs (`field_attention`; the mathematics is in `IlmTheory/Attention.lean`: it contains every time scale as a special case, and a lead of *m* in score keeps weight 1/(1+(n−1)e^−m) however many signs are in reach). In its first form it learned only to look at the sign just read, which the fast scale already holds, and its content scores never left their starting values: a product of two small random factors has almost no gradient. With keys taken from the signs' own vectors and queries learned from zero, it learned a profile over distance (recent signs most, then a plateau) and a little about content, for 0.004 bits. One pass over sixteen million tokens does not teach 6,400 queries which earlier signs matter; the time scales, which need nothing learned to weigh by distance, already give most of what a profile over distance can. Attention stays in the library, off.
+
 ## 8. The next steps this note commits to (revised 2 December 2026, morning)
 
 1. Done (E64, section 7d): the fixed shares are replaced by units that learn, over many views.
