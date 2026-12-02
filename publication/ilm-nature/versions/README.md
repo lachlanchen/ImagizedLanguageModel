@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-03 | [b68ca659](https://github.com/lachlanchen/ImagizedLanguageModel/commit/b68ca659) | [Ordered pictured modifiers, 17 pages](2026-12-03-b68ca659/reading.pdf) | Before the shared-stage comparison |
 | 2026-12-02 | [c3bcc7d8](https://github.com/lachlanchen/ImagizedLanguageModel/commit/c3bcc7d8) | [Lexical graph and book adaptation, 10 pages](2026-12-02-c3bcc7d8/reading.pdf) | Same standalone edition |
 | 2026-12-02 | [401fcafe](https://github.com/lachlanchen/ImagizedLanguageModel/commit/401fcafe) | [Dictionary language and request transfer, 9 pages](2026-12-02-401fcafe/reading.pdf) | Same standalone edition |
 | 2026-12-02 | [8e301370](https://github.com/lachlanchen/ImagizedLanguageModel/commit/8e301370) | [Dictionary scans and lexical parts, 8 pages](2026-12-02-8e301370/reading.pdf) | Same standalone edition |

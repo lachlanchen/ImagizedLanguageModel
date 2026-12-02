@@ -243,12 +243,24 @@ def main():
     assert list(modifier['series'].values())==modifier_counts
     plates.insert(1,(modifier['file'],modifier['items'],modifier['file']+'.pptx'))
     editable_comparisons[modifier['file']]=(modifier_counts,250/20)
+    shared=read(EVIDENCE/'shared_stage_v1/figure.json')
+    shared_result=EVIDENCE/'shared_stage_v1/result.json'
+    assert shared['result']==hash_file(shared_result)
+    assert hash_file(ARCHIVES/'shared_stage_outputs.zip')==shared['archive']
+    stage_trial=read(shared_result)
+    stage_modes=('fragment','ordered','canonical-stage','shared-stage')
+    stage_counts=[[sum(row['correct']==3 for key,row in stage_trial['frames'].items() if key.startswith(f'{mode}/{lang}/')) for mode in stage_modes] for lang in ('en','zh')]
+    assert list(shared['series'].values())==stage_counts
+    for j,answer in enumerate(stage_trial['examples'][shared['example']]['answers']):
+        assert shared['items'][2*j+1]['member']==answer
+    plates.insert(2,(shared['file'],shared['items'],shared['file']+'.pptx'))
+    editable_comparisons[shared['file']]=(stage_counts,40)
     pdf=PAPER/'manuscript.pdf'
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==17, len(paper)
-        for page,(filename,items,deck) in zip((0,1,2,3,4,5,6,7,8,9,11,12,13,14,16),plates,strict=True):
+        assert len(paper)==18, len(paper)
+        for page,(filename,items,deck) in zip((0,1,2,3,4,5,6,7,8,9,10,12,13,14,15,17),plates,strict=True):
             expected=Counter()
             for row in items:
                 with ZipFile(ARCHIVES/row['archive']) as original:
@@ -314,11 +326,11 @@ def main():
                     assert all(abs(r[k+1]-series[k][j])<1e-12 for j,r in enumerate(data) for k in range(3))
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
-        assert '66,987' in paper[15].get_text() and '256 pairs' in ' '.join(paper[15].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=17,pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+        assert '66,987' in paper[16].get_text() and '256 pairs' in ' '.join(paper[16].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=18,shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
-    print('Verified fifteen figure panels against original output archives and checked the editable score charts.')
+    print(f'Verified {len(index)} figure panels against original output archives and checked the editable score charts.')
 
 
 if __name__=='__main__':

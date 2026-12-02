@@ -1,0 +1,14 @@
+\pageheading{Reading the role of a name}
+\begin{multicols}{2}
+A question can exchange two stage names while retaining the same syntax. We marked the occurrences of each candidate in turn and applied one learned selection rule across the three candidates in each language. The model also scored six full-history, list and reverse-order operations. A matched control gave each stage a distinct canonical marker. Both learned from the same 4,646 pictured requests as the ordered reader.
+\columnbreak
+For a segmented question $q$ and stage $s$, let $V_s(q)$ distinguish the mentions of $s$ from other stage mentions. For a relabelling $\pi$, $V_{\pi(s)}(\pi q)=V_s(q)$. A shared score therefore follows the relabelling. Lean verifies this identity and the transport of a unique winner. Across 184 questions and all six permutations the largest score discrepancy was zero. The identity also holds for a reader that consistently selects the excluded form.
+\end{multicols}
+\displayfigure{Sharing_the_reading_of_a_name.pdf}{A change in the pictured request can produce a different, supported reply}{\textbf{a}, The first original Chinese exchange on which the shared reader gained over canonical names. The page for catalogue entry E03699 contains an oracle specimen and lacks a bronze specimen. The second reply reports that absence. Both strips include the model's last written cell before its autonomous stop. \textbf{b}, Six new selection frames per language were each tested on three name pairs in both directions. All six decisions had to be correct.}
+\begin{multicols}{2}
+\section*{Selecting and explaining}
+On distinguishable page answers the shared reader produced both required images in 350/420 English and 420/420 Chinese trials. It followed four of four new English full-history requests and two of four Chinese ones. A further bilingual author panel gave seven of ten complete selection frames in each language. In each language all 18 wrong choices on this panel selected the excluded stage. Twenty-eight English requests overlapped the primary panel. Exact scores on previously used questions remain available. \repo{references/shared_stage_reader_result.md}{Scores and raw replies}.
+\columnbreak
+\section*{Cost of a stopped reply}
+The shared reader used 262,152 coefficients and intercepts, with a 226,612-parameter recurrent writer. On one three-stage page, all 320 newly executed replies across four readers reproduced their recorded pixels and stops. Median shared-reader response time on one CPU thread was 4.31\,ms, including the writer, versus 3.38\,ms with canonical names. Inputs were already decoded. All 1,920 training instructions naming two or more recognized stages asked for a single stage. Chinese questions using the names as examples could still elicit only one specimen. Complete, grounded explanation across natural pages remains open. \repo{references/evidence/shared_stage_v1/latency.json}{Timing and replay}.
+\end{multicols}
