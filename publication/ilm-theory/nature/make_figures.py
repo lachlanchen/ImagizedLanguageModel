@@ -1044,6 +1044,11 @@ def main():
         num("OpsLearner", round(ops["learner_e65"]["operations_per_token"], -3), "{:,.0f}")
         num("OpsNetwork", ops["network"]["operations_per_token_to_train"] / 1e6, "{:.0f}")
         num("OpsRatio", round(ops["ratio_to_train"]["e65"], -2), "{:,.0f}")
+        if "e70" in ops["ratio_to_train"]:
+            num("OpsRatioBuilt", round(ops["ratio_to_train"]["e70"], -2), "{:,.0f}")
+        if "e70_with_learned_field" in ops["ratio_to_train"]:
+            num("OpsRatioField", round(ops["ratio_to_train"]["e70_with_learned_field"], -2), "{:,.0f}")
+            num("OpsField", round(ops["learner_e70_with_learned_field"]["operations_per_token"], -3), "{:,.0f}")
     reach = load("minimind_baseline/network_by_context_length.json")
     if reach:  # development: how far back the network's lead reaches
         byk = sorted((int(k), v) for k, v in reach["by_context_length"].items())
