@@ -12,6 +12,10 @@ Maintain the main paper as a standalone research article about the current evide
 
 ## Model-work priority
 
+The whole-sentence visual writer and transfer to unfamiliar dictionary pages are complete. The Wikipedia writer gained three complete revisions on the 32 unselected cases. On the 24 English naming questions the contextual passage reader retained 22 reasons and the edited writer retained 18. No arm produced a complete grounded two-sentence answer. The public PNG interface defaults to the reader. Use [the transfer result](references/visual_boundary_origin_result.md), its original PNGs and the engineering goal for the next composition trial.
+
+Claude's 50-million-token E66 experiment and the identical-memory endpoint replay are complete. The full-corpus extension has its own registered protocol, checkpoints and single GPU owner. Read the private handoff and the actual completion receipts before scheduling another GPU fit. Its two conditions use the same 342,118,730-token training stream, with the first 50 million verified exactly against E66. The independent optical writing tests have separate data and costs.
+
 The frozen full-page word-memory diagnostic is complete. Read
 `references/book_page_word_memory_result.md`. All 19,745 outputs have an independent
 pixel recount. Full-page memory scored 109/3,949 against 56 with clipped memory,
