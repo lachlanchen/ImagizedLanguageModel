@@ -1,0 +1,21 @@
+# Writing a sentence around an attested origin
+
+Asked to explain *Manitoba* from a pictured dictionary entry, the writer supplied “The name is” and continued with the source's two proposed forms in Canadian syllabics. It retained the location that motivated the name. When that location was changed on the page, it wrote the changed location. The output in the example is the grayscale PNG produced by the model. The writer emitted the prefix from learned ink operations and copied the continuing phrase. [Pictured question](../models/attested_openings/example/question.png) · [Input page](../models/attested_openings/example/page.png) · [Complete answer](../models/attested_openings/example/answer.png)
+
+The writer scans the retrieved passage in reading order. At each punctuation-delimited clause opening it counts which attested edit followed similar training ink. It may add an observed prefix, reuse the pictured headword, change the case of the first glyph or keep the clause. Everything after that first cell stays in order. This constrained mechanism speaks to a common property of dictionary prose: a phrase such as “From Ojibwe …” gives evidence but leaves a reader to supply the grammatical subject.
+
+From a release of 384,181 English etymology records, a fixed training grammar found 106 eligible authored clauses from 105 training families. It paired these with versions missing a subject or auxiliary, and also trained identity on the intact clauses. The texts were rendered into the font of the optical reader. On 29 separately held authored clauses, the three-word-context model restored the exact missing opening for 13. The one-opening-word control restored 10, and quotation restored zero. All three preserved all 29 intact sentences. Neither learned writer is trained to introduce a genuinely missing second fact. [Training grammar, exclusions and timing](evidence/attested_openings/fit.json) · [Weights and inference](../models/attested_openings/)
+
+| Original 16 natural dictionary entries | Quotation | First word | Up to three words |
+|---|---:|---:|---:|
+| Central etymology and qualification preserved | 14 | 14 | 14 |
+| Complete supported answer in two sentences | 1 | 1 | 1 |
+| Complete two-sentence answer with new wording | 0 | 0 | 0 |
+| Grounded standalone answer of any positive sentence count, exploratory | 5 | 12 | 12 |
+| Standalone answer with new wording, exploratory | 0 | 7 | 7 |
+| Unsupported assertions | 0 | 0 | 0 |
+| Both versions of a changed source fact preserved, out of eight | 8 | 8 | 8 |
+
+The registered two-sentence writing gate failed. The one-word control uses the same first pictured word and pools all subsequent contexts. Pooling every word as well would make identity a most frequent action, since every edited observation has an identity partner and ties favor identity. The longer-context variant's gain in exact reconstruction did not change the natural-entry headline scores. On *Celsius*, the passage reader selected the surname derivation and omitted the astronomer whose name the scale bears. A grammatical opening cannot recover the missing evidence. The first review used 36 masked, verified readings for 72 free image replies; two implementation collaborators assessed disjoint sets, without independent human adjudication. The standalone measure was introduced after inspection of masked examples and before joining judgments to model identity. [Prospective primary protocol](attested_clause_openings_protocol.md) · [Original source and answer archive](../publication/ilm-nature/evidence/attested_opening_pages.zip) · [All judgments and counts](evidence/attested_openings/result.json) · [Fresh standalone confirmation design](standalone_etymology_confirmation_protocol.md)
+
+Lean verifies that dividing observations into contexts improves the best achievable empirical number of correct choices exactly when at least one context strictly favors a different action from the pooled choice. It also bounds the error when different true bindings present the same available observation. These statements concern the information and reachable decisions of a learner. Its actual held accuracy still has to be measured. [Lean source](../formal/span_list/OpeningContextRisk.lean) · [Axiom audit](evidence/attested_openings/axioms.txt)

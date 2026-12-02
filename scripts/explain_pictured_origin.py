@@ -31,7 +31,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument(
         "--writer",
-        choices=("reader", "literal", "learned", "ordinary", "witnessed"),
+        choices=("reader", "literal", "learned", "ordinary", "witnessed", "opening"),
         default="reader",
     )
     args = parser.parse_args()
@@ -52,7 +52,14 @@ def main():
             reader = PassageReader(MODELS / "visual_reason_passage" / "contextual.npz")
             selected, _ = reader.answer(page, question)
             answer = picture(selected)
-            if selected and args.writer != "reader":
+            if selected and args.writer == "opening":
+                from ilm.visual_lm.attested_openings import OpeningWriter
+                from ilm.visual_lm.natural_reason import read_runs
+
+                writer = OpeningWriter(MODELS / "attested_openings")
+                groups, _ = writer.answer(read_runs(page)[0], selected, "context")
+                answer = grouped_picture(groups)
+            elif selected and args.writer != "reader":
                 writer = ClauseBoundaryWriter(
                     MODELS / "visual_clause_boundary", args.writer
                 )
