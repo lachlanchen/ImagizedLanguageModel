@@ -922,6 +922,12 @@ So the units read bounded inputs, each solves a convex problem, and \cref{thm:re
 
 Registered (E72) on the first $2^{26}$ tokens and measured on the second half with tables of $2^{22}$ cells, the field with a readout for each kind of last sign lowers the loss by 0.139 bits per token against the plain learner (0.10 predicted) and by 0.110 on top of the passage superposed; its gain grows through the stream (0.136 over the third quarter, 0.143 over the last). Development one doubling earlier had shown 0.185: the test kept three quarters of it, where the counted views of E68 and E69 kept a third to a half of theirs. It costs 1.34 times the processor time; its peak memory, 4.1 GB, was over the 4.0 GB registered. By its rule the field joins the next learner at the baseline's scale.
 
+\begin{theorem}[Signs built from parts]\label{thm:fieldparts}
+If each sign's vector is the sum of the vectors of its parts, $u(x) = \sum_{p \in P(x)} w_p$, then the field is the superposition of the parts' vectors, each weighted by its own share: $h_t = \sum_p \bigl(\sum_{k<t,\ p \in P(x_k)} \lambda^{t-1-k}\bigr) w_p$. (\texttt{IlmTheory.Field})
+\end{theorem}
+
+So a character's components, or a word's letters, can carry the meaning images, and a part met in many signs is one image seen through all of them; the field of a page is then the field of its parts.
+
 \begin{theorem}[A sign's vector moves the field by its share]\label{thm:fieldshare}
 Let the signs of the text be $x_0, x_1, \dots$ and change the vector of one sign $s$ by $\delta$. Then the field after $t$ signs changes by exactly $w_s(t)\,\delta$, where $w_s(t) = \sum_{k<t,\ x_k = s} \lambda^{t-1-k}$ is the sign's share in the field; a sign that has not stood in the text has no share. (\texttt{IlmTheory.Field})
 \end{theorem}
