@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+Este modelo de 696.309 parámetros se entrenó con 28.469 entradas etimológicas en inglés. Lee la pregunta y los datos en imágenes y escribe la respuesta en otra imagen. Al cambiar por separado la forma anterior y la lengua de origen, escribió ambos datos y se detuvo en las cuatro versiones de la página para 237 de 240 familias reservadas. Nueve de las doce primeras respuestas añadieron detalles sin respaldo. Funciona en CPU. [Ejecutar el modelo](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
+
+![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)
+
 En 32 libros en inglés excluidos del entrenamiento, ampliar el contexto de cinco a 256 glifos mejoró ligeramente la predicción del siguiente glifo. Al continuar su propia escritura, el modelo de contexto largo reprodujo las dos primeras palabras de 11 de 998 pasajes, frente a 13 del modelo de contexto corto. De 500 pares de preguntas en los que cambiar la premisa invertía la respuesta correcta, acertó ambas en seis pares. La figura muestra dos salidas reales para el mismo pasaje. [PDF](../publication/ilm-nature/manuscript.pdf) · [Resultados e imágenes originales](../references/optical_field_result.md)
 
 ![Resultados e imágenes originales](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)

@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+696,309 パラメータのモデルを英語の語源項目 28,469 件で学習させました。質問と資料を画像で読み、回答も画像で出力します。元の語形と出典言語を別々に入れ替えたところ、未学習の 240 語族中 237 語族で、4 通りすべてのページについて両方の情報を書いて自ら停止しました。最初の 12 件の回答のうち 9 件には資料にない説明が含まれました。CPU で実行できます。 [実行方法](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
+
+![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)
+
 学習に使っていない英語の本32冊で、直前の5字形から256字形まで文脈を広げると、次の字形の予測はわずかに改善した。自分の出力に続けて書かせると、原文の冒頭2語を再現できたのは、長い文脈で998件中11件、短い文脈で13件だった。前提を変えると正解が入れ替わる500組の問題で、長い文脈のモデルが両方に正解したのは6組だった。図は同じ入力から得た実際の出力を示す。 [PDF](../publication/ilm-nature/manuscript.pdf) · [結果と出力画像](../references/optical_field_result.md)
 
 ![結果と出力画像](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)

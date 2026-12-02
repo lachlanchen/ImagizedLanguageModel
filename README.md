@@ -2,6 +2,10 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+This 696,309-parameter writer learned from 28,469 English dictionary entries. Given a pictured question and pictured facts, it wrote *From Latin infundibulum.* On 237 of 240 held word families it included both independently changed source values and stopped on all four page variants. Nine of the first twelve replies added unsupported detail. The current checkpoint runs on CPU. [Run the writer](models/pictured_origin_prose/) · [PDF](publication/ilm-nature/manuscript.pdf)
+
+![ILM](publication/ilm-nature/figures/Writing_from_two_source_facts.png)
+
 A visual reader trained on pictured requests returned both answers for **240/240** fresh English headwords under direct questions. It also handled **120/240** when both fields were named and their roles exchanged. Across five English and Chinese contrasts, just **5/30 distinct two-slot wording pairs** yielded the right reciprocal preference. The new figure includes the actual selected images and a reversal. [Run the reader](models/lexical_request/) · [All scores](references/lexical_request_transfer_result.md) · [Paper](publication/ilm-nature/manuscript.pdf)
 
 ![Visual request transfer and original selected images](publication/ilm-nature/figures/Interpreting_a_pictured_request.png)

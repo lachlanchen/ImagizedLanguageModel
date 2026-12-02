@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+这个 696,309 参数的模型用 28,469 条英文词源记录训练，读取图片中的问题和资料，直接输出答案图像。测试时分别替换前身词和来源语言，240 个未参与训练的词族中有 237 个在四种页面上都写出了两个值并自行停止。按预定顺序检查前 12 个回答，有 9 个添加了缺乏依据的细节。可在 CPU 上运行。 [运行模型](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
+
+![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)
+
 在 32 本未参与训练的英文书上，将视觉上下文从 5 个字形扩展到 256 个，略微改善了下一个字形的预测。让模型接着自己写出的内容往下写，长上下文模型在 998 段中写对了原文开头的两个词 11 次，短上下文模型写对 13 次。改变前提会使正确答案互换，在 500 对这类题中，长上下文模型只有 6 对两题都答对。图中展示同一提示下模型实际输出的两幅图像。 [PDF](../publication/ilm-nature/manuscript.pdf) · [结果与原始图像](../references/optical_field_result.md)
 
 ![结果与原始图像](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)
