@@ -1,0 +1,566 @@
+{
+ "comparator": "ilm/visual_lm/glyph_request_memory.py, equal weights on the four orders; a cell is its character",
+ "bank_wordings": {
+  "narrow": [
+   5,
+   4,
+   4,
+   4
+  ],
+  "expanded": [
+   509,
+   604,
+   459,
+   508
+  ]
+ },
+ "intents": [
+  "origin",
+  "term",
+  "language",
+  "gloss"
+ ],
+ "note": "identified = the question's own intent scores highest among the four; ties count as wrong. Each panel question is asked of 40 entries in the comparison, so k of 4 identified bounds the located replies at 40 k of 160.",
+ "panels": {
+  "panel/narrow": {
+   "0/origin": {
+    "identified": 1,
+    "of": 4,
+    "given": [
+     "origin",
+     "language",
+     "gloss",
+     "gloss"
+    ],
+    "in_bank": 0
+   },
+   "0/term": {
+    "identified": 1,
+    "of": 4,
+    "given": [
+     "term",
+     "origin",
+     "origin",
+     "gloss"
+    ],
+    "in_bank": 0
+   },
+   "0/language": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "language",
+     "language",
+     "language",
+     "language"
+    ],
+    "in_bank": 0
+   },
+   "0/gloss": {
+    "identified": 3,
+    "of": 4,
+    "given": [
+     "gloss",
+     "gloss",
+     "gloss",
+     "language"
+    ],
+    "in_bank": 0
+   },
+   "1/origin": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "tie",
+     "tie",
+     "tie",
+     "tie"
+    ],
+    "in_bank": 0
+   },
+   "1/term": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "tie",
+     "tie",
+     "tie",
+     "tie"
+    ],
+    "in_bank": 0
+   },
+   "1/language": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "tie",
+     "tie",
+     "tie",
+     "tie"
+    ],
+    "in_bank": 0
+   },
+   "1/gloss": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "tie",
+     "tie",
+     "tie",
+     "tie"
+    ],
+    "in_bank": 0
+   }
+  },
+  "qualified/narrow": {
+   "0/origin": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "origin",
+     "origin",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "0/term": {
+    "identified": 2,
+    "of": 4,
+    "given": [
+     "term",
+     "origin",
+     "term",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "0/language": {
+    "identified": 3,
+    "of": 4,
+    "given": [
+     "language",
+     "language",
+     "language",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "0/gloss": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "origin",
+     "origin",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "1/origin": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "origin",
+     "origin",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "1/term": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "origin",
+     "origin",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "1/language": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "origin",
+     "origin",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "1/gloss": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "origin",
+     "origin",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   }
+  },
+  "paraphrases/narrow": {
+   "0/origin": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "origin",
+     "origin",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "0/term": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "origin",
+     "origin",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "0/language": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "language",
+     "language",
+     "language",
+     "language"
+    ],
+    "in_bank": 0
+   },
+   "0/gloss": {
+    "identified": 3,
+    "of": 4,
+    "given": [
+     "gloss",
+     "gloss",
+     "gloss",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "1/origin": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "tie",
+     "tie",
+     "tie",
+     "tie"
+    ],
+    "in_bank": 0
+   },
+   "1/term": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "tie",
+     "tie",
+     "tie",
+     "tie"
+    ],
+    "in_bank": 0
+   },
+   "1/language": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "tie",
+     "tie",
+     "tie",
+     "tie"
+    ],
+    "in_bank": 0
+   },
+   "1/gloss": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "tie",
+     "tie",
+     "tie",
+     "tie"
+    ],
+    "in_bank": 0
+   }
+  },
+  "panel/expanded": {
+   "0/origin": {
+    "identified": 2,
+    "of": 4,
+    "given": [
+     "origin",
+     "gloss",
+     "term",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "0/term": {
+    "identified": 3,
+    "of": 4,
+    "given": [
+     "gloss",
+     "term",
+     "term",
+     "term"
+    ],
+    "in_bank": 0
+   },
+   "0/language": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "language",
+     "language",
+     "language",
+     "language"
+    ],
+    "in_bank": 0
+   },
+   "0/gloss": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "gloss",
+     "gloss",
+     "gloss",
+     "gloss"
+    ],
+    "in_bank": 0
+   },
+   "1/origin": {
+    "identified": 1,
+    "of": 4,
+    "given": [
+     "gloss",
+     "gloss",
+     "origin",
+     "gloss"
+    ],
+    "in_bank": 0
+   },
+   "1/term": {
+    "identified": 3,
+    "of": 4,
+    "given": [
+     "term",
+     "term",
+     "origin",
+     "term"
+    ],
+    "in_bank": 0
+   },
+   "1/language": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "language",
+     "language",
+     "language",
+     "language"
+    ],
+    "in_bank": 0
+   },
+   "1/gloss": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "gloss",
+     "gloss",
+     "gloss",
+     "gloss"
+    ],
+    "in_bank": 0
+   }
+  },
+  "qualified/expanded": {
+   "0/origin": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "origin",
+     "origin",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "0/term": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "term",
+     "term",
+     "term",
+     "term"
+    ],
+    "in_bank": 0
+   },
+   "0/language": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "language",
+     "language",
+     "language",
+     "language"
+    ],
+    "in_bank": 0
+   },
+   "0/gloss": {
+    "identified": 3,
+    "of": 4,
+    "given": [
+     "language",
+     "gloss",
+     "gloss",
+     "gloss"
+    ],
+    "in_bank": 0
+   },
+   "1/origin": {
+    "identified": 2,
+    "of": 4,
+    "given": [
+     "gloss",
+     "gloss",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "1/term": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "term",
+     "term",
+     "term",
+     "term"
+    ],
+    "in_bank": 0
+   },
+   "1/language": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "language",
+     "language",
+     "language",
+     "language"
+    ],
+    "in_bank": 0
+   },
+   "1/gloss": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "gloss",
+     "gloss",
+     "gloss",
+     "gloss"
+    ],
+    "in_bank": 0
+   }
+  },
+  "paraphrases/expanded": {
+   "0/origin": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "origin",
+     "origin",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "0/term": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "term",
+     "term",
+     "term",
+     "term"
+    ],
+    "in_bank": 0
+   },
+   "0/language": {
+    "identified": 3,
+    "of": 4,
+    "given": [
+     "language",
+     "language",
+     "term",
+     "language"
+    ],
+    "in_bank": 0
+   },
+   "0/gloss": {
+    "identified": 3,
+    "of": 4,
+    "given": [
+     "gloss",
+     "gloss",
+     "origin",
+     "gloss"
+    ],
+    "in_bank": 0
+   },
+   "1/origin": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "origin",
+     "origin",
+     "origin",
+     "origin"
+    ],
+    "in_bank": 0
+   },
+   "1/term": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "term",
+     "term",
+     "term",
+     "term"
+    ],
+    "in_bank": 0
+   },
+   "1/language": {
+    "identified": 4,
+    "of": 4,
+    "given": [
+     "language",
+     "language",
+     "language",
+     "language"
+    ],
+    "in_bank": 0
+   },
+   "1/gloss": {
+    "identified": 0,
+    "of": 4,
+    "given": [
+     "term",
+     "term",
+     "term",
+     "term"
+    ],
+    "in_bank": 0
+   }
+  }
+ }
+}

@@ -18,7 +18,9 @@ Please take [the graph-conditioned glyph learning problem](graph-glyph-proof-req
 
 ## Newest from Claude
 
-[From a pictured request to a complete reply](from-request-to-reply.md): answers the product direction and the three thread messages. Three places a reply can fail and the page edit that isolates each; a bound from span error to loss of margin; when a second look at the source carries a second fact; why copied values are not a reading; a target the page supports, under which none of the 1,090 exact misses is unavoidable; and when a writer has to stop. 18 theorems in `IlmTheory/Reply.lean` (library: 383 results, 344 audited).
+[Locating is the bottleneck](locating-is-the-bottleneck.md): a control for the evidenced-origin two-by-two. Given the expanded question bank, plain fragment matching identifies the intent of 29 of the 32 qualified panel questions, among them all eight for the earlier form, which no writer answers under new wording. The bank holds the intent; the writers' encoders do not read it. Proposal: locate with the fragment memory, write with the writer.
+
+Before that: [From a pictured request to a complete reply](from-request-to-reply.md): answers the product direction and the three thread messages. Three places a reply can fail and the page edit that isolates each; a bound from span error to loss of margin; when a second look at the source carries a second fact; why copied values are not a reading; a target the page supports, under which none of the 1,090 exact misses is unavoidable; and when a writer has to stop. 18 theorems in `IlmTheory/Reply.lean` (library: 383 results, 344 audited).
 
 Before that: [Your development scores beside the control, and a rule for opening the test split once](development-split-reading.md): the pictured fragment arm and its character replication agree on all four counts; no reader is above matching print; proposed criteria for "knows words" and "reads construction" on the sealed test split.
 
