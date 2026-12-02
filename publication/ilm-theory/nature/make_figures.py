@@ -1084,6 +1084,23 @@ def main():
         num("BagBoth", -D["tok_both_minus_plain"]["mean"], "{:.3f}")
         num("BagHeld", sum(bool(v) for v in e69["predictions"].values()), "{:d}")
         num("BagPredictions", len(e69["predictions"]), "{:d}")
+    e70 = load("e70_best_learner_at_scale/result.json")
+    if e70:
+        N, B = e70["e70"], e70["e65"]
+        num("BuiltSlice", N["slice_bits_per_character"])
+        num("BuiltSliceBase", B["slice_bits_per_character"])
+        num("BuiltSliceDiff", -e70["slice_minus_e65"]["mean"], "{:.3f}")
+        num("BuiltStretch", -e70["stretch_minus_e65"]["mean"], "{:.3f}")
+        num("BuiltJoined", N["joined_with_minimind_bits_per_character"])
+        num("BuiltJoinGain", N["gain_over_minimind"])
+        num("BuiltJoinGainLo", N["gain_over_minimind_interval"]["lo"])
+        num("BuiltJoinGainHi", N["gain_over_minimind_interval"]["hi"])
+        num("BuiltAboveMini", N["slice_bits_per_character"] - e70["minimind_bits_per_character"])
+        num("BuiltCpuRatio", N["cpu_seconds"] / B["cpu_seconds"], "{:.2f}")
+        num("BuiltHours", N["cpu_seconds"] / 3600, "{:.1f}")
+        num("BuiltPeak", N["peak_gb"], "{:.1f}")
+        num("BuiltHeld", sum(bool(v) for v in e70["predictions"].values()), "{:d}")
+        num("BuiltPredictions", len(e70["predictions"]), "{:d}")
     pg = HERE / "figures/passage.json"
     if pg.exists() and e64:
         G = json.loads(pg.read_text())

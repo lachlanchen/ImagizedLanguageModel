@@ -1,0 +1,89 @@
+{
+ "protocol": "references/best_learner_at_scale_protocol.md",
+ "tokens": 298838002,
+ "minimind_bits_per_character": 2.3345697527164457,
+ "e65": {
+  "slice_bits_per_character": 3.104142687917701,
+  "share_of_the_learner": 0.2,
+  "development_join_by_share": {
+   "0.05": 2.2850237600868897,
+   "0.1": 2.261380958325692,
+   "0.15": 2.252100230325814,
+   "0.2": 2.2506709977219588,
+   "0.25": 2.2547008895043232,
+   "0.3": 2.2630637689036694,
+   "0.35": 2.275187120015602,
+   "0.4": 2.290799683777792,
+   "0.5": 2.33235020619816
+  },
+  "joined_with_minimind_bits_per_character": 2.1884035611533306,
+  "gain_over_minimind": 0.14616619156311514,
+  "gain_over_minimind_interval": {
+   "mean": 0.14616619156311558,
+   "lo": 0.13787113318933608,
+   "hi": 0.1544443619416393
+  },
+  "stretch_bits_per_token": 4.081547494541523,
+  "cpu_seconds": 11489.348399708,
+  "peak_gb": 7.348048
+ },
+ "e70": {
+  "slice_bits_per_character": 2.9893253617522166,
+  "share_of_the_learner": 0.2,
+  "development_join_by_share": {
+   "0.05": 2.2772535760957275,
+   "0.1": 2.2492182573451447,
+   "0.15": 2.236204378379319,
+   "0.2": 2.231344130305936,
+   "0.25": 2.232097232428626,
+   "0.3": 2.237254494259955,
+   "0.35": 2.24618701341819,
+   "0.4": 2.2585791542721894,
+   "0.5": 2.2934420063410643
+  },
+  "joined_with_minimind_bits_per_character": 2.1673407615378566,
+  "gain_over_minimind": 0.16722899117858908,
+  "gain_over_minimind_interval": {
+   "mean": 0.16722899117858936,
+   "lo": 0.15855699218073138,
+   "hi": 0.17575359785335215
+  },
+  "stretch_bits_per_token": 3.9348963900808642,
+  "cpu_seconds": 12714.783310644,
+  "peak_gb": 7.326212,
+  "cells": 1409286144,
+  "cells_used": 0.7434267749389013
+ },
+ "stretch_minus_e65": {
+  "mean": -0.14665110446065888,
+  "lo": -0.1473736513087022,
+  "hi": -0.1459379287040556
+ },
+ "slice_minus_e65": {
+  "mean": -0.11481732616548404,
+  "lo": -0.12161650268130476,
+  "hi": -0.10774506030383398
+ },
+ "joined_minus_e65_joined": {
+  "mean": -0.02106279961547378,
+  "lo": -0.023241040084860033,
+  "hi": -0.019090812262141446
+ },
+ "by_block_of_2_26_tokens": [
+  -0.09771860265241017,
+  -0.14036370294023293,
+  -0.17350510290664012,
+  -0.14829423529972452,
+  -0.14839093388254776
+ ],
+ "predictions": {
+  "the_slice": false,
+  "still_not_the_baseline": true,
+  "closer_to_the_baseline": false,
+  "the_stretch": false,
+  "cost": true
+ },
+ "decisions": {
+  "these_become_the_librarys_settings_for_a_large_chinese_text": false
+ }
+}
