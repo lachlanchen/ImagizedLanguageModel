@@ -268,6 +268,10 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
     FS, FD = fdec.shape[0], fvec.shape[1]
     fx = np.zeros(FS * FD)
     flr = par[20] * 1e-6
+    FL = par[21] if FLD == 1 else 0  # the vectors of the last FL signs learn too: one step down the readouts' loss, by the share each has in the field
+    vlr = par[22] * 1e-6
+    gx = np.zeros(FS * FD)  # what the readouts would have wanted of the field, summed over the questions of the path
+    finv = np.zeros(max(FS, 1))
     FG = 1 if (FLD == 1 and fgw.shape[0] > 1) else 0  # a second readout of the field for each kind of last sign
     NG = fgw.shape[0] // max(fw.shape[0], 1) if FG == 1 else 1
     gk = 0
@@ -433,8 +437,10 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                 for i in range(FD):
                     nn += fstate[sc, i] * fstate[sc, i]
                 nn = 1.0 / np.sqrt(nn) if nn > 0.0 else 0.0
+                finv[sc] = nn
                 for i in range(FD):
                     fx[sc * FD + i] = fstate[sc, i] * nn
+                    gx[sc * FD + i] = 0.0
         total = 0.0
         s = ids[t] if given else -1
         j, d = root, 0
@@ -829,6 +835,13 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     wcell[i] = wkk[q] | (np.uint32(a0) << np.uint32(8)) | (np.uint32(a1) << np.uint32(16))
                 if FLD == 1:  # the field's unit: one step down its own logistic loss
                     ef = (y - _sq(_clip(s0 + zf, 14.0))) * flr
+                    if FL > 0:
+                        eg = ef / flr
+                        for i in range(FS * FD):
+                            gx[i] += eg * fw[j, i]
+                        if FG == 1:
+                            for i in range(FS * FD):
+                                gx[i] += eg * fgw[j * NG + gk, i]
                     for i in range(FS * FD):
                         fw[j, i] += ef * fx[i]
                     if FG == 1:
@@ -933,6 +946,21 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     if m >= match_min:
                         mlen, mptr = m, cand
             mtab[mi] = t + 1
+        if FL > 0 and learn:  # the vectors of the last FL signs take a step along what the readouts wanted of the field, each by its weight in it
+            for sc in range(FS):
+                dt = 0.0
+                for i in range(FD):
+                    dt += fx[sc * FD + i] * gx[sc * FD + i]
+                for i in range(FD):  # through the normalisation of the scale's block
+                    gx[sc * FD + i] = (gx[sc * FD + i] - fx[sc * FD + i] * dt) * finv[sc] * vlr
+            for a in range(FL):
+                if t - 1 - a < 0:
+                    break
+                c = ids[t - 1 - a]
+                for sc in range(FS):
+                    wa = fdec[sc] ** a
+                    for i in range(FD):
+                        fvec[c, i] += wa * gx[sc * FD + i]
         if FLD == 1:  # every sign adds its vector to the field, which decays at each time scale
             for sc in range(FS):
                 for i in range(FD):
@@ -1002,11 +1030,13 @@ class Mixer:
     field, normalised scale by scale, and learns online (step `field_rate`) what it says about the answer: a context
     is known by where it stands in a continuous space, so contexts never met but like ones met share what was learned.
     field_gate_depth: if d > 0, a second readout of the field for each kind of last sign (its branch at depth d), added
-    to the first: the meaning of the passage read differently after different kinds of sign."""
+    to the first: the meaning of the passage read differently after different kinds of sign. field_learn: if K > 0, the
+    vectors of the last K signs learn too: after each sign, each takes a step (field_vector_rate) along what the readouts
+    would have wanted of the field, through its normalisation, weighted by its share in the field at each time scale."""
 
     STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp", "bfam", "fcell", "wf_prev", "wf_own", "wcell", "ww_prev", "ww_own", "mvec", "mstate", "fstate", "fw", "fgw")
 
-    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, bag_last_depth=0, field_vectors=None, field_scales=(), field_rate=0.01, field_gate_depth=0, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, bag_last_depth=0, field_vectors=None, field_scales=(), field_rate=0.01, field_gate_depth=0, field_learn=0, field_vector_rate=0.01, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
@@ -1038,8 +1068,8 @@ class Mixer:
             raise ValueError("compact cells keep a sign below 65,536 and counts up to 127")
         if len(self.runs) and n > 65536:
             raise ValueError("the memories of what followed (runs=) hold signs below 65,536")
-        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage)), int(bag_family is not None), int(bag_words), int(meaning_bits) if meaning_vectors is not None else 0, int(bag_last_depth), 0, round(field_rate * 1e6)], np.int64)
-        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words), meaning_bits=int(meaning_bits), bag_last_depth=int(bag_last_depth), field_scales=[float(x) for x in field_scales], field_rate=float(field_rate), field_gate_depth=int(field_gate_depth))
+        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage)), int(bag_family is not None), int(bag_words), int(meaning_bits) if meaning_vectors is not None else 0, int(bag_last_depth), 0, round(field_rate * 1e6), int(field_learn), round(field_vector_rate * 1e6)], np.int64)
+        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words), meaning_bits=int(meaning_bits), bag_last_depth=int(bag_last_depth), field_scales=[float(x) for x in field_scales], field_rate=float(field_rate), field_gate_depth=int(field_gate_depth), field_learn=int(field_learn), field_vector_rate=float(field_vector_rate))
         if field_gate_depth > 0 and len(field_scales) and field_vectors is not None:  # the kinds of sign: the branches of the code at that depth
             d = int(field_gate_depth)
             br = np.array([tree["node"][c, d] if tree["length"][c] > d else -1 - c for c in range(n)])
