@@ -1,0 +1,13 @@
+\pageheading{Does recognizing a subject and finite verb improve a split?}
+\displayfigure{Subjects_and_finite_predicates_in_pictured_replies.pdf}{Grammatical and faithful replies on 32 further passages}{\textbf{a}, Both masked model readers must credit each property. \textbf{b}, First difference in complete credit between reviewed and ordered choice, in source order (33056). “The episode was” supplies the missing subject and auxiliary. \textbf{c}, Sole complete loss (33065). The first sentences are identical. Both readers accepted the second sentence beginning “although”. The ordered reply repeats the filing and breaks the concession. Only white spacing has been reduced. \repo{models/finite_subject_writer/examples}{Full source and answer images}.}
+\begin{multicols}{2}
+\section*{Reading the candidate clauses}
+We trained on 14,452 sentences with annotated subjects and finite predicates from the English Web Treebank and Georgetown University Multilayer corpus. For each candidate clause the reader estimated the probability that both roles occurred. We added its log probability to the reviewed chooser's score. Both readers used the same word images. Only the ordered reader conditioned transitions on the previous tag. Reversing word images changed the ordered probability by over one percentage point on 194/203 clauses. The pooled probabilities agreed to numerical precision. \repo{references/evidence/finite_subject_writer/probability_replay.json}{Reversal test}.
+
+The 32 passages were held from these fits by exact image within the DiscoFuse training release. All four choices shared 103 candidates. Readers graded 55 distinct source--reply transcriptions. Fragments could earn meaning credit. Complete replies also required two grammatical standalone sentences.
+\columnbreak
+\section*{More complete replies, fewer faithful ones}
+Ordered reading gave 14 complete replies, compared with seven by rule support, eight by reviewed choice and ten by order-free reading. It gained seven and lost one against reviewed choice, five and one against order-free reading (two-sided paired sign tests, $P=0.070$ and $0.219$). Both net gains exceeded the required four and two.
+
+Grammar credit rose from 14 to 20 relative to reviewed choice. On meaning alone, one gain and three losses lowered the count from 23 to 21, missing the fidelity requirement. The source says the band “left for their next destination”. The ordered reply begins its second sentence with “The band was left”. The panel may include near duplicates and has only model ratings. \repo{references/evidence/finite_subject_writer/result.json}{Paired outcomes}.
+\end{multicols}
