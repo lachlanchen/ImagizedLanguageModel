@@ -8,6 +8,13 @@ scripts/gpu/prepare_like_text.py and scripts/gpu/train_beside_like_text.py. Ever
 probabilities of each token and compared with the logged one. Checkpoints are chosen on the development tokens;
 differences are taken token by token on the test tokens with 95% intervals over blocks of 512 tokens. Writes
 references/evidence/e66b_like_text/setting_<A|B>.json and refuses to overwrite it.
+
+The registered reading uses every development and test token. Two additions asked for by the workstation, which
+change no registered number: `--drop-dev-tail N --drop-test-head M` adds the same reading without the tokens of a
+document that lies across the cut between the two intervals (setting A: 36 and 38), under `without_shared_document`;
+and every time to a quality is given with and without the seconds of the memory's pass, which the joined arms pay
+once and the plain network does not. A quality not reached inside the budget is reported as not reached, with the
+budget, and is never replaced by a number.
 """
 
 import argparse
@@ -33,6 +40,8 @@ def main():
     ap.add_argument("--setting", choices=("A", "B"), required=True)
     ap.add_argument("--out", default="")
     ap.add_argument("--times", default="900,1800", help="the two registered moments in seconds (other values only for a smoke test)")
+    ap.add_argument("--drop-dev-tail", type=int, default=0, help="sensitivity: leave out the last N development tokens (a document shared with the test interval)")
+    ap.add_argument("--drop-test-head", type=int, default=0, help="sensitivity: leave out the first N test tokens (the same document)")
     a = ap.parse_args()
     runs = Path(a.runs)
     out = Path(a.out) if a.out else ROOT / f"references/evidence/e66b_like_text/setting_{a.setting}.json"
@@ -115,6 +124,55 @@ def main():
         predictions=predictions, held=sum(bool(v) for v in predictions.values()), of=len(predictions),
         curves=dict(plain=slim(plain), beside=slim(beside)),
     )
+    budget = max(r["seconds"] for r in plain + beside)
+    mem_s = float(memory.get("seconds", 0.0))
+    levels = sorted({at(beside, m)["test"]["joined"] for m in (early, late)} | {chosen["plain"]["test"]["network"]})  # exact values: each is reached by its own arm
+
+    def reach(rows, what, q, charge):
+        t = first_reaching(rows, what, q)
+        return dict(reached=t is not None, seconds=None if t is None else t + charge, not_reached_within=None if t is not None else budget + charge)
+
+    result["memory_pass_seconds"] = mem_s
+    result["time_to_quality"] = [
+        dict(test_bits_per_character=q,
+             plain_network=reach(plain, "network", q, 0.0),
+             joined_afterwards=dict(training_only=reach(plain, "joined", q, 0.0), with_memory_pass=reach(plain, "joined", q, mem_s)),
+             trained_beside=dict(training_only=reach(beside, "joined", q, 0.0), with_memory_pass=reach(beside, "joined", q, mem_s)))
+        for q in levels
+    ]
+    if a.drop_dev_tail or a.drop_test_head:
+        dcut = slice(0, len(pm["dev_frozen"]) - a.drop_dev_tail)
+        tcut = slice(max(a.drop_test_head - 1, 0), None)  # entry k of a saved array is token k + 1 of its interval
+
+        def rescored(arm):
+            rows = []
+            for line in (runs / arm / "log.jsonl").read_text().splitlines():
+                rec = json.loads(line)
+                z = np.load(runs / arm / "evals" / f"step_{rec['step']:08d}.npz")
+                pd_, pt_ = np.maximum(z["dev"].astype(np.float64), 1e-12)[dcut], np.maximum(z["test"].astype(np.float64), 1e-12)[tcut]
+                w = fit_share(pm["dev_frozen"][dcut], pd_)
+                rows.append(dict(step=rec["step"], dev_network=float(bits(pd_).mean()), dev_joined=float(bits(w * pm["dev_frozen"][dcut] + (1 - w) * pd_).mean()),
+                                 network=bits(pt_), joined=bits(w * pm["test_frozen"][tcut] + (1 - w) * pt_)))
+            return rows
+
+        sp, sb = rescored("plain"), rescored("beside")
+        pick = lambda rows, what: min(rows, key=lambda r: r[what])
+        tok = dict(plain=pick(sp, "dev_network")["network"], plain_joined=pick(sp, "dev_joined")["joined"], beside=pick(sb, "dev_joined")["joined"],
+                   memory=bits(pm["test_frozen"][tcut]))
+
+        def diff(x, y):
+            d = (tok[x] - tok[y]) * per["test"]
+            blocks = np.array([d[i : i + 512].mean() for i in range(0, len(d), 512)])
+            half = 1.96 * blocks.std(ddof=1) / np.sqrt(len(blocks))
+            return dict(mean=float(d.mean()), low=float(blocks.mean() - half), high=float(blocks.mean() + half), blocks=len(blocks))
+
+        result["without_shared_document"] = dict(
+            dropped=dict(dev_tail_tokens=a.drop_dev_tail, test_head_tokens=a.drop_test_head),
+            test_bits_per_character={k: float(v.mean() * per["test"]) for k, v in tok.items()},
+            differences={"memory minus plain": diff("memory", "plain"), "plain minus joined afterwards": diff("plain", "plain_joined"),
+                         "joined afterwards minus trained beside": diff("plain_joined", "beside")},
+            note="characters per token are those of the whole intervals",
+        )
     if a.setting == "B":
         result["decision_training_beside_is_more_efficient"] = bool(predictions[list(predictions)[2]] and reach_late is not None and reach_late >= 1.5 * late) if reach_late is not None else bool(predictions[list(predictions)[2]])
     out.parent.mkdir(parents=True, exist_ok=True)
