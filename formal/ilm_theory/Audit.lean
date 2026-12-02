@@ -282,6 +282,8 @@ open IlmTheory
 #print axioms IlmTheory.Field.scales_combine
 #print axioms IlmTheory.Field.scales_place_any_weights
 #print axioms IlmTheory.Field.linrec_is_bank_of_fields
+#print axioms IlmTheory.Field.scale_vectors_divide_freely
+#print axioms IlmTheory.Field.shared_vector_same_division
 #print axioms IlmTheory.Graph.stable_of_margin
 #print axioms IlmTheory.Graph.retrieval_stable
 #print axioms IlmTheory.Graph.margin_is_tight

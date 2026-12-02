@@ -2529,6 +2529,22 @@
    "audited": false
   },
   {
+   "id": "shared_vector_same_division",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "With one number for a sign, how its weight divides among the time scales is the same for every sign: whatever the readout's weights `w₁`, `w₂` at two scales, two signs' weights there stand in one proportion.",
+   "statement": "theorem shared_vector_same_division {σ : Type*} (w₁ w₂ : ℝ) (v : σ → ℝ) (c c' : σ) : (w₁ * v c) * (w₂ * v c') = (w₂ * v c) * (w₁ * v c')",
+   "audited": false
+  },
+  {
+   "id": "scale_vectors_divide_freely",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "With a number for each sign at each scale (`field_scale_vectors` in `ilm/mixer.py`) two signs can divide themselves differently, one wholly in the fast scale and the other wholly in the slow one, which no readout of one number a sign reproduces.",
+   "statement": "theorem scale_vectors_divide_freely : ∃ v₁ v₂ : Bool → ℝ, ¬ ∃ (w₁ w₂ : ℝ) (v : Bool → ℝ), ∀ c, v₁ c = w₁ * v c ∧ v₂ c = w₂ * v c",
+   "audited": false
+  },
+  {
    "id": "stable_of_margin",
    "module": "Graph",
    "kind": "theorem",
@@ -3651,7 +3667,7 @@
    "target": "attend_near"
   }
  ],
- "audited": 324,
+ "audited": 326,
  "sorry_free": true,
  "modules": [
   "Information",
