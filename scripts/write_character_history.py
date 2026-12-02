@@ -62,6 +62,11 @@ def main():
     p.add_argument(
         "--reader", choices=["calibrated", "fragments", "direct"], default="calibrated"
     )
+    p.add_argument(
+        "--modifier-model",
+        type=Path,
+        help="Use a fitted optical modifier reader to choose the calibrated cue",
+    )
     p.add_argument("--cue-bank", type=Path, default=defaults / "pictured_cues.npz")
     p.add_argument(
         "--output",
@@ -77,6 +82,8 @@ def main():
     a = p.parse_args()
     if a.calibration and a.reader != "calibrated":
         p.error("--calibration requires --reader calibrated")
+    if a.modifier_model and a.reader != "calibrated":
+        p.error("--modifier-model requires calibrated cues")
     if a.entry and not a.character:
         p.error("--entry requires --character")
     if a.output.exists():
@@ -102,7 +109,19 @@ def main():
     info["reader"] = a.reader
     if a.reader != "direct":
         router = PicturedCues(a.cue_bank)
-        idx, score = router.locate(request)
+        if a.modifier_model:
+            from ilm.visual_lm.modifier_reader import ModifierReader
+
+            reader = ModifierReader.load(a.modifier_model)
+            idx, score = reader.locate(request)
+            info["modifier_model_sha256"] = sha256(
+                a.modifier_model.read_bytes()
+            ).hexdigest()
+            info["modifier_mode"] = reader.mode
+            info["selected_logit"] = score[idx]
+        else:
+            idx, score = router.locate(request)
+            info["similarity"] = score[idx]
         candidates = router.cues
         slot = 0
         if a.reader == "calibrated":
@@ -124,7 +143,6 @@ def main():
         info.update(
             cue_group=idx,
             cue_within_group=slot,
-            similarity=score[idx],
             cue_bank_sha256=sha256(a.cue_bank.read_bytes()).hexdigest(),
         )
     y, trace = load(a.weights).write(cue, keys, vals)
