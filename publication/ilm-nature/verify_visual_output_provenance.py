@@ -198,12 +198,18 @@ def main():
     figures_prose=[[natural['counts'][arm+'/0'][metric] for metric in ('families_both','families_exact')] for arm in ('once','repeated')]
     assert figures_prose==list(prose['series'].values())
     plates.insert(0,(prose['file'],prose['items'],prose['file']+'.pptx'))
-    pdf=PAPER/'manuscript.pdf'
+    question=read(EVIDENCE/'optical_question_v1/figure.json')
+    answer=read(EVIDENCE/'optical_question_v1/result.json')
+    assert hash_file(ARCHIVES/'optical_question_outputs.zip')==question['archive']
+    question_counts=[[sum(answer['cases'][f'{arm}/{lang}/{kind}']['hit'] for kind in ('origin','term','language','gloss')) for arm in ('direct','quarters','ordered','oracle')] for lang in ('en','zh')]
+    assert question_counts==list(question['series'].values())
+    plates.insert(0,(question['file'],question['items'],question['file']+'.pptx'))
+    pdf=PAPER/'manuscript.pdf' 
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==12, len(paper)
-        for page,(filename,items,deck) in zip((0,1,2,3,4,6,7,8,9,11),plates,strict=True):
+        assert len(paper)==13, len(paper)
+        for page,(filename,items,deck) in zip((0,1,2,3,4,5,7,8,9,10,12),plates,strict=True):
             expected=Counter()
             for row in items:
                 with ZipFile(ARCHIVES/row['archive']) as original:
@@ -215,15 +221,18 @@ def main():
                 media={bitmap(slides.read(n)) for n in slides.namelist() if n.startswith('ppt/media/')}
                 assert set(expected)<=media
                 assert f'Fig. {len(index)+1}' in ' '.join(paper[page].get_text().split())
-                if filename==prose['file']:
+                if filename in (question['file'],prose['file']):
+                    is_question=filename==question['file']
+                    numeric=question_counts if is_question else figures_prose
+                    scale=302/1152 if is_question else 290/240
                     rects=[d['rect'].width for d in plate[0].get_drawings() if d['type']=='f']
-                    assert len(rects)==4 and all(abs(w-290*n/240)<.002 for w,n in zip(rects,sum(figures_prose,[]),strict=True))
+                    assert all(abs(w-scale*n)<.002 for w,n in zip(rects,sum(numeric,[]),strict=True))
                     chart=etree.fromstring(slides.read('ppt/charts/chart1.xml'))
                     vals=[[int(v.text) for v in r.xpath('.//*[local-name()="val"]//*[local-name()="pt"]/*[local-name()="v"]')] for r in chart.xpath('//*[local-name()="ser"]')]
-                    assert vals==figures_prose
+                    assert vals==numeric
                     book=load_workbook(BytesIO(slides.read(next(n for n in slides.namelist() if n.endswith('.xlsx')))),read_only=True)
                     rows=list(book.active.values)[1:];book.close()
-                    assert all(r[j+1]==figures_prose[j][i] for i,r in enumerate(rows) for j in range(2))
+                    assert all(r[j+1]==numeric[j][i] for i,r in enumerate(rows) for j in range(2))
                 if filename==transfer['file']:
                     rects=[d['rect'].width for d in plate[0].get_drawings() if d['type']=='f']
                     assert len(rects)==6 and all(abs(w-300*n/1776)<.002 for w,n in zip(rects,sum(counts,[]),strict=True))
@@ -268,11 +277,11 @@ def main():
                     assert all(abs(r[k+1]-series[k][j])<1e-12 for j,r in enumerate(data) for k in range(3))
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
-        assert '66,987' in paper[10].get_text() and '256 pairs' in ' '.join(paper[10].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=12,origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+        assert '66,987' in paper[11].get_text() and '256 pairs' in ' '.join(paper[11].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=13,optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
-    print('Verified ten figure panels against original output archives and checked the editable score charts.')
+    print('Verified eleven figure panels against original output archives and checked the editable score charts.')
 
 
 if __name__=='__main__':
