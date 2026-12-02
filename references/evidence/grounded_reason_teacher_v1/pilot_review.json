@@ -1,0 +1,370 @@
+{
+  "binding": {
+    "model": "qwen3.5:9b-q8_0",
+    "digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+    "prompt_sha": "335355c97a4fa290f26d6bf9d40bf0cdec2e6ca74b99f7737faf7cc6e1a9d4c7",
+    "source_sha": "84632ae2d4db2e04afca5ec65f1713ed72d3b3df6e865c9c7c7385f7ca4baf8c",
+    "annotations_sha": "65929ec1e9d52c4d92abfbf571113ede46c622a674194b2e00d9682676a5b233",
+    "code_sha": "0cb4a1b1361bcd5132d8a8529df00e1c9709a4ed9fe632a8719a001d966941b1",
+    "headwords": [
+      "halfback",
+      "clucky",
+      "Pescaria",
+      "greenbone",
+      "pinakiolite",
+      "Schedar",
+      "ouzo",
+      "Cohn",
+      "audit",
+      "foamer",
+      "Xujiahui",
+      "Pacific",
+      "butterscotch",
+      "quartilho",
+      "khaki",
+      "pom"
+    ]
+  },
+  "pilot_sha": "2809039a7e62b4c18e3fa2e7a06bf6307be60614e0be98e6394214a671676106",
+  "reviewer": "Single Codex reading of complete supplied paragraphs, teacher answers, evidence and editorial targets. The panel consists of training entries. Historical claims were checked only against the passage.",
+  "counts": {
+    "rows": 16,
+    "grounded": 5,
+    "useful": 3,
+    "relation_supported": 9,
+    "all_quotes_exact": 10,
+    "short_enough": 16,
+    "verbatim_answers": 3
+  },
+  "passed": false,
+  "rows": [
+    {
+      "head": "halfback",
+      "source_sha": "d4d97b991e75976d34e2b697aedc001c505dbcd48946f8efffecc0d75d0783fd",
+      "response_sha": "c8ac051e5d0d730de6d693ea479bbece7489080fc9b3939558796d8bc9b61c62",
+      "answer": "\"in reference to position on the field of play\"",
+      "word_count": 9,
+      "quote_is_exact": [
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": false,
+      "meets_all_grounding_conditions": false,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": true,
+      "assessment": "The sporting explanation is a fragment. Its cited formation does not explain position, and the paragraph supplies a second sense."
+    },
+    {
+      "head": "clucky",
+      "source_sha": "440b726cc861562f72f04b592dc00e79bc78f773405a7f5aae1e5dbba91690e3",
+      "response_sha": "094699bf404d53ddf90fc9a36315b6c8538c736eb44351d0ee4e0f7627d39655",
+      "answer": "The name comes from the loud, continuous sounds made by disturbed broody hens.",
+      "word_count": 13,
+      "quote_is_exact": [
+        true,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": true,
+      "meets_all_grounding_conditions": true,
+      "suitable_teaching_record": true,
+      "copy_of_contiguous_source": false,
+      "assessment": "The answer connects the sounds made by disturbed broody hens to the word; the quotation supports it."
+    },
+    {
+      "head": "Pescaria",
+      "source_sha": "b6cfbc628d032bb7683b4d4ad50166852ddcaf881df055ec97d2c2e41267f163",
+      "response_sha": "349e4959d994d17fb34f4f47f685f7d1b12ba0551252e4a50c7b126c5403f983",
+      "answer": "\"in reference to its pearl fishery\"",
+      "word_count": 6,
+      "quote_is_exact": [
+        true,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": true,
+      "meets_all_grounding_conditions": true,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": true,
+      "assessment": "The pearl fishery is the right reason. The reply is a quoted prepositional fragment with an unresolved possessive."
+    },
+    {
+      "head": "greenbone",
+      "source_sha": "c0088a6828854f9fd18dcf1b841f3e4f0809a89fb8f7318dfb175d2cb4275e68",
+      "response_sha": "6d95e7703f9c57a87e4752b4740a42c5a689a905931d05a8763b2a66772ae388",
+      "answer": "The name refers to chicken or other animal bones that appear green after being boiled.",
+      "word_count": 15,
+      "quote_is_exact": [
+        true,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": false,
+      "meets_all_grounding_conditions": false,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": false,
+      "assessment": "The source never identifies chicken. The quoted colour of the bones cannot establish the species."
+    },
+    {
+      "head": "pinakiolite",
+      "source_sha": "8bd1e1d3953b47043d400899569de38fc97d0b0d2fca77356d542753763ed09e",
+      "response_sha": "7afeb24614c0bb3770721f629d91030c3c4e792fa6519aafa190c37ac5f8abac",
+      "answer": "The name pinakiolite refers to its thin, tablet-like crystal shape.",
+      "word_count": 11,
+      "quote_is_exact": [
+        true,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": true,
+      "meets_all_grounding_conditions": true,
+      "suitable_teaching_record": true,
+      "copy_of_contiguous_source": false,
+      "assessment": "The tablet-like crystal shape is stated and explained."
+    },
+    {
+      "head": "Schedar",
+      "source_sha": "000f744372f76ffb1b853799eee217b1dbc3e3e07285a11ddfe69a86a821db02",
+      "response_sha": "f4506ec0b95eddac8d4917d842a0578d50fa703dd30e562ceffddc1a72ffd023",
+      "answer": "\"in reference to its position\" links Schedar's name to the breast of a human figure.",
+      "word_count": 15,
+      "quote_is_exact": [
+        true,
+        false
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": false,
+      "meets_all_grounding_conditions": false,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": false,
+      "assessment": "The answer adds a human figure without naming the constellation. One purported quotation changes the Arabic transliteration."
+    },
+    {
+      "head": "ouzo",
+      "source_sha": "dc0373009eae5d77134ded30b1e1b41dbac084cd7703ca5699857f4d4a459e37",
+      "response_sha": "b4ee386dd7402117e74020ece3b1098a6200882da95fa8036be6c7dec5247bdf",
+      "answer": "The name may derive from Turkish üzüm ('grape') or Italian uso for 'superior quality', but also possibly from ancient Greek words meaning 'to smell' due to its aroma.",
+      "word_count": 28,
+      "quote_is_exact": [
+        false,
+        false,
+        true
+      ],
+      "answer_status": "qualified",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": false,
+      "meets_all_grounding_conditions": false,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": false,
+      "assessment": "Uncertainty is preserved, but the answer compresses the full Italian stamp into uso alone. Two quotations also differ from the source."
+    },
+    {
+      "head": "Cohn",
+      "source_sha": "7399045bfa13653b420b332843b304e9dc996a23aa73dda72dbe3521b03c135c",
+      "response_sha": "de3c147772e16d218b6eadb3ee9e1b55e4d6e4965fdf9d387c4c89cf8914a268",
+      "answer": "The name Cohn was popularized due to its sound resembling a Hebrew word for priest.",
+      "word_count": 15,
+      "quote_is_exact": [
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": true,
+      "meets_all_grounding_conditions": true,
+      "suitable_teaching_record": true,
+      "copy_of_contiguous_source": false,
+      "assessment": "The reply attributes popularization to phonetic similarity with the Hebrew word for priest."
+    },
+    {
+      "head": "audit",
+      "source_sha": "61839a0d5f167264acbbeb37d806ae6499977508c09a203f5f57c5510257e3b7",
+      "response_sha": "585711191e5de43c84d068c60bd277f12c892f4bb04cb47b0d306ab3d6a93652",
+      "answer": "The term 'audit' refers to oral examination because examiners historically listened to presentations.",
+      "word_count": 13,
+      "quote_is_exact": [
+        true,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": false,
+      "meets_all_grounding_conditions": false,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": false,
+      "assessment": "The source explains why audit came to mean examine. The reply instead defines the term as referring to oral examination."
+    },
+    {
+      "head": "foamer",
+      "source_sha": "de8947c95adc351446bbb955fca3a99fe15aec3050f74597ece3688b031d63c4",
+      "response_sha": "9087729f951e54fdb8868633807391134c0ca59ba73075f4bf91acba0cfe2f8e",
+      "answer": "\"called so because they foam at the mouth\"",
+      "word_count": 8,
+      "quote_is_exact": [
+        true,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": true,
+      "meets_all_grounding_conditions": true,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": true,
+      "assessment": "Foaming at the mouth is supported. The answer copies a sentence fragment and drops the explanatory awe."
+    },
+    {
+      "head": "Xujiahui",
+      "source_sha": "30bd7720e937e43063e29cd16ab5172905972ab129a9a73fd975b7dec93e83dd",
+      "response_sha": "0379b3c44d5e4b35b5e8c0f399a549dabb5af270c2068506245f82c9c04c1574",
+      "answer": "The name refers to the Xu family's local prominence and a historical stream confluence.",
+      "word_count": 14,
+      "quote_is_exact": [
+        false,
+        true,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": true,
+      "meets_all_grounding_conditions": false,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": false,
+      "assessment": "Both the family and the former confluence are correct. One quotation changes the quotation marks."
+    },
+    {
+      "head": "Pacific",
+      "source_sha": "4d2455b5f6e32777cca276c06eeecad52c60fe37901e775692893aa9504856e7",
+      "response_sha": "83c9bd988cd27a605720a175fe8e68113694a0d6e2856c8c901c8874f671c9e9",
+      "answer": "\"so called by Magellan\" indicates the name derives from his peaceful sailing.",
+      "word_count": 12,
+      "quote_is_exact": [
+        false,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": true,
+      "meets_all_grounding_conditions": false,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": false,
+      "assessment": "The peaceful voyage motivates the name. A quotation contains literal escape characters absent in the source."
+    },
+    {
+      "head": "butterscotch",
+      "source_sha": "f264444545dddc9166b0b41222b9789cf3e17b3932b5b469e3d3b030dc7a9368",
+      "response_sha": "d89f95191a1a7d14ba5467ded4f2ea536d0eca6c7e068ddad3a50cdade3a8c8b",
+      "answer": "The second element derives from Middle English scocchen in reference to how the candy is boiled and hardened then scored.",
+      "word_count": 20,
+      "quote_is_exact": [
+        false,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": true,
+      "meets_all_grounding_conditions": false,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": false,
+      "assessment": "Correctly links the second element to scoring the candy. The first quote changes the source capitalization."
+    },
+    {
+      "head": "quartilho",
+      "source_sha": "38a575593f25479e3c02b8019589e025f1b100a96c0171f52b058b903193a942",
+      "response_sha": "d162da9ecce12970dbeb768361a4cb049e38d563306313b0bb2084f3b04cfb5b",
+      "answer": "The name refers to a specific fraction (one-fourth) relative to another unit.",
+      "word_count": 13,
+      "quote_is_exact": [
+        false,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": true,
+      "meets_all_grounding_conditions": false,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": false,
+      "assessment": "The one-quarter relation is supported, but the answer drops the reference unit, canada. A quote changes the source typography."
+    },
+    {
+      "head": "khaki",
+      "source_sha": "9c5fcbf906604072afe56544ee61137690b38027b1e365a558d145d284106489",
+      "response_sha": "6f6e9d8e6b24c390933729a0ca2b7fc944e941d103d17ab5555627a1986bd57a",
+      "answer": "The name khaki refers to dusty or earth-colored uniforms worn by British troops.",
+      "word_count": 14,
+      "quote_is_exact": [
+        true,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": false,
+      "meets_all_grounding_conditions": false,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": false,
+      "assessment": "The British-uniform account applies to the fifth noun sense. The answer attributes it to the name khaki generally and conflates it with the older Persian colour term."
+    },
+    {
+      "head": "pom",
+      "source_sha": "17755ff2c8faa8919e55bdff942f5d0486e73acddea180afcb04691175d861f8",
+      "response_sha": "2ed80c20754d6d1bea86dc3acff39d59830a080010306e57ac7bd96c6759014c",
+      "answer": "The name refers to immigrants due to British rhyming slang linking them to pomegranates and potential sunburn.",
+      "word_count": 17,
+      "quote_is_exact": [
+        true,
+        true
+      ],
+      "answer_status": "direct",
+      "entity_matches_headword": true,
+      "status_matches_annotation": true,
+      "relation_supported": false,
+      "meets_all_grounding_conditions": false,
+      "suitable_teaching_record": false,
+      "copy_of_contiguous_source": false,
+      "assessment": "The paragraph locates the British sense in Australian rhyming slang. The proposal assigns the slang to the British and changes the referent to immigrants generally."
+    }
+  ],
+  "generation": {
+    "requests": 16,
+    "input_tokens": 11960,
+    "output_tokens": 1056,
+    "service_seconds": 1507.424,
+    "end_reasons": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ]
+  }
+}
