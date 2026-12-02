@@ -1025,6 +1025,9 @@ def main():
         num("ScaleDecision", "Yes" if e65["decisions"]["one_pass_local_learning_keeps_improving_at_the_baselines_scale"] else "Not by the registered rule")
         pts = [(round(float(np.log2(n)), 3), round(v, 3)) for n, v in cv]
         here = (round(float(np.log2(sl["read_after_characters"])), 3), round(sl["bits_per_character"], 3))
+        built = load("e70_best_learner_at_scale/result.json")  # E70's token learner on the same slice, in place
+        built_mark = ("\\addplot[only marks, mark=square*, mark size=1.6pt, color=%s] coordinates {%s};\n" % (GREEN, coords([(round(here[0] + 0.3, 3), round(built["e70"]["slice_bits_per_character"], 3))]))) if built else ""
+        built_legend = ", {the learner of E70 (on tokens), in place}" if built else ""
         (FIG / "fig_scale.tex").write_text(r"""\begin{tikzpicture}
 \begin{axis}[width=\linewidth, height=50mm, xlabel={characters of the baseline's text read before the slice}, ylabel={bits per character on the slice}, ymin=2, ymax=4.4,
   xtick={20,22,24,26,28}, xticklabels={1M,4M,16M,64M,256M}, legend style={at={(0.03,0.2)}, anchor=south west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left,
@@ -1032,10 +1035,10 @@ def main():
 \addplot[mark=*, mark size=1.3pt, thick, color=%s] coordinates {%s};
 \addplot[only marks, mark=diamond*, mark size=2.4pt, color=%s] coordinates {%s};
 \addplot[thick, dashed, color=%s, domain=20:28.7] {%s};
-\legend{{after the first $2^k$ characters}, {in place, after all before it}, {MiniMind, trained on all of it}}
+%s\legend{{after the first $2^k$ characters}, {in place, after all before it}, {MiniMind, trained on all of it}%s}
 \end{axis}
 \end{tikzpicture}
-""".replace("\\\\", "\\") % (BLUE, coords(pts), BLUE, coords([here]), RED, round(nw["network_bits_per_character"], 3)))
+""".replace("\\\\", "\\") % (BLUE, coords(pts), BLUE, coords([here]), RED, round(nw["network_bits_per_character"], 3), built_mark, built_legend))
     ops = load("minimind_baseline/operations_per_token.json")
     if ops:
         num("OpsLearner", round(ops["learner_e65"]["operations_per_token"], -3), "{:,.0f}")
@@ -1086,19 +1089,19 @@ def main():
         num("BagPredictions", len(e69["predictions"]), "{:d}")
     e70 = load("e70_best_learner_at_scale/result.json")
     if e70:
-        N, B = e70["e70"], e70["e65"]
-        num("BuiltSlice", N["slice_bits_per_character"])
-        num("BuiltSliceBase", B["slice_bits_per_character"])
+        E7, B7 = e70["e70"], e70["e65"]
+        num("BuiltSlice", E7["slice_bits_per_character"])
+        num("BuiltSliceBase", B7["slice_bits_per_character"])
         num("BuiltSliceDiff", -e70["slice_minus_e65"]["mean"], "{:.3f}")
         num("BuiltStretch", -e70["stretch_minus_e65"]["mean"], "{:.3f}")
-        num("BuiltJoined", N["joined_with_minimind_bits_per_character"])
-        num("BuiltJoinGain", N["gain_over_minimind"])
-        num("BuiltJoinGainLo", N["gain_over_minimind_interval"]["lo"])
-        num("BuiltJoinGainHi", N["gain_over_minimind_interval"]["hi"])
-        num("BuiltAboveMini", N["slice_bits_per_character"] - e70["minimind_bits_per_character"])
-        num("BuiltCpuRatio", N["cpu_seconds"] / B["cpu_seconds"], "{:.2f}")
-        num("BuiltHours", N["cpu_seconds"] / 3600, "{:.1f}")
-        num("BuiltPeak", N["peak_gb"], "{:.1f}")
+        num("BuiltJoined", E7["joined_with_minimind_bits_per_character"])
+        num("BuiltJoinGain", E7["gain_over_minimind"])
+        num("BuiltJoinGainLo", E7["gain_over_minimind_interval"]["lo"])
+        num("BuiltJoinGainHi", E7["gain_over_minimind_interval"]["hi"])
+        num("BuiltAboveMini", E7["slice_bits_per_character"] - e70["minimind_bits_per_character"])
+        num("BuiltCpuRatio", E7["cpu_seconds"] / B7["cpu_seconds"], "{:.2f}")
+        num("BuiltHours", E7["cpu_seconds"] / 3600, "{:.1f}")
+        num("BuiltPeak", E7["peak_gb"], "{:.1f}")
         num("BuiltHeld", sum(bool(v) for v in e70["predictions"].values()), "{:d}")
         num("BuiltPredictions", len(e70["predictions"]), "{:d}")
     pg = HERE / "figures/passage.json"
