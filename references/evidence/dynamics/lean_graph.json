@@ -3375,6 +3375,518 @@
    "doc": "Two readers that agree on every training item can differ on any item outside it, in any way.",
    "statement": "theorem training_leaves_cell_free {X Y : Type*} (f : X → Y) (T : Set X) {x : X} (hx : x ∉ T) (y : Y) : ∃ g : X → Y, (∀ z ∈ T, g z = f z) ∧ g x = y",
    "audited": false
+  },
+  {
+   "id": "futures_sufficient",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "The picture of what can follow is a sufficient state.",
+   "statement": "theorem futures_sufficient (f : List σ → R) : Sufficient f (futures f)",
+   "audited": false
+  },
+  {
+   "id": "sufficient_refines_futures",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "Every sufficient state refines it: contexts that reach the same state have the same futures.",
+   "statement": "theorem sufficient_refines_futures (f : List σ → R) (s : List σ → Q) (hs : Sufficient f s) {u u' : List σ} (h : s u = s u') : futures f u = futures f u'",
+   "audited": false
+  },
+  {
+   "id": "futures_append",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "The picture after further signs is read off the picture before them.",
+   "statement": "theorem futures_append (f : List σ → R) (u w : List σ) : futures f (u ++ w) = fun v => futures f u (w ++ v)",
+   "audited": false
+  },
+  {
+   "id": "alike_stay_alike",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "Contexts that are alike stay alike whatever is read next.",
+   "statement": "theorem alike_stay_alike (f : List σ → R) {u u' : List σ} (h : futures f u = futures f u') (w : List σ) : futures f (u ++ w) = futures f (u' ++ w)",
+   "audited": false
+  },
+  {
+   "id": "states_ge_futures",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "A sufficient machine has at least as many states as there are distinct pictures of the future.",
+   "statement": "theorem states_ge_futures [Fintype Q] (f : List σ → R) (s : List σ → Q) (hs : Sufficient f s) (C : Finset (List σ)) (hC : Set.InjOn (futures f) C) : C.card ≤ Fintype.card Q",
+   "audited": false
+  },
+  {
+   "id": "op_append",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "The operator of two strings read one after the other is the product of their operators.",
+   "statement": "theorem op_append (A : σ → Matrix n n ℝ) (u v : List σ) : op A (u ++ v) = op A u * op A v",
+   "audited": false
+  },
+  {
+   "id": "futures_linear",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "The futures of a context are a linear reading of the image the context has made.",
+   "statement": "theorem futures_linear (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (u v : List σ) : futures (value α A β) u v = (α ᵥ* op A u) ⬝ᵥ (op A v *ᵥ β)",
+   "audited": false
+  },
+  {
+   "id": "same_image_same_futures",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "Contexts that make the same image have the same futures.",
+   "statement": "theorem same_image_same_futures (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) {u u' : List σ} (h : α ᵥ* op A u = α ᵥ* op A u') : futures (value α A β) u = futures (value α A β) u'",
+   "audited": false
+  },
+  {
+   "id": "op_change_of_basis",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem op_change_of_basis (A : σ → Matrix n n ℝ) (M N : Matrix n n ℝ) (h : M * N = 1) (w : List σ) : op (fun x => N * A x * M) w = N * op A w * M",
+   "audited": false
+  },
+  {
+   "id": "value_change_of_basis",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "The numbers of the image are fixed only up to an invertible change: the changed model says the same of every string.",
+   "statement": "theorem value_change_of_basis (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (M N : Matrix n n ℝ) (h : M * N = 1) (w : List σ) : value (α ᵥ* M) (fun x => N * A x * M) (N *ᵥ β) w = value α A β w",
+   "audited": false
+  },
+  {
+   "id": "op_perm_of_commute",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "Operators that commute give the same product in any order: the order of the signs is not kept.",
+   "statement": "theorem op_perm_of_commute (A : σ → Matrix n n ℝ) (hc : ∀ x y, A x * A y = A y * A x) {w w' : List σ} (h : w.Perm w') : op A w = op A w'",
+   "audited": false
+  },
+  {
+   "id": "noncommuting_carry_order",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "Operators that do not commute keep the order: two signs whose two orders get different values.",
+   "statement": "theorem noncommuting_carry_order : ∃ (α : Fin 2 → ℝ) (A : Bool → Matrix (Fin 2) (Fin 2) ℝ) (β : Fin 2 → ℝ), value α A β [true, false] ≠ value α A β [false, true]",
+   "audited": false
+  },
+  {
+   "id": "hankel_factors",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "The table factors through the image.",
+   "statement": "theorem hankel_factors (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (p : P → List σ) (s : S → List σ) : hankel (value α A β) p s = forward α A p * backward A β s",
+   "audited": false
+  },
+  {
+   "id": "hankelAt_factors",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "So does the table with a sign in between, and the sign's operator stands in the middle.",
+   "statement": "theorem hankelAt_factors (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (x : σ) (p : P → List σ) (s : S → List σ) : hankelAt (value α A β) x p s = forward α A p * A x * backward A β s",
+   "audited": false
+  },
+  {
+   "id": "hankel_rank_le",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "The rank of the table is at most the number of numbers in the image: no operator model of a language has a smaller image than the rank of any of its tables.",
+   "statement": "theorem hankel_rank_le (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (p : P → List σ) (s : S → List σ) : (hankel (value α A β) p s).rank ≤ Fintype.card n",
+   "audited": false
+  },
+  {
+   "id": "spectral_recovery",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "Recovery from tables by one factorisation. Whatever `L` and `R` make `L * H * R` the identity, the operators `L * H_x * R`, opened by the row of the empty context and closed by the column of the empty continuation, say of every string what the language says. Only values of the language on the chosen contexts and continuations enter.",
+   "statement": "theorem spectral_recovery (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (p : P → List σ) (s : S → List σ) (L : Matrix n P ℝ) (R : Matrix S n ℝ) (h : L * hankel (value α A β) p s * R = 1) (w : List σ) : value ((fun j => value α A β (s j)) ᵥ* R) (fun x => L * hankelAt (value α A β) x p s * R) (L *ᵥ fun i => value α A β (p i)) w = value α A β w",
+   "audited": false
+  },
+  {
+   "id": "tableOp_mulVec",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem tableOp_mulVec [Fintype Q] [DecidableEq Q] (δ : Q → σ → Q) (c : Q → σ → ℝ) (x : σ) (g : Q → ℝ) (q : Q) : (tableOp δ c x *ᵥ g) q = c q x * g (δ q x)",
+   "audited": false
+  },
+  {
+   "id": "table_is_operator_model",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "A table of counts is an operator model whose images are one-hot: one number for each context.",
+   "statement": "theorem table_is_operator_model [Fintype Q] [DecidableEq Q] (δ : Q → σ → Q) (c : Q → σ → ℝ) (q₀ : Q) (w : List σ) : value (Pi.single q₀ 1) (tableOp δ c) (fun _ => 1) w = weight δ c q₀ w",
+   "audited": false
+  },
+  {
+   "id": "flag_not_windowed",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "Whether a given sign has been read is not determined by any window.",
+   "statement": "theorem flag_not_windowed [DecidableEq σ] (a b : σ) (hab : a ≠ b) (k : ℕ) : ¬ Windowed k (fun w : List σ => decide (a ∈ w))",
+   "audited": false
+  },
+  {
+   "id": "flag_two_states",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "A machine of two states carries it over any distance.",
+   "statement": "theorem flag_two_states [DecidableEq σ] (a : σ) (w : List σ) : run (fun (q : Bool) (x : σ) => q || decide (x = a)) false w = decide (a ∈ w)",
+   "audited": false
+  },
+  {
+   "id": "additive_exchange",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "A score that is a sum of a term for each of two past signs gives the two agreeing histories the same total as the two disagreeing ones.",
+   "statement": "theorem additive_exchange (s t : σ → ℝ) (a b : σ) : (s a + t a) + (s b + t b) = (s a + t b) + (s b + t a)",
+   "audited": false
+  },
+  {
+   "id": "additive_cannot_read_agreement",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "So it cannot be above a threshold on both agreeing histories and at or below it on both disagreeing ones: whether two past signs agree is not read by a sum.",
+   "statement": "theorem additive_cannot_read_agreement (s t : σ → ℝ) (a b : σ) (θ : ℝ) : ¬ (θ < s a + t a ∧ θ < s b + t b ∧ s a + t b ≤ θ ∧ s b + t a ≤ θ)",
+   "audited": false
+  },
+  {
+   "id": "gated_append",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "The past is multiplied by the keeps of everything read since.",
+   "statement": "theorem gated_append (g v : σ → n → ℝ) (recent past : List σ) : gated g v (recent ++ past) = keep g recent * gated g v past + gated g v recent",
+   "audited": false
+  },
+  {
+   "id": "gated_equal_keeps",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "With every keep equal to one number the field is the fading sum of `IlmTheory.Field`.",
+   "statement": "theorem gated_equal_keeps (l : ℝ) (v : σ → n → ℝ) (x : σ) (past : List σ) : gated (fun _ _ => l) v (x :: past) = l • gated (fun _ _ => l) v past + v x",
+   "audited": false
+  },
+  {
+   "id": "gated_keeps_one",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "With every keep one the field is the plain sum of the images.",
+   "statement": "theorem gated_keeps_one (v : σ → n → ℝ) (w : List σ) : gated (fun _ => 1) v w = (w.map v).sum",
+   "audited": false
+  },
+  {
+   "id": "gated_keeps_one_perm",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "So the order of the signs is not kept.",
+   "statement": "theorem gated_keeps_one_perm (v : σ → n → ℝ) {w w' : List σ} (h : w.Perm w') : gated (fun _ => 1) v w = gated (fun _ => 1) v w'",
+   "audited": false
+  },
+  {
+   "id": "gate_zero_closes",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "A sign whose keep is zero closes what came before it.",
+   "statement": "theorem gate_zero_closes (g v : σ → n → ℝ) (x : σ) (hx : g x = 0) (past : List σ) : gated g v (x :: past) = v x",
+   "audited": false
+  },
+  {
+   "id": "gated_skips_neutral",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "Signs that keep everything and add nothing are passed over.",
+   "statement": "theorem gated_skips_neutral (g v : σ → n → ℝ) (c : σ) (hg : g c = 1) (hv : v c = 0) (k : ℕ) (past : List σ) : gated g v (List.replicate k c ++ past) = gated g v past",
+   "audited": false
+  },
+  {
+   "id": "gated_order",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "Two signs in the two orders leave the same field exactly when a balance holds; otherwise the field keeps the order.",
+   "statement": "theorem gated_order (g v : σ → n → ℝ) (a b : σ) : gated g v [b, a] = gated g v [a, b] ↔ (1 - g a) * v b = (1 - g b) * v a",
+   "audited": false
+  },
+  {
+   "id": "gates_read_interaction",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "What a linear unit reads after an earlier sign `a` and a later sign `b`: a product term between the keep of the later sign and the image of the earlier one, and a term in the later sign alone.",
+   "statement": "theorem gates_read_interaction [Fintype n] (g v : σ → n → ℝ) (r : n → ℝ) (a b : σ) : r ⬝ᵥ gated g v [b, a] = ∑ i, r i * g b i * v a i + r ⬝ᵥ v b",
+   "audited": false
+  },
+  {
+   "id": "gates_read_interaction_at_distance",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "The same reading across any number of signs passed over in between.",
+   "statement": "theorem gates_read_interaction_at_distance [Fintype n] (g v : σ → n → ℝ) (r : n → ℝ) (a b c : σ) (hg : g c = 1) (hv : v c = 0) (k : ℕ) : r ⬝ᵥ gated g v (b :: (List.replicate k c ++ [a])) = ∑ i, r i * g b i * v a i + r ⬝ᵥ v b",
+   "audited": false
+  },
+  {
+   "id": "gates_read_any_pair_table",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "With one kept number for each sign, any table between an earlier and a later sign is read exactly (up to the constant one).",
+   "statement": "theorem gates_read_any_pair_table [Fintype σ] [DecidableEq σ] (T : σ → σ → ℝ) (a b : σ) : (fun _ => (1 : ℝ)) ⬝ᵥ gated (fun y i => T i y) (fun x i => if x = i then (1 : ℝ) else 0) [b, a] = T a b + 1",
+   "audited": false
+  },
+  {
+   "id": "gates_read_agreement",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "In particular whether the two signs agree, which no sum of single terms reads.",
+   "statement": "theorem gates_read_agreement [Fintype σ] [DecidableEq σ] (a b : σ) : (fun _ => (1 : ℝ)) ⬝ᵥ gated (fun y i => if i = y then (1 : ℝ) else 0) (fun x i => if x = i then (1 : ℝ) else 0) [b, a] = (if a = b then 1 else 0) + 1",
+   "audited": false
+  },
+  {
+   "id": "gated_is_operator_model",
+   "module": "Operators",
+   "kind": "theorem",
+   "doc": "The gated field of `n` numbers is an operator model of `n + 1`: the spare number stays one and lets each sign add its image.",
+   "statement": "theorem gated_is_operator_model [Fintype n] [DecidableEq n] (g v : σ → n → ℝ) (r : n → ℝ) (w : List σ) : value (Sum.elim r (fun _ : Unit => 0)) (fun x => Matrix.fromBlocks (Matrix.diagonal (g x)) (Matrix.of fun i (_ : Unit) => v x i) 0 1) (Sum.elim 0 (fun _ : Unit => 1)) w = r ⬝ᵥ gated g v w",
+   "audited": false
+  },
+  {
+   "id": "preference_without_coverage",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "Three replies. The second has share `ε` of the first two together, so the first is preferred inside the pair as surely as wanted; the pair together has mass below `ε`; the third reply is the most probable.",
+   "statement": "theorem preference_without_coverage (ε : ℝ) (h0 : 0 < ε) (h1 : ε < 1) : ∃ p : Fin 3 → ℝ, (∀ i, 0 < p i) ∧ ∑ i, p i = 1 ∧ p 1 = ε * (p 0 + p 1) ∧ p 0 + p 1 < ε ∧ p 0 < p 2 ∧ p 1 < p 2",
+   "audited": false
+  },
+  {
+   "id": "paired_preference_free_failure",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "Two pages. Page `false` supports reply 0 and page `true` reply 1; reply 2 is supported by neither. On each page the page's own reply is preferred to the other page's with share `1 - ε`, each right reply has mass below `ε`, and reply 2 is the most probable on both pages.",
+   "statement": "theorem paired_preference_free_failure (ε : ℝ) (h0 : 0 < ε) (h1 : ε < 1) : ∃ P : Bool → Fin 3 → ℝ, (∀ s i, 0 < P s i) ∧ (∀ s, ∑ i, P s i = 1) ∧ P false 1 = ε * (P false 0 + P false 1) ∧ P true 0 = ε * (P true 1 + P true 0) ∧ P false 0 < ε ∧ P true 1 < ε ∧ ∀ s, P s 0 < P s 2 ∧ P s 1 < P s 2",
+   "audited": false
+  },
+  {
+   "id": "free_is_coverage_times_preference",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "The mass of the right reply is the mass of the pair times its share of the pair.",
+   "statement": "theorem free_is_coverage_times_preference (a b : ℝ) (h : 0 < a + b) : a = (a + b) * (a / (a + b))",
+   "audited": false
+  },
+  {
+   "id": "free_needs_both",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "A right reply with probability at least `1 - η` needs coverage at least `1 - η` and a share of the pair at least `1 - η`.",
+   "statement": "theorem free_needs_both (a b η : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b ≤ 1) (h : 1 - η ≤ a) : 1 - η ≤ a + b ∧ (1 - η) * (a + b) ≤ a",
+   "audited": false
+  },
+  {
+   "id": "step_le_one",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem step_le_one [Fintype A] {q : List A → A → ℝ} (hq : IsWriter q) (pre : List A) (a : A) : q pre a ≤ 1",
+   "audited": false
+  },
+  {
+   "id": "prob_nonneg",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem prob_nonneg [Fintype A] {q : List A → A → ℝ} (hq : IsWriter q) : ∀ (y pre : List A), 0 ≤ prob q pre y",
+   "audited": false
+  },
+  {
+   "id": "prob_le_one",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem prob_le_one [Fintype A] {q : List A → A → ℝ} (hq : IsWriter q) : ∀ (y pre : List A), prob q pre y ≤ 1",
+   "audited": false
+  },
+  {
+   "id": "minority_lt",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "In a distribution a member with more than half the mass is above every other.",
+   "statement": "theorem minority_lt {Y : Type*} [Fintype Y] [DecidableEq Y] (M : Y → ℝ) (h0 : ∀ y, 0 ≤ M y) (h1 : ∑ y, M y = 1) (t g : Y) (hg : g ≠ t) (h : 1 / 2 < M t) : M g < M t",
+   "audited": false
+  },
+  {
+   "id": "majority_leads",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "A reply with more than half of the mass leads at every one of its prefixes.",
+   "statement": "theorem majority_leads [Fintype A] [DecidableEq A] {q : List A → A → ℝ} (hq : IsWriter q) : ∀ (y pre : List A), 1 / 2 < prob q pre y → Leads q pre y",
+   "audited": false
+  },
+  {
+   "id": "greedy_follows_margin",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "A reply that leads is the reply every most-probable-step chooser writes.",
+   "statement": "theorem greedy_follows_margin {q : List A → A → ℝ} (ch : List A → A) (hch : Greedy q ch) : ∀ (y pre : List A), Leads q pre y → path ch pre y.length = y",
+   "audited": false
+  },
+  {
+   "id": "greedy_needs_weak_margin",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "Conversely, if a most-probable-step chooser writes the reply, no step was more probable than the reply's own at any of its prefixes.",
+   "statement": "theorem greedy_needs_weak_margin {q : List A → A → ℝ} (ch : List A → A) (hch : Greedy q ch) : ∀ (y pre : List A), path ch pre y.length = y → WeakLeads q pre y",
+   "audited": false
+  },
+  {
+   "id": "greedy_writes_majority",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "A complete likelihood above one half (a cost below one bit for the whole reply) is enough: the writer writes that reply.",
+   "statement": "theorem greedy_writes_majority [Fintype A] [DecidableEq A] {q : List A → A → ℝ} (hq : IsWriter q) (ch : List A → A) (hch : Greedy q ch) (y pre : List A) (h : 1 / 2 < prob q pre y) : path ch pre y.length = y",
+   "audited": false
+  },
+  {
+   "id": "deficit_nonneg",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem deficit_nonneg [Fintype A] {q : List A → A → ℝ} (hq : IsWriter q) : ∀ (y pre : List A), 0 ≤ deficit q pre y",
+   "audited": false
+  },
+  {
+   "id": "prob_ge_one_sub_deficit",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "The probability of a reply is at least one minus the sum of its step deficits.",
+   "statement": "theorem prob_ge_one_sub_deficit [Fintype A] {q : List A → A → ℝ} (hq : IsWriter q) : ∀ (y pre : List A), 1 - deficit q pre y ≤ prob q pre y",
+   "audited": false
+  },
+  {
+   "id": "greedy_writes_small_deficit",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "Step deficits along the reference that sum to less than one half: the writer writes the reference.",
+   "statement": "theorem greedy_writes_small_deficit [Fintype A] [DecidableEq A] {q : List A → A → ℝ} (hq : IsWriter q) (ch : List A → A) (hch : Greedy q ch) (y pre : List A) (h : deficit q pre y < 1 / 2) : path ch pre y.length = y",
+   "audited": false
+  },
+  {
+   "id": "pooled_nonneg",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem pooled_nonneg (surf : A → W) (q : A → ℝ) (h : ∀ a, 0 ≤ q a) (w : W) : 0 ≤ pooled surf q w",
+   "audited": false
+  },
+  {
+   "id": "pooled_sum",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "Pooled masses sum to what the routes sum to: the surfaces are a distribution when the routes are.",
+   "statement": "theorem pooled_sum [Fintype W] (surf : A → W) (q : A → ℝ) : ∑ w, pooled surf q w = ∑ a, q a",
+   "audited": false
+  },
+  {
+   "id": "route_le_pooled",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "No route of a surface has more mass than the surface.",
+   "statement": "theorem route_le_pooled (surf : A → W) (q : A → ℝ) (h : ∀ a, 0 ≤ q a) (a : A) : q a ≤ pooled surf q (surf a)",
+   "audited": false
+  },
+  {
+   "id": "alias_split_loses_greedy",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "Two routes write the reference surface and hold most of the mass together; a competitor's single route is larger than either. A chooser among routes leaves the reference; a chooser among pooled surfaces keeps it.",
+   "statement": "theorem alias_split_loses_greedy : ∃ q : Fin 3 → ℝ, (∀ i, 0 ≤ q i) ∧ ∑ i, q i = 1 ∧ 1 / 2 < q 0 + q 1 ∧ q 0 < q 2 ∧ q 1 < q 2",
+   "audited": false
+  },
+  {
+   "id": "witness_leads_of_coverage",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "At a position where the two pages differ: `p` the pooled mass of the page's own word, `p'` that of the exchanged word, `z` that of any third surface. If the preference is right and twice `p` plus `p'` exceeds one, the page's own word leads every surface.",
+   "statement": "theorem witness_leads_of_coverage (p p' z : ℝ) (hz : z ≤ 1 - p - p') (hpref : p' < p) (hcov : 1 < 2 * p + p') : z < p ∧ p' < p",
+   "audited": false
+  },
+  {
+   "id": "third_can_outrank",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "Otherwise the rest of the mass, on one third surface, is at least as large: a right preference does not make the word lead.",
+   "statement": "theorem third_can_outrank (p p' : ℝ) (h : 2 * p + p' ≤ 1) : p ≤ 1 - p - p'",
+   "audited": false
+  },
+  {
+   "id": "fitted_writer_keeps_error",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "A writer that matches the teacher on a source is wrong there whenever the teacher is.",
+   "statement": "theorem fitted_writer_keeps_error {S Y : Type*} (Good : S → Y → Prop) (R Wr : S → Y) (h : ∀ s, Wr s = R s) (s : S) (hs : ¬ Good s (R s)) : ¬ Good s (Wr s)",
+   "audited": false
+  },
+  {
+   "id": "imitator_prefers_teacher",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "A likelihood that has learned the teacher (more than half of its mass on the teacher's target) prefers the teacher's target to every other reply, a corrected one included.",
+   "statement": "theorem imitator_prefers_teacher {Y : Type*} [Fintype Y] [DecidableEq Y] (M : Y → ℝ) (h0 : ∀ y, 0 ≤ M y) (h1 : ∑ y, M y = 1) (teacher corrected : Y) (hne : corrected ≠ teacher) (h : 1 / 2 < M teacher) : M corrected < M teacher",
+   "audited": false
+  },
+  {
+   "id": "teacher_error_from_disagreement",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "A judge that errs with rate `j`, independently of the teacher's errors of rate `e`, disagrees with the teacher at rate `d = e (1 - j) + j (1 - e)`. Unless the judge is a coin, the teacher's rate is read from the disagreement.",
+   "statement": "theorem teacher_error_from_disagreement (e j d : ℝ) (hd : d = e * (1 - j) + j * (1 - e)) (hj : j ≠ 1 / 2) : e = (d - j) / (1 - 2 * j)",
+   "audited": false
+  },
+  {
+   "id": "sure_judge_disagreement",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "A judge that does not err disagrees exactly as often as the teacher errs.",
+   "statement": "theorem sure_judge_disagreement (e d : ℝ) (hd : d = e * (1 - 0) + 0 * (1 - e)) : d = e",
+   "audited": false
+  },
+  {
+   "id": "clean_sample_rule",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "Three over `n`: if the rate of errors were at least `3 / n`, a random sample of `n` targets would show none with chance below one in twenty.",
+   "statement": "theorem clean_sample_rule (n : ℕ) (ε : ℝ) (h1 : ε ≤ 1) (hn : 3 ≤ ε * n) : (1 - ε) ^ n < 1 / 20",
+   "audited": false
+  },
+  {
+   "id": "witness_never_hurts",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "Two readings of a page; `a v` and `b v` are the masses of each reading together with value `v` of a further thing seen. Seeing it never lowers the best possible score.",
+   "statement": "theorem witness_never_hurts (a b : V → ℝ) : max (∑ v, a v) (∑ v, b v) ≤ ∑ v, max (a v) (b v)",
+   "audited": false
+  },
+  {
+   "id": "witness_helps_iff",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "It raises the best possible score exactly when it sometimes changes the decision: some value under which the first reading is the more probable and some value under which the second is.",
+   "statement": "theorem witness_helps_iff (a b : V → ℝ) : max (∑ v, a v) (∑ v, b v) < ∑ v, max (a v) (b v) ↔ (∃ v, a v < b v) ∧ ∃ v, b v < a v",
+   "audited": false
+  },
+  {
+   "id": "witness_resolves_iff",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "It makes the reading certain exactly when no value occurs under both readings.",
+   "statement": "theorem witness_resolves_iff (a b : V → ℝ) (ha : ∀ v, 0 ≤ a v) (hb : ∀ v, 0 ≤ b v) : ∑ v, max (a v) (b v) = ∑ v, a v + ∑ v, b v ↔ ∀ v, a v = 0 ∨ b v = 0",
+   "audited": false
+  },
+  {
+   "id": "uninformative_witness_adds_nothing",
+   "module": "Free",
+   "kind": "theorem",
+   "doc": "A thing seen whose value says nothing of the reading (the same share of each value's mass belongs to the first reading) adds nothing to the best possible score.",
+   "statement": "theorem uninformative_witness_adds_nothing (a b : V → ℝ) (c : ℝ) (hc : ∀ v, a v = c * (a v + b v)) (hpos : ∀ v, 0 ≤ a v + b v) : ∑ v, max (a v) (b v) = max (∑ v, a v) (∑ v, b v)",
+   "audited": false
   }
  ],
  "edges": [
@@ -4185,9 +4697,145 @@
   {
    "source": "log_pair_le",
    "target": "blind_binding_term"
+  },
+  {
+   "source": "futures_append",
+   "target": "alike_stay_alike"
+  },
+  {
+   "source": "sufficient_refines_futures",
+   "target": "states_ge_futures"
+  },
+  {
+   "source": "op_append",
+   "target": "futures_linear"
+  },
+  {
+   "source": "futures_linear",
+   "target": "same_image_same_futures"
+  },
+  {
+   "source": "op_change_of_basis",
+   "target": "value_change_of_basis"
+  },
+  {
+   "source": "op_append",
+   "target": "hankel_factors"
+  },
+  {
+   "source": "op_append",
+   "target": "hankelAt_factors"
+  },
+  {
+   "source": "hankel_factors",
+   "target": "hankel_rank_le"
+  },
+  {
+   "source": "hankelAt_factors",
+   "target": "spectral_recovery"
+  },
+  {
+   "source": "hankel_factors",
+   "target": "spectral_recovery"
+  },
+  {
+   "source": "value_change_of_basis",
+   "target": "spectral_recovery"
+  },
+  {
+   "source": "tableOp_mulVec",
+   "target": "table_is_operator_model"
+  },
+  {
+   "source": "additive_exchange",
+   "target": "additive_cannot_read_agreement"
+  },
+  {
+   "source": "gated_keeps_one",
+   "target": "gated_keeps_one_perm"
+  },
+  {
+   "source": "gated_skips_neutral",
+   "target": "gates_read_interaction_at_distance"
+  },
+  {
+   "source": "gates_read_interaction",
+   "target": "gates_read_interaction_at_distance"
+  },
+  {
+   "source": "gates_read_interaction",
+   "target": "gates_read_any_pair_table"
+  },
+  {
+   "source": "gates_read_any_pair_table",
+   "target": "gates_read_agreement"
+  },
+  {
+   "source": "preference_without_coverage",
+   "target": "paired_preference_free_failure"
+  },
+  {
+   "source": "prob_nonneg",
+   "target": "prob_le_one"
+  },
+  {
+   "source": "step_le_one",
+   "target": "prob_le_one"
+  },
+  {
+   "source": "minority_lt",
+   "target": "majority_leads"
+  },
+  {
+   "source": "prob_le_one",
+   "target": "majority_leads"
+  },
+  {
+   "source": "prob_nonneg",
+   "target": "majority_leads"
+  },
+  {
+   "source": "step_le_one",
+   "target": "majority_leads"
+  },
+  {
+   "source": "greedy_follows_margin",
+   "target": "greedy_writes_majority"
+  },
+  {
+   "source": "majority_leads",
+   "target": "greedy_writes_majority"
+  },
+  {
+   "source": "step_le_one",
+   "target": "deficit_nonneg"
+  },
+  {
+   "source": "deficit_nonneg",
+   "target": "prob_ge_one_sub_deficit"
+  },
+  {
+   "source": "step_le_one",
+   "target": "prob_ge_one_sub_deficit"
+  },
+  {
+   "source": "greedy_writes_majority",
+   "target": "greedy_writes_small_deficit"
+  },
+  {
+   "source": "prob_ge_one_sub_deficit",
+   "target": "greedy_writes_small_deficit"
+  },
+  {
+   "source": "minority_lt",
+   "target": "imitator_prefers_teacher"
+  },
+  {
+   "source": "all_pass_chance_le",
+   "target": "clean_sample_rule"
   }
  ],
- "audited": 383,
+ "audited": 447,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -4227,6 +4875,8 @@
   "Attention",
   "Reply",
   "Absence",
-  "Binding"
+  "Binding",
+  "Operators",
+  "Free"
  ]
 }
