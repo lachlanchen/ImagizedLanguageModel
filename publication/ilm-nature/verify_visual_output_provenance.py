@@ -109,6 +109,30 @@ def verify_consecutive_strips(figures, scores):
                 assert np.array_equal(cells, result[:len(cells)]) and not result[len(cells):].any()
 
 
+def verify_optical_field(details):
+    def arr(z, k):
+        return np.load(BytesIO(z.read(k+'.npy')), allow_pickle=False)
+
+    def first(z, key):
+        end = arr(z,key+'/offsets')[1]
+        return arr(z,key+'/pixels')[:end]
+
+    source = ARCHIVES/'optical_field_outputs.zip'
+    sampled = ARCHIVES/'optical_field_samples.zip'
+    clips = ARCHIVES/'optical_field_examples.zip'
+    assert (hash_file(source),hash_file(sampled),hash_file(clips)) == tuple(details[k] for k in ('source','samples','clips'))
+    assert details['selection']=={'row':0,'seed':6101,'input_tail':64}
+    with ZipFile(source) as a, ZipFile(sampled) as b, ZipFile(clips) as c:
+        cells = {'input': arr(a,'given/input-pixels')[0,-64:], 'reference':arr(a,'given/published-pixels')[0],
+                 'greedy':first(a,'long'), 'sample':first(b,'6101')}
+        for key, expected in cells.items():
+            with Image.open(BytesIO(c.read(key+'.png'))) as im:
+                ink = np.asarray(im.convert('L'))<128
+            h,w=ink.shape
+            packed=np.packbits(ink.reshape(h//32,32,w//32,32).transpose(0,2,1,3).reshape(-1,1024),axis=1)
+            assert np.array_equal(packed[:len(expected)],expected) and not packed[len(expected):].any()
+
+
 def main():
     folder=EVIDENCE/'book_order_prior_v1'
     charts=read(folder/'figures.json')
@@ -137,7 +161,9 @@ def main():
     results = read(new/'scores.json')
     rich = read(new/'dense_counts.json')['combined']
     verify_consecutive_strips(consecutive, results)
-    plates[:0] = [(v['file'], v['items'], v['file']+'.pptx') for v in consecutive['panels']]
+    optical = read(EVIDENCE/'optical_field_v1/figure.json')
+    verify_optical_field(optical)
+    plates[:0] = [(v['file'], v['items'], v['file']+'.pptx') for v in (optical,consecutive['panels'][0])]
     plates.append(('Pictured_path_origins',[r for r in raw_origins['items'] if r['type']=='strip'],'Pictured_source_paths.pptx'))
     pdf=PAPER/'manuscript.pdf'
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
@@ -168,7 +194,7 @@ def main():
                     workbook=load_workbook(BytesIO(slides.read(next(n for n in slides.namelist() if n.endswith('.xlsx')))),read_only=True)
                     rows=list(workbook.active.values)[1:];workbook.close()
                     assert all(abs(r[j+1]-series[j][i])<1e-12 for i,r in enumerate(rows) for j in range(2))
-                if page==0:
+                if page==1:
                     series = []
                     for arm in ('endpoint','dense','counts'):
                         values = []
@@ -192,7 +218,7 @@ def main():
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
         assert '66,987' in paper[4].get_text() and '256 pairs' in ' '.join(paper[4].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=6,figures=index,causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+    result=dict(paper=hash_file(pdf),pages=6,figures=index,optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
     print('Verified five figure panels against their output archives and both editable prediction charts.')

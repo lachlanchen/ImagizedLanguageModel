@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+在 32 本未参与训练的英文书上，将视觉上下文从 5 个字形扩展到 256 个，略微改善了下一个字形的预测。让模型接着自己写出的内容往下写，长上下文模型在 998 段中写对了原文开头的两个词 11 次，短上下文模型写对 13 次。改变前提会使正确答案互换，在 500 对这类题中，长上下文模型只有 6 对两题都答对。图中展示同一提示下模型实际输出的两幅图像。 [PDF](../publication/ilm-nature/manuscript.pdf) · [结果与原始图像](../references/optical_field_result.md)
+
+![结果与原始图像](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)
+
 在 864 本书上训练后，视觉模型在 3,949 段 LAMBADA 书摘中写对了 590 个末词，旧模型写对 109 个，词频规则写对 662 个。用模型自己的输出继续写，402 个可评测的三词片段没有一个完全吻合原文。图中保留了实际输出的像素。 [PDF](../publication/ilm-nature/manuscript.pdf) · [CLI](../models/optical_passage_selector/)
 
 ![ILM](../publication/ilm-nature/figures/Learned_passage_words.png)

@@ -10,9 +10,9 @@
 \newcommand{\repo}[2]{\href{https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/#1}{\underline{#2}}}
 \begin{document}
 \noindent{\sffamily\bfseries\fontsize{20.5}{24}\selectfont\ILMPaperTitle\par}
-\input{causal_book_lead}
+\input{optical_field_lead}
 \newpage
-\input{causal_book_results}
+\input{optical_field_results}
 \newpage
 \pageheading{Learning glyph order before bilingual adaptation}
 \begin{multicols}{2}
@@ -96,7 +96,7 @@ The match-aware reader returned all four answers for each of 152 held entries in
 The earlier bilingual book writer receives aligned cells. Its optical input can accept a new shape, but its finite print motor cannot invent an unseen target glyph. A separate translation system that retained pretrained textual translation layers earned 45/192 whole meanings on a held four-book panel, compared with 5/192 for an independent visual writer and 167/192 for quantized Qwen. These scores concern different books and models from the news comparison on page 4.
 \columnbreak
 \section*{Data and code availability}
-\raggedright The \repo{references/causal_book_words_result.md}{consecutive-word study} provides training and evaluation code, split definitions, count comparators, exclusions and numerical audits. The \repo{models/causal_book_words}{released weights} accept pictured or typed passages. The \repo{formal/span_list/CausalBookSupervision.lean}{Lean derivation} covers causal prefixes, target coverage and paired choice. The repository also preserves the \repo{references/book_order_prior_result.md}{book-order and translation study}, \repo{publication/ilm-nature/evidence}{original output archives} and \repo{publication/ilm-nature/versions}{earlier articles}.
+\raggedright The \repo{references/optical_field_result.md}{ink-field study} includes held book identifiers, \repo{models/optical_field}{independent weights}, raw output pixels and the premise and repetition audits. The \repo{references/causal_book_words_result.md}{consecutive-word study} provides training and evaluation code, split definitions, count comparators, exclusions and numerical audits. The \repo{models/causal_book_words}{released weights} accept pictured or typed passages. The \repo{formal/span_list/CausalBookSupervision.lean}{Lean derivation} covers causal prefixes, target coverage and paired choice. The repository also preserves the \repo{references/book_order_prior_result.md}{book-order and translation study}, \repo{publication/ilm-nature/evidence}{original output archives} and \repo{publication/ilm-nature/versions}{earlier articles}.
 \end{multicols}
 {\fontsize{8.2}{9.2}\selectfont\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
 \bibitem{pointer} See, A., Liu, P. J. \& Manning, C. D. \href{https://aclanthology.org/P17-1099/}{Get to the point: Summarization with pointer-generator networks}. \textit{ACL}, 1073--1083 (2017).

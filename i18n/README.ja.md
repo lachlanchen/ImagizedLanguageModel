@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+学習に使っていない英語の本32冊で、直前の5字形から256字形まで文脈を広げると、次の字形の予測はわずかに改善した。自分の出力に続けて書かせると、原文の冒頭2語を再現できたのは、長い文脈で998件中11件、短い文脈で13件だった。前提を変えると正解が入れ替わる500組の問題で、長い文脈のモデルが両方に正解したのは6組だった。図は同じ入力から得た実際の出力を示す。 [PDF](../publication/ilm-nature/manuscript.pdf) · [結果と出力画像](../references/optical_field_result.md)
+
+![結果と出力画像](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)
+
 864冊の本で学習した視覚モデルは、LAMBADAの3,949件のうち590件で末尾の語を正しく出力しました。旧モデルは109件、頻度に基づく規則は662件でした。自分の出力を次の入力に用いた場合、評価対象の402例で3語すべてが原文と一致した例はありませんでした。図にはモデルが出力した画素を掲載しています。 [PDF](../publication/ilm-nature/manuscript.pdf) · [CLI](../models/optical_passage_selector/)
 
 ![ILM](../publication/ilm-nature/figures/Learned_passage_words.png)

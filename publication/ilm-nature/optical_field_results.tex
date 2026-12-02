@@ -1,0 +1,25 @@
+\pageheading{What the model predicts and what it writes}
+\begin{multicols}{2}
+\section*{A held-book comparison}
+We took 49,152 normalized cells from the middle of each of 96 PG-19 books.\cite{rae} Sixty-four books supplied the count model. The remaining 32 supplied three matched training passes for each 50,016-parameter correction on one RTX 4090 D. The fits took 5.2 and 6.3 seconds after constructing the counts. A separate comparator learned counts from all 96 books. The 32 test works supplied 32 disjoint prompts each. Exact word scores preserve case and require a completed alphabetic run.
+\columnbreak
+\section*{Longer context and autonomous choices}
+The paired book-bootstrap interval for the long reader's saving was 0.0014--0.0048 bits per cell. Exchanging all but the last five input cells across books cost 0.0008 bits per cell. The composition criterion failed. Of 253 reference paragraph endings within 80 cells, greedy generation placed zero exactly. Across four random draws per prompt, only one output repeated a word trigram, while first-word accuracy fell to 142/4,096. A pixel recount corrected the greedy repetition total from 1,015 to 1,019 by including outputs beginning with punctuation.
+\end{multicols}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Reader & Bits/cell & First word & Absent word & First two & First three \\ \midrule
+Eligible targets & 32,768 & 1,024 & 745 & 998 & 975 \\
+Counts from 64 books & 2.3090 & 126 & 39 & 13 & 0 \\
+Five-cell correction & 2.3118 & 126 & 41 & 13 & 0 \\
+256-cell correction & 2.3087 & 124 & 38 & 11 & 0 \\
+Counts from 96 books & 2.2560 & 117 & 34 & 10 & 0 \\
+\bottomrule\end{tabular}\end{center}
+\displayfigure{Consecutive_word_prediction.pdf}{An earlier reader predicts whole printed words}{This separate experiment used 864 training books and 64 further books. \textbf{a}, Exact published prefixes per 1,000 eligible passages for a reader that could copy a visible word or spell it, its endpoint-trained control, and training-only suffix counts. \textbf{b}, First eligible fiction passage for which the consecutive-word reader reproduced the next three words. The pixels were archived at inference.}
+\begin{multicols}{2}
+\section*{Premise sensitivity}
+On Balanced COPA, each pair offers the same choices under premises with opposite answers.\cite{copa,bcopa} We subtracted the premise-free mean letter score of each option. The long reader chose correctly on 500/1,000 items, with two ties counted as errors. Both members were correct in six pairs. For the short reader, the connector filled the five-cell history, and all 1,000 comparisons tied after subtraction.
+\columnbreak
+\section*{How much does the writing unit explain?}
+The earlier reader recovered 85/5,618 two-word and 8/5,162 three-word continuations. Counts learned from its interior targets recovered 194 and 25. The book cohorts and training budgets differ across these experiments. The raw outputs in Figs.~1 and 2 permit inspection of both repetition and successful writing. Neither cohort establishes general instruction following or a matched-quality compute advantage over a text language model.
+\end{multicols}

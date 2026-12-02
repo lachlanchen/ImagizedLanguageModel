@@ -2,6 +2,10 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+On **32 unseen English books**, a writer reading 256 pictured glyphs predicted the next glyph slightly better than one reading five. When each model continued from its own output, the long reader reproduced the first two published words on **11/998** passages and the short reader on **13/998**. On questions where changing the premise reversed the answer, the long reader selected both correct alternatives on **6/500** pairs. The first figure shows the actual greedy and sampled images from the same prompt. [Paper](publication/ilm-nature/manuscript.pdf) · [Model and CLI](models/optical_field/) · [Scores and raw outputs](references/optical_field_result.md)
+
+![Original continuation, greedy output and sampled output from the same pictured passage](publication/ilm-nature/figures/Writing_from_a_glyph_field.png)
+
 A visual writer trained on 864 books completed **590 of 3,949** LAMBADA passages with the published final word, up from 109 for the previous writer. A frequency rule scored 662. On fresh fiction, the new writer recovered 820/9,216 words and a local count model recovered 1,037. In the three-word test it began **her to talk** correctly and then wrote **her to her**. The figure shows the original pixels. [Paper](publication/ilm-nature/manuscript.pdf) · [Model and image-input CLI](models/optical_passage_selector/) · [Raw results](references/optical_passage_selector_result.md)
 
 ![Exact book-word predictions and original three-word model output](publication/ilm-nature/figures/Learned_passage_words.png)

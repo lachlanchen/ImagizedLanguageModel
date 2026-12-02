@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+Auf 32 ungesehenen englischen Büchern verbesserte ein Kontext von 256 statt fünf Schriftzeichen die Vorhersage des nächsten Zeichens geringfügig. Beim selbständigen Weiterschreiben traf das Modell mit langem Kontext in 11 von 998 Passagen die ersten beiden Wörter des Originals, das mit kurzem Kontext in 13. Bei 500 Fragenpaaren mit umgekehrter richtiger Antwort löste das erste Modell sechs Paare vollständig. Die Abbildung zeigt zwei tatsächliche Ausgaben zur gleichen Vorlage. [PDF](../publication/ilm-nature/manuscript.pdf) · [Ergebnisse und Originalausgaben](../references/optical_field_result.md)
+
+![Ergebnisse und Originalausgaben](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)
+
 Nach dem Training mit 864 Büchern traf das visuelle Modell bei 590 von 3.949 LAMBADA-Passagen das veröffentlichte Schlusswort. Das Vorgängermodell traf 109, eine Häufigkeitsregel 662. Bei der Fortsetzung mit den eigenen Ausgaben stimmte keine der 402 geprüften Dreiwortfolgen vollständig mit dem Buch überein. Die Abbildung zeigt die ausgegebenen Pixel. [PDF](../publication/ilm-nature/manuscript.pdf) · [CLI](../models/optical_passage_selector/)
 
 ![ILM](../publication/ilm-nature/figures/Learned_passage_words.png)

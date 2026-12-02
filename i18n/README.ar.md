@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+في اختبار على 32 كتابًا إنجليزيًا لم تدخل في التدريب، تحسّن التنبؤ بشكل الحرف التالي قليلًا عند توسيع السياق من خمسة أشكال إلى 256. وعند متابعة الكتابة اعتمادًا على مخرجات النموذج نفسه، طابق نموذج السياق الطويل أول كلمتين من النص المنشور في 11 مقطعًا من أصل 998، مقابل 13 للسياق القصير. وفي 500 زوج من الأسئلة تتبدّل فيها الإجابة الصحيحة عند تغيير المقدمة، أجاب نموذج السياق الطويل عن السؤالين إجابة صحيحة في ستة أزواج فقط. يعرض الشكل صورتين أنتجهما النموذج للمدخل نفسه. [PDF](../publication/ilm-nature/manuscript.pdf) · [النتائج وصور المخرجات الأصلية](../references/optical_field_result.md)
+
+![النتائج وصور المخرجات الأصلية](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)
+
 تدرّب النموذج البصري على 864 كتابًا، وتنبأ بالكلمة الأخيرة الصحيحة في 590 من 3,949 مقطعًا من LAMBADA، مقابل 109 للنموذج السابق و662 لقاعدة تعتمد على التكرار. وفي اختبار المتابعة لم يُكمل أيًا من المقاطع المؤهّلة ذات الكلمات الثلاث إكمالًا مطابقًا للنص الأصلي. يعرض الشكل خرج النموذج الفعلي. [PDF](../publication/ilm-nature/manuscript.pdf) · [CLI](../models/optical_passage_selector/)
 
 ![ILM](../publication/ilm-nature/figures/Learned_passage_words.png)
