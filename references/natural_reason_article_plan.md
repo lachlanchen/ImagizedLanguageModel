@@ -1,0 +1,3 @@
+# Reading edition after the natural-dictionary trials
+
+Revise the English results on page 7 in place. Preserve the earlier recovery of two source facts in prose and the archived previous figure. Replace its lead illustration with direct output from natural paragraphs, a chart of the blinded full and partial readings and the whole-paragraph baseline. The abstract and discussion should distinguish complete quotation from free explanation. Archive the current PDF first. Verify the count table against frozen judgments, each printed bitmap against its original, the editable chart against its data and the two rebuilt PDF aliases against the single local delivery.
