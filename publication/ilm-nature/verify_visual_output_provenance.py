@@ -477,12 +477,22 @@ def main():
     assert verify_span_grammar()['instances'] == len(span['items'])
     plates.insert(13,(span['file'],span['items'],span['file']+'.pptx'))
 
+    from scripts.figure_reviewed_span_choice import verify_choice_companions, verify_figure as verify_reviewed_choice
+    choice, choice_ink = verify_reviewed_choice()
+    choice_companions = verify_choice_companions()
+    plates.insert(14,(choice['file'],choice['details'],choice['file']+'.pptx'))
+
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==26, len(paper)
-        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (19,24)),plates,strict=True):
+        assert len(paper)==27, len(paper)
+        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (20,25)),plates,strict=True):
             expected=Counter()
-            for row in items:
+            for i, row in enumerate(items):
+                if filename == choice['file']:
+                    blob = choice_ink[i]
+                    assert sha256(blob).hexdigest() == row['display_sha256']
+                    expected[bitmap(blob)] += 1
+                    continue
                 if 'original' in row:
                     blob=(EVIDENCE.parents[1]/row['original']).read_bytes()
                 else:
@@ -560,7 +570,7 @@ def main():
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
         assert '66,987' in paper[-2].get_text() and '256 pairs' in ' '.join(paper[-2].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=26,visual_span_grammar=span["result"],span_grammar_proof=hash_file(EVIDENCE/"visual_span_grammar/formal.json"),conditional_word_witness=hash_file(EVIDENCE/'conditional_word_witness/result.json'),paired_word_binding=hash_file(EVIDENCE/'paired_word_binding/result.json'),discofuse_reference_coverage=hash_file(EVIDENCE/'discofuse_optical_training/result.json'),attested_openings=opening['assessment'],standalone_confirmation=hash_file(EVIDENCE/'standalone_etymology/result.json'),word_derivation=hash_file(EVIDENCE/'optical_word_derivation/result.json'),grounded_ink_writing=grounded['assessment'],origin_transfer=origins['assessment'],whole_source_boundary=boundary['study'],subject_selection=pointer['research'],clause_splitting=clause['assessment'],contextual_edits=ctx['study'],paired_reasons=paired['result'],natural_reasons=natural['result'],inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+    result=dict(paper=hash_file(pdf),pages=27,reviewed_span_choice=choice["result"],span_choice_companions=choice_companions,visual_span_grammar=span["result"],span_grammar_proof=hash_file(EVIDENCE/"visual_span_grammar/formal.json"),conditional_word_witness=hash_file(EVIDENCE/'conditional_word_witness/result.json'),paired_word_binding=hash_file(EVIDENCE/'paired_word_binding/result.json'),discofuse_reference_coverage=hash_file(EVIDENCE/'discofuse_optical_training/result.json'),attested_openings=opening['assessment'],standalone_confirmation=hash_file(EVIDENCE/'standalone_etymology/result.json'),word_derivation=hash_file(EVIDENCE/'optical_word_derivation/result.json'),grounded_ink_writing=grounded['assessment'],origin_transfer=origins['assessment'],whole_source_boundary=boundary['study'],subject_selection=pointer['research'],clause_splitting=clause['assessment'],contextual_edits=ctx['study'],paired_reasons=paired['result'],natural_reasons=natural['result'],inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
     print(f'Verified {len(index)} figure panels against original output archives and checked the editable score charts.')
