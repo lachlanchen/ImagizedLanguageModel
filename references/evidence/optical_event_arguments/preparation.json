@@ -1,0 +1,211 @@
+{
+  "archives_sha256": {
+    "EWT": "a3f0d6d3e91be1b16d28289a607b8e09f2594243259a0a617ef3eec4d59af1d0",
+    "GUM": "7b8d957923f1142b39eccaf6ae75141c34b8b4a337c96efcb3057f6ccd9886a3",
+    "PUD": "b28b7c2075926a9ab6c8c171e4ea47ca6759c293fe180c4e0321e27dd9dde8a9",
+    "train": "58ba46a8d10c3426bfd29150145537c2a52544851b56dbf9b4f73dbd28636c29"
+  },
+  "by_source": {
+    "EWT/en_ewt-ud-dev.conllu": {
+      "labels": {
+        "active": 2301,
+        "actor_missing": 1190,
+        "actor_present": 1414,
+        "both_missing": 564,
+        "both_present": 721,
+        "inherited_subject": 70,
+        "passive": 303,
+        "undergoer_missing": 1257,
+        "undergoer_present": 1347
+      },
+      "predicates": {
+        "direct_expletive": 63,
+        "direct_multiple_subjects": 9,
+        "duplicate_in_EWT": 9,
+        "duplicate_in_train": 12,
+        "inherited_multiple_subjects": 2,
+        "kept": 2604,
+        "seen": 2707,
+        "word_count": 8
+      },
+      "sentences": {
+        "duplicate_in_EWT": 8,
+        "duplicate_in_train": 10,
+        "kept": 1227,
+        "no_eligible_predicate": 17,
+        "no_verb": 503,
+        "seen": 2001,
+        "word_count": 236
+      }
+    },
+    "EWT/en_ewt-ud-train.conllu": {
+      "labels": {
+        "active": 18742,
+        "actor_missing": 9107,
+        "actor_present": 12184,
+        "both_missing": 4229,
+        "both_present": 5752,
+        "inherited_subject": 924,
+        "passive": 2549,
+        "undergoer_missing": 10661,
+        "undergoer_present": 10630
+      },
+      "predicates": {
+        "direct_expletive": 434,
+        "direct_multiple_subjects": 94,
+        "duplicate_in_train": 518,
+        "inherited_multiple_subjects": 6,
+        "kept": 21291,
+        "seen": 22577,
+        "word_count": 234
+      },
+      "sentences": {
+        "duplicate_in_train": 240,
+        "kept": 8835,
+        "no_eligible_predicate": 99,
+        "no_verb": 2208,
+        "seen": 12544,
+        "word_count": 1162
+      }
+    },
+    "GUM/en_gum-ud-dev.conllu": {
+      "labels": {
+        "active": 2250,
+        "actor_missing": 1084,
+        "actor_present": 1496,
+        "both_missing": 539,
+        "both_present": 704,
+        "inherited_subject": 108,
+        "passive": 330,
+        "undergoer_missing": 1331,
+        "undergoer_present": 1249
+      },
+      "predicates": {
+        "direct_expletive": 48,
+        "direct_multiple_subjects": 13,
+        "duplicate_in_GUM": 5,
+        "duplicate_in_train": 4,
+        "inherited_multiple_subjects": 3,
+        "kept": 2580,
+        "seen": 2673,
+        "word_count": 20
+      },
+      "sentences": {
+        "duplicate_in_GUM": 5,
+        "duplicate_in_train": 4,
+        "kept": 1018,
+        "no_eligible_predicate": 13,
+        "no_verb": 201,
+        "seen": 1341,
+        "word_count": 100
+      }
+    },
+    "GUM/en_gum-ud-train.conllu": {
+      "labels": {
+        "active": 14271,
+        "actor_missing": 7236,
+        "actor_present": 9235,
+        "both_missing": 3375,
+        "both_present": 4347,
+        "inherited_subject": 613,
+        "passive": 2200,
+        "undergoer_missing": 8263,
+        "undergoer_present": 8208
+      },
+      "predicates": {
+        "direct_expletive": 362,
+        "direct_multiple_subjects": 67,
+        "duplicate_in_train": 45,
+        "inherited_expletive": 2,
+        "inherited_multiple_subjects": 5,
+        "kept": 16471,
+        "multiple_objects": 2,
+        "seen": 17134,
+        "word_count": 180
+      },
+      "sentences": {
+        "duplicate_in_train": 43,
+        "kept": 6931,
+        "no_eligible_predicate": 98,
+        "no_verb": 1711,
+        "seen": 9520,
+        "word_count": 737
+      }
+    },
+    "PUD/en_pud-ud-test.conllu": {
+      "labels": {
+        "active": 1838,
+        "actor_missing": 955,
+        "actor_present": 1154,
+        "both_missing": 390,
+        "both_present": 548,
+        "inherited_subject": 84,
+        "passive": 271,
+        "undergoer_missing": 996,
+        "undergoer_present": 1113
+      },
+      "predicates": {
+        "direct_expletive": 40,
+        "kept": 2109,
+        "seen": 2149
+      },
+      "sentences": {
+        "kept": 926,
+        "no_eligible_predicate": 7,
+        "no_verb": 67,
+        "seen": 1000
+      }
+    }
+  },
+  "code_sha256": "77ba3d79d09ec464490fac9181bf73f81f49adc1a39cb55de98e84cfb3a6fd9f",
+  "deduplication": "First eligible sentence in EWT train, GUM train, EWT dev, GUM dev, PUD test order. Compare the SHA-256 of the concatenated fixed-size word-ink SHA-256 digests. Keep every eligible predicate on that page.",
+  "dependencies_sha256": {
+    "scripts/etym/audit_discourse_coverage.py": "bb0431de007afab2ea1755a6b6559e63f01dec3dbf532ea9d64a44a0671c44c4",
+    "scripts/etym/dictionary_parts.py": "9a90ffa2118a82fb795487dee880e4f351e6027e138dd09410196a34a79e70c1",
+    "scripts/etym/dictionary_stream.py": "ca250c26ffa2cf23a3975708b59ce686f5ed147e46f51aff0d23549af2c4010f",
+    "scripts/etym/prepare_finite_subjects.py": "9937b7dea8333100882b8eea2ed7f7e6896541c2c89af620071cf3c6566e8bc2",
+    "scripts/natural_reason_data.py": "8799083f78428125fffde4af1867043cfbe94bc0e9e63996cef91a20df458efc"
+  },
+  "labels": "Basic integer-ID syntactic words in source order, including punctuation. Positions are zero-based. Missing equals the word count. Active labels use nominal subject and direct object heads. Passive labels use an obl:agent with a by case marker and the nominal subject. Unrelated obliques and clausal subjects supply neither nominal role. Conjuncts can inherit a nominal subject through verbal coordination across voices. A subjectless VBN with no auxiliary can share its immediate governor's explicit passive. Coordinated argument phrases use the labelled head. These are dependency relations and do not establish semantic roles.",
+  "locators_sha256": "3c7612cacfd02db6f5ad5109087d718e8b69a2ba8f267e9aa30db64fb9a3d571",
+  "primary_font_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+  "protocol_sha256": "2e278a54291357952dfb065456fef719cfb59e3568cd40e8582101125283b40c",
+  "resources": {
+    "cpu_cores": 1,
+    "cuda_visible_devices": "",
+    "peak_rss_bytes": 1078939648,
+    "seconds": 9.674208836629987
+  },
+  "sources": {
+    "EWT/en_ewt-ud-dev.conllu": {
+      "corpus": "EWT",
+      "revision": "4dc8e10cf32352e11ab2c46e024b19853b91546e",
+      "sha256": "14a82ce2c4c4648c3e7c4efc76872c85c5f4c39643fcb7f9c91a45a58157a270",
+      "split": "EWT"
+    },
+    "EWT/en_ewt-ud-train.conllu": {
+      "corpus": "EWT",
+      "revision": "4dc8e10cf32352e11ab2c46e024b19853b91546e",
+      "sha256": "a049fc40822e21593ff89ccd0a4b081443f09fae71b61f813c624aa598f6c566",
+      "split": "train"
+    },
+    "GUM/en_gum-ud-dev.conllu": {
+      "corpus": "GUM",
+      "revision": "34d01cb603867d0c085896e8286a0fe01229fa37",
+      "sha256": "6625c7dcdf8440cc8d098aef13e84ed5585c7a9484c47a07ac9f15e73a6b02a6",
+      "split": "GUM"
+    },
+    "GUM/en_gum-ud-train.conllu": {
+      "corpus": "GUM",
+      "revision": "34d01cb603867d0c085896e8286a0fe01229fa37",
+      "sha256": "2c25ae2a7c51ac467777eeeb0beae46b46e389c5e8c5d6f8a0513b0e0f7683af",
+      "split": "train"
+    },
+    "PUD/en_pud-ud-test.conllu": {
+      "corpus": "PUD",
+      "revision": "6e328e8195c04a297c1e375d21fe663be1ce6178",
+      "sha256": "63eb7eca373bd45912c01f15f1e445d5cdd41245f20da1669474728e484e096d",
+      "split": "PUD"
+    }
+  }
+}
