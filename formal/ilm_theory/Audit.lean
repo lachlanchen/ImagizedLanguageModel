@@ -279,3 +279,5 @@ open IlmTheory
 #print axioms IlmTheory.Field.field_of_parts
 #print axioms IlmTheory.Field.field_is_shares
 #print axioms IlmTheory.Field.readout_is_tied_bag
+#print axioms IlmTheory.Field.scales_combine
+#print axioms IlmTheory.Field.scales_place_any_weights

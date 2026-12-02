@@ -2503,6 +2503,22 @@
    "doc": "A linear readout `w` of the field is a model of the decayed bag of signs read so far whose weight for each sign is `⟨w, v x⟩`: one weight a sign, but tied through the signs' vectors, a factorisation of rank at most the dimension of the vectors. What a readout learns about one sign it has learned, in proportion, about every sign whose vector lies near it: the mathematical form of the field's generalisation.",
    "statement": "theorem readout_is_tied_bag {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {σ : Type*} [Fintype σ] [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → F) (w : F) (t : ℕ) : (inner w (field l (fun k => v (s k)) t) : ℝ) = ∑ x : σ, share l s x t * (inner w (v x) : ℝ)",
    "audited": false
+  },
+  {
+   "id": "scales_combine",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "Fields at several time scales, combined with weights `c`, are one superposition whose weight for the sign read `a + 1` places back is `∑ₖ cₖ λₖ ^ a`: the scales mix into a single weighting by age.",
+   "statement": "theorem scales_combine {K : ℕ} (lam : Fin K → ℝ) (c : Fin K → ℝ) (u : ℕ → E) (t : ℕ) : ∑ k, c k • field (lam k) u t = ∑ j in range t, (∑ k, c k * lam k ^ (t - 1 - j)) • u j",
+   "audited": false
+  },
+  {
+   "id": "scales_place_any_weights",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "With `K` distinct decays, weights on the scales can be chosen to give the last `K` signs any weights at all (a Vandermonde system): a linear readout of a field at `K` time scales can single out each of the last `K` signs, so the field carries their order as well as the gist of the passage.",
+   "statement": "theorem scales_place_any_weights {K : ℕ} (lam : Fin K → ℝ) (hl : Function.Injective lam) (β : Fin K → ℝ) : ∃ c : Fin K → ℝ, ∀ a : Fin K, ∑ k, c k * lam k ^ (a : ℕ) = β a",
+   "audited": false
   }
  ],
  "edges": [
@@ -3161,9 +3177,13 @@
   {
    "source": "field_is_shares",
    "target": "readout_is_tied_bag"
+  },
+  {
+   "source": "field_closed_form",
+   "target": "scales_combine"
   }
  ],
- "audited": 274,
+ "audited": 276,
  "sorry_free": true,
  "modules": [
   "Information",

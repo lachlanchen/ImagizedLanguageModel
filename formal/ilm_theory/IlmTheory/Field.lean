@@ -160,4 +160,28 @@ theorem readout_is_tied_bag {F : Type*} [NormedAddCommGroup F] [InnerProductSpac
   intro x _
   rw [real_inner_smul_right]
 
+/-- Fields at several time scales, combined with weights `c`, are one superposition whose weight for the sign read
+`a + 1` places back is `∑ₖ cₖ λₖ ^ a`: the scales mix into a single weighting by age. -/
+theorem scales_combine {K : ℕ} (lam : Fin K → ℝ) (c : Fin K → ℝ) (u : ℕ → E) (t : ℕ) :
+    ∑ k, c k • field (lam k) u t = ∑ j in range t, (∑ k, c k * lam k ^ (t - 1 - j)) • u j := by
+  simp_rw [field_closed_form, Finset.smul_sum, smul_smul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [← Finset.sum_smul]
+
+/-- With `K` distinct decays, weights on the scales can be chosen to give the last `K` signs any weights at all (a
+Vandermonde system): a linear readout of a field at `K` time scales can single out each of the last `K` signs, so the
+field carries their order as well as the gist of the passage. -/
+theorem scales_place_any_weights {K : ℕ} (lam : Fin K → ℝ) (hl : Function.Injective lam) (β : Fin K → ℝ) :
+    ∃ c : Fin K → ℝ, ∀ a : Fin K, ∑ k, c k * lam k ^ (a : ℕ) = β a := by
+  have hdet : IsUnit (Matrix.vandermonde lam).det := by
+    rw [isUnit_iff_ne_zero]
+    exact Matrix.det_vandermonde_ne_zero_iff.mpr hl
+  refine ⟨Matrix.vecMul β (Matrix.vandermonde lam)⁻¹, fun a => ?_⟩
+  have h : Matrix.vecMul (Matrix.vecMul β (Matrix.vandermonde lam)⁻¹) (Matrix.vandermonde lam) = β := by
+    rw [Matrix.vecMul_vecMul, Matrix.nonsing_inv_mul _ hdet, Matrix.vecMul_one]
+  have := congrFun h a
+  simpa [Matrix.vecMul, Matrix.dotProduct, Matrix.vandermonde_apply] using this
+
 end IlmTheory.Field
