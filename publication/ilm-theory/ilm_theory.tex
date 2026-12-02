@@ -920,6 +920,14 @@ For vectors in any real normed space, $h_t = \sum_{k<t} \lambda^{t-1-k} u(x_k)$:
 
 So the units read bounded inputs, each solves a convex problem, and \cref{thm:regret} bounds each of them over any text. What one unit learns about a context is used for every context near it in the field. In development on the first $2^{24}$ tokens of MiniMind's text, with the signs' vectors by company and four rates (about 2, 10, 50 and 200 signs), the field lowers the loss by 0.12, 0.14, 0.15 and 0.16 bits per token in successive quarters: unlike every counted view tried, its gain grows with the text. With the passage superposed as well, 0.23. It is to be registered on a later stretch of the text.
 
+Registered (E72) on the first $2^{26}$ tokens and measured on the second half with tables of $2^{22}$ cells, the field with a readout for each kind of last sign lowers the loss by 0.139 bits per token against the plain learner (0.10 predicted) and by 0.110 on top of the passage superposed; its gain grows through the stream (0.136 over the third quarter, 0.143 over the last). Development one doubling earlier had shown 0.185: the test kept three quarters of it, where the counted views of E68 and E69 kept a third to a half of theirs. It costs 1.34 times the processor time; its peak memory, 4.1 GB, was over the 4.0 GB registered. By its rule the field joins the next learner at the baseline's scale.
+
+\begin{theorem}[A sign's vector moves the field by its share]\label{thm:fieldshare}
+Let the signs of the text be $x_0, x_1, \dots$ and change the vector of one sign $s$ by $\delta$. Then the field after $t$ signs changes by exactly $w_s(t)\,\delta$, where $w_s(t) = \sum_{k<t,\ x_k = s} \lambda^{t-1-k}$ is the sign's share in the field; a sign that has not stood in the text has no share. (\texttt{IlmTheory.Field})
+\end{theorem}
+
+So the gradient of anything read from the field with respect to a sign's vector is its share times the gradient with respect to the field, and the signs' vectors can be learned while reading at the cost of the last few shares: after each sign, the vectors of the last 16 signs take one step along what the readouts at every question would have wanted of the field (through its normalisation), each weighted by its share. In development this doubles what the field gives over the plain learner ($-0.372$ against $-0.185$ bits per token on the first $2^{25}$ tokens) for 5\% more time; it is registered as E73.
+
 What is left for a network can be asked of it directly: train it on the loss of the join.
 
 \begin{theorem}[A network beside a memory carries only its responsibility]\label{thm:beside}

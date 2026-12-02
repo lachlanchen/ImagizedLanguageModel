@@ -1104,6 +1104,18 @@ def main():
         num("BuiltPeak", E7["peak_gb"], "{:.1f}")
         num("BuiltHeld", sum(bool(v) for v in e70["predictions"].values()), "{:d}")
         num("BuiltPredictions", len(e70["predictions"]), "{:d}")
+    e72 = load("e72_field_of_meaning/result.json")
+    if e72:
+        D7, A7 = e72["differences"], e72["arms"]
+        num("FieldGain", -D7["field_minus_plain"]["mean"], "{:.3f}")
+        num("FieldOnBag", -D7["field_bag_minus_bag"]["mean"], "{:.3f}")
+        num("FieldBoth", -D7["field_bag_minus_plain"]["mean"], "{:.3f}")
+        num("FieldThird", -D7["field_minus_plain_third_quarter"]["mean"], "{:.3f}")
+        num("FieldLast", -D7["field_minus_plain_last_quarter"]["mean"], "{:.3f}")
+        num("FieldCpu", A7["tok_field"]["cpu_seconds"] / A7["tok_plain"]["cpu_seconds"], "{:.2f}")
+        num("FieldPeak", A7["tok_field"]["peak_gb"], "{:.1f}")
+        num("FieldHeld", sum(bool(v) for v in e72["predictions"].values()), "{:d}")
+        num("FieldPredictions", len(e72["predictions"]), "{:d}")
     pg = HERE / "figures/passage.json"
     if pg.exists() and e64:
         G = json.loads(pg.read_text())
