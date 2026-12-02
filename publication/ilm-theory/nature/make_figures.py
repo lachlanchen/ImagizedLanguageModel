@@ -1116,6 +1116,26 @@ def main():
         num("FieldPeak", A7["tok_field"]["peak_gb"], "{:.1f}")
         num("FieldHeld", sum(bool(v) for v in e72["predictions"].values()), "{:d}")
         num("FieldPredictions", len(e72["predictions"]), "{:d}")
+    e73 = load("e73_vectors_learned/result.json")
+    if e73:
+        D3, A3 = e73["differences"], e73["arms"]
+        num("LearnGain", -D3["learn_minus_field"]["mean"], "{:.3f}")
+        num("LearnBagGain", -D3["learn_bag_minus_field_bag"]["mean"], "{:.3f}")
+        num("LearnPlain", -D3["learn_minus_plain"]["mean"], "{:.3f}")
+        num("LearnBagPlain", -D3["learn_bag_minus_plain"]["mean"], "{:.3f}")
+        num("LearnThird", -D3["learn_minus_field_third_quarter"]["mean"], "{:.3f}")
+        num("LearnLast", -D3["learn_minus_field_last_quarter"]["mean"], "{:.3f}")
+        num("LearnCpu", A3["tok_learn"]["cpu_seconds"] / A3["tok_field"]["cpu_seconds"], "{:.2f}")
+        num("LearnHeld", sum(bool(v) for v in e73["predictions"].values()), "{:d}")
+        num("LearnPredictions", len(e73["predictions"]), "{:d}")
+    e75 = load("e75_wider_vectors/result.json")
+    if e75:
+        D5, A5 = e75["differences"], e75["arms"]
+        num("WideGain", -D5["wide_minus_learn"]["mean"], "{:.3f}")
+        num("WidePlain", -D5["wide_minus_plain"]["mean"], "{:.3f}")
+        num("WideCpu", A5["tok_wide"]["cpu_seconds"] / A5["tok_learn"]["cpu_seconds"], "{:.2f}")
+        num("WideHeld", sum(bool(v) for v in e75["predictions"].values()), "{:d}")
+        num("WidePredictions", len(e75["predictions"]), "{:d}")
     pg = HERE / "figures/passage.json"
     if pg.exists() and e64:
         G = json.loads(pg.read_text())
