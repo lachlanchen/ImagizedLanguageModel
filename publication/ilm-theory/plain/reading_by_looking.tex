@@ -426,6 +426,15 @@ Next we let the pictures of meaning themselves learn. At first each sign's pictu
 \fi
 \fi
 
+\head{9f. Asking a page a question}
+The other half of this project runs on a machine with a graphics card. It builds a model that is shown a dictionary page and a question, both as pictures, and writes its answer as a picture. Its results and ours meet here, because the mathematics of section 9 says what such a model must get right.
+
+Three things. It has to find what is being asked. It has to find that on the page. And it has to write it down and stop. Each can be tested by changing one thing and watching the answer: change the question; change the fact that was asked for; change a fact that was not asked for; take a fact away. We proved that the answers that fail are among those where one of the three went wrong, so the four tests say which one to work on.
+
+A small writer of this kind, asked in words it had practised, answered 159 of 160 new entries. Asked the same thing in other words, it mostly answered a different question. A plain memory of the letter patterns of the practised questions, with nothing trained, recognised 29 of 32 new questions; the trained writers used about half of what that memory holds. So the place to work is the first of the three: knowing what is asked.
+
+Two more things are proved. Two answers can copy exactly the same words from the page and say different things, as ``A comes from B'' and ``B comes from A'' do, so counting copied words cannot tell a right answer from a wrong one. And a writer trained to imitate whole sentences from a dictionary learns to add what such sentences usually contain, whether or not the page in front of it says so: nine of the first twelve answers of one writer added something the page did not hold. The cure is to call an answer right when it says everything that was asked and nothing the page does not support. Under that rule a sentence put in other words is as right as the original, an answer that has said something unsupported cannot be mended by saying more, and once the page has been used up the writer has to stop.
+
 \head{10. What did not work}
 Every experiment was written down, with its pass mark, before it was run, and failures were kept. Some of them:
 \begin{itemize}[leftmargin=1.4em]
@@ -439,6 +448,7 @@ Every experiment was written down, with its pass mark, before it was run, and fa
 \ifdefined\nPairJoined\item Putting a ready-made network and our counting memory together on text new to both helped by \nPairGain{} bits per character. We had written down 0.8 as the pass mark, so that test failed by its own rule, although the two together beat either alone.\fi
 \ifdefined\nMixEn\item The committee of section 9e beat our earlier counting model on Chinese Wikipedia by \nMixZhBelowCounts{} bits; we had written down 0.15. Its gain when added to MiniMind was \nMixJoinGain; we had written down 0.10. And two of our own ways of measuring it turned out to be wrong after the test had run, each in the committee's favour. Both were corrected, and the corrected numbers are the ones reported.\fi
 \ifdefined\nMiniOwn\item Against a real language model on its own text our counting model was far behind (section 9e). Three attempts to close the gap by counting more things (classes of words, more meaning pictures, a small network on top) each gained less than a hundredth of a bit.\fi
+\item Letting the sign just read choose which earlier signs to listen to, the device at the heart of today's large models, did not pay when learned in a single pass. In its first form it made the committee slightly worse for 1.7 times the computing. In its second it helped by four thousandths of a bit for a third more computing. Giving every sign a separate picture of meaning for each stretch of memory, short and long, helped more than ten times as much for a few percent more computing.
 \end{itemize}
 
 \head{11. What this is not}
