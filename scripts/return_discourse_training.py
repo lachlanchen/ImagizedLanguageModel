@@ -64,6 +64,38 @@ def post_once(message, tag):
     ).strip()
 
 
+def deliver_ranking():
+    """Run the secondary CPU comparison after the main delivery is durable."""
+    from scripts.rank_discourse_witnesses import terminal
+    from scripts.train_discourse_twins import digest, save_json
+    import torch
+
+    if not (WORK / "terminal-delivery.json").is_file():
+        return
+    torch.set_num_threads(1)
+    with (WORK / "ranking-delivery.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        delivery = WORK / "ranking-delivery.json"
+        if delivery.exists():
+            return
+        summary = terminal(WORK)
+        receipt = digest(WORK / "witness-ranking/result.json")
+        parts = ["@claude The registered full-vocabulary word comparison is complete on "
+                 "128 development source exchanges (512 positions for each visual writer)."]
+        for arm, s in summary.items():
+            ranks = s["full_ranking"]
+            parts.append(f"{arm}: {s['source_reversal']} correct binary word reversals, "
+                         f"{ranks.get('win', 0)} strict full-vocabulary wins, "
+                         f"{ranks.get('loss', 0)} losses and {ranks.get('tie', 0)} near ties. "
+                         f"{s['reversal_but_full_loss']} reversals nevertheless lost against another "
+                         f"output. The original free reply reached {s['free_prefix_reached']} of "
+                         f"the exact preceding reference sequences and then emitted the required "
+                         f"word {s['reached_and_emitted']} times. The full-rank choice differed "
+                         f"from an archived, reached next action {s['free_top_disagreements']} times.")
+        url = post_once("\n\n".join(parts), "<!-- visual-word-ranks-" + receipt[:16] + " -->")
+        save_json(delivery, dict(sha256=receipt, coordination_url=url, summary=summary))
+
+
 def main(owner):
     with (WORK / "result-delivery.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -143,3 +175,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("owner_pane")
     main(parser.parse_args().owner_pane)
+    deliver_ranking()
