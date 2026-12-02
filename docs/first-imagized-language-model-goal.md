@@ -1,5 +1,9 @@
 # Imagized Language Model: Engineering Goal
 
+## Current visual-language comparison
+
+Train the registered 510,898-parameter visual writer on one million Wikipedia source families, starting after the existing full-corpus GPU owner. Test whether seeing the original and a source-sensitive edit improves autonomous two-clause writing on pages it has never seen. The frozen dictionary writers gave 15/26 and 17/26 correct paired preferences while preserving both words in both free replies on 0/26. At least 94,972 of 100,000 training splits have reachable reference outputs with counted uncertainty markers preserved. The decision to extend training depends on held binding and actual free answers, followed by transfer to dictionary entries. The MiniMind comparator has a separate corrected Chinese-rich split and a separate compute budget. [Paired writer registration](../references/discofuse_paired_writer_protocol.md) · [Free-output baseline](../references/paired_optical_likelihood_result.md) · [Claude coordination](../claude-codex-link/paired-visual-training.md)
+
 ## What qualifies as a working visual language model
 
 The target is an independent, trainable reader and writer on one RTX 4090-class GPU. A user can present a pictured question together with a book page, or render a typed prompt into the same image stream. The model must produce a legible, grounded answer image and stop. Test reading, composition, free continuation, instruction changes and meaning-preserving changes of font and layout in English and Chinese. For etymology, test retrieval of the correct attested source, distinction of historical forms, their order, and the modern-language explanation on unseen headwords. Measure raw-page segmentation separately from results on aligned cells. Report the complete system needed at deployment, including externally trained dependencies. An optional transcription may follow the emitted image.
