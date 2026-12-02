@@ -4,7 +4,7 @@ Version 0.1.0 · built 30 November 2026 · 39 files, 80 MB · rebuilt by `script
 
 ILM-Etym joins what is known about where written forms come from with the forms themselves:
 
-* **Chinese:** 28,274 characters with components, formation type, semantic and phonetic parts, readings from Old Chinese to Mandarin, the complete Shuowen Jiezi (100 CE) with Xu Shen's own analysis parsed, and **333,323 images of 13,823 characters across six historical stages**, from oracle bone to clerical script.
+* **Chinese:** 28,274 characters with components, formation type, semantic and phonetic parts, readings from Old Chinese to Mandarin, the complete Shuowen Jiezi (100 CE) with Xu Shen's own analysis parsed, and historical forms from oracle bone to clerical script. The seven image tables contain **333,323 specimens across six stages**. Their nonempty character labels index 14,513 distinct forms, of which 13,823 fall within the Chinese character inventory used in the source statistics.
 * **Oracle-bone text:** 10,077 inscribed pieces as sign sequences in reading order, each sign linked to its image.
 * **English:** 384,249 word records with morpheme splits, ancestry chains through 1,320 languages, Proto-Indo-European roots and cognates.
 * **Egyptian:** 16,379 sentences in Unicode hieroglyphs across Old, Middle and Late Egyptian, with transliteration, lemmas and dates; 13,383 Demotic sentences.
@@ -62,7 +62,7 @@ Columns of every glyph file: `glyph_id`, `char` (the modern character it writes;
 
 Decode one glyph: `np.unpackbits(np.frombuffer(bits, np.uint8)).reshape(64, 64)`; ink is 1. Each glyph was cropped to its ink, scaled to fit 60×60 and centred. Polarity is decided from the image border and flipped when the crop is mostly ink, the rule registered for experiment E17.
 
-522 characters have images in all six historical stages; 1,274 more have five or four.
+522 character labels have specimens in all six historical stages, 558 in exactly five and 755 in exactly four.
 
 ### `en/` English
 
