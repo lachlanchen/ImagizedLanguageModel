@@ -59,7 +59,9 @@ def main():
     )
     p.add_argument("--database", type=Path, default=DB)
     p.add_argument("--weights", type=Path, default=defaults / "inventory.safetensors")
-    p.add_argument("--reader", choices=["fragments", "direct"], default="fragments")
+    p.add_argument(
+        "--reader", choices=["calibrated", "fragments", "direct"], default="calibrated"
+    )
     p.add_argument("--cue-bank", type=Path, default=defaults / "pictured_cues.npz")
     p.add_argument(
         "--output",
@@ -67,7 +69,14 @@ def main():
         required=True,
         help="New directory for the inputs, raw reply and provenance",
     )
+    p.add_argument(
+        "--calibration",
+        type=Path,
+        help="Writer-specific cue selection (defaults to the file beside the weights)",
+    )
     a = p.parse_args()
+    if a.calibration and a.reader != "calibrated":
+        p.error("--calibration requires --reader calibrated")
     if a.entry and not a.character:
         p.error("--entry requires --character")
     if a.output.exists():
@@ -91,12 +100,30 @@ def main():
         p.error("The question must contain at least one glyph")
     cue = request
     info["reader"] = a.reader
-    if a.reader == "fragments":
+    if a.reader != "direct":
         router = PicturedCues(a.cue_bank)
         idx, score = router.locate(request)
-        cue = router.cues[idx]
+        candidates = router.cues
+        slot = 0
+        if a.reader == "calibrated":
+            calibration = a.calibration or a.weights.with_name(
+                a.weights.stem + "-cues.json"
+            )
+            binding = json.loads(calibration.read_text())
+            if (
+                binding["weights"] != sha256(a.weights.read_bytes()).hexdigest()
+                or binding["bank"] != sha256(a.cue_bank.read_bytes()).hexdigest()
+            ):
+                p.error(
+                    "Cue calibration belongs to different weights or a different question bank"
+                )
+            candidates = router.select(binding["indices"])
+            slot = binding["indices"][idx]
+            info["calibration_sha256"] = sha256(calibration.read_bytes()).hexdigest()
+        cue = candidates[idx]
         info.update(
             cue_group=idx,
+            cue_within_group=slot,
             similarity=score[idx],
             cue_bank_sha256=sha256(a.cue_bank.read_bytes()).hexdigest(),
         )
@@ -113,7 +140,7 @@ def main():
         stage.mkdir()
         (stage / "page.png").write_bytes(page)
         strip(request).save(stage / "question.png")
-        if a.reader == "fragments":
+        if a.reader != "direct":
             strip(cue).save(stage / "selected-cue.png")
         if len(y):
             strip(y).save(stage / "answer.png")

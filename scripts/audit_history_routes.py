@@ -24,6 +24,33 @@ from scripts.train_sourced_history import STAGES, LABELS, GLOSS, LINE_END, MISSI
 from scripts.write_lexical_clause import read_page
 
 
+def ink_reference(fields, lang, kind):
+    language = int(lang == "zh")
+    stages = [
+        s for s in range(3) if s in fields and (kind not in STAGES or STAGES[s] == kind)
+    ]
+    if not stages:
+        return pixels(MISSING[language]).tobytes()
+    if kind == "reverse":
+        stages.reverse()
+    note = kind == "full" and 3 in fields
+    blocks = []
+    for i, s in enumerate(stages):
+        punctuation = (
+            LINE_END[language] if language or i + 1 < len(stages) or note else "."
+        )
+        blocks.extend(
+            (
+                pixels(LABELS[language][s]).tobytes(),
+                fields[s],
+                pixels(punctuation).tobytes(),
+            )
+        )
+    if note:
+        blocks.extend((pixels(GLOSS[language]).tobytes(), fields[3]))
+    return b"".join(blocks)
+
+
 def main():
     r = json.loads((OUT / "routing.json").read_text())
     assert r["archive"] == sha(WORK / "routed.zip") and r["records"] == sha(
@@ -59,30 +86,7 @@ def main():
         @lru_cache(512)
         def target(c, p, lang, kind):
             fields = page(c, p)
-            l = int(lang == "zh")
-            stages = [
-                s
-                for s in range(3)
-                if s in fields and (kind not in STAGES or STAGES[s] == kind)
-            ]
-            if not stages:
-                return pixels(MISSING[l]).tobytes()
-            if kind == "reverse":
-                stages.reverse()
-            note = kind == "full" and 3 in fields
-            blocks = []
-            for i, s in enumerate(stages):
-                punctuation = LINE_END[l] if l or i + 1 < len(stages) or note else "."
-                blocks.extend(
-                    (
-                        pixels(LABELS[l][s]).tobytes(),
-                        fields[s],
-                        pixels(punctuation).tobytes(),
-                    )
-                )
-            if note:
-                blocks.extend((pixels(GLOSS[l]).tobytes(), fields[3]))
-            return b"".join(blocks)
+            return ink_reference(fields, lang, kind)
 
         @lru_cache(512)
         def written(member):
