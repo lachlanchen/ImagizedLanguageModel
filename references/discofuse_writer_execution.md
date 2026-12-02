@@ -17,3 +17,5 @@ python -m scripts.evaluate_discourse_twins write --arm paired --page source.png 
 ```
 
 The CPU integration check used the published DiscoFuse example about Douglas and Pidgeon and a source/target name exchange. Every one of 26 parameter tensors received finite gradients. A single update raised the two supplied-answer log likelihoods from −96.588 and −96.586 to −88.790 and −88.786. Reloading the compact motor bank reproduced the input features and the first ten free output steps in exact pixels. These results check the implemented training and standalone inference paths. Language quality is measured by the terminal free outputs and the held binding panel.
+
+To follow the fit, open the two fixed training examples in `training_samples/<families>/` for each arm. Each folder preserves both prompts, their targets and the unaltered answers for the original and edited pages, along with that model state. The fixed exposures are initialization and 10,000, 100,000, 250,000, 500,000 and 1,000,000 families. These are training examples for inspecting repetition, grammar and stopping. The terminal development panel supplies the held results.

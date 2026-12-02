@@ -79,6 +79,74 @@ def examples(rows, arm):
     return result
 
 
+@torch.inference_mode()
+def save_specimens(model, index, run, data, families):
+    """Record free writing at fixed exposure on the same two training families."""
+    from ilm.visual_lm.grounded_ink import render_answer
+    from ilm.visual_lm.natural_reason import picture
+
+    output = run / "training_samples" / f"{families:07d}"
+    if output.exists():
+        return
+    cohort = {}
+    with (data / "train.jsonl").open("rb") as stream:
+        for line in stream:
+            row = json.loads(line)
+            cohort.setdefault(row["kind"], row)
+            if len(cohort) == 2:
+                break
+    if set(cohort) != {"hedge", "exchange"}:
+        raise ValueError("Training examples for both registered edits are required")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+        stage = Path(temp) / "specimens"
+        stage.mkdir()
+        save_file(
+            {k: v.detach().cpu().contiguous() for k, v in model.state_dict().items()},
+            str(stage / "model.safetensors"),
+        )
+        records = []
+        model.eval()
+        for kind, row in cohort.items():
+            for prefix in ("", "twin_"):
+                words = row[prefix + "src"]
+                stem = f"{kind}-{prefix or 'original'}".rstrip("_")
+                groups, trace = model.generate(
+                    words, index.features_for(words), index, max_steps=100
+                )
+
+                def render(groups):
+                    return render_answer(
+                        [[index.word_ink(w) for w in g] for g in groups]
+                    )
+
+                picture([index.word_ink(w) for w in words]).save(
+                    stage / (stem + "-source.png")
+                )
+                render(row[prefix + "groups"]).save(stage / (stem + "-reference.png"))
+                render(groups).save(stage / (stem + "-answer.png"))
+                records.append(
+                    dict(
+                        id=row["id"],
+                        stem=stem,
+                        stopped=trace["stopped"],
+                        steps=trace["steps"],
+                        exact=trace["stopped"] and groups == row[prefix + "groups"],
+                    )
+                )
+        model.train()
+        save_json(
+            stage / "receipt.json",
+            dict(
+                families=families,
+                cases=records,
+                selection="First training family of each edit type in release order",
+                hashes={p.name: digest(p) for p in sorted(stage.iterdir())},
+            ),
+        )
+        stage.replace(output)
+
+
 def epoch(arm, data, run):
     from ilm.visual_lm.discofuse_writer import DiscourseWriter
 
@@ -153,8 +221,11 @@ def epoch(arm, data, run):
             print(json.dumps(progress, allow_nan=False), flush=True)
             return progress
 
+        specimen_exposures = {0, 10_000, 100_000, 250_000, 500_000, FAMILIES}
         if not checkpoint.exists():
             save("initial", None)
+        if families in specimen_exposures:
+            save_specimens(model, index, run, data, families)
         with (data / "train.jsonl").open("rb") as stream:
             stream.seek(offset)
             loss_value = None
@@ -193,7 +264,11 @@ def epoch(arm, data, run):
                 families += len(rows)
                 positions += int(batch["targets"].ne(-3).sum())
                 offset = stream.tell()
-                if time.monotonic() - last >= 285:
+                if families in specimen_exposures:
+                    save("training_sample", loss_value)
+                    save_specimens(model, index, run, data, families)
+                    last = time.monotonic()
+                elif time.monotonic() - last >= 285:
                     save("progress", loss_value)
                     last = time.monotonic()
             if stream.readline():
