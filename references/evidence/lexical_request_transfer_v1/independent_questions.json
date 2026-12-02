@@ -1,0 +1,356 @@
+{
+  "author": "qwen3:8b-q4_K_M",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "rows": [
+    {
+      "relations": [
+        "ancestor",
+        "language"
+      ],
+      "panel": "direct",
+      "instruction": "Write six pairs of naturally phrased short questions for a person consulting a dictionary page, all in English. In each pair a asks for the specific ancestral word-form; b asks for the name of the language of origin. Each question should ask directly for one field, without naming the other. Vary the vocabulary and phrasing between pairs. No real headwords, placeholders, answers or commentary. Return JSON with key pairs, six objects with keys a and b.",
+      "seed": 261205,
+      "pairs": [
+        {
+          "a": "What is the original form of this word?",
+          "b": "Which language is this word from?"
+        },
+        {
+          "a": "Can you tell me the earliest version of this word?",
+          "b": "What language does this word originate from?"
+        },
+        {
+          "a": "What was the root form of this word?",
+          "b": "From which language does this word come?"
+        },
+        {
+          "a": "What is the original word form here?",
+          "b": "What language is the source of this word?"
+        },
+        {
+          "a": "What was the original word in this entry?",
+          "b": "Which language is the origin of this word?"
+        },
+        {
+          "a": "What is the ancestral form of this word?",
+          "b": "What language is this word derived from?"
+        }
+      ]
+    },
+    {
+      "relations": [
+        "ancestor",
+        "language"
+      ],
+      "panel": "contrast",
+      "instruction": "Write six pairs of naturally phrased short questions for a person consulting a dictionary page, all in English. In each pair a asks for the specific ancestral word-form; b asks for the name of the language of origin. Each question must mention BOTH fields but request only ONE. Within a pair keep the construction and vocabulary nearly identical while changing which field is wanted. Include different natural constructions across the six pairs. Vary the vocabulary and phrasing between pairs. No real headwords, placeholders, answers or commentary. Return JSON with key pairs, six objects with keys a and b.",
+      "seed": 261206,
+      "pairs": [
+        {
+          "a": "What's the ancestral word-form for 'house'?",
+          "b": "What's the language of origin for 'house'?"
+        },
+        {
+          "a": "Can you give me the original form of 'mother'?",
+          "b": "Can you tell me the language that 'mother' comes from?"
+        },
+        {
+          "a": "What's the root form of 'light'?",
+          "b": "What language does 'light' originate from?"
+        },
+        {
+          "a": "What's the base form of 'year'?",
+          "b": "What's the original language of 'year'?"
+        },
+        {
+          "a": "What's the ancient form of 'water'?",
+          "b": "What language is 'water' from?"
+        },
+        {
+          "a": "What's the original version of 'god'?",
+          "b": "What's the language of origin for 'god'?"
+        }
+      ]
+    },
+    {
+      "relations": [
+        "root",
+        "root_gloss"
+      ],
+      "panel": "direct",
+      "instruction": "Write six pairs of naturally phrased short questions for a person consulting a dictionary page, all in English. In each pair a asks for the root itself, written out; b asks for the meaning of that root. Each question should ask directly for one field, without naming the other. Vary the vocabulary and phrasing between pairs. No real headwords, placeholders, answers or commentary. Return JSON with key pairs, six objects with keys a and b.",
+      "seed": 261207,
+      "pairs": [
+        {
+          "a": "What's the root of this word?",
+          "b": "What does this root mean?"
+        },
+        {
+          "a": "Can you write out the base of the word?",
+          "b": "What is the meaning of this base?"
+        },
+        {
+          "a": "What is the original part of the word?",
+          "b": "What does this original part signify?"
+        },
+        {
+          "a": "Could you give me the root form?",
+          "b": "What is the significance of this root?"
+        },
+        {
+          "a": "What is the fundamental part of the word?",
+          "b": "What does this fundamental part represent?"
+        },
+        {
+          "a": "What is the core element here?",
+          "b": "What is the meaning behind this core element?"
+        }
+      ]
+    },
+    {
+      "relations": [
+        "root",
+        "root_gloss"
+      ],
+      "panel": "contrast",
+      "instruction": "Write six pairs of naturally phrased short questions for a person consulting a dictionary page, all in English. In each pair a asks for the root itself, written out; b asks for the meaning of that root. Each question must mention BOTH fields but request only ONE. Within a pair keep the construction and vocabulary nearly identical while changing which field is wanted. Include different natural constructions across the six pairs. Vary the vocabulary and phrasing between pairs. No real headwords, placeholders, answers or commentary. Return JSON with key pairs, six objects with keys a and b.",
+      "seed": 261208,
+      "pairs": [
+        {
+          "a": "What's the root of this word written out?",
+          "b": "What does the root of this word mean?"
+        },
+        {
+          "a": "Can you write out the root for me?",
+          "b": "Could you tell me what the root means?"
+        },
+        {
+          "a": "What's the root form of this word?",
+          "b": "What's the meaning of the root here?"
+        },
+        {
+          "a": "Please give me the root as written.",
+          "b": "Please explain the meaning of the root."
+        },
+        {
+          "a": "What is the root of this word spelled out?",
+          "b": "What is the meaning of the root in this case?"
+        },
+        {
+          "a": "What's the root spelled out for this word?",
+          "b": "What's the meaning behind the root?"
+        }
+      ]
+    },
+    {
+      "relations": [
+        "oracle",
+        "bronze"
+      ],
+      "panel": "direct",
+      "instruction": "Write six pairs of naturally phrased short questions for a person consulting a dictionary page, all in traditional Chinese. In each pair a asks for 甲骨文字形; b asks for 金文字形. Each question should ask directly for one field, without naming the other. Vary the vocabulary and phrasing between pairs. No real headwords, placeholders, answers or commentary. Return JSON with key pairs, six objects with keys a and b.",
+      "seed": 261209,
+      "pairs": [
+        {
+          "a": "這個字的甲骨文字形是什麼？",
+          "b": "這個字的金文字形是什麼？"
+        },
+        {
+          "a": "甲骨文字形是怎樣寫的？",
+          "b": "金文字形可以怎麼看？"
+        },
+        {
+          "a": "請問甲骨文字形的形狀是什麼？",
+          "b": "金文字形的寫法是怎樣的？"
+        },
+        {
+          "a": "這個字在甲骨文中是什麼樣子？",
+          "b": "金文字形的結構是怎樣的？"
+        },
+        {
+          "a": "甲骨文字形的結構是什麼樣的？",
+          "b": "金文字形的形狀是怎樣的？"
+        },
+        {
+          "a": "這個字的甲骨文字形是怎麼畫的？",
+          "b": "金文字形的寫法是什麼樣子？"
+        }
+      ]
+    },
+    {
+      "relations": [
+        "oracle",
+        "bronze"
+      ],
+      "panel": "contrast",
+      "instruction": "Write six pairs of naturally phrased short questions for a person consulting a dictionary page, all in traditional Chinese. In each pair a asks for 甲骨文字形; b asks for 金文字形. Each question must mention BOTH fields but request only ONE. Within a pair keep the construction and vocabulary nearly identical while changing which field is wanted. Include different natural constructions across the six pairs. Vary the vocabulary and phrasing between pairs. No real headwords, placeholders, answers or commentary. Return JSON with key pairs, six objects with keys a and b.",
+      "seed": 261210,
+      "pairs": [
+        {
+          "a": "這個字的甲骨文字形是什麼樣的？",
+          "b": "這個字的金文字形是什麼樣的？"
+        },
+        {
+          "a": "請問這個字的甲骨文字形長什麼樣子？",
+          "b": "請問這個字的金文字形長什麼樣子？"
+        },
+        {
+          "a": "這個字的甲骨文字形可以參考嗎？",
+          "b": "這個字的金文字形可以參考嗎？"
+        },
+        {
+          "a": "這個字的甲骨文字形是怎樣的？",
+          "b": "這個字的金文字形是怎樣的？"
+        },
+        {
+          "a": "請問這個字的甲骨文字形是什麼樣子？",
+          "b": "請問這個字的金文字形是什麼樣子？"
+        },
+        {
+          "a": "這個字的甲骨文字形是什麼形狀？",
+          "b": "這個字的金文字形是什麼形狀？"
+        }
+      ]
+    },
+    {
+      "relations": [
+        "bronze",
+        "seal"
+      ],
+      "panel": "direct",
+      "instruction": "Write six pairs of naturally phrased short questions for a person consulting a dictionary page, all in traditional Chinese. In each pair a asks for 金文字形; b asks for 小篆字形. Each question should ask directly for one field, without naming the other. Vary the vocabulary and phrasing between pairs. No real headwords, placeholders, answers or commentary. Return JSON with key pairs, six objects with keys a and b.",
+      "seed": 261211,
+      "pairs": [
+        {
+          "a": "這個字的金文字形是什麼？",
+          "b": "這個字的小篆字形是什麼？"
+        },
+        {
+          "a": "請問這個字的金文字形怎麼寫？",
+          "b": "請問這個字的小篆字形怎麼寫？"
+        },
+        {
+          "a": "這個字的金文結構是怎樣的？",
+          "b": "這個字的小篆結構是怎樣的？"
+        },
+        {
+          "a": "這個字的金文字形可以參考嗎？",
+          "b": "這個字的小篆字形可以參考嗎？"
+        },
+        {
+          "a": "請問這個字的金文寫法？",
+          "b": "請問這個字的小篆寫法？"
+        },
+        {
+          "a": "這個字的金文字形是什麼樣子？",
+          "b": "這個字的小篆字形是什麼樣子？"
+        }
+      ]
+    },
+    {
+      "relations": [
+        "bronze",
+        "seal"
+      ],
+      "panel": "contrast",
+      "instruction": "Write six pairs of naturally phrased short questions for a person consulting a dictionary page, all in traditional Chinese. In each pair a asks for 金文字形; b asks for 小篆字形. Each question must mention BOTH fields but request only ONE. Within a pair keep the construction and vocabulary nearly identical while changing which field is wanted. Include different natural constructions across the six pairs. Vary the vocabulary and phrasing between pairs. No real headwords, placeholders, answers or commentary. Return JSON with key pairs, six objects with keys a and b.",
+      "seed": 261212,
+      "pairs": [
+        {
+          "a": "這個字的金文字形是什麼？",
+          "b": "這個字的小篆字形是什麼？"
+        },
+        {
+          "a": "請問這個字的金文字形怎麼寫？",
+          "b": "請問這個字的小篆字形怎麼寫？"
+        },
+        {
+          "a": "這個字的金文字形可以提供嗎？",
+          "b": "這個字的小篆字形可以提供嗎？"
+        },
+        {
+          "a": "這個字的金文字形是怎樣的？",
+          "b": "這個字的小篆字形是怎樣的？"
+        },
+        {
+          "a": "請問這個字的金文字形是什麼樣子？",
+          "b": "請問這個字的小篆字形是什麼樣子？"
+        },
+        {
+          "a": "這個字的金文字形請問是什麼？",
+          "b": "這個字的小篆字形請問是什麼？"
+        }
+      ]
+    },
+    {
+      "relations": [
+        "sense",
+        "sound"
+      ],
+      "panel": "direct",
+      "instruction": "Write six pairs of naturally phrased short questions for a person consulting a dictionary page, all in traditional Chinese. In each pair a asks for 這個字的意義; b asks for 這個字的現代讀音. Each question should ask directly for one field, without naming the other. Vary the vocabulary and phrasing between pairs. No real headwords, placeholders, answers or commentary. Return JSON with key pairs, six objects with keys a and b.",
+      "seed": 261213,
+      "pairs": [
+        {
+          "a": "這個字的意義是什麼？",
+          "b": "這個字現在怎麼讀？"
+        },
+        {
+          "a": "這個字的意思可以解釋嗎？",
+          "b": "這個字現在的發音是什麼？"
+        },
+        {
+          "a": "這個字有什麼意思？",
+          "b": "這個字現在的讀音是什麼？"
+        },
+        {
+          "a": "這個字的含義是什麼？",
+          "b": "這個字現在怎麼發音？"
+        },
+        {
+          "a": "這個字的意思是什麼？",
+          "b": "這個字現在的讀音是什麼？"
+        },
+        {
+          "a": "這個字的意義可以說明嗎？",
+          "b": "這個字現在怎麼讀？"
+        }
+      ]
+    },
+    {
+      "relations": [
+        "sense",
+        "sound"
+      ],
+      "panel": "contrast",
+      "instruction": "Write six pairs of naturally phrased short questions for a person consulting a dictionary page, all in traditional Chinese. In each pair a asks for 這個字的意義; b asks for 這個字的現代讀音. Each question must mention BOTH fields but request only ONE. Within a pair keep the construction and vocabulary nearly identical while changing which field is wanted. Include different natural constructions across the six pairs. Vary the vocabulary and phrasing between pairs. No real headwords, placeholders, answers or commentary. Return JSON with key pairs, six objects with keys a and b.",
+      "seed": 261214,
+      "pairs": [
+        {
+          "a": "這個字的意義是什麼？",
+          "b": "這個字的現代讀音是什麼？"
+        },
+        {
+          "a": "這個字的意思可以告訴我嗎？",
+          "b": "這個字現在怎麼讀？"
+        },
+        {
+          "a": "這個字的意義是什麼？",
+          "b": "這個字現在的發音是什麼？"
+        },
+        {
+          "a": "這個字的意義可以說明一下嗎？",
+          "b": "這個字現在的讀音是什麼？"
+        },
+        {
+          "a": "這個字的意義是什麼？",
+          "b": "這個字現在怎麼發音？"
+        },
+        {
+          "a": "這個字的意義可以告訴我嗎？",
+          "b": "這個字現代的讀音是什麼？"
+        }
+      ]
+    }
+  ]
+}
