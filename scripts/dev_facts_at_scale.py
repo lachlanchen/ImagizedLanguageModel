@@ -15,6 +15,9 @@ with tables a quarter the size, and its loss is taken on the last half of what i
     dimD      with a field: company vectors of D numbers a side (64 by default)
     reset     with a field: it starts afresh after each passage-ending sign
     sgain     with a field: a third readout whose weights are scaled by a learned gain vector of the last sign
+    sgain2    the same through the gain vectors of the last two signs, multiplied
+    svec      with a field: a vector for each sign at each time scale (all start from the sign's one vector)
+    attnH_W_R with a field: H heads of attention (the last sign chooses which of the last W signs speak; step R/1000)
     pairsB    with a field: pairs of neighbouring signs add learned vectors of their own (2^B, hashed)
     triplesB  with a field: runs of three neighbouring signs, the same
     glyph     with a field over characters (chars): each character's vector is its 32-by-32 picture (Noto Sans CJK SC)
@@ -103,7 +106,7 @@ def main():
     S = e64.CHINESE
     v = dict(S["views"])
     extra = {}
-    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12", "bld4", "bld6") or "field" in x or x.startswith(("gate", "learn")) or x in ("scales5", "reset", "glyph", "cglyph", "sgain") or x.startswith(("dim", "pairs", "triples")) for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12", "bld4", "bld6") or "field" in x or x.startswith(("gate", "learn")) or x in ("scales5", "reset", "glyph", "cglyph", "sgain", "sgain2", "svec") or x.startswith(("dim", "pairs", "triples", "attn")) for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:
@@ -132,6 +135,14 @@ def main():
             extra["field_pairs"] = int(x[5:])
         if x == "sgain":  # with a field: a third readout through a gain vector of the last sign
             extra["field_sign_gain"] = True
+        if x == "sgain2":  # the same through the gain vectors of the last two signs, multiplied
+            extra["field_sign_gain"] = 2
+        if x.startswith("attn"):  # with a field: attnH_W_R: H heads of attention over the last W signs (default 64), step R/1000 (default 10)
+            h, _, rest = x[4:].partition("_")
+            w, _, r = rest.partition("_")
+            extra.update(field_attention=int(h), field_attention_window=int(w) if w else 64, field_attention_rate=int(r) / 1000 if r else 0.01)
+        if x == "svec":  # with a field: every sign has a vector of its own for each time scale
+            extra["field_scale_vectors"] = True
         if x == "reset":  # with a field: it starts afresh after each passage-ending sign
             extra["field_reset"] = True
         if x == "scales5":  # with a field: a fifth, slower time scale (about 1,000 signs)

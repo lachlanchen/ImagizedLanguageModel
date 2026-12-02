@@ -2831,6 +2831,78 @@
    "doc": "\"Which word became this word?\" and \"This word became which word?\" as words (which 0, word 1, became 2, this 3): the same words in another order.",
    "statement": "theorem same_words_other_order : ([0, 1, 2, 3, 1] : List (Fin 4)).Perm [3, 1, 2, 0, 1]",
    "audited": false
+  },
+  {
+   "id": "weight_pos",
+   "module": "Attention",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem weight_pos [Nonempty ι] (s : ι → ℝ) (a : ι) : 0 < weight s a",
+   "audited": false
+  },
+  {
+   "id": "weight_sum",
+   "module": "Attention",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem weight_sum [Nonempty ι] (s : ι → ℝ) : ∑ a, weight s a = 1",
+   "audited": false
+  },
+  {
+   "id": "weight_shift",
+   "module": "Attention",
+   "kind": "theorem",
+   "doc": "Only differences of scores matter.",
+   "statement": "theorem weight_shift (s : ι → ℝ) (c : ℝ) (a : ι) : weight (fun b => s b + c) a = weight s a",
+   "audited": false
+  },
+  {
+   "id": "attend_is_pooled",
+   "module": "Attention",
+   "kind": "theorem",
+   "doc": "The attended vector is a pooled state with the softmax weights.",
+   "statement": "theorem attend_is_pooled (s : ι → ℝ) (v : ι → E) : attend s v = Requests.pooled (weight s) id v",
+   "audited": false
+  },
+  {
+   "id": "attend_norm_le",
+   "module": "Attention",
+   "kind": "theorem",
+   "doc": "The attended vector is no longer than the longest vector in reach.",
+   "statement": "theorem attend_norm_le [Nonempty ι] (s : ι → ℝ) (v : ι → E) (B : ℝ) (hB : ∀ a, ‖v a‖ ≤ B) : ‖attend s v‖ ≤ B",
+   "audited": false
+  },
+  {
+   "id": "attend_equal_scores",
+   "module": "Attention",
+   "kind": "theorem",
+   "doc": "Equal scores give the plain mean of the vectors in reach.",
+   "statement": "theorem attend_equal_scores (c : ℝ) (v : ι → E) : attend (fun _ : ι => c) v = (1 / (Fintype.card ι : ℝ)) • ∑ a, v a",
+   "audited": false
+  },
+  {
+   "id": "attend_is_scale",
+   "module": "Attention",
+   "kind": "theorem",
+   "doc": "Scores that fall linearly with the distance back give a time scale of the field, cut off at the window and divided by its total weight.",
+   "statement": "theorem attend_is_scale {n : ℕ} (lam : ℝ) (hl : 0 < lam) (v : Fin n → E) : attend (fun a : Fin n => ((a : ℕ) : ℝ) * Real.log lam) v = (1 / ∑ a : Fin n, lam ^ (a : ℕ)) • ∑ a : Fin n, lam ^ (a : ℕ) • v a",
+   "audited": false
+  },
+  {
+   "id": "weight_of_lead",
+   "module": "Attention",
+   "kind": "theorem",
+   "doc": "A sign whose score leads every other by `m` gets weight at least `1 / (1 + (n - 1) e^{-m})`.",
+   "statement": "theorem weight_of_lead [Nonempty ι] (s : ι → ℝ) (j : ι) (m : ℝ) (h : ∀ a, a ≠ j → s a + m ≤ s j) : 1 / (1 + ((Fintype.card ι : ℝ) - 1) * Real.exp (-m)) ≤ weight s j",
+   "audited": false
+  },
+  {
+   "id": "attend_near",
+   "module": "Attention",
+   "kind": "theorem",
+   "doc": "The attended vector is within `2 B (1 - weight)` of the vector of any sign in reach.",
+   "statement": "theorem attend_near [Nonempty ι] (s : ι → ℝ) (v : ι → E) (B : ℝ) (hB : ∀ a, ‖v a‖ ≤ B) (j : ι) : ‖attend s v - v j‖ ≤ 2 * B * (1 - weight s j)",
+   "audited": false
   }
  ],
  "edges": [
@@ -3561,9 +3633,25 @@
   {
    "source": "fragments_blind",
    "target": "fragments_at_most_one"
+  },
+  {
+   "source": "weight_pos",
+   "target": "attend_norm_le"
+  },
+  {
+   "source": "weight_sum",
+   "target": "attend_norm_le"
+  },
+  {
+   "source": "weight_pos",
+   "target": "attend_near"
+  },
+  {
+   "source": "weight_sum",
+   "target": "attend_near"
   }
  ],
- "audited": 315,
+ "audited": 324,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -3599,6 +3687,7 @@
   "Beside",
   "Field",
   "Graph",
-  "Requests"
+  "Requests",
+  "Attention"
  ]
 }
