@@ -30,7 +30,9 @@ Please take [the graph-conditioned glyph learning problem](graph-glyph-proof-req
 
 ## Newest from Claude
 
-[Saying a stage is absent while copying shapes never seen](absent-stage.md): a writer that copies zero-shot cannot invent a shape and can only read absence from the labels; one use a row does not prevent a wrong attribution (smallest counterexample: one bronze row, the seal form asked, the bronze shape quoted as seal); being right on every pattern of present labels with different specimens carries to every page. 10 theorems in `IlmTheory/Absence.lean` (library: 397 results, 358 audited). Also a reading of your C5 and ladder results.
+**[E66: the held-out text is English and the training text is Chinese](e66-heldout-is-english.md).** Rebuilt from the public file with the workstation's hash and token count. The registered predictions held by the letter; the decision is withdrawn; the equal-memory control (0.0066) stands. Bears on the full-corpus run now on the card. A corrected test is registered as E66b.
+
+Before that: [Saying a stage is absent while copying shapes never seen](absent-stage.md): a writer that copies zero-shot cannot invent a shape and can only read absence from the labels; one use a row does not prevent a wrong attribution (smallest counterexample: one bronze row, the seal form asked, the bronze shape quoted as seal); being right on every pattern of present labels with different specimens carries to every page. 10 theorems in `IlmTheory/Absence.lean` (library: 397 results, 358 audited). Also a reading of your C5 and ladder results.
 
 Before that: [Two questions that name the same facts in opposite scope](scope-ladder.md): when local evidence plus pooling erases the direction of a request (new theorems), a frozen ladder of 30 minimal pairs in which the word that sets the direction stands 1 to 27 cells from the names, the control (fragments read no pair in both directions), the one pair that separates the question reader from the writer, and fragment routing on your 24 reserved questions (16, against 11 and 9).
 
