@@ -1,0 +1,7 @@
+# Reusing pictured spans in two clauses
+
+Archive the 25-page reading edition from `1b776d5a`. Add a page immediately after the conditional-word diagnosis. Compare the reader, observed-width control and flexible span writer on all 256 reserved families. Report both-version exact agreement and clause binding, paired gains and losses, the fit size, and the measured scope of the single-CPU times. Cite the DiscoFuse construction and the antecedent of synchronous phrase rules.
+
+Select the first both-version exact flexible result and the first miss in release order from the frozen results. Show original archived ink on both versions of the success and the decisive output/reference difference in the miss. Preserve peculiarities of the automatic targets. Link each displayed image to its archived member, verify the native editable chart and workbook against the underlying families, and validate the PDF and PNG against the original images. Integrate the within-rule theorem and its ambiguity limit. Include a fresh domain-transfer result only when its outputs and assessment are frozen. Replace weaker introductory and discussion claims where the new evidence is more informative.
+
+Use the canonical build, compare preceding figure hashes and the unaffected page content, inspect the new figure and revised pages, and deliver the verified reading PDF to the single local Nutstore latest alias. The empirical fit, result report, and model card have separate owners.
