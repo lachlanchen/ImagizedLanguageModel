@@ -1,0 +1,2013 @@
+{
+  "admitted": 94972,
+  "affinity": [
+    0
+  ],
+  "audited": 100000,
+  "cache_words": 32768,
+  "cpu_seconds": 41.653816887,
+  "first_supporting_route_occurrences": {
+    "b/add_ed": 208,
+    "b/add_es": 3,
+    "b/add_s": 179,
+    "b/case": 2,
+    "b/copy": 17738,
+    "b/drop_ed": 1,
+    "b/drop_es": 2,
+    "b/drop_ing": 2,
+    "b/drop_left": 1,
+    "b/drop_right": 18,
+    "b/drop_s": 1,
+    "p/add_ed": 12,
+    "p/add_es": 1,
+    "p/add_left": 3,
+    "p/add_s": 16,
+    "p/case": 24366,
+    "p/copy": 2781782,
+    "p/drop_s": 3,
+    "unsupported": 5075
+  },
+  "freeze": {
+    "additional_fields": [],
+    "archive_bytes": 1717422334,
+    "archive_md5": "05434808a0dd6780685a2b3a5abea672",
+    "archive_sha256": "e8a5ec52cdd9820ce9b410b47c3a57a49a300470c976202cd7caab613658ebfe",
+    "attribution": "DiscoFuse Wikipedia, Mor Geva, Eric Malmi, Idan Szpektor and Jonathan Berant (2019), from Wikipedia contributors. CC BY-SA 3.0.",
+    "bank_sha256": "13e1dcb9c5134df6156546d00d90f8eee9e94b1bfb42b995315ad6ed3f8c6d60",
+    "code": {
+      "ilm/visual_lm/grounded_ink.py": "b5768c2aa654c5a888e247c0bcb0878fce1cc98f98237262ad613c3655cff665",
+      "ilm/visual_lm/natural_reason.py": "7c945a582aa0316b746b50faf27a37cbc1849d17c962cf8b98676972b137849a",
+      "scripts/etym/audit_discourse_coverage.py": "bb0431de007afab2ea1755a6b6559e63f01dec3dbf532ea9d64a44a0671c44c4",
+      "scripts/etym/dictionary_parts.py": "9a90ffa2118a82fb795487dee880e4f351e6027e138dd09410196a34a79e70c1",
+      "scripts/etym/dictionary_stream.py": "ca250c26ffa2cf23a3975708b59ce686f5ed147e46f51aff0d23549af2c4010f",
+      "scripts/natural_reason_data.py": "8799083f78428125fffde4af1867043cfbe94bc0e9e63996cef91a20df458efc"
+    },
+    "discourse_types": {
+      "SINGLE_APPOSITION": 5148,
+      "SINGLE_CATAPHORA": 2103,
+      "SINGLE_CONN_INNER": 7279,
+      "SINGLE_CONN_INNER_ANAPHORA": 2732,
+      "SINGLE_CONN_START": 1689,
+      "SINGLE_RELATIVE": 3154,
+      "SINGLE_S_COORD": 25807,
+      "SINGLE_S_COORD_ANAPHORA": 8769,
+      "SINGLE_VP_COORD": 43319
+    },
+    "eligibility": "First 100000 SINGLE_ training records with empty second source and two nonempty targets. Original whitespace tokens. All selected rows remain in the denominator.",
+    "fields": [
+      "coherent_first_sentence",
+      "coherent_second_sentence",
+      "incoherent_first_sentence",
+      "incoherent_second_sentence",
+      "discourse_type",
+      "connective_string",
+      "has_coref_type_pronoun",
+      "has_coref_type_nominal"
+    ],
+    "flags_as_published": {
+      "0.0 / 0.0": 88329,
+      "0.0 / 1.0": 786,
+      "1.0 / 0.0": 10351,
+      "1.0 / 1.0": 534
+    },
+    "generation": "1623877415596491",
+    "marker_rule": "Case-insensitive word boundaries. Count occurrences per sentence; any decrease of a source marker excludes the pair. Also report marker types that disappear entirely.",
+    "member": "discofuse_v1/wikipedia/train.tsv",
+    "member_bytes": 6084294697,
+    "member_crc32": "d9adbe85",
+    "member_sha256": "d398548d3d5559c7b6522bcea6c10b3f0e7f8a4569096a07be48d4c21e489d11",
+    "object": "https://storage.googleapis.com/gresearch/discofuse/discofuse_v1_wikipedia.zip",
+    "offsets": "One-based original training data row, zero-based uncompressed member byte offset including header, raw line length including terminator, SHA-256 of raw line.",
+    "prefix_bytes": 69346986,
+    "private_files": {
+      "locators.jsonl.gz": "765066d6cd95a424b8fda3a44deba6fdbf12639e0e2d77084d1ffad447e11820",
+      "roster.tsv.gz": "d7de3ccee1056b56969f7ad563ea624bba7432360aa7b7ca1c3fa7d4bd98b0a8"
+    },
+    "protocol_sha256": "8bd739cb880cae2a914558352b4acdc31b9a13ad456c5846fc5ea646929bcd9a",
+    "raw_rows_scanned": 186288,
+    "roster_hash_definition": "Uncompressed original TSV header followed by the complete raw bytes of the selected lines in original order.",
+    "roster_rows": 100000,
+    "roster_sha256": "82ec3ba85e06a243af539100e9bfac5e703148bc0f285f2e876823cc17c8ae2a",
+    "routes": "Page copy, exact bank, then one edit of a page word. Additional bank-anchored reachability reported separately. Unicode P punctuation at either edge; ASCII initial case exchange; right-edge s/es/ed/ing/ly insertion or deletion. Require at least one retained lexical letter or number, counting the recased letter. Introduced glyphs require native bank/page addresses. No chaining.",
+    "skipped_first_reason": {
+      "not_single": 86288
+    }
+  },
+  "freeze_sha256": "7c62bc71a48780c9e4102b59974a124215a66f064923cf11ab03952eff361e85",
+  "markers": {
+    "may": {
+      "decreased_pages": 3,
+      "lost_entirely_pages": 2,
+      "lost_occurrences": 3,
+      "source_occurrences": 2348,
+      "source_pages": 2202
+    },
+    "might": {
+      "decreased_pages": 0,
+      "lost_entirely_pages": 0,
+      "lost_occurrences": 0,
+      "source_occurrences": 269,
+      "source_pages": 259
+    },
+    "perhaps": {
+      "decreased_pages": 0,
+      "lost_entirely_pages": 0,
+      "lost_occurrences": 0,
+      "source_occurrences": 75,
+      "source_pages": 74
+    },
+    "possibly": {
+      "decreased_pages": 0,
+      "lost_entirely_pages": 0,
+      "lost_occurrences": 0,
+      "source_occurrences": 104,
+      "source_pages": 104
+    },
+    "probably": {
+      "decreased_pages": 0,
+      "lost_entirely_pages": 0,
+      "lost_occurrences": 0,
+      "source_occurrences": 222,
+      "source_pages": 221
+    },
+    "said to": {
+      "decreased_pages": 0,
+      "lost_entirely_pages": 0,
+      "lost_occurrences": 0,
+      "source_occurrences": 129,
+      "source_pages": 128
+    }
+  },
+  "motor_glyphs": 172,
+  "motor_words": 3428,
+  "nice": 10,
+  "overall": {
+    "cases": 100000,
+    "loses_all_markers": 2,
+    "loses_marker_occurrence": 3,
+    "loses_marker_type": 2,
+    "source_marker_cases": 2953,
+    "target_words": 2829413,
+    "tiers": {
+      "also_bank_edit": {
+        "admission_rate": 0.95382,
+        "complete": 95384,
+        "complete_rate": 0.95384,
+        "marker_retaining_complete": 95382,
+        "missed_word_rate": 0.0017936582605650006,
+        "missed_words": 5075
+      },
+      "page": {
+        "admission_rate": 0.58927,
+        "complete": 58927,
+        "complete_rate": 0.58927,
+        "marker_retaining_complete": 58927,
+        "missed_word_rate": 0.016834233814575675,
+        "missed_words": 47631
+      },
+      "page_bank": {
+        "admission_rate": 0.73609,
+        "complete": 73610,
+        "complete_rate": 0.7361,
+        "marker_retaining_complete": 73609,
+        "missed_word_rate": 0.010565088942476762,
+        "missed_words": 29893
+      },
+      "page_bank_page_edit": {
+        "admission_rate": 0.94972,
+        "complete": 94974,
+        "complete_rate": 0.94974,
+        "marker_retaining_complete": 94972,
+        "missed_word_rate": 0.001941038653600588,
+        "missed_words": 5492
+      }
+    },
+    "unrenderable_source_cases": 0,
+    "unrenderable_target_cases": 0
+  },
+  "peak_rss_bytes": 749772800,
+  "private_routes_sha256": "26fbe0d73cd5a75e470ec162465c7cefc76483c19fef6fdeedb1d53d2785d546",
+  "proceed": true,
+  "punctuation_optical_shapes": 776,
+  "route_format": "Private row: roster index, raw TSV row, raw byte offset, primary admissibility, two lists of target-position routes, six source-minus-target marker counts. A route records bank/page word address, operation and deletion length or inserted bitmap addresses (bank/page, word, cell); all addresses zero-based. Null means unavailable. First available route in tier order.",
+  "stratified": {
+    "flags": {
+      "0,0": {
+        "cases": 88329,
+        "loses_all_markers": 1,
+        "loses_marker_occurrence": 1,
+        "loses_marker_type": 1,
+        "source_marker_cases": 2552,
+        "target_words": 2491745,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9783196911546604,
+            "complete": 86415,
+            "complete_rate": 0.9783310124647624,
+            "marker_retaining_complete": 86414,
+            "missed_word_rate": 0.0007729522884564833,
+            "missed_words": 1926
+          },
+          "page": {
+            "admission_rate": 0.6218003147324208,
+            "complete": 54923,
+            "complete_rate": 0.6218003147324208,
+            "marker_retaining_complete": 54923,
+            "missed_word_rate": 0.015223066565800273,
+            "missed_words": 37932
+          },
+          "page_bank": {
+            "admission_rate": 0.7772985089834595,
+            "complete": 68658,
+            "complete_rate": 0.7772985089834595,
+            "marker_retaining_complete": 68658,
+            "missed_word_rate": 0.008654176089447355,
+            "missed_words": 21564
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9737345605633484,
+            "complete": 86010,
+            "complete_rate": 0.9737458818734503,
+            "marker_retaining_complete": 86009,
+            "missed_word_rate": 0.000938298260857351,
+            "missed_words": 2338
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "0,1": {
+        "cases": 786,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 21,
+        "target_words": 24982,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9949109414758269,
+            "complete": 782,
+            "complete_rate": 0.9949109414758269,
+            "marker_retaining_complete": 782,
+            "missed_word_rate": 0.0001601152830037627,
+            "missed_words": 4
+          },
+          "page": {
+            "admission_rate": 0.37786259541984735,
+            "complete": 297,
+            "complete_rate": 0.37786259541984735,
+            "marker_retaining_complete": 297,
+            "missed_word_rate": 0.019774237450964696,
+            "missed_words": 494
+          },
+          "page_bank": {
+            "admission_rate": 0.6017811704834606,
+            "complete": 473,
+            "complete_rate": 0.6017811704834606,
+            "marker_retaining_complete": 473,
+            "missed_word_rate": 0.012569049715795373,
+            "missed_words": 314
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9949109414758269,
+            "complete": 782,
+            "complete_rate": 0.9949109414758269,
+            "marker_retaining_complete": 782,
+            "missed_word_rate": 0.0001601152830037627,
+            "missed_words": 4
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "1,0": {
+        "cases": 10351,
+        "loses_all_markers": 1,
+        "loses_marker_occurrence": 2,
+        "loses_marker_type": 1,
+        "source_marker_cases": 360,
+        "target_words": 295821,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.7494928026277654,
+            "complete": 7759,
+            "complete_rate": 0.7495894116510482,
+            "marker_retaining_complete": 7758,
+            "missed_word_rate": 0.010195354623234997,
+            "missed_words": 3016
+          },
+          "page": {
+            "admission_rate": 0.3383247995362767,
+            "complete": 3502,
+            "complete_rate": 0.3383247995362767,
+            "marker_retaining_complete": 3502,
+            "missed_word_rate": 0.029740958214595988,
+            "missed_words": 8798
+          },
+          "page_bank": {
+            "admission_rate": 0.4094290406723988,
+            "complete": 4239,
+            "complete_rate": 0.40952564969568156,
+            "marker_retaining_complete": 4238,
+            "missed_word_rate": 0.02590417854040112,
+            "missed_words": 7663
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.7490097575113516,
+            "complete": 7754,
+            "complete_rate": 0.7491063665346344,
+            "marker_retaining_complete": 7753,
+            "missed_word_rate": 0.010212256736337176,
+            "missed_words": 3021
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "1,1": {
+        "cases": 534,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 20,
+        "target_words": 16865,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.8014981273408239,
+            "complete": 428,
+            "complete_rate": 0.8014981273408239,
+            "marker_retaining_complete": 428,
+            "missed_word_rate": 0.007648977171657278,
+            "missed_words": 129
+          },
+          "page": {
+            "admission_rate": 0.3838951310861423,
+            "complete": 205,
+            "complete_rate": 0.3838951310861423,
+            "marker_retaining_complete": 205,
+            "missed_word_rate": 0.02413281944856211,
+            "missed_words": 407
+          },
+          "page_bank": {
+            "admission_rate": 0.449438202247191,
+            "complete": 240,
+            "complete_rate": 0.449438202247191,
+            "marker_retaining_complete": 240,
+            "missed_word_rate": 0.02087162763118885,
+            "missed_words": 352
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.8014981273408239,
+            "complete": 428,
+            "complete_rate": 0.8014981273408239,
+            "marker_retaining_complete": 428,
+            "missed_word_rate": 0.007648977171657278,
+            "missed_words": 129
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      }
+    },
+    "nominal": {
+      "0": {
+        "cases": 98680,
+        "loses_all_markers": 2,
+        "loses_marker_occurrence": 3,
+        "loses_marker_type": 2,
+        "source_marker_cases": 2912,
+        "target_words": 2787566,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9543169841913255,
+            "complete": 94174,
+            "complete_rate": 0.9543372517227402,
+            "marker_retaining_complete": 94172,
+            "missed_word_rate": 0.0017728728216659265,
+            "missed_words": 4942
+          },
+          "page": {
+            "admission_rate": 0.5920652614511552,
+            "complete": 58425,
+            "complete_rate": 0.5920652614511552,
+            "marker_retaining_complete": 58425,
+            "missed_word_rate": 0.016763728643554986,
+            "missed_words": 46730
+          },
+          "page_bank": {
+            "admission_rate": 0.7387109850020267,
+            "complete": 72897,
+            "complete_rate": 0.738721118767734,
+            "marker_retaining_complete": 72896,
+            "missed_word_rate": 0.010484774172163099,
+            "missed_words": 29227
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9501621402513174,
+            "complete": 93764,
+            "complete_rate": 0.9501824077827321,
+            "marker_retaining_complete": 93762,
+            "missed_word_rate": 0.0019224656922921287,
+            "missed_words": 5359
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "1": {
+        "cases": 1320,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 41,
+        "target_words": 41847,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9166666666666666,
+            "complete": 1210,
+            "complete_rate": 0.9166666666666666,
+            "marker_retaining_complete": 1210,
+            "missed_word_rate": 0.003178244557554902,
+            "missed_words": 133
+          },
+          "page": {
+            "admission_rate": 0.3803030303030303,
+            "complete": 502,
+            "complete_rate": 0.3803030303030303,
+            "marker_retaining_complete": 502,
+            "missed_word_rate": 0.021530814634262912,
+            "missed_words": 901
+          },
+          "page_bank": {
+            "admission_rate": 0.5401515151515152,
+            "complete": 713,
+            "complete_rate": 0.5401515151515152,
+            "marker_retaining_complete": 713,
+            "missed_word_rate": 0.015915119363395226,
+            "missed_words": 666
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9166666666666666,
+            "complete": 1210,
+            "complete_rate": 0.9166666666666666,
+            "marker_retaining_complete": 1210,
+            "missed_word_rate": 0.003178244557554902,
+            "missed_words": 133
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      }
+    },
+    "pronoun": {
+      "0": {
+        "cases": 89115,
+        "loses_all_markers": 1,
+        "loses_marker_occurrence": 1,
+        "loses_marker_type": 1,
+        "source_marker_cases": 2573,
+        "target_words": 2516727,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9784660270437076,
+            "complete": 87197,
+            "complete_rate": 0.9784772484991303,
+            "marker_retaining_complete": 87196,
+            "missed_word_rate": 0.0007668690326761702,
+            "missed_words": 1930
+          },
+          "page": {
+            "admission_rate": 0.6196487684452674,
+            "complete": 55220,
+            "complete_rate": 0.6196487684452674,
+            "marker_retaining_complete": 55220,
+            "missed_word_rate": 0.015268243238142238,
+            "missed_words": 38426
+          },
+          "page_bank": {
+            "admission_rate": 0.7757504348313976,
+            "complete": 69131,
+            "complete_rate": 0.7757504348313976,
+            "marker_retaining_complete": 69131,
+            "missed_word_rate": 0.008693036630512567,
+            "missed_words": 21878
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9739213375974864,
+            "complete": 86792,
+            "complete_rate": 0.9739325590529092,
+            "marker_retaining_complete": 86791,
+            "missed_word_rate": 0.0009305737173718087,
+            "missed_words": 2342
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "1": {
+        "cases": 10885,
+        "loses_all_markers": 1,
+        "loses_marker_occurrence": 2,
+        "loses_marker_type": 1,
+        "source_marker_cases": 380,
+        "target_words": 312686,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.752044097381718,
+            "complete": 8187,
+            "complete_rate": 0.7521359669269637,
+            "marker_retaining_complete": 8186,
+            "missed_word_rate": 0.010058013470382429,
+            "missed_words": 3145
+          },
+          "page": {
+            "admission_rate": 0.3405604042259991,
+            "complete": 3707,
+            "complete_rate": 0.3405604042259991,
+            "marker_retaining_complete": 3707,
+            "missed_word_rate": 0.029438478217764786,
+            "missed_words": 9205
+          },
+          "page_bank": {
+            "admission_rate": 0.4113918236104731,
+            "complete": 4479,
+            "complete_rate": 0.41148369315571887,
+            "marker_retaining_complete": 4478,
+            "missed_word_rate": 0.025632743391133597,
+            "missed_words": 8015
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.7515847496554892,
+            "complete": 8182,
+            "complete_rate": 0.7516766192007349,
+            "marker_retaining_complete": 8181,
+            "missed_word_rate": 0.010074003952847266,
+            "missed_words": 3150
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      }
+    },
+    "type": {
+      "SINGLE_APPOSITION": {
+        "cases": 5148,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 97,
+        "target_words": 155133,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9603729603729604,
+            "complete": 4944,
+            "complete_rate": 0.9603729603729604,
+            "marker_retaining_complete": 4944,
+            "missed_word_rate": 0.0013214467585877924,
+            "missed_words": 205
+          },
+          "page": {
+            "admission_rate": 0.1317016317016317,
+            "complete": 678,
+            "complete_rate": 0.1317016317016317,
+            "marker_retaining_complete": 678,
+            "missed_word_rate": 0.03658796000850883,
+            "missed_words": 5676
+          },
+          "page_bank": {
+            "admission_rate": 0.8716006216006216,
+            "complete": 4487,
+            "complete_rate": 0.8716006216006216,
+            "marker_retaining_complete": 4487,
+            "missed_word_rate": 0.004428458161706407,
+            "missed_words": 687
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9603729603729604,
+            "complete": 4944,
+            "complete_rate": 0.9603729603729604,
+            "marker_retaining_complete": 4944,
+            "missed_word_rate": 0.0013214467585877924,
+            "missed_words": 205
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CATAPHORA": {
+        "cases": 2103,
+        "loses_all_markers": 1,
+        "loses_marker_occurrence": 1,
+        "loses_marker_type": 1,
+        "source_marker_cases": 40,
+        "target_words": 59096,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.5301949595815502,
+            "complete": 1116,
+            "complete_rate": 0.5306704707560628,
+            "marker_retaining_complete": 1115,
+            "missed_word_rate": 0.016853932584269662,
+            "missed_words": 996
+          },
+          "page": {
+            "admission_rate": 0.012838801711840228,
+            "complete": 27,
+            "complete_rate": 0.012838801711840228,
+            "marker_retaining_complete": 27,
+            "missed_word_rate": 0.06858332205225395,
+            "missed_words": 4053
+          },
+          "page_bank": {
+            "admission_rate": 0.19163100332857821,
+            "complete": 403,
+            "complete_rate": 0.19163100332857821,
+            "marker_retaining_complete": 403,
+            "missed_word_rate": 0.050460268038445916,
+            "missed_words": 2982
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.33523537803138376,
+            "complete": 706,
+            "complete_rate": 0.3357108892058963,
+            "marker_retaining_complete": 705,
+            "missed_word_rate": 0.023910247732503047,
+            "missed_words": 1413
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CONN_INNER": {
+        "cases": 7279,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 320,
+        "target_words": 185822,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9896963868663278,
+            "complete": 7204,
+            "complete_rate": 0.9896963868663278,
+            "marker_retaining_complete": 7204,
+            "missed_word_rate": 0.0004036120588520197,
+            "missed_words": 75
+          },
+          "page": {
+            "admission_rate": 0.2794339881851903,
+            "complete": 2034,
+            "complete_rate": 0.2794339881851903,
+            "marker_retaining_complete": 2034,
+            "missed_word_rate": 0.028554207790250884,
+            "missed_words": 5306
+          },
+          "page_bank": {
+            "admission_rate": 0.5801621101799698,
+            "complete": 4223,
+            "complete_rate": 0.5801621101799698,
+            "marker_retaining_complete": 4223,
+            "missed_word_rate": 0.01662881682470321,
+            "missed_words": 3090
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9896963868663278,
+            "complete": 7204,
+            "complete_rate": 0.9896963868663278,
+            "marker_retaining_complete": 7204,
+            "missed_word_rate": 0.0004036120588520197,
+            "missed_words": 75
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CONN_INNER_ANAPHORA": {
+        "cases": 2732,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 138,
+        "target_words": 76446,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.8001464128843339,
+            "complete": 2186,
+            "complete_rate": 0.8001464128843339,
+            "marker_retaining_complete": 2186,
+            "missed_word_rate": 0.008162624597755278,
+            "missed_words": 624
+          },
+          "page": {
+            "admission_rate": 0.37554904831625185,
+            "complete": 1026,
+            "complete_rate": 0.37554904831625185,
+            "marker_retaining_complete": 1026,
+            "missed_word_rate": 0.026907882688433665,
+            "missed_words": 2057
+          },
+          "page_bank": {
+            "admission_rate": 0.4377745241581259,
+            "complete": 1196,
+            "complete_rate": 0.4377745241581259,
+            "marker_retaining_complete": 1196,
+            "missed_word_rate": 0.023820736205949298,
+            "missed_words": 1821
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.8001464128843339,
+            "complete": 2186,
+            "complete_rate": 0.8001464128843339,
+            "marker_retaining_complete": 2186,
+            "missed_word_rate": 0.008162624597755278,
+            "missed_words": 624
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CONN_START": {
+        "cases": 1689,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 56,
+        "target_words": 46757,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9905269390171699,
+            "complete": 1673,
+            "complete_rate": 0.9905269390171699,
+            "marker_retaining_complete": 1673,
+            "missed_word_rate": 0.0003421947515879975,
+            "missed_words": 16
+          },
+          "page": {
+            "admission_rate": 0.05979869745411486,
+            "complete": 101,
+            "complete_rate": 0.05979869745411486,
+            "marker_retaining_complete": 101,
+            "missed_word_rate": 0.05421648095472336,
+            "missed_words": 2535
+          },
+          "page_bank": {
+            "admission_rate": 0.3919478981645944,
+            "complete": 662,
+            "complete_rate": 0.3919478981645944,
+            "marker_retaining_complete": 662,
+            "missed_word_rate": 0.02885129499326304,
+            "missed_words": 1349
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9905269390171699,
+            "complete": 1673,
+            "complete_rate": 0.9905269390171699,
+            "marker_retaining_complete": 1673,
+            "missed_word_rate": 0.0003421947515879975,
+            "missed_words": 16
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_RELATIVE": {
+        "cases": 3154,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 94,
+        "target_words": 92849,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9511731135066582,
+            "complete": 3000,
+            "complete_rate": 0.9511731135066582,
+            "marker_retaining_complete": 3000,
+            "missed_word_rate": 0.0016801473359971566,
+            "missed_words": 156
+          },
+          "page": {
+            "admission_rate": 0.6718452758402029,
+            "complete": 2119,
+            "complete_rate": 0.6718452758402029,
+            "marker_retaining_complete": 2119,
+            "missed_word_rate": 0.011771801527210848,
+            "missed_words": 1093
+          },
+          "page_bank": {
+            "admission_rate": 0.8246670894102727,
+            "complete": 2601,
+            "complete_rate": 0.8246670894102727,
+            "marker_retaining_complete": 2601,
+            "missed_word_rate": 0.006268241984297085,
+            "missed_words": 582
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9511731135066582,
+            "complete": 3000,
+            "complete_rate": 0.9511731135066582,
+            "marker_retaining_complete": 3000,
+            "missed_word_rate": 0.0016801473359971566,
+            "missed_words": 156
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_S_COORD": {
+        "cases": 25807,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 754,
+        "target_words": 689195,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9917076762118805,
+            "complete": 25593,
+            "complete_rate": 0.9917076762118805,
+            "marker_retaining_complete": 25593,
+            "missed_word_rate": 0.000310507185919805,
+            "missed_words": 214
+          },
+          "page": {
+            "admission_rate": 0.2736466850079436,
+            "complete": 7062,
+            "complete_rate": 0.2736466850079436,
+            "marker_retaining_complete": 7062,
+            "missed_word_rate": 0.027549532425510923,
+            "missed_words": 18987
+          },
+          "page_bank": {
+            "admission_rate": 0.5196652071143488,
+            "complete": 13411,
+            "complete_rate": 0.5196652071143488,
+            "marker_retaining_complete": 13411,
+            "missed_word_rate": 0.01822996394344126,
+            "missed_words": 12564
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9917076762118805,
+            "complete": 25593,
+            "complete_rate": 0.9917076762118805,
+            "marker_retaining_complete": 25593,
+            "missed_word_rate": 0.000310507185919805,
+            "missed_words": 214
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_S_COORD_ANAPHORA": {
+        "cases": 8769,
+        "loses_all_markers": 1,
+        "loses_marker_occurrence": 2,
+        "loses_marker_type": 1,
+        "source_marker_cases": 259,
+        "target_words": 256224,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.7561865663131486,
+            "complete": 6632,
+            "complete_rate": 0.7563006044018702,
+            "marker_retaining_complete": 6631,
+            "missed_word_rate": 0.009780504558511302,
+            "missed_words": 2506
+          },
+          "page": {
+            "admission_rate": 0.33629832364009576,
+            "complete": 2949,
+            "complete_rate": 0.33629832364009576,
+            "marker_retaining_complete": 2949,
+            "missed_word_rate": 0.029021481203946545,
+            "missed_words": 7436
+          },
+          "page_bank": {
+            "admission_rate": 0.4164671000114038,
+            "complete": 3653,
+            "complete_rate": 0.4165811381001254,
+            "marker_retaining_complete": 3652,
+            "missed_word_rate": 0.025021075309104534,
+            "missed_words": 6411
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.7561865663131486,
+            "complete": 6632,
+            "complete_rate": 0.7563006044018702,
+            "marker_retaining_complete": 6631,
+            "missed_word_rate": 0.009780504558511302,
+            "missed_words": 2506
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_VP_COORD": {
+        "cases": 43319,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 1195,
+        "target_words": 1267891,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9934670698769593,
+            "complete": 43036,
+            "complete_rate": 0.9934670698769593,
+            "marker_retaining_complete": 43036,
+            "missed_word_rate": 0.00022320530708081374,
+            "missed_words": 283
+          },
+          "page": {
+            "admission_rate": 0.9910431912094,
+            "complete": 42931,
+            "complete_rate": 0.9910431912094,
+            "marker_retaining_complete": 42931,
+            "missed_word_rate": 0.0003848911302312265,
+            "missed_words": 488
+          },
+          "page_bank": {
+            "admission_rate": 0.9920358272351624,
+            "complete": 42974,
+            "complete_rate": 0.9920358272351624,
+            "marker_retaining_complete": 42974,
+            "missed_word_rate": 0.00032100551230350243,
+            "missed_words": 407
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9934670698769593,
+            "complete": 43036,
+            "complete_rate": 0.9934670698769593,
+            "marker_retaining_complete": 43036,
+            "missed_word_rate": 0.00022320530708081374,
+            "missed_words": 283
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      }
+    },
+    "type_flags": {
+      "SINGLE_APPOSITION|0,0": {
+        "cases": 5088,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 97,
+        "target_words": 153292,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9601022012578616,
+            "complete": 4885,
+            "complete_rate": 0.9601022012578616,
+            "marker_retaining_complete": 4885,
+            "missed_word_rate": 0.0013307935182527463,
+            "missed_words": 204
+          },
+          "page": {
+            "admission_rate": 0.13266509433962265,
+            "complete": 675,
+            "complete_rate": 0.13266509433962265,
+            "marker_retaining_complete": 675,
+            "missed_word_rate": 0.03657072776139655,
+            "missed_words": 5606
+          },
+          "page_bank": {
+            "admission_rate": 0.8714622641509434,
+            "complete": 4434,
+            "complete_rate": 0.8714622641509434,
+            "marker_retaining_complete": 4434,
+            "missed_word_rate": 0.0044359783941758215,
+            "missed_words": 680
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9601022012578616,
+            "complete": 4885,
+            "complete_rate": 0.9601022012578616,
+            "marker_retaining_complete": 4885,
+            "missed_word_rate": 0.0013307935182527463,
+            "missed_words": 204
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_APPOSITION|0,1": {
+        "cases": 5,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 0,
+        "target_words": 188,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 1.0,
+            "complete": 5,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 5,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page": {
+            "admission_rate": 0.0,
+            "complete": 0,
+            "complete_rate": 0.0,
+            "marker_retaining_complete": 0,
+            "missed_word_rate": 0.031914893617021274,
+            "missed_words": 6
+          },
+          "page_bank": {
+            "admission_rate": 0.8,
+            "complete": 4,
+            "complete_rate": 0.8,
+            "marker_retaining_complete": 4,
+            "missed_word_rate": 0.005319148936170213,
+            "missed_words": 1
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 1.0,
+            "complete": 5,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 5,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_APPOSITION|1,0": {
+        "cases": 51,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 0,
+        "target_words": 1548,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9803921568627451,
+            "complete": 50,
+            "complete_rate": 0.9803921568627451,
+            "marker_retaining_complete": 50,
+            "missed_word_rate": 0.0006459948320413437,
+            "missed_words": 1
+          },
+          "page": {
+            "admission_rate": 0.058823529411764705,
+            "complete": 3,
+            "complete_rate": 0.058823529411764705,
+            "marker_retaining_complete": 3,
+            "missed_word_rate": 0.03811369509043928,
+            "missed_words": 59
+          },
+          "page_bank": {
+            "admission_rate": 0.9019607843137255,
+            "complete": 46,
+            "complete_rate": 0.9019607843137255,
+            "marker_retaining_complete": 46,
+            "missed_word_rate": 0.003229974160206718,
+            "missed_words": 5
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9803921568627451,
+            "complete": 50,
+            "complete_rate": 0.9803921568627451,
+            "marker_retaining_complete": 50,
+            "missed_word_rate": 0.0006459948320413437,
+            "missed_words": 1
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_APPOSITION|1,1": {
+        "cases": 4,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 0,
+        "target_words": 105,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 1.0,
+            "complete": 4,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 4,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page": {
+            "admission_rate": 0.0,
+            "complete": 0,
+            "complete_rate": 0.0,
+            "marker_retaining_complete": 0,
+            "missed_word_rate": 0.047619047619047616,
+            "missed_words": 5
+          },
+          "page_bank": {
+            "admission_rate": 0.75,
+            "complete": 3,
+            "complete_rate": 0.75,
+            "marker_retaining_complete": 3,
+            "missed_word_rate": 0.009523809523809525,
+            "missed_words": 1
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 1.0,
+            "complete": 4,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 4,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CATAPHORA|0,0": {
+        "cases": 2065,
+        "loses_all_markers": 1,
+        "loses_marker_occurrence": 1,
+        "loses_marker_type": 1,
+        "source_marker_cases": 39,
+        "target_words": 58031,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.5302663438256658,
+            "complete": 1096,
+            "complete_rate": 0.5307506053268766,
+            "marker_retaining_complete": 1095,
+            "missed_word_rate": 0.01685306129482518,
+            "missed_words": 978
+          },
+          "page": {
+            "admission_rate": 0.013075060532687652,
+            "complete": 27,
+            "complete_rate": 0.013075060532687652,
+            "marker_retaining_complete": 27,
+            "missed_word_rate": 0.06856680050317933,
+            "missed_words": 3979
+          },
+          "page_bank": {
+            "admission_rate": 0.19225181598062954,
+            "complete": 397,
+            "complete_rate": 0.19225181598062954,
+            "marker_retaining_complete": 397,
+            "missed_word_rate": 0.050438558701383744,
+            "missed_words": 2927
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.3341404358353511,
+            "complete": 691,
+            "complete_rate": 0.33462469733656175,
+            "marker_retaining_complete": 690,
+            "missed_word_rate": 0.023952714928228015,
+            "missed_words": 1390
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CATAPHORA|0,1": {
+        "cases": 1,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 0,
+        "target_words": 33,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 1.0,
+            "complete": 1,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 1,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page": {
+            "admission_rate": 0.0,
+            "complete": 0,
+            "complete_rate": 0.0,
+            "marker_retaining_complete": 0,
+            "missed_word_rate": 0.09090909090909091,
+            "missed_words": 3
+          },
+          "page_bank": {
+            "admission_rate": 1.0,
+            "complete": 1,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 1,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 1.0,
+            "complete": 1,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 1,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CATAPHORA|1,0": {
+        "cases": 36,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 1,
+        "target_words": 1020,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.5,
+            "complete": 18,
+            "complete_rate": 0.5,
+            "marker_retaining_complete": 18,
+            "missed_word_rate": 0.01764705882352941,
+            "missed_words": 18
+          },
+          "page": {
+            "admission_rate": 0.0,
+            "complete": 0,
+            "complete_rate": 0.0,
+            "marker_retaining_complete": 0,
+            "missed_word_rate": 0.06862745098039216,
+            "missed_words": 70
+          },
+          "page_bank": {
+            "admission_rate": 0.1111111111111111,
+            "complete": 4,
+            "complete_rate": 0.1111111111111111,
+            "marker_retaining_complete": 4,
+            "missed_word_rate": 0.05392156862745098,
+            "missed_words": 55
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.3611111111111111,
+            "complete": 13,
+            "complete_rate": 0.3611111111111111,
+            "marker_retaining_complete": 13,
+            "missed_word_rate": 0.022549019607843137,
+            "missed_words": 23
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CATAPHORA|1,1": {
+        "cases": 1,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 0,
+        "target_words": 12,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 1.0,
+            "complete": 1,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 1,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page": {
+            "admission_rate": 0.0,
+            "complete": 0,
+            "complete_rate": 0.0,
+            "marker_retaining_complete": 0,
+            "missed_word_rate": 0.08333333333333333,
+            "missed_words": 1
+          },
+          "page_bank": {
+            "admission_rate": 1.0,
+            "complete": 1,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 1,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 1.0,
+            "complete": 1,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 1,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CONN_INNER_ANAPHORA|0,1": {
+        "cases": 149,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 6,
+        "target_words": 4613,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 1.0,
+            "complete": 149,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 149,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page": {
+            "admission_rate": 0.48322147651006714,
+            "complete": 72,
+            "complete_rate": 0.48322147651006714,
+            "marker_retaining_complete": 72,
+            "missed_word_rate": 0.01669195751138088,
+            "missed_words": 77
+          },
+          "page_bank": {
+            "admission_rate": 0.7449664429530202,
+            "complete": 111,
+            "complete_rate": 0.7449664429530202,
+            "marker_retaining_complete": 111,
+            "missed_word_rate": 0.008237589421200954,
+            "missed_words": 38
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 1.0,
+            "complete": 149,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 149,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CONN_INNER_ANAPHORA|1,0": {
+        "cases": 2464,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 128,
+        "target_words": 68384,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.7849025974025974,
+            "complete": 1934,
+            "complete_rate": 0.7849025974025974,
+            "marker_retaining_complete": 1934,
+            "missed_word_rate": 0.008876345343940103,
+            "missed_words": 607
+          },
+          "page": {
+            "admission_rate": 0.3632305194805195,
+            "complete": 895,
+            "complete_rate": 0.3632305194805195,
+            "marker_retaining_complete": 895,
+            "missed_word_rate": 0.02798900327562003,
+            "missed_words": 1914
+          },
+          "page_bank": {
+            "admission_rate": 0.4155844155844156,
+            "complete": 1024,
+            "complete_rate": 0.4155844155844156,
+            "marker_retaining_complete": 1024,
+            "missed_word_rate": 0.02513745905474965,
+            "missed_words": 1719
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.7849025974025974,
+            "complete": 1934,
+            "complete_rate": 0.7849025974025974,
+            "marker_retaining_complete": 1934,
+            "missed_word_rate": 0.008876345343940103,
+            "missed_words": 607
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CONN_INNER_ANAPHORA|1,1": {
+        "cases": 119,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 4,
+        "target_words": 3449,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.865546218487395,
+            "complete": 103,
+            "complete_rate": 0.865546218487395,
+            "marker_retaining_complete": 103,
+            "missed_word_rate": 0.004928964917367353,
+            "missed_words": 17
+          },
+          "page": {
+            "admission_rate": 0.4957983193277311,
+            "complete": 59,
+            "complete_rate": 0.4957983193277311,
+            "marker_retaining_complete": 59,
+            "missed_word_rate": 0.01913598144389678,
+            "missed_words": 66
+          },
+          "page_bank": {
+            "admission_rate": 0.5126050420168067,
+            "complete": 61,
+            "complete_rate": 0.5126050420168067,
+            "marker_retaining_complete": 61,
+            "missed_word_rate": 0.01855610321832415,
+            "missed_words": 64
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.865546218487395,
+            "complete": 103,
+            "complete_rate": 0.865546218487395,
+            "marker_retaining_complete": 103,
+            "missed_word_rate": 0.004928964917367353,
+            "missed_words": 17
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CONN_INNER|0,0": {
+        "cases": 7279,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 320,
+        "target_words": 185822,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9896963868663278,
+            "complete": 7204,
+            "complete_rate": 0.9896963868663278,
+            "marker_retaining_complete": 7204,
+            "missed_word_rate": 0.0004036120588520197,
+            "missed_words": 75
+          },
+          "page": {
+            "admission_rate": 0.2794339881851903,
+            "complete": 2034,
+            "complete_rate": 0.2794339881851903,
+            "marker_retaining_complete": 2034,
+            "missed_word_rate": 0.028554207790250884,
+            "missed_words": 5306
+          },
+          "page_bank": {
+            "admission_rate": 0.5801621101799698,
+            "complete": 4223,
+            "complete_rate": 0.5801621101799698,
+            "marker_retaining_complete": 4223,
+            "missed_word_rate": 0.01662881682470321,
+            "missed_words": 3090
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9896963868663278,
+            "complete": 7204,
+            "complete_rate": 0.9896963868663278,
+            "marker_retaining_complete": 7204,
+            "missed_word_rate": 0.0004036120588520197,
+            "missed_words": 75
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CONN_START|0,0": {
+        "cases": 1655,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 55,
+        "target_words": 45779,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9903323262839879,
+            "complete": 1639,
+            "complete_rate": 0.9903323262839879,
+            "marker_retaining_complete": 1639,
+            "missed_word_rate": 0.00034950523165643634,
+            "missed_words": 16
+          },
+          "page": {
+            "admission_rate": 0.06042296072507553,
+            "complete": 100,
+            "complete_rate": 0.06042296072507553,
+            "marker_retaining_complete": 100,
+            "missed_word_rate": 0.0543043753686188,
+            "missed_words": 2486
+          },
+          "page_bank": {
+            "admission_rate": 0.39395770392749246,
+            "complete": 652,
+            "complete_rate": 0.39395770392749246,
+            "marker_retaining_complete": 652,
+            "missed_word_rate": 0.028790493457698945,
+            "missed_words": 1318
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9903323262839879,
+            "complete": 1639,
+            "complete_rate": 0.9903323262839879,
+            "marker_retaining_complete": 1639,
+            "missed_word_rate": 0.00034950523165643634,
+            "missed_words": 16
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CONN_START|1,0": {
+        "cases": 32,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 1,
+        "target_words": 920,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 1.0,
+            "complete": 32,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 32,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page": {
+            "admission_rate": 0.03125,
+            "complete": 1,
+            "complete_rate": 0.03125,
+            "marker_retaining_complete": 1,
+            "missed_word_rate": 0.05,
+            "missed_words": 46
+          },
+          "page_bank": {
+            "admission_rate": 0.3125,
+            "complete": 10,
+            "complete_rate": 0.3125,
+            "marker_retaining_complete": 10,
+            "missed_word_rate": 0.03152173913043478,
+            "missed_words": 29
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 1.0,
+            "complete": 32,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 32,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_CONN_START|1,1": {
+        "cases": 2,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 0,
+        "target_words": 58,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 1.0,
+            "complete": 2,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 2,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page": {
+            "admission_rate": 0.0,
+            "complete": 0,
+            "complete_rate": 0.0,
+            "marker_retaining_complete": 0,
+            "missed_word_rate": 0.05172413793103448,
+            "missed_words": 3
+          },
+          "page_bank": {
+            "admission_rate": 0.0,
+            "complete": 0,
+            "complete_rate": 0.0,
+            "marker_retaining_complete": 0,
+            "missed_word_rate": 0.034482758620689655,
+            "missed_words": 2
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 1.0,
+            "complete": 2,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 2,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_RELATIVE|0,0": {
+        "cases": 3116,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 92,
+        "target_words": 91735,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9505776636713735,
+            "complete": 2962,
+            "complete_rate": 0.9505776636713735,
+            "marker_retaining_complete": 2962,
+            "missed_word_rate": 0.0017005504987191366,
+            "missed_words": 156
+          },
+          "page": {
+            "admission_rate": 0.67201540436457,
+            "complete": 2094,
+            "complete_rate": 0.67201540436457,
+            "marker_retaining_complete": 2094,
+            "missed_word_rate": 0.011773041914209408,
+            "missed_words": 1080
+          },
+          "page_bank": {
+            "admission_rate": 0.8238125802310655,
+            "complete": 2567,
+            "complete_rate": 0.8238125802310655,
+            "marker_retaining_complete": 2567,
+            "missed_word_rate": 0.006300757617049109,
+            "missed_words": 578
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9505776636713735,
+            "complete": 2962,
+            "complete_rate": 0.9505776636713735,
+            "marker_retaining_complete": 2962,
+            "missed_word_rate": 0.0017005504987191366,
+            "missed_words": 156
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_RELATIVE|0,1": {
+        "cases": 1,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 0,
+        "target_words": 29,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 1.0,
+            "complete": 1,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 1,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page": {
+            "admission_rate": 1.0,
+            "complete": 1,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 1,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page_bank": {
+            "admission_rate": 1.0,
+            "complete": 1,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 1,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 1.0,
+            "complete": 1,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 1,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_RELATIVE|1,0": {
+        "cases": 33,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 1,
+        "target_words": 962,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 1.0,
+            "complete": 33,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 33,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page": {
+            "admission_rate": 0.6060606060606061,
+            "complete": 20,
+            "complete_rate": 0.6060606060606061,
+            "marker_retaining_complete": 20,
+            "missed_word_rate": 0.013513513513513514,
+            "missed_words": 13
+          },
+          "page_bank": {
+            "admission_rate": 0.8787878787878788,
+            "complete": 29,
+            "complete_rate": 0.8787878787878788,
+            "marker_retaining_complete": 29,
+            "missed_word_rate": 0.004158004158004158,
+            "missed_words": 4
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 1.0,
+            "complete": 33,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 33,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_RELATIVE|1,1": {
+        "cases": 4,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 1,
+        "target_words": 123,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 1.0,
+            "complete": 4,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 4,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page": {
+            "admission_rate": 1.0,
+            "complete": 4,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 4,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page_bank": {
+            "admission_rate": 1.0,
+            "complete": 4,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 4,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 1.0,
+            "complete": 4,
+            "complete_rate": 1.0,
+            "marker_retaining_complete": 4,
+            "missed_word_rate": 0.0,
+            "missed_words": 0
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_S_COORD_ANAPHORA|0,1": {
+        "cases": 630,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 15,
+        "target_words": 20119,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9936507936507937,
+            "complete": 626,
+            "complete_rate": 0.9936507936507937,
+            "marker_retaining_complete": 626,
+            "missed_word_rate": 0.00019881703862020976,
+            "missed_words": 4
+          },
+          "page": {
+            "admission_rate": 0.35555555555555557,
+            "complete": 224,
+            "complete_rate": 0.35555555555555557,
+            "marker_retaining_complete": 224,
+            "missed_word_rate": 0.020279337939261396,
+            "missed_words": 408
+          },
+          "page_bank": {
+            "admission_rate": 0.5650793650793651,
+            "complete": 356,
+            "complete_rate": 0.5650793650793651,
+            "marker_retaining_complete": 356,
+            "missed_word_rate": 0.01366867140513942,
+            "missed_words": 275
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9936507936507937,
+            "complete": 626,
+            "complete_rate": 0.9936507936507937,
+            "marker_retaining_complete": 626,
+            "missed_word_rate": 0.00019881703862020976,
+            "missed_words": 4
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_S_COORD_ANAPHORA|1,0": {
+        "cases": 7735,
+        "loses_all_markers": 1,
+        "loses_marker_occurrence": 2,
+        "loses_marker_type": 1,
+        "source_marker_cases": 229,
+        "target_words": 222987,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.7357466063348417,
+            "complete": 5692,
+            "complete_rate": 0.7358758888170653,
+            "marker_retaining_complete": 5691,
+            "missed_word_rate": 0.010718113612004287,
+            "missed_words": 2390
+          },
+          "page": {
+            "admission_rate": 0.3339366515837104,
+            "complete": 2583,
+            "complete_rate": 0.3339366515837104,
+            "marker_retaining_complete": 2583,
+            "missed_word_rate": 0.030028656379071424,
+            "missed_words": 6696
+          },
+          "page_bank": {
+            "admission_rate": 0.4040077569489334,
+            "complete": 3126,
+            "complete_rate": 0.4041370394311571,
+            "marker_retaining_complete": 3125,
+            "missed_word_rate": 0.026239197800768655,
+            "missed_words": 5851
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.7357466063348417,
+            "complete": 5692,
+            "complete_rate": 0.7358758888170653,
+            "marker_retaining_complete": 5691,
+            "missed_word_rate": 0.010718113612004287,
+            "missed_words": 2390
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_S_COORD_ANAPHORA|1,1": {
+        "cases": 404,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 15,
+        "target_words": 13118,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.7772277227722773,
+            "complete": 314,
+            "complete_rate": 0.7772277227722773,
+            "marker_retaining_complete": 314,
+            "missed_word_rate": 0.008537886872998933,
+            "missed_words": 112
+          },
+          "page": {
+            "admission_rate": 0.35148514851485146,
+            "complete": 142,
+            "complete_rate": 0.35148514851485146,
+            "marker_retaining_complete": 142,
+            "missed_word_rate": 0.025308736087818265,
+            "missed_words": 332
+          },
+          "page_bank": {
+            "admission_rate": 0.42326732673267325,
+            "complete": 171,
+            "complete_rate": 0.42326732673267325,
+            "marker_retaining_complete": 171,
+            "missed_word_rate": 0.021725872846470498,
+            "missed_words": 285
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.7772277227722773,
+            "complete": 314,
+            "complete_rate": 0.7772277227722773,
+            "marker_retaining_complete": 314,
+            "missed_word_rate": 0.008537886872998933,
+            "missed_words": 112
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_S_COORD|0,0": {
+        "cases": 25807,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 754,
+        "target_words": 689195,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9917076762118805,
+            "complete": 25593,
+            "complete_rate": 0.9917076762118805,
+            "marker_retaining_complete": 25593,
+            "missed_word_rate": 0.000310507185919805,
+            "missed_words": 214
+          },
+          "page": {
+            "admission_rate": 0.2736466850079436,
+            "complete": 7062,
+            "complete_rate": 0.2736466850079436,
+            "marker_retaining_complete": 7062,
+            "missed_word_rate": 0.027549532425510923,
+            "missed_words": 18987
+          },
+          "page_bank": {
+            "admission_rate": 0.5196652071143488,
+            "complete": 13411,
+            "complete_rate": 0.5196652071143488,
+            "marker_retaining_complete": 13411,
+            "missed_word_rate": 0.01822996394344126,
+            "missed_words": 12564
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9917076762118805,
+            "complete": 25593,
+            "complete_rate": 0.9917076762118805,
+            "marker_retaining_complete": 25593,
+            "missed_word_rate": 0.000310507185919805,
+            "missed_words": 214
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      },
+      "SINGLE_VP_COORD|0,0": {
+        "cases": 43319,
+        "loses_all_markers": 0,
+        "loses_marker_occurrence": 0,
+        "loses_marker_type": 0,
+        "source_marker_cases": 1195,
+        "target_words": 1267891,
+        "tiers": {
+          "also_bank_edit": {
+            "admission_rate": 0.9934670698769593,
+            "complete": 43036,
+            "complete_rate": 0.9934670698769593,
+            "marker_retaining_complete": 43036,
+            "missed_word_rate": 0.00022320530708081374,
+            "missed_words": 283
+          },
+          "page": {
+            "admission_rate": 0.9910431912094,
+            "complete": 42931,
+            "complete_rate": 0.9910431912094,
+            "marker_retaining_complete": 42931,
+            "missed_word_rate": 0.0003848911302312265,
+            "missed_words": 488
+          },
+          "page_bank": {
+            "admission_rate": 0.9920358272351624,
+            "complete": 42974,
+            "complete_rate": 0.9920358272351624,
+            "marker_retaining_complete": 42974,
+            "missed_word_rate": 0.00032100551230350243,
+            "missed_words": 407
+          },
+          "page_bank_page_edit": {
+            "admission_rate": 0.9934670698769593,
+            "complete": 43036,
+            "complete_rate": 0.9934670698769593,
+            "marker_retaining_complete": 43036,
+            "missed_word_rate": 0.00022320530708081374,
+            "missed_words": 283
+          }
+        },
+        "unrenderable_source_cases": 0,
+        "unrenderable_target_cases": 0
+      }
+    }
+  },
+  "threshold": 50000,
+  "unrenderable_glyph_occurrences": {},
+  "unsupported_policy": "Any unrenderable source word makes the entire case unavailable; an unrenderable target word is a miss and prevents pair admission. Include these cases in all denominators.",
+  "wall_seconds": 46.585509510710835
+}
