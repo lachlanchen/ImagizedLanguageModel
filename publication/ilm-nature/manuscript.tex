@@ -10,9 +10,9 @@
 \newcommand{\repo}[2]{\href{https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/#1}{\underline{#2}}}
 \begin{document}
 \noindent{\sffamily\bfseries\fontsize{20.5}{24}\selectfont\ILMPaperTitle\par}
-\input{learned_passage_lead}
+\input{causal_book_lead}
 \newpage
-\input{learned_passage_methods}
+\input{causal_book_results}
 \newpage
 \pageheading{Learning glyph order before bilingual adaptation}
 \begin{multicols}{2}
@@ -93,10 +93,10 @@ The match-aware reader returned all four answers for each of 152 held entries in
 \displayfigure{Pictured_path_origins.pdf}{The specimen itself can appear in a reply}{First held dictionary request and first failure after rephrasing. The latter example shows the question, requested answer and actual model response. The earlier selector copied the chosen region of the supplied page. A copied historical form and an English word selected by the book predictor have different origins. Each image here is traced to its original output archive.}
 \begin{multicols}{2}
 \section*{Limits of the present system}
-The earlier bilingual book writer receives aligned cells. Its optical input can accept a new shape, but its finite print motor cannot invent an unseen target glyph. A separate translation system that retained pretrained textual translation layers earned 45/192 whole meanings on a held four-book panel, compared with 5/192 for an independent visual writer and 167/192 for quantized Qwen. These scores concern different books and models from the new news comparison.
+The earlier bilingual book writer receives aligned cells. Its optical input can accept a new shape, but its finite print motor cannot invent an unseen target glyph. A separate translation system that retained pretrained textual translation layers earned 45/192 whole meanings on a held four-book panel, compared with 5/192 for an independent visual writer and 167/192 for quantized Qwen. These scores concern different books and models from the news comparison on page 4.
 \columnbreak
 \section*{Data and code availability}
-\raggedright The repository provides the \repo{references/optical_passage_selector_result.md}{passage prediction results}, \repo{models/optical_passage_selector}{standalone word predictor}, \repo{formal/span_list/VisualPassageSelection.lean}{copy and spelling derivation}, \repo{references/book_order_prior_result.md}{book-order study}, \repo{models/book_order_prior}{weights and inference commands}, \repo{formal/span_list/BookOrderPrior.lean}{formal derivation}, \repo{references/evidence/book_order_prior_v1}{complete scores}, and the \repo{publication/ilm-nature/evidence}{original free outputs}. The \repo{publication/ilm-nature/versions}{archived articles} retain earlier visual experiments. Book and news splits, source checksums and all exclusions are available with the training code.
+\raggedright The \repo{references/causal_book_words_result.md}{consecutive-word study} provides training and evaluation code, split definitions, count comparators, exclusions and numerical audits. The \repo{models/causal_book_words}{released weights} accept pictured or typed passages. The \repo{formal/span_list/CausalBookSupervision.lean}{Lean derivation} covers causal prefixes, target coverage and paired choice. The repository also preserves the \repo{references/book_order_prior_result.md}{book-order and translation study}, \repo{publication/ilm-nature/evidence}{original output archives} and \repo{publication/ilm-nature/versions}{earlier articles}.
 \end{multicols}
 {\fontsize{8.2}{9.2}\selectfont\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
 \bibitem{pointer} See, A., Liu, P. J. \& Manning, C. D. \href{https://aclanthology.org/P17-1099/}{Get to the point: Summarization with pointer-generator networks}. \textit{ACL}, 1073--1083 (2017).
@@ -108,5 +108,7 @@ The earlier bilingual book writer receives aligned cells. Its optical input can 
 \bibitem{blimp} Warstadt, A. et al. \href{https://doi.org/10.1162/tacl_a_00321}{BLiMP: The benchmark of linguistic minimal pairs for English}. \textit{Trans. Assoc. Comput. Linguist.} \textbf{8}, 377--392 (2020).
 \bibitem{lambada} Paperno, D. et al. \href{https://aclanthology.org/P16-1144/}{The LAMBADA dataset: Word prediction requiring a broad discourse context}. \textit{ACL}, 1525--1534 (2016).
 \bibitem{freitagmqm} Freitag, M. et al. \href{https://aclanthology.org/2021.tacl-1.87/}{Experts, errors, and context: A large-scale study of human evaluation for machine translation}. \textit{Trans. Assoc. Comput. Linguist.} \textbf{9}, 1460--1474 (2021).
+\bibitem{copa} Roemmele, M., Bejan, C. A. \& Gordon, A. S. \href{https://asgordon.github.io/copa.html}{Choice of Plausible Alternatives: An evaluation of commonsense causal reasoning}. AAAI Spring Symposium (2011).
+\bibitem{bcopa} Kavumba, P. et al. \href{https://aclanthology.org/D19-6004/}{When choosing plausible alternatives, clever Hans can be clever}. Workshop on Commonsense Inference in Natural Language Processing (2019).
 \end{thebibliography}}
 \end{document}

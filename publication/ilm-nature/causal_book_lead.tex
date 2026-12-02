@@ -1,0 +1,15 @@
+\noindent{\sffamily\fontsize{14}{17}\selectfont Learning to continue a passage of printed English\par}
+\vspace{5pt}\noindent Imagized Language Model Project\par\medskip
+\noindent\textbf{Can a reader learn what to write next from the shapes on a page? We trained a 759,351-parameter visual predictor to copy or spell consecutive words in 864 books on one graphics card. On 64 further books, supervising individual positions within passages increased exact first words from 897 to 1,145 of 9,216 and exact two-word continuations from 52 to 85 of 5,618. A local count model trained on the same interior positions recovered 194 two-word continuations. When changing a premise reversed the correct choice between two pictured alternatives, the visual predictor selected both correct answers in 41 of 500 pairs. Thus a small model learns transferable regularities of print. Its longer free outputs repeat phrases, and its choices give little evidence of reliable causal understanding.}\par
+\begin{multicols}{2}
+\section*{Reading once, predicting at many positions}
+Pixel language models learn from rendered pages.\cite{rust,tai,chai} Our reader takes up to 96 alphabetic runs of aligned $32\times32$ cells. It measures their ink, position and separating punctuation. Three masked attention layers produce states $h_t$. Each state sees only the runs through position $t$. The same page can therefore supply many prediction targets. The Lean derivation establishes prefix invariance under composition of causal layers. Changing future words and punctuation left the tested prefix predictions unchanged.
+\columnbreak
+\section*{Where an answer's ink comes from}
+For a pictured spelling $w$, the reader can reuse a visible sequence $x_i$ or predict its letters.\cite{pointer} The gate $g_t$, location weights $a_{ti}$ and spelling distribution $S$ give
+\[
+P_t(w)=g_t\!\sum_{i\le t:\,x_i=w}\! a_{ti}+(1-g_t)S(w\mid h_t).
+\]
+The writer compares visible spellings with a four-path spelling search. Its answer comprises copied cells or selected canonical letter images. It has 52 Latin letter shapes and a separate sentence-stop decision. Feeding these cells back produces the next word. The sharp contours in the figure come from this print motor.
+\end{multicols}
+\displayfigure{Consecutive_word_prediction.pdf}{Learning to write successive words}{\textbf{a}, Exact entire prefixes per 1,000 eligible passages on 64 held books; logarithmic vertical scale. From left to right the denominators are 6,144, 5,618 and 5,162. Both neural fits received equal numbers of targets. The count model uses the preceding zero to three words. \textbf{b}, First eligible fiction passage in archive order for which all three emitted words match. The input shows its last 32 cells. The output shows the original predicted pixels.}

@@ -70,6 +70,45 @@ def verify_passage_strips(details):
             check(small, f'{idx}/{name}.png', np.concatenate((words[0],space,words[1],space,words[2])))
 
 
+def verify_consecutive_strips(figures, scores):
+    source = ARCHIVES / 'causal_book_streams.zip'
+    clips = ARCHIVES / 'causal_book_examples.zip'
+    assert hash_file(source) == figures['archive'] == scores['archive']
+    assert hash_file(clips) == figures['clips']
+
+    def array(z, key):
+        return np.load(BytesIO(z.read(key + '.npy')), allow_pickle=False)
+
+    def word(z, key, row):
+        offsets = array(z, key + '-offsets')
+        return array(z, key + '-pixels')[offsets[row]:offsets[row+1]]
+
+    with ZipFile(source) as z, ZipFile(clips) as small:
+        for eg in figures['examples']:
+            group = eg['dataset']
+            mode = eg['mode']
+            row = eg['archive_index']
+            key = group + '/' + mode
+            assert array(z, key + '/indices')[row] == eg['index']
+            for role, prefix, idx, length in [
+                ('output', key + '/word', row, eg['length']),
+                ('gold', group + '/gold', eg['index'], 3)
+            ]:
+                parts = []
+                for step in range(1, length+1):
+                    w = word(z, prefix + str(step), idx)
+                    if len(w):
+                        if parts:
+                            parts.append(np.zeros((1,128), dtype=np.uint8))
+                        parts.append(w)
+                cells = np.concatenate(parts)
+                with Image.open(BytesIO(small.read(key+'/'+role+'.png'))) as im:
+                    ink = np.asarray(im.convert('L')) < 128
+                h,w = ink.shape
+                result = np.packbits(ink.reshape(h//32,32,w//32,32).transpose(0,2,1,3).reshape(-1,1024), axis=1)
+                assert np.array_equal(cells, result[:len(cells)]) and not result[len(cells):].any()
+
+
 def main():
     folder=EVIDENCE/'book_order_prior_v1'
     charts=read(folder/'figures.json')
@@ -93,8 +132,12 @@ def main():
     assert hash_file(ARCHIVES/'learned_passage_words.zip')==learned['archive']==scored['archive']
     assert hash_file(ARCHIVES/'learned_passage_examples.zip')==learned['clips']
     verify_passage_strips(learned)
-    plates.insert(0,(learned['file'],learned['items'],learned['file']+'.pptx'))
-    plates.insert(1,(details['file'],details['items'],details['file']+'.pptx'))
+    new = EVIDENCE/'causal_book_words_v1'
+    consecutive = read(new/'figures.json')
+    results = read(new/'scores.json')
+    rich = read(new/'dense_counts.json')['combined']
+    verify_consecutive_strips(consecutive, results)
+    plates[:0] = [(v['file'], v['items'], v['file']+'.pptx') for v in consecutive['panels']]
     plates.append(('Pictured_path_origins',[r for r in raw_origins['items'] if r['type']=='strip'],'Pictured_source_paths.pptx'))
     pdf=PAPER/'manuscript.pdf'
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
@@ -126,10 +169,20 @@ def main():
                     rows=list(workbook.active.values)[1:];workbook.close()
                     assert all(abs(r[j+1]-series[j][i])<1e-12 for i,r in enumerate(rows) for j in range(2))
                 if page==0:
-                    series=[[100*scored['results'][k]['strata']['all']['correct'][arm]/scored['results'][k]['strata']['all']['n'] for k in ('fiction','gutenberg','lambada')] for arm in ('salience','local_counts','intact')]
-                    assert series==list(learned['series'].values())
-                    bars=[d['rect'].width for d in plate[0].get_drawings() if d['type']=='f']
-                    assert len(bars)==9 and all(abs(x-18*y)<.002 for x,y in zip(bars,[s[j] for j in range(3) for s in series],strict=True))
+                    series = []
+                    for arm in ('endpoint','dense','counts'):
+                        values = []
+                        for j in (1,2,3):
+                            key = f'prefix{j}'
+                            r = results['combined'][key]
+                            num = rich[key]['count_correct'] if arm=='counts' else r['hits'][arm]
+                            values.append(1000*num/r['n'])
+                        series.append(values)
+                    assert list(consecutive['panels'][0]['series'].values()) == series
+                    circles = [d['rect'] for d in plate[0].get_drawings() if d['type']=='f']
+                    expected_centres = [(x,103-28*np.log10(v)) for r in series for x,v in zip((105,258,411),r,strict=True)]
+                    for rect,(x,y) in zip(circles,expected_centres,strict=True):
+                        assert abs(rect.width-4.2)<.002 and abs((rect.x0+rect.x1)/2-x)<.002 and abs((rect.y0+rect.y1)/2-y)<.002
                     chart=etree.fromstring(slides.read('ppt/charts/chart1.xml'))
                     vals=[[float(v.text) for v in r.xpath('.//*[local-name()="val"]//*[local-name()="pt"]/*[local-name()="v"]')] for r in chart.xpath('//*[local-name()="ser"]')]
                     assert all(abs(x-y)<1e-12 for r,t in zip(vals,series,strict=True) for x,y in zip(r,t,strict=True))
@@ -139,7 +192,7 @@ def main():
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
         assert '66,987' in paper[4].get_text() and '256 pairs' in ' '.join(paper[4].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=6,figures=index,passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+    result=dict(paper=hash_file(pdf),pages=6,figures=index,causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
     print('Verified five figure panels against their output archives and both editable prediction charts.')
