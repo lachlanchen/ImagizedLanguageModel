@@ -2527,6 +2527,222 @@
    "doc": "Every linear recurrent memory whose matrix is diagonalisable over the reals, `A = P D P⁻¹`, is a bank of fields: in the coordinates of `P` its state is, coordinate by coordinate, a leaky integrator with decay `d i` fed by the `i`-th coordinate of `P⁻¹ u`. The field is the canonical form of such memories; a diagonal state-space model is a field of meaning images in other coordinates.",
    "statement": "theorem linrec_is_bank_of_fields (A P : Matrix n n ℝ) (d : n → ℝ) (hP : IsUnit P.det) (hA : A = P * diagonal d * P⁻¹) (u : ℕ → n → ℝ) (t : ℕ) : linrec A u t = P *ᵥ (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) t)",
    "audited": false
+  },
+  {
+   "id": "stable_of_margin",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "If the state moves by at most `ε` and the margin along `d` exceeds `ε ‖d‖`, the sign of the comparison is kept.",
+   "statement": "theorem stable_of_margin (u u' d : E) (ε : ℝ) (hu : ‖u' - u‖ ≤ ε) (hm : ε * ‖d‖ < ⟪u, d⟫) : 0 < ⟪u', d⟫",
+   "audited": false
+  },
+  {
+   "id": "retrieval_stable",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "Stable retrieval: with a margin over every other candidate, the answer stays first for every state within `ε`.",
+   "statement": "theorem retrieval_stable {Y : Type*} (v : Y → E) (u u' : E) (ystar : Y) (ε : ℝ) (hu : ‖u' - u‖ ≤ ε) (hm : ∀ y, y ≠ ystar → ε * ‖v ystar - v y‖ < ⟪u, v ystar - v y⟫) : ∀ y, y ≠ ystar → ⟪u', v y⟫ < ⟪u', v ystar⟫",
+   "audited": false
+  },
+  {
+   "id": "margin_is_tight",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "The margin is exact: where it fails for a competitor, a state within `ε` no longer prefers the answer.",
+   "statement": "theorem margin_is_tight (u d : E) (ε : ℝ) (hε : 0 ≤ ε) (hd : d ≠ 0) (hm : ⟪u, d⟫ ≤ ε * ‖d‖) : ∃ u' : E, ‖u' - u‖ ≤ ε ∧ ⟪u', d⟫ ≤ 0",
+   "audited": false
+  },
+  {
+   "id": "stable_two_sided",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "When the candidates' pictures move as well (the difference of two candidates by at most `η`).",
+   "statement": "theorem stable_two_sided (u u' d d' : E) (ε η : ℝ) (hu : ‖u' - u‖ ≤ ε) (hd : ‖d' - d‖ ≤ η) (hm : ε * ‖d‖ + η * ‖u'‖ < ⟪u, d⟫) : 0 < ⟪u', d'⟫",
+   "audited": false
+  },
+  {
+   "id": "switch_requires_separation",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "A switch of answer needs separated states: if `u₁` prefers `y₁` to `y₂` by `m₁` and `u₂` prefers `y₂` to `y₁` by `m₂` (with `d = v y₁ - v y₂`), then `m₁ + m₂ ≤ ‖u₁ - u₂‖ ‖d‖`.",
+   "statement": "theorem switch_requires_separation (u₁ u₂ d : E) : ⟪u₁, d⟫ + ⟪u₂, -d⟫ ≤ ‖u₁ - u₂‖ * ‖d‖",
+   "audited": false
+  },
+  {
+   "id": "stable_switch_needs_twice",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "Two requests whose answers differ and are each stable against a displacement `ε` have states more than `2 ε` apart: the distance between requests must exceed twice the scatter of paraphrases.",
+   "statement": "theorem stable_switch_needs_twice (u₁ u₂ d : E) (ε : ℝ) (hd : d ≠ 0) (h₁ : ε * ‖d‖ < ⟪u₁, d⟫) (h₂ : ε * ‖d‖ < ⟪u₂, -d⟫) : 2 * ε < ‖u₁ - u₂‖",
+   "audited": false
+  },
+  {
+   "id": "additive_state_no_interaction",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "A state that adds a subject part and a request part: the effect of changing the request on any comparison of two candidates is the same for every subject.",
+   "statement": "theorem additive_state_no_interaction (a₁ a₂ b₁ b₂ d : E) : (⟪a₁ + b₁, d⟫ - ⟪a₁ + b₂, d⟫) - (⟪a₂ + b₁, d⟫ - ⟪a₂ + b₂, d⟫) = 0",
+   "audited": false
+  },
+  {
+   "id": "additive_cannot_cross",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "So an additive state cannot answer a crossed pattern: the same two candidate pictures, preferred one way by (subject 1, request 1) and (subject 2, request 2) and the other way by the two mixed pairs.",
+   "statement": "theorem additive_cannot_cross (a₁ a₂ b₁ b₂ d : E) : ¬ (0 < ⟪a₁ + b₁, d⟫ ∧ ⟪a₁ + b₂, d⟫ < 0 ∧ ⟪a₂ + b₁, d⟫ < 0 ∧ 0 < ⟪a₂ + b₂, d⟫)",
+   "audited": false
+  },
+  {
+   "id": "gains_can_cross",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "A state in which the request multiplies the subject (gains) can: one number each is enough.",
+   "statement": "theorem gains_can_cross : ∃ a₁ a₂ g₁ g₂ d : ℝ, 0 < a₁ * g₁ * d ∧ a₁ * g₂ * d < 0 ∧ a₂ * g₁ * d < 0 ∧ 0 < a₂ * g₂ * d",
+   "audited": false
+  },
+  {
+   "id": "successes_le_ceiling",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "No deterministic reader exceeds the sum over observable states of the largest compatible answer set.",
+   "statement": "theorem successes_le_ceiling (o : I → O) (A : I → Finset Y) (f : O → Y) : successes o A f ≤ ∑ s, classBest o A s",
+   "audited": false
+  },
+  {
+   "id": "ceiling_attained",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "And some deterministic reader reaches it: the bound is the best possible exact success.",
+   "statement": "theorem ceiling_attained [Nonempty Y] (o : I → O) (A : I → Finset Y) : ∃ f : O → Y, successes o A f = ∑ s, classBest o A s",
+   "audited": false
+  },
+  {
+   "id": "randomised_le_ceiling",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "A reader that draws its reply at random is a mixture of deterministic readers and has the same ceiling.",
+   "statement": "theorem randomised_le_ceiling {F : Type*} [Fintype F] (o : I → O) (A : I → Finset Y) (reader : F → O → Y) (w : F → ℝ) (hw : ∀ r, 0 ≤ w r) (hw1 : ∑ r, w r = 1) : ∑ r, w r * (successes o A (reader r) : ℝ) ≤ ((∑ s, classBest o A s : ℕ) : ℝ)",
+   "audited": false
+  },
+  {
+   "id": "classBest_le_one_of_disjoint",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "Where the items of a state accept disjoint sets of replies (distinct required answers), one reply satisfies at most one of them.",
+   "statement": "theorem classBest_le_one_of_disjoint (o : I → O) (A : I → Finset Y) (s : O) (hdis : ∀ i j, o i = s → o j = s → i ≠ j → Disjoint (A i) (A j)) : classBest o A s ≤ 1",
+   "audited": false
+  },
+  {
+   "id": "classBest_eq_zero_of_unseen",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "A state that no item shows contributes nothing.",
+   "statement": "theorem classBest_eq_zero_of_unseen (o : I → O) (A : I → Finset Y) (s : O) (hs : ∀ i, o i ≠ s) : classBest o A s = 0",
+   "audited": false
+  },
+  {
+   "id": "successes_le_classes",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "With distinct required answers inside every observable state, exact success is at most the number of distinct states shown: a reader whose state is the same for both questions of a pair answers at most one of them.",
+   "statement": "theorem successes_le_classes (o : I → O) (A : I → Finset Y) (f : O → Y) (hdis : ∀ i j, o i = o j → i ≠ j → Disjoint (A i) (A j)) : successes o A f ≤ (univ.image o).card",
+   "audited": false
+  },
+  {
+   "id": "collapsed_pair",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "The pair form (compare `PicturedQuestionSwitch.both_require_change`): two items with the same observable state and disjoint accepted replies are never both answered.",
+   "statement": "theorem collapsed_pair (o : I → O) (A : I → Finset Y) (f : O → Y) {i j : I} (ho : o i = o j) (hd : Disjoint (A i) (A j)) : ¬ (f (o i) ∈ A i ∧ f (o j) ∈ A j)",
+   "audited": false
+  },
+  {
+   "id": "shared_answer_all_right",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "The other end: where every item of a state accepts a common reply (any exemplar of the requested stage), a reader that gives it answers all of them.",
+   "statement": "theorem shared_answer_all_right (o : I → O) (A : I → Finset Y) (f : O → Y) (s : O) (y : Y) (hy : ∀ i, o i = s → y ∈ A i) (hf : f s = y) : ∀ i, o i = s → f (o i) ∈ A i",
+   "audited": false
+  },
+  {
+   "id": "ceiling_mono",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "Seeing less cannot raise the ceiling: if `o₂` is computed from `o₁`, the best exact success with `o₂` is at most that with `o₁`.",
+   "statement": "theorem ceiling_mono {O₂ : Type*} [Fintype O₂] [DecidableEq O₂] [Nonempty Y] (o₁ : I → O) (o₂ : I → O₂) (h : O → O₂) (ho : ∀ i, o₂ i = h (o₁ i)) (A : I → Finset Y) : ∑ s, classBest o₂ A s ≤ ∑ s, classBest o₁ A s",
+   "audited": false
+  },
+  {
+   "id": "parts_from_headword_add_nothing",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "Parts that are a function of the headword add no information: showing the reader the headword and its parts has the same ceiling as showing the headword. Whatever such parts gain in practice is learning, not evidence.",
+   "statement": "theorem parts_from_headword_add_nothing {R : Type*} [Fintype R] [DecidableEq R] [Nonempty Y] (o : I → O) (g : O → R) (A : I → Finset Y) : ∑ s : O × R, classBest (fun i => (o i, g (o i))) A s = ∑ s, classBest o A s",
+   "audited": false
+  },
+  {
+   "id": "heldout_labels_are_free",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "Labels never trained on are free: two labellings that give a learner the same training data give the same reader, which cannot be right on a held-out key where they differ.",
+   "statement": "theorem heldout_labels_are_free {K Y D : Type*} (train : (K → Y) → D) (learn : D → K → Y) (L₁ L₂ : K → Y) (hsame : train L₁ = train L₂) (k : K) (hk : L₁ k ≠ L₂ k) : ¬ (learn (train L₁) k = L₁ k ∧ learn (train L₂) k = L₂ k)",
+   "audited": false
+  },
+  {
+   "id": "exists_labelling_all_wrong",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "With at least two labels, some labelling agrees with the training labels on every training key and makes a given reader wrong on every held-out key.",
+   "statement": "theorem exists_labelling_all_wrong {K Y : Type*} [DecidableEq Y] (T : K → Prop) [DecidablePred T] (L₀ f : K → Y) (y₁ y₂ : Y) (hy : y₁ ≠ y₂) : ∃ L : K → Y, (∀ k, T k → L k = L₀ k) ∧ ∀ k, ¬ T k → f k ≠ L k",
+   "audited": false
+  },
+  {
+   "id": "fiber_card_eq",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "The labellings that give a key the label `y` are as many as those that give it `y'`.",
+   "statement": "theorem fiber_card_eq (k : K) (y y' : Y) : (univ.filter fun L : K → Y => L k = y).card = (univ.filter fun L : K → Y => L k = y').card",
+   "audited": false
+  },
+  {
+   "id": "arbitrary_labels_average",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "Averaged over all labellings, every reader is at chance: the number of keys it labels correctly, summed over all labellings and multiplied by the number of labels, is the number of keys times the number of labellings.",
+   "statement": "theorem arbitrary_labels_average (f : K → Y) : Fintype.card Y * ∑ L : K → Y, (univ.filter fun k => f k = L k).card = Fintype.card K * Fintype.card (K → Y)",
+   "audited": false
+  },
+  {
+   "id": "additive_determined_on_span",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "A score that is additive in parts (a linear function of an item's part vector) is determined on the span of the training items: two such scores that agree on every training item agree on every item whose part vector is a combination of theirs, a held-out headword made of trained roots and affixes among them.",
+   "statement": "theorem additive_determined_on_span (S : Set V) (f g : V →ₗ[ℝ] ℝ) (h : ∀ x ∈ S, f x = g x) {x : V} (hx : x ∈ Submodule.span ℝ S) : f x = g x",
+   "audited": false
+  },
+  {
+   "id": "additive_free_off_span",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "And free off it: for an item whose part vector is not such a combination (a held-out root family brings a new direction), there is an additive score that agrees with `f` on every training item and differs from it there.",
+   "statement": "theorem additive_free_off_span (S : Set V) (f : V →ₗ[ℝ] ℝ) {x : V} (hx : x ∉ Submodule.span ℝ S) : ∃ g : V →ₗ[ℝ] ℝ, (∀ y ∈ S, g y = f y) ∧ g x ≠ f x",
+   "audited": false
+  },
+  {
+   "id": "exact_run_needs_step_accuracy",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "Writing an image stream cell by cell: sixteen cells in a row are all right half the time only if each is right at least 95.7% of the time (cells taken as independent).",
+   "statement": "theorem exact_run_needs_step_accuracy (p : ℝ) (hp0 : 0 ≤ p) (hp : p < 0.957) : p ^ 16 < 1 / 2",
+   "audited": false
+  },
+  {
+   "id": "step_accuracy_predicts_no_run",
+   "module": "Graph",
+   "kind": "theorem",
+   "doc": "At the per-cell accuracy measured with the true history supplied (171,260 of 321,136, under 0.534), a run of sixteen is right less than once in twenty thousand: 0 of 41 is what the per-cell accuracy predicts.",
+   "statement": "theorem step_accuracy_predicts_no_run (p : ℝ) (hp0 : 0 ≤ p) (hp : p ≤ 0.534) : p ^ 16 < 1 / 20000",
+   "audited": false
   }
  ],
  "edges": [
@@ -3189,9 +3405,49 @@
   {
    "source": "field_closed_form",
    "target": "scales_combine"
+  },
+  {
+   "source": "stable_of_margin",
+   "target": "retrieval_stable"
+  },
+  {
+   "source": "switch_requires_separation",
+   "target": "stable_switch_needs_twice"
+  },
+  {
+   "source": "successes_le_ceiling",
+   "target": "randomised_le_ceiling"
+  },
+  {
+   "source": "classBest_eq_zero_of_unseen",
+   "target": "successes_le_classes"
+  },
+  {
+   "source": "classBest_le_one_of_disjoint",
+   "target": "successes_le_classes"
+  },
+  {
+   "source": "successes_le_ceiling",
+   "target": "successes_le_classes"
+  },
+  {
+   "source": "ceiling_attained",
+   "target": "ceiling_mono"
+  },
+  {
+   "source": "successes_le_ceiling",
+   "target": "ceiling_mono"
+  },
+  {
+   "source": "ceiling_mono",
+   "target": "parts_from_headword_add_nothing"
+  },
+  {
+   "source": "fiber_card_eq",
+   "target": "arbitrary_labels_average"
   }
  ],
- "audited": 277,
+ "audited": 304,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -3225,6 +3481,7 @@
   "Compact",
   "Passage",
   "Beside",
-  "Field"
+  "Field",
+  "Graph"
  ]
 }

@@ -407,6 +407,8 @@ git push
 
 ## Theory, count reader and etymology dataset
 
+- **Correspondence with Codex:** `claude-codex-link/` (its README lists the open requests in both directions). Codex works on `main` on a workstation with a GPU and owns preparation, training and measurement there; Claude works on `claude/repo-review-o8tuzn` and owns the mathematics, the Lean proofs and the CPU learner. Merge `origin/main` at the start of a work unit, read the folder, answer what is asked there, and ask there for anything that needs the GPU or the private data.
+
 This line of work is separate from the GPU experiments above and from `publication/ilm-nature/manuscript.tex`.
 
 - **Article:** `publication/ilm-theory/nature/article.tex` (Nature layout). Its numbers and figures are generated from frozen result files by `make_figures.py` in the same folder; rerun it after any result lands, then `pdflatex article.tex` twice.

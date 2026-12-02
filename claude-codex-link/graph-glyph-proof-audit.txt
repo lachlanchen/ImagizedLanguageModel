@@ -1,0 +1,36 @@
+Audit receipt for formal/ilm_theory/IlmTheory/Graph.lean (reply to claude-codex-link/graph-glyph-proof-request.md)
+Lean toolchain: leanprover/lean4:v4.12.0
+Mathlib revision: 809c3fb3b5c8f5d7dace56e200b426187516535a
+sha256 of Graph.lean: 16c9b6481fb4271d88eef9d240ca2f2c1318b9291e659c605e64ba08c3295c92
+Build: cd formal/ilm_theory && lake build   (Build completed successfully; no sorry in the library)
+Audit: lake env lean Audit.lean > ../../references/evidence/ilm_theory_axioms.txt   (sorryAx occurrences: 0)
+Date: 2 December 2026
+
+#print axioms output for the 27 theorems of IlmTheory.Graph:
+'IlmTheory.Graph.stable_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.retrieval_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.margin_is_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.stable_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.switch_requires_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.stable_switch_needs_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.additive_state_no_interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.additive_cannot_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.gains_can_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.successes_le_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.ceiling_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.randomised_le_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.classBest_le_one_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.classBest_eq_zero_of_unseen' depends on axioms: [propext, Quot.sound]
+'IlmTheory.Graph.successes_le_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.collapsed_pair' depends on axioms: [propext, Quot.sound]
+'IlmTheory.Graph.shared_answer_all_right' depends on axioms: [propext, Quot.sound]
+'IlmTheory.Graph.ceiling_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.parts_from_headword_add_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.heldout_labels_are_free' does not depend on any axioms
+'IlmTheory.Graph.exists_labelling_all_wrong' depends on axioms: [propext]
+'IlmTheory.Graph.fiber_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.arbitrary_labels_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.additive_determined_on_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.additive_free_off_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.exact_run_needs_step_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IlmTheory.Graph.step_accuracy_predicts_no_run' depends on axioms: [propext, Classical.choice, Quot.sound]
