@@ -100,9 +100,12 @@ def run(mode):
                 resp.raise_for_status()
                 store(saved, resp.json())
             try:
-                answers = json.loads(
+                decoded = json.loads(
                     json.loads(saved.read_text())["message"]["content"]
-                )["answers"]
+                )
+                answers = (
+                    decoded.get("answers", decoded) if isinstance(decoded, dict) else {}
+                )
                 if set(answers) == set(records) and all(
                     isinstance(x, str) and x.strip() for x in answers.values()
                 ):
