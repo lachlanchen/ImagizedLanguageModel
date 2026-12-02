@@ -251,7 +251,7 @@ def _count(cell, i, ck, y, L, fold):
 
 @njit(cache=True)
 def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, nodes, child, root, offs, pref, wordk, chain, auxc, vbits, start, anchor, letter, content,
-         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, bcell, wb_prev, wb_own, curp, bfam, fcell, wf_prev, wf_own, wcell, ww_prev, ww_own, mvecs, mplanes, mvec, mstate, fvec, fdec, fstate, fw, fkind, fgw, fwm, fgh, fpv, ftv, fwv, learn):
+         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, bcell, wb_prev, wb_own, curp, bfam, fcell, wf_prev, wf_own, wcell, ww_prev, ww_own, mvecs, mplanes, mvec, mstate, fvec, fdec, fstate, fw, fkind, fgw, fwm, fgh, fpv, ftv, fwv, fgh2, fvs, learn):
     V = offs.shape[0]
     L, fold, match_min, refine, gap, word_min = par[0], par[1], par[2], par[3], par[4], par[5]
     lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
@@ -283,6 +283,9 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
     FWD = 1 if (FLD == 1 and fwv.shape[0] > 1) else 0  # and every finished word (a run of letters), hashed, in a table of its own
     wmask = np.uint64(fwv.shape[0] - 1)
     lsg = 0
+    FM2 = 1 if (FM == 1 and fgh2.shape[0] > 1) else 0  # the gains of the sign before the last multiply the last sign's
+    lsg2 = 0
+    FSV = 1 if (FLD == 1 and fvs.shape[0] > 1) else 0  # every sign has a vector of its own for each time scale
     gk = 0
     NI = V + 3 + R + (4 if B > 0 else 0) + 4 * FAM + (4 if WB > 0 else 0) + FLD  # views, the bare question, the match, a constant, the memories of what followed, the passage's signs superposed
     bsl, bst, bth = np.zeros(max(B, 1), np.int64), np.zeros(max(B, 1), np.int64), np.zeros(max(B, 1), np.uint8)
@@ -442,6 +445,8 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
             gk = fkind[ids[t - 1]] if t > 0 else 0
         if FM == 1:
             lsg = ids[t - 1] if t > 0 else 0
+        if FM2 == 1:
+            lsg2 = ids[t - 2] if t > 1 else 0
         if FLD == 1:  # the field as it stands before this sign: each time scale's block of unit length
             for sc in range(FS):
                 nn = 0.0
@@ -660,7 +665,10 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                 if FG == 1:  # and what it says after a last sign of this kind
                     for i in range(FS * FD):
                         zf += fgw[j * NG + gk, i] * fx[i]
-                if FM == 1:  # and what it says read through the last sign's own gains
+                if FM2 == 1:  # and what it says read through the gains of the last two signs, multiplied
+                    for i in range(FS * FD):
+                        zf += fwm[j, i] * fgh[lsg, i] * fgh2[lsg2, i] * fx[i]
+                elif FM == 1:  # and what it says read through the last sign's own gains
                     for i in range(FS * FD):
                         zf += fwm[j, i] * fgh[lsg, i] * fx[i]
                 x[NI - 1] = _clip(s0 + zf, 14.0)
@@ -856,7 +864,10 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                         if FG == 1:
                             for i in range(FS * FD):
                                 gx[i] += eg * fgw[j * NG + gk, i]
-                        if FM == 1:
+                        if FM2 == 1:
+                            for i in range(FS * FD):
+                                gx[i] += eg * fwm[j, i] * fgh[lsg, i] * fgh2[lsg2, i]
+                        elif FM == 1:
                             for i in range(FS * FD):
                                 gx[i] += eg * fwm[j, i] * fgh[lsg, i]
                     for i in range(FS * FD):
@@ -864,7 +875,15 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     if FG == 1:
                         for i in range(FS * FD):
                             fgw[j * NG + gk, i] += ef * fx[i]
-                    if FM == 1:  # both factors step along their own gradients, each from the other's value before the step
+                    if FM2 == 1:  # the three factors step along their own gradients, each from the others' values before the step
+                        for i in range(FS * FD):
+                            a_ = fwm[j, i]
+                            b_ = fgh[lsg, i]
+                            c_ = fgh2[lsg2, i]
+                            fwm[j, i] += ef * b_ * c_ * fx[i]
+                            fgh[lsg, i] += ef * a_ * c_ * fx[i]
+                            fgh2[lsg2, i] += ef * a_ * b_ * fx[i]
+                    elif FM == 1:  # both factors step along their own gradients, each from the other's value before the step
                         for i in range(FS * FD):
                             a_ = fwm[j, i]
                             fwm[j, i] += ef * fgh[lsg, i] * fx[i]
@@ -1002,8 +1021,12 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                         wj = np.int64(((hw * K1) >> np.uint64(20)) & wmask)
                 for sc in range(FS):
                     wa = fdec[sc] ** a
-                    for i in range(FD):
-                        fvec[c, i] += wa * gx[sc * FD + i]
+                    if FSV == 1:
+                        for i in range(FD):
+                            fvs[c, sc * FD + i] += wa * gx[sc * FD + i]
+                    else:
+                        for i in range(FD):
+                            fvec[c, i] += wa * gx[sc * FD + i]
                     if pj >= 0:
                         for i in range(FD):
                             fpv[pj, i] += wa * gx[sc * FD + i]
@@ -1017,9 +1040,14 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     break
         if FLD == 1:  # every sign adds its vector to the field, which decays at each time scale
             keep = 0.0 if (FR == 1 and s == page_sign) else 1.0  # with field_reset, a passage-ending sign clears what came before
-            for sc in range(FS):
-                for i in range(FD):
-                    fstate[sc, i] = keep * fdec[sc] * fstate[sc, i] + fvec[s, i]
+            if FSV == 1:
+                for sc in range(FS):
+                    for i in range(FD):
+                        fstate[sc, i] = keep * fdec[sc] * fstate[sc, i] + fvs[s, sc * FD + i]
+            else:
+                for sc in range(FS):
+                    for i in range(FD):
+                        fstate[sc, i] = keep * fdec[sc] * fstate[sc, i] + fvec[s, i]
             if FP == 1 and t > 0:  # and the pair of the last sign and this one adds its own
                 hp = (np.uint64(ids[t - 1] + 1) * K1) ^ (np.uint64(s + 1) * K2)
                 hp ^= hp >> np.uint64(29)
@@ -1113,11 +1141,15 @@ class Mixer:
     if b > 0, every pair of neighbouring signs also adds a meaning vector of its own to the field, from a hashed table of
     2^b vectors that start at zero and are learned with the signs' vectors (field_learn): a layer of signs above the sign.
     field_triples: the same for runs of three neighbouring signs, in a table of their own. field_words: the same for
-    every finished word (a run of letters, by `letter`), added when the word ends: the word layer of an alphabetic script."""
+    every finished word (a run of letters, by `letter`), added when the word ends: the word layer of an alphabetic script.
+    field_sign_gain=2: the gain vector of the sign before the last multiplies in as well, so the field is read differently
+    after every pair of last signs for two vectors. field_scale_vectors: every sign has a vector of its own for each time
+    scale (all starting from its one vector), so what a sign leaves in the slow scales may differ from what it leaves in
+    the fast ones."""
 
-    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp", "bfam", "fcell", "wf_prev", "wf_own", "wcell", "ww_prev", "ww_own", "mvec", "mstate", "fstate", "fw", "fgw", "fwm", "fgh", "fpv", "ftv", "fwv")
+    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp", "bfam", "fcell", "wf_prev", "wf_own", "wcell", "ww_prev", "ww_own", "mvec", "mstate", "fstate", "fw", "fgw", "fwm", "fgh", "fpv", "ftv", "fwv", "fgh2", "fvs")
 
-    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, bag_last_depth=0, field_vectors=None, field_scales=(), field_rate=0.01, field_gate_depth=0, field_learn=0, field_vector_rate=0.01, field_reset=False, field_sign_gain=False, field_pairs=0, field_triples=0, field_words=0, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, bag_last_depth=0, field_vectors=None, field_scales=(), field_rate=0.01, field_gate_depth=0, field_learn=0, field_vector_rate=0.01, field_reset=False, field_sign_gain=False, field_pairs=0, field_triples=0, field_words=0, field_scale_vectors=False, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
@@ -1150,7 +1182,7 @@ class Mixer:
         if len(self.runs) and n > 65536:
             raise ValueError("the memories of what followed (runs=) hold signs below 65,536")
         self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage)), int(bag_family is not None), int(bag_words), int(meaning_bits) if meaning_vectors is not None else 0, int(bag_last_depth), 0, round(field_rate * 1e6), int(field_learn), round(field_vector_rate * 1e6), int(bool(field_reset))], np.int64)
-        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words), meaning_bits=int(meaning_bits), bag_last_depth=int(bag_last_depth), field_scales=[float(x) for x in field_scales], field_rate=float(field_rate), field_gate_depth=int(field_gate_depth), field_learn=int(field_learn), field_vector_rate=float(field_vector_rate), field_reset=bool(field_reset), field_sign_gain=bool(field_sign_gain), field_pairs=int(field_pairs), field_triples=int(field_triples), field_words=int(field_words))
+        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words), meaning_bits=int(meaning_bits), bag_last_depth=int(bag_last_depth), field_scales=[float(x) for x in field_scales], field_rate=float(field_rate), field_gate_depth=int(field_gate_depth), field_learn=int(field_learn), field_vector_rate=float(field_vector_rate), field_reset=bool(field_reset), field_sign_gain=int(field_sign_gain), field_pairs=int(field_pairs), field_triples=int(field_triples), field_words=int(field_words), field_scale_vectors=bool(field_scale_vectors))
         if field_gate_depth > 0 and len(field_scales) and field_vectors is not None:  # the kinds of sign: the branches of the code at that depth
             d = int(field_gate_depth)
             br = np.array([tree["node"][c, d] if tree["length"][c] > d else -1 - c for c in range(n)])
@@ -1173,6 +1205,8 @@ class Mixer:
         gain = bool(field_sign_gain) and len(self.fdec) > 0
         self.fwm = np.zeros(self.fw.shape if gain else (1, 1), np.float32)  # with field_sign_gain: a third readout and a gain vector for each sign
         self.fgh = np.ones((n, self.fw.shape[1]) if gain else (1, 1), np.float32)
+        self.fgh2 = np.ones((n, self.fw.shape[1]) if (gain and int(field_sign_gain) >= 2) else (1, 1), np.float32)  # field_sign_gain=2: a gain vector for the sign before the last as well
+        self.fvs = np.ascontiguousarray(np.tile(self.fvec, (1, len(self.fdec)))) if (field_scale_vectors and len(self.fdec)) else np.zeros((1, 1))  # with field_scale_vectors: a vector for each sign at each time scale, all starting from the sign's one vector
         self.fpv = np.zeros(((1 << int(field_pairs)), self.fvec.shape[1]) if (field_pairs and len(self.fdec)) else (1, 1))  # with field_pairs: a meaning vector for each pair of signs, hashed, learned from nothing
         self.ftv = np.zeros(((1 << int(field_triples)), self.fvec.shape[1]) if (field_triples and len(self.fdec)) else (1, 1))  # with field_triples: the same for runs of three
         self.fwv = np.zeros(((1 << int(field_words)), self.fvec.shape[1]) if (field_words and len(self.fdec)) else (1, 1))  # with field_words: the same for finished words (runs of letters)
@@ -1219,7 +1253,7 @@ class Mixer:
         aux = np.zeros((1, 1), np.int64) if aux is None else np.ascontiguousarray(aux, np.int64)
         return _run(ids, begin, end, write_from, rnd, temperature, aux, t["node"], t["bit"], t["length"], t["nodes"], t["child"], t["root"], tb["offs"], tb["pref"], tb["wordk"], tb["chain"], tb["auxc"],
                     self.vbits, self.start, self.anchor, self.letter, self.content, self.par, self.cell, self.w_prev, self.w_own, self.base, self.base_n, self.match_worth,
-                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, self.runs, self.rtab, self.rworth, self.trie, self.bcell, self.wb_prev, self.wb_own, self.curp, self.bfam, self.fcell, self.wf_prev, self.wf_own, self.wcell, self.ww_prev, self.ww_own, self.mvecs, self.mplanes, self.mvec, self.mstate, self.fvec, self.fdec, self.fstate, self.fw, self.fkind, self.fgw, self.fwm, self.fgh, self.fpv, self.ftv, self.fwv, learn)
+                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, self.runs, self.rtab, self.rworth, self.trie, self.bcell, self.wb_prev, self.wb_own, self.curp, self.bfam, self.fcell, self.wf_prev, self.wf_own, self.wcell, self.ww_prev, self.ww_own, self.mvecs, self.mplanes, self.mvec, self.mstate, self.fvec, self.fdec, self.fstate, self.fw, self.fkind, self.fgw, self.fwm, self.fgh, self.fpv, self.ftv, self.fwv, self.fgh2, self.fvs, learn)
 
     def read(self, ids, begin=0, end=None, aux=None, learn=True):
         """Bits for the signs ids[begin:end], each predicted from what came before it; with `learn`, learned from afterwards.
