@@ -1,5 +1,7 @@
 """Apply frozen page writers to bilingual requests and independently varied historical evidence."""
 
+import argparse
+from functools import lru_cache
 from collections import Counter, defaultdict
 import gzip
 from hashlib import sha256
@@ -31,7 +33,7 @@ from scripts.write_lexical_clause import pack_page, read_page
 from scripts.write_pictured_origin_prose import load
 
 
-def panel_rows():
+def panel_rows(replication=False):
     released = json.loads(
         (ROOT / "references/evidence/sourced_history_v1/result.json").read_text()
     )
@@ -49,16 +51,24 @@ def panel_rows():
     dev = rows("development")
     train = rows("train")
     exclude.update(r["family"] for r in train)
+    candidates = dev
+    salt = "inventory-held|"
+    complete_limit = 16
+    if replication:
+        exclude.update(r["family"] for r in dev)
+        candidates = rows("sealed")
+        salt = "inventory-replication|"
+        complete_limit = 32
     counts = Counter()
     panel = []
     for r in sorted(
-        dev,
-        key=lambda r: sha256(
-            ("inventory-held|" + r["family"] + r["entry"]).encode()
-        ).digest(),
+        candidates,
+        key=lambda r: sha256((salt + r["family"] + r["entry"]).encode()).digest(),
     ):
         full = len(r["forms"]) == 3
-        if r["family"] not in exclude and counts[full] < (16 if full else 32):
+        if r["family"] not in exclude and counts[full] < (
+            complete_limit if full else 32
+        ):
             counts[full] += 1
             panel.append(r)
             exclude.add(r["family"])
@@ -181,8 +191,23 @@ def attributions(y, lang, forms):
     return wrong
 
 
+@lru_cache(128)
+def question_png(text):
+    return png(strip(pixels(text)))
+
+
 def main():
-    dest = OUT / "result.json"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--replication",
+        action="store_true",
+        help="Evaluate the separately reserved families",
+    )
+    replication = parser.parse_args().replication
+    panel_name = "replication" if replication else "development"
+    work = WORK / panel_name
+    work.mkdir(parents=True, exist_ok=True)
+    dest = OUT / (panel_name + ".json")
     if dest.exists():
         raise FileExistsError(dest)
     torch.set_num_threads(1)
@@ -198,7 +223,7 @@ def main():
         assert sha(weights[arm]) == fit["arms"][arm]["checkpoint"]
     nets = {a: load(w) for a, w in weights.items()}
     qs = json.loads((OUT / "questions.json").read_text())
-    panel = panel_rows()
+    panel = panel_rows(replication)
     prior = json.loads(
         (ROOT / "references/evidence/sourced_history_v1/result.json").read_text()
     )["examples"]
@@ -206,8 +231,8 @@ def main():
     stats, paired = defaultdict(Counter), defaultdict(dict)
     examples, used, manifest = {}, set(), []
     total = 0
-    with ZipFile(WORK / "streams.zip", "w", ZIP_DEFLATED) as bank, gzip.open(
-        WORK / "predictions.jsonl.gz", "wt"
+    with ZipFile(work / "streams.zip", "w", ZIP_DEFLATED) as bank, gzip.open(
+        work / "predictions.jsonl.gz", "wt"
     ) as log:
 
         def save(kind, blob):
@@ -250,15 +275,15 @@ def main():
                 qink = [pixels(q) for _, _, _, q in questions]
                 for arm, net in nets.items():
                     outputs = infer(net, qink, keys, v, arm == "no-repeat")
-                    for (lang, kind, j, q), image_q, (y, trace) in zip(
-                        questions, qink, outputs, strict=True
+                    for (lang, kind, j, q), (y, trace) in zip(
+                        questions, outputs, strict=True
                     ):
                         ref, _ = physical_reference(lang, kind, forms, r["gloss"])
                         stop = trace[-1] == 0
                         ok = bool(stop and np.array_equal(ref, y))
                         blob = png(strip(y)) if len(y) else b""
                         member = save("answer", blob) if blob else ""
-                        qblob = png(strip(image_q))
+                        qblob = question_png(q)
                         qfile = save("question", qblob)
                         invalid = attributions(y, lang, forms)
                         single = kind in STAGES
@@ -316,7 +341,7 @@ def main():
                                 if tag in examples:
                                     continue
                                 examples[tag] = dict(rec, head=r["head"], prompt=q)
-                                folder = MODEL / "examples" / tag
+                                folder = MODEL / "examples" / panel_name / tag
                                 folder.mkdir(parents=True, exist_ok=True)
                                 (folder / "page.png").write_bytes(page)
                                 (folder / "question.png").write_bytes(qblob)
@@ -344,8 +369,8 @@ def main():
             stats=stats,
             complete=complete,
             examples=examples,
-            archive=sha(WORK / "streams.zip"),
-            receipts=sha(WORK / "predictions.jsonl.gz"),
+            archive=sha(work / "streams.zip"),
+            receipts=sha(work / "predictions.jsonl.gz"),
         ),
     )
     print(complete, flush=True)

@@ -189,7 +189,9 @@ def main():
     qs = torch.tensor(np.stack([feature(pixels(q)) for group in bank for q in group]))
     lengths = torch.tensor([len(g) for g in bank])
     offsets = lengths.cumsum(0) - lengths
-    targets = [target(l, k, m) for l in range(2) for k in range(6) for m in range(16)]
+    targets = [
+        target(lang, k, m) for lang in range(2) for k in range(6) for m in range(16)
+    ]
     alphabet = sorted(
         {c for pieces in targets for p in pieces if isinstance(p, str) for c in p}
     )
