@@ -2,6 +2,10 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+A visual writer with 226,612 parameters can answer from a pictured Chinese etymology entry, including handwritten historical forms supplied on the page. On 16 fresh three-stage entries it answered two full-history questions in each language correctly across all six page versions. The same model followed Chinese requests to omit the gloss on only 2/64 original pages and wordings. The first figure shows its actual English output before and after calibrating the printed instruction. [Run the model on the bundled page](models/page_inventory/) · [Measurements and scope failure](references/page_inventory_result.md) · [Current article](publication/ilm-nature/manuscript.pdf)
+
+![Two raw replies to the same English question about a Chinese character and the scores on six page edits](publication/ilm-nature/figures/When_a_specimen_is_absent.png)
+
 An independent 202,036-parameter writer can answer a pictured question about **言** with three original inscription images and the source gloss. Its full historical captions were exact on 126/128 requests in each prompt language across 64 held-out entries. Deleting one pictured stage reduced performance to 42/64. The example below is the actual output on 言, a training-family entry. [Run the model](models/sourced_history/) · [Held results and original failures](references/sourced_history_result.md) · [Current paper](publication/ilm-nature/manuscript.pdf)
 
 ![One complete ILM answer with oracle, bronze and small-seal specimens for 言](models/sourced_history/examples/yan/answer.png)

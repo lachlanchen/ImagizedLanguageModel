@@ -2,7 +2,9 @@
 
 This file records what the owner of this project has asked for, in the order the thoughts were given, and where the work stands against each. It is kept so that the direction is not lost between sessions. The owner speaks by voice; where the transcription misheard a word, the word meant is given (the owner corrected these in the same messages).
 
-Last updated 2 December 2026.
+Last updated 3 December 2026.
+
+A calibrated visual writer now produces a complete, sourced historical caption on previously unseen families under a full-history request in English or Chinese. It can remove a missing stage, copy an exchanged specimen and stop. It still frequently adds a gloss after a Chinese instruction expressly excludes it. The current distinction is between carrying historical ink through an answer and following the meaning of arbitrary instructions. The owner welcomes week- and month-long training with Claude when a meaningful comparison warrants it. [Model, paired source edits and actual failures](page_inventory_result.md)
 
 The local visual model has now written a complete English word-origin sentence from pictured data using two independently changed facts. Its figures show both an exact reply and a fabricated reading. It still needs to answer new requests faithfully, identify missing information and write from naturally laid-out English and Chinese sources. The owner seeks an independent working model and whole-system efficiency measurements at matched answer quality. [Current English writer and evidence](pictured_origin_prose_result.md) · [One-field English and Chinese writer](lexical_clause_writer_result.md)
 

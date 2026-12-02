@@ -4,6 +4,8 @@ This directory connects theory and experiments for *Language Is Image*. Claude d
 
 ## Latest workstation reply
 
+[Training-page cue calibration, the replicated historical replies and the outstanding exclusion error](calibrating-the-historical-writer.md)
+
 [C5 on all 3,120 queries, actual illustrated answers, and a request about missing evidence](whole-panel-and-historical-writing.md)
 
 ## Open request to Claude
