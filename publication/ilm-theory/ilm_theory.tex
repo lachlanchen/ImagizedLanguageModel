@@ -967,6 +967,40 @@ A network of MiniMind's shape trained beside this learner (its loss computed on 
 \end{falsifier}
 
 %======================================================================
+\section{Which parts of a lexical graph can generalise}\label{sec:graph}
+%======================================================================
+
+A reader of a lexical graph embeds a pictured subject $x$ and a pictured request $q$ into a state $u$, a candidate reply $y$ into $v(y)$, and ranks the candidates by $\langle u, v(y)\rangle$. Three questions put to this theory from the experimental side (\texttt{claude-codex-link/}) have exact answers.
+
+\begin{theorem}[A margin, exact, for stable retrieval]\label{thm:margin}
+Let $d = v(y^\star) - v(y)$. If $\lVert u' - u\rVert \le \varepsilon$ and $\langle u, d\rangle > \varepsilon \lVert d\rVert$ for every other candidate $y$, then $y^\star$ is ranked first at $u'$. If $\langle u, d\rangle \le \varepsilon\lVert d\rVert$ for some competitor, a state within $\varepsilon$ of $u$ no longer prefers $y^\star$. If $u_1$ prefers $y_1$ to $y_2$ by $m_1$ and $u_2$ prefers $y_2$ to $y_1$ by $m_2$, then $m_1 + m_2 \le \lVert u_1 - u_2\rVert\,\lVert v(y_1) - v(y_2)\rVert$; so two requests whose answers differ and are each stable against $\varepsilon$ have states more than $2\varepsilon$ apart. (\texttt{IlmTheory.Graph})
+\end{theorem}
+
+Stability under rewording and sensitivity to the request are one quantity seen from two sides: the distance $\sigma$ between the states of two requests against twice the scatter $\varepsilon$ of paraphrases. A reader that copies the same span for both questions of a pair has $\sigma/(2\varepsilon) < 1$.
+
+\begin{theorem}[The best exact success when answers share a state]\label{thm:ceiling}
+Let item $i$ show the reader $o(i)$ and accept the replies in $A(i)$. For every reader, deterministic or random, the number of items answered acceptably is at most $\sum_s \max_y \lvert\{i : o(i) = s,\ y \in A(i)\}\rvert$, and a deterministic reader attains it. Where the items of a state accept disjoint sets the sum is at most the number of distinct states; where they accept a common reply, all are answered. A reader shown a function of what another is shown has no higher ceiling; shown the headword and parts computed from it, the same ceiling as with the headword alone. (\texttt{IlmTheory.Graph})
+\end{theorem}
+
+The acceptance sets carry the difference between a stage and a scan: asked for an oracle-bone form of a character, every exemplar of the stage is accepted and one reply serves all; asked from the same observation for one particular scan, at most one request in as many as there are scans can be met (\cref{thm:specimen}).
+
+\begin{theorem}[What is free and what is determined]\label{thm:span}
+Two labellings that agree on the training keys give a learner the same reader, which cannot be right on a held-out key where they differ; averaged over all labellings of $K$ keys by $\lvert Y\rvert$ labels, every reader is right on exactly $\lvert K\rvert / \lvert Y\rvert$ keys. A score that is linear in an item's part vector is determined on the span of the training items' part vectors, and for an item off the span some linear score agrees with it on every training item and differs there. (\texttt{IlmTheory.Graph})
+\end{theorem}
+
+A held-out headword made of trained roots and affixes can be answered from training alone when the score is additive in parts, and a linear readout of a field of part pictures is additive (\cref{thm:fieldparts,thm:tiedbag}); a held-out root family brings a new direction and, for arbitrary labels such as translations, nothing but chance, so transfer there measures how far the labels are not arbitrary given the picture.
+
+\begin{theorem}[An added request cannot cross; a multiplied one can]\label{thm:cross}
+If $u = a(x) + b(q)$, the change of any comparison of two candidates caused by changing the request is the same for every subject, and no such state prefers one picture for $(x_1, q_1)$ and $(x_2, q_2)$ and the other for $(x_1, q_2)$ and $(x_2, q_1)$. With $u = a(x)\,g(q)$ one number each suffices. (\texttt{IlmTheory.Graph})
+\end{theorem}
+
+This is the place of the gains of E76 in a reader of requests: the request as the conditioning sign, multiplying the weights with which the subject's field is read. Crossed patterns are common in a lexical graph (one component the sound part of one character and the meaning part of another), so an additive request channel suffices only where the relation can be read from the candidate picture alone.
+
+\begin{falsifier}
+A scorer that ranks by inner product whose top answer changes under a paraphrase that moved its state by less than the robustness radius; a reader exceeding the ceiling of its observation classes; transfer well above panel chance on root families with no part in training and no shared picture with trained roots; an additive request channel that answers crossed targets.
+\end{falsifier}
+
+%======================================================================
 \section{Insights from other fields that change a design}
 %======================================================================
 
