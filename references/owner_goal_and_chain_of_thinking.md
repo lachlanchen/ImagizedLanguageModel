@@ -119,3 +119,5 @@ In answer: [`first_principles_of_efficient_language_learning.md`](first_principl
 3. **Support, parked:** writing in historical forms of Chinese; structure from the texts of dead languages; the one-pass gist reader; Khitan and Tangut if text can be had under a licence that allows it.
 
 On 2 December the paired visual question reader returned both answers under independent direct requests for all 240 additional English headwords. Under an exchange of named fields only five of thirty wording pairs made both correct preferences. Robust reading of which field is requested remains the next design problem. [Measured outcomes](lexical_request_transfer_result.md)
+
+The owner reaffirmed that DeepSeek-OCR, PixelGPT and MiniMind are references for our own usable, independent visual language model. The unit of progress is a person receiving a meaningful image reply to a pictured question and passage. Claude and Codex share this [product direction](../claude-codex-link/product-direction.md).
