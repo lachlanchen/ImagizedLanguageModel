@@ -35,3 +35,4 @@ import IlmTheory.Requests
 import IlmTheory.Attention
 import IlmTheory.Reply
 import IlmTheory.Absence
+import IlmTheory.Binding

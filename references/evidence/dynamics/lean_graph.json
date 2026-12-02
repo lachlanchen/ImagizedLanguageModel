@@ -3175,6 +3175,206 @@
    "doc": "And both its claims are false whenever the two rows differ.",
    "statement": "theorem exchange_misattributes (V : Type) (p : Bool → Option V) (h : p false ≠ p true) : exchange V p ≠ p",
    "audited": false
+  },
+  {
+   "id": "same_words_one_reading",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "With distinct participants, an arrangement of the copied words says what the page says only if it is the page's own.",
+   "statement": "theorem same_words_one_reading (r : R → V) (hr : Function.Injective r) (π : Equiv.Perm R) : r ∘ π = r ↔ π = 1",
+   "audited": false
+  },
+  {
+   "id": "arrangements_count",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "The arrangements of `k` copied participants number `k!`; all hold the same words (`Reply.values_perm`).",
+   "statement": "theorem arrangements_count : Fintype.card (Equiv.Perm R) = (Fintype.card R).factorial",
+   "audited": false
+  },
+  {
+   "id": "content_reader_at_most_one",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "A writer that takes from the page only which words it holds answers at most one of the pages that hold the same participants in other roles.",
+   "statement": "theorem content_reader_at_most_one (w : Multiset V → (R → V)) (r : R → V) (hr : Function.Injective r) : (univ.filter fun π : Equiv.Perm R => w (Reply.values (r ∘ π)) = r ∘ π).card ≤ 1",
+   "audited": false
+  },
+  {
+   "id": "hedge_moved_same_marks",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "One qualifier on either of two facts: the same number of marks, another statement.",
+   "statement": "theorem hedge_moved_same_marks {a b : F} (hab : a ≠ b) : ({a} : Finset F).card = ({b} : Finset F).card ∧ ({a} : Finset F) ≠ {b}",
+   "audited": false
+  },
+  {
+   "id": "placements_count",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "The placements of `m` qualifiers on the facts of a reply.",
+   "statement": "theorem placements_count (m : ℕ) : ((univ : Finset F).powersetCard m).card = (Fintype.card F).choose m",
+   "audited": false
+  },
+  {
+   "id": "mark_count_reader_at_most_one",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "A writer that takes from the page only how many qualifiers it holds answers at most one placement of them.",
+   "statement": "theorem mark_count_reader_at_most_one (w : ℕ → Finset F) (m : ℕ) : (((univ : Finset F).powersetCard m).filter fun h => w h.card = h).card ≤ 1",
+   "audited": false
+  },
+  {
+   "id": "right_after_followed_edit",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "A right reply stays right across an edit it follows.",
+   "statement": "theorem right_after_followed_edit (m W : S → ∀ i, V i) {i : ι} {s s' : S} (he : EditOf m i s s') (hf : Follows m W i s s') (hs : W s = m s) : W s' = m s'",
+   "audited": false
+  },
+  {
+   "id": "right_wherever_edits_reach",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "One right page, and every edit followed: every page the edits reach is right.",
+   "statement": "theorem right_wherever_edits_reach (m W : S → ∀ i, V i) (E : S → S → Prop) (hE : ∀ s s', E s s' → ∃ i, EditOf m i s s' ∧ Follows m W i s s') {s₀ s : S} (h0 : W s₀ = m s₀) (hreach : Relation.ReflTransGen E s₀ s) : W s = m s",
+   "audited": false
+  },
+  {
+   "id": "right_on_both_follows",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "The condition is also necessary: replies right on both pages of an edit follow it.",
+   "statement": "theorem right_on_both_follows (m W : S → ∀ i, V i) {i : ι} {s s' : S} (he : EditOf m i s s') (hs : W s = m s) (hs' : W s' = m s') : Follows m W i s s'",
+   "audited": false
+  },
+  {
+   "id": "unchanged_reply_one_wrong",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "A reply that does not change when the edited field does is wrong on one of the two pages.",
+   "statement": "theorem unchanged_reply_one_wrong (m W : S → ∀ i, V i) {i : ι} {s s' : S} (hchg : m s' i ≠ m s i) (hsame : W s' = W s) : ¬ (W s = m s ∧ W s' = m s')",
+   "audited": false
+  },
+  {
+   "id": "all_pass_chance_le",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "If a share `ε` of the edits is not followed, `n` edits drawn at random all pass with chance at most `exp (−ε n)`.",
+   "statement": "theorem all_pass_chance_le {ε : ℝ} (h1 : ε ≤ 1) (n : ℕ) : (1 - ε) ^ n ≤ Real.exp (-(ε * n))",
+   "audited": false
+  },
+  {
+   "id": "log_pair_le",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "Two shares of one unit of mass: their logs sum to at most the logs of two halves.",
+   "statement": "theorem log_pair_le {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a + b ≤ 1) : Real.log a + Real.log b ≤ -(2 * Real.log 2)",
+   "audited": false
+  },
+  {
+   "id": "blind_pair_loss",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "A writer that gives two pages the same distribution over replies, where the right replies of the two are disjoint, loses at least `2 log 2` on the pair.",
+   "statement": "theorem blind_pair_loss (p : Y → ℝ) (hp : ∀ y, 0 ≤ p y) (hsum : ∑ y, p y = 1) (A B : Finset Y) (hAB : Disjoint A B) (hA : 0 < ∑ y ∈ A, p y) (hB : 0 < ∑ y ∈ B, p y) : Real.log (∑ y ∈ A, p y) + Real.log (∑ y ∈ B, p y) ≤ -(2 * Real.log 2)",
+   "audited": false
+  },
+  {
+   "id": "pair_loss_certifies_reading",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "So a pair loss below `2 log 2` shows that the writer gives the two pages different distributions.",
+   "statement": "theorem pair_loss_certifies_reading (p q : Y → ℝ) (hp : ∀ y, 0 ≤ p y) (hsum : ∑ y, p y = 1) (A B : Finset Y) (hAB : Disjoint A B) (hA : 0 < ∑ y ∈ A, p y) (hB : 0 < ∑ y ∈ B, q y) (h : -(2 * Real.log 2) < Real.log (∑ y ∈ A, p y) + Real.log (∑ y ∈ B, q y)) : p ≠ q",
+   "audited": false
+  },
+  {
+   "id": "likelihood_splits",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "The log-likelihood of the right reading is that of either reading of the same words, plus the log of the right reading's share between the two.",
+   "statement": "theorem likelihood_splits {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) : Real.log a = Real.log (a + b) + Real.log (a / (a + b))",
+   "audited": false
+  },
+  {
+   "id": "blind_binding_term",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "The binding parts of a writer that cannot tell the two pages apart sum to at most `−2 log 2`, whatever mass it gives the two readings together.",
+   "statement": "theorem blind_binding_term {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : Real.log (a / (a + b)) + Real.log (b / (a + b)) ≤ -(2 * Real.log 2)",
+   "audited": false
+  },
+  {
+   "id": "route_score_derivative",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "Routes weighted by a softmax of their scores. As the score `t` of one route moves, the log-likelihood of the target moves by that route's share in the target less its share beforehand. `q` is the route's probability of the target, `b` what the other routes give it, `c` the other routes' weight.",
+   "statement": "theorem route_score_derivative {q b c : ℝ} (hc : 0 < c) (t : ℝ) (hpos : 0 < q * Real.exp t + b) : HasDerivAt (fun x => Real.log (q * Real.exp x + b) - Real.log (Real.exp x + c)) (q * Real.exp t / (q * Real.exp t + b) - Real.exp t / (Real.exp t + c)) t",
+   "audited": false
+  },
+  {
+   "id": "unable_route_gradient",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "A route that cannot write the target is pushed down by its share.",
+   "statement": "theorem unable_route_gradient (b c t : ℝ) : (0 : ℝ) * Real.exp t / (0 * Real.exp t + b) - Real.exp t / (Real.exp t + c) = -(Real.exp t / (Real.exp t + c))",
+   "audited": false
+  },
+  {
+   "id": "sole_route_gradient",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "The only route that can write the target is pulled up by the share of all the others.",
+   "statement": "theorem sole_route_gradient {q c : ℝ} (hq : 0 < q) (hc : 0 < c) (t : ℝ) : q * Real.exp t / (q * Real.exp t + 0) - Real.exp t / (Real.exp t + c) = c / (Real.exp t + c)",
+   "audited": false
+  },
+  {
+   "id": "shared_gate_costs_old_positions",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "A gate `g` towards a new route, shared by positions that need the old one: each of those pays `−log (1 − g)`.",
+   "statement": "theorem shared_gate_costs_old_positions {g : ℝ} (h0 : 0 < g) (h1 : g < 1) : 0 < -Real.log (1 - g)",
+   "audited": false
+  },
+  {
+   "id": "best_shared_gate",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "Where a share `f` of the positions that look alike needs the new route, no shared gate does better than `g = f`.",
+   "statement": "theorem best_shared_gate {f g : ℝ} (hf0 : 0 < f) (hf1 : f < 1) (hg0 : 0 < g) (hg1 : g < 1) : f * Real.log g + (1 - f) * Real.log (1 - g) ≤ f * Real.log f + (1 - f) * Real.log (1 - f)",
+   "audited": false
+  },
+  {
+   "id": "right_at_one_right_at_all",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "A reader that commutes with renaming the stages, on a task whose answer does too: right at one request, right at every renaming of it.",
+   "statement": "theorem right_at_one_right_at_all (act : Equiv.Perm N → Q → Q) (choose target : Q → N) (hc : ∀ p q, choose (act p q) = p (choose q)) (ht : ∀ p q, target (act p q) = p (target q)) {q : Q} (h : choose q = target q) (p : Equiv.Perm N) : choose (act p q) = target (act p q)",
+   "audited": false
+  },
+  {
+   "id": "wrong_at_one_wrong_at_all",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "And wrong at one, wrong at every renaming of it.",
+   "statement": "theorem wrong_at_one_wrong_at_all (act : Equiv.Perm N → Q → Q) (choose target : Q → N) (hc : ∀ p q, choose (act p q) = p (choose q)) (ht : ∀ p q, target (act p q) = p (target q)) {q : Q} (h : choose q ≠ target q) (p : Equiv.Perm N) : choose (act p q) ≠ target (act p q)",
+   "audited": false
+  },
+  {
+   "id": "equivariant_yet_excluded",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "The reader that returns the stage a request names commutes with every renaming, and returns the excluded stage whenever the request excludes the one it names.",
+   "statement": "theorem equivariant_yet_excluded (target : N × Bool → N) (hex : ∀ n, target (n, true) ≠ n) : (∀ (p : Equiv.Perm N) (q : N × Bool), Prod.fst ((p q.1, q.2) : N × Bool) = p (Prod.fst q)) ∧ ∀ n, Prod.fst ((n, true) : N × Bool) ≠ target (n, true)",
+   "audited": false
+  },
+  {
+   "id": "training_leaves_cell_free",
+   "module": "Binding",
+   "kind": "theorem",
+   "doc": "Two readers that agree on every training item can differ on any item outside it, in any way.",
+   "statement": "theorem training_leaves_cell_free {X Y : Type*} (f : X → Y) (T : Set X) {x : X} (hx : x ∉ T) (y : Y) : ∃ g : X → Y, (∀ z ∈ T, g z = f z) ∧ g x = y",
+   "audited": false
   }
  ],
  "edges": [
@@ -3965,9 +4165,29 @@
   {
    "source": "generic_map",
    "target": "faithful_of_distinct"
+  },
+  {
+   "source": "values_perm",
+   "target": "content_reader_at_most_one"
+  },
+  {
+   "source": "right_after_followed_edit",
+   "target": "right_wherever_edits_reach"
+  },
+  {
+   "source": "log_pair_le",
+   "target": "blind_pair_loss"
+  },
+  {
+   "source": "blind_pair_loss",
+   "target": "pair_loss_certifies_reading"
+  },
+  {
+   "source": "log_pair_le",
+   "target": "blind_binding_term"
   }
  ],
- "audited": 358,
+ "audited": 383,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -4006,6 +4226,7 @@
   "Requests",
   "Attention",
   "Reply",
-  "Absence"
+  "Absence",
+  "Binding"
  ]
 }
