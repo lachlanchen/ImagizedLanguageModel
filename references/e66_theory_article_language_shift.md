@@ -1,0 +1,21 @@
+# E66 language shift in the theory article
+
+## Revision plan
+
+Correct the E66 results paragraph, Figure caption and Extended Data Table 1 row in `publication/ilm-theory/nature/article.tex`. The earlier account reports the timing outcome without identifying the change from predominantly Chinese training text to English evaluation text. Retain the registered scores and the equal-memory endpoint comparison. State why the time to matched quality on text in the training language remains unresolved.
+
+The committed 19-page baseline draws the E66 table row at y = 1,052 pt on an 842 pt page. Give Extended Data Table 1 a continuation page, preserving the row order, other outcomes, artwork and text size. Rebuild the separate theory PDF with its existing figure generator and two pdfLaTeX passes. Compare all generated figures and numerical macros against the baseline, check the page renders and inspect the corrected table row inside the page bounds.
+
+## Evidence checked before editing
+
+* Recompiled `IlmTheory/Binding.lean` with local Lean 4.12.0 and pinned mathlib. All 25 theorem-specific axiom reports reproduce the published lines.
+* Rebuilt the E66 holdout from the local JSONL tail and checked it against the saved text. Its SHA-256 is `9c2e8e10b85c78625e08bbb0e986a474452743b66d7331e29d2b5296df3639ce`. The two million characters include 1,509,037 ASCII letters and zero Han ideographs. The first 65,536 tokens decode to 190,384 characters including 143,131 ASCII letters and zero Han ideographs.
+* Decoded the actual 50-million-token training prefix. Its 63,592,769 complete Unicode characters include 46,910,446 basic Han ideographs (73.77%). Its final two UTF-8 bytes begin another character. Source text matches the training reader’s universal-newline convention.
+* The protocol authors withdrew the efficiency decision in `references/training_beside_the_mixer_result.md`. Their four tested predictions and the equal-memory control retain their recorded outcomes.
+
+## Verification
+
+* Used the existing Lean 4.12.0 binary (commit `dc2533473114`) and mathlib `809c3fb3b5c8f5d7dace56e200b426187516535a`. From `formal/ilm_theory`, ran `lake env lean -j 1 -o "$tmp/IlmTheory/Binding.olean" IlmTheory/Binding.lean`. A temporary module imported this object and ran all 25 Binding-specific `#print axioms` commands from `Audit.lean` with the cached dependency objects on the import path. The output matches the published 25 lines byte for byte. Source SHA-256 is `5208dd195a5f1df77f016ed7fbbbdfdc0b93fd09c8b72c8c8c3233954ef8e366` and audit output SHA-256 is `35ed2d8b8a23f930bbcb8f8f0456a90221a7b527157db6075d9166f3e0951fbe`. Two theorems use no axioms. The other 23 use subsets of `propext`, `Classical.choice` and `Quot.sound`.
+* Used Python 3 and local `tokenizers` 0.22.2. Read `heldout.txt` as UTF-8 and independently reconstructed the last two million characters by joining complete JSONL text records with newlines. Ran `Tokenizer.from_file(...).encode(text, add_special_tokens=False)` with the workstation tokenizer and decoded the first 65,536 IDs. All published holdout fields and all 12 byte-range samples reproduce. The reported transition bracket also reproduces, but it is a sampling-window threshold. Past its upper byte bound, 323 complete records still contain Han characters. The raw JSONL SHA-256 is `6dd6716c84ab36897bdbfc7f88e04f4441c48c1ab7ecee88ce0b0e7d4685560c`. The published composition file SHA-256 is `c05bbe2990be0fd905a93160c76fa2b3ad4da612c765d3c6b613adb2fc9e3d89`.
+* Ran the theory article's `bash build.sh` in a temporary copy with the frozen repository evidence. All 36 figure inputs and `numbers.tex` reproduce byte for byte. The English evaluation paragraph is on page 11 and the revised Figure 14 caption is on page 13. Rendered pixels elsewhere on pages 1–18 match the baseline outside those two text regions. The table spans pages 19–20, and all 74 rendered rows fit in their original order. The E66 row is visible on page 20. The former oversized-float warning is gone. Three pre-existing horizontal-box warnings remain at the same locations and widths.
+* Visually checked the paragraph, chart and caption, and both table pages. The output PDF SHA-256 is `8e615a932abb5dd4f690233b95a899b24e6cfe750370fef2ab1f99aefb296e70`.
