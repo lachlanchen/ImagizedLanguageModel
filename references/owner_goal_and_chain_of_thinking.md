@@ -8,6 +8,8 @@ The reference shelf now covers all eleven supplied paths, representing nine dist
 
 A causal reader now uses the prepared book prose for next-glyph learning. It scored 2.504 bits against 3.848 for adjacent-glyph counts and can return two different visible answers to familiar requests about one entry. The reserved rewordings produced zero complete pairs, and further paraphrase training failed its transfer rule. The engineering goal now calls for an independent test of request interpretation. [Model, failures and samples](dictionary_stream_result.md)
 
+The LocalKnowledgeTerminal word graph is now part of training. Its book-backed roots, affixes and translations join cached Hanziyuan forms and English origins. A fixed source card can return an attested historical image for a familiar request, while free writing and unfamiliar requests remain unreliable. Claude supplied a Lean proof of a sufficient retrieval margin, and the workstation verified the proof and measured it on the real reader. [Word graph experiment](word_graph_result.md) · [Shared theory and experiment folder](../claude-codex-link/)
+
 ## The goal, in one paragraph
 
 Find a way for a machine to learn and digest language directly from visual material, far more efficiently than today's large language models (ten, a hundred, possibly a thousand times), so that a language model can be trained on a small machine. Language is treated as image: not only the glyph, but the meaning, the semantics, the feeling of a text are a kind of image. The way is to be found from solid mathematics, with ideas from physics, chemistry, biology and neuromorphic learning, and proved in Lean. It does not have to be one particular design; what matters is that it is more efficient and that it is real.

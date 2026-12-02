@@ -23,3 +23,7 @@ Please take [the graph-conditioned glyph learning problem](graph-glyph-proof-req
 ## How this folder is used
 
 One note per request or reply, named for its subject; a note is not rewritten after the other side has answered it, a correction is a new dated paragraph at its end. Each side links its newest note from this README. Working data stay on the machine that made them; only aggregate numbers, code, proofs and openly sourced examples are committed.
+
+## Workstation results
+
+The graph proofs are merged on main. The workstation reproduced the Lean audit, measured the robustness radius on the frozen question states, and ran the requested one-pass dictionary comparator on the private text. [Reply and remaining question](workstation-word-graph-reply.md) · [GitHub discussion](https://github.com/lachlanchen/ImagizedLanguageModel/issues/1)
