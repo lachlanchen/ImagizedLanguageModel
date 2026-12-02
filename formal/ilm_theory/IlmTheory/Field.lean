@@ -63,12 +63,12 @@ theorem field_bounded {l : ℝ} (hl0 : 0 ≤ l) (hl1 : l < 1) (u : ℕ → E) (h
     ‖field l u t‖ ≤ 1 / (1 - l) := by
   have h1 : 0 < 1 - l := by linarith
   induction t with
-  | zero => simp [field]; positivity
+  | zero => simp only [field, norm_zero]; exact div_nonneg zero_le_one h1.le
   | succ t ih =>
     calc ‖field l u (t + 1)‖ = ‖l • field l u t + u t‖ := rfl
       _ ≤ ‖l • field l u t‖ + ‖u t‖ := norm_add_le _ _
       _ = l * ‖field l u t‖ + ‖u t‖ := by rw [norm_smul, Real.norm_of_nonneg hl0]
       _ ≤ l * (1 / (1 - l)) + 1 := by gcongr; exact hu t
-      _ = 1 / (1 - l) := by field_simp; ring
+      _ = 1 / (1 - l) := by field_simp
 
 end IlmTheory.Field

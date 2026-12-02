@@ -269,3 +269,7 @@ open IlmTheory
 #print axioms IlmTheory.Beside.responsibility_le_one
 #print axioms IlmTheory.Beside.responsibility_antitone
 #print axioms IlmTheory.Beside.responsibility_without_memory
+#print axioms IlmTheory.Field.field_closed_form
+#print axioms IlmTheory.Field.field_add
+#print axioms IlmTheory.Field.field_smul
+#print axioms IlmTheory.Field.field_bounded

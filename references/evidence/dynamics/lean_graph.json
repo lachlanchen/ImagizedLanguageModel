@@ -2423,6 +2423,38 @@
    "doc": "Without a memory the network carries the whole loss.",
    "statement": "theorem responsibility_without_memory {m n : ℝ} (hn : 0 < n) : responsibility 0 m n = 1",
    "audited": false
+  },
+  {
+   "id": "field_closed_form",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem field_closed_form (l : ℝ) (u : ℕ → E) (t : ℕ) : field l u t = ∑ k in range t, l ^ (t - 1 - k) • u k",
+   "audited": false
+  },
+  {
+   "id": "field_add",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem field_add (l : ℝ) (u w : ℕ → E) (t : ℕ) : field l (u + w) t = field l u t + field l w t",
+   "audited": false
+  },
+  {
+   "id": "field_smul",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem field_smul (l c : ℝ) (u : ℕ → E) (t : ℕ) : field l (c • u) t = c • field l u t",
+   "audited": false
+  },
+  {
+   "id": "field_bounded",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem field_bounded {l : ℝ} (hl0 : 0 ≤ l) (hl1 : l < 1) (u : ℕ → E) (hu : ∀ k, ‖u k‖ ≤ 1) (t : ℕ) : ‖field l u t‖ ≤ 1 / (1 - l)",
+   "audited": false
   }
  ],
  "edges": [
@@ -3063,7 +3095,7 @@
    "target": "opening_the_path"
   }
  ],
- "audited": 264,
+ "audited": 268,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -3096,6 +3128,7 @@
   "Mixer",
   "Compact",
   "Passage",
-  "Beside"
+  "Beside",
+  "Field"
  ]
 }

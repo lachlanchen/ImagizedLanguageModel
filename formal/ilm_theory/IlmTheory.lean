@@ -29,3 +29,4 @@ import IlmTheory.Mixer
 import IlmTheory.Compact
 import IlmTheory.Passage
 import IlmTheory.Beside
+import IlmTheory.Field
