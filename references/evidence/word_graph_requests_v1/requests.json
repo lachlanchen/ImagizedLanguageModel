@@ -1,0 +1,5250 @@
+{
+ "version": "word_graph_requests_v1",
+ "author": "Claude",
+ "relations": [
+  "root",
+  "prefix",
+  "suffix",
+  "base",
+  "free",
+  "sense",
+  "root_gloss",
+  "ancestor",
+  "language",
+  "next",
+  "zh",
+  "fr",
+  "ja",
+  "sound",
+  "oracle",
+  "bronze",
+  "seal",
+  "liushutong"
+ ],
+ "requests": [
+  {
+   "text": "Write down its root.",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "What is the root of this word?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "Which root is at the heart of the word?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "What root do you see in it?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "Which root is this word built on?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "Its root is which one?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "Mark the root of the word.",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "What root lies at its core?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "I would like to see its root.",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "Which stem is it built around?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "Root of this word?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "From which root is it formed?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "Give me just the root.",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "Can you pick out its root?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "Find the root in this word.",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "Which part is the root?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "The root, please.",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "What is the word's root?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "Tell me which root it contains.",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "What is its core morpheme?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "Extract the root.",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "Which root does the word carry?",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "Point out the root inside it.",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "Show me the root.",
+   "relation": "root",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "Say which root it has.",
+   "relation": "root",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which stem holds the heart of it?",
+   "relation": "root",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Could you give the root of the word?",
+   "relation": "root",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which element is its core?",
+   "relation": "root",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which root underlies this word?",
+   "relation": "root",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What is left when every affix is taken away?",
+   "relation": "root",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Please isolate the root.",
+   "relation": "root",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What is the kernel the word grew from?",
+   "relation": "root",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Mark the prefix of the word.",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "The prefix, please.",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "Which beginning was attached to the root?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "Write down its prefix.",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "What prefix do you see here?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "Point out the prefix.",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "Show me its prefix.",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "What is the word's prefix?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "Which prefix was put in front?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "What stands before the root?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "Prefix of this word?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "Can you pick out the prefix?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "Give me just the prefix.",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "Which prefix does it begin with?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "Which part is the prefix?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "Extract the prefix.",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "Its prefix is which one?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "I would like to see its prefix.",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "Which prefix is used here?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "What was added at the front?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "Which element opens the word?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "Tell me the prefix it carries.",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "What is the prefix of this word?",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "Find the prefix in this word.",
+   "relation": "prefix",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "Which prefix leads the word?",
+   "relation": "prefix",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which syllables were put first?",
+   "relation": "prefix",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What comes ahead of the stem?",
+   "relation": "prefix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Could you give the prefix of the word?",
+   "relation": "prefix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Say which prefix it has.",
+   "relation": "prefix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What sits in front of the stem?",
+   "relation": "prefix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Please isolate the prefix.",
+   "relation": "prefix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which piece was fastened to its front?",
+   "relation": "prefix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Show me its suffix.",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "Tell me the suffix it carries.",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "I would like to see its suffix.",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "Which suffix was put at the end?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "What was added at the end?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "Suffix of this word?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "Find the suffix in this word.",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "Extract the suffix.",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "Mark the suffix of the word.",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "Which part is the suffix?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "Write down its suffix.",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "Which ending was attached to the root?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "The suffix, please.",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "Point out the suffix.",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "Which suffix does it end with?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "Can you pick out the suffix?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "Its suffix is which one?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "Which suffix is used here?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "What is the word's suffix?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "Which element closes the word?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "What suffix do you see here?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "Give me just the suffix.",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "What stands after the root?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "What is the suffix of this word?",
+   "relation": "suffix",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "Which piece was fastened to its end?",
+   "relation": "suffix",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What comes behind the stem?",
+   "relation": "suffix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Please isolate the suffix.",
+   "relation": "suffix",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which syllables were put last?",
+   "relation": "suffix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which suffix finishes the word?",
+   "relation": "suffix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Could you give the suffix of the word?",
+   "relation": "suffix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What sits behind the stem?",
+   "relation": "suffix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Say which suffix it has.",
+   "relation": "suffix",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "I would like to see its base word.",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "Extract the base word.",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "Base of this word?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "What is the word's base?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "Which word was the ending added to?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "Show me its base word.",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "Can you pick out the base?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "Take off the suffix: what is left?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "Tell me the base it is built on.",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "Find the base word inside it.",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "Give me just the base.",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "Point out the base.",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "The base word, please.",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "What is the base of this word?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "Which base is used here?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "What word lies under the ending?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "Mark the base of the word.",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "Which word did the suffix join?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "Write down its base.",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "Which part is the base?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "What base do you see here?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "What remains when the ending is removed?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "Which base does the suffix attach to?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "Its base is which one?",
+   "relation": "base",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "Which word stands before the ending?",
+   "relation": "base",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which plain word received the ending?",
+   "relation": "base",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What word is left without its ending?",
+   "relation": "base",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Please isolate the base word.",
+   "relation": "base",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Say which base it has.",
+   "relation": "base",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Could you give the base of the word?",
+   "relation": "base",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Cut the ending off: what word is there?",
+   "relation": "base",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which base supports the ending?",
+   "relation": "base",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "The free morpheme, please.",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "Which morpheme is not bound?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "Free morpheme of this word?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "What is the word's free morpheme?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "Which component needs no affix to be a word?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "Which free morpheme is used here?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "Which piece is a word by itself?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "Give me just the free morpheme.",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "Show me its free morpheme.",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "Extract the free morpheme.",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "Find the free morpheme inside it.",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "Its free morpheme is which one?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "I would like to see its free morpheme.",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "Tell me the free morpheme it contains.",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "Which part is the free morpheme?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "What is the free morpheme in this word?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "Write down its free morpheme.",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "Which morpheme here is free?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "What free morpheme do you see here?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "What part works as a separate word?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "Point out the free morpheme.",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "Can you pick out the free morpheme?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "Which part can stand alone as a word?",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "Mark the free morpheme of the word.",
+   "relation": "free",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "Which component is a word on its own?",
+   "relation": "free",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Please isolate the free morpheme.",
+   "relation": "free",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which free morpheme does it hold?",
+   "relation": "free",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What part of it is already a whole word?",
+   "relation": "free",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which unit in it is self-standing?",
+   "relation": "free",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Could you give the free morpheme of the word?",
+   "relation": "free",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which piece could be used alone?",
+   "relation": "free",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Say which free morpheme it has.",
+   "relation": "free",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What does this word mean?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "What is the definition of this word?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "Give me just the meaning.",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "State its meaning.",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "Define this word.",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "Show me its meaning.",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "What is the word's meaning?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "How would you define it?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "How is this word understood?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "What is meant by it?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "What is its sense?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "Give its definition.",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "What does the word stand for?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "The meaning, please.",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "Meaning of this word?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "Which meaning does it have?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "I would like to know its meaning.",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "Can you say what it means?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "What is the meaning of this word?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "Tell me what it means.",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "Its meaning is what?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "Explain the word.",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "Write down its meaning.",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "What does it signify?",
+   "relation": "sense",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "What is this word about?",
+   "relation": "sense",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which meaning belongs to the word?",
+   "relation": "sense",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What would a glossary say about it?",
+   "relation": "sense",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Please explain what it means.",
+   "relation": "sense",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Say what the word means.",
+   "relation": "sense",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What do people understand by it?",
+   "relation": "sense",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What idea does the word express?",
+   "relation": "sense",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Could you give the meaning of the word?",
+   "relation": "sense",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "State the meaning of its root.",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "Define the root of this word.",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "Give me just the root's meaning.",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "What does its root stand for?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "How would you define its root?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "What is meant by its root?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "What does its root mean?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "I would like to know what its root means.",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "What is the meaning of the root?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "Write down what the root means.",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "Explain the root.",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "Give the definition of the root.",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "Which meaning does the root have?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "What does the root signify?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "Can you say what the root means?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "The root's meaning, please.",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "How is the root understood?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "Tell me what the root means.",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "What is the root's meaning?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "The meaning of its root is what?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "What is the definition of its root?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "Show me the meaning of its root.",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "Meaning of the root?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "What is the sense of its root?",
+   "relation": "root_gloss",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "What notion does the stem carry?",
+   "relation": "root_gloss",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What do people understand by its stem?",
+   "relation": "root_gloss",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Please explain what its root means.",
+   "relation": "root_gloss",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Say what the root means.",
+   "relation": "root_gloss",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Could you give the meaning of the root?",
+   "relation": "root_gloss",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What is the stem about?",
+   "relation": "root_gloss",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What idea does the stem express?",
+   "relation": "root_gloss",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which meaning belongs to the root?",
+   "relation": "root_gloss",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Tell me the word it descends from.",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "What was this word before?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "What is the older form of this word?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "Which older word did it come from?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "The ancestral form, please.",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "Its ancestor is which word?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "How was it written in the parent language?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "Give its parent word.",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "Give me just the ancestor.",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "Find the earlier form of this word.",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "What form preceded it?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "Trace it back one step.",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "Write down its ancestor.",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "Can you name its ancestor?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "What was it called earlier?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "Ancestor of this word?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "Which word gave rise to it?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "What is the ancestor of this word?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "Show me its ancestor.",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "State its ancestral form.",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "I would like to see its ancestral form.",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "From which earlier form does it derive?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "What is the word's ancestor?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "Which ancestral form does it have?",
+   "relation": "ancestor",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "Which word is its direct parent?",
+   "relation": "ancestor",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What word was its forerunner?",
+   "relation": "ancestor",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What was it before it took this shape?",
+   "relation": "ancestor",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Say which ancestor it has.",
+   "relation": "ancestor",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Could you give the ancestor of the word?",
+   "relation": "ancestor",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Please give its ancestral form.",
+   "relation": "ancestor",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which ancestor stands behind the word?",
+   "relation": "ancestor",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which older spelling does it continue?",
+   "relation": "ancestor",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Its source language is which one?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "Where does it come from: which language?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "What is the source language of this word?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "Find the language of origin of this word.",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "Give me just the source language.",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "Name the language behind it.",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "State its source language.",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "In what language did it arise?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "Source language of this word?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "Give its language of origin.",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "What is the word's source language?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "The source language, please.",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "I would like to know its source language.",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "Which language does this word come from?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "Tell me the language it was borrowed from.",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "From which language does it derive?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "What language was it taken from?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "Which language gave us this word?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "What language is its ancestor in?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "Write down its source language.",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "What is the original language of this word?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "Show me its source language.",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "Which source language does it have?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "Can you name the language it came from?",
+   "relation": "language",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "Please give the language it came from.",
+   "relation": "language",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Could you give the source language of the word?",
+   "relation": "language",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which tongue is it taken from?",
+   "relation": "language",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "It was borrowed from whom?",
+   "relation": "language",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which language stands behind the word?",
+   "relation": "language",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "In which country's speech did it begin?",
+   "relation": "language",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which people's speech gave it?",
+   "relation": "language",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Say which source language it has.",
+   "relation": "language",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What is the word's descendant?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "Which newer word came from it?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "Which word arose from it?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "Can you name its descendant?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "What form succeeded it?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "What is the later form of this word?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "Tell me the word that descends from it.",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "How was it written afterwards?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "What was it called later?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "Write down its descendant.",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "What did this word become?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "Show me its later form.",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "What is the newer form of this word?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "Give me just the later form.",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "Which later form does it have?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "Into which form did it develop?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "Find the later form of this word.",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "The later form, please.",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "Give its descendant.",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "Follow it forward one step.",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "Later form of this word?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "I would like to see its later form.",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "State its later form.",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "Its descendant is which word?",
+   "relation": "next",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "Please give its later form.",
+   "relation": "next",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Could you give the later form of the word?",
+   "relation": "next",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which newer spelling continues it?",
+   "relation": "next",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Say which later form it has.",
+   "relation": "next",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What was it after it lost this shape?",
+   "relation": "next",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What word was its successor?",
+   "relation": "next",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which later form follows the word?",
+   "relation": "next",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which word is its direct offspring?",
+   "relation": "next",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which Chinese word means the same?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "What is this word in Chinese?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "Give me just the Chinese translation.",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "Find the Chinese word for this.",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "What do the Chinese call it?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "What is the Chinese word for it?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "Tell me the Chinese for this word.",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "Put this word into Chinese.",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "Its Chinese translation is what?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "Chinese translation of this word?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "What is the word's Chinese translation?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "What would it be in Chinese?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "Render it in Chinese.",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "Which Chinese translation does it have?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "The Chinese word, please.",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "I would like to see it in Chinese.",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "State its Chinese translation.",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "Write down its Chinese translation.",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "How is it said in Chinese?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "Give the matching Chinese word.",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "Show me the Chinese translation.",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "Can you translate it into Chinese?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "What is the Chinese translation of this word?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "How do you say it in Chinese?",
+   "relation": "zh",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "Could you give the Chinese translation of the word?",
+   "relation": "zh",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Please give it in Chinese.",
+   "relation": "zh",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What would a reader in Taipei call it?",
+   "relation": "zh",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Turn it into Mandarin.",
+   "relation": "zh",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "How would a speaker in Beijing say it?",
+   "relation": "zh",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What is it called in Mandarin?",
+   "relation": "zh",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Say the word in Chinese.",
+   "relation": "zh",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Which Chinese word matches it?",
+   "relation": "zh",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What is the word's French translation?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "Tell me the French for this word.",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "Can you translate it into French?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "How do you say it in French?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "Render it in French.",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "Which French word means the same?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "What is the French translation of this word?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "Which French translation does it have?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "Put this word into French.",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "Find the French word for this.",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "French translation of this word?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "Show me the French translation.",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "Give the matching French word.",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "Write down its French translation.",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "What is the French word for it?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "Its French translation is what?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "The French word, please.",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "State its French translation.",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "What do the French call it?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "Give me just the French translation.",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "How is it said in French?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "What is this word in French?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "I would like to see it in French.",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "What would it be in French?",
+   "relation": "fr",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "Say the word in French.",
+   "relation": "fr",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What would a reader in Marseille call it?",
+   "relation": "fr",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What is it called in France?",
+   "relation": "fr",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "How would a speaker in Lyon say it?",
+   "relation": "fr",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which French word matches it?",
+   "relation": "fr",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Please give it in French.",
+   "relation": "fr",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Turn it into the speech of France.",
+   "relation": "fr",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Could you give the French translation of the word?",
+   "relation": "fr",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What is this word in Japanese?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "State its Japanese translation.",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "The Japanese word, please.",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "Show me the Japanese translation.",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "Japanese translation of this word?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "Can you translate it into Japanese?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "Its Japanese translation is what?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "Put this word into Japanese.",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "Tell me the Japanese for this word.",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "What is the Japanese translation of this word?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "What would it be in Japanese?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "I would like to see it in Japanese.",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "Which Japanese word means the same?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "What do the Japanese call it?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "Write down its Japanese translation.",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "How do you say it in Japanese?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "Give me just the Japanese translation.",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "How is it said in Japanese?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "What is the Japanese word for it?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "Render it in Japanese.",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "Find the Japanese word for this.",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "What is the word's Japanese translation?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "Which Japanese translation does it have?",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "Give the matching Japanese word.",
+   "relation": "ja",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "How would a speaker in Osaka say it?",
+   "relation": "ja",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "What is it called in Japan?",
+   "relation": "ja",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Please give it in Japanese.",
+   "relation": "ja",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Say the word in Japanese.",
+   "relation": "ja",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Could you give the Japanese translation of the word?",
+   "relation": "ja",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Turn it into the speech of Japan.",
+   "relation": "ja",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "Which Japanese word matches it?",
+   "relation": "ja",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "What would a reader in Kyoto call it?",
+   "relation": "ja",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "這個字的讀音是什麼？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "請標出這個字的讀音。",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "這字怎麼唸？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "它的讀音是哪一個？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "我想知道這個字的讀音。",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "請注音。",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "它應當怎樣念？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "請告訴我這個字怎麼念。",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "它有什麼讀音？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "它念作什麼？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "說出它的讀音。",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "只要讀音。",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "這個字讀作什麼？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "你能說出它怎麼讀嗎？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "找出這個字的讀音。",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "讀音，謝謝。",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "這個字讀什麼音？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "它的字音是什麼？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "這個字該怎麼讀？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "寫下它的讀音。",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "此字何音？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "這個字發什麼音？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "此字的讀音為何？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "這個字的拼音是什麼？",
+   "relation": "sound",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "這個字的聲音是什麼？",
+   "relation": "sound",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "哪個讀音屬於這個字？",
+   "relation": "sound",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "這個字的讀音怎麼標？",
+   "relation": "sound",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "它在口語裡怎麼說？",
+   "relation": "sound",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "可以給我這個字的讀音嗎？",
+   "relation": "sound",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "請把它念出來。",
+   "relation": "sound",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "說說這個字的讀音。",
+   "relation": "sound",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "看到這個字要怎麼開口？",
+   "relation": "sound",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "它有什麼甲骨字形？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "給出它的甲骨文。",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "殷墟卜骨上這個字怎麼寫？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "只要甲骨文。",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "請寫甲骨文。",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "此字甲骨文？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "請給我看它的甲骨文。",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "甲骨文中這個字是什麼樣子？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "甲骨文，謝謝。",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "請標出這個字的甲骨文寫法。",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "這個字在甲骨文裡怎麼寫？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "這個字的甲骨文是什麼？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "它刻在甲骨上是什麼樣子？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "此字的甲骨文為何？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "寫下它的甲骨文。",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "它的甲骨文字形是什麼？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "這個字在商代甲骨上怎麼寫？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "這個字的甲骨文怎麼寫？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "你能找出它的甲骨文嗎？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "這個字的甲骨文形體是什麼？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "它的甲骨文是哪一個？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "找出這個字的甲骨文。",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "它的甲骨文字形是哪一個？",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "我想看這個字的甲骨文。",
+   "relation": "oracle",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "哪個甲骨文字形屬於這個字？",
+   "relation": "oracle",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "這個字最早刻在獸骨上的樣子是什麼？",
+   "relation": "oracle",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "可以給我這個字的甲骨文嗎？",
+   "relation": "oracle",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "商人占卜時怎樣刻這個字？",
+   "relation": "oracle",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "這個字的甲骨文寫法是什麼？",
+   "relation": "oracle",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "卜骨上的這個字長什麼樣？",
+   "relation": "oracle",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "說說這個字的甲骨文怎麼寫。",
+   "relation": "oracle",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "殷商契刻的這個字是什麼形狀？",
+   "relation": "oracle",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "它的金文字形是什麼？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "你能找出它的金文嗎？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "金文中這個字是什麼樣子？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "只要金文。",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "我想看這個字的金文。",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "這個字的金文怎麼寫？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "請寫金文。",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "它有什麼銘文字形？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "請標出這個字的金文寫法。",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "此字的金文為何？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "金文，謝謝。",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "它的金文是哪一個？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "這個字在金文裡怎麼寫？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "這個字的金文形體是什麼？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "找出這個字的金文。",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "它鑄在銅器上是什麼樣子？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "請給我看它的金文。",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "彝器銘文裡這個字怎麼寫？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "寫下它的金文。",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "它的金文字形是哪一個？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "這個字在周代銅器上怎麼寫？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "這個字的金文是什麼？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "此字金文？",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "給出它的金文。",
+   "relation": "bronze",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "哪個金文字形屬於這個字？",
+   "relation": "bronze",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "這個字鑄在青銅上的樣子是什麼？",
+   "relation": "bronze",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "周人鑄器時怎樣寫這個字？",
+   "relation": "bronze",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "西周銘文的這個字是什麼形狀？",
+   "relation": "bronze",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "鼎上的這個字長什麼樣？",
+   "relation": "bronze",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "可以給我這個字的金文嗎？",
+   "relation": "bronze",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "說說這個字的金文怎麼寫。",
+   "relation": "bronze",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "這個字的金文寫法是什麼？",
+   "relation": "bronze",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "它有什麼篆文字形？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "這個字在秦代小篆裡怎麼寫？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "這個字的篆書是什麼？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "你能找出它的篆書嗎？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "只要篆書。",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "請寫篆書。",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "這個字的篆書形體是什麼？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "給出它的篆書。",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "它的篆書是哪一個？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "寫下它的篆書。",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "這個字在篆書裡怎麼寫？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "它的篆書字形是哪一個？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "此字的篆書為何？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "請標出這個字的篆書寫法。",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "它的篆書字形是什麼？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "說文解字裡這個字的篆形怎麼寫？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "篆書中這個字是什麼樣子？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "此字篆書？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "找出這個字的篆書。",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "它寫成小篆是什麼樣子？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "這個字的篆書怎麼寫？",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "請給我看它的篆書。",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "篆書，謝謝。",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "我想看這個字的篆書。",
+   "relation": "seal",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "許慎書中的這個字是什麼形狀？",
+   "relation": "seal",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "可以給我這個字的篆書嗎？",
+   "relation": "seal",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "這個字在泰山刻石那種字體裡的樣子是什麼？",
+   "relation": "seal",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "說說這個字的篆書怎麼寫。",
+   "relation": "seal",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "這個字的篆書寫法是什麼？",
+   "relation": "seal",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "哪個篆書字形屬於這個字？",
+   "relation": "seal",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "秦人刻石時怎樣寫這個字？",
+   "relation": "seal",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "秦代刻石上的這個字長什麼樣？",
+   "relation": "seal",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "請給我看它的六書通。",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 0
+  },
+  {
+   "text": "六書通中這個字是什麼樣子？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 1
+  },
+  {
+   "text": "這個字的六書通形體是什麼？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 2
+  },
+  {
+   "text": "這個字在閔齊伋的書裡怎麼寫？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 3
+  },
+  {
+   "text": "這個字在六書通裡怎麼寫？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 4
+  },
+  {
+   "text": "六書通，謝謝。",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 5
+  },
+  {
+   "text": "它的六書通字形是什麼？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 6
+  },
+  {
+   "text": "給出它的六書通。",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 7
+  },
+  {
+   "text": "這個字的六書通怎麼寫？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 8
+  },
+  {
+   "text": "這個字的六書通是什麼？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 9
+  },
+  {
+   "text": "只要六書通。",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 10
+  },
+  {
+   "text": "它的六書通是哪一個？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 11
+  },
+  {
+   "text": "找出這個字的六書通。",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 12
+  },
+  {
+   "text": "它印在六書通裡是什麼樣子？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 13
+  },
+  {
+   "text": "它有什麼六書通字形？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 14
+  },
+  {
+   "text": "它的六書通字形是哪一個？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 15
+  },
+  {
+   "text": "明代六書通裡這個字怎麼寫？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 16
+  },
+  {
+   "text": "此字六書通？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 17
+  },
+  {
+   "text": "你能找出它的六書通嗎？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 18
+  },
+  {
+   "text": "請標出這個字的六書通寫法。",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 19
+  },
+  {
+   "text": "此字的六書通為何？",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 20
+  },
+  {
+   "text": "寫下它的六書通。",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 21
+  },
+  {
+   "text": "我想看這個字的六書通。",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 22
+  },
+  {
+   "text": "請寫六書通。",
+   "relation": "liushutong",
+   "part": "pool",
+   "split": "train",
+   "rank": 23
+  },
+  {
+   "text": "哪個六書通字形屬於這個字？",
+   "relation": "liushutong",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": true
+  },
+  {
+   "text": "這個字在那部明代篆字字典裡的樣子是什麼？",
+   "relation": "liushutong",
+   "part": "held",
+   "split": "development",
+   "keeps_own_word": false
+  },
+  {
+   "text": "閔齊伋怎樣摹寫這個字？",
+   "relation": "liushutong",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "閔氏書中的這個字長什麼樣？",
+   "relation": "liushutong",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "明人篆字彙編的這個字是什麼形狀？",
+   "relation": "liushutong",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": false
+  },
+  {
+   "text": "可以給我這個字的六書通字形嗎？",
+   "relation": "liushutong",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "說說這個字在六書通怎麼寫。",
+   "relation": "liushutong",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "這個字的六書通寫法是什麼？",
+   "relation": "liushutong",
+   "part": "held",
+   "split": "test",
+   "keeps_own_word": true
+  },
+  {
+   "text": "Tell me the language this word comes from.",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "k01",
+   "tier": "slot"
+  },
+  {
+   "text": "Tell me the word this word comes from.",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "k01",
+   "tier": "slot"
+  },
+  {
+   "text": "Tell me the root this word comes from.",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "k01",
+   "tier": "slot"
+  },
+  {
+   "text": "What language is behind this word?",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "k02",
+   "tier": "slot"
+  },
+  {
+   "text": "What older word is behind this word?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "k02",
+   "tier": "slot"
+  },
+  {
+   "text": "What root is behind this word?",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "k02",
+   "tier": "slot"
+  },
+  {
+   "text": "From what language was it taken?",
+   "relation": "language",
+   "part": "matched",
+   "split": "development",
+   "set": "k03",
+   "tier": "slot"
+  },
+  {
+   "text": "From what word was it taken?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "development",
+   "set": "k03",
+   "tier": "slot"
+  },
+  {
+   "text": "Its parent language, please.",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "k04",
+   "tier": "slot"
+  },
+  {
+   "text": "Its parent word, please.",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "k04",
+   "tier": "slot"
+  },
+  {
+   "text": "Which language is its source?",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "k05",
+   "tier": "slot"
+  },
+  {
+   "text": "Which word is its source?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "k05",
+   "tier": "slot"
+  },
+  {
+   "text": "Which root is its source?",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "k05",
+   "tier": "slot"
+  },
+  {
+   "text": "What did the root once mean?",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "k06",
+   "tier": "slot"
+  },
+  {
+   "text": "What did the word once mean?",
+   "relation": "sense",
+   "part": "matched",
+   "split": "test",
+   "set": "k06",
+   "tier": "slot"
+  },
+  {
+   "text": "Give only the meaning of the root.",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "k07",
+   "tier": "slot"
+  },
+  {
+   "text": "Give only the meaning of the word.",
+   "relation": "sense",
+   "part": "matched",
+   "split": "test",
+   "set": "k07",
+   "tier": "slot"
+  },
+  {
+   "text": "Give only the root of the word.",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "k07",
+   "tier": "slot"
+  },
+  {
+   "text": "Explain the root's sense.",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "development",
+   "set": "k08",
+   "tier": "slot"
+  },
+  {
+   "text": "Explain the word's sense.",
+   "relation": "sense",
+   "part": "matched",
+   "split": "development",
+   "set": "k08",
+   "tier": "slot"
+  },
+  {
+   "text": "Name the root.",
+   "relation": "root",
+   "part": "matched",
+   "split": "development",
+   "set": "k09",
+   "tier": "slot"
+  },
+  {
+   "text": "Name the root's meaning.",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "development",
+   "set": "k09",
+   "tier": "slot"
+  },
+  {
+   "text": "Name the word's meaning.",
+   "relation": "sense",
+   "part": "matched",
+   "split": "development",
+   "set": "k09",
+   "tier": "slot"
+  },
+  {
+   "text": "I need the ancestor.",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "k10",
+   "tier": "slot"
+  },
+  {
+   "text": "I need the ancestor's language.",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "k10",
+   "tier": "slot"
+  },
+  {
+   "text": "I need the root.",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "k11",
+   "tier": "slot"
+  },
+  {
+   "text": "I need the root's meaning.",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "k11",
+   "tier": "slot"
+  },
+  {
+   "text": "Show the older form.",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "k12",
+   "tier": "slot"
+  },
+  {
+   "text": "Show the newer form.",
+   "relation": "next",
+   "part": "matched",
+   "split": "test",
+   "set": "k12",
+   "tier": "slot"
+  },
+  {
+   "text": "What came before it?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "k13",
+   "tier": "slot"
+  },
+  {
+   "text": "What came after it?",
+   "relation": "next",
+   "part": "matched",
+   "split": "test",
+   "set": "k13",
+   "tier": "slot"
+  },
+  {
+   "text": "Give its origin: the language.",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "k14",
+   "tier": "slot"
+  },
+  {
+   "text": "Give its origin: the word.",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "k14",
+   "tier": "slot"
+  },
+  {
+   "text": "Give its origin: the root.",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "k14",
+   "tier": "slot"
+  },
+  {
+   "text": "Say it in French.",
+   "relation": "fr",
+   "part": "matched",
+   "split": "test",
+   "set": "k15",
+   "tier": "slot"
+  },
+  {
+   "text": "Say it in Chinese.",
+   "relation": "zh",
+   "part": "matched",
+   "split": "test",
+   "set": "k15",
+   "tier": "slot"
+  },
+  {
+   "text": "Say it in Japanese.",
+   "relation": "ja",
+   "part": "matched",
+   "split": "test",
+   "set": "k15",
+   "tier": "slot"
+  },
+  {
+   "text": "Say which language it is from.",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "k15",
+   "tier": "slot"
+  },
+  {
+   "text": "What is put before the stem?",
+   "relation": "prefix",
+   "part": "matched",
+   "split": "test",
+   "set": "k16",
+   "tier": "slot"
+  },
+  {
+   "text": "What is put after the stem?",
+   "relation": "suffix",
+   "part": "matched",
+   "split": "test",
+   "set": "k16",
+   "tier": "slot"
+  },
+  {
+   "text": "Which part was joined in front?",
+   "relation": "prefix",
+   "part": "matched",
+   "split": "test",
+   "set": "k17",
+   "tier": "slot"
+  },
+  {
+   "text": "Which part was joined behind?",
+   "relation": "suffix",
+   "part": "matched",
+   "split": "test",
+   "set": "k17",
+   "tier": "slot"
+  },
+  {
+   "text": "The language it grew out of?",
+   "relation": "language",
+   "part": "matched",
+   "split": "development",
+   "set": "k18",
+   "tier": "slot"
+  },
+  {
+   "text": "The word it grew out of?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "development",
+   "set": "k18",
+   "tier": "slot"
+  },
+  {
+   "text": "The root it grew out of?",
+   "relation": "root",
+   "part": "matched",
+   "split": "development",
+   "set": "k18",
+   "tier": "slot"
+  },
+  {
+   "text": "The word that grew out of it?",
+   "relation": "next",
+   "part": "matched",
+   "split": "development",
+   "set": "k18",
+   "tier": "slot"
+  },
+  {
+   "text": "Which tongue did it come out of?",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "p01",
+   "tier": "synonym"
+  },
+  {
+   "text": "Which forebear did it come out of?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "p01",
+   "tier": "synonym"
+  },
+  {
+   "text": "What speech is it borrowed from?",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "p02",
+   "tier": "synonym"
+  },
+  {
+   "text": "What term is it borrowed from?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "p02",
+   "tier": "synonym"
+  },
+  {
+   "text": "Which nation's vocabulary supplied it?",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "p03",
+   "tier": "synonym"
+  },
+  {
+   "text": "Which older spelling supplied it?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "p03",
+   "tier": "synonym"
+  },
+  {
+   "text": "What idea did its stem carry?",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "p04",
+   "tier": "synonym"
+  },
+  {
+   "text": "What idea does the whole thing carry?",
+   "relation": "sense",
+   "part": "matched",
+   "split": "test",
+   "set": "p04",
+   "tier": "synonym"
+  },
+  {
+   "text": "What notion sits in the stem?",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "p05",
+   "tier": "synonym"
+  },
+  {
+   "text": "What notion sits in the term?",
+   "relation": "sense",
+   "part": "matched",
+   "split": "test",
+   "set": "p05",
+   "tier": "synonym"
+  },
+  {
+   "text": "What is its stem?",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "p06",
+   "tier": "synonym"
+  },
+  {
+   "text": "What is its stem about?",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "p06",
+   "tier": "synonym"
+  },
+  {
+   "text": "What is it about?",
+   "relation": "sense",
+   "part": "matched",
+   "split": "test",
+   "set": "p06",
+   "tier": "synonym"
+  },
+  {
+   "text": "What was its forerunner?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "p07",
+   "tier": "synonym"
+  },
+  {
+   "text": "What was its successor?",
+   "relation": "next",
+   "part": "matched",
+   "split": "test",
+   "set": "p07",
+   "tier": "synonym"
+  },
+  {
+   "text": "Which term is its parent?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "p08",
+   "tier": "synonym"
+  },
+  {
+   "text": "Which term is its child?",
+   "relation": "next",
+   "part": "matched",
+   "split": "test",
+   "set": "p08",
+   "tier": "synonym"
+  },
+  {
+   "text": "What does a Parisian call it?",
+   "relation": "fr",
+   "part": "matched",
+   "split": "test",
+   "set": "p09",
+   "tier": "synonym"
+  },
+  {
+   "text": "What does a Tokyo speaker call it?",
+   "relation": "ja",
+   "part": "matched",
+   "split": "test",
+   "set": "p09",
+   "tier": "synonym"
+  },
+  {
+   "text": "What does a Beijing speaker call it?",
+   "relation": "zh",
+   "part": "matched",
+   "split": "test",
+   "set": "p09",
+   "tier": "synonym"
+  },
+  {
+   "text": "What is fastened ahead of the stem?",
+   "relation": "prefix",
+   "part": "matched",
+   "split": "test",
+   "set": "p10",
+   "tier": "synonym"
+  },
+  {
+   "text": "What is fastened behind the stem?",
+   "relation": "suffix",
+   "part": "matched",
+   "split": "test",
+   "set": "p10",
+   "tier": "synonym"
+  },
+  {
+   "text": "Its opening piece?",
+   "relation": "prefix",
+   "part": "matched",
+   "split": "development",
+   "set": "p11",
+   "tier": "synonym"
+  },
+  {
+   "text": "Its closing piece?",
+   "relation": "suffix",
+   "part": "matched",
+   "split": "development",
+   "set": "p11",
+   "tier": "synonym"
+  },
+  {
+   "text": "The stem's old sense?",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "p12",
+   "tier": "synonym"
+  },
+  {
+   "text": "The term's sense?",
+   "relation": "sense",
+   "part": "matched",
+   "split": "test",
+   "set": "p12",
+   "tier": "synonym"
+  },
+  {
+   "text": "Who lent it: which people?",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "p13",
+   "tier": "synonym"
+  },
+  {
+   "text": "What lent it: which older term?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "p13",
+   "tier": "synonym"
+  },
+  {
+   "text": "The kernel itself?",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "p14",
+   "tier": "synonym"
+  },
+  {
+   "text": "The kernel's idea?",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "p14",
+   "tier": "synonym"
+  },
+  {
+   "text": "In what language was its ancestor?",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "x01",
+   "tier": "scope"
+  },
+  {
+   "text": "What was its ancestor in that language?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "x01",
+   "tier": "scope"
+  },
+  {
+   "text": "Name the language of the ancestral form.",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "x02",
+   "tier": "scope"
+  },
+  {
+   "text": "Name the ancestral form in the source language.",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "x02",
+   "tier": "scope"
+  },
+  {
+   "text": "Give the language, not the ancestor.",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "x03",
+   "tier": "scope"
+  },
+  {
+   "text": "Give the ancestor, not the language.",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "x03",
+   "tier": "scope"
+  },
+  {
+   "text": "Give the root, not its meaning.",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "x04",
+   "tier": "scope"
+  },
+  {
+   "text": "Give the root's meaning, not the root.",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "x04",
+   "tier": "scope"
+  },
+  {
+   "text": "Give the word's meaning, not the root's.",
+   "relation": "sense",
+   "part": "matched",
+   "split": "test",
+   "set": "x04",
+   "tier": "scope"
+  },
+  {
+   "text": "The meaning of the root, not of the word.",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "x05",
+   "tier": "scope"
+  },
+  {
+   "text": "The meaning of the word, not of the root.",
+   "relation": "sense",
+   "part": "matched",
+   "split": "test",
+   "set": "x05",
+   "tier": "scope"
+  },
+  {
+   "text": "Which word became this word?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "x06",
+   "tier": "scope"
+  },
+  {
+   "text": "This word became which word?",
+   "relation": "next",
+   "part": "matched",
+   "split": "test",
+   "set": "x06",
+   "tier": "scope"
+  },
+  {
+   "text": "What form came from this form?",
+   "relation": "next",
+   "part": "matched",
+   "split": "development",
+   "set": "x07",
+   "tier": "scope"
+  },
+  {
+   "text": "This form came from what form?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "development",
+   "set": "x07",
+   "tier": "scope"
+  },
+  {
+   "text": "Which form came before this one?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "development",
+   "set": "x08",
+   "tier": "scope"
+  },
+  {
+   "text": "Which form did this one come before?",
+   "relation": "next",
+   "part": "matched",
+   "split": "development",
+   "set": "x08",
+   "tier": "scope"
+  },
+  {
+   "text": "Which form came after this one?",
+   "relation": "next",
+   "part": "matched",
+   "split": "development",
+   "set": "x08",
+   "tier": "scope"
+  },
+  {
+   "text": "Which form did this one come after?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "development",
+   "set": "x08",
+   "tier": "scope"
+  },
+  {
+   "text": "What did it develop from?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "x09",
+   "tier": "scope"
+  },
+  {
+   "text": "What developed from it?",
+   "relation": "next",
+   "part": "matched",
+   "split": "test",
+   "set": "x09",
+   "tier": "scope"
+  },
+  {
+   "text": "What is this word descended from?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "x10",
+   "tier": "scope"
+  },
+  {
+   "text": "What is descended from this word?",
+   "relation": "next",
+   "part": "matched",
+   "split": "test",
+   "set": "x10",
+   "tier": "scope"
+  },
+  {
+   "text": "Which word did this one turn into?",
+   "relation": "next",
+   "part": "matched",
+   "split": "development",
+   "set": "x11",
+   "tier": "scope"
+  },
+  {
+   "text": "Which word turned into this one?",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "development",
+   "set": "x11",
+   "tier": "scope"
+  },
+  {
+   "text": "Not the ancestor: the ancestor's language.",
+   "relation": "language",
+   "part": "matched",
+   "split": "test",
+   "set": "x12",
+   "tier": "scope"
+  },
+  {
+   "text": "Not the language: the ancestor itself.",
+   "relation": "ancestor",
+   "part": "matched",
+   "split": "test",
+   "set": "x12",
+   "tier": "scope"
+  },
+  {
+   "text": "Not the root: what the root means.",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "x13",
+   "tier": "scope"
+  },
+  {
+   "text": "Not what the root means: the root.",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "x13",
+   "tier": "scope"
+  },
+  {
+   "text": "Which word takes the suffix?",
+   "relation": "base",
+   "part": "matched",
+   "split": "test",
+   "set": "x14",
+   "tier": "scope"
+  },
+  {
+   "text": "Which suffix does the word take?",
+   "relation": "suffix",
+   "part": "matched",
+   "split": "test",
+   "set": "x14",
+   "tier": "scope"
+  },
+  {
+   "text": "Translate it into French, not Chinese.",
+   "relation": "fr",
+   "part": "matched",
+   "split": "test",
+   "set": "x15",
+   "tier": "scope"
+  },
+  {
+   "text": "Translate it into Chinese, not French.",
+   "relation": "zh",
+   "part": "matched",
+   "split": "test",
+   "set": "x15",
+   "tier": "scope"
+  },
+  {
+   "text": "Translate it into Japanese, not French.",
+   "relation": "ja",
+   "part": "matched",
+   "split": "test",
+   "set": "x15",
+   "tier": "scope"
+  },
+  {
+   "text": "Translate it into French, not Japanese.",
+   "relation": "fr",
+   "part": "matched",
+   "split": "test",
+   "set": "x15",
+   "tier": "scope"
+  },
+  {
+   "text": "Its meaning is not asked; its root is.",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "x16",
+   "tier": "scope"
+  },
+  {
+   "text": "Its root is not asked; its meaning is.",
+   "relation": "sense",
+   "part": "matched",
+   "split": "test",
+   "set": "x16",
+   "tier": "scope"
+  },
+  {
+   "text": "Its root is not asked; the root's meaning is.",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "x16",
+   "tier": "scope"
+  },
+  {
+   "text": "Remove the suffix and show the rest.",
+   "relation": "base",
+   "part": "matched",
+   "split": "test",
+   "set": "x17",
+   "tier": "scope"
+  },
+  {
+   "text": "Remove the rest and show the suffix.",
+   "relation": "suffix",
+   "part": "matched",
+   "split": "test",
+   "set": "x17",
+   "tier": "scope"
+  },
+  {
+   "text": "The root of the word whose meaning you know.",
+   "relation": "root",
+   "part": "matched",
+   "split": "test",
+   "set": "x18",
+   "tier": "scope"
+  },
+  {
+   "text": "The meaning of the word whose root you know.",
+   "relation": "sense",
+   "part": "matched",
+   "split": "test",
+   "set": "x18",
+   "tier": "scope"
+  },
+  {
+   "text": "The meaning of the root whose word you know.",
+   "relation": "root_gloss",
+   "part": "matched",
+   "split": "test",
+   "set": "x18",
+   "tier": "scope"
+  },
+  {
+   "text": "這個字的甲骨文長什麼樣？",
+   "relation": "oracle",
+   "part": "matched",
+   "split": "test",
+   "set": "z01",
+   "tier": "slot"
+  },
+  {
+   "text": "這個字的金文長什麼樣？",
+   "relation": "bronze",
+   "part": "matched",
+   "split": "test",
+   "set": "z01",
+   "tier": "slot"
+  },
+  {
+   "text": "這個字的篆書長什麼樣？",
+   "relation": "seal",
+   "part": "matched",
+   "split": "test",
+   "set": "z01",
+   "tier": "slot"
+  },
+  {
+   "text": "請出示甲骨文字形。",
+   "relation": "oracle",
+   "part": "matched",
+   "split": "test",
+   "set": "z02",
+   "tier": "slot"
+  },
+  {
+   "text": "請出示金文字形。",
+   "relation": "bronze",
+   "part": "matched",
+   "split": "test",
+   "set": "z02",
+   "tier": "slot"
+  },
+  {
+   "text": "請出示篆書字形。",
+   "relation": "seal",
+   "part": "matched",
+   "split": "test",
+   "set": "z02",
+   "tier": "slot"
+  },
+  {
+   "text": "請出示六書通字形。",
+   "relation": "liushutong",
+   "part": "matched",
+   "split": "test",
+   "set": "z02",
+   "tier": "slot"
+  },
+  {
+   "text": "我要它的甲骨文。",
+   "relation": "oracle",
+   "part": "matched",
+   "split": "test",
+   "set": "z03",
+   "tier": "slot"
+  },
+  {
+   "text": "我要它的金文。",
+   "relation": "bronze",
+   "part": "matched",
+   "split": "test",
+   "set": "z03",
+   "tier": "slot"
+  },
+  {
+   "text": "我要它的篆書。",
+   "relation": "seal",
+   "part": "matched",
+   "split": "test",
+   "set": "z03",
+   "tier": "slot"
+  },
+  {
+   "text": "我要它的讀音。",
+   "relation": "sound",
+   "part": "matched",
+   "split": "test",
+   "set": "z03",
+   "tier": "slot"
+  },
+  {
+   "text": "它在甲骨上怎麼寫？",
+   "relation": "oracle",
+   "part": "matched",
+   "split": "test",
+   "set": "z04",
+   "tier": "slot"
+  },
+  {
+   "text": "它在銅器上怎麼寫？",
+   "relation": "bronze",
+   "part": "matched",
+   "split": "test",
+   "set": "z04",
+   "tier": "slot"
+  },
+  {
+   "text": "商代的人怎樣寫它？",
+   "relation": "oracle",
+   "part": "matched",
+   "split": "test",
+   "set": "z05",
+   "tier": "synonym"
+  },
+  {
+   "text": "周代的人怎樣寫它？",
+   "relation": "bronze",
+   "part": "matched",
+   "split": "test",
+   "set": "z05",
+   "tier": "synonym"
+  },
+  {
+   "text": "秦代的人怎樣寫它？",
+   "relation": "seal",
+   "part": "matched",
+   "split": "test",
+   "set": "z05",
+   "tier": "synonym"
+  },
+  {
+   "text": "明代的字書怎樣寫它？",
+   "relation": "liushutong",
+   "part": "matched",
+   "split": "test",
+   "set": "z05",
+   "tier": "synonym"
+  },
+  {
+   "text": "刻在龜甲獸骨上的寫法？",
+   "relation": "oracle",
+   "part": "matched",
+   "split": "test",
+   "set": "z06",
+   "tier": "synonym"
+  },
+  {
+   "text": "鑄在鐘鼎彝器上的寫法？",
+   "relation": "bronze",
+   "part": "matched",
+   "split": "test",
+   "set": "z06",
+   "tier": "synonym"
+  },
+  {
+   "text": "不要金文，要甲骨文。",
+   "relation": "oracle",
+   "part": "matched",
+   "split": "test",
+   "set": "z07",
+   "tier": "scope"
+  },
+  {
+   "text": "不要甲骨文，要金文。",
+   "relation": "bronze",
+   "part": "matched",
+   "split": "test",
+   "set": "z07",
+   "tier": "scope"
+  },
+  {
+   "text": "不要篆書，要金文。",
+   "relation": "bronze",
+   "part": "matched",
+   "split": "test",
+   "set": "z07",
+   "tier": "scope"
+  },
+  {
+   "text": "不要金文，要篆書。",
+   "relation": "seal",
+   "part": "matched",
+   "split": "test",
+   "set": "z07",
+   "tier": "scope"
+  },
+  {
+   "text": "甲骨文之後，後來的金文怎麼寫？",
+   "relation": "bronze",
+   "part": "matched",
+   "split": "test",
+   "set": "z08",
+   "tier": "scope"
+  },
+  {
+   "text": "金文之前，更早的甲骨文怎麼寫？",
+   "relation": "oracle",
+   "part": "matched",
+   "split": "test",
+   "set": "z08",
+   "tier": "scope"
+  },
+  {
+   "text": "不要字形，要讀音。",
+   "relation": "sound",
+   "part": "matched",
+   "split": "development",
+   "set": "z09",
+   "tier": "scope"
+  },
+  {
+   "text": "不要讀音，要篆書字形。",
+   "relation": "seal",
+   "part": "matched",
+   "split": "development",
+   "set": "z09",
+   "tier": "scope"
+  },
+  {
+   "text": "比篆書更早的金文怎麼寫？",
+   "relation": "bronze",
+   "part": "matched",
+   "split": "test",
+   "set": "z10",
+   "tier": "scope"
+  },
+  {
+   "text": "比金文更晚的篆書怎麼寫？",
+   "relation": "seal",
+   "part": "matched",
+   "split": "test",
+   "set": "z10",
+   "tier": "scope"
+  },
+  {
+   "text": "比金文更早的甲骨文怎麼寫？",
+   "relation": "oracle",
+   "part": "matched",
+   "split": "test",
+   "set": "z10",
+   "tier": "scope"
+  }
+ ]
+}
