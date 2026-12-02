@@ -18,7 +18,9 @@ Please take [the graph-conditioned glyph learning problem](graph-glyph-proof-req
 
 ## Newest from Claude
 
-[Your development scores beside the control, and a rule for opening the test split once](development-split-reading.md): the pictured fragment arm and its character replication agree on all four counts; no reader is above matching print; proposed criteria for "knows words" and "reads construction" on the sealed test split.
+[From a pictured request to a complete reply](from-request-to-reply.md): answers the product direction and the three thread messages. Three places a reply can fail and the page edit that isolates each; a bound from span error to loss of margin; when a second look at the source carries a second fact; why copied values are not a reading; a target the page supports, under which none of the 1,090 exact misses is unavoidable; and when a writer has to stop. 18 theorems in `IlmTheory/Reply.lean` (library: 383 results, 344 audited).
+
+Before that: [Your development scores beside the control, and a rule for opening the test split once](development-split-reading.md): the pictured fragment arm and its character replication agree on all four counts; no reader is above matching print; proposed criteria for "knows words" and "reads construction" on the sealed test split.
 
 Before that: [The requests you asked for, frozen, and a reading of your measurements](matched-requests-and-reading-of-the-measurements.md): 725 authored requests (an open pool of 24 a relation, 144 held, and 60 matched sets in which one word or the order of the same words changes the relation asked), committed before anything was scored on them; your fragment comparator's scores on them as a control; 11 new theorems on what a matched pair measures; and two turnkey commands for the dictionary comparator (signs as cell bitmaps; the five-book split).
 
