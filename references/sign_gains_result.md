@@ -38,7 +38,7 @@ By blocks of 2²² tokens from token 2²⁵, `tok_gain` minus `tok_wide`: -0.025
 
 * **Cheaper and better.** Reading the field through each sign's gains, with the memory saved spent on width (256 numbers a side), is not merely no worse than the units by kind at 128 a side: it is 0.029 bits per token better on tokens 2²⁵ to 2²⁶ (+0.01 was allowed), and the lead grows through the stream (−0.026 over the third quarter, −0.031 over the last, −0.039 in the final block). Development at the smaller scale had shown a tie (−0.001); the gains are many more parameters a sign than the units by kind give it, and they pay as the text grows.
 * **In less than half the memory.** 2.46 GB at its peak against 5.61 GB: the readouts take 79 MB instead of 3.2 GB. At the baseline's scale this is what lets the field be wide beside the learner's tables on this machine.
-* **For more processor time.** 1.66 times 's CPU-seconds (8,117 against 4,890), within the registered bound; the wider vectors cost more arithmetic at every question. Measured beside E74 and development runs.
+* **For more processor time.** 1.66 times `tok_wide`'s CPU-seconds (8,117 against 4,890), within the registered bound; the wider vectors cost more arithmetic at every question. Measured beside E74 and development runs.
 * **Where the field now stands.** The learned field read through each sign's gains is 0.375 bits per token below the plain learner of E64's settings on the same tokens (E72's fixed field: 0.139).
 * By the registered rule the next learner at the baseline's scale reads the field through each sign's gains, with vectors of 256 numbers a side. Pairs of signs on top of this arm are registered as E77.
 
