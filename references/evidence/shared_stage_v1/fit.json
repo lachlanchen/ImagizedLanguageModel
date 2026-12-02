@@ -1,0 +1,30 @@
+{
+  "questions": 4646,
+  "bank": "22cfdcdc0c0bd8c211fafef283f8977f91608d794a2d833f85d4b04662006669",
+  "source": {
+    "ilm/visual_lm/stage_reader.py": "d2109f1773da7195dc11a8d1f209c1a9f15e34623f5d84055d346014a3ae2a67",
+    "scripts/train_shared_stage_reader.py": "4af4a3b9d8112110340072c453ae98b66268a110f91d622c8c9cfa786f190ce9"
+  },
+  "arms": {
+    "canonical-stage": {
+      "parameters": 393228,
+      "seconds": 23.707747070118785,
+      "iterations": 146,
+      "objective": 0.20246629043210113,
+      "training_correct": 4469,
+      "gradient_error": 6.857930889836439e-12,
+      "sha256": "9e06e4de84c774547b545bfb00e8beee0c063b883a63bf7be97d8e4413495d6a",
+      "bytes": 525589
+    },
+    "shared-stage": {
+      "parameters": 262152,
+      "seconds": 15.920516132377088,
+      "iterations": 104,
+      "objective": 0.1680310351717263,
+      "training_correct": 4545,
+      "gradient_error": 1.0157935603771762e-10,
+      "sha256": "2cce3919a17bd5b57bdc656821d2e84931be92c4040128437729ae7df31efd0a",
+      "bytes": 292599
+    }
+  }
+}

@@ -99,6 +99,13 @@ class ModifierReader:
                 d["groups"], d["offsets"][:-1], d["offsets"][1:], strict=True
             ):
                 anchors[g].append(tuple(map(int, d["forms"][a:b])))
-            if d["coef"].shape != (12, cls.dimensions) or d["bias"].shape != (12,):
+            mode = str(d["mode"])
+            impl = cls
+            if mode in {"shared-stage", "canonical-stage"}:
+                from ilm.visual_lm.stage_reader import StageReader
+
+                impl = StageReader
+            rows = 8 if mode == "shared-stage" else 12
+            if d["coef"].shape != (rows, cls.dimensions) or d["bias"].shape != (rows,):
                 raise ValueError("Incompatible visual request model")
-            return cls(anchors, str(d["mode"]), d["coef"], d["bias"])
+            return impl(anchors, mode, d["coef"], d["bias"])
