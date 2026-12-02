@@ -34,7 +34,11 @@ def main():
         choices=("reader", "literal", "learned", "ordinary", "witnessed", "opening"),
         default="reader",
     )
+    parser.add_argument("--evidence", choices=("selected", "whole"), default="selected",
+                        help="Evidence presented to the clause-opening writer")
     args = parser.parse_args()
+    if args.evidence == "whole" and args.writer != "opening":
+        parser.error("Whole-page evidence requires --writer opening")
     if args.output.resolve() in {args.page.resolve(), args.question.resolve()}:
         parser.error("Choose a separate output path for the answer")
     torch.set_num_threads(1)
@@ -57,7 +61,9 @@ def main():
                 from ilm.visual_lm.natural_reason import read_runs
 
                 writer = OpeningWriter(MODELS / "attested_openings")
-                groups, _ = writer.answer(read_runs(page)[0], selected, "context")
+                head, *body = read_runs(page)
+                evidence = selected if args.evidence == "selected" else [run for line in body for run in line]
+                groups, _ = writer.answer(head, evidence, "context")
                 answer = grouped_picture(groups)
             elif selected and args.writer != "reader":
                 writer = ClauseBoundaryWriter(
