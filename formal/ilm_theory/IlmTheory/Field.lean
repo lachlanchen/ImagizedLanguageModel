@@ -226,4 +226,30 @@ theorem linrec_is_bank_of_fields (A P : Matrix n n ℝ) (d : n → ℝ) (hP : Is
 
 end Linear
 
+section ScaleVectors
+
+/-- With one number for a sign, how its weight divides among the time scales is the same for every sign: whatever the
+readout's weights `w₁`, `w₂` at two scales, two signs' weights there stand in one proportion. -/
+theorem shared_vector_same_division {σ : Type*} (w₁ w₂ : ℝ) (v : σ → ℝ) (c c' : σ) :
+    (w₁ * v c) * (w₂ * v c') = (w₂ * v c) * (w₁ * v c') := by ring
+
+/-- With a number for each sign at each scale (`field_scale_vectors` in `ilm/mixer.py`) two signs can divide
+themselves differently, one wholly in the fast scale and the other wholly in the slow one, which no readout of one
+number a sign reproduces. -/
+theorem scale_vectors_divide_freely :
+    ∃ v₁ v₂ : Bool → ℝ, ¬ ∃ (w₁ w₂ : ℝ) (v : Bool → ℝ), ∀ c, v₁ c = w₁ * v c ∧ v₂ c = w₂ * v c := by
+  refine ⟨fun c => cond c 1 0, fun c => cond c 0 1, ?_⟩
+  rintro ⟨w₁, w₂, v, h⟩
+  have a : (1 : ℝ) = w₁ * v true ∧ (0 : ℝ) = w₂ * v true := h true
+  have b : (0 : ℝ) = w₁ * v false ∧ (1 : ℝ) = w₂ * v false := h false
+  rcases mul_eq_zero.mp a.2.symm with h0 | h0
+  · have h1 := b.2
+    rw [h0, zero_mul] at h1
+    exact one_ne_zero h1
+  · have h1 := a.1
+    rw [h0, mul_zero] at h1
+    exact one_ne_zero h1
+
+end ScaleVectors
+
 end IlmTheory.Field
