@@ -86,7 +86,7 @@ class OriginProseWriter(nn.Module):
         ), state
 
     @torch.inference_mode()
-    def write(self, q, keys, vals, limit=140):
+    def write(self, q, keys, vals, limit=140, *, unique_sources=False):
         device = self.atlas.device
 
         def batch(strips):
@@ -111,14 +111,19 @@ class OriginProseWriter(nn.Module):
         state = None
         pieces = []
         path = []
+        used = set()
         atlas = self.atlas.detach().cpu().numpy()
         for _ in range(limit):
             logits, state = self.decode(mem, prev, state)
+            if unique_sources and used:
+                logits[..., list(used)] = -torch.inf
             prev = logits.argmax(-1)
             action = int(prev.item())
             path.append(action)
             if action == 0:
                 break
+            if unique_sources and action >= self.copy_start:
+                used.add(action)
             pieces.append(
                 vals[action - self.copy_start]
                 if action >= self.copy_start
@@ -127,3 +132,18 @@ class OriginProseWriter(nn.Module):
         return (
             np.concatenate(pieces) if pieces else np.empty((0, 32, 32), np.uint8)
         ), path
+
+
+class PageInventoryWriter(OriginProseWriter):
+    """Condition every writing decision on a permutation-invariant visual overview of the labelled rows."""
+
+    def __init__(self, atlas, inventory, width=96):
+        super().__init__(atlas, repeated=True, width=width)
+        self.inventory = inventory
+        self.overview = nn.Linear(256, width, bias=False)
+
+    def encode(self, question, keys, values, valid, first_target=None):
+        memory, first = super().encode(question, keys, values, valid, first_target)
+        q, rows, addresses, mask = memory
+        overview = self.overview((keys * valid[:, :, None]).sum(1))
+        return (q + float(self.inventory) * overview, rows, addresses, mask), first
