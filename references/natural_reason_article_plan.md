@@ -1,3 +1,5 @@
 # Reading edition after the natural-dictionary trials
 
 Revise the English results on page 7 in place. Preserve the earlier recovery of two source facts in prose and the archived previous figure. Replace its lead illustration with direct output from natural paragraphs, a chart of the blinded full and partial readings and the whole-paragraph baseline. The abstract and discussion should distinguish complete quotation from free explanation. Archive the current PDF first. Verify the count table against frozen judgments, each printed bitmap against its original, the editable chart against its data and the two rebuilt PDF aliases against the single local delivery.
+
+The registered crop trial introduces a third, disjoint 24-family panel. Update the same English page and abstract. Use the first new family to show both free answers, record the gain and the failure of the twelve-case target, and state that each credited crop-trained answer is a contiguous source quotation. The middle and lower panels retain the direct comparison with full paragraphs on the second cohort. Bind the chart, source PNGs and the one changed disabled-route replay to the newly archived results.

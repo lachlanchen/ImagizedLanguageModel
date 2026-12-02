@@ -18,7 +18,15 @@ def main():
     p.add_argument("--model", type=Path)
     p.add_argument(
         "--arm",
-        choices=("common", "editorial", "source", "contextual", "minimal"),
+        choices=(
+            "common",
+            "editorial",
+            "source",
+            "contextual",
+            "minimal",
+            "crop",
+            "whole",
+        ),
         default="editorial",
     )
     a = p.parse_args()
@@ -30,7 +38,14 @@ def main():
             words, _ = reader.answer(page, question)
             stopped = True
         else:
-            writer = VisualAnswerer.load(a.model or MODELS, a.arm)
+            if a.arm in {"crop", "whole"}:
+                writer = VisualAnswerer.load(
+                    a.model or MODELS.with_name("visual_suffix_writer"),
+                    a.arm,
+                    atlas_path=MODELS / "atlas.zip",
+                )
+            else:
+                writer = VisualAnswerer.load(a.model or MODELS, a.arm)
             words, stopped = writer.answer(page, question)
     a.output.parent.mkdir(parents=True, exist_ok=True)
     picture(words).save(a.output)
