@@ -297,6 +297,8 @@ def main():
             assert sha256(raw).hexdigest()==transform['raw_sha']
             with Image.open(BytesIO(raw)) as im:
                 pix=np.array(im.convert('L'))
+            if transform.get('last_line'):
+                pix=pix[-32:]
             cells=[]
             for top in range(0,pix.shape[0],32):
                 gap=7

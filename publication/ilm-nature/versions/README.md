@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-03 | [30a135ce](https://github.com/lachlanchen/ImagizedLanguageModel/commit/30a135ce) | [Changing a cause, 18 pages](2026-12-03-30a135ce/reading.pdf) | Before the local phrase-rewrite result |
 | 2026-12-03 | [576a848d](https://github.com/lachlanchen/ImagizedLanguageModel/commit/576a848d) | [Quoting an explanation, 18 pages](2026-12-03-576a848d/reading.pdf) | Before the change-of-cause trial |
 | 2026-12-03 | [1f020828](https://github.com/lachlanchen/ImagizedLanguageModel/commit/1f020828) | [Natural quotations, 18 pages](2026-12-03-1f020828/reading.pdf) | Before the matched optical crop result |
 | 2026-12-03 | [f79f1372](https://github.com/lachlanchen/ImagizedLanguageModel/commit/f79f1372) | [Paired historical requests, 18 pages](2026-12-03-f79f1372/reading.pdf) | Before the natural-paragraph comparison |

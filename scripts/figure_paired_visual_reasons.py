@@ -21,14 +21,15 @@ def main():
     rows = json.loads((RESULT / "outputs.json").read_text())["entries"]
     grades = json.loads((RESULT / "first_assessment.json").read_text())["grades"]
     plate = Plate("When_the_reason_changes", 274)
-    plate.text(0, 0, "a   A successful quotation about serrano", 12, True)
-    plate.text(0, 21, "Earlier crop-trained writer", 8.7)
-    plate.text(0, 51, "b   Two explanations of henid after paired training", 12, True)
-    plate.text(0, 72, "Original page", 8.7)
-    plate.text(0, 99, "Edited page", 8.7)
+    plate.text(0, 0, "a   One local rewrite on an etymology page", 12, True)
+    plate.text(0, 18, "Selected line", 8.7)
+    plate.text(0, 41, "Same line after rewriting", 8.7)
+    plate.text(0, 66, "b   Two explanations of henid after paired training", 12, True)
+    plate.text(0, 86, "Original page", 8.7)
+    plate.text(0, 111, "Edited page", 8.7)
     plate.text(
         0,
-        133,
+        143,
         "c   Complete answers on eight previously unused headword families",
         12,
         True,
@@ -36,18 +37,24 @@ def main():
     compact = ARCHIVE.with_name("paired_reason_display_ink.zip")
     transforms = []
     with ZipFile(compact, "w", ZIP_DEFLATED) as out:
-        for archive, member, y in [
-            (
-                ARCHIVE.with_name("visual_suffix_writer_v1_outputs.zip"),
-                "00/crop.png",
-                17,
-            ),
-            (ARCHIVE, "01/original/paired.png", 69),
-            (ARCHIVE, "01/edited/paired.png", 96),
+        examples = ARCHIVE.with_name("grounded_optical_examples.zip")
+        for archive, member, y, last_line in [
+            (examples, "etymology/02/original/contextual.png", 14, True),
+            (examples, "etymology/02/original/rewrite.png", 37, True),
+            (ARCHIVE, "01/original/paired.png", 83, False),
+            (ARCHIVE, "01/edited/paired.png", 108, False),
         ]:
             with ZipFile(archive) as z:
                 raw = z.read(member)
-            data = tighten(raw)
+            display = raw
+            if last_line:
+                with Image.open(BytesIO(raw)) as im:
+                    buf = BytesIO()
+                    im.crop((0, im.height - 32, im.width, im.height)).save(
+                        buf, format="PNG"
+                    )
+                    display = buf.getvalue()
+            data = tighten(display)
             h = sha256(data).hexdigest()
             dest = h + ".png"
             out.writestr(dest, data)
@@ -64,6 +71,7 @@ def main():
                     archive=archive.name,
                     member=member,
                     raw_sha=sha256(raw).hexdigest(),
+                    last_line=last_line,
                     compact=dest,
                 )
             )
@@ -93,7 +101,7 @@ def main():
             "Entire supplied paragraph",
         ],
         series,
-        top=153,
+        top=159,
         scale=29,
         axis_max=9,
     )
