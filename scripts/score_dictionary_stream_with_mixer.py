@@ -100,8 +100,8 @@ def main():
         def bitmap_of(array):
             return hashlib.sha256(array.tobytes()).hexdigest()
         bank_shapes = {bitmap_of(row) for row in bank}
-        held_counts = Counter(c for _, window in held for c in window[1:])
-        centred = {c: bitmap_of(tile(c)) for c in counts_c.keys() | held_counts.keys()}
+        held_characters = {c for _, window in held for c in window}
+        centred = {c: bitmap_of(tile(c)) for c in counts_c.keys() | held_characters}
         bank_classes = {c for c,h in centred.items() if h in bank_shapes}
         train_shapes = {centred[c] for c in counts_c}
         missing_shapes = bank_shapes - train_shapes
