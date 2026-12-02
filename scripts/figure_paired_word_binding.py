@@ -340,9 +340,11 @@ def material(root):
     return conditional_counts(root, eligible), series, details, blobs, hashes
 
 
-def check_exports(folder, series, details, blobs):
+def check_exports(
+    folder, series, details, blobs, *, name=NAME, categories=CATEGORIES, tick=100
+):
     slide = "ppt/slides/slide1.xml"
-    with ZipFile(folder / (NAME + ".pptx")) as z:
+    with ZipFile(folder / (name + ".pptx")) as z:
         node = ET.fromstring(z.read(slide))
         (c,) = node.findall(".//c:chart", NS)
         rid = "{" + NS["r"] + "}"
@@ -361,7 +363,7 @@ def check_exports(folder, series, details, blobs):
                 )
             ):
                 require(s.findtext("c:tx/c:v", namespaces=NS) == label, "Wrong legend")
-                for key, expected in (("cat", CATEGORIES), ("val", values)):
+                for key, expected in (("cat", categories), ("val", values)):
                     require(
                         plot_values(s, key) == list(map(str, expected)),
                         "Chart cache differs",
@@ -383,7 +385,7 @@ def check_exports(folder, series, details, blobs):
         for pic, b in zip(node.findall(".//p:pic", NS), blobs, strict=True):
             rel = pic.find("p:blipFill/a:blip", NS).attrib[rid + "embed"]
             require(z.read(resolve_member(z, slide, rel)) == b, "Wrong slide pixels")
-    with fitz.open(folder / (NAME + ".pdf")) as doc:
+    with fitz.open(folder / (name + ".pdf")) as doc:
         page = doc[0]
         require(
             len(doc) == 1 and page.rect == fitz.Rect(0, 0, 492, 420),
@@ -394,7 +396,7 @@ def check_exports(folder, series, details, blobs):
             w for w in page.get_text("words") if w[4].isdigit() and 55 < w[1] < 125
         ]
         ticks = {w[4]: w[1] for w in numbers if w[2] < 38}
-        unit = (ticks["0"] - ticks["100"]) / 100
+        unit = (ticks["0"] - ticks[str(tick)]) / tick
         bars = [
             d["rect"]
             for d in page.get_drawings()
@@ -428,7 +430,7 @@ def check_exports(folder, series, details, blobs):
                 )
         pix = page.get_pixmap(matrix=fitz.Matrix(4, 4))
         require(
-            pixels((folder / (NAME + ".png")).read_bytes())
+            pixels((folder / (name + ".png")).read_bytes())
             == ((pix.width, pix.height), pix.samples),
             "PNG differs from PDF",
         )

@@ -89,3 +89,5 @@ The 24-page edition at `030bb18a` contains the lexical derivation study and the 
 The 24-page edition at `81eac639` reports the prospective dictionary explanation results before the paired word-binding and Wikipedia coverage studies. [Reading PDF](2026-12-03-81eac639/reading.pdf)
 
 The 25-page edition at `31ffd97b` shows the archived duodenum exchange and complete Grishaverse answer before the next-word diagnosis. [Reading PDF](2026-12-03-31ffd97b/reading.pdf)
+
+The 25-page edition at `1b776d5a` includes the conditional-word diagnosis before the flexible span comparison. [Reading PDF](2026-12-03-1b776d5a/reading.pdf)
