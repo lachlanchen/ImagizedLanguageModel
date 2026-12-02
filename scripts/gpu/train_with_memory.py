@@ -159,11 +159,13 @@ def main():
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
     ckpt = out / "checkpoint.pt"
     step, trained = 0, 0.0
+    sample_state = None
     if ckpt.exists():
         ck = torch.load(ckpt, map_location=dev, weights_only=False)
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
         step, trained = ck["step"], ck["trained_seconds"]
+        sample_state = ck.get("sample_state")
         log(f"resumed at step {step}, {trained:.0f} s trained")
     budget = a.hours * 3600
     tr = torch.from_numpy(train)
@@ -181,7 +183,8 @@ def main():
                 pn[s + 1 : s + len(x)] = lp[torch.arange(len(x) - 1), x[1:]].exp().double().cpu().numpy()
         model.train()
         pn = np.maximum(pn[1:], 1e-12)
-        res = dict(network=float(-np.log2(pn).mean() / chars_per_token))
+        res = dict(network=float(-np.log2(pn).mean() / chars_per_token),
+                   network_second_half=float(-np.log2(pn[len(pn) // 2:]).mean() / chars_per_token))
         if pm_held is not None:
             pm = pm_held[1:].astype(np.float64)
             half = len(pn) // 2
@@ -201,7 +204,9 @@ def main():
         return res
 
     gen = torch.Generator().manual_seed(a.seed + step)
-    last_eval, t_run = -1e9, time.time()
+    if sample_state is not None:
+        gen.set_state(sample_state.cpu())
+    last_eval, t_run = (trained if step else -1e9), time.time()
     model.train()
     while True:
         now = trained + (time.time() - t_run)
@@ -210,7 +215,10 @@ def main():
             with open(out / "log.jsonl", "a") as f:
                 f.write(json.dumps(rec) + "\n")
             log(json.dumps(rec))
-            torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), step=step, trained_seconds=now), ckpt)
+            staged = ckpt.with_suffix(".next.pt")
+            torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), step=step,
+                            sample_state=gen.get_state(), trained_seconds=now), staged)
+            staged.replace(ckpt)
             last_eval = now
             if now >= budget:
                 break

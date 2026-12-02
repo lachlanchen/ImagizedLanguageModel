@@ -55,7 +55,7 @@ def token_prefix(root):
             if not chunk:
                 raise ValueError("Training prefix exhausted")
             carry += chunk
-            cut = BOUNDARY.search(carry, 200_000)
+            cut = BOUNDARY.search(carry, len(carry) - 40_000)
             if cut is None:
                 continue
             part, carry = carry[:cut.end()], carry[cut.end():]
