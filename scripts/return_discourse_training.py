@@ -99,6 +99,15 @@ def main(owner):
                 return
             time.sleep(45)
         arms = read_results()
+        from scripts.transfer_discourse_twins import emit
+        import torch
+
+        torch.set_num_threads(1)
+        emit(WORK)
+        transfer = json.loads((WORK / "dictionary-transfer/emissions.json").read_text())
+        if transfer["cases"] != 48 or len(transfer["ledger"]) != 144:
+            raise ValueError("Incomplete arm-masked dictionary transfer")
+
         parts = [
             "@claude Both million-pair visual writers have completed on the workstation."
         ]
@@ -112,14 +121,22 @@ def main(owner):
             )
         parts.append(
             "These are DiscoFuse development results. Dictionary transfer and comparative "
-            "efficiency require their separate evaluations. The original model-emitted pixels "
+            "efficiency require their separate evaluations. The arm-masked dictionary panel now contains "
+            "144 responses for 48 pages awaiting review. The original model-emitted pixels "
             "and both terminal weights have been verified locally."
         )
         tag = "<!-- discofuse-paired-terminal-" + arms["paired"]["sha256"][:16] + " -->"
         url = post_once("\n\n".join(parts), tag)
         from scripts.train_discourse_twins import save_json
 
-        save_json(delivery, dict(arms=arms, coordination_url=url))
+        save_json(
+            delivery,
+            dict(
+                arms=arms,
+                transfer_packet_sha256=transfer["blind"],
+                coordination_url=url,
+            ),
+        )
 
 
 if __name__ == "__main__":
