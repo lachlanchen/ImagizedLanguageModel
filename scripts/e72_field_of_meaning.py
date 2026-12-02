@@ -5,7 +5,7 @@ the first 2^26 tokens of MiniMind's token stream (data/e65/tokens.raw) once, wit
     tok_field       the field of the signs' company vectors at four rates, its shared readout and one per kind of last sign
     tok_field_bag   the same with the passage superposed (bag=16)
 
-    python3 -W ignore scripts/e72_field_of_meaning.py <arm>   one arm (not run again once its bits are saved)
+    python3 -W ignore scripts/e72_field_of_meaning.py <arm>   one arm (not run again once its bits are saved; resumes from data/e72/<arm>_state)
     python3 -W ignore scripts/e72_field_of_meaning.py         assemble references/evidence/e72_field_of_meaning/result.json
 """
 
@@ -45,15 +45,34 @@ def run(arm):
     extra = dict(FIELD, field_vectors=mixer.neighbour_vectors(first, n))
     if arm == "tok_field_bag":
         extra.update(e69.BAG)
+    state, part = WORK / f"{arm}_state", WORK / f"{arm}_part.npy"
+    if (state / "progress.json").exists() and not (state / "saving").exists() and part.exists():  # resume after a restart of the machine
+        m = mixer.Mixer.load(state)
+        prog = json.loads((state / "progress.json").read_text())
+        done, cpu0 = prog["done"], prog["cpu_seconds"]
+        got = np.load(part)
+    else:
+        m = mixer.Mixer(mixer.tree_by_likeness(counts, mixer.neighbour_vectors(first, n)), table, content=mixer.content_signs(counts), page_sign=line_end, **dict(S["model"], bits=BITS), **extra)
+        done, cpu0 = 0, 0.0
+        got = np.zeros(N, np.float32)
     t0 = time.process_time()
-    m = mixer.Mixer(mixer.tree_by_likeness(counts, mixer.neighbour_vectors(first, n)), table, content=mixer.content_signs(counts), page_sign=line_end, **dict(S["model"], bits=BITS), **extra)
-    got = np.zeros(N, np.float32)
-    for a in range(0, N, STEP):
+    for a in range(done, N, STEP):
         got[a : a + STEP] = m.read(ids, a, a + STEP)
-        print(json.dumps(dict(arm=arm, signs=a + STEP, last=round(float(got[a : a + STEP].mean()), 4), cpu_seconds=round(time.process_time() - t0))), flush=True)
-    cpu = time.process_time() - t0
+        print(json.dumps(dict(arm=arm, signs=a + STEP, last=round(float(got[a : a + STEP].mean()), 4), cpu_seconds=round(cpu0 + time.process_time() - t0))), flush=True)
+        if (a + STEP) % (1 << 24) == 0 and a + STEP < N:  # a saved state every 2^24 tokens: the machine restarts without notice
+            state.mkdir(parents=True, exist_ok=True)
+            (state / "saving").write_text("")
+            m.save(state)
+            np.save(part, got)
+            (state / "progress.json").write_text(json.dumps(dict(done=a + STEP, cpu_seconds=cpu0 + time.process_time() - t0)) + "\n")
+            (state / "saving").unlink()
+    cpu = cpu0 + time.process_time() - t0
     np.save(WORK / f"{arm}.tmp.npy", got)
     (WORK / f"{arm}.tmp.npy").rename(out)
+    import shutil
+
+    shutil.rmtree(state, ignore_errors=True)
+    part.unlink(missing_ok=True)
     (WORK / f"{arm}.json").write_text(json.dumps(dict(cpu_seconds=cpu, peak_gb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, cells=int(m.start[-1]), field_weights=int(m.fw.size + m.fgw.size))) + "\n")
 
 
