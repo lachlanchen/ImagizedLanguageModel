@@ -2,7 +2,6 @@
 
 import copy
 import json
-import os
 import resource
 import time
 import zipfile
@@ -28,13 +27,7 @@ from scripts.natural_reason_data import (
 )
 
 
-def fit():
-    if (RESULT / "fit.json").exists() or list(MODELS.glob("*.safetensors")):
-        raise FileExistsError("Preserve completed weights")
-    MODELS.mkdir(parents=True, exist_ok=True)
-    RESULT.mkdir(parents=True, exist_ok=True)
-    torch.set_num_threads(2)
-    torch.manual_seed(SEED)
+def training_corpus():
     labels = {r["source_sha"]: r for r in records(LABELS)}
     source_rows = [
         r
@@ -57,6 +50,24 @@ def fit():
         )
     if len(source_rows) != 662 or sum(bool(r[3]) for r in corpus) != 31:
         raise ValueError("Training panel changed")
+    return corpus
+
+
+def matrix(rows, pad):
+    data = torch.full((len(rows), max(map(len, rows))), pad, dtype=torch.long)
+    for i, r in enumerate(rows):
+        data[i, : len(r)] = torch.tensor(r)
+    return data
+
+
+def fit():
+    if (RESULT / "fit.json").exists() or list(MODELS.glob("*.safetensors")):
+        raise FileExistsError("Preserve completed weights")
+    MODELS.mkdir(parents=True, exist_ok=True)
+    RESULT.mkdir(parents=True, exist_ok=True)
+    torch.set_num_threads(2)
+    torch.manual_seed(SEED)
+    corpus = training_corpus()
     sort_key = lambda w: sha256(w).digest()
     atlas = [b""] + sorted({w for _, _, s, a in corpus for w in s + a}, key=sort_key)
     ids = {w: i for i, w in enumerate(atlas)}
@@ -68,12 +79,6 @@ def fit():
         for i, w in enumerate(atlas[1:], 1):
             z.writestr(f"{i:06d}.ink", w)
     feats = torch.from_numpy(np.stack([shape(w) for w in atlas + others]))
-
-    def matrix(rows, pad):
-        data = torch.full((len(rows), max(map(len, rows))), pad, dtype=torch.long)
-        for i, r in enumerate(rows):
-            data[i, : len(r)] = torch.tensor(r)
-        return data
 
     src = matrix([[ids[w] for w in s] for s, _, _, _ in corpus], -2)
     regions = matrix([types for _, types, _, _ in corpus], 0)

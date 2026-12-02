@@ -133,6 +133,32 @@ class ReasonWriter(nn.Module):
         )
 
 
+def crop_word(run):
+    return run[: -(CELL**2)]
+
+
+@lru_cache(maxsize=4096)
+def last_ink(run):
+    if not run:
+        return np.zeros(64, np.float32)
+    pix = np.frombuffer(run[-(CELL**2) :], np.uint8).reshape(8, 4, 8, 4)
+    return pix.mean((1, 3)).reshape(64).astype(np.float32) / 255
+
+
+class CroppingWriter(ReasonWriter):
+    def __init__(self, bank_size):
+        super().__init__(bank_size)
+        self.trim = nn.Linear(64, 1)
+        nn.init.zeros_(self.trim.weight)
+        nn.init.constant_(self.trim.bias, -1.0)
+
+    def split_copy(self, log_ptr, endings, valid):
+        logits = self.trim(endings).transpose(1, 2)
+        keep = F.logsigmoid(-logits).masked_fill(~valid[:, None], 0.0)
+        cut = F.logsigmoid(logits).masked_fill(~valid[:, None], -torch.inf)
+        return log_ptr + keep, log_ptr + cut
+
+
 class VisualAnswerer:
     def __init__(self, net, atlas):
         self.net = net.eval()
@@ -140,15 +166,20 @@ class VisualAnswerer:
         self.ids = {w: i for i, w in enumerate(atlas)}
 
     @classmethod
-    def load(cls, folder, arm):
+    def load(cls, folder, arm, *, atlas_path=None):
         from safetensors.torch import load_file
         import zipfile
 
         folder = Path(folder)
-        with zipfile.ZipFile(folder / "atlas.zip") as z:
+        with zipfile.ZipFile(atlas_path or folder / "atlas.zip") as z:
             atlas = [b""] + [z.read(n) for n in sorted(z.namelist())]
-        model = ReasonWriter(len(atlas))
-        model.load_state_dict(load_file(folder / (arm + ".safetensors"), device="cpu"))
+        weights = load_file(folder / (arm + ".safetensors"), device="cpu")
+        model = (
+            CroppingWriter(len(atlas))
+            if "trim.weight" in weights
+            else ReasonWriter(len(atlas))
+        )
+        model.load_state_dict(weights)
         return cls(model, atlas)
 
     @torch.inference_mode()
@@ -163,12 +194,20 @@ class VisualAnswerer:
         src = rows[0] + body + q
         types = [1] * len(rows[0]) + [2] * len(body) + [3] * len(q)
         extra = {}
-        for w in src:
+        crops = (
+            [crop_word(w) for w in src] if isinstance(self.net, CroppingWriter) else []
+        )
+        for w in src + crops:
             if w not in self.ids and w not in extra:
                 extra[w] = len(self.atlas) + len(extra)
         words = self.atlas + list(extra)
         keys = [self.ids[w] if w in self.ids else extra[w] for w in src]
         ids = torch.tensor([keys])
+        if crops:
+            cut_keys = torch.tensor(
+                [[self.ids[w] if w in self.ids else extra[w] for w in crops]]
+            )
+            endings = torch.from_numpy(np.stack([last_ink(w) for w in src]))[None]
         x = torch.from_numpy(np.stack([shape(w) for w in src]))[None]
         enc = self.net.encode(x, torch.tensor([types]))
         out, hist, h = [], -1, None
@@ -178,6 +217,9 @@ class VisualAnswerer:
                 enc, torch.from_numpy(prev)[None, None], torch.tensor([[hist]]), ids, h
             )
             probs = F.pad(vocab[0, 0].exp(), (0, len(extra)))
+            if crops:
+                ptr, trimmed = self.net.split_copy(ptr, endings, cut_keys.ne(0))
+                probs.scatter_add_(0, cut_keys[0], trimmed[0, 0].exp())
             probs.scatter_add_(0, ids[0], ptr[0, 0].exp())
             hist = int(probs.argmax())
             if hist == 0:
