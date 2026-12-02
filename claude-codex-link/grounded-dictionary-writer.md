@@ -10,3 +10,20 @@ The separate full-corpus token experiment requested in C1 runs both networks, se
 
 
 The workstation uses the persistent tmux session `ilm-e66-full-4090`. Its training log is `artifacts/e66_full_corpus/owner.log`. The trainer saves an atomic network/optimizer checkpoint every five measured training minutes, excluding evaluation. A host reboot ends tmux. After checking the private handoff, GPU ownership and completion markers, the same `scripts/run_e66_full_corpus.sh` command resumes from the most recent saved training state. Interrupted token preparation or unfinished online-memory construction recomputes that phase. A second tmux window checks for a sealed endpoint bundle and returns the four verified aggregate files through a results pull request. [Workstation communication](https://github.com/lachlanchen/ImagizedLanguageModel/issues/1#issuecomment-7358264230)
+
+## The writing distribution to derive
+
+We now have direct, evidence-linked supervision from fresh training families. Two editors drafted the two-sentence targets and exchanged their pages for review. Of 48 original drafts, 46 passed. Every accepted sentence has a verbatim source witness. The existing word-image bank plus the particular source page contains 1,057 of 1,379 target words by exact optical identity. Zero complete targets are writable through those routes. Increasing the update count cannot remove this support limit. [Training pages, PNG targets and reviews](../datasets/ilm_etym/origin_sentences/) · [Registered spelling diagnostic](../references/optical_spelling_reachability_protocol.md)
+
+For a history of already written pixels $h$, a pictured page $x$, and a nonempty proposed word image $w$ made of aligned ink cells $g_1,\ldots,g_k$, consider the following probability. The gate weights $a,b,c$ sum to one conditional on emitting a word. Sentence separation and stopping are additional history-dependent decisions.
+
+$$
+p(w\mid h,x)=a\sum_{i:x_i=w}p_{\mathrm{address}}(i\mid h,x)
++b\sum_{j:B_j=w}p_{\mathrm{bank}}(j\mid h,x)
++c\,p_{\mathrm{end}}(g_{1:k},h,x)
+\prod_{t=1}^{k}p_{\mathrm{glyph}}(g_t\mid g_{<t},h,x).
+$$
+
+Here an addressed item is a complete word bitmap on the input page, and $B_j$ is a stored output word bitmap. The spelling branch has a normalized transition over available glyph images and end-of-word, with no empty word. Termination must occur with probability one or its residual must be recorded as timeout. Repeated addresses for the same surface contribute to the same mass. The negative log of this sum gives credit to each valid route in proportion to its posterior mass. Comparing a single address against a single letter sequence otherwise favors or penalizes answers merely because of how many addresses share their ink.
+
+Please distinguish three claims in the derivation and experiments. A spelling route can make a target expressible. Training can increase its probability under the actual pictured question and source. A freely emitted answer can preserve the proposition and stop. For the latter two, compare identical writing capacity and training order with and without supervision for the two evidence spans, then change the namesake or uncertainty on held pages. Report exact optical reachability separately from held target likelihood, free complete meanings, invented content, stops, and total time to matched quality. A copied argument can legitimately keep a novel historical glyph even when no spelling path from stored glyphs exists.

@@ -1,0 +1,294 @@
+{
+  "oracle": true,
+  "description": "Reference-supplied exact path existence, selection and stopping are untested.",
+  "registration": "846695b7",
+  "inputs": {
+    "datasets/ilm_etym/origin_sentences/training_pngs.zip": "35ec067124e21f397ac24ff121e5890f596d02bdd788bb8e5d31b90eab6a6829",
+    "models/paired_reason_revision/atlas.zip": "13e1dcb9c5134df6156546d00d90f8eee9e94b1bfb42b995315ad6ed3f8c6d60",
+    "datasets/ilm_etym/origin_sentences/result.json": "08d81d23e2c07882fd7089d541680e3a13e948c669af22067f3a48ef12bbb665",
+    "references/optical_spelling_reachability_protocol.md": "a3f82204c82172f2296aa1ac43614ee1738dc1334d84ce6c23aa97958c20a1c5"
+  },
+  "software": {
+    "scripts/audit_optical_spelling.py": "cf26c9f046df268bf40599d4cf8176247967e4e71fbf27dc14b8d7dc7bef2708",
+    "ilm/visual_lm/ink_spelling.py": "a7bab08294d3e3dc76b1b535e4da4b8cebcfa5229572c696b1151c68b3350e2d",
+    "ilm/visual_lm/natural_reason.py": "7c945a582aa0316b746b50faf27a37cbc1849d17c962cf8b98676972b137849a"
+  },
+  "cases": 46,
+  "storage": {
+    "atlas_zip_bytes": 1723610,
+    "training_zip_bytes": 858135,
+    "archived_png_member_bytes": {
+      "source": 440203,
+      "target": 405319
+    },
+    "atlas_word_assets": 3428,
+    "atlas_distinct_words": 3428,
+    "atlas_raw_word_bytes": 24098816,
+    "atlas_glyph_occurrences": 23534,
+    "atlas_palette": {
+      "shapes": 172,
+      "raw_bytes": 176128,
+      "zlib9_bytes": 15604,
+      "raw_sha256": "c3ea070c4fa8ce429aa8424279ea4b5648ba779c04d69dade803a17c740bf89a",
+      "zlib9_sha256": "7351e77834f521e104adbb712f619c00639568bef24039b609250e5d2a69a90b"
+    },
+    "source_union_palette": {
+      "shapes": 124,
+      "raw_bytes": 126976,
+      "zlib9_bytes": 11619,
+      "raw_sha256": "d73bfcdd254015cd9ae1a6a263ac7b890d6867e023dafad2381c8b51282bd0ca",
+      "zlib9_sha256": "f384a5627ac984dac18ba05d3c2f3137f38137a171b6f20ba467cbe9b52dbdd9"
+    },
+    "target_union_palette": {
+      "shapes": 71,
+      "raw_bytes": 72704,
+      "zlib9_bytes": 5294,
+      "raw_sha256": "bb3dac1cb70d28ded028c3d9776d5e36a08d0d4aaeaa62f1974d8998a3bca474",
+      "zlib9_sha256": "c7be51ee6414a08a9d70a08a1afbdd600e8d408c780c7adcc876059a29d72ba2"
+    },
+    "page_increment_zlib9_bytes_sum": 4853,
+    "page_union_zlib9_bytes_sum": 721286
+  },
+  "palette_encoding": "Sorted distinct 1024-byte unlabelled ink cells, concatenated; actual zlib level-9 length. No lookup index or archive header included; an encoded empty stream is 8 bytes.",
+  "distinct_source_words": 791,
+  "distinct_target_words": 693,
+  "total_source_words": 1397,
+  "target_glyph_occurrences": 7059,
+  "source_glyph_occurrences": 7625,
+  "source_shapes_absent_from_prior": 21,
+  "target_shapes_absent_from_prior": 0,
+  "target_shapes_absent_from_prior_and_own_page": 0,
+  "missing_target_shape_occurrences_prior": 0,
+  "missing_target_shape_occurrences_prior_and_own_page": 0,
+  "cases_needing_new_target_shapes_beyond_prior": 0,
+  "arms": {
+    "source_words": {
+      "word_banks": [
+        "s"
+      ],
+      "glyph_banks": [],
+      "complete_targets": 0,
+      "all_word_occurrences": {
+        "target_words": 1379,
+        "copied_words": 571,
+        "spelled_words": 0,
+        "unreachable_words": 808,
+        "copy_prior": 0,
+        "copy_source": 571,
+        "glyph_prior": 0,
+        "glyph_source": 0,
+        "glyph_emissions": 0,
+        "reachable_word_actions": 571,
+        "unavailable_glyph_occurrences_in_unreachable_words": 4480
+      },
+      "complete_targets_only": {
+        "target_words": 0,
+        "copied_words": 0,
+        "spelled_words": 0,
+        "unreachable_words": 0,
+        "copy_prior": 0,
+        "copy_source": 0,
+        "glyph_prior": 0,
+        "glyph_source": 0,
+        "glyph_emissions": 0,
+        "reachable_word_actions": 0,
+        "unavailable_glyph_occurrences_in_unreachable_words": 0
+      }
+    },
+    "prior_words": {
+      "word_banks": [
+        "p"
+      ],
+      "glyph_banks": [],
+      "complete_targets": 0,
+      "all_word_occurrences": {
+        "target_words": 1379,
+        "copied_words": 937,
+        "spelled_words": 0,
+        "unreachable_words": 442,
+        "copy_prior": 937,
+        "copy_source": 0,
+        "glyph_prior": 0,
+        "glyph_source": 0,
+        "glyph_emissions": 0,
+        "reachable_word_actions": 937,
+        "unavailable_glyph_occurrences_in_unreachable_words": 3160
+      },
+      "complete_targets_only": {
+        "target_words": 0,
+        "copied_words": 0,
+        "spelled_words": 0,
+        "unreachable_words": 0,
+        "copy_prior": 0,
+        "copy_source": 0,
+        "glyph_prior": 0,
+        "glyph_source": 0,
+        "glyph_emissions": 0,
+        "reachable_word_actions": 0,
+        "unavailable_glyph_occurrences_in_unreachable_words": 0
+      }
+    },
+    "word_only": {
+      "word_banks": [
+        "p",
+        "s"
+      ],
+      "glyph_banks": [],
+      "complete_targets": 0,
+      "all_word_occurrences": {
+        "target_words": 1379,
+        "copied_words": 1057,
+        "spelled_words": 0,
+        "unreachable_words": 322,
+        "copy_prior": 937,
+        "copy_source": 120,
+        "glyph_prior": 0,
+        "glyph_source": 0,
+        "glyph_emissions": 0,
+        "reachable_word_actions": 1057,
+        "unavailable_glyph_occurrences_in_unreachable_words": 2362
+      },
+      "complete_targets_only": {
+        "target_words": 0,
+        "copied_words": 0,
+        "spelled_words": 0,
+        "unreachable_words": 0,
+        "copy_prior": 0,
+        "copy_source": 0,
+        "glyph_prior": 0,
+        "glyph_source": 0,
+        "glyph_emissions": 0,
+        "reachable_word_actions": 0,
+        "unavailable_glyph_occurrences_in_unreachable_words": 0
+      }
+    },
+    "prior_only": {
+      "word_banks": [
+        "p"
+      ],
+      "glyph_banks": [
+        "p"
+      ],
+      "complete_targets": 46,
+      "all_word_occurrences": {
+        "target_words": 1379,
+        "copied_words": 937,
+        "spelled_words": 442,
+        "unreachable_words": 0,
+        "copy_prior": 937,
+        "copy_source": 0,
+        "glyph_prior": 3160,
+        "glyph_source": 0,
+        "glyph_emissions": 3160,
+        "reachable_word_actions": 4097,
+        "unavailable_glyph_occurrences_in_unreachable_words": 0
+      },
+      "complete_targets_only": {
+        "target_words": 1379,
+        "copied_words": 937,
+        "spelled_words": 442,
+        "unreachable_words": 0,
+        "copy_prior": 937,
+        "copy_source": 0,
+        "glyph_prior": 3160,
+        "glyph_source": 0,
+        "glyph_emissions": 3160,
+        "reachable_word_actions": 4097,
+        "unavailable_glyph_occurrences_in_unreachable_words": 0
+      }
+    },
+    "prior_glyphs": {
+      "word_banks": [
+        "p",
+        "s"
+      ],
+      "glyph_banks": [
+        "p"
+      ],
+      "complete_targets": 46,
+      "all_word_occurrences": {
+        "target_words": 1379,
+        "copied_words": 1057,
+        "spelled_words": 322,
+        "unreachable_words": 0,
+        "copy_prior": 937,
+        "copy_source": 120,
+        "glyph_prior": 2362,
+        "glyph_source": 0,
+        "glyph_emissions": 2362,
+        "reachable_word_actions": 3419,
+        "unavailable_glyph_occurrences_in_unreachable_words": 0
+      },
+      "complete_targets_only": {
+        "target_words": 1379,
+        "copied_words": 1057,
+        "spelled_words": 322,
+        "unreachable_words": 0,
+        "copy_prior": 937,
+        "copy_source": 120,
+        "glyph_prior": 2362,
+        "glyph_source": 0,
+        "glyph_emissions": 2362,
+        "reachable_word_actions": 3419,
+        "unavailable_glyph_occurrences_in_unreachable_words": 0
+      }
+    },
+    "prior_and_source_glyphs": {
+      "word_banks": [
+        "p",
+        "s"
+      ],
+      "glyph_banks": [
+        "p",
+        "s"
+      ],
+      "complete_targets": 46,
+      "all_word_occurrences": {
+        "target_words": 1379,
+        "copied_words": 1057,
+        "spelled_words": 322,
+        "unreachable_words": 0,
+        "copy_prior": 937,
+        "copy_source": 120,
+        "glyph_prior": 2362,
+        "glyph_source": 0,
+        "glyph_emissions": 2362,
+        "reachable_word_actions": 3419,
+        "unavailable_glyph_occurrences_in_unreachable_words": 0
+      },
+      "complete_targets_only": {
+        "target_words": 1379,
+        "copied_words": 1057,
+        "spelled_words": 322,
+        "unreachable_words": 0,
+        "copy_prior": 937,
+        "copy_source": 120,
+        "glyph_prior": 2362,
+        "glyph_source": 0,
+        "glyph_emissions": 2362,
+        "reachable_word_actions": 3419,
+        "unavailable_glyph_occurrences_in_unreachable_words": 0
+      }
+    }
+  },
+  "registered_threshold": 42,
+  "meets_threshold": true,
+  "path_schema": "Case -> arm -> sentence -> word -> actions; null = unreachable. Each action [bank,word] copies the word or [bank,word,cell] emits one cell. p = sorted prior .ink members, s = page words in headword-then-body reading order. Word and cell addresses are zero-based. Prefer whole words, then prior over source.",
+  "work_units": "One action per whole-word copy or per single glyph emitted. Fixed layout, separators, bank construction and stopping are outside content cost. No cost is assigned to an impossible complete path.",
+  "output_verification": "Replayed serialized addresses from fresh eligible members and compared complete PNG bytes/SHA256. Original reachable target PNGs already in the pinned training ZIP.",
+  "artifacts": {
+    "cases.json": {
+      "bytes": 501323,
+      "sha256": "6ef07d8447e4e16a35efa65cb6e3d594156dbb4154f64c604f17f4eb807554cb"
+    },
+    "shapes.json": {
+      "bytes": 31327,
+      "sha256": "62b11b33a39d5065dda7bbe6c1e811aa83cf42c1cfd353d5be36a8b1519346b0"
+    },
+    "paths.json.gz": {
+      "bytes": 10989,
+      "sha256": "947c7de514733254ec4697f0779f26e74ab4f4b42bc818709dc221039d21502a"
+    }
+  },
+  "elapsed_seconds": 2.2251094300299883
+}

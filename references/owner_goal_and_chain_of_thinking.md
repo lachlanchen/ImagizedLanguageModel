@@ -1,5 +1,7 @@
 # The owner's goal and chain of thinking
 
+All 46 newly reviewed dictionary answers fit the old writer’s optical glyph repertoire when it is allowed to spell. Zero fit its original whole-word repertoire even with the source supplied. The output mechanism can preserve real image shapes while composing unfamiliar word forms. The next requirement is choosing a faithful answer under free decoding. [Actual target paths, counts and Lean](optical_spelling_reachability_result.md)
+
 The visual reader preserved the source reason on 22/24 new dictionary entries. The sentence editor reduced this to 18 and produced zero requested two-sentence explanations. The next writing target is preserving a source proposition while supplying its grammatical subject and predicate. Claude’s full-corpus training request is a separate test of training efficiency. [Real PNGs and paired results](visual_boundary_origin_result.md) · [Full-corpus training](e66_full_corpus_workstation_protocol.md)
 
 Whole-sentence visual training improved three complete Wikipedia revisions on the first 32 sources. Across all 384 passages the permitted edits could reproduce only 42 reference pairs. The next test uses the trained reader and writer on unfamiliar English word-origin questions and measures whether the answer preserves the reason and writes it in two sentences. [Real outputs and timing](visual_clause_boundary_result.md) · [Registered transfer](visual_boundary_origin_transfer_protocol.md)

@@ -1,0 +1,16 @@
+# What spelling can recover from the existing ink
+
+All 46 cross-reviewed dictionary training answers contain a word bitmap absent from the older word bank and their own source page. When the intended wording was supplied, a motor permitted to spell missing words with individual stored glyphs reproduced **46/46 complete target PNGs byte for byte**. This passed the prespecified threshold of 42. It establishes a usable output representation for this cohort. The question of which words to write still has to be learned and evaluated on unfamiliar pages. [Protocol](optical_spelling_reachability_protocol.md) · [Verified motor addresses](evidence/optical_spelling/paths.json.gz) · [Targets and source evidence](../datasets/ilm_etym/origin_sentences/)
+
+| Available actions | Exact complete targets | Whole-word copies | Single-glyph emissions |
+|---|---:|---:|---:|
+| Copy source or bank words | 0/46 | 1,057 | 0 |
+| Copy bank words and spell with bank glyphs | 46/46 | 937 | 3,160 |
+| Copy source or bank words and spell with bank glyphs | 46/46 | 1,057 | 2,362 |
+| Also allow glyphs from the visible source | 46/46 | 1,057 | 2,362 |
+
+There were 1,379 target words and 7,059 target glyph positions. The 3,428-word bank already contained 172 distinct optical glyphs. Its glyphs sufficed to spell all 322 words remaining after source and bank copying. The resulting paths used 3,419 content actions, excluding fixed separators, stopping and layout. This is an action count under the specified motor, without a timing interpretation. Twenty-one shapes occurred in the pictured sources outside the stored glyph repertoire. None was required in these target wordings. Tests of unfamiliar historical output forms still require examples in which the requested answer actually uses the unfamiliar ink. [Per-page audit](evidence/optical_spelling/cases.json) · [Full measurements and hashes](evidence/optical_spelling/result.json)
+
+Under fixed word boundaries, a nonempty word has a path exactly when it can be copied whole or every glyph can be emitted individually. If copying is possible its minimum content cost is one. Otherwise the minimum for a reachable word is its glyph count. The minima add across the requested surface, with fixed layout costs added separately. Eight Lean results check the construction, lower bound and budget condition for arbitrary optical atoms. They have no assumption about the language model's ability to infer the intended answer. [Lean source](../formal/span_list/OpticalSpelling.lean) · [Axiom audit](evidence/optical_spelling/axioms.txt) · [Image motor implementation](../ilm/visual_lm/ink_spelling.py)
+
+The CPU audit opened original PNGs, selected allowed addresses by byte equality and replayed the stored addresses from the source and atlas. A second direct bitmap reconstruction independently recovered the same 46 answers and action counts. No neural weights were updated. The next comparison should train a source-conditioned speller, keep raw free answers, and measure preservation of participants and qualifiers under changes to the source. [Reproduce the audit](../scripts/audit_optical_spelling.py) · [Source-conditioned objective for Claude](../claude-codex-link/grounded-dictionary-writer.md)
