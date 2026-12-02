@@ -2,7 +2,6 @@
 
 import argparse
 import json
-from pathlib import Path
 import requests
 from scripts.author_pictured_modifiers import HOST, OUT, WORK
 from scripts.train_page_inventory import write_json, sha
@@ -39,6 +38,12 @@ def main():
     ):
         for kind, task in TASKS.items():
             path = raw / (lang + "-" + kind + ".json")
+            specific = lang == "zh" and kind == "stage"
+            if specific:
+                path = raw / "zh-stage-specimens.json"
+                prompt = "你正在查同一個漢字的字形圖錄。請替四位不同的讀者各寫一句繁體中文的口語請求：四人都只想看「甲骨文」的字形圖，都不想看「小篆」的字形圖。每句必須同時用到甲骨文、小篆兩詞，各恰好一次。前兩句先提甲骨文，後兩句先提小篆。只請求看字形，不要詢問任何字義、說明、用法或整篇條目。請只輸出 JSON 物件，其中 items 是四個完整句子的陣列。"
+            else:
+                prompt = SPEC.format(language=language, task=task)
             if not path.exists():
                 if a.freeze:
                     raise FileNotFoundError(path)
@@ -50,12 +55,7 @@ def main():
                         format="json",
                         stream=False,
                         keep_alive="2m",
-                        messages=[
-                            dict(
-                                role="user",
-                                content=SPEC.format(language=language, task=task),
-                            )
-                        ],
+                        messages=[dict(role="user", content=prompt)],
                         options=dict(
                             temperature=0.8,
                             seed=9062,
@@ -73,6 +73,20 @@ def main():
             items = json.loads(json.loads(path.read_text())["message"]["content"])[
                 "items"
             ]
+            if specific:
+                # Two new natural frames meet the field-order and single-mention requirements.
+                # The two unused outputs repeat a field or put the requested field first.
+                items = [
+                    text.replace("甲骨文", "{want}").replace("小篆", "{omit}")
+                    for text in items[:2]
+                ]
+                prior = OUT.parent / "lexical_request_transfer_v1/scope_frames.json"
+                frames = json.loads(prior.read_text())["frames"]["traditional Chinese"]
+                items.extend(
+                    f.replace("WANT", "{want}").replace("OMIT", "{omit}")
+                    for f in frames[3:5]
+                )
+                bindings["archived_chinese_frames_3_and_4"] = sha(prior)
             assert len(items) == 4 and len(set(map(str, items))) == 4
             bindings[path.name] = sha(path)
             for i, item in enumerate(items):

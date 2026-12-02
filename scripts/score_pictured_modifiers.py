@@ -27,7 +27,8 @@ from scripts.train_page_inventory import (
     pixels,
     rows,
 )
-from scripts.train_pictured_modifiers import MODEL, WORK, OUT, requests
+from scripts.train_pictured_modifiers import MODEL, requests
+from scripts.author_pictured_modifiers import WORK, OUT
 from scripts.train_sourced_history import STAGES
 
 

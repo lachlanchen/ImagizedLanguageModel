@@ -11,10 +11,9 @@ import numpy as np
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 from ilm.visual_lm.modifier_reader import ModifierReader, ink_ids
-from scripts.author_pictured_modifiers import OUT, WORK
+from scripts.author_pictured_modifiers import OUT
 from scripts.train_page_inventory import (
     ROOT,
-    TYPES,
     pixels,
     question_bank,
     sha,
