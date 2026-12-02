@@ -28,8 +28,34 @@ class PicturedCues:
             bank = [[] for _ in np.unique(groups)]
             for g, start, end in zip(groups, offsets[:-1], offsets[1:], strict=True):
                 bank[g].append(glyphs[ids[start:end]])
+        self._glyphs, self._ids, self._offsets, self._groups = (
+            glyphs,
+            ids,
+            offsets,
+            groups,
+        )
         self.cues = [group[0] for group in bank]
         self.memory = RequestMemory(bank)
+
+    def exemplars(self, group):
+        return [
+            self._glyphs[self._ids[self._offsets[i] : self._offsets[i + 1]]]
+            for i in np.flatnonzero(self._groups == group)
+        ]
+
+    def select(self, indices):
+        if len(indices) != len(self.cues):
+            raise ValueError("The number of calibrated cues differs from the bank")
+        chosen = []
+        for group, index in enumerate(indices):
+            ids = np.flatnonzero(self._groups == group)
+            if not isinstance(index, int) or not 0 <= index < len(ids):
+                raise ValueError("Calibrated cue outside its group")
+            i = ids[index]
+            chosen.append(
+                self._glyphs[self._ids[self._offsets[i] : self._offsets[i + 1]]]
+            )
+        return chosen
 
     def locate(self, cells):
         if not len(cells):

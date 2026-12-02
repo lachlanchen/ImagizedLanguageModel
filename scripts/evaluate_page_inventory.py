@@ -78,7 +78,7 @@ def panel_rows(replication=False):
     return panel
 
 
-def versions(i, r, panel, example):
+def versions(i, r, peers, example):
     vals = values(r)
     order = sorted(
         (j for j, x in enumerate(vals) if x is not None),
@@ -99,7 +99,7 @@ def versions(i, r, panel, example):
     v = vals.copy()
     v[j] = next(
         t["forms"][STAGES[j]]
-        for t in panel[:-2]
+        for t in peers
         if t["family"] != r["family"]
         and STAGES[j] in t["forms"]
         and all(t["forms"][STAGES[j]].tobytes() != x.tobytes() for x in vals[:3])
@@ -254,7 +254,7 @@ def main():
                     example=example,
                 )
             )
-            for version, order, visible in versions(i, r, panel, example):
+            for version, order, visible in versions(i, r, panel[:-2], example):
                 page = png(
                     pack_page(
                         pixels(r["head"]),
