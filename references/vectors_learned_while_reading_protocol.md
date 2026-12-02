@@ -45,8 +45,8 @@ Bits per token over tokens 2²⁵ to 2²⁶, differences taken token by token, w
 
 ## Predictions
 
-1. **The vectors learned:**  minus  is at most −0.06 bits per token, the interval excluding zero.
-2. **With the passage superposed:**  minus  is at most −0.05, the interval excluding zero.
+1. **The vectors learned:** `tok_learn` minus `tok_field` is at most −0.06 bits per token, the interval excluding zero.
+2. **With the passage superposed:** `tok_learn_bag` minus `tok_field_bag` is at most −0.05, the interval excluding zero.
 3. **The gain does not fade:** over the last quarter of the stream (tokens 3·2²⁴ to 2²⁶) the gain of learning the vectors is at least 0.8 of its gain over the third quarter.
 4. **Cost:** each arm takes at most 1.5 times the CPU-seconds of its E72 counterpart and at most 4.5 GB at its peak.
 
