@@ -454,15 +454,25 @@ def main():
     counts_grounded=[[grounded_scores['counts'][a]['natural'][k] for a in ('reader','ordinary','witnessed')] for k in ('grounded','complete')]
     assert list(grounded['series'].values())==counts_grounded
     plates.insert(11,(grounded['file'],grounded['items'],grounded['file']+'.pptx'))
+    from scripts.figure_word_derivation import verify_figure as verify_word_derivation
+    derived=read(EVIDENCE/'optical_word_derivation/figure.json')
+    verified=verify_word_derivation()
+    assert verified['original_png_instances']==len(derived['details'])==8
+    items=[dict(original=d['original'],sha256=d['display_sha256']) for d in derived['details']]
+    plates.insert(14,(derived['file'],items,derived['file']+'.pptx'))
+
 
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==23, len(paper)
-        for page,(filename,items,deck) in zip((0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19,20,22),plates,strict=True):
+        assert len(paper)==24, len(paper)
+        for page,(filename,items,deck) in zip((0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19,20,21,23),plates,strict=True):
             expected=Counter()
             for row in items:
-                with ZipFile(ARCHIVES/row['archive']) as original:
-                    blob=original.read(row['member'])
+                if 'original' in row:
+                    blob=(EVIDENCE.parents[1]/row['original']).read_bytes()
+                else:
+                    with ZipFile(ARCHIVES/row['archive']) as original:
+                        blob=original.read(row['member'])
                 assert sha256(blob).hexdigest()==row['sha256']
                 expected[bitmap(blob)]+=1
             with fitz.open(FIG/(filename+'.pdf')) as plate,ZipFile(FIG/deck) as slides:
@@ -535,7 +545,7 @@ def main():
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
         assert '66,987' in paper[-2].get_text() and '256 pairs' in ' '.join(paper[-2].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=23,grounded_ink_writing=grounded['assessment'],origin_transfer=origins['assessment'],whole_source_boundary=boundary['study'],subject_selection=pointer['research'],clause_splitting=clause['assessment'],contextual_edits=ctx['study'],paired_reasons=paired['result'],natural_reasons=natural['result'],inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+    result=dict(paper=hash_file(pdf),pages=24,word_derivation=hash_file(EVIDENCE/'optical_word_derivation/result.json'),grounded_ink_writing=grounded['assessment'],origin_transfer=origins['assessment'],whole_source_boundary=boundary['study'],subject_selection=pointer['research'],clause_splitting=clause['assessment'],contextual_edits=ctx['study'],paired_reasons=paired['result'],natural_reasons=natural['result'],inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
     print(f'Verified {len(index)} figure panels against original output archives and checked the editable score charts.')

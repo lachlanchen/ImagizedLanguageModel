@@ -81,3 +81,5 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 | 2026-11-24 | [25e19af8](https://github.com/lachlanchen/ImagizedLanguageModel/commit/25e19af813214749992bb1e9987bfc5b51d6e4b4) | [4 pages](2026-11-24-25e19af8/reading.pdf) | [PDF at release](https://github.com/lachlanchen/ImagizedLanguageModel/blob/25e19af813214749992bb1e9987bfc5b51d6e4b4/publication/ilm-nature/manuscript.pdf) |
 
 The 22-page edition at `dd9d94aa` records the 46-answer spelling reachability result before training the source-conditioned speller. [Reading PDF](2026-12-03-dd9d94aa/reading.pdf)
+
+The 23-page edition at `a0ab3467` includes the free-answer and spelling-probability study in Fig. 12. [Reading PDF](2026-12-03-a0ab3467/reading.pdf)
