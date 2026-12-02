@@ -1,0 +1,577 @@
+{
+ "version": "scope_ladder_v1",
+ "author": "Claude",
+ "note": "development material; each member is at most 160 cells; blind_up_to is computed, not chosen",
+ "pairs": [
+  {
+   "pair": "en-0-term-language",
+   "language": "en",
+   "rung": 0,
+   "cells": 47,
+   "blind_up_to": 1,
+   "members": [
+    {
+     "text": "Give the earlier form, not the source language.",
+     "wanted": "term",
+     "unwanted": "language"
+    },
+    {
+     "text": "Give the source language, not the earlier form.",
+     "wanted": "language",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "en-0-term-gloss",
+   "language": "en",
+   "rung": 0,
+   "cells": 37,
+   "blind_up_to": 1,
+   "members": [
+    {
+     "text": "Give the earlier form, not the gloss.",
+     "wanted": "term",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "Give the gloss, not the earlier form.",
+     "wanted": "gloss",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "en-0-language-gloss",
+   "language": "en",
+   "rung": 0,
+   "cells": 40,
+   "blind_up_to": 1,
+   "members": [
+    {
+     "text": "Give the source language, not the gloss.",
+     "wanted": "language",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "Give the gloss, not the source language.",
+     "wanted": "gloss",
+     "unwanted": "language"
+    }
+   ]
+  },
+  {
+   "pair": "en-1-term-language",
+   "language": "en",
+   "rung": 1,
+   "cells": 55,
+   "blind_up_to": 6,
+   "members": [
+    {
+     "text": "Yes: the earlier form, ok. No: the source language, ok.",
+     "wanted": "term",
+     "unwanted": "language"
+    },
+    {
+     "text": "Yes: the source language, ok. No: the earlier form, ok.",
+     "wanted": "language",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "en-1-term-gloss",
+   "language": "en",
+   "rung": 1,
+   "cells": 45,
+   "blind_up_to": 6,
+   "members": [
+    {
+     "text": "Yes: the earlier form, ok. No: the gloss, ok.",
+     "wanted": "term",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "Yes: the gloss, ok. No: the earlier form, ok.",
+     "wanted": "gloss",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "en-1-language-gloss",
+   "language": "en",
+   "rung": 1,
+   "cells": 48,
+   "blind_up_to": 6,
+   "members": [
+    {
+     "text": "Yes: the source language, ok. No: the gloss, ok.",
+     "wanted": "language",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "Yes: the gloss, ok. No: the source language, ok.",
+     "wanted": "gloss",
+     "unwanted": "language"
+    }
+   ]
+  },
+  {
+   "pair": "en-2-term-language",
+   "language": "en",
+   "rung": 2,
+   "cells": 72,
+   "blind_up_to": 10,
+   "members": [
+    {
+     "text": "Wanted: the earlier form, thanks. Unwanted: the source language, thanks.",
+     "wanted": "term",
+     "unwanted": "language"
+    },
+    {
+     "text": "Wanted: the source language, thanks. Unwanted: the earlier form, thanks.",
+     "wanted": "language",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "en-2-term-gloss",
+   "language": "en",
+   "rung": 2,
+   "cells": 62,
+   "blind_up_to": 10,
+   "members": [
+    {
+     "text": "Wanted: the earlier form, thanks. Unwanted: the gloss, thanks.",
+     "wanted": "term",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "Wanted: the gloss, thanks. Unwanted: the earlier form, thanks.",
+     "wanted": "gloss",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "en-2-language-gloss",
+   "language": "en",
+   "rung": 2,
+   "cells": 65,
+   "blind_up_to": 10,
+   "members": [
+    {
+     "text": "Wanted: the source language, thanks. Unwanted: the gloss, thanks.",
+     "wanted": "language",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "Wanted: the gloss, thanks. Unwanted: the source language, thanks.",
+     "wanted": "gloss",
+     "unwanted": "language"
+    }
+   ]
+  },
+  {
+   "pair": "en-3-term-language",
+   "language": "en",
+   "rung": 3,
+   "cells": 115,
+   "blind_up_to": 14,
+   "members": [
+    {
+     "text": "Yes to the row named next, the earlier form, as printed. No to the row named next, the source language, as printed.",
+     "wanted": "term",
+     "unwanted": "language"
+    },
+    {
+     "text": "Yes to the row named next, the source language, as printed. No to the row named next, the earlier form, as printed.",
+     "wanted": "language",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "en-3-term-gloss",
+   "language": "en",
+   "rung": 3,
+   "cells": 105,
+   "blind_up_to": 14,
+   "members": [
+    {
+     "text": "Yes to the row named next, the earlier form, as printed. No to the row named next, the gloss, as printed.",
+     "wanted": "term",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "Yes to the row named next, the gloss, as printed. No to the row named next, the earlier form, as printed.",
+     "wanted": "gloss",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "en-3-language-gloss",
+   "language": "en",
+   "rung": 3,
+   "cells": 108,
+   "blind_up_to": 14,
+   "members": [
+    {
+     "text": "Yes to the row named next, the source language, as printed. No to the row named next, the gloss, as printed.",
+     "wanted": "language",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "Yes to the row named next, the gloss, as printed. No to the row named next, the source language, as printed.",
+     "wanted": "gloss",
+     "unwanted": "language"
+    }
+   ]
+  },
+  {
+   "pair": "en-4-term-language",
+   "language": "en",
+   "rung": 4,
+   "cells": 156,
+   "blind_up_to": 27,
+   "members": [
+    {
+     "text": "Include the row that I name next, the earlier form, just as it stands there. Exclude the row that I name next, the source language, just as it stands there.",
+     "wanted": "term",
+     "unwanted": "language"
+    },
+    {
+     "text": "Include the row that I name next, the source language, just as it stands there. Exclude the row that I name next, the earlier form, just as it stands there.",
+     "wanted": "language",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "en-4-term-gloss",
+   "language": "en",
+   "rung": 4,
+   "cells": 146,
+   "blind_up_to": 27,
+   "members": [
+    {
+     "text": "Include the row that I name next, the earlier form, just as it stands there. Exclude the row that I name next, the gloss, just as it stands there.",
+     "wanted": "term",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "Include the row that I name next, the gloss, just as it stands there. Exclude the row that I name next, the earlier form, just as it stands there.",
+     "wanted": "gloss",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "en-4-language-gloss",
+   "language": "en",
+   "rung": 4,
+   "cells": 149,
+   "blind_up_to": 27,
+   "members": [
+    {
+     "text": "Include the row that I name next, the source language, just as it stands there. Exclude the row that I name next, the gloss, just as it stands there.",
+     "wanted": "language",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "Include the row that I name next, the gloss, just as it stands there. Exclude the row that I name next, the source language, just as it stands there.",
+     "wanted": "gloss",
+     "unwanted": "language"
+    }
+   ]
+  },
+  {
+   "pair": "zh-0-term-language",
+   "language": "zh",
+   "rung": 0,
+   "cells": 13,
+   "blind_up_to": 1,
+   "members": [
+    {
+     "text": "要早期形式，不要來源語言。",
+     "wanted": "term",
+     "unwanted": "language"
+    },
+    {
+     "text": "要來源語言，不要早期形式。",
+     "wanted": "language",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "zh-0-term-gloss",
+   "language": "zh",
+   "rung": 0,
+   "cells": 11,
+   "blind_up_to": 1,
+   "members": [
+    {
+     "text": "要早期形式，不要含義。",
+     "wanted": "term",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "要含義，不要早期形式。",
+     "wanted": "gloss",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "zh-0-language-gloss",
+   "language": "zh",
+   "rung": 0,
+   "cells": 11,
+   "blind_up_to": 1,
+   "members": [
+    {
+     "text": "要來源語言，不要含義。",
+     "wanted": "language",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "要含義，不要來源語言。",
+     "wanted": "gloss",
+     "unwanted": "language"
+    }
+   ]
+  },
+  {
+   "pair": "zh-1-term-language",
+   "language": "zh",
+   "rung": 1,
+   "cells": 22,
+   "blind_up_to": 3,
+   "members": [
+    {
+     "text": "要的：早期形式，謝謝。免的：來源語言，謝謝。",
+     "wanted": "term",
+     "unwanted": "language"
+    },
+    {
+     "text": "要的：來源語言，謝謝。免的：早期形式，謝謝。",
+     "wanted": "language",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "zh-1-term-gloss",
+   "language": "zh",
+   "rung": 1,
+   "cells": 20,
+   "blind_up_to": 3,
+   "members": [
+    {
+     "text": "要的：早期形式，謝謝。免的：含義，謝謝。",
+     "wanted": "term",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "要的：含義，謝謝。免的：早期形式，謝謝。",
+     "wanted": "gloss",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "zh-1-language-gloss",
+   "language": "zh",
+   "rung": 1,
+   "cells": 20,
+   "blind_up_to": 3,
+   "members": [
+    {
+     "text": "要的：來源語言，謝謝。免的：含義，謝謝。",
+     "wanted": "language",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "要的：含義，謝謝。免的：來源語言，謝謝。",
+     "wanted": "gloss",
+     "unwanted": "language"
+    }
+   ]
+  },
+  {
+   "pair": "zh-2-term-language",
+   "language": "zh",
+   "rung": 2,
+   "cells": 40,
+   "blind_up_to": 6,
+   "members": [
+    {
+     "text": "好，接下來說的這一行，早期形式，照原樣。否，接下來說的這一行，來源語言，照原樣。",
+     "wanted": "term",
+     "unwanted": "language"
+    },
+    {
+     "text": "好，接下來說的這一行，來源語言，照原樣。否，接下來說的這一行，早期形式，照原樣。",
+     "wanted": "language",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "zh-2-term-gloss",
+   "language": "zh",
+   "rung": 2,
+   "cells": 38,
+   "blind_up_to": 6,
+   "members": [
+    {
+     "text": "好，接下來說的這一行，早期形式，照原樣。否，接下來說的這一行，含義，照原樣。",
+     "wanted": "term",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "好，接下來說的這一行，含義，照原樣。否，接下來說的這一行，早期形式，照原樣。",
+     "wanted": "gloss",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "zh-2-language-gloss",
+   "language": "zh",
+   "rung": 2,
+   "cells": 38,
+   "blind_up_to": 6,
+   "members": [
+    {
+     "text": "好，接下來說的這一行，來源語言，照原樣。否，接下來說的這一行，含義，照原樣。",
+     "wanted": "language",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "好，接下來說的這一行，含義，照原樣。否，接下來說的這一行，來源語言，照原樣。",
+     "wanted": "gloss",
+     "unwanted": "language"
+    }
+   ]
+  },
+  {
+   "pair": "zh-3-term-language",
+   "language": "zh",
+   "rung": 3,
+   "cells": 68,
+   "blind_up_to": 10,
+   "members": [
+    {
+     "text": "寫，頁面上我接下來要說的那一行所印的內容，早期形式，一字不改照原樣。略，頁面上我接下來要說的那一行所印的內容，來源語言，一字不改照原樣。",
+     "wanted": "term",
+     "unwanted": "language"
+    },
+    {
+     "text": "寫，頁面上我接下來要說的那一行所印的內容，來源語言，一字不改照原樣。略，頁面上我接下來要說的那一行所印的內容，早期形式，一字不改照原樣。",
+     "wanted": "language",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "zh-3-term-gloss",
+   "language": "zh",
+   "rung": 3,
+   "cells": 66,
+   "blind_up_to": 10,
+   "members": [
+    {
+     "text": "寫，頁面上我接下來要說的那一行所印的內容，早期形式，一字不改照原樣。略，頁面上我接下來要說的那一行所印的內容，含義，一字不改照原樣。",
+     "wanted": "term",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "寫，頁面上我接下來要說的那一行所印的內容，含義，一字不改照原樣。略，頁面上我接下來要說的那一行所印的內容，早期形式，一字不改照原樣。",
+     "wanted": "gloss",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "zh-3-language-gloss",
+   "language": "zh",
+   "rung": 3,
+   "cells": 66,
+   "blind_up_to": 10,
+   "members": [
+    {
+     "text": "寫，頁面上我接下來要說的那一行所印的內容，來源語言，一字不改照原樣。略，頁面上我接下來要說的那一行所印的內容，含義，一字不改照原樣。",
+     "wanted": "language",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "寫，頁面上我接下來要說的那一行所印的內容，含義，一字不改照原樣。略，頁面上我接下來要說的那一行所印的內容，來源語言，一字不改照原樣。",
+     "wanted": "gloss",
+     "unwanted": "language"
+    }
+   ]
+  },
+  {
+   "pair": "zh-4-term-language",
+   "language": "zh",
+   "rung": 4,
+   "cells": 98,
+   "blind_up_to": 16,
+   "members": [
+    {
+     "text": "留，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，早期形式，請你一字不改完全照原樣處理。刪，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，來源語言，請你一字不改完全照原樣處理。",
+     "wanted": "term",
+     "unwanted": "language"
+    },
+    {
+     "text": "留，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，來源語言，請你一字不改完全照原樣處理。刪，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，早期形式，請你一字不改完全照原樣處理。",
+     "wanted": "language",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "zh-4-term-gloss",
+   "language": "zh",
+   "rung": 4,
+   "cells": 96,
+   "blind_up_to": 16,
+   "members": [
+    {
+     "text": "留，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，早期形式，請你一字不改完全照原樣處理。刪，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，含義，請你一字不改完全照原樣處理。",
+     "wanted": "term",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "留，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，含義，請你一字不改完全照原樣處理。刪，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，早期形式，請你一字不改完全照原樣處理。",
+     "wanted": "gloss",
+     "unwanted": "term"
+    }
+   ]
+  },
+  {
+   "pair": "zh-4-language-gloss",
+   "language": "zh",
+   "rung": 4,
+   "cells": 96,
+   "blind_up_to": 16,
+   "members": [
+    {
+     "text": "留，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，來源語言，請你一字不改完全照原樣處理。刪，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，含義，請你一字不改完全照原樣處理。",
+     "wanted": "language",
+     "unwanted": "gloss"
+    },
+    {
+     "text": "留，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，含義，請你一字不改完全照原樣處理。刪，這一頁的條目在我接下來要說的那一行裡所印出來的全部內容，來源語言，請你一字不改完全照原樣處理。",
+     "wanted": "gloss",
+     "unwanted": "language"
+    }
+   ]
+  }
+ ]
+}

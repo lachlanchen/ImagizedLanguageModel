@@ -322,6 +322,10 @@ open IlmTheory
 #print axioms IlmTheory.Requests.fragments_blind
 #print axioms IlmTheory.Requests.fragments_at_most_one
 #print axioms IlmTheory.Requests.same_words_other_order
+#print axioms IlmTheory.Requests.scope_pair_seen_at_three
+#print axioms IlmTheory.Requests.scope_pair_blind_at_two
+#print axioms IlmTheory.Requests.exchange_not_read
+#print axioms IlmTheory.Requests.exchange_moves_by_junctions
 #print axioms IlmTheory.Attention.weight_pos
 #print axioms IlmTheory.Attention.weight_sum
 #print axioms IlmTheory.Attention.weight_shift

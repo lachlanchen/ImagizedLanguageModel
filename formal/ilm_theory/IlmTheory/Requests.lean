@@ -21,6 +21,12 @@ inner products with it, as in `IlmTheory.Graph`.
    fragment has, is the same for two requests with the same fragments in another order, so of two such requests
    that ask different relations at most one is answered. Weights that depend on the place can tell them apart
    (`places_can_tell_order`).
+3. **Two names that change places** (`exchange_moves_by_junctions`, `exchange_not_read`, `windows`,
+   `scope_pair_blind_at_two`, `scope_pair_seen_at_three`). When two field names exchange places in one frame, the
+   fragments that differ are those reaching from a name into its surroundings; the summed states differ by at most
+   `B` times their number, so a reader whose margin exceeds that share gives both members one row. Where the
+   surroundings of the two names agree as far as a run of signs reaches, nothing differs at all; one more sign of
+   reach and the order is seen.
 -/
 
 namespace IlmTheory.Requests
@@ -161,5 +167,65 @@ this 3): the same words in another order. -/
 theorem same_words_other_order : ([0, 1, 2, 3, 1] : List (Fin 4)).Perm [3, 1, 2, 0, 1] := by decide
 
 end Bag
+
+section Scope
+
+open RealInnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {F : Type*}
+
+omit [InnerProductSpace ℝ E] in
+/-- Two requests whose fragments are the same except for a few have summed states at most `B` times the number of
+fragments that differ apart. When two field names exchange places in the same frame, the fragments that differ are
+those that reach from a name into its surroundings: the direction of the request is carried by them alone. -/
+theorem exchange_moves_by_junctions (φ : F → E) (B : ℝ) (hB : ∀ f, ‖φ f‖ ≤ B) (common j₁ j₂ : Multiset F) :
+    ‖((common + j₁).map φ).sum - ((common + j₂).map φ).sum‖
+      ≤ B * ((Multiset.card j₁ : ℝ) + Multiset.card j₂) := by
+  have hbound : ∀ m : Multiset F, ‖(m.map φ).sum‖ ≤ B * Multiset.card m := by
+    intro m
+    calc ‖(m.map φ).sum‖ ≤ ((m.map φ).map fun x => ‖x‖).sum := norm_multiset_sum_le _
+      _ ≤ Multiset.card ((m.map φ).map fun x => ‖x‖) • B := by
+          apply Multiset.sum_le_card_nsmul
+          intro x hx
+          obtain ⟨y, hy, rfl⟩ := Multiset.mem_map.mp hx
+          obtain ⟨f, _, rfl⟩ := Multiset.mem_map.mp hy
+          exact hB f
+      _ = B * Multiset.card m := by rw [Multiset.card_map, Multiset.card_map, nsmul_eq_mul, mul_comm]
+  rw [Multiset.map_add, Multiset.map_add, Multiset.sum_add, Multiset.sum_add, add_sub_add_left_eq_sub]
+  calc ‖(j₁.map φ).sum - (j₂.map φ).sum‖ ≤ ‖(j₁.map φ).sum‖ + ‖(j₂.map φ).sum‖ := norm_sub_le _ _
+    _ ≤ B * Multiset.card j₁ + B * Multiset.card j₂ := add_le_add (hbound j₁) (hbound j₂)
+    _ = B * ((Multiset.card j₁ : ℝ) + Multiset.card j₂) := by ring
+
+/-- With the sum divided by the number `n` of fragments: a reader whose margin for one member of the pair exceeds
+`B (|j₁| + |j₂|) / n` times the candidates' distance gives the other member the same row. The exchange is not read. -/
+theorem exchange_not_read (φ : F → E) (B : ℝ) (hB : ∀ f, ‖φ f‖ ≤ B) (common j₁ j₂ : Multiset F) (n : ℝ)
+    (hn : 0 < n) (d : E)
+    (hm : B * ((Multiset.card j₁ : ℝ) + Multiset.card j₂) / n * ‖d‖
+      < ⟪(1 / n) • ((common + j₁).map φ).sum, d⟫) :
+    0 < ⟪(1 / n) • ((common + j₂).map φ).sum, d⟫ := by
+  refine Graph.stable_of_margin _ _ d _ ?_ hm
+  rw [← smul_sub, norm_smul, Real.norm_of_nonneg (by positivity : (0 : ℝ) ≤ 1 / n)]
+  have h := exchange_moves_by_junctions φ B hB common j₂ j₁
+  have h2 : 1 / n * ‖((common + j₂).map φ).sum - ((common + j₁).map φ).sum‖
+      ≤ 1 / n * (B * ((Multiset.card j₂ : ℝ) + Multiset.card j₁)) :=
+    mul_le_mul_of_nonneg_left h (by positivity)
+  calc 1 / n * ‖((common + j₂).map φ).sum - ((common + j₁).map φ).sum‖
+      ≤ 1 / n * (B * ((Multiset.card j₂ : ℝ) + Multiset.card j₁)) := h2
+    _ = B * ((Multiset.card j₁ : ℝ) + Multiset.card j₂) / n := by ring
+
+/-- The runs of `k` neighbouring signs of a request. -/
+def windows {α : Type*} (k : ℕ) (l : List α) : List (List α) :=
+  (List.range (l.length + 1 - k)).map fun i => (l.drop i).take k
+
+/-- Two names (1 and 3) with the same neighbour before (0) and after (2), in the two orders: the runs of two signs
+are the same in another order, so a sum over them cannot tell which name came first. -/
+theorem scope_pair_blind_at_two :
+    (windows 2 ([0, 1, 2, 0, 3, 2] : List (Fin 4))).Perm (windows 2 [0, 3, 2, 0, 1, 2]) := by decide
+
+/-- The runs of three reach past the shared neighbour and differ: one more sign of reach and the order is seen. -/
+theorem scope_pair_seen_at_three :
+    ¬ (windows 3 ([0, 1, 2, 0, 3, 2] : List (Fin 4))).Perm (windows 3 [0, 3, 2, 0, 1, 2]) := by decide
+
+end Scope
 
 end IlmTheory.Requests

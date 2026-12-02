@@ -8,7 +8,7 @@ Built 30 November 2026 from branch `claude/repo-review-o8tuzn` of `lachlanchen/I
 | `1_article_nature/` | The research article in Nature layout: LaTeX source, PDF, figures. Every number and figure is generated from the frozen result files. | `article.pdf` |
 | `2_theory_paper/` | The long theory paper: every theorem with its test (39 pages). | `ilm_theory.pdf` |
 | `3_interactive_page/` | The interactive theory page. | `python3 -m http.server` in the folder, then open `index.html` |
-| `4_proofs_lean/` | 383 results in Lean 4.12 with Mathlib, none with an unproved step; the axiom audit of 344 of them. | `IlmTheory/*.lean`, `ilm_theory_axioms.txt` |
+| `4_proofs_lean/` | 387 results in Lean 4.12 with Mathlib, none with an unproved step; the axiom audit of 348 of them. | `IlmTheory/*.lean`, `ilm_theory_axioms.txt` |
 | `5_results/` | Every test's protocol (committed before its code) and result, with the frozen evidence files. Failed predictions are kept. | `references/*_result.md` |
 | `6_code/` | The package `ilm` (the reader, the eye, the copy memory), the test and dataset scripts, the unit tests. | `ilm/reader.py`, `ilm/eye.py` |
 | `7_model/` | The working Chinese reader (53 MB: counts, page image and copy memory; 5.406 bits per character), the English reader built by the same program (4 MB; 2.155 bits per character), the eye's stored examples for handwriting and six old scripts (24 MB), and the small trained layers used as comparisons. | `reader_zh/README.md` |

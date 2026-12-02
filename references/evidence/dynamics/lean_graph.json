@@ -2849,6 +2849,38 @@
    "audited": false
   },
   {
+   "id": "exchange_moves_by_junctions",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "Two requests whose fragments are the same except for a few have summed states at most `B` times the number of fragments that differ apart. When two field names exchange places in the same frame, the fragments that differ are those that reach from a name into its surroundings: the direction of the request is carried by them alone.",
+   "statement": "theorem exchange_moves_by_junctions (φ : F → E) (B : ℝ) (hB : ∀ f, ‖φ f‖ ≤ B) (common j₁ j₂ : Multiset F) : ‖((common + j₁).map φ).sum - ((common + j₂).map φ).sum‖ ≤ B * ((Multiset.card j₁ : ℝ) + Multiset.card j₂)",
+   "audited": false
+  },
+  {
+   "id": "exchange_not_read",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "With the sum divided by the number `n` of fragments: a reader whose margin for one member of the pair exceeds `B (|j₁| + |j₂|) / n` times the candidates' distance gives the other member the same row. The exchange is not read.",
+   "statement": "theorem exchange_not_read (φ : F → E) (B : ℝ) (hB : ∀ f, ‖φ f‖ ≤ B) (common j₁ j₂ : Multiset F) (n : ℝ) (hn : 0 < n) (d : E) (hm : B * ((Multiset.card j₁ : ℝ) + Multiset.card j₂) / n * ‖d‖ < ⟪(1 / n) • ((common + j₁).map φ).sum, d⟫) : 0 < ⟪(1 / n) • ((common + j₂).map φ).sum, d⟫",
+   "audited": false
+  },
+  {
+   "id": "scope_pair_blind_at_two",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "Two names (1 and 3) with the same neighbour before (0) and after (2), in the two orders: the runs of two signs are the same in another order, so a sum over them cannot tell which name came first.",
+   "statement": "theorem scope_pair_blind_at_two : (windows 2 ([0, 1, 2, 0, 3, 2] : List (Fin 4))).Perm (windows 2 [0, 3, 2, 0, 1, 2])",
+   "audited": false
+  },
+  {
+   "id": "scope_pair_seen_at_three",
+   "module": "Requests",
+   "kind": "theorem",
+   "doc": "The runs of three reach past the shared neighbour and differ: one more sign of reach and the order is seen.",
+   "statement": "theorem scope_pair_seen_at_three : ¬ (windows 3 ([0, 1, 2, 0, 3, 2] : List (Fin 4))).Perm (windows 3 [0, 3, 2, 0, 1, 2])",
+   "audited": false
+  },
+  {
    "id": "weight_pos",
    "module": "Attention",
    "kind": "theorem",
@@ -3795,6 +3827,14 @@
    "target": "fragments_at_most_one"
   },
   {
+   "source": "exchange_moves_by_junctions",
+   "target": "exchange_not_read"
+  },
+  {
+   "source": "stable_of_margin",
+   "target": "exchange_not_read"
+  },
+  {
    "source": "weight_pos",
    "target": "attend_norm_le"
   },
@@ -3839,7 +3879,7 @@
    "target": "both_copied_wrong_reading"
   }
  ],
- "audited": 344,
+ "audited": 348,
  "sorry_free": true,
  "modules": [
   "Information",

@@ -247,6 +247,7 @@ All on the first 2²⁴ tokens of MiniMind's token stream, second half, tables o
 | The gains of the last two signs multiplied (`field_sign_gain=2`) | 5.0504 | −0.014 | 1.12× |
 | Attention, first design (queries and keys learned from small random values, the last sign among those weighed) | 5.0789 | +0.015 | 1.72× |
 | Attention, second design (keys from the signs' company vectors, queries learned from zero, only earlier signs weighed) | 5.0601 | −0.004 | 1.35× |
+| A vector a scale, cleared at passage ends, the gains of the last two signs and runs of three signs, together | 4.9592 | −0.105 (the four apart sum to −0.114) | 1.11× |
 
 **A vector a scale.** One vector for a sign has to say both what kind of word it is, which matters for the next few signs, and what the passage is about, which matters for hundreds. Given a vector for each of the four scales, each learning only what its own scale's block asks of it, the learner gains at every width tried and the gain grows with the text read. It is the cheapest gain since the vectors were first learned: three more vectors a sign and a few percent of CPU. Registered as [E78](scale_vectors_protocol.md).
 

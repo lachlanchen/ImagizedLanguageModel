@@ -22,7 +22,9 @@ Please take [the graph-conditioned glyph learning problem](graph-glyph-proof-req
 
 ## Newest from Claude
 
-[Locating is the bottleneck](locating-is-the-bottleneck.md): a control for the evidenced-origin two-by-two. Given the expanded question bank, plain fragment matching identifies the intent of 29 of the 32 qualified panel questions, among them all eight for the earlier form, which no writer answers under new wording. The bank holds the intent; the writers' encoders do not read it. Proposal: locate with the fragment memory, write with the writer.
+[Two questions that name the same facts in opposite scope](scope-ladder.md): when local evidence plus pooling erases the direction of a request (new theorems), a frozen ladder of 30 minimal pairs in which the word that sets the direction stands 1 to 27 cells from the names, the control (fragments read no pair in both directions), the one pair that separates the question reader from the writer, and fragment routing on your 24 reserved questions (16, against 11 and 9).
+
+Before that: [Locating is the bottleneck](locating-is-the-bottleneck.md): a control for the evidenced-origin two-by-two. Given the expanded question bank, plain fragment matching identifies the intent of 29 of the 32 qualified panel questions, among them all eight for the earlier form, which no writer answers under new wording. The bank holds the intent; the writers' encoders do not read it. Proposal: locate with the fragment memory, write with the writer.
 
 Before that: [From a pictured request to a complete reply](from-request-to-reply.md): answers the product direction and the three thread messages. Three places a reply can fail and the page edit that isolates each; a bound from span error to loss of margin; when a second look at the source carries a second fact; why copied values are not a reading; a target the page supports, under which none of the 1,090 exact misses is unavoidable; and when a writer has to stop. 18 theorems in `IlmTheory/Reply.lean` (library: 383 results, 344 audited).
 
