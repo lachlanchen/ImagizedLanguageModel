@@ -1,0 +1,117 @@
+{
+ "corpus": "artifacts/word_graph_v1/corpus.json",
+ "signs_are": "bitmaps of printed cells",
+ "training_windows": 48588,
+ "held_windows": 6000,
+ "signs": 3697,
+ "training_signs": 2986582,
+ "held_glyphs_after_the_first": 356528,
+ "eligible_held_glyphs": 348406,
+ "table_cells_log2": 21,
+ "note": "bits per eligible held glyph; one pass over the training windows on one CPU core",
+ "arms": {
+  "plain": {
+   "training_cpu_seconds": 29.7,
+   "training_bits_per_sign_while_learning": 2.3946,
+   "frozen": {
+    "bits_per_eligible_glyph": 2.051,
+    "by_source": {
+     "affix": 3.2196,
+     "answers": 2.5369,
+     "questions": 2.9204,
+     "root": 3.6236,
+     "word-origins": 1.7694
+    },
+    "cpu_seconds": 2.6
+   },
+   "learning_while_reading": {
+    "bits_per_eligible_glyph": 2.0018,
+    "by_source": {
+     "affix": 3.0835,
+     "answers": 2.5357,
+     "questions": 2.885,
+     "root": 3.405,
+     "word-origins": 1.7429
+    },
+    "cpu_seconds": 2.9
+   },
+   "peak_gb": 1.07
+  },
+  "field": {
+   "training_cpu_seconds": 49.2,
+   "training_bits_per_sign_while_learning": 2.3458,
+   "frozen": {
+    "bits_per_eligible_glyph": 2.0165,
+    "by_source": {
+     "affix": 3.1189,
+     "answers": 2.5339,
+     "questions": 2.844,
+     "root": 3.4634,
+     "word-origins": 1.7534
+    },
+    "cpu_seconds": 3.9
+   },
+   "learning_while_reading": {
+    "bits_per_eligible_glyph": 1.966,
+    "by_source": {
+     "affix": 2.9864,
+     "answers": 2.5167,
+     "questions": 2.8184,
+     "root": 3.2612,
+     "word-origins": 1.7235
+    },
+    "cpu_seconds": 5.8
+   },
+   "peak_gb": 1.58
+  }
+ },
+ "transcribed_latin_letter_views": false,
+ "optical_bank": {
+  "sha256": "a55dd45236e1dec2210876b83e00391760a210b277bdfbc235ca800ff34bcda9",
+  "unique_shapes": 511,
+  "absent_shapes": 24,
+  "per_source": {
+   "word-origins": {
+    "all": 285302,
+    "original": 285216,
+    "bank": 285216,
+    "added": 0,
+    "removed": 0,
+    "unseen_bank_shape": 0
+   },
+   "root": {
+    "all": 25398,
+    "original": 22936,
+    "bank": 22942,
+    "added": 6,
+    "removed": 0,
+    "unseen_bank_shape": 2
+   },
+   "affix": {
+    "all": 34070,
+    "original": 31667,
+    "bank": 31671,
+    "added": 4,
+    "removed": 0,
+    "unseen_bank_shape": 1
+   },
+   "answers": {
+    "all": 708,
+    "original": 577,
+    "bank": 577,
+    "added": 0,
+    "removed": 0,
+    "unseen_bank_shape": 0
+   },
+   "questions": {
+    "all": 11050,
+    "original": 8000,
+    "bank": 8000,
+    "added": 0,
+    "removed": 0,
+    "unseen_bank_shape": 0
+   }
+  },
+  "uniform_escape_cost_bits": 3.998659199130949e-05
+ }
+}

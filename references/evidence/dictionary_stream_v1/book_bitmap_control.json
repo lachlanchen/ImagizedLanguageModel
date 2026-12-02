@@ -1,0 +1,180 @@
+{
+  "runs": {
+    "pixel": {
+      "source": "references/evidence/dictionary_stream_v1/mixer_comparator_pixels.json",
+      "sha256": "4ce16e3c9a1bc333f79cbeb993977b2ab889be94ff2e4b95dfac83422858c0b5",
+      "positions": 321136,
+      "recurrent": 2.5044992341171404,
+      "frozen_field": 2.0535,
+      "frozen_plain": 2.1177,
+      "lift_correction": 0.0002491156394798465,
+      "lifted_field_from_rounded": 2.05374911563948,
+      "wall_seconds": 160.75,
+      "max_rss_kib": 1690888
+    },
+    "strict": {
+      "source": "references/evidence/dictionary_stream_v1/mixer_comparator_ink_only.json",
+      "sha256": "45ce84c2cc545abdb260750b30a890a17c6c56b23b8608eea6bc63c0bf039165",
+      "positions": 321136,
+      "recurrent": 2.5044992341171404,
+      "frozen_field": 2.0702,
+      "frozen_plain": 2.1369,
+      "lift_correction": 0.0002491156394798465,
+      "lifted_field_from_rounded": 2.0704491156394798,
+      "wall_seconds": 115.52000000000001,
+      "max_rss_kib": 1681012
+    },
+    "five": {
+      "source": "references/evidence/word_graph_v1/mixer_comparator.json",
+      "sha256": "996af4c45485b3ed9f77ddc9d9e0f7bb710be9e35300dd18e530aa9a7be1c0f2",
+      "positions": 348396,
+      "recurrent": null,
+      "frozen_field": 1.9923,
+      "frozen_plain": 2.0245,
+      "lift_correction": 0.0,
+      "lifted_field_from_rounded": 1.9923,
+      "wall_seconds": 111.82,
+      "max_rss_kib": 1506668
+    },
+    "bank_char": {
+      "source": "references/evidence/word_graph_v1/mixer_bank_char.json",
+      "sha256": "c0ccbf9a8c487cff90a9c96305f3cd1c233f17cfeeb6ad4b5e295a679745cd40",
+      "positions": 348406,
+      "recurrent": 2.4104868054232216,
+      "frozen_field": 1.9925,
+      "frozen_plain": 2.0247,
+      "lift_correction": 0.0,
+      "lifted_field_from_rounded": 1.9925,
+      "wall_seconds": 150.71,
+      "max_rss_kib": 1589084
+    },
+    "bank_pixel": {
+      "source": "references/evidence/word_graph_v1/mixer_bank_pixel.json",
+      "sha256": "8436e088862e17af0af777bab1dcd7c351b43012841eca40cf0c2cc136debf04",
+      "positions": 348406,
+      "recurrent": 2.4104868054232216,
+      "frozen_field": 2.0165,
+      "frozen_plain": 2.051,
+      "lift_correction": 3.998659199130949e-05,
+      "lifted_field_from_rounded": 2.0165399865919915,
+      "wall_seconds": 110.1,
+      "max_rss_kib": 1575924
+    }
+  },
+  "inputs": {
+    "references/dictionary_bitmap_control_protocol.md": "c5cb24ce17e7c8d4f8425e478f18ec1946e75423591cb6b78d1460600950b722",
+    "scripts/score_dictionary_stream_with_mixer.py": "f6086636adef0caaca868f66fe3fd3b523e57c2cc1515dd48da093f9c209941e",
+    "ilm/mixer.py": "e2550fd49776e32faee1ec08d9325f15bb9feef3ba1ede2025bb2f99ce8be63a",
+    "scripts/etym/dictionary_parts.py": "9a90ffa2118a82fb795487dee880e4f351e6027e138dd09410196a34a79e70c1",
+    "artifacts/dictionary_stream_v1/corpus.json": "b11f50928cbcebed1a02e94fe73f160c488bf64067c64c1d4587308d722b8aaf",
+    "artifacts/word_graph_v1/corpus.json": "4eb88f23769c3bca470027dc6bf55525d8e7bae785a80a7257b845d7134936ba",
+    "references/evidence/word_graph_v1/language.json": "8b1b283d7d274739bcb1ea5e81c6849d6d10089f2dd6af6f14f4680a8193ab6f",
+    "references/evidence/dictionary_stream_v1/fit.json": "74e472b959ecee568c8bbd8bf2e7a25190a1322c8c7e753aab2e23e4a66f4954",
+    "formal/span_list/PrintedAliasScore.lean": "a25c66dda471d262395c6a6936984bbfddd6742f409b6ca1b40ba3399d22b772",
+    "references/five_book_optical_mask_protocol.md": "24a868c764d0252d203db659034396817a831d1d6fb4f19a6ced71e1ebfc8f41",
+    "models/dictionary_stream/alphabet.npy": "a55dd45236e1dec2210876b83e00391760a210b277bdfbc235ca800ff34bcda9"
+  },
+  "optical_bank": {
+    "sha256": "a55dd45236e1dec2210876b83e00391760a210b277bdfbc235ca800ff34bcda9",
+    "unique_shapes": 511,
+    "absent_shapes": 24,
+    "per_source": {
+      "word-origins": {
+        "all": 285302,
+        "original": 285216,
+        "bank": 285216,
+        "added": 0,
+        "removed": 0,
+        "unseen_bank_shape": 0
+      },
+      "root": {
+        "all": 25398,
+        "original": 22936,
+        "bank": 22942,
+        "added": 6,
+        "removed": 0,
+        "unseen_bank_shape": 2
+      },
+      "affix": {
+        "all": 34070,
+        "original": 31667,
+        "bank": 31671,
+        "added": 4,
+        "removed": 0,
+        "unseen_bank_shape": 1
+      },
+      "answers": {
+        "all": 708,
+        "original": 577,
+        "bank": 577,
+        "added": 0,
+        "removed": 0,
+        "unseen_bank_shape": 0
+      },
+      "questions": {
+        "all": 11050,
+        "original": 8000,
+        "bank": 8000,
+        "added": 0,
+        "removed": 0,
+        "unseen_bank_shape": 0
+      }
+    },
+    "uniform_escape_cost_bits": 3.998659199130949e-05
+  },
+  "scripts_by_run": {
+    "original_three": "1be46447",
+    "bank_char": "17d8315b",
+    "bank_pixel": "344927ce"
+  },
+  "corpus_geometry": {
+    "training_code_points": 7962,
+    "training_shapes": 7957,
+    "distinct_scored_shapes": 511,
+    "all": {
+      "positions": 321136,
+      "merged_in_training": 80,
+      "merged_with_another_scored_class": 53,
+      "uniform_alias_bits": 0.0002491156394798465
+    },
+    "by_source": {
+      "en": {
+        "positions": 80227,
+        "merged_in_training": 0,
+        "merged_with_another_scored_class": 0,
+        "uniform_alias_bits": 0.0
+      },
+      "ayto": {
+        "positions": 175256,
+        "merged_in_training": 5,
+        "merged_with_another_scored_class": 5,
+        "uniform_alias_bits": 2.852969370520838e-05
+      },
+      "zh": {
+        "positions": 2860,
+        "merged_in_training": 0,
+        "merged_with_another_scored_class": 0,
+        "uniform_alias_bits": 0.0
+      },
+      "jin-affix": {
+        "positions": 29828,
+        "merged_in_training": 11,
+        "merged_with_another_scored_class": 10,
+        "uniform_alias_bits": 0.0003687810111304814
+      },
+      "jin-root": {
+        "positions": 27603,
+        "merged_in_training": 43,
+        "merged_with_another_scored_class": 17,
+        "uniform_alias_bits": 0.0015578016882222946
+      },
+      "oracle-epub": {
+        "positions": 5362,
+        "merged_in_training": 21,
+        "merged_with_another_scored_class": 21,
+        "uniform_alias_bits": 0.0039164490861618795
+      }
+    }
+  },
+  "score_precision": "Each original mixer endpoint was rounded to four decimal places."
+}
