@@ -622,6 +622,43 @@
     3.9658,
     3.8884
    ]
+  },
+  "field100+learn16+sgain+dim256+pairs18_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    5.7879,
+    5.1913,
+    4.9993,
+    4.8677
+   ]
+  },
+  "field100+learn16+sgain2+pairs18_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    5.8219,
+    5.2667,
+    5.1056,
+    4.9952
+   ]
+  },
+  "field100+learn16+sgain+pairs18+svec_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    5.8033,
+    5.2343,
+    5.0684,
+    4.9564
+   ]
+  },
+  "field100+learn16+sgain+pairs18+attn2_24_20": {
+   "tokens": 16777216,
+   "mean_by_block_of_2_22": [
+    5.8544,
+    5.2958,
+    5.1353,
+    5.0225
+   ],
+   "note": "first design of attention: queries and keys both learned from small random values, the last sign among the signs weighed (field_attention_keys='learned', field_attention_last=True in the library as it now stands)"
   }
  },
  "results": [
@@ -1128,6 +1165,39 @@
    "second_half_bits_per_token": 3.9271,
    "last_eighth": 3.8719,
    "cpu_seconds": 903
+  },
+  {
+   "arm": "field100+learn16+sgain+dim256+pairs18",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 4.9335,
+   "last_eighth": 4.8409,
+   "cpu_seconds": 2247
+  },
+  {
+   "arm": "field100+learn16+sgain2+pairs18",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.0504,
+   "last_eighth": 4.9732,
+   "cpu_seconds": 1138
+  },
+  {
+   "arm": "field100+learn16+sgain+pairs18+svec",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.0124,
+   "last_eighth": 4.9342,
+   "cpu_seconds": 1092
+  },
+  {
+   "arm": "field100+learn16+sgain+pairs18+attn2",
+   "tokens": 16777216,
+   "bits": 20,
+   "second_half_bits_per_token": 5.0789,
+   "last_eighth": 4.9991,
+   "cpu_seconds": 1746,
+   "note": "first design of attention: queries and keys both learned from small random values, the last sign among the signs weighed (field_attention_keys='learned', field_attention_last=True in the library as it now stands)"
   }
  ]
 }
