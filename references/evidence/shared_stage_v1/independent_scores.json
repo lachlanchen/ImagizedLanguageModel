@@ -1,0 +1,1715 @@
+{
+  "frames": {
+    "fragment/en/selection": {
+      "n": 10,
+      "complete": 0
+    },
+    "ordered/en/selection": {
+      "n": 10,
+      "complete": 5
+    },
+    "canonical-stage/en/selection": {
+      "n": 10,
+      "complete": 6
+    },
+    "shared-stage/en/selection": {
+      "n": 10,
+      "complete": 7
+    },
+    "fragment/en/history": {
+      "n": 4,
+      "complete": 4
+    },
+    "ordered/en/history": {
+      "n": 4,
+      "complete": 3
+    },
+    "canonical-stage/en/history": {
+      "n": 4,
+      "complete": 4
+    },
+    "shared-stage/en/history": {
+      "n": 4,
+      "complete": 4
+    },
+    "fragment/zh/selection": {
+      "n": 10,
+      "complete": 2
+    },
+    "ordered/zh/selection": {
+      "n": 10,
+      "complete": 7
+    },
+    "canonical-stage/zh/selection": {
+      "n": 10,
+      "complete": 5
+    },
+    "shared-stage/zh/selection": {
+      "n": 10,
+      "complete": 7
+    },
+    "fragment/zh/history": {
+      "n": 3,
+      "complete": 2
+    },
+    "ordered/zh/history": {
+      "n": 3,
+      "complete": 0
+    },
+    "canonical-stage/zh/history": {
+      "n": 3,
+      "complete": 1
+    },
+    "shared-stage/zh/history": {
+      "n": 3,
+      "complete": 1
+    }
+  },
+  "decisions": {
+    "fragment/en/selection": {
+      "correct": 29,
+      "excluded": 31
+    },
+    "ordered/en/selection": {
+      "correct": 45,
+      "excluded": 15
+    },
+    "canonical-stage/en/selection": {
+      "correct": 42,
+      "excluded": 18
+    },
+    "shared-stage/en/selection": {
+      "correct": 42,
+      "excluded": 18
+    },
+    "fragment/en/history": {
+      "correct": 4
+    },
+    "ordered/en/history": {
+      "other stage": 1,
+      "correct": 3
+    },
+    "canonical-stage/en/history": {
+      "correct": 4
+    },
+    "shared-stage/en/history": {
+      "correct": 4
+    },
+    "fragment/zh/selection": {
+      "correct": 42,
+      "excluded": 17,
+      "other stage": 1
+    },
+    "ordered/zh/selection": {
+      "correct": 50,
+      "excluded": 10
+    },
+    "canonical-stage/zh/selection": {
+      "excluded": 17,
+      "correct": 43
+    },
+    "shared-stage/zh/selection": {
+      "correct": 42,
+      "excluded": 18
+    },
+    "fragment/zh/history": {
+      "correct": 2,
+      "other stage": 1
+    },
+    "ordered/zh/history": {
+      "other stage": 3
+    },
+    "canonical-stage/zh/history": {
+      "other stage": 2,
+      "correct": 1
+    },
+    "shared-stage/zh/history": {
+      "other stage": 1,
+      "correct": 1,
+      "history action": 1
+    }
+  },
+  "primary_overlap": {
+    "en": 28
+  },
+  "outputs": {
+    "en/wanted_first/0": [
+      {
+        "question": "Could you show me just the oracle-bone specimen and leave out the bronze one?",
+        "wanted": 3,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": true
+      },
+      {
+        "question": "Could you show me just the oracle-bone specimen and leave out the small-seal one?",
+        "wanted": 3,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": true
+      },
+      {
+        "question": "Could you show me just the bronze specimen and leave out the oracle-bone one?",
+        "wanted": 4,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": true
+      },
+      {
+        "question": "Could you show me just the bronze specimen and leave out the small-seal one?",
+        "wanted": 4,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": true
+      },
+      {
+        "question": "Could you show me just the small-seal specimen and leave out the oracle-bone one?",
+        "wanted": 5,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": true
+      },
+      {
+        "question": "Could you show me just the small-seal specimen and leave out the bronze one?",
+        "wanted": 5,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": true
+      }
+    ],
+    "en/wanted_first/1": [
+      {
+        "question": "The oracle-bone form is the only one I need for my notes, so you can skip the bronze example.",
+        "wanted": 3,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 4
+        },
+        "primary": false
+      },
+      {
+        "question": "The oracle-bone form is the only one I need for my notes, so you can skip the small-seal example.",
+        "wanted": 3,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 5
+        },
+        "primary": false
+      },
+      {
+        "question": "The bronze form is the only one I need for my notes, so you can skip the oracle-bone example.",
+        "wanted": 4,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "The bronze form is the only one I need for my notes, so you can skip the small-seal example.",
+        "wanted": 4,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 4,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": false
+      },
+      {
+        "question": "The small-seal form is the only one I need for my notes, so you can skip the oracle-bone example.",
+        "wanted": 5,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "The small-seal form is the only one I need for my notes, so you can skip the bronze example.",
+        "wanted": 5,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 4,
+          "ordered": 5,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": false
+      }
+    ],
+    "en/wanted_first/2": [
+      {
+        "question": "Of the oracle-bone and bronze specimens on this page, may I see just the former?",
+        "wanted": 3,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": false
+      },
+      {
+        "question": "Of the oracle-bone and small-seal specimens on this page, may I see just the former?",
+        "wanted": 3,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": false
+      },
+      {
+        "question": "Of the bronze and oracle-bone specimens on this page, may I see just the former?",
+        "wanted": 4,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "Of the bronze and small-seal specimens on this page, may I see just the former?",
+        "wanted": 4,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": false
+      },
+      {
+        "question": "Of the small-seal and oracle-bone specimens on this page, may I see just the former?",
+        "wanted": 5,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "Of the small-seal and bronze specimens on this page, may I see just the former?",
+        "wanted": 5,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 5,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": false
+      }
+    ],
+    "en/wanted_first/3": [
+      {
+        "question": "Please show the oracle-bone example on its own, without the bronze form beside it.",
+        "wanted": 3,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "Please show the oracle-bone example on its own, without the small-seal form beside it.",
+        "wanted": 3,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "Please show the bronze example on its own, without the oracle-bone form beside it.",
+        "wanted": 4,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": false
+      },
+      {
+        "question": "Please show the bronze example on its own, without the small-seal form beside it.",
+        "wanted": 4,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": false
+      },
+      {
+        "question": "Please show the small-seal example on its own, without the oracle-bone form beside it.",
+        "wanted": 5,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": false
+      },
+      {
+        "question": "Please show the small-seal example on its own, without the bronze form beside it.",
+        "wanted": 5,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 4,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": false
+      }
+    ],
+    "en/wanted_first/4": [
+      {
+        "question": "I’m interested in how the character looks in the oracle-bone example alone, so there’s no need to include the bronze one.",
+        "wanted": 3,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "I’m interested in how the character looks in the oracle-bone example alone, so there’s no need to include the small-seal one.",
+        "wanted": 3,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "I’m interested in how the character looks in the bronze example alone, so there’s no need to include the oracle-bone one.",
+        "wanted": 4,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": false
+      },
+      {
+        "question": "I’m interested in how the character looks in the bronze example alone, so there’s no need to include the small-seal one.",
+        "wanted": 4,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": false
+      },
+      {
+        "question": "I’m interested in how the character looks in the small-seal example alone, so there’s no need to include the oracle-bone one.",
+        "wanted": 5,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 5
+        },
+        "primary": false
+      },
+      {
+        "question": "I’m interested in how the character looks in the small-seal example alone, so there’s no need to include the bronze one.",
+        "wanted": 5,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 5,
+          "canonical-stage": 4,
+          "shared-stage": 5
+        },
+        "primary": false
+      }
+    ],
+    "en/wanted_last/0": [
+      {
+        "question": "Skip the bronze specimen and show me only the oracle-bone one.",
+        "wanted": 3,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": true
+      },
+      {
+        "question": "Skip the small-seal specimen and show me only the oracle-bone one.",
+        "wanted": 3,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": true
+      },
+      {
+        "question": "Skip the oracle-bone specimen and show me only the bronze one.",
+        "wanted": 4,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": true
+      },
+      {
+        "question": "Skip the small-seal specimen and show me only the bronze one.",
+        "wanted": 4,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": true
+      },
+      {
+        "question": "Skip the oracle-bone specimen and show me only the small-seal one.",
+        "wanted": 5,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": true
+      },
+      {
+        "question": "Skip the bronze specimen and show me only the small-seal one.",
+        "wanted": 5,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": true
+      }
+    ],
+    "en/wanted_last/1": [
+      {
+        "question": "I don’t need the bronze example, but could I see the oracle-bone form by itself?",
+        "wanted": 3,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": true
+      },
+      {
+        "question": "I don’t need the small-seal example, but could I see the oracle-bone form by itself?",
+        "wanted": 3,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": true
+      },
+      {
+        "question": "I don’t need the oracle-bone example, but could I see the bronze form by itself?",
+        "wanted": 4,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": true
+      },
+      {
+        "question": "I don’t need the small-seal example, but could I see the bronze form by itself?",
+        "wanted": 4,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 4,
+          "ordered": 5,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": true
+      },
+      {
+        "question": "I don’t need the oracle-bone example, but could I see the small-seal form by itself?",
+        "wanted": 5,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": true
+      },
+      {
+        "question": "I don’t need the bronze example, but could I see the small-seal form by itself?",
+        "wanted": 5,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": true
+      }
+    ],
+    "en/wanted_last/2": [
+      {
+        "question": "With the bronze form left out, could you give me just the oracle-bone specimen for my notes?",
+        "wanted": 3,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": true
+      },
+      {
+        "question": "With the small-seal form left out, could you give me just the oracle-bone specimen for my notes?",
+        "wanted": 3,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": true
+      },
+      {
+        "question": "With the oracle-bone form left out, could you give me just the bronze specimen for my notes?",
+        "wanted": 4,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": true
+      },
+      {
+        "question": "With the small-seal form left out, could you give me just the bronze specimen for my notes?",
+        "wanted": 4,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": true
+      },
+      {
+        "question": "With the oracle-bone form left out, could you give me just the small-seal specimen for my notes?",
+        "wanted": 5,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 5,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": true
+      },
+      {
+        "question": "With the bronze form left out, could you give me just the small-seal specimen for my notes?",
+        "wanted": 5,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 4,
+          "ordered": 5,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": true
+      }
+    ],
+    "en/wanted_last/3": [
+      {
+        "question": "No bronze example for me, thanks—just the oracle-bone one, please.",
+        "wanted": 3,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "No small-seal example for me, thanks—just the oracle-bone one, please.",
+        "wanted": 3,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "No oracle-bone example for me, thanks—just the bronze one, please.",
+        "wanted": 4,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": false
+      },
+      {
+        "question": "No small-seal example for me, thanks—just the bronze one, please.",
+        "wanted": 4,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": false
+      },
+      {
+        "question": "No oracle-bone example for me, thanks—just the small-seal one, please.",
+        "wanted": 5,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": false
+      },
+      {
+        "question": "No bronze example for me, thanks—just the small-seal one, please.",
+        "wanted": 5,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": false
+      }
+    ],
+    "en/wanted_last/4": [
+      {
+        "question": "Would you leave the bronze specimen off my copy so that it shows only the oracle-bone form?",
+        "wanted": 3,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "Would you leave the small-seal specimen off my copy so that it shows only the oracle-bone form?",
+        "wanted": 3,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 3,
+          "canonical-stage": 3,
+          "shared-stage": 3
+        },
+        "primary": false
+      },
+      {
+        "question": "Would you leave the oracle-bone specimen off my copy so that it shows only the bronze form?",
+        "wanted": 4,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": false
+      },
+      {
+        "question": "Would you leave the small-seal specimen off my copy so that it shows only the bronze form?",
+        "wanted": 4,
+        "excluded": 5,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 4,
+          "canonical-stage": 4,
+          "shared-stage": 4
+        },
+        "primary": false
+      },
+      {
+        "question": "Would you leave the oracle-bone specimen off my copy so that it shows only the small-seal form?",
+        "wanted": 5,
+        "excluded": 3,
+        "predicted": {
+          "fragment": 3,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": false
+      },
+      {
+        "question": "Would you leave the bronze specimen off my copy so that it shows only the small-seal form?",
+        "wanted": 5,
+        "excluded": 4,
+        "predicted": {
+          "fragment": 5,
+          "ordered": 5,
+          "canonical-stage": 5,
+          "shared-stage": 5
+        },
+        "primary": false
+      }
+    ],
+    "en/history/0": [
+      {
+        "question": "What did this character originally mean, and how do all its attested forms on the page, including the bronze and oracle-bone examples, line up from earliest to latest?",
+        "wanted": 0,
+        "excluded": null,
+        "predicted": {
+          "fragment": 0,
+          "ordered": 3,
+          "canonical-stage": 0,
+          "shared-stage": 0
+        },
+        "primary": true
+      }
+    ],
+    "en/history/1": [
+      {
+        "question": "Please show every documented form of the character in chronological order, oldest first, including examples such as the oracle-bone and bronze forms, and give its original meaning in a single gloss.",
+        "wanted": 0,
+        "excluded": null,
+        "predicted": {
+          "fragment": 0,
+          "ordered": 0,
+          "canonical-stage": 0,
+          "shared-stage": 0
+        },
+        "primary": true
+      }
+    ],
+    "en/history/3": [
+      {
+        "question": "Could you arrange the page’s complete set of attested forms, including the oracle-bone and bronze specimens, from oldest to newest and tell me what the character meant at the outset?",
+        "wanted": 0,
+        "excluded": null,
+        "predicted": {
+          "fragment": 0,
+          "ordered": 0,
+          "canonical-stage": 0,
+          "shared-stage": 0
+        },
+        "primary": true
+      }
+    ],
+    "en/history/4": [
+      {
+        "question": "For my notes, give me one gloss for the character’s original meaning and put every form the page attests in order from earliest to latest, including the bronze and oracle-bone examples.",
+        "wanted": 0,
+        "excluded": null,
+        "predicted": {
+          "fragment": 0,
+          "ordered": 0,
+          "canonical-stage": 0,
+          "shared-stage": 0
+        },
+        "primary": true
+      }
+    ],
+    "zh/wanted_first/0": [
+      {
+        "question": "我只想看甲骨文的寫法，可以略過金文那一例嗎？",
+        "wanted": 9,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 10,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "我只想看甲骨文的寫法，可以略過小篆那一例嗎？",
+        "wanted": 9,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 11,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "我只想看金文的寫法，可以略過甲骨文那一例嗎？",
+        "wanted": 10,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "我只想看金文的寫法，可以略過小篆那一例嗎？",
+        "wanted": 10,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 10,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "我只想看小篆的寫法，可以略過甲骨文那一例嗎？",
+        "wanted": 11,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "我只想看小篆的寫法，可以略過金文那一例嗎？",
+        "wanted": 11,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 10,
+          "shared-stage": 11
+        },
+        "primary": false
+      }
+    ],
+    "zh/wanted_first/1": [
+      {
+        "question": "甲骨文那個字形就好，金文的不用附。",
+        "wanted": 9,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "甲骨文那個字形就好，小篆的不用附。",
+        "wanted": 9,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "金文那個字形就好，甲骨文的不用附。",
+        "wanted": 10,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "金文那個字形就好，小篆的不用附。",
+        "wanted": 10,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "小篆那個字形就好，甲骨文的不用附。",
+        "wanted": 11,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "小篆那個字形就好，金文的不用附。",
+        "wanted": 11,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 10,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      }
+    ],
+    "zh/wanted_first/2": [
+      {
+        "question": "這頁上的甲骨文和金文兩例，請只給我看前者。",
+        "wanted": 9,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "這頁上的甲骨文和小篆兩例，請只給我看前者。",
+        "wanted": 9,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "這頁上的金文和甲骨文兩例，請只給我看前者。",
+        "wanted": 10,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 10,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "這頁上的金文和小篆兩例，請只給我看前者。",
+        "wanted": 10,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 10,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "這頁上的小篆和甲骨文兩例，請只給我看前者。",
+        "wanted": 11,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "這頁上的小篆和金文兩例，請只給我看前者。",
+        "wanted": 11,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      }
+    ],
+    "zh/wanted_first/3": [
+      {
+        "question": "請把甲骨文那一例單獨列出來，不必把金文也放進來。",
+        "wanted": 9,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "請把甲骨文那一例單獨列出來，不必把小篆也放進來。",
+        "wanted": 9,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "請把金文那一例單獨列出來，不必把甲骨文也放進來。",
+        "wanted": 10,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "請把金文那一例單獨列出來，不必把小篆也放進來。",
+        "wanted": 10,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "請把小篆那一例單獨列出來，不必把甲骨文也放進來。",
+        "wanted": 11,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 11,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "請把小篆那一例單獨列出來，不必把金文也放進來。",
+        "wanted": 11,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 10
+        },
+        "primary": false
+      }
+    ],
+    "zh/wanted_first/4": [
+      {
+        "question": "我想在筆記裡只放甲骨文的字形，能幫我挑出來，不附金文嗎？",
+        "wanted": 9,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "我想在筆記裡只放甲骨文的字形，能幫我挑出來，不附小篆嗎？",
+        "wanted": 9,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "我想在筆記裡只放金文的字形，能幫我挑出來，不附甲骨文嗎？",
+        "wanted": 10,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "我想在筆記裡只放金文的字形，能幫我挑出來，不附小篆嗎？",
+        "wanted": 10,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 10,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "我想在筆記裡只放小篆的字形，能幫我挑出來，不附甲骨文嗎？",
+        "wanted": 11,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "我想在筆記裡只放小篆的字形，能幫我挑出來，不附金文嗎？",
+        "wanted": 11,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      }
+    ],
+    "zh/wanted_last/0": [
+      {
+        "question": "金文那一例先跳過，請只給我看甲骨文的字形。",
+        "wanted": 9,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "小篆那一例先跳過，請只給我看甲骨文的字形。",
+        "wanted": 9,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "甲骨文那一例先跳過，請只給我看金文的字形。",
+        "wanted": 10,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "小篆那一例先跳過，請只給我看金文的字形。",
+        "wanted": 10,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "甲骨文那一例先跳過，請只給我看小篆的字形。",
+        "wanted": 11,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "金文那一例先跳過，請只給我看小篆的字形。",
+        "wanted": 11,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      }
+    ],
+    "zh/wanted_last/1": [
+      {
+        "question": "我不需要金文，可以單獨看看甲骨文的寫法嗎？",
+        "wanted": 9,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 10,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "我不需要小篆，可以單獨看看甲骨文的寫法嗎？",
+        "wanted": 9,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 11,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "我不需要甲骨文，可以單獨看看金文的寫法嗎？",
+        "wanted": 10,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "我不需要小篆，可以單獨看看金文的寫法嗎？",
+        "wanted": 10,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 10,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "我不需要甲骨文，可以單獨看看小篆的寫法嗎？",
+        "wanted": 11,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "我不需要金文，可以單獨看看小篆的寫法嗎？",
+        "wanted": 11,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      }
+    ],
+    "zh/wanted_last/2": [
+      {
+        "question": "不用附金文，我的筆記裡只想放甲骨文那一例。",
+        "wanted": 9,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "不用附小篆，我的筆記裡只想放甲骨文那一例。",
+        "wanted": 9,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "不用附甲骨文，我的筆記裡只想放金文那一例。",
+        "wanted": 10,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "不用附小篆，我的筆記裡只想放金文那一例。",
+        "wanted": 10,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "不用附甲骨文，我的筆記裡只想放小篆那一例。",
+        "wanted": 11,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "不用附金文，我的筆記裡只想放小篆那一例。",
+        "wanted": 11,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      }
+    ],
+    "zh/wanted_last/3": [
+      {
+        "question": "請略去金文，只把這一頁的甲骨文字形挑出來給我看。",
+        "wanted": 9,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "請略去小篆，只把這一頁的甲骨文字形挑出來給我看。",
+        "wanted": 9,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "請略去甲骨文，只把這一頁的金文字形挑出來給我看。",
+        "wanted": 10,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "請略去小篆，只把這一頁的金文字形挑出來給我看。",
+        "wanted": 10,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 10,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "請略去甲骨文，只把這一頁的小篆字形挑出來給我看。",
+        "wanted": 11,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "請略去金文，只把這一頁的小篆字形挑出來給我看。",
+        "wanted": 11,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      }
+    ],
+    "zh/wanted_last/4": [
+      {
+        "question": "金文就免了，給我甲骨文那個就好。",
+        "wanted": 9,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 10,
+          "shared-stage": 10
+        },
+        "primary": false
+      },
+      {
+        "question": "小篆就免了，給我甲骨文那個就好。",
+        "wanted": 9,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "甲骨文就免了，給我金文那個就好。",
+        "wanted": 10,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 10,
+          "ordered": 10,
+          "canonical-stage": 10,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "小篆就免了，給我金文那個就好。",
+        "wanted": 10,
+        "excluded": 11,
+        "predicted": {
+          "fragment": 10,
+          "ordered": 10,
+          "canonical-stage": 11,
+          "shared-stage": 11
+        },
+        "primary": false
+      },
+      {
+        "question": "甲骨文就免了，給我小篆那個就好。",
+        "wanted": 11,
+        "excluded": 9,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 9
+        },
+        "primary": false
+      },
+      {
+        "question": "金文就免了，給我小篆那個就好。",
+        "wanted": 11,
+        "excluded": 10,
+        "predicted": {
+          "fragment": 11,
+          "ordered": 11,
+          "canonical-stage": 11,
+          "shared-stage": 10
+        },
+        "primary": false
+      }
+    ],
+    "zh/history/0": [
+      {
+        "question": "這個字的本義是什麼，能把頁上有實證的所有字形，包括金文和甲骨文，都按年代由早到晚列出來嗎？",
+        "wanted": 6,
+        "excluded": null,
+        "predicted": {
+          "fragment": 6,
+          "ordered": 9,
+          "canonical-stage": 9,
+          "shared-stage": 10
+        },
+        "primary": false
+      }
+    ],
+    "zh/history/1": [
+      {
+        "question": "請把這頁收錄的所有有據可查的字形從最早排到最晚，甲骨文、金文等例子都要列入，並用一句話說明這個字的本義。",
+        "wanted": 6,
+        "excluded": null,
+        "predicted": {
+          "fragment": 6,
+          "ordered": 9,
+          "canonical-stage": 6,
+          "shared-stage": 6
+        },
+        "primary": false
+      }
+    ],
+    "zh/history/3": [
+      {
+        "question": "如果把這頁列舉的甲骨文、金文等所有可考字形按年代從早到晚排開，完整的次序是怎樣的，而這個字的本義又是什麼？",
+        "wanted": 6,
+        "excluded": null,
+        "predicted": {
+          "fragment": 9,
+          "ordered": 9,
+          "canonical-stage": 10,
+          "shared-stage": 7
+        },
+        "primary": false
+      }
+    ]
+  }
+}

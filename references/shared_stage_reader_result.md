@@ -1,0 +1,32 @@
+# Learning which historical name the reader asks for
+
+A shared optical scorer followed both directions of all three stage exchanges on five of six new English question frames and all six Chinese frames. The previous ordered reader passed three per language. Simple normalization of the printed names recovered much of this gain. A reader with distinct canonical names passed five frames in each language. The new learner missed the adoption criterion on full-history questions in Chinese. The deployed fragment reader remains the default. [Registered comparison](shared_stage_reader_protocol.md) · [Frozen wording and author exclusions](evidence/shared_stage_v1/review.json)
+
+| Fresh pictured prompts | Fragments | Ordered | Canonical names | Shared rule |
+|---|---:|---:|---:|---:|
+| English selection frames, all six decisions right | 0/6 | 3/6 | 5/6 | 5/6 |
+| Chinese selection frames, all six decisions right | 0/6 | 3/6 | 5/6 | 6/6 |
+| English full-history questions | 4/4 | 3/4 | 4/4 | 4/4 |
+| Chinese full-history questions | 2/4 | 0/4 | 0/4 | 2/4 |
+| English distinct pairs of stopped answers | 51/420 | 280/420 | 350/420 | 350/420 |
+| Chinese distinct pairs of stopped answers | 102/420 | 331/420 | 350/420 | 420/420 |
+
+Each frame is a sentence asking for one specimen while excluding another. Its six variants use three unordered name pairs and both assignments. The 420 distinct answer pairs reuse these instructions on edited and intact structured pages. On the old confirmation set the shared reader retained 32/32 six-version full-history trials and all 326 present-stage and 154 absent-stage trials per language. It gave 64/64 exact original-page responses to each of the earlier list and reverse instructions in each language. On the preceding, differently worded stage panel it routed only 4/12 English pairs and 3/12 Chinese pairs. The fixed scorer and frozen image archive yielded 21,504 stopped-output comparisons in this study. These cohorts measure distinct kinds of transfer. [All decisions and exact-image counts](evidence/shared_stage_v1/result.json)
+
+## The selection rule
+
+The encoder recognizes the longest matching pictured name at each position in an aligned input strip. On the shared arm the six history operations use a common view in which every stage name is marked alike. Each language has one single-stage scorer. That scorer sees the named candidate marked as the target and other stage names marked as competitors. It uses the same parameters whichever historical name occupies the target position. A multinomial likelihood with class balancing trains all twelve outputs jointly. The 262,152 trainable scalars took 15.9 seconds for feature extraction, fitting and sparse replay checks on one CPU thread. The canonical arm took 23.7 seconds and used 393,228 scalars. These times exclude generating the examples, deriving the aliases and training the shared writer. [Training receipt](evidence/shared_stage_v1/fit.json) · [Working implementation](../ilm/visual_lm/stage_reader.py)
+
+A permutation of segmented names permutes the three candidate scores in each language and preserves all history scores. Across 184 pictured questions and all six permutations the maximum score discrepancy was zero. Lean proves the equality from the definition of a candidate's view and proves that a unique winner is transported. Missing optical aliases or ties can invalidate corresponding predictions on arbitrary raw input. Symmetry alone says nothing about which side of a clause is wanted. [Lean proof](../formal/span_list/SharedField.lean) · [Axiom audit](evidence/shared_stage_v1/axioms.txt)
+
+## What happened on a separate author's questions
+
+An independent Codex session wrote in both languages with only the requested roles and dictionary setting. On ten selection frames per language the shared reader passed seven in English and seven in Chinese. Canonical names passed six and five. On all eighteen incorrect choices per language, the shared reader selected the explicitly excluded stage. It answered four of four English full-history requests and one of three Chinese ones. Twenty-eight individual English questions also occur in the primary panel. The Chinese set is disjoint. Requests that explicitly required the gloss before the sequence were excluded because this writer has no such ordering action. [Separate author scores and overlap](evidence/shared_stage_v1/independent_scores.json)
+
+The primary panel drew from two local Qwen authors and the independent Codex author after a semantic check performed before scoring. Invalid drafts included proposed new artwork, inconsistent timelines and meaning notes for every stage. The three interchangeable labels and the typesetting are familiar. The original archive contains 138 previously measured page versions; the fresh element is the question. Across both author panels, success at name exchange coexists with errors in clause polarity and in recognizing when two names are merely examples.
+
+## Direct execution and elapsed time
+
+On the first original three-stage page, 祠, we ran 80 fresh questions through each complete pipeline with the real writer. All 320 replies stopped and reproduced the archived PNG bytes for their selected operation. The one page and limited writing operations gave eight distinct emitted PNGs. On one i9-14900K CPU thread the shared reader's median complete latency was 4.31 ms and its 90th percentile was 9.72 ms. Canonical names took 3.38 and 7.76 ms. The shared deployment uses 1,289,763 bytes of weights and cue files; the canonical deployment uses 1,522,753. These figures exclude runtime libraries, the optional database, initial loading, input decoding and output encoding. The distributions include different answer lengths. [Direct response archive](evidence/shared_stage_v1/direct-responses.zip) · [Time for every question](evidence/shared_stage_v1/direct_responses.json) · [Cost summary](evidence/shared_stage_v1/latency.json)
+
+The next comparison should distinguish example names from a requested subset, and identify which clause selects or declines its object. Require changes to the underlying pictured evidence to change the answer and retain the full-history controls. English source-linked prose and ordinary Chinese book questions remain essential tests of independent visual language. [Checked natural explanation targets](../datasets/ilm_etym/origin_reasons/README.md)
