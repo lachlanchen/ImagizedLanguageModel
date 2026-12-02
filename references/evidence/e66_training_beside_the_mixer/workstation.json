@@ -1,0 +1,56 @@
+{
+  "inputs": {
+    "source_sha256": "6dd6716c84ab36897bdbfc7f88e04f4441c48c1ab7ecee88ce0b0e7d4685560c",
+    "train_tokens": 50000000,
+    "heldout_chars": 2000000,
+    "tokenizer_revision": "8c0c0de640cd532fee03d329b95a58c56591b5bc",
+    "prefix_sha256": "c0aef3417820af04ec651c7d33fae4b8a76e9cbb16226dddf63bfa9037df12e9"
+  },
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "evaluation": "65,536 held tokens. The joined model fits its share on the first half. Compare network_second_half against joined on the second half.",
+  "model": "25,829,888 parameters, seeded from scratch, MiniMind tokenizer",
+  "scope": "Token prediction efficiency comparator. Bilingual visual answer quality is measured separately.",
+  "runs": {
+    "plain": {
+      "start_latest": "2026-12-02T23:33:39+08:00",
+      "end": "2026-12-03T01:34:26+08:00",
+      "latest_invocation_wall_seconds": 7247.0,
+      "measured_gpu_training_seconds": 7200.0,
+      "evaluations": 25,
+      "final": {
+        "mode": "plain",
+        "step": 108183,
+        "trained_seconds": 7200.0,
+        "memory_seconds": 0.0,
+        "tokens_seen": 1772470272,
+        "bits_per_character": {
+          "network": 3.176555571206375,
+          "network_second_half": 3.2025567806805877
+        }
+      },
+      "log_sha256": "8540580bccab6260a5070d7ec22688f1ac4cb85013d481654d4d90f472991b19"
+    },
+    "mixer": {
+      "start_latest": "2026-12-03T01:34:26+08:00",
+      "end": "2026-12-03T04:19:28+08:00",
+      "latest_invocation_wall_seconds": 9902.0,
+      "measured_gpu_training_seconds": 7200.0,
+      "evaluations": 25,
+      "final": {
+        "mode": "mixer",
+        "step": 105720,
+        "trained_seconds": 7200.0,
+        "memory_seconds": 2655.5,
+        "tokens_seen": 1732116480,
+        "bits_per_character": {
+          "network": 3.4471946469787222,
+          "network_second_half": 3.4548103676706288,
+          "memory": 1.7543645384869695,
+          "joined": 1.6982592686582083,
+          "share": 0.8135680010426608
+        }
+      },
+      "log_sha256": "43994d8af1d1f77afb316153d3bb6cadaaf92629ab029020c13cf7c38ab544fc"
+    }
+  }
+}
