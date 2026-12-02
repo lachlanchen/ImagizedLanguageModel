@@ -76,21 +76,20 @@ def build():
             dict(archive=path.name, member=member, sha256=sha256(data).hexdigest())
         )
 
-    free = pdfarchive / "natural_reason_writer_v1_outputs.zip"
+    free = pdfarchive / "visual_suffix_writer_v1_outputs.zip"
     quote = pdfarchive / "visual_reason_passage_v1_outputs.zip"
     compact = pdfarchive / "natural_reason_display_crops.zip"
-    p.text(
-        0, 0, "a   A free writer changes the cause in the entry for bleacher", 12, True
-    )
-    p.text(0, 20, "Free reply", 8.5)
-    p.text(0, 45, "The source attributes the bleaching to the sun.", 8.3)
+    p.text(0, 0, "a   Two free writers finish the same answer about serrano", 12, True)
+    p.text(0, 19, "Whole-word control", 8.5)
+    p.text(0, 41, "Crop-trained writer", 8.5)
     p.text(0, 65, "b   A learned passage retains the reason given for vinyl", 12, True)
     p.text(0, 85, "Original reply", 8.5)
     p.text(0, 104, "Same ink, closer spacing", 8.5)
     transforms = []
     with ZipFile(compact, "w", ZIP_DEFLATED) as packed:
         for archive, member, y in [
-            (free, "04/common.png", 16),
+            (free, "00/whole.png", 16),
+            (free, "00/crop.png", 38),
             (quote, "09/contextual.png", 100),
         ]:
             with ZipFile(archive) as original:
@@ -113,7 +112,7 @@ def build():
     p.text(
         0,
         151,
-        "Twenty-four fresh entries. Identical answer images were graded once per case.",
+        "Passage comparison, 24 entries. Identical images were graded once per case.",
         8.4,
     )
     frame_chart(p, labels, series, top=164, scale=10.5, axis_max=27)
@@ -129,6 +128,9 @@ def build():
                 series=series,
                 figure=p.name + ".pdf",
                 result=digest(result / "result.json"),
+                crop_result=digest(
+                    ROOT / "references/evidence/visual_suffix_writer_v1/result.json"
+                ),
             ),
             indent=2,
         )

@@ -276,7 +276,8 @@ def main():
     natural_stats=read(EVIDENCE/'visual_reason_passage_v1/result.json')
     assert natural['result']==hash_file(EVIDENCE/'visual_reason_passage_v1/result.json')
     assert natural['packed']==hash_file(ARCHIVES/'natural_reason_display_crops.zip')
-    for study in ('natural_reason_writer_v1','visual_reason_passage_v1'):
+    assert natural['crop_result']==hash_file(EVIDENCE/'visual_suffix_writer_v1/result.json')
+    for study in ('natural_reason_writer_v1','visual_reason_passage_v1','visual_suffix_writer_v1'):
         assert hash_file(ARCHIVES/(study+'_outputs.zip'))==read(EVIDENCE/study/'result.json')['archive']
     with ZipFile(ARCHIVES/'natural_reason_display_crops.zip') as display:
         for transform in natural['transforms']:
