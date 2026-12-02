@@ -4,6 +4,8 @@ This file records what the owner of this project has asked for, in the order the
 
 Last updated 2 December 2026.
 
+The local visual model has now written a complete English word-origin sentence from pictured data using two independently changed facts. Its figures show both an exact reply and a fabricated reading. It still needs to answer new requests faithfully, identify missing information and write from naturally laid-out English and Chinese sources. The owner seeks an independent working model and whole-system efficiency measurements at matched answer quality. [Current English writer and evidence](pictured_origin_prose_result.md) · [One-field English and Chinese writer](lexical_clause_writer_result.md)
+
 The reference shelf now covers all eleven supplied paths, representing nine distinct books. The first reader trained with that shelf selects written lexical parts. On 71 cropped Jin headwords it wrote 60 attested final segments after optical training on other words. The next question is whether it can read the evidence in an entry and explain an origin that its headword alone cannot determine. [Books, trained weights, successes and errors](dictionary_parts_result.md)
 
 A causal reader now uses the prepared book prose for next-glyph learning. It scored 2.504 bits against 3.848 for adjacent-glyph counts and can return two different visible answers to familiar requests about one entry. The reserved rewordings produced zero complete pairs, and further paraphrase training failed its transfer rule. The engineering goal now calls for an independent test of request interpretation. [Model, failures and samples](dictionary_stream_result.md)
