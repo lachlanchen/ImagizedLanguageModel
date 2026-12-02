@@ -23,15 +23,17 @@ function label(value,left,top,width,height,fontSize,bold=false,color=ink) {
   return box;
 }
 
-label("Can a writer follow a word exchange?",12,5,632,33,24,true);
-label("a   Conditional preference and free writing on 26 familiar families",12,45,637,24,17,true);
+label("Choosing a word after a source exchange",12,5,632,33,24,true);
+label("a   Next-word choices at 104 positions in 26 familiar families",12,45,637,24,17,true);
+label("With the correct prefix supplied",65,69,268,18,13,true,gray);
+label("In the original free replies",392,69,251,18,13,true,gray);
 const chart=slide.charts.add("bar", {
-  position:{left:14,top:72,width:628,height:125},categories,
+  position:{left:14,top:87,width:628,height:112},categories,
   series:Object.entries(series).map(([name,values],i)=>({name,values,fill:[teal,rust][i]})),
   barOptions:{direction:"column",grouping:"clustered",gapWidth:90},
   hasLegend:true,legend:{position:"bottom",textStyle:{fontSize:12}},
   dataLabels:{showValue:true,position:"outEnd",textStyle:{fontSize:12,bold:true}},
-  xAxis:{textStyle:{fontSize:13}},yAxis:{min:0,max:26,majorUnit:5,textStyle:{fontSize:11},
+  xAxis:{textStyle:{fontSize:12}},yAxis:{min:0,max:104,majorUnit:25,textStyle:{fontSize:11},
     majorGridlines:{fill:"#DCE4E4",width:0.55}}
 });
 applyPresentationChartFont(chart,{fontFamily:face});
@@ -49,9 +51,11 @@ for(const [i,d] of details.entries()){
 label("On Wikipedia training data, the reference words and markers were reachable in 94,972 of 100,000 pairs.",
   14,524,635,19,12,false,gray);
 slide.speakerNotes.textFrame.setText(
-  "Panel a counts families meeting a condition on BOTH the original and mechanically exchanged source. "+
-  "A preference compares both complete supplied answers on the same page. Free binding requires two nonempty groups, "+
-  "each witness present exclusively in its corresponding group, and termination on both pages. "+
+  "Panel a counts four correlated positions per family, two clause positions on each of two page versions. "+
+  "With the exact reference history supplied, the first measure requires exchanging the page to reverse preference "+
+  "between the two words in the expected direction. The second requires a distinct output to outrank the expected word. "+
+  "The last two measures use only archived free replies and require exact pixel-word histories, including clause breaks. "+
+  "Neither writer reached a second-clause history. Alternative wording may express the same meaning. "+
   "Panel b uses the first eligible family. It shows two source fragments and the first five words of each freely emitted "+
   "answer from its own page. Each reply hit the 72-step limit. The attached comma travels with the word length. "+
   "Panel c shows the entire previously credited edited answer, from the independent 24-family whole-page confirmation. "+
@@ -60,7 +64,7 @@ slide.speakerNotes.textFrame.setText(
   "Wiktionary contributors via Wiktextract and Kaikki (CC BY-SA 4.0). DiscoFuse Wikipedia (CC BY-SA 3.0). "+
   "Sources: references/evidence/paired_word_binding/outputs.zip, references/evidence/paired_word_binding/result.json, "+
   "references/evidence/standalone_etymology/result.json, publication/ilm-nature/evidence/standalone_etymology.zip, "+
-  "references/evidence/discofuse_optical_training/result.json.");
+  "references/evidence/discofuse_optical_training/result.json, references/evidence/conditional_word_witness/result.json.");
 await fs.mkdir(path.join(dir,"output"));
 const candidate=path.join(dir,"draft.pptx"), final=path.join(dir,"output",name+".pptx");
 await (await PresentationFile.exportPptx(pres)).save(candidate);

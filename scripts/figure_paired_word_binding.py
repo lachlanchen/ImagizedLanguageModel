@@ -14,6 +14,7 @@ import numpy as np
 from openpyxl import load_workbook
 from PIL import Image
 
+from ilm.visual_lm.natural_reason import read_runs
 from scripts.figure_natural_reasons import tighten
 from scripts.figure_word_derivation import (
     NS,
@@ -36,7 +37,14 @@ GOOD_ZIP = PAPER / "evidence/standalone_etymology.zip"
 NAME = "Writing_after_two_source_words_exchange_places"
 JS = Path("scripts/figure_paired_word_binding.mjs")
 ARMS = ("ordinary", "witnessed")
-CATEGORIES = ["Ordinary writer", "Evidence-supervised writer"]
+DIAGNOSIS = Path("references/evidence/conditional_word_witness/result.json")
+WRITERS = ("Ordinary writer", "Evidence-supervised writer")
+CATEGORIES = [
+    "Preference reversed",
+    "Rival outranked word",
+    "Reached exact prefix",
+    "Wrote word there",
+]
 EXT = (".pdf", ".pptx", ".png")
 
 
@@ -71,6 +79,126 @@ def strip(blob, row, text, all_words=False, prefix=False):
             (row + 1) * 32,
         ]
         return box, tighten(raw_png(im.crop(box)))
+
+
+def archived_events(blob):
+    """Read the word images in order, preserving every blank row as a clause break."""
+    with Image.open(BytesIO(blob)) as image:
+        rows = read_runs(image)
+    return [
+        event for row in rows for event in ([sha(word) for word in row] or ["break"])
+    ]
+
+
+def conditional_counts(root, eligible):
+    diagnosis = read(root / DIAGNOSIS)
+    cases = {case["id"]: case for case in eligible}
+    expected = {(family, h, c) for family in cases for h in (0, 1) for c in (0, 1)}
+    replays = diagnosis["replay"]
+    replay_keys = {(r["family"], r["arm"], r["page"], r["history"]) for r in replays}
+    require(
+        replay_keys == {(f, arm, h, c) for f, h, c in expected for arm in ARMS}
+        and len(replays) == diagnosis["complete_replays"] == 208,
+        "Incomplete likelihood replay",
+    )
+    drift = []
+    for r in replays:
+        old = cases[r["family"]][r["arm"]]["log_probabilities"][r["page"]][r["history"]]
+        require(old == r["previous"], "Original complete-answer score differs")
+        drift.append(abs(old - r["reconstructed"]))
+    require(
+        max(drift) == diagnosis["max_replay_drift_nats"] < 0.002,
+        "Replay exceeds tolerance",
+    )
+    for path in (
+        EV / "result.json",
+        ARCHIVE,
+        Path("references/conditional_word_witness_protocol.md"),
+    ):
+        require(
+            sha((root / path).read_bytes()) == diagnosis["sources"][str(path)],
+            "Source differs",
+        )
+
+    with ZipFile(root / ARCHIVE) as archive:
+        require(
+            set(archive.namelist()) == set(diagnosis["images"]),
+            "Archive membership differs",
+        )
+        streams = {}
+        for member, digest in diagnosis["images"].items():
+            blob = archive.read(member)
+            require(sha(blob) == digest, "Probe image differs")
+            if member.endswith(("-target.png", "-answer.png")):
+                streams[member] = archived_events(blob)
+
+    series = {}
+    for arm, label in zip(ARMS, WRITERS, strict=True):
+        rows = diagnosis["positions"][arm]
+        keys = {(r["family"], r["history"], r["clause"]) for r in rows}
+        require(
+            keys == expected and len(rows) == 104, "Expected four positions per family"
+        )
+        counts = [0] * len(CATEGORIES)
+        second_reached = 0
+        outranked_families = set()
+        for r in rows:
+            family, h, c = r["family"], r["history"], r["clause"]
+            target = streams[f"{family}/{h}-target.png"]
+            reply = streams[f"{family}/{arm}/{h}-answer.png"]
+            trace = cases[family][arm]["outputs"][h]
+            require(
+                len(reply) + int(trace["stop"]) == trace["steps"],
+                "Free stream length differs",
+            )
+            witnesses = cases[family]["witnesses"]
+            t = r["position"]
+            require(
+                target[t] == r["gold"] == witnesses[c ^ h]
+                and r["foil"] == witnesses[1 ^ c ^ h]
+                and target[:t].count("break") == c,
+                "Witness or clause differs",
+            )
+            reached = reply[:t] == target[:t]
+            emitted = reached and reply[t : t + 1] == [target[t]]
+            reversal = (
+                r["gold_log"] > r["foil_log"]
+                and r["other_foil_log"] > r["other_gold_log"]
+            )
+            require(r["rival"] != r["gold"], "Competitor equals expected word")
+            outranked = max(r["foil_log"], r["rival_lower_log"]) - r["gold_log"] > 1e-7
+            values = [reversal, outranked, reached, emitted]
+            require(
+                values
+                == [
+                    r[k] for k in ("source_reversal", "outranked", "reached", "emitted")
+                ],
+                "Position decision differs from frozen scores or pixels",
+            )
+            counts = [n + value for n, value in zip(counts, values, strict=True)]
+            if outranked:
+                outranked_families.add(family)
+            second_reached += c == 1 and reached
+        total = diagnosis["summary"][arm]["total"]
+        require(
+            counts
+            == [
+                total[k]
+                for k in (
+                    "strict_reversals",
+                    "outranked",
+                    "reached",
+                    "reached_and_emitted",
+                )
+            ]
+            and total["unresolved"] == len(rows) - counts[1]
+            and len(outranked_families)
+            == diagnosis["summary"][arm]["families_any_outranked"]
+            and second_reached == 0,
+            "Conditional summary differs",
+        )
+        series[label] = counts
+    return series
 
 
 def material(root):
@@ -123,7 +251,7 @@ def material(root):
     )
     hashes = {
         str(p): sha((root / p).read_bytes())
-        for p in (ARCHIVE, EV / "result.json", GOOD_ZIP, GOOD, COVER)
+        for p in (ARCHIVE, EV / "result.json", GOOD_ZIP, GOOD, COVER, DIAGNOSIS)
     }
     require(hashes[str(ARCHIVE)] == stats["raw_archive_sha256"], "Wrong swap archive")
     good = read(root / GOOD)
@@ -209,7 +337,7 @@ def material(root):
             (0, 2, 3, 4), texts, (405, 436, 458, 480), strict=True
         ):
             add(z, GOOD_ZIP, member, row, quote, (16, y), 619, True)
-    return series, details, blobs, hashes
+    return conditional_counts(root, eligible), series, details, blobs, hashes
 
 
 def check_exports(folder, series, details, blobs):
@@ -261,6 +389,32 @@ def check_exports(folder, series, details, blobs):
             len(doc) == 1 and page.rect == fitz.Rect(0, 0, 492, 420),
             "Plate size differs",
         )
+        # Bind the PDF bars and their printed values to the same counts as the workbook.
+        numbers = [
+            w for w in page.get_text("words") if w[4].isdigit() and 55 < w[1] < 125
+        ]
+        ticks = {w[4]: w[1] for w in numbers if w[2] < 38}
+        unit = (ticks["0"] - ticks["100"]) / 100
+        bars = [
+            d["rect"]
+            for d in page.get_drawings()
+            if d["type"] == "f"
+            and 55 < d["rect"].y0 <= d["rect"].y1 < 125
+            and d["rect"].width > 10
+        ]
+        for bar, count in zip(
+            bars, [v for values in series.values() for v in values], strict=True
+        ):
+            center = (bar.x0 + bar.x1) / 2
+            labels = [
+                w[4]
+                for w in numbers
+                if abs((w[0] + w[2]) / 2 - center) < 1 and 0 < bar.y0 - w[3] < 5
+            ]
+            require(
+                abs(bar.height - unit * count) < 0.05 and labels == [str(count)],
+                "Printed bar or count differs from frozen values",
+            )
         images = page.get_image_info(xrefs=True)
         require(len(images) == len(blobs), "Missing visible evidence")
         for d, b in zip(details, blobs, strict=True):
@@ -282,12 +436,13 @@ def check_exports(folder, series, details, blobs):
 
 def verify_figure(root=ROOT):
     root = Path(root)
-    series, ds, bs, hashes = material(root)
+    series, family_series, ds, bs, hashes = material(root)
     r = read(root / EV / "figure.json")
     require(
         r["file"] == NAME
         and r["series"] == series
         and r["sources"] == hashes
+        and r["family_series"] == family_series
         and r["categories"] == CATEGORIES
         and r["details"] == ds
         and r["items"]
@@ -313,7 +468,7 @@ def verify_figure(root=ROOT):
 def build():
     from scripts.figure_visual_boundary_origins import render
 
-    series, ds, bs, h = material(ROOT)
+    series, family_series, ds, bs, h = material(ROOT)
     with TemporaryDirectory(prefix="paired-word-plate-") as tmp:
         folder = Path(tmp)
         for i, b in enumerate(bs):
@@ -339,6 +494,7 @@ def build():
             file=NAME,
             series=series,
             categories=CATEGORIES,
+            family_series=family_series,
             dimensions=dims,
             sources=h,
             details=ds,
