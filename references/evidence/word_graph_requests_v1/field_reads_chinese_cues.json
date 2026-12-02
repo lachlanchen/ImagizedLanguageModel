@@ -1,0 +1,249 @@
+{
+ "what": "nearest of five keys by cosine of idf-weighted sums of token vectors; development; the test split of the frozen requests is not read",
+ "keys": {
+  "sound": "讀音",
+  "oracle": "甲骨文",
+  "bronze": "金文",
+  "seal": "篆書",
+  "liushutong": "六書通"
+ },
+ "tokens_of_keys": {
+  "sound": [
+   "�",
+   "�",
+   "音"
+  ],
+  "oracle": [
+   "甲",
+   "骨",
+   "文"
+  ],
+  "bronze": [
+   "金",
+   "文"
+  ],
+  "seal": [
+   "�",
+   "�",
+   "�",
+   "�"
+  ],
+  "liushutong": [
+   "�",
+   "�",
+   "�",
+   "�",
+   "通"
+  ]
+ },
+ "arms": {
+  "learned_by_e74": {
+   "cues_right": 13,
+   "cues": 30,
+   "cues_by_form": {
+    "sound": 5,
+    "oracle": 4,
+    "bronze": 0,
+    "seal": 2,
+    "liushutong": 2
+   },
+   "cue_choices": {
+    "sound": [
+     "sound",
+     "sound",
+     "sound",
+     "liushutong",
+     "sound",
+     "sound"
+    ],
+    "oracle": [
+     "seal",
+     "bronze",
+     "oracle",
+     "oracle",
+     "oracle",
+     "oracle"
+    ],
+    "bronze": [
+     "oracle",
+     "liushutong",
+     "oracle",
+     "oracle",
+     "oracle",
+     "liushutong"
+    ],
+    "seal": [
+     "seal",
+     "seal",
+     "bronze",
+     "liushutong",
+     "bronze",
+     "oracle"
+    ],
+    "liushutong": [
+     "seal",
+     "liushutong",
+     "liushutong",
+     "seal",
+     "seal",
+     "sound"
+    ]
+   },
+   "pool_keeping_the_name": {
+    "n": 94,
+    "right": 94
+   },
+   "pool_avoiding_the_name": {
+    "n": 26,
+    "right": 20
+   },
+   "development_held": {
+    "n": 10,
+    "right": 6
+   },
+   "development_matched": {
+    "n": 2,
+    "right": 1
+   }
+  },
+  "company_at_the_start": {
+   "cues_right": 11,
+   "cues": 30,
+   "cues_by_form": {
+    "sound": 4,
+    "oracle": 3,
+    "bronze": 1,
+    "seal": 2,
+    "liushutong": 1
+   },
+   "cue_choices": {
+    "sound": [
+     "oracle",
+     "sound",
+     "sound",
+     "liushutong",
+     "sound",
+     "sound"
+    ],
+    "oracle": [
+     "oracle",
+     "liushutong",
+     "liushutong",
+     "oracle",
+     "oracle",
+     "liushutong"
+    ],
+    "bronze": [
+     "oracle",
+     "seal",
+     "oracle",
+     "bronze",
+     "sound",
+     "liushutong"
+    ],
+    "seal": [
+     "seal",
+     "liushutong",
+     "liushutong",
+     "sound",
+     "oracle",
+     "seal"
+    ],
+    "liushutong": [
+     "liushutong",
+     "seal",
+     "seal",
+     "seal",
+     "seal",
+     "sound"
+    ]
+   },
+   "pool_keeping_the_name": {
+    "n": 94,
+    "right": 94
+   },
+   "pool_avoiding_the_name": {
+    "n": 26,
+    "right": 18
+   },
+   "development_held": {
+    "n": 10,
+    "right": 7
+   },
+   "development_matched": {
+    "n": 2,
+    "right": 2
+   }
+  },
+  "minimind_token_embeddings": {
+   "cues_right": 14,
+   "cues": 30,
+   "cues_by_form": {
+    "sound": 6,
+    "oracle": 2,
+    "bronze": 1,
+    "seal": 4,
+    "liushutong": 1
+   },
+   "cue_choices": {
+    "sound": [
+     "sound",
+     "sound",
+     "sound",
+     "sound",
+     "sound",
+     "sound"
+    ],
+    "oracle": [
+     "bronze",
+     "seal",
+     "liushutong",
+     "oracle",
+     "oracle",
+     "seal"
+    ],
+    "bronze": [
+     "liushutong",
+     "seal",
+     "bronze",
+     "liushutong",
+     "seal",
+     "liushutong"
+    ],
+    "seal": [
+     "seal",
+     "seal",
+     "seal",
+     "seal",
+     "bronze",
+     "bronze"
+    ],
+    "liushutong": [
+     "liushutong",
+     "bronze",
+     "seal",
+     "seal",
+     "seal",
+     "sound"
+    ]
+   },
+   "pool_keeping_the_name": {
+    "n": 94,
+    "right": 94
+   },
+   "pool_avoiding_the_name": {
+    "n": 26,
+    "right": 18
+   },
+   "development_held": {
+    "n": 10,
+    "right": 7
+   },
+   "development_matched": {
+    "n": 2,
+    "right": 2
+   }
+  }
+ },
+ "chance_of_five": 0.2
+}
