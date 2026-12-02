@@ -6,7 +6,7 @@ from safetensors import safe_open
 from safetensors.torch import load_file
 import torch
 from ilm.visual_lm.dictionary_stream import read_strip, strip
-from ilm.visual_lm.origin_prose import OriginProseWriter
+from ilm.visual_lm.origin_prose import OriginProseWriter, PageInventoryWriter
 from scripts.write_lexical_clause import read_page
 
 WEIGHT = (
@@ -17,11 +17,17 @@ WEIGHT = (
 
 def load(path=WEIGHT):
     with safe_open(str(path), framework="pt") as file:
-        access = file.metadata()["access"]
+        metadata = file.metadata()
+        access = metadata["access"]
     if access not in ("once", "repeated"):
         raise ValueError("Unknown evidence access")
     state = load_file(str(path))
-    net = OriginProseWriter(state["atlas"], access == "repeated")
+    if "inventory" in metadata:
+        if metadata["inventory"] not in ("on", "off") or access != "repeated":
+            raise ValueError("Unknown page-inventory checkpoint")
+        net = PageInventoryWriter(state["atlas"], metadata["inventory"] == "on")
+    else:
+        net = OriginProseWriter(state["atlas"], access == "repeated")
     net.load_state_dict(state)
     return net.eval()
 

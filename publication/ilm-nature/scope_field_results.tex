@@ -1,0 +1,16 @@
+\pageheading{Binding a visual instruction to the requested inscription}
+\begin{multicols}{2}
+\section*{The same fields in opposite roles}
+A question may name both a language and an earlier spelling while asking for only one. Two 48,304-parameter readers learned to identify requested and excluded spans in 7,918 English and Chinese instructions. One used nine-cell local features. The other also carried a directional signal at four decay lengths. Both used the same frozen writers. The historical writer could cite an unencoded shape in a Chinese sentence.
+\columnbreak
+\section*{Holding the source constant}
+We tested on 48 further English origin families and 48 previously held Chinese historical entries. Each pair exchanged the requested and excluded expressions. A second page kept the heading and replaced the source values. For each prompt language and page type, four new request constructions and two field contrasts gave eight wording pairs. These repeated wordings limit inference about natural questions.
+\end{multicols}
+\displayfigure{Binding_visual_instructions.pdf}{Source fidelity can coexist with a scope error}{\textbf{a}, First successful historical pair with Chinese questions and first unsuccessful pair with English questions for the same character. The third reply cites the bronze specimen although the question requests the oracle form. Raw output pixels are shown. \textbf{b}, The unit is a pair of questions on two versions of the same entry. Each credited case required four complete stopped replies. Supplying the intended operation succeeded on all 384 cases in each group. \textbf{c}, Separate questions written by a second author after training. From left to right, progressively more common ink separates the instruction from the target field. The longest exchange preserves all runs of up to 27 English or 16 Chinese cells. Counts measure the selected operation.}
+\begin{multicols}{2}
+\section*{A collision in the question image}
+Let $w_i$ denote the nine-cell window at a position. For a local weight $a$ and vote $v$, the pooled vector $\sum_i a(w_i)v(w_i)/\sum_i a(w_i)$ is invariant to a permutation of the windows. We constructed 16 pairs of opposite requests with identical window multisets. The local reader's choices agreed within every pair. For identical intervening input, an exponential field retains $\rho^m$ of the initial contrast after $m$ cells. We verified both identities in Lean.
+\columnbreak
+\section*{What the surviving signal did}
+The persistent reader's logits changed on all 16 designed pairs, but no pair received two correct choices. With the requested span supplied, it identified all 16 Chinese mentions and eight of 16 English mentions. Left to select the span, it put more weight on the requested field on only 16 of 32 questions. On a separately authored panel of 30 pairs, the local reader chose both operations on one pair and the persistent reader on four. One success occurred at the longest English distance. \repo{references/scope_field_result.md}{Comparison, proofs, prior controls and original replies}.
+\end{multicols}

@@ -1,0 +1,3 @@
+# Fragment retrieval before a frozen English etymology writer
+
+Run Claude's C5 on the complete published English-origin evaluation, including genuine and edited entries and both sets of bilingual questions. Keep the expanded fragment bank, public implementation, supported-narrow writer, case order and original grader fixed. Compare the sixth pipeline with the published direct models on exactly the same requests. Record located operations, all stopped image answers, exact and faithful scores and all-edit successes. Duplicate page and cue images may reuse their deterministic emission. This is a control on a released panel. The independent requests remain reserved.
