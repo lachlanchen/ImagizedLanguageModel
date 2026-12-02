@@ -277,6 +277,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
     gx = np.zeros(FX)  # what the readouts would have wanted of the field, summed over the questions of the path
     finv = np.zeros(max(FS, 1))
     alr = par[24] * 1e-6
+    ASK, AKL = par[25], par[26]  # 1: the last sign asks and only the signs before it answer; 1: the keys learn as well as the queries
     aal, aat, ainv, ana = np.zeros((max(AH, 1), max(AW, 1))), np.zeros((max(AH, 1), FD)), np.zeros(max(AH, 1)), 0
     FG = 1 if (FLD == 1 and fgw.shape[0] > 1) else 0  # a second readout of the field for each kind of last sign
     NG = fgw.shape[0] // max(fw.shape[0], 1) if FG == 1 else 1
@@ -464,12 +465,13 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     gx[sc * FD + i] = 0.0
             if AH > 0:  # attention: the last sign's query against the key of each sign in reach gives the weights with which their vectors are superposed
                 ana = 0
-                for a in range(AW):
-                    if t - 1 - a < 0:
-                        break
-                    ana += 1
-                    if FR == 1 and ids[t - 1 - a] == page_sign:
-                        break
+                if not (ASK == 1 and FR == 1 and t > 0 and ids[t - 1] == page_sign):
+                    for a in range(AW):
+                        if t - 1 - ASK - a < 0:
+                            break
+                        ana += 1
+                        if FR == 1 and ids[t - 1 - ASK - a] == page_sign:
+                            break
                 lq = ids[t - 1] if t > 0 else 0
                 for h in range(AH):
                     o = (FS + h) * FD
@@ -481,7 +483,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                         continue
                     mx = -1e300
                     for a in range(ana):
-                        c = ids[t - 1 - a]
+                        c = ids[t - 1 - ASK - a]
                         z = ab[h, a]
                         for k in range(AK):
                             z += aq[h, lq, k] * ak[h, c, k]
@@ -494,7 +496,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                         tot += aal[h, a]
                     for a in range(ana):
                         aal[h, a] /= tot
-                        c = ids[t - 1 - a]
+                        c = ids[t - 1 - ASK - a]
                         w_ = aal[h, a]
                         for i in range(FD):
                             aat[h, i] += w_ * fvec[c, i]
@@ -1054,16 +1056,20 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                         gx[o + i] = (gx[o + i] - fx[o + i] * dt) * ainv[h]
                         ga += aat[h, i] * gx[o + i]
                     for a in range(ana):
-                        c = ids[t - 1 - a]
+                        c = ids[t - 1 - ASK - a]
                         vg = 0.0
                         for i in range(FD):
                             vg += fvec[c, i] * gx[o + i]
                         ds = aal[h, a] * (vg - ga) * alr
                         ab[h, a] += ds
-                        for k in range(AK):
-                            q_ = aq[h, lq, k]
-                            aq[h, lq, k] += ds * ak[h, c, k]
-                            ak[h, c, k] += ds * q_
+                        if AKL == 1:
+                            for k in range(AK):
+                                q_ = aq[h, lq, k]
+                                aq[h, lq, k] += ds * ak[h, c, k]
+                                ak[h, c, k] += ds * q_
+                        else:
+                            for k in range(AK):
+                                aq[h, lq, k] += ds * ak[h, c, k]
                         wv = aal[h, a] * vlr
                         for i in range(FD):
                             fvec[c, i] += wv * gx[o + i]
@@ -1221,12 +1227,15 @@ class Mixer:
     the fast ones. field_attention: if H > 0, H further blocks beside the time scales, each a superposition of the vectors
     of the last `field_attention_window` signs with weights the last sign chooses: its query (`field_attention_dim`
     numbers) against each sign's key, plus a learned weight for each distance back, through a softmax. Queries, keys and
-    distance weights start near zero (equal weights) and learn with the vectors (needs field_learn > 0), step
-    `field_attention_rate`: which earlier signs matter is decided by the sign just read."""
+    distance weights start at equal weights and learn with the vectors (needs field_learn > 0), step
+    `field_attention_rate`: which earlier signs matter is decided by the sign just read. field_attention_keys:
+    "company" (the keys are the signs' starting vectors seen along `field_attention_dim` random directions and stay; the
+    queries start at zero) or "learned" (queries and keys both start small and random and both learn).
+    field_attention_last: the sign just read is itself among the signs it weighs (by default only those before it)."""
 
     STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp", "bfam", "fcell", "wf_prev", "wf_own", "wcell", "ww_prev", "ww_own", "mvec", "mstate", "fstate", "fw", "fgw", "fwm", "fgh", "fpv", "ftv", "fwv", "fgh2", "fvs", "aq", "ak", "ab")
 
-    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, bag_last_depth=0, field_vectors=None, field_scales=(), field_rate=0.01, field_gate_depth=0, field_learn=0, field_vector_rate=0.01, field_reset=False, field_sign_gain=False, field_pairs=0, field_triples=0, field_words=0, field_scale_vectors=False, field_attention=0, field_attention_window=64, field_attention_dim=32, field_attention_rate=0.01, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, bag_last_depth=0, field_vectors=None, field_scales=(), field_rate=0.01, field_gate_depth=0, field_learn=0, field_vector_rate=0.01, field_reset=False, field_sign_gain=False, field_pairs=0, field_triples=0, field_words=0, field_scale_vectors=False, field_attention=0, field_attention_window=64, field_attention_dim=32, field_attention_rate=0.01, field_attention_keys="company", field_attention_last=False, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
@@ -1258,8 +1267,8 @@ class Mixer:
             raise ValueError("compact cells keep a sign below 65,536 and counts up to 127")
         if len(self.runs) and n > 65536:
             raise ValueError("the memories of what followed (runs=) hold signs below 65,536")
-        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage)), int(bag_family is not None), int(bag_words), int(meaning_bits) if meaning_vectors is not None else 0, int(bag_last_depth), 0, round(field_rate * 1e6), int(field_learn), round(field_vector_rate * 1e6), int(bool(field_reset)), round(field_attention_rate * 1e6)], np.int64)
-        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words), meaning_bits=int(meaning_bits), bag_last_depth=int(bag_last_depth), field_scales=[float(x) for x in field_scales], field_rate=float(field_rate), field_gate_depth=int(field_gate_depth), field_learn=int(field_learn), field_vector_rate=float(field_vector_rate), field_reset=bool(field_reset), field_sign_gain=int(field_sign_gain), field_pairs=int(field_pairs), field_triples=int(field_triples), field_words=int(field_words), field_scale_vectors=bool(field_scale_vectors), field_attention=int(field_attention), field_attention_window=int(field_attention_window), field_attention_dim=int(field_attention_dim), field_attention_rate=float(field_attention_rate))
+        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage)), int(bag_family is not None), int(bag_words), int(meaning_bits) if meaning_vectors is not None else 0, int(bag_last_depth), 0, round(field_rate * 1e6), int(field_learn), round(field_vector_rate * 1e6), int(bool(field_reset)), round(field_attention_rate * 1e6), 0 if field_attention_last else 1, 1 if field_attention_keys == "learned" else 0], np.int64)
+        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words), meaning_bits=int(meaning_bits), bag_last_depth=int(bag_last_depth), field_scales=[float(x) for x in field_scales], field_rate=float(field_rate), field_gate_depth=int(field_gate_depth), field_learn=int(field_learn), field_vector_rate=float(field_vector_rate), field_reset=bool(field_reset), field_sign_gain=int(field_sign_gain), field_pairs=int(field_pairs), field_triples=int(field_triples), field_words=int(field_words), field_scale_vectors=bool(field_scale_vectors), field_attention=int(field_attention), field_attention_window=int(field_attention_window), field_attention_dim=int(field_attention_dim), field_attention_rate=float(field_attention_rate), field_attention_keys=str(field_attention_keys), field_attention_last=bool(field_attention_last))
         if field_gate_depth > 0 and len(field_scales) and field_vectors is not None:  # the kinds of sign: the branches of the code at that depth
             d = int(field_gate_depth)
             br = np.array([tree["node"][c, d] if tree["length"][c] > d else -1 - c for c in range(n)])
@@ -1279,8 +1288,15 @@ class Mixer:
         self.fstate = np.zeros((len(self.fdec), self.fvec.shape[1]))
         A = int(field_attention) if len(self.fdec) else 0  # heads of attention: each a block the readouts read beside the time scales
         arng = np.random.default_rng(20261202)
-        self.aq = arng.standard_normal((A, n, int(field_attention_dim))) * 0.1 if A else np.zeros((1, 1, 1))  # a query for each last sign
-        self.ak = arng.standard_normal((A, n, int(field_attention_dim))) * 0.1 if A else np.zeros((1, 1, 1))  # a key for each sign in reach
+        if A and field_attention_keys == "learned":  # queries and keys both start small and random and both learn
+            self.aq = arng.standard_normal((A, n, int(field_attention_dim))) * 0.1
+            self.ak = arng.standard_normal((A, n, int(field_attention_dim))) * 0.1
+        elif A:  # the keys are the signs' own vectors seen along random directions (a different view for each head) and stay; the queries start at zero and learn
+            dk = int(field_attention_dim)
+            self.aq = np.zeros((A, n, dk))
+            self.ak = np.stack([self.fvec @ (arng.standard_normal((self.fvec.shape[1], dk)) / np.sqrt(dk)) for _ in range(A)])
+        else:
+            self.aq, self.ak = np.zeros((1, 1, 1)), np.zeros((1, 1, 1))
         self.ab = np.zeros((A, int(field_attention_window))) if A else np.zeros((1, 1))  # and a learned weight for each distance back
         self.fw = np.zeros((max(tree["nodes"], 1) if len(self.fdec) else 1, (len(self.fdec) + A) * self.fvec.shape[1] if len(self.fdec) else 1), np.float32)  # the readouts' weights, in single precision
         self.fgw = np.zeros((self.fw.shape[0] * G, self.fw.shape[1]) if G else (1, 1), np.float32)

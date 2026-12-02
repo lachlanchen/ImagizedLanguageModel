@@ -320,3 +320,12 @@ open IlmTheory
 #print axioms IlmTheory.Requests.fragments_blind
 #print axioms IlmTheory.Requests.fragments_at_most_one
 #print axioms IlmTheory.Requests.same_words_other_order
+#print axioms IlmTheory.Attention.weight_pos
+#print axioms IlmTheory.Attention.weight_sum
+#print axioms IlmTheory.Attention.weight_shift
+#print axioms IlmTheory.Attention.attend_is_pooled
+#print axioms IlmTheory.Attention.attend_norm_le
+#print axioms IlmTheory.Attention.attend_equal_scores
+#print axioms IlmTheory.Attention.attend_is_scale
+#print axioms IlmTheory.Attention.weight_of_lead
+#print axioms IlmTheory.Attention.attend_near
