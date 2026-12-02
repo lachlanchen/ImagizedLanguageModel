@@ -37,7 +37,8 @@ def main():
     group.add_argument(
         "--question-text", help="Print the question using the training typeface"
     )
-    p.add_argument("--weights", type=Path, default=WEIGHT)
+    p.add_argument("--weights", type=Path, help="Origin writer checkpoint")
+    p.add_argument("--question-reader", type=Path, help="Optional trained four-intent optical reader")
     a = p.parse_args()
     torch.set_num_threads(1)
     _, keys, values = read_page(a.page)
@@ -47,7 +48,13 @@ def main():
         q = rendered(a.question_text)
     else:
         q = read_strip(a.question)
-    y, actions = load(a.weights).write(q, keys, values)
+    weights = a.weights or WEIGHT
+    if a.question_reader:
+        from ilm.visual_lm.optical_question import load_router
+        reader, cues = load_router(a.question_reader)
+        q = cues[reader.choose(q)]
+        weights = a.weights or WEIGHT.parents[1] / "evidenced_origin/supported_narrow.safetensors"
+    y, actions = load(weights).write(q, keys, values)
     if not len(y):
         raise SystemExit("The writer returned an empty reply.")
     a.output.parent.mkdir(parents=True, exist_ok=True)
