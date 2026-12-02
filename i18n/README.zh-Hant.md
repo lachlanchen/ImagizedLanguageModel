@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+這個含 696,309 個參數的模型以 28,469 條英文詞源記錄訓練，讀取圖片中的問題與資料，直接輸出答案圖像。分別替換前身詞與來源語言後，240 個未參與訓練的詞族中有 237 個在四種頁面上都寫出兩個值並自行停止。依預定順序檢視前 12 個回答，有 9 個加入了缺乏根據的細節。可在 CPU 上執行。 [執行模型](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
+
+![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)
+
 在 32 本未參與訓練的英文書上，將上文從 5 個字形擴展到 256 個，略微改善了下一個字形的預測。讓模型接著自己的輸出續寫，長上下文模型在 998 段中有 11 段寫對原文開頭的兩個詞，短上下文模型則有 13 段。改變前提會使正確答案互換，在 500 對這類題目中，長上下文模型只有 6 對兩題都答對。圖中展示同一提示下模型實際輸出的兩幅影像。 [PDF](../publication/ilm-nature/manuscript.pdf) · [結果與原始影像](../references/optical_field_result.md)
 
 ![結果與原始影像](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)

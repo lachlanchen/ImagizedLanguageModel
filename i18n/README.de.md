@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+Das Modell mit 696.309 Parametern wurde anhand von 28.469 englischen Herkunftsangaben trainiert. Es liest Frage und Belege als Bilder und schreibt ein Antwortbild. Bei unabhängig veränderter Vorform und Herkunftssprache gab es für 237 von 240 zurückgehaltenen Wortfamilien auf allen vier Seitenvarianten beide Werte wieder und beendete die Antwort selbst. Neun der ersten zwölf Antworten enthielten unbelegte Einzelheiten. Das Modell läuft auf der CPU. [Modell ausführen](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
+
+![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)
+
 Auf 32 ungesehenen englischen Büchern verbesserte ein Kontext von 256 statt fünf Schriftzeichen die Vorhersage des nächsten Zeichens geringfügig. Beim selbständigen Weiterschreiben traf das Modell mit langem Kontext in 11 von 998 Passagen die ersten beiden Wörter des Originals, das mit kurzem Kontext in 13. Bei 500 Fragenpaaren mit umgekehrter richtiger Antwort löste das erste Modell sechs Paare vollständig. Die Abbildung zeigt zwei tatsächliche Ausgaben zur gleichen Vorlage. [PDF](../publication/ilm-nature/manuscript.pdf) · [Ergebnisse und Originalausgaben](../references/optical_field_result.md)
 
 ![Ergebnisse und Originalausgaben](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)

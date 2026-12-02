@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+Ce modèle de 696 309 paramètres a été entraîné sur 28 469 notices étymologiques anglaises. Il lit la question et les sources sous forme d’images et produit une réponse en image. En faisant varier séparément la forme ancienne et la langue source, il a restitué les deux données puis s’est arrêté sur les quatre versions de la page pour 237 des 240 familles réservées. Neuf des douze premières réponses ajoutaient des détails sans fondement. Le modèle fonctionne sur processeur. [Exécuter le modèle](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
+
+![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)
+
 Sur 32 livres anglais écartés de l’entraînement, étendre le contexte de cinq à 256 glyphes a légèrement amélioré la prédiction du glyphe suivant. En poursuivant son propre texte, le modèle à contexte long a retrouvé les deux premiers mots de 11 passages sur 998, contre 13 pour le contexte court. Sur 500 paires de questions où un changement de prémisse inverse la bonne réponse, il a réussi les deux questions de six paires. La figure montre deux sorties réelles produites à partir du même passage. [PDF](../publication/ilm-nature/manuscript.pdf) · [Résultats et images originales](../references/optical_field_result.md)
 
 ![Résultats et images originales](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)

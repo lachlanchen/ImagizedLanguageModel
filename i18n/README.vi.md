@@ -1,5 +1,9 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+Mô hình có 696.309 tham số, được huấn luyện trên 28.469 mục từ nguyên tiếng Anh. Mô hình đọc câu hỏi và dữ liệu dưới dạng ảnh, rồi viết câu trả lời cũng bằng ảnh. Khi thay đổi riêng dạng từ cổ và ngôn ngữ nguồn, mô hình ghi đúng cả hai giá trị và tự dừng trên cả bốn phiên bản của trang ở 237 trong 240 họ từ dành riêng cho đánh giá. Chín trong mười hai câu trả lời đầu tiên thêm chi tiết thiếu căn cứ. Có thể chạy mô hình trên CPU. [Chạy mô hình](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
+
+![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)
+
 Trên 32 cuốn sách tiếng Anh ngoài tập huấn luyện, tăng ngữ cảnh từ 5 lên 256 hình chữ giúp dự đoán hình chữ tiếp theo chính xác hơn đôi chút. Khi tự viết tiếp, mô hình ngữ cảnh dài khớp hai từ đầu của nguyên tác ở 11 trong 998 đoạn, còn mô hình ngữ cảnh ngắn khớp 13 đoạn. Trong 500 cặp câu hỏi mà đáp án đảo ngược khi đổi tiền đề, mô hình ngữ cảnh dài trả lời đúng cả hai câu ở 6 cặp. Hình minh họa là hai đầu ra thực tế từ cùng một đoạn đầu vào. [PDF](../publication/ilm-nature/manuscript.pdf) · [Kết quả và ảnh đầu ra gốc](../references/optical_field_result.md)
 
 ![Kết quả và ảnh đầu ra gốc](../publication/ilm-nature/figures/Writing_from_a_glyph_field.png)
