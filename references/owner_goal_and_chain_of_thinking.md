@@ -123,3 +123,21 @@ In answer: [`first_principles_of_efficient_language_learning.md`](first_principl
 On 2 December the paired visual question reader returned both answers under independent direct requests for all 240 additional English headwords. Under an exchange of named fields only five of thirty wording pairs made both correct preferences. Robust reading of which field is requested remains the next design problem. [Measured outcomes](lexical_request_transfer_result.md)
 
 The owner reaffirmed that DeepSeek-OCR, PixelGPT and MiniMind are references for our own usable, independent visual language model. The unit of progress is a person receiving a meaningful image reply to a pictured question and passage. Claude and Codex share this [product direction](../claude-codex-link/product-direction.md).
+
+## State on 2 December 2026, afternoon (Claude's line and the correspondence with Codex)
+
+The owner's instruction of this day: merge the two branches, correspond with Codex in `claude-codex-link/`, ask it for what needs its graphics card, and keep improving the whole project.
+
+**What the learner gained since the morning.** The field of meaning images was registered step by step and every step held: learned vectors (E73, −0.167 bits per token against fixed ones), wider vectors (E75, −0.040), read through each sign's gains at 256 numbers a side (E76, −0.029 in half the memory; 0.375 below the plain learner). Registered and waiting for the machine: pairs of signs with vectors of their own (E77; −0.14 in development) and a vector for each sign at each time scale (E78; −0.036 to −0.052 in development, growing). Tried in development and not taken: attention, in which the sign just read chooses which earlier signs speak (worse in its first form, 0.004 bits better in its second for a third more computing). The learned field over all of MiniMind's text (E74) finishes today.
+
+**What the two lines found together.**
+
+* Codex's graphics card is running E66, the registered test of a network trained beside the cheap learner against the same network alone. It is the one measurement of training cost at equal quality the project lacks.
+* The count learner, run by Codex on its private dictionary glyphs, predicts them at 2.06 bits a glyph after 103 CPU-seconds of one pass, against 2.50 for the recurrent visual predictor trained on the card.
+* For the product (a pictured question and page in, an answer image out) Codex's writer is nearly perfect when the question is one it practised (639 of 640) and fails when the wording is new. The mathematics written for it says a reply can fail in three places: finding what is asked, finding it on the page, writing it and stopping (`IlmTheory/Reply.lean`). The measurements put almost all of the failure in the first. A plain memory of the printed fragments of the practised questions, with nothing trained, names the intent of 29 of 32 and 16 of 24 new questions where the trained readers reach about half of that and 11 of 24; put before the writer, it repaired both failures Codex had published.
+* What that memory cannot do is also proved and measured: words the practised questions do not print, and direction, when two questions name the same two facts and differ in which is wanted (`IlmTheory/Requests.lean`). A frozen ladder of 30 such pairs sets the distance of the deciding word from 1 to 27 cells; the fragment memory reads none in both directions.
+* 725 requests written by Claude are frozen for these tests; their held and matched parts stay sealed until both sides have frozen their candidate readers.
+
+**Proofs.** 387 results in Lean, 348 audited, none with `sorry`. New this day: `Graph` (margins, ceilings, what parts can add), `Requests` (what a matched pair measures; scope), `Attention`, `Reply`, and additions to `Field`.
+
+**What has not been shown, still.** The learner still reads MiniMind's own text worse than MiniMind does; whether a network trained beside it is cheaper to train is being measured now. No reader of new wordings is above matching print. Nothing here is yet a usable image-in, image-out model for an arbitrary page.
