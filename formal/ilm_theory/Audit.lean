@@ -309,3 +309,14 @@ open IlmTheory
 #print axioms IlmTheory.Graph.additive_free_off_span
 #print axioms IlmTheory.Graph.exact_run_needs_step_accuracy
 #print axioms IlmTheory.Graph.step_accuracy_predicts_no_run
+#print axioms IlmTheory.Requests.pooled_edit
+#print axioms IlmTheory.Requests.edit_keeps_answer
+#print axioms IlmTheory.Requests.switch_needs_weight
+#print axioms IlmTheory.Requests.uniform_switch_margin
+#print axioms IlmTheory.Requests.tolerated_weighs_less
+#print axioms IlmTheory.Requests.uniform_tolerates_only_shorter
+#print axioms IlmTheory.Requests.uniform_pool_blind_to_order
+#print axioms IlmTheory.Requests.places_can_tell_order
+#print axioms IlmTheory.Requests.fragments_blind
+#print axioms IlmTheory.Requests.fragments_at_most_one
+#print axioms IlmTheory.Requests.same_words_other_order
