@@ -414,6 +414,8 @@ That is the picture of meaning this work began from, and we built it in. Every i
 \ifdefined\nLearnGain
 
 Next we let the pictures of meaning themselves learn. At first each sign's picture was fixed before reading, made from its neighbours. Now, after each sign, the pictures of the last sixteen signs are nudged a little in the direction that would have made the guess better, each by how much it was still present in the pool. This is exact arithmetic, not a guess (proved in Lean). It cost 8\% more time and saved a further \nLearnGain{} bits per piece, more than twice what we predicted; all of its predictions held, and it lost almost nothing when tried at the larger scale. The committee with this pool needs \nLearnPlain{} bits per piece fewer than the committee without it.
+\ifdefined\nWideGain Giving each picture of meaning twice as many numbers saved another \nWideGain{} bits per piece. We also tried starting each Chinese character's picture of meaning from the printed shape of the character itself. It did worse than starting from the company the character keeps, and adding the shape to the company did no better than the company alone. The picture of meaning that helps is learned from how a sign is used.
+\fi
 \fi
 
 \fi

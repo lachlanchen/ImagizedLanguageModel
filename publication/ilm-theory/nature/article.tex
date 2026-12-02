@@ -302,6 +302,9 @@ The learner still holds a little that the network does not. Mixed token by token
 \ifdefined\nLearnGain
 
 \textbf{Vectors learned while reading.} The field's vectors were fixed before reading, each sign's company. Changing one sign's vector moves the field by exactly that sign's share in it, the decay raised to the age of each place where it stood (proved), so the gradient of the readouts' loss with respect to a vector is its share times what the readouts wanted of the field. After each sign the vectors of the last sixteen signs take one such step. Registered on the same tokens, this lowers the loss by a further \nLearnGain{} bits per token against the fixed vectors (\nLearnBagGain{} with the passage superposed), steady through the stream (\nLearnThird{} over the third quarter, \nLearnLast{} over the last), for \nLearnCpu{} times the processor time: the learned field is \nLearnPlain{} bits per token below the plain learner. All \nLearnPredictions{} predictions held, and the test kept nine tenths of the gain development had shown one doubling earlier. With its vectors learned the field is a small recurrent model trained by one step a token, beside counts that keep the facts, and the first part of the learner that generalises over the passage.
+\ifdefined\nWideGain
+Making the vectors twice as wide (128 numbers for what stands before a sign and 128 for after) lowers the loss by a further \nWideGain{} bits per token, growing through the stream (\nWideHeld{} of \nWidePredictions{} predictions held): the wide learned field is \nWidePlain{} bits per token below the plain learner, for \nWideCpu{} times the processor time of the narrower one. On characters, starting the vectors from each character's printed picture was worse than starting from its company, and the picture beside the company was no better than company of the same width: the meaning image that helps here is learned from use, not drawn from the glyph.
+\fi
 \fi
 \begin{figure}[!ht]
 \centering
@@ -527,6 +530,9 @@ E72 & Does a field of the signs' vectors, decaying at several time scales and re
 \fi
 \ifdefined\nLearnGain
 E73 & Does learning the field's vectors while reading add to the field at the scale of its test? & Yes: \nLearnGain{} bits per token against fixed vectors (0.06 predicted), \nLearnPlain{} against the plain learner; all four predictions held \\
+\fi
+\ifdefined\nWideGain
+E75 & Do wider vectors help the learned field at the scale of its test? & Yes: \nWideGain{} bits per token (0.02 predicted), growing; all three predictions held \\
 \fi
 \fi
 \fi
