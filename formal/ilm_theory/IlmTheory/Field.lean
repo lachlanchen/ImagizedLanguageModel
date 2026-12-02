@@ -71,4 +71,32 @@ theorem field_bounded {l : ℝ} (hl0 : 0 ≤ l) (hl1 : l < 1) (u : ℕ → E) (h
       _ ≤ l * (1 / (1 - l)) + 1 := by gcongr; exact hu t
       _ = 1 / (1 - l) := by field_simp
 
+/-- The share a sign `x` has in the field after `t` signs `s 0, s 1, …`: the decay raised to the age of each place
+where it stood. -/
+def share (l : ℝ) {σ : Type*} [DecidableEq σ] (s : ℕ → σ) (x : σ) (t : ℕ) : ℝ :=
+  ∑ k in range t, if s k = x then l ^ (t - 1 - k) else 0
+
+/-- Changing the vector of one sign by `δ` moves the field by exactly that sign's share times `δ`. So the gradient of
+anything read from the field with respect to that sign's vector is its share times the gradient with respect to the
+field: the step the `field_learn` option of `ilm/mixer.py` gives the vectors of the last signs, each weighted by
+the decay raised to its age (the library keeps only the last K places of each share). -/
+theorem field_moves_with_one_vector {σ : Type*} [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → E) (x : σ) (δ : E)
+    (t : ℕ) :
+    field l (fun k => v (s k) + if s k = x then δ else 0) t = field l (fun k => v (s k)) t + share l s x t • δ := by
+  have h : (fun k => v (s k) + if s k = x then δ else 0) = (fun k => v (s k)) + (fun k => if s k = x then δ else 0) :=
+    rfl
+  rw [h, field_add, field_closed_form l (fun k => if s k = x then δ else 0), share, sum_smul]
+  congr 1
+  apply sum_congr rfl
+  intro k _
+  split_ifs <;> simp
+
+/-- A sign that has not stood in the text has no share, and changing its vector does not move the field. -/
+theorem share_of_absent {σ : Type*} [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (x : σ) (t : ℕ) (hx : ∀ k < t, s k ≠ x) :
+    share l s x t = 0 := by
+  unfold share
+  apply sum_eq_zero
+  intro k hk
+  simp [hx k (mem_range.mp hk)]
+
 end IlmTheory.Field

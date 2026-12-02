@@ -273,3 +273,5 @@ open IlmTheory
 #print axioms IlmTheory.Field.field_add
 #print axioms IlmTheory.Field.field_smul
 #print axioms IlmTheory.Field.field_bounded
+#print axioms IlmTheory.Field.field_moves_with_one_vector
+#print axioms IlmTheory.Field.share_of_absent

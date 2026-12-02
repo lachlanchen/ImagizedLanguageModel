@@ -2455,6 +2455,22 @@
    "doc": "",
    "statement": "theorem field_bounded {l : ℝ} (hl0 : 0 ≤ l) (hl1 : l < 1) (u : ℕ → E) (hu : ∀ k, ‖u k‖ ≤ 1) (t : ℕ) : ‖field l u t‖ ≤ 1 / (1 - l)",
    "audited": false
+  },
+  {
+   "id": "field_moves_with_one_vector",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "Changing the vector of one sign by `δ` moves the field by exactly that sign's share times `δ`. So the gradient of anything read from the field with respect to that sign's vector is its share times the gradient with respect to the field: the step the `field_learn` option of `ilm/mixer.py` gives the vectors of the last signs, each weighted by the decay raised to its age (the library keeps only the last K places of each share).",
+   "statement": "theorem field_moves_with_one_vector {σ : Type*} [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → E) (x : σ) (δ : E) (t : ℕ) : field l (fun k => v (s k) + if s k = x then δ else 0) t = field l (fun k => v (s k)) t + share l s x t • δ",
+   "audited": false
+  },
+  {
+   "id": "share_of_absent",
+   "module": "Field",
+   "kind": "theorem",
+   "doc": "A sign that has not stood in the text has no share, and changing its vector does not move the field.",
+   "statement": "theorem share_of_absent {σ : Type*} [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (x : σ) (t : ℕ) (hx : ∀ k < t, s k ≠ x) : share l s x t = 0",
+   "audited": false
   }
  ],
  "edges": [
@@ -3093,9 +3109,17 @@
   {
    "source": "one_cell_stands_for_the_tail",
    "target": "opening_the_path"
+  },
+  {
+   "source": "field_add",
+   "target": "field_moves_with_one_vector"
+  },
+  {
+   "source": "field_closed_form",
+   "target": "field_moves_with_one_vector"
   }
  ],
- "audited": 268,
+ "audited": 270,
  "sorry_free": true,
  "modules": [
   "Information",
