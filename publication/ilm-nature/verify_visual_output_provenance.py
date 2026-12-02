@@ -173,12 +173,15 @@ def main():
             assert all(selected[k]==v for k,v in example.items())
     plates[:0] = [(v['file'], v['items'], v['file']+'.pptx') for v in (dictionary,optical,consecutive['panels'][0])]
     plates.append(('Pictured_path_origins',[r for r in raw_origins['items'] if r['type']=='strip'],'Pictured_source_paths.pptx'))
+    stream=read(EVIDENCE/'dictionary_stream_v1/figure.json')
+    assert stream['archive']==hash_file(ARCHIVES/'dictionary_stream_replays.zip')
+    plates.insert(0,(stream['file'],stream['items'],stream['file']+'.pptx'))
     pdf=PAPER/'manuscript.pdf'
     assert hash_file(pdf)==hash_file(PAPER/'visual_language_paper.pdf')
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==8, len(paper)
-        for page,(filename,items,deck) in zip((0,2,3,4,5,7),plates,strict=True):
+        assert len(paper)==9, len(paper)
+        for page,(filename,items,deck) in zip((0,1,3,4,5,6,8),plates,strict=True):
             expected=Counter()
             for row in items:
                 with ZipFile(ARCHIVES/row['archive']) as original:
@@ -190,7 +193,7 @@ def main():
                 media={bitmap(slides.read(n)) for n in slides.namelist() if n.startswith('ppt/media/')}
                 assert set(expected)<=media
                 assert f'Fig. {len(index)+1}' in ' '.join(paper[page].get_text().split())
-                if page==4:
+                if filename=='Book_order_learning':
                     source=read(folder/'prose.json')['scores']
                     series=[[source[arm+'_'+stage]['bits'] for arm in ('baseline','scrambled','intact')] for stage in ('prior','adapted')]
                     assert series==list(charts[0]['series'].values())
@@ -202,7 +205,7 @@ def main():
                     workbook=load_workbook(BytesIO(slides.read(next(n for n in slides.namelist() if n.endswith('.xlsx')))),read_only=True)
                     rows=list(workbook.active.values)[1:];workbook.close()
                     assert all(abs(r[j+1]-series[j][i])<1e-12 for i,r in enumerate(rows) for j in range(2))
-                if page==3:
+                if filename==consecutive['panels'][0]['file']:
                     series = []
                     for arm in ('endpoint','dense','counts'):
                         values = []
@@ -225,11 +228,11 @@ def main():
                     assert all(abs(r[k+1]-series[k][j])<1e-12 for j,r in enumerate(data) for k in range(3))
             index.append(dict(page=page+1,file=filename+'.pdf',pdf=hash_file(FIG/(filename+'.pdf')),editable=deck,
                               pptx=hash_file(FIG/deck),original_png_instances=sum(expected.values())))
-        assert '66,987' in paper[6].get_text() and '256 pairs' in ' '.join(paper[6].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=8,figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+        assert '66,987' in paper[7].get_text() and '256 pairs' in ' '.join(paper[7].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=9,dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
-    print('Verified six figure panels against their output archives and both editable prediction charts.')
+    print('Verified seven figure panels against their output archives and both editable prediction charts.')
 
 
 if __name__=='__main__':

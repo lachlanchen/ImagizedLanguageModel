@@ -2,6 +2,10 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+A 381,682-parameter reader trained on English and Chinese dictionary prose predicts the next eligible glyph at **2.50 bits**, compared with **3.85** for a two-glyph count model. Given familiar pictured questions about one held entry, it copied both the ancestor **ambulō** and its gloss **to walk**. Across held entries it answered both questions for 1,102/1,144 English and 515/516 Chinese entries. The first reserved rewordings yielded zero complete pairs. [Run the trained model](models/dictionary_stream/) · [All scores and raw pixels](references/dictionary_stream_result.md)
+
+![Original answer spans under changed question wording and a freely generated continuation](publication/ilm-nature/figures/Reading_dictionary_stream.png)
+
 A trained scan reader recovered **1,485/1,538** previously unseen printed headwords from two English dictionaries. Coupled to the visual dictionary-part classifier it wrote **60/71** annotated final segments from Jin scans and **21/24** parts from additional *Word Origins* word images. On a separate Chinese test the book-initialized reader wrote the attested phonetic component for **419/567** characters in the training face. [Trained reader](models/dictionary_parts/) · [Public dataset and private shelf coverage](datasets/ilm_etym/pictured_parts/) · [Article](publication/ilm-nature/manuscript.pdf)
 
 ![Actual word images and predicted parts in a held typeface](publication/ilm-nature/figures/Reading_dictionary_parts.png)

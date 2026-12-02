@@ -6,6 +6,8 @@ Last updated 2 December 2026.
 
 The reference shelf now covers all eleven supplied paths, representing nine distinct books. The first reader trained with that shelf selects written lexical parts. On 71 cropped Jin headwords it wrote 60 attested final segments after optical training on other words. The next question is whether it can read the evidence in an entry and explain an origin that its headword alone cannot determine. [Books, trained weights, successes and errors](dictionary_parts_result.md)
 
+A causal reader now uses the prepared book prose for next-glyph learning. It scored 2.504 bits against 3.848 for adjacent-glyph counts and can return two different visible answers to familiar requests about one entry. The reserved rewordings produced zero complete pairs, and further paraphrase training failed its transfer rule. The engineering goal now calls for an independent test of request interpretation. [Model, failures and samples](dictionary_stream_result.md)
+
 ## The goal, in one paragraph
 
 Find a way for a machine to learn and digest language directly from visual material, far more efficiently than today's large language models (ten, a hundred, possibly a thousand times), so that a language model can be trained on a small machine. Language is treated as image: not only the glyph, but the meaning, the semantics, the feeling of a text are a kind of image. The way is to be found from solid mathematics, with ideas from physics, chemistry, biology and neuromorphic learning, and proved in Lean. It does not have to be one particular design; what matters is that it is more efficient and that it is real.
