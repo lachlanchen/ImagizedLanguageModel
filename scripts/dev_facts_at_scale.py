@@ -16,6 +16,7 @@ with tables a quarter the size, and its loss is taken on the last half of what i
     reset     with a field: it starts afresh after each passage-ending sign
     sgain     with a field: a third readout whose weights are scaled by a learned gain vector of the last sign
     pairsB    with a field: pairs of neighbouring signs add learned vectors of their own (2^B, hashed)
+    triplesB  with a field: runs of three neighbouring signs, the same
     glyph     with a field over characters (chars): each character's vector is its 32-by-32 picture (Noto Sans CJK SC)
               along the 64 main directions of all the pictures; cglyph: that beside its company
     bldD      with bag: each passage sign's evidence kept apart by the kind of the last sign (its branch at depth D)
@@ -102,7 +103,7 @@ def main():
     S = e64.CHINESE
     v = dict(S["views"])
     extra = {}
-    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12", "bld4", "bld6") or "field" in x or x.startswith(("gate", "learn")) or x in ("scales5", "reset", "glyph", "cglyph", "sgain") or x.startswith(("dim", "pairs")) for x in parts)
+    assert all(x in ("base", "longer", "facts", "compact", "admit", "chain", "bag", "bag16", "wide", "chars", "opening", "meaning8", "meaning12", "topic6", "topic8", "topic12", "bld4", "bld6") or "field" in x or x.startswith(("gate", "learn")) or x in ("scales5", "reset", "glyph", "cglyph", "sgain") or x.startswith(("dim", "pairs", "triples")) for x in parts)
     if "longer" in parts:
         v["orders"] = tuple(range(1, 9))
     if "facts" in parts:
@@ -125,6 +126,8 @@ def main():
         if x in ("glyph", "cglyph") and "chars" in parts and "field_vectors" in extra:  # with a field over characters: vectors from each character's picture (alone, or beside its company)
             g = glyph_vectors()
             extra["field_vectors"] = g if x == "glyph" else np.concatenate([extra["field_vectors"], g], axis=1)
+        if x.startswith("triples"):  # with a field: runs of three neighbouring signs add learned vectors of their own (2^B)
+            extra["field_triples"] = int(x[7:])
         if x.startswith("pairs"):  # with a field: pairs of neighbouring signs add learned vectors of their own (2^B in a hashed table)
             extra["field_pairs"] = int(x[5:])
         if x == "sgain":  # with a field: a third readout through a gain vector of the last sign
