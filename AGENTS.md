@@ -415,6 +415,7 @@ git push
 
 This line of work is separate from the GPU experiments above and from `publication/ilm-nature/manuscript.tex`.
 
+- **Owner's steer of 2 December 2026, night (governs the division of work):** Codex's workstation has the GPU; ask it, in `claude-codex-link/`, for anything this machine cannot do, including training that runs for weeks or months on every dataset available. Claude's time goes to theory and proof (Lean), to finding the hidden structure in the data and its most efficient expression, and to the design of the model and the algorithm; long training is Codex's. **Do not send files to the owner's Drive any more** (the PDFs and the bundle stay in the repository). Do not ask the owner to confirm anything.
 - **Article:** `publication/ilm-theory/nature/article.tex` (Nature layout). Its numbers and figures are generated from frozen result files by `make_figures.py` in the same folder; rerun it after any result lands, then `pdflatex article.tex` twice.
 - **Long theory paper:** `publication/ilm-theory/ilm_theory.tex`.
 - **Proofs:** `formal/ilm_theory` (Lean 4.12, Mathlib). `lake build`, then `lake env lean Audit.lean > references/evidence/ilm_theory_axioms.txt`, then `python3 scripts/lean_graph.py`; every theorem must stay free of `sorryAx`.

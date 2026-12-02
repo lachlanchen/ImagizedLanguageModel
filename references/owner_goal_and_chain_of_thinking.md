@@ -180,3 +180,9 @@ Two full optical fits now write from a page and pictured question with either st
 Image-conditioned word formation now has a measured generalization result. Learned transformations gave 659/1,411 attested answers absent from training and answered both base and suffix correctly on 555/698 disjoint same-head pairs. Only 10/322 required words in complete dictionary explanations occurred among all lexical predictions from their source words. Keep source-grounded sentence composition as the main open problem. [Raw outputs, controls and coverage](optical_word_derivation_result.md)
 
 On 24 fresh dictionary families, restoring small learned openings yielded eleven additional standalone visual explanations with the same selected evidence. The strongest tested whole-page writer gave six supported two-sentence explanations, five in new wording. The continuing problem is learning which complete propositions a changing request requires. Preserve the cheap glyph-stream comparators and the distinction between meaningful local editing and independent general writing. [Prospective study](attested_openings_result.md)
+
+## The owner's words of 2 December 2026, night
+
+"The codex is on a computer has gpu and you can ask it to do things you cannot do." "You can ask codex to train long time model months and with all dataset available." "Stop sending files to drive. It's boring." "Try your best to find the hidden structure in the data and most efficient expression with lean and proof and give math of the ilm." "You ask codex for long term task and you keep more time on the theoretical proof and discovery model and algorithm design."
+
+What follows from them: long training, on every dataset, is asked of Codex in `claude-codex-link/`; this branch spends its time on the mathematics of the model, on measuring what structure the text itself has, and on the design of the learner; nothing more is uploaded to Drive.

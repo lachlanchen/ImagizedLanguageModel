@@ -35,6 +35,38 @@ FIELD, DIM = dict(e76.FIELD, field_pairs=18), e76.DIM
 ARMS = ("tok_pairs",)
 
 
+
+def recover(state):
+    """Leave one whole saved state in `state`, whatever a restart interrupted."""
+    import shutil
+
+    new, old = state.with_name(state.name + "_new"), state.with_name(state.name + "_old")
+    if not state.exists() and (new / "progress.json").exists():  # stopped between the two renames
+        new.rename(state)
+    shutil.rmtree(new, ignore_errors=True)
+    shutil.rmtree(old, ignore_errors=True)
+
+
+def checkpoint(m, state, got, progress):
+    """A saved state that a restart cannot spoil: written beside the last one and exchanged for it, one arm at a
+    time (the disk holds one spare state). Since the third restart of 2 December 2026 it is written every 2^22
+    tokens instead of every 2^24; what is computed is unchanged."""
+    import fcntl
+    import shutil
+
+    with open(ROOT / "data/checkpoint.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        new, old = state.with_name(state.name + "_new"), state.with_name(state.name + "_old")
+        shutil.rmtree(new, ignore_errors=True)
+        m.save(new)
+        np.save(new / "part.npy", got)
+        (new / "progress.json").write_text(json.dumps(progress) + "\n")
+        if state.exists():
+            state.rename(old)
+        new.rename(state)
+        shutil.rmtree(old, ignore_errors=True)
+
+
 def run(arm):
     assert arm in ARMS
     WORK.mkdir(parents=True, exist_ok=True)
@@ -48,11 +80,13 @@ def run(arm):
     table = mixer.views(**S["views"])
     extra = dict(FIELD, field_vectors=mixer.neighbour_vectors(first, n, dim=DIM))  # only the field's vectors are wider; the code of questions is built as before
     state, part = WORK / f"{arm}_state", WORK / f"{arm}_part.npy"
-    if (state / "progress.json").exists() and not (state / "saving").exists() and part.exists():  # resume after a restart of the machine
+    recover(state)
+    inside = state / "part.npy"  # since the third restart the bits so far are kept inside the saved state
+    if (state / "progress.json").exists() and not (state / "saving").exists() and (inside.exists() or part.exists()):  # resume after a restart of the machine
         m = mixer.Mixer.load(state)
         prog = json.loads((state / "progress.json").read_text())
         done, cpu0 = prog["done"], prog["cpu_seconds"]
-        got = np.load(part)
+        got = np.load(inside if inside.exists() else part)
     else:
         m = mixer.Mixer(mixer.tree_by_likeness(counts, mixer.neighbour_vectors(first, n)), table, content=mixer.content_signs(counts), page_sign=line_end, **dict(S["model"], bits=BITS), **extra)
         done, cpu0 = 0, 0.0
@@ -61,13 +95,8 @@ def run(arm):
     for a in range(done, N, STEP):
         got[a : a + STEP] = m.read(ids, a, a + STEP)
         print(json.dumps(dict(arm=arm, signs=a + STEP, last=round(float(got[a : a + STEP].mean()), 4), cpu_seconds=round(cpu0 + time.process_time() - t0))), flush=True)
-        if (a + STEP) % (1 << 24) == 0 and a + STEP < N:  # a saved state every 2^24 tokens: the machine restarts without notice
-            state.mkdir(parents=True, exist_ok=True)
-            (state / "saving").write_text("")
-            m.save(state)
-            np.save(part, got)
-            (state / "progress.json").write_text(json.dumps(dict(done=a + STEP, cpu_seconds=cpu0 + time.process_time() - t0)) + "\n")
-            (state / "saving").unlink()
+        if a + STEP < N:  # a saved state after every step: the machine restarts without notice
+            checkpoint(m, state, got, dict(done=a + STEP, cpu_seconds=cpu0 + time.process_time() - t0))
     cpu = cpu0 + time.process_time() - t0
     np.save(WORK / f"{arm}.tmp.npy", got)
     (WORK / f"{arm}.tmp.npy").rename(out)
