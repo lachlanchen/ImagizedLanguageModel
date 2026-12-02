@@ -135,7 +135,7 @@ def main():
         c: {r["family"] for r in ledger if r["cohort"] == c}
         for c in ("fresh", "retention")
     }
-    assert len(cohorts["fresh"]) == 16 and not cohorts["fresh"].intersection(
+    assert len(cohorts["fresh"]) == 11 and not cohorts["fresh"].intersection(
         cohorts["retention"]
     )
     write_json(

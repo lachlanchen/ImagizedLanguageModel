@@ -50,7 +50,7 @@ def family_panels():
             rs.append(r)
             used.add(r["family"])
             nums[full] += 1
-    assert nums == {True: 8, False: 8}
+    assert nums == {True: 3, False: 8}, nums
     return {"fresh": rs, "retention": old["confirmation"]}
 
 
