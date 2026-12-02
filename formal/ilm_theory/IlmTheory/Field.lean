@@ -99,4 +99,13 @@ theorem share_of_absent {σ : Type*} [DecidableEq σ] (l : ℝ) (s : ℕ → σ)
   intro k hk
   simp [hx k (mem_range.mp hk)]
 
+/-- The readouts see each time scale's block of the field normalised to length one. A step `g` asked of the normalised
+block `x` is passed back to the field as `g - ⟨x, g⟩ x` (divided by the block's length): the part of `g` that would only
+lengthen `x` is removed. What is passed back is orthogonal to `x`, so to first order the step turns the block and does
+not stretch it. -/
+theorem projected_step_orthogonal {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (x g : F) (hx : ‖x‖ = 1) :
+    (inner x (g - (inner x g : ℝ) • x) : ℝ) = 0 := by
+  rw [inner_sub_right, real_inner_smul_right, real_inner_self_eq_norm_sq, hx]
+  ring
+
 end IlmTheory.Field
