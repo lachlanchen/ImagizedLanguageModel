@@ -12,6 +12,8 @@ On 176 held English predicates with a shared subject, learning a link between pi
 | Both, other predicates | 4,692 | 3,383 | 3,383 | 3,377 | 0 / 6 |
 | Both, all predicates | 4,868 | 3,424 | 3,424 | 3,447 | 30 / 7 |
 
+An independent recount reproduced the exact paired outcomes. Resampling whole pictured sentences within each treebank gave a descriptive 95% interval of +11.0 to +22.2 percentage points for the shared-subject gain and +0.23 to +0.72 points across all predicates. Both packaged readers reproduced the original band source and reply crops byte for byte, with zero difference in their participant probabilities. [Independent recount, bootstrap and public inference replay](evidence/subject_route/replay.json)
+
 Each reader received the original word bitmaps in order and the position of the target verb. It had to return the correct occurrence or absence for both arguments. The routing layer had to locate the donor and choose the source and destination roles itself. Both routing arms used the same frozen optical argument reader at both verbs. All arms read the same 2,190 held sentence images. The split excludes all 24,906 distinct renderable pages in the five earlier primary files and duplicate test ink. EWT and GUM test texts have appeared in earlier project studies. The target labels describe nominal subjects, objects and passive by-agents in basic dependencies. These operational labels can mark an understood participant absent. [Source audit and reconstruction](evidence/subject_route/preparation.json) · [Independent enhanced-dependency audit](controlled_event_subjects_result.md)
 
 ## Where the extra answers came from
