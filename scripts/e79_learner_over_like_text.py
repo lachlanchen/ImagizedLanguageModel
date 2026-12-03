@@ -22,7 +22,9 @@ In the run folder:
   states/roll_<t>/    the last state between two evaluations (only the newest is kept)
   evals/at_<t>.npz    bits the frozen learner gave each development and test token after t training tokens (float32)
   measurements.jsonl  one line an evaluation
-  train_bits.f32      bits of every training token at first sight (float32, raw)
+  train_bits.f32      pre-update bits for each training token after prefix initialization (float32, raw)
+  evals/at_<t>.json   committed measurement and checksum of its arrays
+  invocations/*.json  exposure, CPU and wall accounting for each start
   log.txt, finished.json
 """
 
@@ -141,48 +143,80 @@ def operations_per_token(m, counts):
     return dict(views=int(V), inputs=int(NI), questions_per_token=questions, operations_per_token=float(questions * per_q + ctx))
 
 
-def fsync_tree(folder):
-    for p in sorted(Path(folder).iterdir()):
-        with open(p, "rb") as f:
-            os.fsync(f.fileno())
-    fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
+def sync_dir(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
     try:
         os.fsync(fd)
     finally:
         os.close(fd)
+
+
+def atomic_text(path, body):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with tmp.open("w") as f:
+        f.write(body)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+    sync_dir(path.parent)
+
+
+def atomic_json(path, record):
+    atomic_text(path, json.dumps(record, indent=1, allow_nan=False) + "\n")
+
+
+def binding_digest(cfg):
+    return hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()
 
 
 def save_state(m, folder, progress):
-    """Written beside its place and moved there whole: a state folder that exists is complete."""
-    folder = Path(folder)
-    new = folder.with_name(folder.name + ".new")
-    for d in (new, folder):
-        if d.exists():
-            shutil.rmtree(d)
+    """The old checkpoint remains recoverable until the replacement is durable."""
+    new = folder.with_suffix(".new")
+    old = folder.with_suffix(".old")
+    if new.exists():
+        shutil.rmtree(new)
     m.save(new)
-    (new / "progress.json").write_text(json.dumps(progress, indent=1) + "\n")
-    fsync_tree(new)
+    files = {}
+    for path in sorted(new.iterdir()):
+        with path.open("rb") as f:
+            os.fsync(f.fileno())
+        files[path.name] = file_digest(path)
+    atomic_json(new / "progress.json", dict(progress, files_sha256=files))
+    if folder.exists():
+        if old.exists():
+            shutil.rmtree(old)
+        folder.rename(old)
     new.rename(folder)
-    fd = os.open(folder.parent, os.O_RDONLY | os.O_DIRECTORY)
-    try:
-        os.fsync(fd)
-    finally:
-        os.close(fd)
+    sync_dir(folder.parent)
+    if old.exists():
+        shutil.rmtree(old)
 
 
-def kept_states(states):
-    """Complete states, newest first: (tokens, folder, progress). Unfinished writes are removed."""
-    found = []
-    for d in sorted(Path(states).iterdir()) if Path(states).exists() else []:
-        if d.name.endswith(".new"):
-            shutil.rmtree(d)
-            continue
-        try:
-            progress = json.loads((d / "progress.json").read_text())
-            found.append((int(progress["tokens"]), d, progress))
-        except (OSError, ValueError, KeyError):
-            continue
-    return sorted(found, key=lambda x: (-x[0], x[1].name))
+def state_progress(folder, tokens, binding):
+    """Verify static code tree, config and mutable arrays before loading any state."""
+    from ilm.mixer import Mixer
+
+    progress = json.loads((folder / "progress.json").read_bytes())
+    if progress["tokens"] != tokens or progress["binding"] != binding:
+        raise ValueError("checkpoint position or run binding differs")
+    files = progress["files_sha256"]
+    if files.keys() != {k + ".npy" for k in Mixer.STATE} | {"shape.npz", "config.json"}:
+        raise ValueError("incomplete checkpoint inventory")
+    for name, expected in files.items():
+        if file_digest(folder / name) != expected:
+            raise ValueError(f"{folder / name} checksum differs")
+    return progress
+
+
+def checkpoint_dirs(states):
+    for folder in states.iterdir():
+        if folder.suffix == ".old" and not folder.with_suffix("").exists():
+            folder.rename(folder.with_suffix(""))
+            sync_dir(states)
+    for folder in states.iterdir():
+        prefix, _, number = folder.name.partition("_")
+        if prefix in ("at", "roll") and number.isdecimal() and folder.is_dir():
+            yield int(number), folder
 
 
 def peak_rss():
@@ -201,10 +235,27 @@ def interval(d, block=BLOCK):
     return dict(mean=mu, lo=mu - 1.96 * se, hi=mu + 1.96 * se, blocks=int(n))
 
 
-def load_data(folder):
+def load_data(folder, signs):
     folder = Path(folder)
-    man = json.loads((folder / "manifest.json").read_text())
-    return man, np.load(folder / "train_tokens.npy", mmap_mode="r"), {k: np.load(folder / f"{k}_tokens.npy").astype(np.int64) for k in ("dev", "test")}
+    man = json.loads((folder / "manifest.json").read_bytes())
+    arrays = {}
+    for part in ("train", "dev", "test"):
+        key = part + "_tokens"
+        values = np.load(folder / (key + ".npy"), mmap_mode="r", allow_pickle=False)
+        if values.dtype != np.int32 or values.shape != (man[key],) or len(values) < 2:
+            raise ValueError(f"{folder}/{key}: expected the declared one-dimensional int32 stream")
+        h = hashlib.sha256()
+        for offset in range(0, len(values), 1 << 20):
+            block = values[offset:offset + (1 << 20)]
+            h.update(block)
+            if block.min() < 0 or block.max() >= signs:
+                raise ValueError(f"{folder}/{key}: token outside vocabulary")
+        if h.hexdigest() != man["sha256"][key]:
+            raise ValueError(f"{folder}/{key}: array SHA-256 differs from manifest")
+        arrays[part] = values
+    if len(arrays["dev"]) != len(arrays["test"]) or min(man[k + "_characters"] for k in ("dev", "test")) <= 0:
+        raise ValueError("invalid held interval lengths")
+    return man, arrays.pop("train"), arrays
 
 
 def frozen_read(m, ids, t, part):
@@ -213,11 +264,12 @@ def frozen_read(m, ids, t, part):
     after = ids[t : t + n].copy()
     ids[t : t + n] = part
     keep = {k: getattr(m, k).copy() for k in KEPT}
-    bits = m.read(ids, t, t + n, learn=False)
-    for k, v in keep.items():
-        getattr(m, k)[...] = v
-    ids[t : t + n] = after
-    return bits
+    try:
+        return m.read(ids, t, t + n, learn=False)
+    finally:
+        for k, v in keep.items():
+            getattr(m, k)[...] = v
+        ids[t : t + n] = after
 
 
 def setting(a, man, T):
@@ -226,26 +278,33 @@ def setting(a, man, T):
     points = sorted({1 << k for k in range(a.first_doubling, 62) if (1 << k) < T} | {T})
     smoke = bool(man.get("smoke_test")) or (a.dim, a.pairs_bits, a.first_doubling, a.step, a.save_every) != (DIM, 18, FIRST_DOUBLING, STEP, SAVE_EVERY) or a.bits not in (24, 25)
     return dict(protocol=PROTOCOL, recipe=a.recipe, bits=a.bits, dim=a.dim, pairs_bits=a.pairs_bits, signs=signs, line_end=line_end, step=a.step, save_every=a.save_every,
+                format_version=2, keep_states=a.keep_states, manifest_sha256=file_digest(Path(a.data) / "manifest.json"),
                 points=points, train_tokens=int(T), data_sha256=man["sha256"], data_setting=man.get("setting"), smoke_test=smoke,
                 code_sha256={"scripts/e79_learner_over_like_text.py": file_digest(Path(__file__).resolve()), "ilm/mixer.py": file_digest(ROOT / "ilm/mixer.py")})
 
 
-def prepare(a, need_out=True):
-    man, train, parts = load_data(a.data)
+def prepare(a):
+    man, train, parts = load_data(a.data, a.signs)
     T = len(train)
     if (train[: min(T, 1 << 20)] == a.line_end).mean() < 1e-4:
         raise SystemExit(f"token {a.line_end} hardly occurs in the training text: is --line-end right?")
-    if int(np.max(train[: min(T, 1 << 22)])) >= a.signs:
-        raise SystemExit("a training token is not below --signs")
     cfg = setting(a, man, T)
+    if not man.get("smoke_test") and (man.get("setting") != "B" or man["dev_tokens"] != 65536):
+        raise ValueError("expected the registered setting B split")
+    if not cfg["smoke_test"] and (a.keep_states != "all" or (a.signs, a.line_end) != (6400, 201)):
+        raise ValueError("registered runs require all states and the registered vocabulary")
     also = None
     if getattr(a, "also", ""):
-        aman, atrain, aparts = load_data(a.also)
+        aman, atrain, aparts = load_data(a.also, a.signs)
+        if not man.get("smoke_test") and (aman.get("smoke_test") or aman.get("setting") != "A"
+                or aman["train_tokens"] != 50_000_000 or aman["dev_tokens"] != 65536
+                or any(aman[k] != man[k] for k in ("file_sha256", "tokenizer_sha256", "rule"))):
+            raise ValueError("--also must be the matched registered setting A")
         at = len(atrain)
         if at > T or any(not np.array_equal(np.asarray(atrain[i : i + (1 << 24)]), np.asarray(train[i : min(at, i + (1 << 24))])) for i in range(0, at, 1 << 24)):
             raise SystemExit("--also: its training tokens are not the beginning of --data's")
         also = dict(tokens=int(at), manifest=aman, parts=aparts)
-        cfg["also"] = dict(tokens=int(at), data_sha256=aman["sha256"], data_setting=aman.get("setting"))
+        cfg["also"] = dict(tokens=int(at), manifest_sha256=file_digest(Path(a.also) / "manifest.json"), data_sha256=aman["sha256"], data_setting=aman.get("setting"))
         cfg["points"] = sorted(set(cfg["points"]) | {int(at)})
     return man, train, parts, also, cfg
 
@@ -468,17 +527,15 @@ def against_network(run_folder, e66b, part_prefix, tokens, ops_learner, ops_netw
     ev = np.load(run_folder / "evals" / f"at_{tokens}.npz")
     bits = {k: np.asarray(ev[f"{part_prefix}{k}_frozen"], np.float64) for k in ("dev", "test")}
     ratio = {k: man[f"{k}_tokens"] / man[f"{k}_characters"] for k in ("dev", "test")}
+    for part, losses in bits.items():
+        if losses.shape != (man[f"{part}_tokens"],) or not np.all(np.isfinite(losses) & (losses >= 0)):
+            raise ValueError(f"Invalid frozen learner scores on {part}")
     mine = per_token(bits["test"]) * ratio["test"]
     spent = ops_learner * tokens
-    log = [json.loads(line) for line in (e66b / "plain/log.jsonl").read_text().splitlines() if line.strip()]
-    curve = [dict(step=r["step"], tokens_seen=r["tokens_seen"], trained_seconds=r["trained_seconds"], test=r["bits_per_character"]["test"]["network"], dev=r["bits_per_character"]["dev"]["network"],
-                  arithmetic_over_the_learners=r["tokens_seen"] * ops_network_train / spent) for r in log]
-    reached = next((i for i, c in enumerate(curve) if c["test"] <= mine), None)
-    if reached is None:
-        six = dict(reached=False, held=True, decided=True, at_least=curve[-1]["arithmetic_over_the_learners"])
-    else:  # reached somewhere between the evaluation before and this one
-        lo, hi = (curve[reached - 1]["arithmetic_over_the_learners"] if reached else 0.0), curve[reached]["arithmetic_over_the_learners"]
-        six = dict(reached=True, between=[lo, hi], trained_seconds=curve[reached]["trained_seconds"], held=bool(lo >= 50), decided=bool(lo >= 50 or hi < 50))
+    from scripts.e79_network_comparison import compare_at_checkpoints, verified_curve
+
+    log, curve = verified_curve(run_folder, e66b, part_prefix, tokens, spent, ops_network_train)
+    six = compare_at_checkpoints(curve, mine)
     best = min(log, key=lambda r: r["bits_per_character"]["dev"]["network"])
     pn = np.load(e66b / "plain/evals" / f"step_{best['step']:08d}.npz")
     pn = {k: np.maximum(np.asarray(pn[k], np.float64), 1e-12) for k in ("dev", "test")}
