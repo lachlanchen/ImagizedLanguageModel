@@ -1,0 +1,73 @@
+{
+  "freeze_sha256": "a8ecde646c81e37d418b24d7214d06a307b112271809e74ec9b4368df2225eb5",
+  "files": {
+    "emissions.json": "bf6b1a1a3850c25fa7306e41a3a7094114453d4ee44029bc848397ff9228cf06",
+    "pixels.zip": "1e04018b711a4e2754919ad61f734c8da66349bd6dee836a6c4eec2fa07b86b0"
+  },
+  "bound_files_checked": 30,
+  "audit_sha256": "5107b6cd99068b184253148926b07dcdd60841a0444bf9082b00693b15e83b6c",
+  "sample_rule": "Lowest SHA-256 of UTF-8 matched-cue-cli-source-replay-v1| followed by the stable head ID; tie by ID. Both native usages.",
+  "source_index": 77,
+  "head_id": "d620a9f13f044db9c14364e2b0f0584b0714cfb46d4b10406e64be28f7456c8d",
+  "head_png": "090ae28344345949bb479eb2156aa948e0cf35bdae4511721638cd9442aa33b9",
+  "native_source": {
+    "head": {
+      "tiles": 2,
+      "train_unseen_positions": 0,
+      "train_unseen_shapes": 0
+    },
+    "e89e1278900054841c6493011c4ccd04aebe0fc2d24f6feacb5da88fc21a449a": {
+      "tiles": 8,
+      "train_unseen_positions": 0,
+      "train_unseen_shapes": 0
+    },
+    "5ae03dc4ee7376d13ef13086290706a0d11da4413e44848d04b36930fb0b9d37": {
+      "tiles": 7,
+      "train_unseen_positions": 0,
+      "train_unseen_shapes": 0
+    }
+  },
+  "replays": [
+    {
+      "usage_id": "e89e1278900054841c6493011c4ccd04aebe0fc2d24f6feacb5da88fc21a449a",
+      "source_png": "5b1f62e1066fea19909f40cd511d9050707425d30b37a7b95cfe13827acc622d",
+      "arm": "true_cue",
+      "output_png": "02cdb8d72ff18a537c65e3545dce2faff8f7fea4b94c1f0388e1e903b2738049",
+      "stop": "eos",
+      "length": 16,
+      "cue_index": 3447,
+      "exact_full_trace": true
+    },
+    {
+      "usage_id": "e89e1278900054841c6493011c4ccd04aebe0fc2d24f6feacb5da88fc21a449a",
+      "source_png": "5b1f62e1066fea19909f40cd511d9050707425d30b37a7b95cfe13827acc622d",
+      "arm": "swapped_cue",
+      "output_png": "cb88cb16b39bea80a9ef9395c839d052f170d487e883b001f8a108e126d55c79",
+      "stop": "eos",
+      "length": 12,
+      "cue_index": 668,
+      "exact_full_trace": true
+    },
+    {
+      "usage_id": "5ae03dc4ee7376d13ef13086290706a0d11da4413e44848d04b36930fb0b9d37",
+      "source_png": "cef0b40c27b429b2a251c45d26eccf11f81b711c3f46666a8aa75735567324ee",
+      "arm": "true_cue",
+      "output_png": "02cdb8d72ff18a537c65e3545dce2faff8f7fea4b94c1f0388e1e903b2738049",
+      "stop": "eos",
+      "length": 16,
+      "cue_index": 977,
+      "exact_full_trace": true
+    },
+    {
+      "usage_id": "5ae03dc4ee7376d13ef13086290706a0d11da4413e44848d04b36930fb0b9d37",
+      "source_png": "cef0b40c27b429b2a251c45d26eccf11f81b711c3f46666a8aa75735567324ee",
+      "arm": "swapped_cue",
+      "output_png": "9b343d946b70ad7ff8752c6b1f0391eadcd1b49bbefea3a0c31c57351849dddf",
+      "stop": "eos",
+      "length": 50,
+      "cue_index": 977,
+      "exact_full_trace": true
+    }
+  ],
+  "scope": "Public CPU CLI replay on four frozen outputs. All comparisons used only source and emission data. No meaning judgments."
+}
