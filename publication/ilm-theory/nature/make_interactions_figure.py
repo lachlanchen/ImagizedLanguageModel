@@ -409,6 +409,13 @@ def window_numbers(num=None):
         num("WindowCheckFirst", 100 * json.loads((E82 / "check_first.json").read_text()).get("recovered", 0), "{:.0f}") if (E82 / "check_first.json").exists() else None
         num("WindowCheck", 100 * R["check"].get("recovered", 0), "{:.0f}")
         num("WindowSteps", R["steps"], "{:,d}")
+        sat = HERE.parents[2] / "references/evidence/far_pair_structure/far_window_saturation.json"
+        if sat.exists():  # development after E82: readings linear in a saturated image of the 49-sign window
+            A = json.loads(sat.read_text())["49"]["adds_to_the_linear_reading"]
+            num("WindowLogAdds", A["saturated"]["bits"], "{:.4f}")
+            num("WindowLogNetwork", A["network"]["bits"], "{:.4f}")
+            num("WindowLogOfNetwork", 100 * A["saturated"]["bits"] / A["network"]["bits"], "{:.0f}")
+            num("WindowPresenceAloneAbs", abs(A["present_only"]["bits"]), "{:.3f}")
     return True
 
 

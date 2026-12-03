@@ -5719,6 +5719,190 @@
    "doc": "**A few rearrangements averaged still give an upper bound, on average.** The loss of the reader averaged over the whole group is at most the mean, over the draws, of the loss of the reader averaged over the rearrangements drawn.",
    "statement": "theorem loss_of_averaged_le_mean_sampled_loss [Nonempty ι] (r : X → Y → ℝ) (x : X) (y : Y) (hr : ∀ g : G, 0 < r (g • x) y) : -Real.log (averaged G r x y) ≤ (∑ ω : ι → G, -Real.log (sampled r ω x y)) / Fintype.card (ι → G)",
    "audited": true
+  },
+  {
+   "id": "log_step_pos",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem log_step_pos {x : ℝ} (hx : 0 < x) : 0 < Real.log (x + 1) - Real.log x",
+   "audited": true
+  },
+  {
+   "id": "log_step_lt",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem log_step_lt {x : ℝ} (hx : 0 < x) : Real.log (x + 2) - Real.log (x + 1) < Real.log (x + 1) - Real.log x",
+   "audited": true
+  },
+  {
+   "id": "log_step_le_inv",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem log_step_le_inv {x : ℝ} (hx : 0 < x) : Real.log (x + 1) - Real.log x ≤ 1 / x",
+   "audited": true
+  },
+  {
+   "id": "inv_le_log_step",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem inv_le_log_step {x : ℝ} (hx : 0 < x) : 1 / (x + 1) ≤ Real.log (x + 1) - Real.log x",
+   "audited": true
+  },
+  {
+   "id": "log_third_difference_pos",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "The third difference of the logarithm is positive: it is not a polynomial of degree two on any four points one apart.",
+   "statement": "theorem log_third_difference_pos {x : ℝ} (hx : 0 < x) : 0 < Real.log (x + 3) - 3 * Real.log (x + 2) + 3 * Real.log (x + 1) - Real.log x",
+   "audited": true
+  },
+  {
+   "id": "score_zero",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem score_zero (a : ℝ) : score a 0 = 0",
+   "audited": true
+  },
+  {
+   "id": "score_succ",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem score_succ (a : ℝ) (n : ℕ) : score a (n + 1) = score a n + step a n",
+   "audited": true
+  },
+  {
+   "id": "step_pos",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "Every further sign of a kind adds to its score.",
+   "statement": "theorem step_pos {a : ℝ} (ha : 0 < a) (n : ℕ) : 0 < step a n",
+   "audited": true
+  },
+  {
+   "id": "step_lt",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "Each further sign adds less than the one before.",
+   "statement": "theorem step_lt {a : ℝ} (ha : 0 < a) (n : ℕ) : step a (n + 1) < step a n",
+   "audited": true
+  },
+  {
+   "id": "step_le_first",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem step_le_first {a : ℝ} (ha : 0 < a) (n : ℕ) : step a n ≤ step a 0",
+   "audited": true
+  },
+  {
+   "id": "step_lt_first",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem step_lt_first {a : ℝ} (ha : 0 < a) {n : ℕ} (hn : 1 ≤ n) : step a n < step a 0",
+   "audited": true
+  },
+  {
+   "id": "step_le_inv",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "The sign after `n` adds at most `1 / (a + n)`.",
+   "statement": "theorem step_le_inv {a : ℝ} (ha : 0 < a) (n : ℕ) : step a n ≤ 1 / (a + n)",
+   "audited": true
+  },
+  {
+   "id": "step_le_share_of_first",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "The sign after `n` adds at most the share `(a + 1) / (a + n)` of what the first sign added: with a starting weight of one, the tenth sign of a kind tells at most a fifth of what the first told.",
+   "statement": "theorem step_le_share_of_first {a : ℝ} (ha : 0 < a) (n : ℕ) : step a n ≤ (a + 1) / (a + n) * step a 0",
+   "audited": true
+  },
+  {
+   "id": "score_le_linear",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "A reading that gives every sign of a kind the weight of the first never understates the score.",
+   "statement": "theorem score_le_linear {a : ℝ} (ha : 0 < a) (n : ℕ) : score a n ≤ n * step a 0",
+   "audited": true
+  },
+  {
+   "id": "score_lt_linear",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "From the second sign of a kind on it overstates it.",
+   "statement": "theorem score_lt_linear {a : ℝ} (ha : 0 < a) {n : ℕ} (hn : 2 ≤ n) : score a n < n * step a 0",
+   "audited": true
+  },
+  {
+   "id": "overstatement_one",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem overstatement_one (a : ℝ) : overstatement a 1 = 0",
+   "audited": true
+  },
+  {
+   "id": "overstatement_grows",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "The overstatement grows with every further sign of the kind.",
+   "statement": "theorem overstatement_grows {a : ℝ} (ha : 0 < a) {n : ℕ} (hn : 1 ≤ n) : overstatement a n < overstatement a (n + 1)",
+   "audited": true
+  },
+  {
+   "id": "overstatement_pos",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem overstatement_pos {a : ℝ} (ha : 0 < a) {n : ℕ} (hn : 2 ≤ n) : 0 < overstatement a n",
+   "audited": true
+  },
+  {
+   "id": "log_count_not_linear",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "No constant and weight make the logarithm of a shifted count a linear reading of the count.",
+   "statement": "theorem log_count_not_linear {a : ℝ} (ha : 0 < a) : ¬ ∃ c w : ℝ, ∀ n : ℕ, Real.log (a + n) = c + w * n",
+   "audited": true
+  },
+  {
+   "id": "log_count_not_quadratic",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "No constant and two weights make it a linear and a quadratic reading of the count.",
+   "statement": "theorem log_count_not_quadratic {a : ℝ} (ha : 0 < a) : ¬ ∃ c w v : ℝ, ∀ n : ℕ, Real.log (a + n) = c + w * n + v * (n : ℝ) ^ 2",
+   "audited": true
+  },
+  {
+   "id": "score_is_linear_in_log_count",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "One weight is enough when the reading is given the logarithm of the shifted count: the score is that logarithm less a constant.",
+   "statement": "theorem score_is_linear_in_log_count (a : ℝ) : ∃ c w : ℝ, ∀ n : ℕ, score a n = c + w * Real.log (a + n)",
+   "audited": true
+  },
+  {
+   "id": "urn_score_is_log_of_count",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "For the urn in which every sign read is put back with another of its kind, the score of a kind after a past is the logarithm of its starting weight plus its count, less a term that is the same for every kind.",
+   "statement": "theorem urn_score_is_log_of_count (α : ℝ) (m : ι → ℝ) (hα : 0 < α) (hm : ∀ a, 0 < m a) (l : List ι) (y : ι) : Real.log (Bag.predictive (Bag.urn α m) l y) = Real.log (α * m y + l.count y) - Real.log (α + l.length)",
+   "audited": true
+  },
+  {
+   "id": "urn_score_difference",
+   "module": "Saturation",
+   "kind": "theorem",
+   "doc": "Two pasts of the same length: the scores of a kind differ by the difference of the logarithms of its shifted counts, whatever else the pasts hold.",
+   "statement": "theorem urn_score_difference (α : ℝ) (m : ι → ℝ) (hα : 0 < α) (hm : ∀ a, 0 < m a) (l l' : List ι) (hlen : l.length = l'.length) (y : ι) : Real.log (Bag.predictive (Bag.urn α m) l y) - Real.log (Bag.predictive (Bag.urn α m) l' y) = Real.log (α * m y + l.count y) - Real.log (α * m y + l'.count y)",
+   "audited": true
   }
  ],
  "edges": [
@@ -7003,6 +7187,10 @@
    "target": "mixture_predictive_field"
   },
   {
+   "source": "log_step_pos",
+   "target": "step_pos"
+  },
+  {
    "source": "step_pos",
    "target": "update_pos"
   },
@@ -7217,9 +7405,89 @@
   {
    "source": "mean_of_sampled",
    "target": "loss_of_averaged_le_mean_sampled_loss"
+  },
+  {
+   "source": "log_step_pos",
+   "target": "step_pos"
+  },
+  {
+   "source": "log_step_lt",
+   "target": "step_lt"
+  },
+  {
+   "source": "step_lt",
+   "target": "step_le_first"
+  },
+  {
+   "source": "step_le_first",
+   "target": "step_lt_first"
+  },
+  {
+   "source": "step_lt",
+   "target": "step_lt_first"
+  },
+  {
+   "source": "log_step_le_inv",
+   "target": "step_le_inv"
+  },
+  {
+   "source": "inv_le_log_step",
+   "target": "step_le_share_of_first"
+  },
+  {
+   "source": "step_le_inv",
+   "target": "step_le_share_of_first"
+  },
+  {
+   "source": "score_succ",
+   "target": "score_le_linear"
+  },
+  {
+   "source": "step_le_first",
+   "target": "score_le_linear"
+  },
+  {
+   "source": "score_le_linear",
+   "target": "score_lt_linear"
+  },
+  {
+   "source": "score_succ",
+   "target": "score_lt_linear"
+  },
+  {
+   "source": "step_lt_first",
+   "target": "score_lt_linear"
+  },
+  {
+   "source": "score_succ",
+   "target": "overstatement_grows"
+  },
+  {
+   "source": "step_lt_first",
+   "target": "overstatement_grows"
+  },
+  {
+   "source": "score_lt_linear",
+   "target": "overstatement_pos"
+  },
+  {
+   "source": "log_step_lt",
+   "target": "log_count_not_linear"
+  },
+  {
+   "source": "log_third_difference_pos",
+   "target": "log_count_not_quadratic"
+  },
+  {
+   "source": "urn_predictive",
+   "target": "urn_score_is_log_of_count"
+  },
+  {
+   "source": "urn_score_is_log_of_count",
+   "target": "urn_score_difference"
   }
  ],
- "audited": 715,
+ "audited": 738,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -7273,6 +7541,7 @@
   "Topics",
   "Shuffle",
   "Hidden",
-  "Orbit"
+  "Orbit",
+  "Saturation"
  ]
 }
