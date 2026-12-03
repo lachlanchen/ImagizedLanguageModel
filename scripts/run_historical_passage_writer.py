@@ -288,7 +288,7 @@ def emit(stage, fit):
                     ep, meta = (dpim, donor) if arm == "exchanged" else (pim, case)
                     out, t = cli.write(model, head, lemma, ep, arm)
                     t["witness"] = cli.attribute(t, meta, png(ep))
-                seq = t["sequence"]
+                seq = tuple(t["sequence"])
                 expected = page.read_note(out)[0] if seq else ()
                 if expected != seq or (
                     not seq and (out.size != (32, 32) or out.getextrema() != (255, 255))
@@ -308,6 +308,24 @@ def emit(stage, fit):
             pixels_sha256=None,
             model_sha256=fit["model_sha256"],
         )
+
+
+def matches_fit(fit, pins):
+    if fit["bindings"] == pins:
+        return True
+    # The first real fit completed in 62699a29. Its emission verifier
+    # compared an equal list and tuple as unequal. Restore that exact
+    # checkpoint only, binding the old fit and corrected emitter separately.
+    original = pins | {
+        "scripts/run_historical_passage_writer.py": "b7f22a63338e6e898250ad514725f369fa799da80719fd891d99295ca450a6cc"
+    }
+    return (
+        fit["bindings"] == original
+        and fit["model_sha256"]
+        == "aabf4778f8e486fcbb34834ac801b1018ebe4dae1abdc8627bc99509bff7417b"
+        and fit["training_sha256"]
+        == "b330fbd2a210a18a9a50751b953fc14e103c316b2576965e2830c984e26ab78a"
+    )
 
 
 def main(release_sha):
@@ -330,7 +348,7 @@ def main(release_sha):
                 stage.rename(directory)
         fit = json.loads((directory / "fit.json").read_bytes())
         if (
-            fit["bindings"] != pins
+            not matches_fit(fit, pins)
             or data.hashfile(cli.MODEL) != fit["model_sha256"]
             or data.hashfile(directory / "training.json.gz") != fit["training_sha256"]
         ):
