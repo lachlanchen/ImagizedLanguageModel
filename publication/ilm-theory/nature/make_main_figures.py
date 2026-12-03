@@ -297,10 +297,17 @@ def write(num, N):
             num("CandJoinLong", -far["difference_second_half"], "{:.3f}")
         k = EV / "candidates_sign_by_sign/contexts_kept_in_place.json"
         if k.exists():
-            row = {(r["log2_tokens"], r["signs_in_the_context"]): r for r in json.loads(k.read_text())["rows"]}[(24, 3)]
+            rows = {(r["log2_tokens"], r["signs_in_the_context"]): r for r in json.loads(k.read_text())["rows"]}
+            row = rows[(24, 3)]
             num("CandMet", 100 * row["met_before"], "{:.1f}")
             num("CandKept", 100 * row["in_its_place_2^22"], "{:.1f}")
             num("CandKeptTwo", 100 * row["in_one_of_two_places_2^22"], "{:.1f}")
+            if (26, 3) in rows:       # the length of the registered test
+                row = rows[(26, 3)]
+                num("CandMetLong", 100 * row["met_before"], "{:.1f}")
+                num("CandKeptLong", 100 * row["in_its_place_2^22"], "{:.1f}")
+                num("CandKeptTwoLong", 100 * row["in_one_of_two_places_2^22"], "{:.1f}")
+                num("CandKeptBig", 100 * row["in_one_of_two_places_2^24"], "{:.1f}")
 
     # the commit the availability statement points at: the one this build was made from
     try:
