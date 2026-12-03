@@ -804,3 +804,17 @@ open IlmTheory
 #print axioms IlmTheory.Price.blurred_within
 #print axioms IlmTheory.Price.exact_within_price_of_blurred
 #print axioms IlmTheory.Price.blurred_within_gap_and_price
+#print axioms IlmTheory.Blind.sum_flat
+#print axioms IlmTheory.Blind.evidence_flat
+#print axioms IlmTheory.Blind.estimate_flat
+#print axioms IlmTheory.Blind.estimate_flat_shrinks
+#print axioms IlmTheory.Blind.keep_mem_Icc
+#print axioms IlmTheory.Blind.keep_mono_count
+#print axioms IlmTheory.Blind.keep_anti_blur
+#print axioms IlmTheory.Blind.keep_eq_half_iff
+#print axioms IlmTheory.Blind.estimate_flat_error
+#print axioms IlmTheory.Blind.estimate_flat_error_le
+#print axioms IlmTheory.Blind.estimate_flat_exact
+#print axioms IlmTheory.Blind.estimate_flat_dropped
+#print axioms IlmTheory.Blind.estimate_flat_unmet
+#print axioms IlmTheory.Blind.estimate_flat_between
