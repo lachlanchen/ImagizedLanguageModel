@@ -6,7 +6,7 @@ bits of E78's arm tok_svec_reset on the same tokens (the recipe E79 runs).
     nice -n 19 python3 -W ignore scripts/dev_field_topics.py same 20     # topics off: must reproduce E78's bits
     nice -n 19 python3 -W ignore scripts/dev_field_topics.py t16 24      # 16 topics, the first 2^24 tokens
     arms: same, t16, t64, t16v (the field's vectors also learn from the shares), t16s (slower steps), t16f (faster);
-    h32, h64, h128 (so many hidden units read the field, `field_hidden`), h64s, h64f (their step slower, faster), h64t (with 16 topics)
+    h32, h64, h128 (so many hidden units read the field, `field_hidden`), h64s, h64f (their step slower, faster), h64t (with 16 topics), h64q, h64z, h64w (smaller steps of the questions on the units)
 """
 import json
 import sys
@@ -39,6 +39,9 @@ ARMS = dict(
     h64s=dict(field_hidden=64, field_hidden_in_rate=0.003),
     h64f=dict(field_hidden=64, field_hidden_in_rate=0.03),
     h64t=dict(field_hidden=64, field_topics=16),
+    h64q=dict(field_hidden=64, field_hidden_rate=0.00015),  # the questions' step on the units an eighth of the default
+    h64z=dict(field_hidden=64, field_hidden_rate=0.00015, field_hidden_in_rate=0.0),  # and the units' own readings fixed
+    h64w=dict(field_hidden=64, field_hidden_rate=0.00004, field_hidden_in_rate=0.002),
 )
 
 
