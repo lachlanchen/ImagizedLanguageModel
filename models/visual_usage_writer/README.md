@@ -8,6 +8,8 @@ On 204 development headwords with two distinct usages each, the writer chose bot
 
 Only 48 queries contained a Chinese example shape absent from training. Permuting the visual features of those new shapes changed four of 408 individual choices and preserved the overall number correct. With the original features two additional headwords had both meanings correct; the interval for mean attached-definition likelihood included zero. [Unfamiliar-shape control](../../references/visual_usage_novel_ink_result.md)
 
+On the fixed 24-head subset, the ILM recovered both meanings for eight heads. A local quantized Qwen3-VL-8B recovered both for three heads through its four-image interface and for 16 from ordinary text. When candidate order was reversed, Qwen recovered both meanings for one head with images and 14 with text. [Matched inputs and order check](../../references/usage_qwen_reference_result.md)
+
 ## Run on CPU
 
 From the repository root, use Python with PyTorch, Pillow, NumPy and safetensors. The typed-input helper also uses the corpus renderer and its Noto Sans CJK TC face. To try the trained model immediately, run it on a supplied pair of PNGs.
