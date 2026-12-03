@@ -66,6 +66,7 @@ def reserve():
 
 
 RUBRIC = {
+    "support_beyond_spelling": "At least one substantive claim other than the spelling pair itself is supported by the supplied evidence. Identify the claim in the reason.",
     "material_support": "At least one material comment on this specific lemma is supported by the supplied evidence. Mere overlap of glyphs earns no automatic credit.",
     "whole_supported": "The whole answer is a coherent complete commentary thought supported by the authentic note(s) or the printed lemma and original field. A partial quotation may still be a complete narrower thought. Explain what is or is not covered.",
     "readable": "The answer forms a readable grammatical classical Chinese utterance.",
