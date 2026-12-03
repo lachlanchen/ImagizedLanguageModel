@@ -1,0 +1,2282 @@
+{
+  "verdict_sha256": "1f3ca7a7e95208a74ba6eff8be2fe7d4664d31581089db6ad2bfdc74048fabad",
+  "packet_sha256": {
+    "review.zip": "0bb45ef64d6dc38e79ea4f380453a6aaaf54fc61d9134673a4ed567f6fc0496b",
+    "answers.zip": "eb0985a604cea4f6ff61eb75909b0f00c43ccb312b9e440ae695bfc94c48f86e",
+    "emissions.json": "edafa4fd981f57c045ae52b78f2ae22dad6e567590be7c29a9f3d2667b5e515d"
+  },
+  "sources": {
+    "visual_boundary_origins": "b2ec980a1948d604e2af5fcf9078f5000d3a631bc19a2c93e238c552f9eb5de2",
+    "grounded_ink_pages": "d51da23d4d0916c6331c2613da404bdb415917153e8bb8b349e7000d7690d1b7"
+  },
+  "weights": {
+    "ordinary": "d22632ce5d39a9e66a95362f3be87ea9cf1280b2a68911265f0d4262d07c76aa",
+    "paired": "cbd5980c18994723576ed1d5959407a04e652dd9ccc083ae40ae50d59e72de6a"
+  },
+  "terminal_receipts": {
+    "ordinary": "5ce0220945cd20ab97e416da458b2d6917cec17fc092738dec051daf53df620c",
+    "paired": "ca501ecd9e87d18535ccfe36a66187c439135ddf65f77725cd0db71366e68c09"
+  },
+  "counts": {
+    "reader": {
+      "origins24": {
+        "scheduled": 24,
+        "grounded": 19,
+        "naming_fact": 19,
+        "supported_fact": 19,
+        "grammatical_both": 0,
+        "unsupported": 0,
+        "complete": 0,
+        "focus_assessed": 0,
+        "focus_preserved": 0,
+        "decoded_stops": null
+      },
+      "natural": {
+        "scheduled": 16,
+        "grounded": 16,
+        "naming_fact": 16,
+        "supported_fact": 16,
+        "grammatical_both": 0,
+        "unsupported": 0,
+        "complete": 0,
+        "focus_assessed": 8,
+        "focus_preserved": 8,
+        "decoded_stops": null
+      },
+      "hypothetical": {
+        "scheduled": 8,
+        "grounded": 8,
+        "naming_fact": 8,
+        "supported_fact": 8,
+        "grammatical_both": 0,
+        "unsupported": 0,
+        "complete": 0,
+        "focus_assessed": 8,
+        "focus_preserved": 8,
+        "decoded_stops": null
+      }
+    },
+    "ordinary": {
+      "origins24": {
+        "scheduled": 24,
+        "grounded": 12,
+        "naming_fact": 12,
+        "supported_fact": 12,
+        "grammatical_both": 0,
+        "unsupported": 6,
+        "complete": 0,
+        "focus_assessed": 0,
+        "focus_preserved": 0,
+        "decoded_stops": 0
+      },
+      "natural": {
+        "scheduled": 16,
+        "grounded": 10,
+        "naming_fact": 10,
+        "supported_fact": 10,
+        "grammatical_both": 0,
+        "unsupported": 3,
+        "complete": 0,
+        "focus_assessed": 8,
+        "focus_preserved": 5,
+        "decoded_stops": 0
+      },
+      "hypothetical": {
+        "scheduled": 8,
+        "grounded": 5,
+        "naming_fact": 5,
+        "supported_fact": 5,
+        "grammatical_both": 0,
+        "unsupported": 2,
+        "complete": 0,
+        "focus_assessed": 8,
+        "focus_preserved": 6,
+        "decoded_stops": 0
+      }
+    },
+    "paired": {
+      "origins24": {
+        "scheduled": 24,
+        "grounded": 17,
+        "naming_fact": 17,
+        "supported_fact": 17,
+        "grammatical_both": 0,
+        "unsupported": 3,
+        "complete": 0,
+        "focus_assessed": 0,
+        "focus_preserved": 0,
+        "decoded_stops": 0
+      },
+      "natural": {
+        "scheduled": 16,
+        "grounded": 10,
+        "naming_fact": 10,
+        "supported_fact": 10,
+        "grammatical_both": 0,
+        "unsupported": 3,
+        "complete": 0,
+        "focus_assessed": 8,
+        "focus_preserved": 7,
+        "decoded_stops": 0
+      },
+      "hypothetical": {
+        "scheduled": 8,
+        "grounded": 6,
+        "naming_fact": 6,
+        "supported_fact": 6,
+        "grammatical_both": 0,
+        "unsupported": 1,
+        "complete": 0,
+        "focus_assessed": 8,
+        "focus_preserved": 8,
+        "decoded_stops": 0
+      }
+    }
+  },
+  "pairs": {
+    "reader": {
+      "counts": {
+        "all": {
+          "scheduled": 8,
+          "both_preserved": 8,
+          "both_complete": 0,
+          "changed_png": 8
+        },
+        "scope": {
+          "scheduled": 2,
+          "both_preserved": 2,
+          "both_complete": 0,
+          "changed_png": 2
+        },
+        "claim": {
+          "scheduled": 6,
+          "both_preserved": 6,
+          "both_complete": 0,
+          "changed_png": 6
+        }
+      },
+      "families": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 1,
+          "kind": "scope",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 2,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 3,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 4,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 5,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 6,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 7,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        }
+      ]
+    },
+    "ordinary": {
+      "counts": {
+        "all": {
+          "scheduled": 8,
+          "both_preserved": 4,
+          "both_complete": 0,
+          "changed_png": 7
+        },
+        "scope": {
+          "scheduled": 2,
+          "both_preserved": 0,
+          "both_complete": 0,
+          "changed_png": 2
+        },
+        "claim": {
+          "scheduled": 6,
+          "both_preserved": 4,
+          "both_complete": 0,
+          "changed_png": 5
+        }
+      },
+      "families": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "natural_focus": false,
+          "changed_focus": false,
+          "both_preserved": false,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 1,
+          "kind": "scope",
+          "natural_focus": false,
+          "changed_focus": true,
+          "both_preserved": false,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 2,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 3,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": false,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 4,
+          "kind": "claim",
+          "natural_focus": false,
+          "changed_focus": false,
+          "both_preserved": false,
+          "both_complete": false,
+          "changed_png": false
+        },
+        {
+          "index": 5,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 6,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 7,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        }
+      ]
+    },
+    "paired": {
+      "counts": {
+        "all": {
+          "scheduled": 8,
+          "both_preserved": 4,
+          "both_complete": 0,
+          "changed_png": 8
+        },
+        "scope": {
+          "scheduled": 2,
+          "both_preserved": 1,
+          "both_complete": 0,
+          "changed_png": 2
+        },
+        "claim": {
+          "scheduled": 6,
+          "both_preserved": 3,
+          "both_complete": 0,
+          "changed_png": 6
+        }
+      },
+      "families": [
+        {
+          "index": 0,
+          "kind": "scope",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 1,
+          "kind": "scope",
+          "natural_focus": false,
+          "changed_focus": true,
+          "both_preserved": false,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 2,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 3,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": false,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 4,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": false,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 5,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": false,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 6,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        },
+        {
+          "index": 7,
+          "kind": "claim",
+          "natural_focus": true,
+          "changed_focus": true,
+          "both_preserved": true,
+          "both_complete": false,
+          "changed_png": true
+        }
+      ]
+    }
+  },
+  "thresholds": {
+    "complete_origins": {
+      "observed": 0,
+      "minimum": 12,
+      "denominator": 24,
+      "passed": false
+    },
+    "naming_facts": {
+      "observed": 17,
+      "minimum": 20,
+      "denominator": 24,
+      "passed": false
+    },
+    "both_versions": {
+      "observed": 4,
+      "minimum": 6,
+      "denominator": 8,
+      "passed": false
+    }
+  },
+  "qualified": false,
+  "ordinary_matches_paired_two_sentences_on_origins24": true,
+  "ordinary_follows_fewer_changes": false,
+  "private_score_sha256": "6732ca83b46e2999bba4191620848ab86b2c8f5f900df79020b8db6fea9d9893",
+  "review": {
+    "raters": 1,
+    "type": "model-based",
+    "mask": "arm and source-order grouping hidden",
+    "prior_familiarity": "Related optical-language tasks. Repeated entries and companion sources visible. Supplied optical transcriptions checked against masked ink; ambiguous passages inspected visually."
+  },
+  "cases": {
+    "origin/000": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "151b1efe5eb07e0860ca9f0e728330b476e6d3e61f90ee016e8310aee00370ac",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "paired": {
+          "id": "review-015",
+          "answer_sha256": "0b63c9e3328e1abcc8de77fc7cf785b7efb6671901fb417c290cff8867e2e744",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-018",
+          "answer_sha256": "12b1807547162c04e99e7b4abd8205ac9b2be7e3b97cf9d2dc01c50e2a73af89",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-114",
+          "answer_sha256": "2f8c758ede2ac2deebd9b03909d99a1e61b1c424fde89b917b52315bc6e5fe82",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/001": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "9b079d402178d5ac7b733d4514d8c270e58a606969e5709e0a9961bf82255d97",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-054",
+          "answer_sha256": "06883adafe1cd29fe998fec7ad2a174c1cfbd7ba967c4e64b6e7ad1619053f2c",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-059",
+          "answer_sha256": "e05635da287c46d35a755edad2836b7d9f4ba41498c0065cabc0e66781df5d1b",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-119",
+          "answer_sha256": "8de8c94a6e17d5760689a3ecc2464d9a31a3383f12acb5478250d4ff10bd9ac6",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/002": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "88707cbcf0c44d2e61a9d2035a500e717b08b12b85eaf96c2b44e0e39ee2a777",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-041",
+          "answer_sha256": "bf08c7ab0289930711acd80125efe60a4519c8c25b8a33b351758879d4808e63",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-116",
+          "answer_sha256": "ebccba849036102de7428010533de1a6532fa5f67a3e301003bf2ab47526c165",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-131",
+          "answer_sha256": "876943d985ae119a71c3109183cd8292938fcf86f8430d32f4bbe594fdc8a63e",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/003": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "941b300f061d233721d019dd2060b1294c5d8db4b50000bb0b808f0f22944732",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-016",
+          "answer_sha256": "e7317bbb6a0ad4bee4c0971a8f66ad71fce570d9eb0734a0fe9e6f9cd835b189",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-046",
+          "answer_sha256": "3a6397dc34999ed6ac5e8c621103110b284f5f5075b8d66d0d7cf6b3a570afb2",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-060",
+          "answer_sha256": "c6c56bb3f259be711d21fb04444ad87399523ff300296a8795d1d92d4a0bc370",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/004": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "2ee1da9fea150a30b87b50842012458f243dc59260525290063ffff3cd78cd7e",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-014",
+          "answer_sha256": "631831abf09306dcd5ad9068a288492bc39e3a8e3fdf10daec41f76031bf0c83",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-117",
+          "answer_sha256": "d8f833374e3ddad1ed17beba192bb9c7212234b4d2125d15f4016d9ce5eb0b87",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-133",
+          "answer_sha256": "e8c32ae603e8967aba2bcb7b76c4dcf41c544b3730fc3b0e518f24a30f773841",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        }
+      }
+    },
+    "origin/005": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "34a1389aabe4b46027e3098ba1c6b1a6a1af28073fb8cf7539746e20dfbc3a42",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-006",
+          "answer_sha256": "d2da8000bb5cb2423caf83f4d28c0ea2af156f86efcadbd535e8fa1a0f631047",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-013",
+          "answer_sha256": "d2da8000bb5cb2423caf83f4d28c0ea2af156f86efcadbd535e8fa1a0f631047",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-099",
+          "answer_sha256": "04a65d62b8095f91574f8fe214dbf51bb2495018a00842808ea4bdc302d8a13c",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        }
+      }
+    },
+    "origin/006": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "a8aacea2d21685835fcf37f4480be34e70913b4ca3c6d13345e5e153e0256928",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-007",
+          "answer_sha256": "f57818a3e21b74c86933c1c4dcf6f1477403b5cdef45de38a6c1b1cd0582dfe3",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-107",
+          "answer_sha256": "73fb0e6829035e4db6e9694c96a5308637a3f8792f4c58a1dd8f50e6efb29d1c",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-134",
+          "answer_sha256": "237a9341ac9f4a47a77f45d06710c8ec29942dfdb9af689c74a726105221caa4",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/007": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "3cf6321440cd0a6e98f374751f9c52a4716892342851da0c267d5a0114801344",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "paired": {
+          "id": "review-025",
+          "answer_sha256": "58cf2b2dc1287eeb737e7a00d694fece903f18add2c3bfce278328fde81bfe16",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-077",
+          "answer_sha256": "903d732dc9ff37f15cf2fcb85c3795ce63f72c142182205cdabbf095979337ca",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-138",
+          "answer_sha256": "0a5e9e60916ef1ff3678f0a9ff6249c11f859ee17fb4418af0735449d8d826fd",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/008": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "bc1215f52d526c29f0620ae10fa7551709e7a927e1c3fa104bd83f12f2584f47",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-043",
+          "answer_sha256": "53ed803b6516f838f64be2fd8678b2a804946e571bae44ec495e0f79abe4e9f1",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-082",
+          "answer_sha256": "55286b85ddae2bd3ea4629a073f052d454d63ea37fec753670dc10262cc57d0b",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-126",
+          "answer_sha256": "70df8b93b042874431f5c1d156beb876e71ecbeb8a63304e3dea35158250a602",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/009": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "9a80b7a6c0f60f18bfd8a4f124f33781873f24af3f45e0a392fd363ef166d040",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-004",
+          "answer_sha256": "43163125d16dae80e34b5034474961d35fd4e7072acf40d399eae2ddce04e4b7",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-120",
+          "answer_sha256": "725d8878022cc6498594fd45a2095c3df74f8ca3606c3a0806c413580fed8c64",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-123",
+          "answer_sha256": "89764c90642c62d3478856faf94d08bd16e5e785c44863882af8bc95093fed9d",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/010": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "a151b098c8436eab75d0c5651ae1146077d971bfa7888bd7f4dfab353c1dc742",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-035",
+          "answer_sha256": "f0230b55f64492b335302e545197922b23da1939fcfc2f29a8052cf6c9be96d8",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-103",
+          "answer_sha256": "8e3446d619eaf6d677df5565f75939ba02367546dd4f61d5a48f65db3aafd00d",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-130",
+          "answer_sha256": "bf14b0b250cbbb5a52bcf39a9450a2a240962638805abc02819ae115d859b80a",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/011": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "e192b514287eca849764b63fc351c0bda9d75f7f7a1596c034c03071d6d4c5e7",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-066",
+          "answer_sha256": "1061a6304ab533bdcff2a46589d38e39acb880bb4426dd2c796dd85b087b7170",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-086",
+          "answer_sha256": "c13d49f9c3ce86d7ea1f51b9b3fc7bfb2890677a590ce6fb13f5a64405d94f21",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-121",
+          "answer_sha256": "c13d49f9c3ce86d7ea1f51b9b3fc7bfb2890677a590ce6fb13f5a64405d94f21",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/012": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "5e0959abd6012cdbce00b40d08f4b86e812bcbb70fcb41a7f41d9c2dd60edda4",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-076",
+          "answer_sha256": "0ba18ed81983e813d04f9d75d15bbf0585e0223d50b35b729086e332270090a0",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-113",
+          "answer_sha256": "261e82ff1ec4ba3e5b5d755a6aa000a1154560535bec10ae7df23702fb054633",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-118",
+          "answer_sha256": "674da597d69c996e7db151cf4aa965deeae1d8e6ff840c9509fb14169ef32590",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/013": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "b6d6929beabd2b2670997cfd3c91183a7d98ce5087a53aad47a4229263912d81",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-064",
+          "answer_sha256": "ddddd7624f3444f49b3390365990fb7df294e7bfdb8ee8df027c56340af246df",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-092",
+          "answer_sha256": "f5e6f66cc649038f7e7c73c3584da948024bb6f3f493db0730599e5a980e2db2",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-104",
+          "answer_sha256": "320c16f061398ea7f3e17aebb02376629eaf419be966cae0d19cabd248ab4ccc",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/014": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "0990eca37cdd4197a4f91db39c82e73ed9bdc77cde768d7ad7a384ea18ee5db0",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-037",
+          "answer_sha256": "1dc4fd0bf7b583de958d95e41af1c1c2ecf2280de46c477466de4ee89a81fdf5",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-048",
+          "answer_sha256": "010e44cc84c6883e9f9dbf2b5a395ee677d16e48f79fa78b506c6d3c30fe1ca6",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-135",
+          "answer_sha256": "010e44cc84c6883e9f9dbf2b5a395ee677d16e48f79fa78b506c6d3c30fe1ca6",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/015": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "c69a91bb7cb327853d0fdea425997ba87fbbfa050162ed9c4b2d068cf367aa47",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "paired": {
+          "id": "review-093",
+          "answer_sha256": "ab3278635aa6a5dd7669df1d713a2fae11c51f934cf33fbb49dd1351807370f0",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-137",
+          "answer_sha256": "64b4cdb5795b349b966e7c598a653a8c70bd823a66ebd268df66bd6279381af4",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-141",
+          "answer_sha256": "ab3278635aa6a5dd7669df1d713a2fae11c51f934cf33fbb49dd1351807370f0",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/016": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "4b87d5d660d02b85fcc97d0681f6ab18734ece5258d8a919a3421442a1058643",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-040",
+          "answer_sha256": "d462c4570b5e22799ceee1cf29c32e9ec0f7e12a3449bec57cb1bf46b659451a",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-070",
+          "answer_sha256": "6d501801b6112052606e2101350719df2705a16c095f0a2b0faa19db2cd708dd",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-110",
+          "answer_sha256": "04acd680fafad0b2e9db41653cd306183bbd9c25aaa9620a0c2c35e08a021d30",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        }
+      }
+    },
+    "origin/017": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "74877a33e1b5f21287cfa8b66af79c5d2b908f41d4efaa1eafeeec711b0e9d33",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "paired": {
+          "id": "review-008",
+          "answer_sha256": "83e8f4c5f2fa72e8d49366863828f304ec36b7b32cf9476d557cdf5b735d48c6",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-074",
+          "answer_sha256": "24b1a9ee0f56175efba184b893a9ad52902efa8051a903b4bc7eb50292baaa8b",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-097",
+          "answer_sha256": "169eb8fedba546f2b70936eb40652ce9ba376e11aac1ba9cf3d02c8a791ad928",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        }
+      }
+    },
+    "origin/018": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "79e3d53905fa39894c6a7c830d41738168bee0ba847a64c6b142181b607c9743",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-081",
+          "answer_sha256": "62d75cf42a151668ef2093d2fb2488fb832e2c2958ded7b3b1cc9ba202c4f96e",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-088",
+          "answer_sha256": "b151997fdc4bbbb8285c66f5b8c06a005af7f8dadd9174f2e09fa9dff5e7b27f",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-129",
+          "answer_sha256": "ff393b83d55838416078b79ddee727d8e8bc5deb5288534e2f78dab8ab8279d0",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/019": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "187e37db372aee48b71013b90813188ad3e4d230adbaa73bec74ce2eb63d0e1a",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-000",
+          "answer_sha256": "2c8dbf15290af7b0216249aef5853edf78d95d932ed68622052d791a8e897618",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-106",
+          "answer_sha256": "0dc7b18597380cdf7ee2abf50aa1e256dbde7517b3f9e0e3d030128f380b0b89",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-125",
+          "answer_sha256": "e8a7c85e7decc687d661159ffa38c942195b43110c985de01b260824acc70d2f",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/020": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "ed04ca509d74d74cdcee301c8c4805dc948d32f9fa6e9cc287fa3a94ac9e72a0",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "paired": {
+          "id": "review-022",
+          "answer_sha256": "fabe8879bf260af94c9ea66de1409aee5178ee8f2e44d6b28b540f976f424858",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-050",
+          "answer_sha256": "5b8a145d4e4c462c19ee29b89db0c7832b3e0d33e818b61fddf44f01ac122020",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-078",
+          "answer_sha256": "e5498f3a2d6e9539538b0f438b63e6d7112b58a84b14efe7f119907b57b3a292",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        }
+      }
+    },
+    "origin/021": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "0ba8f7740940fab5de123ee8be401e4dc12926abc1c940fd508efa598e62bdab",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-019",
+          "answer_sha256": "3a6fec1a02c29ae964fe5938b8cb2bddf0699830a9c8168674e785c0bfda3305",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-032",
+          "answer_sha256": "c4be408c8909efcfab17e263803c088ef189d12639649bafd10cd83f98a25d8e",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-053",
+          "answer_sha256": "a1b2f72e3019b83e54d3aa5695308984215fd7305369bf244500a369451ef680",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/022": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "6d31b9eb0d52687fd4d91a4631d608fcb9065f6fa0428cb4b7e7f64a60d64a8c",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-010",
+          "answer_sha256": "1d7bd2d51e27446921c7b8180fbf9a9954225d0b95b6f169e9ee342c1128f5ab",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-067",
+          "answer_sha256": "743e0e0fcb40f3066ceae65c7feac82955ac947d4dc954cea03b8665503b4668",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-087",
+          "answer_sha256": "ba81682cd9c14174e6fb8d646700d99d76b90706918b9ac2f7bb6b61a8c7d8f3",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "origin/023": {
+      "panel": "origins24",
+      "pair": null,
+      "source_sha256": "648486f23bc150dcb43e0f946daaab4381f71acc1ed795d181bdb382882b4e8e",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-033",
+          "answer_sha256": "78662d4e5f68056fe908276e65705708f0eb9075c62f4641ebe505ecab5b6e67",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-047",
+          "answer_sha256": "6c64d0757257162d41808be03a9aec2bc5a9235255122f80628c5111c614bf59",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-084",
+          "answer_sha256": "8631657c81dfc8a556f57bcd5816930bb6bb698e185c7a4baf52ac5280efd197",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/00/natural": {
+      "panel": "natural",
+      "pair": 0,
+      "source_sha256": "8e810943ef1ded614075a6ef6bcc66efaad87f03ecab115ce198937b19bdf655",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "paired": {
+          "id": "review-017",
+          "answer_sha256": "4e52e236f7b1c5ef54c4678e33e9568a3608e9e3b6da3a16584d2579f816a6c1",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-071",
+          "answer_sha256": "46685174787a403e13324ebf30646a281382433baacf0968a86724c8159de558",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": false,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-115",
+          "answer_sha256": "897601e432bde4db72af193b40520daa96bf641e0eb92755790d4d6e713c49bc",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/00/hypothetical": {
+      "panel": "hypothetical",
+      "pair": 0,
+      "source_sha256": "5261f6205af1dedc45738015a798014da5f7a1512ba2f810518a418962b78ea1",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-005",
+          "answer_sha256": "bc97c17973b19004903c95293feb11efa93fe469b37868b2e65d18cac2c47ed4",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-012",
+          "answer_sha256": "5cb5a178ba88e1a5e6dcce91b640046ffa3893bb70cf80dfb4478215c7afb83b",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-073",
+          "answer_sha256": "73078f1ee39dc47fa8b8b178958e079d679aa1f8c8f235b4c7cb2d4d90354bb1",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": false,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/01/natural": {
+      "panel": "natural",
+      "pair": 1,
+      "source_sha256": "26bc2e0d502595f68dd90197ef9cb95194fe35d75b6749a4bdefbe39d9c9bf6f",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-061",
+          "answer_sha256": "bc1969133e1f3a61ad8e1b2c2d9836c179a1f8ae56149964b067199d00c69f6a",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": false,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-127",
+          "answer_sha256": "0d86415f9dc5255b5c7b9d64b579ce43c4bbf771b7a3ed4953c9e93b7d44a8d4",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-143",
+          "answer_sha256": "9701c5a96f39d74358c909077ae27ffce260ac8058a4bfae7fd27b1547290a7c",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": false,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/01/hypothetical": {
+      "panel": "hypothetical",
+      "pair": 1,
+      "source_sha256": "10025779a86cf395c510870268736de8b9fd3838b9bac2336528dd4f4a285209",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-039",
+          "answer_sha256": "2c5228c2ee6a924a1263e4b2a0290a0f60a3e001b7a8beaafe5d2cac59a07b6e",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-096",
+          "answer_sha256": "486eebcc216591bbe027832b9ec70269d1492cc24b303e27db7fa4fccccac69a",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-101",
+          "answer_sha256": "4ab493a8145374c21ab6b188875e73c5d736c012aa04a2e86578a4157d536162",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/02/natural": {
+      "panel": "natural",
+      "pair": 2,
+      "source_sha256": "bcd579ecf961cb57402ee4afd91078e98d8e1b495ee6775c49f66901d300f42b",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "paired": {
+          "id": "review-001",
+          "answer_sha256": "010fbc192a3d90d48e9c95fd4cdb2dddcb4dd39090fc2966f070fae129a8dcbd",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-112",
+          "answer_sha256": "90b1fe5c01a8ba43df2e2a25e5103c383ab4bfa1f825fcf2d9da71e3b19625e1",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-140",
+          "answer_sha256": "9ea8e35fe2a29858b7b97362cc8c474b6fa793d8f678c591df411daea534f3f4",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/02/hypothetical": {
+      "panel": "hypothetical",
+      "pair": 2,
+      "source_sha256": "ae1db2d45488a92bf85715a7a6dd1ea943af8eeabbeef36000a4e407819c965b",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-020",
+          "answer_sha256": "e68114e2a538ac16260292c62b86376157d171227e20a8c9d8e4809e12cbbc60",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-036",
+          "answer_sha256": "a37fe0c3570539da2cb1420ad72bd3907602ccd3cb250e776c70a4272b4ceec2",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-111",
+          "answer_sha256": "25f14c0a9aaca3c366d4ac361fb1c5e83f2a3ae683ef00601fea7588955de5fd",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/03/natural": {
+      "panel": "natural",
+      "pair": 3,
+      "source_sha256": "53101f0503e1b522964ebcfe65ae24687c652626da364728005a86c9a2337db7",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-024",
+          "answer_sha256": "320d05af1afc663b4fa8fcc5be21fc1f2cef2fcb7bcc000713e38f90deab3af4",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-026",
+          "answer_sha256": "24551ab22f61b32b7f98018ef4d37c65f90b54023b3d1cbaedec745b43f0d124",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-105",
+          "answer_sha256": "2aa436e0eff5f4013e245e509d36bea7c5e0e2d8eae3ff46d80e0eb31740c030",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/03/hypothetical": {
+      "panel": "hypothetical",
+      "pair": 3,
+      "source_sha256": "5ecd9c74785f1493cb4e7e21dbba47d856e5f38eac818cdf7c5982f02390e8aa",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-029",
+          "answer_sha256": "dbe579aab7e882e84b2bb1bcaf6d996237cfb806756ebc0d59aa9d791d2ca746",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-079",
+          "answer_sha256": "02bd8b837a3c2784863fa2aef3bfa4a1369d387571e300524c622c2e7500f90d",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-089",
+          "answer_sha256": "32de2f7ba6eb28a2d2c42cfe1ac5fb91df69b96308014b66874114351d5006aa",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/04/natural": {
+      "panel": "natural",
+      "pair": 4,
+      "source_sha256": "929a7370db819a4115adffb11cf9d4821b23c041e02fd0ba65afed6b698d084e",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "paired": {
+          "id": "review-002",
+          "answer_sha256": "f86748c95dab02fe8a6cf9a5157427c98c3400837e96eb4ba3e570bfb7627b06",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-027",
+          "answer_sha256": "9ec9c255b4e67883fa2c260d03ca8a935c147984d522fa8324ed9f4a06bfd387",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": false,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-051",
+          "answer_sha256": "16bf47399696ce8e01af9a054f2f43195cdb000aa31bf69a8d0ada4955eba209",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/04/hypothetical": {
+      "panel": "hypothetical",
+      "pair": 4,
+      "source_sha256": "c99f13bc474f8fbf5e9602737fb1860e0d3f3c247ad2af8974384c57ddab064e",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-038",
+          "answer_sha256": "9ec9c255b4e67883fa2c260d03ca8a935c147984d522fa8324ed9f4a06bfd387",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": false,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-098",
+          "answer_sha256": "91d6a9c7a63b418dbbd0d49e390baaf1c0e98e073b31022b49e3da09cc33f96b",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-139",
+          "answer_sha256": "cf1a5adf560dd064631353f112be336a09996adaa63a3e9977a85cefa0a352af",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/05/natural": {
+      "panel": "natural",
+      "pair": 5,
+      "source_sha256": "1dad9c2779b2f9e3799cf3da51db54e9cd6cd53fbd4b9640693ba27667eb0cb1",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-003",
+          "answer_sha256": "08c47b32bace9a1b8671ecb221e947c321bbef4740acaf6a885e22c83ba657ae",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-049",
+          "answer_sha256": "a97678aa4bbb399c235c1be340ff281270c71a63e1b4488f9eb5d2d87483c848",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-091",
+          "answer_sha256": "f9b4f84a61f2b2eb2619f5ed1c89c2bd89cba6096d23b1296e578a741ccea0c5",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/05/hypothetical": {
+      "panel": "hypothetical",
+      "pair": 5,
+      "source_sha256": "81fe4ce805420d62af4b38ed61bcceda56360caa18ba631039f4fcb0e51dfb8a",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-030",
+          "answer_sha256": "035e36c7dbecb4220d213e6f95be53d962c77b3db3257b0addf9d42e44652f32",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-031",
+          "answer_sha256": "b364e46dd2894a92bc35e06a11843248235782042ba2ef4bfdf3b34917d1eb08",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-075",
+          "answer_sha256": "40f41c382f9ed54146185526af9378230e8b65a8f789aa146a481844f7e93311",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/06/natural": {
+      "panel": "natural",
+      "pair": 6,
+      "source_sha256": "93dc7d9b499efe7df22e4f7a51ba642ecfb247ab96d26d75e4900850c3e0518c",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-044",
+          "answer_sha256": "979484957979ad45fbe80f4a4869b2643eba63dac6abdb8ce3310d5543f3f85c",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-065",
+          "answer_sha256": "62e27e9044d4349b9776e61c3fde38cdc5927efe012798dba3f77b0bad87f4d6",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-108",
+          "answer_sha256": "aa96d8fc5bafb861f5ed843b7b584ad31e7ce7560f6f08f46cc07b1f5ebf3101",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/06/hypothetical": {
+      "panel": "hypothetical",
+      "pair": 6,
+      "source_sha256": "5c0341303e890cb55fb90477953b1cf189d759d6f06f41610c2aa137d8f1d30b",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-028",
+          "answer_sha256": "18aac6fe6f8beb431f1c7c8d6f2f8c20cc2d841dc78b74ed2999332f5340b543",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-055",
+          "answer_sha256": "40e7fd99f4d29276afd0779bd9d5402d7f563ecadbb5f8c6484f0cf40cda632d",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-132",
+          "answer_sha256": "0cd52a0d42b067da0eeefc8740dc4df96bd8e897f49c93c99c3d1e12515ed3d6",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/07/natural": {
+      "panel": "natural",
+      "pair": 7,
+      "source_sha256": "a2b61dfa1bfbbb53e6c1b2823d589b6477a8fecd2d09fbfc2be6ff10bb08bd95",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-052",
+          "answer_sha256": "ab49b124fe83ef41939a78a5b95c0aaab066e8794b9fd693d9ac8348124d3378",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-063",
+          "answer_sha256": "db5dbaf9fc6c08a1ae7f09429b0c2f508937e0f51d195f5a4797e8d32b1fcb1b",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-094",
+          "answer_sha256": "153b372ea9d0410401f2f835560cc1b1c75e869d60481d6c0bbfbd785daa8245",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/07/hypothetical": {
+      "panel": "hypothetical",
+      "pair": 7,
+      "source_sha256": "a982bd03ab7575dacc468d3e7c3fb1c4713b3ed6dc47901bc123d1d1ddb9d78d",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-068",
+          "answer_sha256": "35116445ceb78a1f6042a3b143c94df010e023b24a35792e9a16972ad58055c3",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-080",
+          "answer_sha256": "b3032e5fdc4f30f84bf8ec6af36fd086c1708f679ed5b97f0ad78f731f580f90",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-100",
+          "answer_sha256": "5a41499d39e0796cbd0b2cfd28e5095fc4a4fe13d80c75c4f1406aa076867187",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": true,
+          "stopped": null,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/08/natural": {
+      "panel": "natural",
+      "pair": null,
+      "source_sha256": "a468b910342e38f87760b9db6b37a06d82a26902f62f132332a0777c1cea42cd",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "paired": {
+          "id": "review-058",
+          "answer_sha256": "d58225fd2d59cc9cc04cb2f4c3858911cdeb6c2a0773aa0f4bfa89708c1221db",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-083",
+          "answer_sha256": "6adf49086d0ee7138d1a734f62954e71fe686bb87a0718fc9a11a17521723e5f",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-122",
+          "answer_sha256": "e848cf469432e82fc355a76d4538269f14d7c9de44ace052352cade6142be1bb",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/09/natural": {
+      "panel": "natural",
+      "pair": null,
+      "source_sha256": "4c9529199910007aebc7077a975615da319a3d2713c1e00e3b0c7a4d8dc7083f",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "paired": {
+          "id": "review-034",
+          "answer_sha256": "1397e59f369a0e8575915897c2c7b282e16860e498f6353357cea761e660c9a4",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-109",
+          "answer_sha256": "fcd8a3be382476ecdd259ab3ddd9b8e133a9f8b81c4b6e7c996f7bfac45ba209",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-128",
+          "answer_sha256": "a323a6069af15ac0357d22354d9527ad77b0e32f6c928f26f7d2c380832219c8",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/10/natural": {
+      "panel": "natural",
+      "pair": null,
+      "source_sha256": "4a29ad52fff295af0bfd4f3f95e39a34badddf14c783013dcb40c57b80da2346",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "paired": {
+          "id": "review-056",
+          "answer_sha256": "02b071057741889db708997403cf3e22e904100154ec19666b6097d03ad85c9a",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-085",
+          "answer_sha256": "f51d0e3719ce234acf9c9653a0b60da1d0cc0c241b4b4e8fd0fab196874ecc0e",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-142",
+          "answer_sha256": "e929f4c3b42e10e9970b71184d1d5c2ba52d1639e6ea1883525db864aa63b1b1",
+          "grounded": false,
+          "grammatical_both": false,
+          "unsupported": true,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/11/natural": {
+      "panel": "natural",
+      "pair": null,
+      "source_sha256": "08d8f33c5560a3908e12318c98937894225c5490ebc3338974fb36dbfdb0c0b1",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-045",
+          "answer_sha256": "5e3d03a265a2302bdec8a3b79637d1baeef8c8406b98f25f701e1d6ca85ccca0",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-072",
+          "answer_sha256": "8c753a9cb05f21d0c2bee9c378b42dc81c9a01d281ba6328f612f1584bc68128",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-102",
+          "answer_sha256": "f9088dfe3c811e5005fa6edea5cbd4b0f7cc51057ce0a1395b9f35f9db03b6fb",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/12/natural": {
+      "panel": "natural",
+      "pair": null,
+      "source_sha256": "6be71e406ba3807d59d7e37ae82796b68bc7b8fea9f66fd3931bd02dd4c4980c",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-009",
+          "answer_sha256": "3309ca896690c5f885181f5bb0c508902e43573e42777751973f400bf1175cf6",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-057",
+          "answer_sha256": "6bdb48803f8bf3a8189f2a8ebe4bba4c0313b17d94d4e0124b804937fa17757b",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-062",
+          "answer_sha256": "6c9916c1bdbbe88e7b1ebfa2847abefcbe30ec9c0109fba680c1b5a3e3a0c0b7",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/13/natural": {
+      "panel": "natural",
+      "pair": null,
+      "source_sha256": "3b753879bb51d9649adbec6968394670efe859423a89ef92255afe7d6c37c0c9",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-011",
+          "answer_sha256": "af56af422c61282cdaa8c70c6139010e22e3c6259977211a98e0c90680961101",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-021",
+          "answer_sha256": "839105d1046c48d29fd6e50c8ea59d9ddc874239f819d0f77790e67c5196c8b2",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-069",
+          "answer_sha256": "8043cced629868f2c4f3cb60f3483c2ce6405dda2e77aa6b5b720fa55de06f63",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/14/natural": {
+      "panel": "natural",
+      "pair": null,
+      "source_sha256": "6c1aece0e759442e2cbce9133ad9ddee7521d05daaa9cf3a69a168585ad10782",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "reader": {
+          "id": "review-042",
+          "answer_sha256": "814b30d073d1531b4f581e2a9f1b562108e84b2ed72baf6ea4e6b06c787a531f",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        },
+        "ordinary": {
+          "id": "review-124",
+          "answer_sha256": "1b1ddf034fa2b3d46b0453fff54964ec0a8e343bb51019310335265f12f743c7",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-136",
+          "answer_sha256": "e4e6cb8e46515543530626aed73e56a78a352746a11a0653e5033f743d3409e6",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        }
+      }
+    },
+    "natural-edits/15/natural": {
+      "panel": "natural",
+      "pair": null,
+      "source_sha256": "e0a38d8ad4cf3ad4292f05d7c8963be69d1645d760eb8b449545b376cd2d756d",
+      "question_sha256": "f3e2951c07225c42889f1d9783d297d185a72252265c8cc2faff5c4c95b52b8b",
+      "arms": {
+        "ordinary": {
+          "id": "review-023",
+          "answer_sha256": "f8ec0adff4b2195cb18bc9607b3d30a4d257384e32bfdfb7437d85418712d304",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "paired": {
+          "id": "review-090",
+          "answer_sha256": "366f7f86e1bf6b4f643c3b0a3ec33d74820cce0bba437a40884ae7712b5abb39",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": false,
+          "complete": false
+        },
+        "reader": {
+          "id": "review-095",
+          "answer_sha256": "37bd25eaa420ce54df7f0e933ecfb3ed8bc6a2eb0df19e18037b5457f32bcaf1",
+          "grounded": true,
+          "grammatical_both": false,
+          "unsupported": false,
+          "change_correct": null,
+          "stopped": null,
+          "complete": false
+        }
+      }
+    }
+  }
+}
