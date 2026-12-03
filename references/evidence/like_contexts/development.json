@@ -391,6 +391,153 @@
    ]
   },
   {
+   "arm": "kconst",
+   "tokens": 8388608,
+   "views": 47,
+   "bits_all": 5.6407,
+   "bits_second_half": 5.341,
+   "cpu_seconds": 492,
+   "minus_base_second_half": -0.0837,
+   "se": 0.0007,
+   "largest": 11.05469,
+   "by_block": [
+    -0.0155,
+    -0.0251,
+    -0.0438,
+    -0.0578,
+    -0.0706,
+    -0.0801,
+    -0.0879,
+    -0.0963
+   ]
+  },
+  {
+   "arm": "kexact",
+   "tokens": 8388608,
+   "views": 47,
+   "bits_all": 5.6485,
+   "bits_second_half": 5.3484,
+   "cpu_seconds": 490,
+   "minus_base_second_half": -0.0764,
+   "se": 0.0007,
+   "largest": 10.55239,
+   "by_block": [
+    -0.0041,
+    -0.0184,
+    -0.0364,
+    -0.0509,
+    -0.0637,
+    -0.0731,
+    -0.0802,
+    -0.0885
+   ]
+  },
+  {
+   "arm": "klearned",
+   "tokens": 8388608,
+   "views": 47,
+   "bits_all": 5.5792,
+   "bits_second_half": 5.2772,
+   "cpu_seconds": 477,
+   "minus_base_second_half": -0.1476,
+   "se": 0.0008,
+   "largest": 9.43201,
+   "by_block": [
+    -0.0654,
+    -0.0856,
+    -0.1067,
+    -0.1217,
+    -0.134,
+    -0.1447,
+    -0.1518,
+    -0.1596
+   ]
+  },
+  {
+   "arm": "krandom",
+   "tokens": 8388608,
+   "views": 47,
+   "bits_all": 5.604,
+   "bits_second_half": 5.3035,
+   "cpu_seconds": 447,
+   "minus_base_second_half": -0.1212,
+   "se": 0.0007,
+   "largest": 8.4725,
+   "by_block": [
+    -0.0462,
+    -0.0621,
+    -0.0816,
+    -0.0962,
+    -0.1086,
+    -0.1176,
+    -0.1253,
+    -0.1333
+   ]
+  },
+  {
+   "arm": "krandom1",
+   "tokens": 8388608,
+   "views": 33,
+   "bits_all": 5.6613,
+   "bits_second_half": 5.3757,
+   "cpu_seconds": 328,
+   "minus_base_second_half": -0.0491,
+   "se": 0.0003,
+   "largest": 5.79733,
+   "by_block": [
+    -0.0212,
+    -0.0238,
+    -0.0325,
+    -0.0389,
+    -0.0438,
+    -0.0474,
+    -0.0511,
+    -0.0541
+   ]
+  },
+  {
+   "arm": "ktwo",
+   "tokens": 8388608,
+   "views": 47,
+   "bits_all": 5.594,
+   "bits_second_half": 5.2929,
+   "cpu_seconds": 465,
+   "minus_base_second_half": -0.1319,
+   "se": 0.0008,
+   "largest": 8.80824,
+   "by_block": [
+    -0.0543,
+    -0.0718,
+    -0.0907,
+    -0.1064,
+    -0.1179,
+    -0.1291,
+    -0.1366,
+    -0.1439
+   ]
+  },
+  {
+   "arm": "kwide",
+   "tokens": 8388608,
+   "views": 47,
+   "bits_all": 5.5945,
+   "bits_second_half": 5.2931,
+   "cpu_seconds": 454,
+   "minus_base_second_half": -0.1317,
+   "se": 0.0008,
+   "largest": 9.60701,
+   "by_block": [
+    -0.0527,
+    -0.0704,
+    -0.091,
+    -0.1065,
+    -0.1185,
+    -0.1285,
+    -0.1364,
+    -0.1435
+   ]
+  },
+  {
    "arm": "s123",
    "tokens": 8388608,
    "views": 43,
@@ -513,5 +660,310 @@
     -0.0812
    ]
   }
- ]
+ ],
+ "controls": "kexact: the sixteen views with every code the sign itself (sixteen more tables of the two exact contexts, each hashed its own way); krandom, krandom1: codes cut from vectors drawn at random (random partitions of the signs); kconst: every sign the same code (sixteen more tables of the two shorter contexts); kwide, ktwo: codes from wider company vectors and from company two places each side; klearned: codes from the vectors E74 learned over the whole stream (looks ahead: a bound).",
+ "chinese_characters": {
+  "what": "scripts/dev_like_shape.py: Chinese Wikipedia as in E64 (2^23 training characters, the learner of counted views, tables of 2^22 cells), bits per character on the validation split (data/zh_glyph/dev.npy) while learning, after one pass over the training text; minus_base is arm minus base with its 95% interval. The test split is not read.",
+  "arms": [
+   {
+    "arm": "base",
+    "cells_log2": 22,
+    "views": 31,
+    "training_text": 5.4543,
+    "last_million_of_training": 5.1298,
+    "validation": 4.9642,
+    "cpu_seconds": 288
+   },
+   {
+    "arm": "company",
+    "cells_log2": 22,
+    "views": 47,
+    "training_text": 5.3826,
+    "last_million_of_training": 5.0333,
+    "validation": 4.8711,
+    "cpu_seconds": 463,
+    "minus_base": -0.0931,
+    "interval": [
+     -0.0977,
+     -0.0884
+    ],
+    "by_count_of_the_character_predicted": {
+     "0-10": [
+      558,
+      -0.1204
+     ],
+     "10-100": [
+      3427,
+      -0.1232
+     ],
+     "100-1000": [
+      21831,
+      -0.1497
+     ],
+     "1000-10000": [
+      94934,
+      -0.1257
+     ],
+     "10000-1000000000": [
+      141395,
+      -0.0617
+     ]
+    },
+    "by_count_of_the_character_three_back": {
+     "0-10": [
+      561,
+      -0.1114
+     ],
+     "10-100": [
+      3427,
+      -0.1408
+     ],
+     "100-1000": [
+      21830,
+      -0.1171
+     ],
+     "1000-10000": [
+      94933,
+      -0.1091
+     ],
+     "10000-1000000000": [
+      141394,
+      -0.0774
+     ]
+    }
+   },
+   {
+    "arm": "shape",
+    "cells_log2": 22,
+    "views": 47,
+    "training_text": 5.3843,
+    "last_million_of_training": 5.0342,
+    "validation": 4.8707,
+    "cpu_seconds": 466,
+    "minus_base": -0.0935,
+    "interval": [
+     -0.0982,
+     -0.0888
+    ],
+    "by_count_of_the_character_predicted": {
+     "0-10": [
+      558,
+      -0.1403
+     ],
+     "10-100": [
+      3427,
+      -0.1352
+     ],
+     "100-1000": [
+      21831,
+      -0.1523
+     ],
+     "1000-10000": [
+      94934,
+      -0.1276
+     ],
+     "10000-1000000000": [
+      141395,
+      -0.0604
+     ]
+    },
+    "by_count_of_the_character_three_back": {
+     "0-10": [
+      561,
+      -0.1133
+     ],
+     "10-100": [
+      3427,
+      -0.1375
+     ],
+     "100-1000": [
+      21830,
+      -0.117
+     ],
+     "1000-10000": [
+      94933,
+      -0.1077
+     ],
+     "10000-1000000000": [
+      141394,
+      -0.0792
+     ]
+    }
+   },
+   {
+    "arm": "random",
+    "cells_log2": 22,
+    "views": 47,
+    "training_text": 5.3919,
+    "last_million_of_training": 5.0425,
+    "validation": 4.8803,
+    "cpu_seconds": 421,
+    "minus_base": -0.0839,
+    "interval": [
+     -0.0885,
+     -0.0794
+    ],
+    "by_count_of_the_character_predicted": {
+     "0-10": [
+      558,
+      -0.1305
+     ],
+     "10-100": [
+      3427,
+      -0.0989
+     ],
+     "100-1000": [
+      21831,
+      -0.137
+     ],
+     "1000-10000": [
+      94934,
+      -0.1154
+     ],
+     "10000-1000000000": [
+      141395,
+      -0.054
+     ]
+    },
+    "by_count_of_the_character_three_back": {
+     "0-10": [
+      561,
+      -0.0894
+     ],
+     "10-100": [
+      3427,
+      -0.1246
+     ],
+     "100-1000": [
+      21830,
+      -0.1087
+     ],
+     "1000-10000": [
+      94933,
+      -0.1008
+     ],
+     "10000-1000000000": [
+      141394,
+      -0.0677
+     ]
+    }
+   },
+   {
+    "arm": "company16",
+    "cells_log2": 22,
+    "views": 63,
+    "training_text": 5.3763,
+    "last_million_of_training": 5.0241,
+    "validation": 4.8627,
+    "cpu_seconds": 626,
+    "minus_base": -0.1016,
+    "interval": [
+     -0.1067,
+     -0.0964
+    ],
+    "by_count_of_the_character_predicted": {
+     "0-10": [
+      558,
+      -0.1416
+     ],
+     "10-100": [
+      3427,
+      -0.1273
+     ],
+     "100-1000": [
+      21831,
+      -0.163
+     ],
+     "1000-10000": [
+      94934,
+      -0.1374
+     ],
+     "10000-1000000000": [
+      141395,
+      -0.0672
+     ]
+    },
+    "by_count_of_the_character_three_back": {
+     "0-10": [
+      561,
+      -0.1361
+     ],
+     "10-100": [
+      3427,
+      -0.1575
+     ],
+     "100-1000": [
+      21830,
+      -0.1313
+     ],
+     "1000-10000": [
+      94933,
+      -0.1197
+     ],
+     "10000-1000000000": [
+      141394,
+      -0.0833
+     ]
+    }
+   },
+   {
+    "arm": "both",
+    "cells_log2": 22,
+    "views": 63,
+    "training_text": 5.3749,
+    "last_million_of_training": 5.0221,
+    "validation": 4.8591,
+    "cpu_seconds": 639,
+    "minus_base": -0.1051,
+    "interval": [
+     -0.1101,
+     -0.0999
+    ],
+    "by_count_of_the_character_predicted": {
+     "0-10": [
+      558,
+      -0.1826
+     ],
+     "10-100": [
+      3427,
+      -0.1407
+     ],
+     "100-1000": [
+      21831,
+      -0.1692
+     ],
+     "1000-10000": [
+      94934,
+      -0.1413
+     ],
+     "10000-1000000000": [
+      141395,
+      -0.0697
+     ]
+    },
+    "by_count_of_the_character_three_back": {
+     "0-10": [
+      561,
+      -0.1331
+     ],
+     "10-100": [
+      3427,
+      -0.1594
+     ],
+     "100-1000": [
+      21830,
+      -0.1324
+     ],
+     "1000-10000": [
+      94933,
+      -0.1224
+     ],
+     "10000-1000000000": [
+      141394,
+      -0.0878
+     ]
+    }
+   }
+  ]
+ }
 }

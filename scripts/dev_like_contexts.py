@@ -142,6 +142,8 @@ ARMS = dict(
     ktwo=dict(like=dict(raw([], []), vec="two")),
     klearned=dict(like=dict(raw([], []), vec="learned")),
     krandom=dict(like=dict(raw([], []), vec="random")),  # k23mix with codes that are random partitions of the signs: what coarseness alone gives
+    kexact=dict(like=dict(raw([], []), vec="exact")),  # sixteen more tables of the two exact contexts, each hashed its own way: what more cells alone give
+    kconst=dict(like=dict(raw([], []), vec="const")),  # sixteen more tables of the two shorter contexts (the blurred sign dropped)
     krandom1=dict(like=dict(codes=1, bits=3, views=[(3, (1, 2)), (2, (1,))], vec="random")),  # one random partition into eight (against k23c1b3)
     k234m=dict(like=dict(codes=8, bits=6, views=[(3, (1, 2)), (2, (1,)), (4, (1, 2, 3))])),
     k23s=dict(like=dict(codes=8, bits=6, views=[(3, (1, 2)), (2, (1,)), (3, (1,)), (2, ())])),  # and with fewer exact signs
@@ -174,6 +176,10 @@ def main(name, log2):
     if K:
         cv = code_vectors(K.get("vec"), first, n, vectors)
         extra["like"] = mixer.like_codes(cv, len(K["bits"]), K["bits"]) if "raw" in K else mixer.like_codes(cv, K["codes"], K["bits"])
+        if K.get("vec") == "exact":  # the control for more tables alone: every code is the sign itself, nothing is pooled
+            extra["like"] = np.tile(np.arange(n, dtype=np.int32), (len(extra["like"]), 1))
+        if K.get("vec") == "const":  # the other end: every sign has the same code, so the views are sixteen more copies of the two shorter contexts
+            extra["like"] = np.zeros_like(extra["like"])
     m = mixer.Mixer(mixer.tree_by_likeness(counts, vectors), table, content=mixer.content_signs(counts), page_sign=line_end, **dict(S["model"], bits=e78.BITS if field else BITS), **extra)
     got = np.zeros(n_tok, np.float32)
     step = min(1 << 20, n_tok)

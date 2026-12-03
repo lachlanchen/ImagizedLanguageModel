@@ -1,8 +1,9 @@
 """What a counted view pays for its contexts, measured on the text (a measurement beside IlmTheory/Price.lean; not a
 registered test, nothing is fitted or chosen on it).
 
-For the first n tokens of MiniMind's token stream and five views of the history (the last sign; the last sign and three
-or six bits of the one before; the last two; the last two and three or six bits of the third; the last three), every
+For the first n tokens of MiniMind's token stream and views of the history (the last sign; the last sign and three
+or six bits of the one before; the last two; the last two and three or six bits of the third; the last three; and, as
+a control, the same bits cut from vectors that say nothing about the signs, which are random partitions), every
 question of the learner's tree is answered by Laplace's rule from the two counts of its cell (context, fork), read once
 in the order of the text. Per token and view:
 
@@ -13,7 +14,7 @@ in the order of the text. Per token and view:
 
     python3 -W ignore scripts/measure_price_of_views.py [largest log2 n, default 26] [output folder]
 
-The result is written after every size, and a size already in it is not measured again.
+The result is written after every size, and a view already in it at a size is not measured again.
 """
 
 import json
@@ -69,20 +70,25 @@ def main(top=26):
     forks = np.uint64(tree["nodes"])
     codes = mixer.like_codes(vectors, 8, [3, 4, 5, 6, 3, 4, 5, 6]).astype(np.uint64)  # the codes of E89
     c3, c6 = codes[0], codes[3]
+    blind = mixer.like_codes(np.random.default_rng(99).standard_normal(vectors.shape), 8, [3, 4, 5, 6, 3, 4, 5, 6]).astype(np.uint64)
+    r3, r6 = blind[0], blind[3]  # the control: codes cut from vectors that say nothing about the signs (random partitions)
     Vu = np.uint64(V)
     out = OUT / "result.json"
     rows = json.loads(out.read_text())["rows"] if out.exists() else []  # sizes already measured are kept
     for lg in [s for s in SIZES if s <= top]:
-        if any(r["log2_tokens"] == lg for r in rows):
-            continue
+        have = {r["view"] for r in rows if r["log2_tokens"] == lg}
         n = 1 << lg
         x = np.asarray(ids[:n]).astype(np.uint64)
         tgt = np.asarray(ids[3:n])
         x1, x2, x3 = x[2 : n - 1], x[1 : n - 2], x[0 : n - 3]
         views = dict(one=lambda: x1.copy(), one_and_3_bits=lambda: x1 * np.uint64(8) + c3[x2], one_and_6_bits=lambda: x1 * np.uint64(64) + c6[x2], two=lambda: x1 * Vu + x2,
-                     two_and_3_bits=lambda: (x1 * Vu + x2) * np.uint64(8) + c3[x3], two_and_6_bits=lambda: (x1 * Vu + x2) * np.uint64(64) + c6[x3], three=lambda: (x1 * Vu + x2) * Vu + x3)
+                     two_and_3_bits=lambda: (x1 * Vu + x2) * np.uint64(8) + c3[x3], two_and_6_bits=lambda: (x1 * Vu + x2) * np.uint64(64) + c6[x3], three=lambda: (x1 * Vu + x2) * Vu + x3,
+                     one_and_3_random_bits=lambda: x1 * np.uint64(8) + r3[x2], one_and_6_random_bits=lambda: x1 * np.uint64(64) + r6[x2],
+                     two_and_3_random_bits=lambda: (x1 * Vu + x2) * np.uint64(8) + r3[x3], two_and_6_random_bits=lambda: (x1 * Vu + x2) * np.uint64(64) + r6[x3])
         depth = length[tgt]
         for name, make in views.items():  # one view in memory at a time
+            if name in have:
+                continue
             t0 = time.process_time()
             ctx = make()
             C = N = 0
