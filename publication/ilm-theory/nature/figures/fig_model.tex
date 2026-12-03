@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\sffamily\tiny, >=Stealth, x=1cm, y=1cm,
+  box/.style={draw=#1, fill=#1!10, rounded corners=1.5pt, align=center, inner sep=2.5pt, minimum height=9mm},
+  lane/.style={font=\sffamily\tiny\bfseries, text=ilmgrey, anchor=west}, note/.style={font=\sffamily\tiny\itshape, text=ilmgrey}]
+\node[lane] at (-0.2,2.25) {READING \textemdash{} nothing trained};
+\node[box=ilmgrey, text width=11mm] (page) at (0.55,1.45) {page\\image};
+\node[box=ilmorange, text width=23mm] (eye) at (2.95,1.45) {\textbf{the eye}\\positions in cumulative ink,\\directions of strokes};
+\node[box=ilmorange, text width=24mm] (dec) at (6.0,1.45) {\textbf{the page decides}\\each form takes the sign under\\which the page is most probable};
+\node[box=ilmgrey, text width=9mm] (sign) at (8.55,1.45) {signs};
+\draw[->] (page) -- (eye); \draw[->] (eye) -- (dec); \draw[->] (dec) -- (sign);
+\node[lane] at (0.85,0.22) {LEARNING \textemdash{} one pass, nothing propagated backward};
+\node[box=ilmgrey, text width=11mm] (hist) at (0.55,-1.5) {signs\\so far};
+\node[box=ilmblue, text width=27mm] (near) at (3.25,-0.85) {\textbf{near: counted views}\\the last signs, skips, the word,\\the longest match met before};
+\node[box=ilmgreen, text width=27mm] (far) at (3.25,-2.15) {\textbf{far: a field of meaning images}\\each sign adds its image to\\sums that fade at four rates};
+\node[box=ilmpurple, text width=19mm] (unit) at (6.45,-1.5) {\textbf{units}\\add the evidence;\\each learns from\\its own error};
+\node[box=ilmgrey, text width=9mm] (next) at (8.55,-1.5) {next\\sign};
+\draw[->] (hist.east) -- ++(0.25,0) |- (near.west); \draw[->] (hist.east) -- ++(0.25,0) |- (far.west);
+\draw[->] (near.east) -- ++(0.3,0) |- ([yshift=1.5mm]unit.west); \draw[->] (far.east) -- ++(0.3,0) |- ([yshift=-1.5mm]unit.west);
+\draw[->] (unit) -- (next);
+\draw[->, densely dashed, ilmgrey] (sign.south) -- ++(0,-0.38) -| (hist.north);
+\draw[->, densely dashed, ilmgrey] (unit.north) -- ++(0,0.25) -| (dec.south);
+\node[note, anchor=west] at (6.05,0.22) {what stands before and after};
+\draw[->, densely dashed, ilmgrey] (next.south) -- ++(0,-1.3) -| (hist.south);
+\node[note] at (4.6,-3.02) {every sign is predicted, then counted};
+\end{tikzpicture}
