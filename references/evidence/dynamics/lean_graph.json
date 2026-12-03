@@ -5135,6 +5135,62 @@
    "doc": "So the logarithm of the prediction is not a sum of a term for each past sign: a mixture of topics is read from the superposed image, and not by a linear reading of it.",
    "statement": "theorem twoTopics_not_linear_reading : ¬ ∃ F : Multiset Bool → ℝ, NoInteraction F ∧ ∀ l : List Bool, F (l : Multiset Bool) = Real.log (predictive twoTopics l true)",
    "audited": true
+  },
+  {
+   "id": "twoTopics_three",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "Three signs of the topic give 3281/3650.",
+   "statement": "theorem twoTopics_three : predictive twoTopics [true, true, true] true = 3281 / 3650",
+   "audited": true
+  },
+  {
+   "id": "twoTopics_not_quadratic_reading",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "Nor is the logarithm of the prediction a score without a term of three signs: what a mixture of topics says is not held by a linear and a quadratic reading of the image either.",
+   "statement": "theorem twoTopics_not_quadratic_reading : ¬ ∃ F : Multiset Bool → ℝ, IlmTheory.Pairs.PairsOnly F ∧ ∀ l : List Bool, F (l : Multiset Bool) = Real.log (predictive twoTopics l true)",
+   "audited": true
+  },
+  {
+   "id": "topicWeight_snoc",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "Reading one more sign multiplies the weight of each topic by the topic's weight for that sign.",
+   "statement": "theorem topicWeight_snoc (π : T → ℝ) (q : T → ι → ℝ) (l : List ι) (a : ι) (t : T) : topicWeight π q (l ++ [a]) t = topicWeight π q l t * q t a",
+   "audited": true
+  },
+  {
+   "id": "topicWeight_eq_exp_field",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The weight of a topic is the exponential of the logarithm of its prior plus one coordinate of the field of the past: the sum of the topic images of the signs read, as many numbers as there are topics.",
+   "statement": "theorem topicWeight_eq_exp_field (π : T → ℝ) (q : T → ι → ℝ) (hπ : ∀ t, 0 < π t) (hq : ∀ t a, 0 < q t a) (l : List ι) (t : T) : topicWeight π q l t = Real.exp (Real.log (π t) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) t)",
+   "audited": true
+  },
+  {
+   "id": "mixture_predictive_field",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "So a mixture of topics is predicted from a field of as many numbers as there are topics: every sign adds its topic image, and the prediction is the topics' own predictions mixed with the normalised exponentials of the field.",
+   "statement": "theorem mixture_predictive_field (π : T → ℝ) (q : T → ι → ℝ) (hπ : ∀ t, 0 < π t) (hq : ∀ t a, 0 < q t a) (l : List ι) (y : ι) : predictive (mixture π q) l y = ∑ t, Real.exp (Real.log (π t) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) t) / (∑ u, Real.exp (Real.log (π u) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) u)) * q t y",
+   "audited": true
+  },
+  {
+   "id": "urn_exchangeable",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The order of the signs does not matter to it.",
+   "statement": "theorem urn_exchangeable (α : ℝ) (m : ι → ℝ) : Exchangeable (urn α m)",
+   "audited": true
+  },
+  {
+   "id": "urn_predictive",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "What a past says of the next sign: the sign's weight in the urn at the start plus the number of times it has been read, over the weight of the urn now. A linear reading of the superposed image of the past, of the probability itself and not of its logarithm.",
+   "statement": "theorem urn_predictive (α : ℝ) (m : ι → ℝ) (hα : 0 < α) (hm : ∀ a, 0 < m a) (l : List ι) (y : ι) : predictive (urn α m) l y = (α * m y + l.count y) / (α + l.length)",
+   "audited": true
   }
  ],
  "edges": [
@@ -6377,9 +6433,37 @@
   {
    "source": "twoTopics_saturates",
    "target": "twoTopics_not_linear_reading"
+  },
+  {
+   "source": "pairsOnly_iff_third_difference",
+   "target": "twoTopics_not_quadratic_reading"
+  },
+  {
+   "source": "twoTopics_saturates",
+   "target": "twoTopics_not_quadratic_reading"
+  },
+  {
+   "source": "twoTopics_three",
+   "target": "twoTopics_not_quadratic_reading"
+  },
+  {
+   "source": "field_cons",
+   "target": "topicWeight_eq_exp_field"
+  },
+  {
+   "source": "mixture_eq_sum_topicWeight",
+   "target": "mixture_predictive_field"
+  },
+  {
+   "source": "mixture_predictive",
+   "target": "mixture_predictive_field"
+  },
+  {
+   "source": "topicWeight_eq_exp_field",
+   "target": "mixture_predictive_field"
   }
  ],
- "audited": 642,
+ "audited": 649,
  "sorry_free": true,
  "modules": [
   "Information",

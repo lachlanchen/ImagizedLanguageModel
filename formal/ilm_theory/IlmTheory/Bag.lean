@@ -1,5 +1,6 @@
 import Mathlib
 import IlmTheory.Operators
+import IlmTheory.Pairs
 
 /-!
 # When the superposed image is all there is to read
@@ -24,7 +25,17 @@ image can hold. This file says when the image itself holds everything, whatever 
   `twoTopics_second_witness_says_less`, `twoTopics_not_linear_reading`): with two topics, a first sign
   of a topic raises the prediction from 1/2 to 41/50 and a second only to 73/82; the logarithm of the
   prediction is not a sum of a term for each sign. Two signs of one topic are not two independent
-  witnesses, which is what the measurement of the text finds far back.
+  witnesses, which is what the measurement of the text finds far back. Nor is it confined to pairs
+  (`twoTopics_not_quadratic_reading`): a third sign of the topic changes what the second added.
+* **A field of as many numbers as there are topics** (`topicWeight_eq_exp_field`,
+  `mixture_predictive_field`, `topicWeight_snoc`): give every sign the image whose coordinates are the
+  logarithms of its weight under each topic. The sum of the images of the past, the prior added, is the
+  logarithm of the weight of each topic; the prediction is the topics' predictions mixed with the
+  normalised exponentials of that field. Reading one more sign is one addition to the field.
+* **A third exact reading, in probability** (`urn_exchangeable`, `urn_predictive`): for an urn in which
+  every sign drawn is put back with another of its kind, the prediction of a sign is its prior weight
+  plus the number of times it has been read, over the total: a linear reading of the image, of the
+  probability and not of its logarithm. This is a cache.
 -/
 
 namespace IlmTheory.Bag
@@ -207,6 +218,139 @@ theorem twoTopics_not_linear_reading :
   have := Real.log_injOn_pos (Set.mem_Ioi.2 (by norm_num)) (Set.mem_Ioi.2 (by norm_num)) key
   norm_num at this
 
+/-- Three signs of the topic give 3281/3650. -/
+theorem twoTopics_three : predictive twoTopics [true, true, true] true = 3281 / 3650 := by
+  simp [predictive, twoTopics, mixture, Fintype.sum_bool]
+  norm_num
+
+/-- Nor is the logarithm of the prediction a score without a term of three signs: what a mixture of
+topics says is not held by a linear and a quadratic reading of the image either. -/
+theorem twoTopics_not_quadratic_reading :
+    ¬ ∃ F : Multiset Bool → ℝ, IlmTheory.Pairs.PairsOnly F ∧
+      ∀ l : List Bool, F (l : Multiset Bool) = Real.log (predictive twoTopics l true) := by
+  rintro ⟨F, hF, hlog⟩
+  obtain ⟨h0, h1, h2⟩ := twoTopics_saturates
+  have h3 := twoTopics_three
+  have key := (IlmTheory.Pairs.pairsOnly_iff_third_difference F).1 hF 0 true true true
+  have e3 : (true ::ₘ true ::ₘ true ::ₘ (0 : Multiset Bool)) = (([true, true, true] : List Bool) : Multiset Bool) := rfl
+  have e2 : (true ::ₘ true ::ₘ (0 : Multiset Bool)) = (([true, true] : List Bool) : Multiset Bool) := rfl
+  have e1 : (true ::ₘ (0 : Multiset Bool)) = (([true] : List Bool) : Multiset Bool) := rfl
+  have e0 : (0 : Multiset Bool) = (([] : List Bool) : Multiset Bool) := rfl
+  rw [e3, e2, e1, e0, hlog, hlog, hlog, hlog, h0, h1, h2, h3] at key
+  have a1 : Real.log (3281 / 3650 * (41 / 50) ^ 3) = Real.log (3281 / 3650) + 3 * Real.log (41 / 50) := by
+    rw [Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+    norm_num
+  have a2 : Real.log ((73 / 82) ^ 3 * (1 / 2)) = 3 * Real.log (73 / 82) + Real.log (1 / 2) := by
+    rw [Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+    norm_num
+  have e : Real.log (3281 / 3650 * (41 / 50) ^ 3) = Real.log ((73 / 82) ^ 3 * (1 / 2)) := by
+    rw [a1, a2]
+    linarith
+  have := Real.log_injOn_pos (Set.mem_Ioi.2 (by norm_num)) (Set.mem_Ioi.2 (by norm_num)) e
+  norm_num at this
+
 end Saturation
+
+section TopicField
+
+variable {ι T : Type*} [Fintype T]
+
+/-- The image of a sign in topic coordinates: the logarithm of its weight under each topic. -/
+noncomputable def topicImage (q : T → ι → ℝ) (a : ι) : T → ℝ := fun t => Real.log (q t a)
+
+omit [Fintype T] in
+/-- Reading one more sign multiplies the weight of each topic by the topic's weight for that sign. -/
+theorem topicWeight_snoc (π : T → ℝ) (q : T → ι → ℝ) (l : List ι) (a : ι) (t : T) :
+    topicWeight π q (l ++ [a]) t = topicWeight π q l t * q t a := by
+  unfold topicWeight
+  rw [List.map_append, List.prod_append]
+  simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
+  ring
+
+omit [Fintype T] in
+/-- The weight of a topic is the exponential of the logarithm of its prior plus one coordinate of the
+field of the past: the sum of the topic images of the signs read, as many numbers as there are topics. -/
+theorem topicWeight_eq_exp_field (π : T → ℝ) (q : T → ι → ℝ) (hπ : ∀ t, 0 < π t) (hq : ∀ t a, 0 < q t a)
+    (l : List ι) (t : T) :
+    topicWeight π q l t
+      = Real.exp (Real.log (π t) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) t) := by
+  induction l with
+  | nil => simp [topicWeight, IlmTheory.Pairs.field, Real.exp_log (hπ t)]
+  | cons a l ih =>
+    have hw : topicWeight π q (a :: l) t = q t a * topicWeight π q l t := by
+      unfold topicWeight
+      rw [List.map_cons, List.prod_cons]
+      ring
+    have hf : IlmTheory.Pairs.field (topicImage q) ((a :: l : List ι) : Multiset ι) t
+        = Real.log (q t a) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) t := by
+      rw [← Multiset.cons_coe, IlmTheory.Pairs.field_cons]
+      rfl
+    rw [hw, ih, hf, show Real.log (π t) + (Real.log (q t a) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) t)
+        = Real.log (q t a) + (Real.log (π t) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) t) by ring,
+      Real.exp_add (Real.log (q t a)), Real.exp_log (hq t a)]
+
+/-- So a mixture of topics is predicted from a field of as many numbers as there are topics: every
+sign adds its topic image, and the prediction is the topics' own predictions mixed with the normalised
+exponentials of the field. -/
+theorem mixture_predictive_field (π : T → ℝ) (q : T → ι → ℝ) (hπ : ∀ t, 0 < π t) (hq : ∀ t a, 0 < q t a)
+    (l : List ι) (y : ι) :
+    predictive (mixture π q) l y
+      = ∑ t, Real.exp (Real.log (π t) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) t)
+          / (∑ u, Real.exp (Real.log (π u) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) u))
+          * q t y := by
+  rw [mixture_predictive, mixture_eq_sum_topicWeight]
+  simp only [topicWeight_eq_exp_field π q hπ hq]
+
+end TopicField
+
+section Urn
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- An urn in which every sign drawn is put back with another of its kind: the weight of a sequence,
+with `α` the weight of the urn at the start and `m a` the share of sign `a` in it. -/
+noncomputable def urn (α : ℝ) (m : ι → ℝ) (l : List ι) : ℝ :=
+  (∏ a, (ascPochhammer ℝ (l.count a)).eval (α * m a)) / (ascPochhammer ℝ l.length).eval α
+
+/-- The order of the signs does not matter to it. -/
+theorem urn_exchangeable (α : ℝ) (m : ι → ℝ) : Exchangeable (urn α m) := by
+  intro l l' h
+  unfold urn
+  rw [h.length_eq]
+  congr 1
+  refine Finset.prod_congr rfl fun a _ => ?_
+  rw [h.count_eq]
+
+/-- What a past says of the next sign: the sign's weight in the urn at the start plus the number of
+times it has been read, over the weight of the urn now. A linear reading of the superposed image of the
+past, of the probability itself and not of its logarithm. -/
+theorem urn_predictive (α : ℝ) (m : ι → ℝ) (hα : 0 < α) (hm : ∀ a, 0 < m a) (l : List ι) (y : ι) :
+    predictive (urn α m) l y = (α * m y + l.count y) / (α + l.length) := by
+  have hpos : ∀ (x : ℝ) (n : ℕ), 0 < x → 0 < (ascPochhammer ℝ n).eval x := fun x n hx => ascPochhammer_pos n x hx
+  have hnum : (∏ a, (ascPochhammer ℝ ((l ++ [y]).count a)).eval (α * m a))
+      = (∏ a, (ascPochhammer ℝ (l.count a)).eval (α * m a)) * (α * m y + l.count y) := by
+    have step : ∀ a, (ascPochhammer ℝ ((l ++ [y]).count a)).eval (α * m a)
+        = (ascPochhammer ℝ (l.count a)).eval (α * m a) * (if a = y then α * m y + l.count y else 1) := by
+      intro a
+      by_cases h : a = y
+      · subst h
+        simp [List.count_append, ascPochhammer_succ_eval]
+      · have : (l ++ [y]).count a = l.count a := by
+          simp [List.count_append, List.count_cons, h, Ne.symm h]
+        simp [this, h]
+    rw [Finset.prod_congr rfl fun a _ => step a, Finset.prod_mul_distrib, Finset.prod_ite_eq' Finset.univ y]
+    simp
+  have hden : (ascPochhammer ℝ (l ++ [y]).length).eval α = (ascPochhammer ℝ l.length).eval α * (α + l.length) := by
+    simp [ascPochhammer_succ_eval]
+  unfold predictive urn
+  rw [hnum, hden]
+  have h1 : (∏ a, (ascPochhammer ℝ (l.count a)).eval (α * m a)) ≠ 0 :=
+    (Finset.prod_pos fun a _ => hpos _ _ (mul_pos hα (hm a))).ne'
+  have h2 : (ascPochhammer ℝ l.length).eval α ≠ 0 := (hpos _ _ hα).ne'
+  have h3 : α + (l.length : ℝ) ≠ 0 := by positivity
+  field_simp
+  ring
+
+end Urn
 
 end IlmTheory.Bag

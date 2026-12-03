@@ -656,3 +656,10 @@ open IlmTheory
 #print axioms IlmTheory.Bag.twoTopics_saturates
 #print axioms IlmTheory.Bag.twoTopics_second_witness_says_less
 #print axioms IlmTheory.Bag.twoTopics_not_linear_reading
+#print axioms IlmTheory.Bag.twoTopics_three
+#print axioms IlmTheory.Bag.twoTopics_not_quadratic_reading
+#print axioms IlmTheory.Bag.topicWeight_snoc
+#print axioms IlmTheory.Bag.topicWeight_eq_exp_field
+#print axioms IlmTheory.Bag.mixture_predictive_field
+#print axioms IlmTheory.Bag.urn_exchangeable
+#print axioms IlmTheory.Bag.urn_predictive
