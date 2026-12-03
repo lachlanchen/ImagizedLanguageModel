@@ -580,12 +580,8 @@ def run_arms(plan, lock):
         remaining = sum(
             max(0, resources[str(b)]["disk"] - footprint(arm_output(b))) for b in BITS
         )
-        room(
-            resources[k]["ram"]
-            if ACTIVATION.exists()
-            else max(r["ram"] for r in resources.values()),
-            remaining,
-        )
+        # States accumulate on disk; the two learners occupy RAM in series.
+        room(resources[k]["ram"], remaining)
         require(gates() == plan["binding"], "Admission bindings changed before launch")
         require(other_run() is None, "Another E79 process is running")
         if not ACTIVATION.exists():

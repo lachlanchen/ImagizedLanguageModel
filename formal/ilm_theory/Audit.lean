@@ -530,3 +530,10 @@ open IlmTheory
 #print axioms IlmTheory.SpanEnd.blind_twin_likelihood
 #print axioms IlmTheory.SpanEnd.pooled_between
 #print axioms IlmTheory.SpanEnd.pooled_eq_of_same_rate
+#print axioms IlmTheory.OpeningChoice.copy_bank_surface
+#print axioms IlmTheory.OpeningChoice.softmax_surface
+#print axioms IlmTheory.OpeningChoice.statistic_identifiable_iff
+#print axioms IlmTheory.OpeningChoice.feasible_copy_count
+#print axioms IlmTheory.OpeningChoice.screened_copy_deficit
+#print axioms IlmTheory.OpeningChoice.attempt_scale_cancels
+#print axioms IlmTheory.OpeningChoice.missing_le_abstained_add_wrong

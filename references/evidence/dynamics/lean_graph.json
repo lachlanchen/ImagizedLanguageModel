@@ -4511,6 +4511,62 @@
    "doc": "It is the copied openings' own rate exactly when the two kinds stop at the same rate.",
    "statement": "theorem pooled_eq_of_same_rate (d₁ n₁ d₂ n₂ : ℝ) (h1 : 0 < n₁) (h2 : 0 < n₂) : (d₁ + d₂) / (n₁ + n₂) = d₁ / n₁ ↔ d₁ / n₁ = d₂ / n₂",
    "audited": true
+  },
+  {
+   "id": "copy_bank_surface",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "The two action families contribute additively, including every alias in each family. The weights here are already joint action weights (including any family gate).",
+   "statement": "theorem copy_bank_surface {C B S : Type*} [Fintype C] [Fintype B] [DecidableEq S] (wc : C → ℝ) (wb : B → ℝ) (copy : C → S) (bank : B → S) (y : S) : endpointMass (Sum.elim wc wb) (Sum.elim copy bank) y = endpointMass wc copy y + endpointMass wb bank y",
+   "audited": true
+  },
+  {
+   "id": "softmax_surface",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "Softmax action logits give the sum of matching exponentials divided by the partition function over *all* legal actions.",
+   "statement": "theorem softmax_surface {A S : Type*} [Fintype A] [DecidableEq S] (logit : A → ℝ) (render : A → S) (y : S) : endpointMass (fun a => Real.exp (logit a) / ∑ b, Real.exp (logit b)) render y = (∑ a, if render a = y then Real.exp (logit a) else 0) / ∑ b, Real.exp (logit b)",
+   "audited": true
+  },
+  {
+   "id": "statistic_identifiable_iff",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "Knowing every surface probability determines the mean of an action statistic under every stochastic router exactly when that statistic is constant on each fibre. Take the statistic to be the indicator of copying, or of choosing a particular offset.",
+   "statement": "theorem statistic_identifiable_iff {A S : Type*} [Fintype A] [Fintype S] [DecidableEq S] (render : A → S) (f : A → ℝ) : (∀ w v : A → ℝ, (∀ a, 0 ≤ w a) → ∑ a, w a = 1 → (∀ a, 0 ≤ v a) → ∑ a, v a = 1 → (∀ y, endpointMass w render y = endpointMass v render y) → ∑ a, w a * f a = ∑ a, v a * f a) ↔ ∀ a b, render a = render b → f a = f b",
+   "audited": true
+  },
+  {
+   "id": "feasible_copy_count",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "On the fixed observations, each mixed page can be assigned either of its two matching families. Every integer between the two reported copy counts is attained.",
+   "statement": "theorem feasible_copy_count {I : Type*} [DecidableEq I] (onlyCopy both : Finset I) (h : Disjoint onlyCopy both) (n : ℕ) : (∃ picked ⊆ both, (onlyCopy ∪ picked).card = n) ↔ onlyCopy.card ≤ n ∧ n ≤ onlyCopy.card + both.card",
+   "audited": true
+  },
+  {
+   "id": "screened_copy_deficit",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "At the top-four start cutoff, dropping starts without renormalizing can only decrease a surface score. Its deficit is at most the discarded copy-start mass. Each q is the conditional probability of ends at this start rendering the surface.",
+   "statement": "theorem screened_copy_deficit {I : Type*} [DecidableEq I] (kept allStarts : Finset I) (h : kept ⊆ allStarts) (w q : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hq : ∀ i, 0 ≤ q i ∧ q i ≤ 1) : let deficit",
+   "audited": true
+  },
+  {
+   "id": "attempt_scale_cancels",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "If only retained edit endpoints enter the conditional likelihood, a common probability of attempting an edit cancels. This objective alone cannot identify the complementary abstention probability, even with exact surface labels.",
+   "statement": "theorem attempt_scale_cancels {Y : Type*} (retained : Finset Y) (q : Y → ℝ) (y : Y) (attempt : ℝ) (positive : 0 < attempt) : (attempt * q y) / (∑ z ∈ retained, attempt * q z) = q y / (∑ z ∈ retained, q z)",
+   "audited": true
+  },
+  {
+   "id": "missing_le_abstained_add_wrong",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "On any selected panel, a writer with a restricted repertoire must abstain or miss the exact target on every page outside that repertoire's support. With no abstentions this lower-bounds wrong outputs on the same denominator.",
+   "statement": "theorem missing_le_abstained_add_wrong {I Y : Type*} [DecidableEq I] [DecidableEq Y] (selected support : Finset I) (target : I → Y) (prediction : I → Option Y) (sound : ∀ i ∈ selected, prediction i = some (target i) → i ∈ support) : (selected \\ support).card ≤ (selected.filter fun i => prediction i = none).card + (selected.filter fun i => prediction i ≠ none ∧ prediction i ≠ some (target i)).card",
+   "audited": true
   }
  ],
  "edges": [
@@ -5589,9 +5645,13 @@
   {
    "source": "blind_twin_quarter",
    "target": "blind_twin_likelihood"
+  },
+  {
+   "source": "same_endpoint_mass_same_marginal",
+   "target": "statistic_identifiable_iff"
   }
  ],
- "audited": 525,
+ "audited": 532,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -5636,6 +5696,7 @@
   "Free",
   "Exchange",
   "Routes",
-  "SpanEnd"
+  "SpanEnd",
+  "OpeningChoice"
  ]
 }

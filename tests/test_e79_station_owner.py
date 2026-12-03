@@ -77,16 +77,16 @@ def test_upper_zero_and_certification():
         station.choose_recipe(x, y)
 
 
-def test_both_ram_and_disk_before_binding(tmp_path, monkeypatch):
+def test_current_arm_ram_and_both_arms_disk_before_binding(tmp_path, monkeypatch):
     monkeypatch.setattr(station, "WORK", tmp_path)
     activ = tmp_path / "activation.json"
     monkeypatch.setattr(station, "ACTIVATION", activ)
     monkeypatch.setattr(station, "visual_reserve", lambda: 48)
-    monkeypatch.setattr(station, "available", lambda: 64)
+    monkeypatch.setattr(station, "available", lambda: 59)
     plan = dict(resources={"24": dict(ram=12, disk=50), "25": dict(ram=17, disk=80)})
     with pytest.raises(station.Waiting, match="RAM"):
         station.run_arms(plan, None)
-    monkeypatch.setattr(station, "available", lambda: 65)
+    monkeypatch.setattr(station, "available", lambda: 60)
     monkeypatch.setattr(
         station.shutil, "disk_usage", lambda path: SimpleNamespace(free=177)
     )
