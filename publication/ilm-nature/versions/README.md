@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-03 | [507dc4c0](https://github.com/lachlanchen/ImagizedLanguageModel/commit/507dc4c0) | [Marked event arguments, 29 pages](2026-12-03-507dc4c0/reading.pdf) | Direct head selection, the supplied governor and historical substitutions |
 | 2026-12-03 | [8d76e781](https://github.com/lachlanchen/ImagizedLanguageModel/commit/8d76e781) | [Subjects and finite predicates in pictured replies, 28 pages](2026-12-03-8d76e781/reading.pdf) | Figure 16 records the gain in complete replies and loss of source fidelity |
 | 2026-12-03 | [c3cacfab](https://github.com/lachlanchen/ImagizedLanguageModel/commit/c3cacfab) | [Choosing between pictured splits, 27 pages](2026-12-03-c3cacfab/reading.pdf) | Reviewed choice and the twelve-source candidate ceiling |
 | 2026-12-03 | [b738053e](https://github.com/lachlanchen/ImagizedLanguageModel/commit/b738053e) | [Pictured spans and two-clause replies, 26 pages](2026-12-03-b738053e/reading.pdf) | Before selection from assessed revisions |

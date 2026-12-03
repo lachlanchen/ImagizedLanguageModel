@@ -7,7 +7,6 @@ const [dir,skill,python] = process.argv.slice(2);
 const {applyPresentationChartFont,finalizePresentation} = await import(
   pathToFileURL(path.join(skill,"container_tools/artifact_tool_utils.mjs")).href);
 const {size:[width,height],name,series,categories,details} = JSON.parse(await fs.readFile(path.join(dir,"layout.json")));
-const {labels} = JSON.parse(await fs.readFile(path.join(dir,"comparison.json")));
 const pres = Presentation.create({slideSize:{width,height}});
 const slide = pres.slides.add();
 slide.background.fill = "#FFFFFF";
@@ -19,38 +18,45 @@ function label(text,left,top,w,h,size,bold=false,color=dark) {
   shape.text.style = {typeface:face,fontSize:size,bold,color,wrap:"none",autoFit:"none",
     insets:{top:0,bottom:0,left:0,right:0}};
 }
-label("Reading the participants of a marked predicate",12,5,636,34,24,true);
-label("a   Both head positions correct",12,45,632,24,17,true);
-label("Each reader chose a pictured word or a null for each role. Totals are marked predicates.",14,68,632,19,13);
+label("Finding the subject shared by two verbs",12,5,636,34,24,true);
+label("a   Both head positions correct on shared-subject predicates",12,45,632,24,17,true);
+label("Fresh English test predicates. The position-only route matched direct reading on both corpora.",14,68,632,19,13);
 const chart = slide.charts.add("bar",{position:{left:10,top:87,width:632,height:112},categories,
-  series:Object.entries(series).map(([name,values],i)=>({name,values,fill:[teal,"#A67960"][i]})),
+  series:Object.entries(series).map(([name,values],i)=>({name,values,fill:["#A67960",teal][i]})),
   barOptions:{direction:"column",grouping:"clustered",gapWidth:90},hasLegend:true,
   legend:{position:"bottom",textStyle:{fontSize:12}},dataLabels:{showValue:true,position:"outEnd",textStyle:{fontSize:12,bold:true}},
-  xAxis:{textStyle:{fontSize:12}},yAxis:{min:0,max:2000,majorUnit:1000,textStyle:{fontSize:11},majorGridlines:{fill:"#DCE4E4",width:0.55}}});
+  xAxis:{textStyle:{fontSize:12}},yAxis:{min:0,max:80,majorUnit:20,textStyle:{fontSize:11},majorGridlines:{fill:"#DCE4E4",width:0.55}}});
 applyPresentationChartFont(chart,{fontFamily:face});
 function heading(text,top) {
   label(text,12,top,443,22,17,true);
   label("Actor",461,top+3,82,18,13,true,teal);
   label("Undergoer",553,top+3,95,18,13,true,teal);
 }
-heading("b   The band at the word “left”",196);
-heading("c   First exact pair and miss on Parallel UD",352);
-heading("d   Oracle-bone forms in the English sentences",439);
-for(const {label:text,top} of labels) label(text,14,top,434,15,12,true,"#40595E");
+heading("b   Full source and generated reply at “left”",196);
+label("Original coordinated sentence",14,216,437,15,12,true);
+label("Two sentences emitted by the writer",14,264,437,15,12,true);
+label("c   Where the learned choice changed the answer",12,321,633,22,17,true);
+label("GUM  ·  first gain, at “win”",14,344,632,15,12,true);
+label("EWT  ·  first loss, at “ask”",14,435,632,15,12,true);
+for (const top of [411,505]) {
+  label("Direct actor",14,top+4,78,16,13,true);
+  label("Routed actor",189,top+4,92,16,13,true,teal);
+  label("Undergoer (both)",468,top+4,128,16,13,true);
+}
 for(const [i,d] of details.entries()){
   const [left,top,width,height] = d.box_css;
   slide.images.add({blob:await fs.readFile(path.join(dir,i+".png")),contentType:"image/png",
     alt:d.archive+" / "+d.member,fit:"contain",position:{left,top,width,height}});
   if(d.null) label("null",left+width+3,top+(height-15)/2,39,17,13,false,"#40595E");
 }
-label("DiscoFuse Wikipedia · Universal Dependencies 2.15 · EVOBC, Guan et al. (CC BY-NC-SA 4.0)",14,538,634,17,11,false,"#40595E");
+label("Wikipedia contributors · DiscoFuse Wikipedia (CC BY-SA 3.0) · Universal Dependencies, EWT and GUM 2.15",14,538,634,17,11,false,"#40595E");
 slide.speakerNotes.textFrame.setText(
- "Aligned word bitmaps and the supplied predicate index are inputs. Exact agreement is on both annotated head indices, including null. "+
- "Panels b–d show the optical reader’s archived input and actual output crops. The blank returned image is labelled null. "+
- "Source lines in b retain their original order and line breaks. Panels c and d show contiguous excerpts. Only white spacing is compacted. "+
- "PUD cases are the first optical success and error. The specimen families are selected by exact crops under both assignments; the first assignment is shown. "+
- "Sources: references/evidence/optical_event_arguments/{preparation.json,ink.json,geometry.json,result.json,ink_examples.zip,geometry_examples.zip,specimens.json,specimens.zip}. "+
- "Family 33075 is from DiscoFuse, Wikipedia contributors, CC BY-SA 3.0. Specimen records and licence: references/evidence/visual_span_specimen/README.md.");
+ "The target predicate is marked. The learned selector either retains both direct predictions or takes one head from a donor word on the same page. The geometry control uses the same frozen ink reader for head predictions. "+
+ "The chart counts exact pairs of positions including null, on predicates with inherited subjects in the EWT and GUM test releases. "+
+ "Panel b uses the complete source and the writer's actual reply. The direct and routed crops are identical on these pages. Panel c shows the first gain within GUM and the first loss within EWT in release order. "+
+ "All source words are shown with original line breaks and reduced white spacing. The separate returned PNGs have their native pixel values and cell spacing; the two identical undergoer outputs are shown once for each source. "+
+ "Sources: references/evidence/subject_route/{result.json,ink.json,geometry.json,band_choices.json,ink_events.jsonl.gz,ink_examples.zip}. Examples: GUM/first_gain and EWT/first_loss. "+
+ "Family 33075 is from DiscoFuse, Wikipedia contributors, CC BY-SA 3.0. English Web Treebank and GUM: Universal Dependencies v2.15.");
 await fs.mkdir(path.join(dir,"output"));
 const candidate=path.join(dir,"draft.pptx"), final=path.join(dir,"output",name+".pptx");
 await (await PresentationFile.exportPptx(pres)).save(candidate);
