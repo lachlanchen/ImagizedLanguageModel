@@ -140,7 +140,19 @@ def neighbour_vectors(ids, n, dim=64, seed=0):
     return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
 
 
-def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, recent_with_last=0, recent_words=0, recent_words_with_word=0, page=(), stretch=(), since=0, after=0, aux=(), opening=(), meaning=(), width=12):
+def like_codes(vectors, codes=4, bits=6, seed=0):
+    """For every sign, `codes` independent codes of `bits` bits: on which side of so many random hyperplanes its vector
+    lies. Two signs whose vectors stand at an angle a share one code with chance (1 - a/pi)^bits."""
+    vectors = np.asarray(vectors, np.float64)
+    out = np.zeros((codes, len(vectors)), np.int32)
+    for c in range(codes):
+        b = bits if np.isscalar(bits) else bits[c]  # a width for each code, if a list is given
+        side = vectors @ np.random.default_rng([seed, c]).standard_normal((vectors.shape[1], b)) > 0
+        out[c] = side @ (1 << np.arange(b))
+    return out
+
+
+def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, recent_with_last=0, recent_words=0, recent_words_with_word=0, page=(), stretch=(), since=0, after=0, aux=(), opening=(), meaning=(), like=(), width=12):
     """The table of views. orders: the last k signs (a chain, each refining the one before).
     skips: tuples of distances back, e.g. (2,), (2, 3), (1, 3). classes: tuples of (distance, depth):
     the sign that far back, known only to `depth` questions of its code. words: 1 the word so far,
@@ -156,7 +168,11 @@ def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, rece
     followed its last member (with the last sign). aux: (columns of the caller's own marks, words, signs back).
     opening: views of how the passage began, each (which of its first two signs, signs back), e.g. ((0,), (1,)): the first
     sign of the passage together with the last sign. meaning: views of the class of the passage's meaning (given to `Mixer`
-    as `meaning_vectors`), each the signs back to join it with, e.g. () or (1,)."""
+    as `meaning_vectors`), each the signs back to join it with, e.g. () or (1,). like: views in which one sign is known
+    only by a few bits of where its vector lies (given to `Mixer` as `like`, from `like_codes`), each (which code, how
+    far back that sign stands, the signs back that are known exactly), e.g. (0, 3, (1, 2)): signs with like vectors
+    share most of their cells, so a context that is new in its third sign back is not new to every such view. Several
+    signs of one view may be known so: ((code, place), (code, place), ..., exact signs back), at most four."""
     rows = [(tuple((d, 0) for d in range(1, k + 1)), 0, 1, ()) for k in orders]
     rows += [(tuple((d, 0) for d in s), 0, 0, ()) for s in skips]
     rows += [(tuple(c), 0, 0, ()) for c in classes]
@@ -173,6 +189,9 @@ def views(orders=(1, 2, 3, 4, 5), skips=(), classes=(), words=(), recent=0, rece
         rows += [((), 0, 0, (-(300 + 3 * k),)), (((1, 0),), 0, 0, (-(300 + 3 * k),)), ((), 0, 0, (-(300 + 3 * k), -(301 + 3 * k)))]
     rows += [(((1, 0),), 0, 0, (-(302 + 3 * (since + k)),)) for k in range(after)]
     rows += [(tuple((d, 0) for d in back), w, 0, tuple(c + 1 for c in cols)) for cols, w, back in aux]
+    for entry in like:  # (code, place, back), or ((code, place), (code, place), ..., back) for several blurred signs (at most four)
+        pairs, back = ([entry[:2]], entry[2]) if np.isscalar(entry[0]) else (entry[:-1], entry[-1])
+        rows.append((tuple((d, 0) for d in back), 0, 0, tuple(-(100000 + 64 * c + d) for c, d in pairs)))  # d < 64
     V = len(rows)
     offs, pref, auxc = np.zeros((V, width), np.int32), np.zeros((V, width), np.int32), np.zeros((V, 4), np.int32)
     wordk, chain = np.zeros(V, np.int32), np.zeros(V, np.int32)
@@ -266,7 +285,7 @@ def _count(cell, i, ck, y, L, fold):
 
 @njit(cache=True)
 def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, nodes, child, root, offs, pref, wordk, chain, auxc, vbits, start, anchor, letter, content,
-         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, bcell, wb_prev, wb_own, curp, bfam, fcell, wf_prev, wf_own, wcell, ww_prev, ww_own, mvecs, mplanes, mvec, mstate, fvec, fdec, fstate, fw, fkind, fgw, fwm, fgh, fpv, ftv, fwv, fgh2, fvs, aq, ak, ab, tg, tb, ta, hidw, hidb, hidv, learn):
+         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, bcell, wb_prev, wb_own, curp, bfam, fcell, wf_prev, wf_own, wcell, ww_prev, ww_own, mvecs, mplanes, mvec, mstate, fvec, fdec, fstate, fw, fkind, fgw, fwm, fgh, fpv, ftv, fwv, fgh2, fvs, aq, ak, ab, tg, tb, ta, hidw, hidb, hidv, like, learn):
     V = offs.shape[0]
     L, fold, match_min, refine, gap, word_min = par[0], par[1], par[2], par[3], par[4], par[5]
     lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
@@ -407,6 +426,9 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     val = np.uint64(ids[pstart + 1] + 1) if t > pstart + 1 else np.uint64(0)
                 elif a == -204:  # the class of the passage's meaning: its signs' vectors superposed, cut by hyperplanes
                     val = np.uint64(mstate[0])
+                elif a <= -100000:  # a sign so far back, known only by a few bits of where its vector lies
+                    kk = -a - 100000
+                    val = np.uint64(like[kk // 64, ids[t - kk % 64]] + 1) if t - kk % 64 >= 0 else np.uint64(0)
                 else:  # a mark of a class of signs the model keeps track of
                     k, kind = (-a - 300) // 3, (-a - 300) % 3
                     at = last_member[k]
@@ -1335,8 +1357,12 @@ class Mixer:
 
     STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp", "bfam", "fcell", "wf_prev", "wf_own", "wcell", "ww_prev", "ww_own", "mvec", "mstate", "fstate", "fw", "fgw", "fwm", "fgh", "fpv", "ftv", "fwv", "fgh2", "fvs", "aq", "ak", "ab", "tg", "tb", "ta", "hw", "hb", "hv")
 
-    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, bag_last_depth=0, field_vectors=None, field_scales=(), field_rate=0.01, field_gate_depth=0, field_learn=0, field_vector_rate=0.01, field_reset=False, field_sign_gain=False, field_pairs=0, field_triples=0, field_words=0, field_scale_vectors=False, field_attention=0, field_attention_window=64, field_attention_dim=32, field_attention_rate=0.01, field_attention_keys="company", field_attention_last=False, field_topics=0, field_topic_rate=0.02, field_topic_gate_rate=0.01, field_topic_vectors=False, field_topic_seed=0, field_hidden=0, field_hidden_rate=None, field_hidden_in_rate=0.01, field_hidden_seed=0, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, bag_last_depth=0, field_vectors=None, field_scales=(), field_rate=0.01, field_gate_depth=0, field_learn=0, field_vector_rate=0.01, field_reset=False, field_sign_gain=False, field_pairs=0, field_triples=0, field_words=0, field_scale_vectors=False, field_attention=0, field_attention_window=64, field_attention_dim=32, field_attention_rate=0.01, field_attention_keys="company", field_attention_last=False, field_topics=0, field_topic_rate=0.02, field_topic_gate_rate=0.01, field_topic_vectors=False, field_topic_seed=0, field_hidden=0, field_hidden_rate=None, field_hidden_in_rate=0.01, field_hidden_seed=0, like=None, allocate=True):
         self.tree, self.table = tree, table
+        self.like = np.zeros((1, 1), np.int32) if like is None else np.ascontiguousarray(like, np.int32)  # codes by signs (`like_codes`)
+        need = [(-c - 100000) // 64 for c in table["auxc"].ravel() if c <= -100000]
+        if need and max(need) >= (0 if like is None else len(self.like)):
+            raise ValueError("the views use codes of likeness that the model was not given (like=)")
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
         self.letter = np.zeros(n, np.int64) if letter is None else np.ascontiguousarray(letter, np.int64)
@@ -1352,7 +1378,7 @@ class Mixer:
         chain, auxc = table["chain"], table["auxc"]
         order = (table["offs"] > 0).sum(1)
         joint = ((auxc != 0).sum(1) > 0) & ((order > 0) | (table["wordk"] > 0))
-        if int(-auxc.min()) >= 300 + 3 * len(self.tracked):
+        if int(-auxc[auxc > -100000].min(initial=0)) >= 300 + 3 * len(self.tracked):
             raise ValueError("the views use classes of signs that the model was not given (trackers=)")
         self.vbits = np.array([bits + (high if ((chain[v] == 1 and order[v] >= 3) or joint[v]) else 0) for v in range(V)], np.int64)
         if more_bits is not None:  # for each view, so many doublings more (or fewer) of its table
@@ -1461,7 +1487,7 @@ class Mixer:
         aux = np.zeros((1, 1), np.int64) if aux is None else np.ascontiguousarray(aux, np.int64)
         return _run(ids, begin, end, write_from, rnd, temperature, aux, t["node"], t["bit"], t["length"], t["nodes"], t["child"], t["root"], tb["offs"], tb["pref"], tb["wordk"], tb["chain"], tb["auxc"],
                     self.vbits, self.start, self.anchor, self.letter, self.content, self.par, self.cell, self.w_prev, self.w_own, self.base, self.base_n, self.match_worth,
-                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, self.runs, self.rtab, self.rworth, self.trie, self.bcell, self.wb_prev, self.wb_own, self.curp, self.bfam, self.fcell, self.wf_prev, self.wf_own, self.wcell, self.ww_prev, self.ww_own, self.mvecs, self.mplanes, self.mvec, self.mstate, self.fvec, self.fdec, self.fstate, self.fw, self.fkind, self.fgw, self.fwm, self.fgh, self.fpv, self.ftv, self.fwv, self.fgh2, self.fvs, self.aq, self.ak, self.ab, self.tg, self.tb, self.ta, self.hw, self.hb, self.hv, learn)
+                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, self.runs, self.rtab, self.rworth, self.trie, self.bcell, self.wb_prev, self.wb_own, self.curp, self.bfam, self.fcell, self.wf_prev, self.wf_own, self.wcell, self.ww_prev, self.ww_own, self.mvecs, self.mplanes, self.mvec, self.mstate, self.fvec, self.fdec, self.fstate, self.fw, self.fkind, self.fgw, self.fwm, self.fgh, self.fpv, self.ftv, self.fwv, self.fgh2, self.fvs, self.aq, self.ak, self.ab, self.tg, self.tb, self.ta, self.hw, self.hb, self.hv, self.like, learn)
 
     def read(self, ids, begin=0, end=None, aux=None, learn=True):
         """Bits for the signs ids[begin:end], each predicted from what came before it; with `learn`, learned from afterwards.
@@ -1484,7 +1510,7 @@ class Mixer:
         folder.mkdir(parents=True, exist_ok=True)
         for k in self.STATE:
             np.save(folder / f"{k}.npy", getattr(self, k))
-        np.savez_compressed(folder / "shape.npz", letter=self.letter, content=self.content, tracked=self.tracked, mvecs=self.mvecs, mplanes=self.mplanes, fvec=self.fvec, fdec=self.fdec, fkind=self.fkind, **{f"tree_{k}": np.asarray(v) for k, v in self.tree.items()}, **{f"table_{k}": v for k, v in self.table.items()})
+        np.savez_compressed(folder / "shape.npz", letter=self.letter, content=self.content, tracked=self.tracked, like=self.like, mvecs=self.mvecs, mplanes=self.mplanes, fvec=self.fvec, fdec=self.fdec, fkind=self.fkind, **{f"tree_{k}": np.asarray(v) for k, v in self.tree.items()}, **{f"table_{k}": v for k, v in self.table.items()})
         (folder / "config.json").write_text(json.dumps(self.config, indent=1) + "\n")
 
     @classmethod
@@ -1493,7 +1519,7 @@ class Mixer:
         z = np.load(folder / "shape.npz")
         tree = {k[5:]: (int(z[k]) if z[k].ndim == 0 else z[k]) for k in z.files if k.startswith("tree_")}
         table = {k[6:]: z[k] for k in z.files if k.startswith("table_")}
-        m = cls(tree, table, letter=z["letter"], content=z["content"], trackers=z["tracked"] if "tracked" in z.files else None, allocate=False, **json.loads((folder / "config.json").read_text()))
+        m = cls(tree, table, letter=z["letter"], content=z["content"], trackers=z["tracked"] if "tracked" in z.files else None, like=z["like"] if "like" in z.files and z["like"].shape[1] > 1 else None, allocate=False, **json.loads((folder / "config.json").read_text()))
         m.last_member = np.full(len(m.tracked), -1, np.int64)  # absent from states saved before the model kept track of classes
         for k in cls.STATE:
             if (folder / f"{k}.npy").exists():

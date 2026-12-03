@@ -14,10 +14,13 @@ The vectors are the company vectors the learner's code is built from (first 6.5 
 ahead. The stream is MiniMind's tokens, the learner the counted views of E64 (no field), tables of 2^22 cells.
 
     nice -n 19 python3 -W ignore scripts/dev_like_contexts.py base 24
+    nice -n 19 python3 -W ignore scripts/dev_like_contexts.py f_s23 22   # the same views added to the learner with the
+                                                                          # field (E78's arm tok_svec_reset), against its frozen bits
     arms: base; s3 (the third sign back by its bits, the two before the target exact), s2 (the second back, the last
     exact), s23, s234 (and the fourth back with the three nearer exact), h3 and h23 (the same places known by the first
     six turns of the learner's tree, one hard class), i3 (bits of the image of the last three signs together),
-    s23w (s23 with eight bits a code), s23m (s23 with eight codes)
+    s23w (s23 with eight bits a code), s23m (s23 with eight codes), s23x1 and s23x2 (one code, two codes),
+    s1 (the last sign by its bits, nothing exact), s123
 """
 import json
 import sys
@@ -32,6 +35,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from ilm import mixer_next as mixer  # noqa: E402
 import e64_view_mixer as e64  # noqa: E402
 import e69_passage_superposed as e69  # noqa: E402
+import e78_scale_vectors as e78  # noqa: E402
 
 OUT = ROOT / "data/dev/like"
 BITS = 22
@@ -57,6 +61,21 @@ def soft(place, exact, codes_n=4, bits=6):
     return [dict(places=(place,), bits=bits, seed=1000 * place + g, back=exact) for g in range(codes_n)]
 
 
+MIX = [3, 4, 5, 6, 3, 4, 5, 6]  # eight codes of mixed widths: codes 0 to 7
+S23 = [(c, 3, (1, 2)) for c in range(8)] + [(c, 2, (1,)) for c in range(8)]
+
+
+def raw(widths, extra):
+    """The sixteen views of k23mix, and more views of several blurred signs. widths: of further groups of eight
+    codes (group k has codes 8 + 8k to 15 + 8k); extra: for each further view, ((group, place), ..., exact signs back),
+    one such view for each of the eight codes of its groups."""
+    views = list(S23)
+    for entry in extra:
+        pairs, back = entry[:-1], entry[-1]
+        views += [tuple((8 + 8 * k + g, d) for k, d in pairs) + (back,) for g in range(8)]
+    return dict(bits=MIX + [w for w in widths for _ in range(8)], raw=views)
+
+
 ARMS = dict(
     base=dict(),
     s3=dict(aux=soft(3, (1, 2))),
@@ -68,10 +87,39 @@ ARMS = dict(
     h3=dict(classes=[((1, 0), (2, 0), (3, 6))]),
     h23=dict(classes=[((1, 0), (2, 0), (3, 6)), ((1, 0), (2, 6))]),
     i3=dict(aux=[dict(places=(1, 2, 3), bits=14, seed=7000 + g, back=()) for g in range(4)]),
+    s23x1=dict(aux=soft(3, (1, 2), codes_n=1) + soft(2, (1,), codes_n=1)),  # one code a place: a class, cut by hyperplanes
+    s23x2=dict(aux=soft(3, (1, 2), codes_n=2) + soft(2, (1,), codes_n=2)),
+    k23=dict(like=dict(codes=4, bits=6, views=[(3, (1, 2)), (2, (1,))])),  # s23 by the kernel's own option (no side arrays)
+    k23m=dict(like=dict(codes=8, bits=6, views=[(3, (1, 2)), (2, (1,))])),
+    k23b5=dict(like=dict(codes=8, bits=5, views=[(3, (1, 2)), (2, (1,))])),
+    k23b7=dict(like=dict(codes=8, bits=7, views=[(3, (1, 2)), (2, (1,))])),
+    k23b4=dict(like=dict(codes=8, bits=4, views=[(3, (1, 2)), (2, (1,))])),
+    k23b3=dict(like=dict(codes=8, bits=3, views=[(3, (1, 2)), (2, (1,))])),
+    k23mix=dict(like=dict(codes=8, bits=[3, 4, 5, 6, 3, 4, 5, 6], views=[(3, (1, 2)), (2, (1,))])),
+    k23b2=dict(like=dict(codes=8, bits=2, views=[(3, (1, 2)), (2, (1,))])),
+    k23c1b3=dict(like=dict(codes=1, bits=3, views=[(3, (1, 2)), (2, (1,))])),  # one partition into eight classes
+    k23c2b3=dict(like=dict(codes=2, bits=3, views=[(3, (1, 2)), (2, (1,))])),
+    k23c4b3=dict(like=dict(codes=4, bits=3, views=[(3, (1, 2)), (2, (1,))])),  # the cost of s23, coarser
+    k23c4b4=dict(like=dict(codes=4, bits=4, views=[(3, (1, 2)), (2, (1,))])),
+    k23c16b3=dict(like=dict(codes=16, bits=3, views=[(3, (1, 2)), (2, (1,))])),
+    k3b3=dict(like=dict(codes=8, bits=3, views=[(3, (1, 2))])),  # one place only
+    k2b3=dict(like=dict(codes=8, bits=3, views=[(2, (1,))])),
+    k234b3=dict(like=dict(codes=8, bits=3, views=[(3, (1, 2)), (2, (1,)), (4, (1, 2, 3))])),
+    k23sb3=dict(like=dict(codes=8, bits=3, views=[(3, (1, 2)), (2, (1,)), (3, (1,)), (2, ())])),
+    kA=dict(like=raw([4, 2], [((0, 2), (1, 3), (1,))])),  # the last sign sharp, the second back at four bits, the third at two
+    kB=dict(like=raw([5, 3], [((0, 1), (1, 2), ())])),  # nothing sharp: the last sign at five bits, the second back at three
+    kC=dict(like=raw([4, 2], [((0, 3), (1, 4), (1, 2))])),  # two sharp, then four bits, then two
+    kD=dict(like=raw([4, 2], [((0, 2), (1, 3), (1,)), ((0, 3), (1, 4), (1, 2))])),
+    k234m=dict(like=dict(codes=8, bits=6, views=[(3, (1, 2)), (2, (1,)), (4, (1, 2, 3))])),
+    k23s=dict(like=dict(codes=8, bits=6, views=[(3, (1, 2)), (2, (1,)), (3, (1,)), (2, ())])),  # and with fewer exact signs
+    s1=dict(aux=soft(1, ())),  # the last sign itself known only by its bits
+    s123=dict(aux=soft(3, (1, 2)) + soft(2, (1,)) + soft(1, ())),
 )
 
 
-def main(arm, log2):
+def main(name, log2):
+    field = name.startswith("f_")  # on top of the learner with the field, against E78's frozen arm
+    arm = name[2:] if field else name
     n_tok = 1 << log2
     OUT.mkdir(parents=True, exist_ok=True)
     ids, first, n, line_end = e69.stream("tok")
@@ -86,21 +134,30 @@ def main(arm, log2):
         aux = np.zeros((n_tok, len(spec)), np.int64)
         for c, s in enumerate(spec):
             aux[:, c] = codes(ids, vectors, s["places"], s["bits"], s["seed"])
-    table = mixer.views(**dict(S["views"], classes=A.get("classes", ()), aux=[((c,), 0, s["back"]) for c, s in enumerate(spec)]))
-    m = mixer.Mixer(mixer.tree_by_likeness(counts, vectors), table, content=mixer.content_signs(counts), page_sign=line_end, **dict(S["model"], bits=BITS))
+    K = A.get("like")
+    like = () if not K else K["raw"] if "raw" in K else [(c, d, back) for d, back in K["views"] for c in range(K["codes"])]
+    table = mixer.views(**dict(S["views"], classes=A.get("classes", ()), aux=[((c,), 0, s["back"]) for c, s in enumerate(spec)], like=like))
+    extra = dict(e78.FIELDS["tok_svec_reset"], field_vectors=mixer.neighbour_vectors(first, n, dim=e78.DIM)) if field else {}
+    if K:
+        extra["like"] = mixer.like_codes(vectors, len(K["bits"]), K["bits"]) if "raw" in K else mixer.like_codes(vectors, K["codes"], K["bits"])
+    m = mixer.Mixer(mixer.tree_by_likeness(counts, vectors), table, content=mixer.content_signs(counts), page_sign=line_end, **dict(S["model"], bits=e78.BITS if field else BITS), **extra)
     got = np.zeros(n_tok, np.float32)
     step = min(1 << 20, n_tok)
     t0 = time.process_time()
     for a in range(0, n_tok, step):
         got[a : a + step] = m.read(ids, a, a + step, aux=aux)
-        print(json.dumps(dict(arm=arm, signs=a + step, bits=round(float(got[a : a + step].mean()), 4), cpu=round(time.process_time() - t0))), flush=True)
-    np.save(OUT / f"{arm}_{log2}.npy", got)
-    res = dict(arm=arm, tokens=n_tok, views=int(table["offs"].shape[0]), bits_all=round(float(got.mean()), 4), bits_second_half=round(float(got[n_tok // 2 :].mean()), 4), cpu_seconds=round(time.process_time() - t0))
-    base = OUT / f"base_{log2}.npy"
-    if arm != "base" and base.exists():
-        d = (got.astype(np.float64) - np.load(base).astype(np.float64))[n_tok // 2 :]
+        print(json.dumps(dict(arm=name, signs=a + step, bits=round(float(got[a : a + step].mean()), 4), cpu=round(time.process_time() - t0))), flush=True)
+    np.save(OUT / f"{name}_{log2}.npy", got)
+    res = dict(arm=name, tokens=n_tok, views=int(table["offs"].shape[0]), bits_all=round(float(got.mean()), 4), bits_second_half=round(float(got[n_tok // 2 :].mean()), 4), cpu_seconds=round(time.process_time() - t0))
+    base = None
+    if field:
+        base = np.asarray(np.load(ROOT / "data/e78/tok_svec_reset.npy", mmap_mode="r")[:n_tok], np.float64)
+    elif arm != "base" and (OUT / f"base_{log2}.npy").exists():
+        base = np.load(OUT / f"base_{log2}.npy").astype(np.float64)
+    if base is not None:
+        d = (got.astype(np.float64) - base)[n_tok // 2 :]
         blocks = d.reshape(-1, 1 << 14).mean(1)
-        res.update(minus_base_second_half=round(float(d.mean()), 4), se=round(float(blocks.std(ddof=1) / np.sqrt(len(blocks))), 4))
+        res.update(minus_base_second_half=round(float(d.mean()), 4), se=round(float(blocks.std(ddof=1) / np.sqrt(len(blocks))), 4), largest=round(float(np.abs(d).max()), 5))
     print(json.dumps(res), flush=True)
     with open(OUT / "log.jsonl", "a") as f:
         f.write(json.dumps(res) + "\n")
