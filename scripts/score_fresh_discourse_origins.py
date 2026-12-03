@@ -55,7 +55,7 @@ def ballots_by_id(ballot, records):
     )
     for r in rows:
         require(
-            all(type(r[v]) is bool for v in VOTES)
+            all(isinstance(r[v], bool) for v in VOTES)
             and isinstance(r["reason"], str)
             and r["reason"].strip(),
             "Expected three binary votes and a rationale",
