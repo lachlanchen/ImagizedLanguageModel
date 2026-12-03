@@ -5191,6 +5191,198 @@
    "doc": "What a past says of the next sign: the sign's weight in the urn at the start plus the number of times it has been read, over the weight of the urn now. A linear reading of the superposed image of the past, of the probability itself and not of its logarithm.",
    "statement": "theorem urn_predictive (α : ℝ) (m : ι → ℝ) (hα : 0 < α) (hm : ∀ a, 0 < m a) (l : List ι) (y : ι) : predictive (urn α m) l y = (α * m y + l.count y) / (α + l.length)",
    "audited": true
+  },
+  {
+   "id": "joint_nil",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem joint_nil (w : T → ℝ) : joint w [] = ∑ t, w t",
+   "audited": true
+  },
+  {
+   "id": "joint_cons",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem joint_cons (w : T → ℝ) (f : T → ℝ) (fs : List (T → ℝ)) (h : step w f ≠ 0) : joint w (f :: fs) = step w f * joint (update w f) fs",
+   "audited": true
+  },
+  {
+   "id": "step_pos",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem step_pos (w f : T → ℝ) (hw : ∑ t, w t = 1) (hpos : ∀ t, 0 < w t) (hf : ∀ t, 0 < f t) : 0 < step w f",
+   "audited": true
+  },
+  {
+   "id": "update_sum",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The shares after an answer add up to one.",
+   "statement": "theorem update_sum (w f : T → ℝ) (h : step w f ≠ 0) : ∑ t, update w f t = 1",
+   "audited": true
+  },
+  {
+   "id": "update_pos",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem update_pos (w f : T → ℝ) (hw : ∑ t, w t = 1) (hpos : ∀ t, 0 < w t) (hf : ∀ t, 0 < f t) (t : T) : 0 < update w f t",
+   "audited": true
+  },
+  {
+   "id": "sequential_eq_joint",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**One model, question by question.** The estimates the mixture makes at each question with the shares as they then stand multiply to the mixture of what the topics give the whole run.",
+   "statement": "theorem sequential_eq_joint (fs : List (T → ℝ)) : ∀ w : T → ℝ, ∑ t, w t = 1 → (∀ t, 0 < w t) → (∀ f ∈ fs, ∀ t, 0 < f t) → sequential w fs = joint w fs",
+   "audited": true
+  },
+  {
+   "id": "share_cons",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "Updating the shares after each answer gives the shares of the whole run.",
+   "statement": "theorem share_cons (w : T → ℝ) (f : T → ℝ) (fs : List (T → ℝ)) (h : step w f ≠ 0) (t : T) : share w (f :: fs) t = share (update w f) fs t",
+   "audited": true
+  },
+  {
+   "id": "share_sum",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The shares after a run add up to one.",
+   "statement": "theorem share_sum (w : T → ℝ) (fs : List (T → ℝ)) (h : joint w fs ≠ 0) : ∑ t, share w fs t = 1",
+   "audited": true
+  },
+  {
+   "id": "prod_nonneg_of",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem prod_nonneg_of (fs : List (T → ℝ)) (hf : ∀ f ∈ fs, ∀ t, 0 ≤ f t) (t : T) : 0 ≤ (fs.map fun f => f t).prod",
+   "audited": true
+  },
+  {
+   "id": "prod_pos_of",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem prod_pos_of (fs : List (T → ℝ)) (hf : ∀ f ∈ fs, ∀ t, 0 < f t) (t : T) : 0 < (fs.map fun f => f t).prod",
+   "audited": true
+  },
+  {
+   "id": "joint_ge_topic",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The mixture gives a run at least what one topic gives it, times that topic's share.",
+   "statement": "theorem joint_ge_topic (w : T → ℝ) (fs : List (T → ℝ)) (hw : ∀ t, 0 ≤ w t) (hf : ∀ f ∈ fs, ∀ t, 0 ≤ f t) (t : T) : w t * (fs.map fun f => f t).prod ≤ joint w fs",
+   "audited": true
+  },
+  {
+   "id": "log_loss_within_share",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**What a topic costs.** Over any run of answers the mixture's loss is above the loss of any one topic by at most the cost of that topic's share, however long the run.",
+   "statement": "theorem log_loss_within_share (w : T → ℝ) (fs : List (T → ℝ)) (hw : ∀ t, 0 < w t) (hf : ∀ f ∈ fs, ∀ t, 0 < f t) (t : T) : -Real.log (joint w fs) ≤ -Real.log ((fs.map fun f => f t).prod) + Real.log (1 / w t)",
+   "audited": true
+  },
+  {
+   "id": "prod_eq_of_equal",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem prod_eq_of_equal (fs : List (T → ℝ)) (h : ∀ f ∈ fs, ∀ t s : T, f t = f s) (t s : T) : (fs.map fun f => f t).prod = (fs.map fun f => f s).prod",
+   "audited": true
+  },
+  {
+   "id": "joint_of_equal_topics",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "Topics that give every answer the same give the run what any one of them gives it.",
+   "statement": "theorem joint_of_equal_topics (w : T → ℝ) (fs : List (T → ℝ)) (hw : ∑ t, w t = 1) (h : ∀ f ∈ fs, ∀ t s : T, f t = f s) (t : T) : joint w fs = (fs.map fun f => f t).prod",
+   "audited": true
+  },
+  {
+   "id": "share_of_equal_topics",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**Why the topics must start apart.** Topics that give every answer the same cannot be told apart by any run of answers: the share of each after the run is its share before.",
+   "statement": "theorem share_of_equal_topics (w : T → ℝ) (fs : List (T → ℝ)) (hw : ∑ t, w t = 1) (h : ∀ f ∈ fs, ∀ t s : T, f t = f s) (t : T) (hP : (fs.map fun f => f t).prod ≠ 0) : share w fs t = w t",
+   "audited": true
+  },
+  {
+   "id": "hasDerivAt_squash",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem hasDerivAt_squash (z : ℝ) : HasDerivAt Mixer.squash (Mixer.squash z * (1 - Mixer.squash z)) z",
+   "audited": true
+  },
+  {
+   "id": "hasDerivAt_gives",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem hasDerivAt_gives (y : Bool) (z : ℝ) : HasDerivAt (gives y) (gives y z * (num y - Mixer.squash z)) z",
+   "audited": true
+  },
+  {
+   "id": "hasDerivAt_log_topic_term",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**How a topic's term learns.** Write the likelihood of a run as `A + B * gives y z`: `z` is one topic's exponent at one question whose answer was `y`, `B` is that topic's share times what it gave the other answers of the run, and `A` is what the other topics gave the run. The slope of the log likelihood in `z` is the topic's share after the run times (answer − the topic's estimate).",
+   "statement": "theorem hasDerivAt_log_topic_term (A B : ℝ) (y : Bool) (z : ℝ) (h : A + B * gives y z ≠ 0) : HasDerivAt (fun x => Real.log (A + B * gives y x)) (B * gives y z / (A + B * gives y z) * (num y - Mixer.squash z)) z",
+   "audited": true
+  },
+  {
+   "id": "one_topic_slope",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "With one topic only the slope is the familiar one: answer − estimate.",
+   "statement": "theorem one_topic_slope (B : ℝ) (y : Bool) (z : ℝ) (h : B * gives y z ≠ 0) : B * gives y z / (0 + B * gives y z) * (num y - Mixer.squash z) = num y - Mixer.squash z",
+   "audited": true
+  },
+  {
+   "id": "mixture_in_one_score",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "What a mixture with shares that are a softmax of scores gives a run, written in the score of one topic: `L t` is what topic `t` gave the run.",
+   "statement": "theorem mixture_in_one_score (a L : T → ℝ) (s : T) : ∑ t, Attention.weight a t * L t = (L s * Real.exp (a s) + ∑ t in Finset.univ.erase s, Real.exp (a t) * L t) / (Real.exp (a s) + ∑ t in Finset.univ.erase s, Real.exp (a t))",
+   "audited": true
+  },
+  {
+   "id": "hasDerivAt_log_share_score",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**How the shares learn.** As the score `x` of one topic moves, the log likelihood of a run moves by that topic's share after the run less its share before. `q` is what the topic gave the run, `b` what the other topics gave it weighted by the exponentials of their scores, `c` the sum of those exponentials (the form of `mixture_in_one_score`).",
+   "statement": "theorem hasDerivAt_log_share_score {q b c : ℝ} (hc : 0 < c) (x : ℝ) (hpos : 0 < q * Real.exp x + b) : HasDerivAt (fun u => Real.log ((q * Real.exp u + b) / (Real.exp u + c))) (q * Real.exp x / (q * Real.exp x + b) - Real.exp x / (Real.exp x + c)) x",
+   "audited": true
+  },
+  {
+   "id": "hasDerivAt_log_mixture_direction",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**What the shares want of the field.** Let the scores of the topics be read from a field, so that moving the field along one direction moves the score of topic `t` at the rate `d t`. Then the log likelihood of a run (`L t` what topic `t` gave it) moves at the rate of the sum over topics of (share after the run − share before) times `d t`.",
+   "statement": "theorem hasDerivAt_log_mixture_direction (a L d : T → ℝ) (hL : ∀ t, 0 < L t) : HasDerivAt (fun u => Real.log (∑ t, L t * Real.exp (a t + u * d t)) - Real.log (∑ t, (1 : ℝ) * Real.exp (a t + u * d t))) (∑ t, (tilt L a t - tilt (fun _ => (1 : ℝ)) a t) * d t) 0",
+   "audited": true
+  },
+  {
+   "id": "tilt_one_eq_weight",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The share before the run is the softmax of the scores.",
+   "statement": "theorem tilt_one_eq_weight (a : T → ℝ) (t : T) : tilt (fun _ => (1 : ℝ)) a t = Attention.weight a t",
+   "audited": true
+  },
+  {
+   "id": "tilt_eq_share_after",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The share after the run is the share before times what the topic gave the run, over what the mixture gave it.",
+   "statement": "theorem tilt_eq_share_after (a L : T → ℝ) (t : T) : tilt L a t = Attention.weight a t * L t / ∑ s, Attention.weight a s * L s",
+   "audited": true
   }
  ],
  "edges": [
@@ -6461,9 +6653,73 @@
   {
    "source": "topicWeight_eq_exp_field",
    "target": "mixture_predictive_field"
+  },
+  {
+   "source": "step_pos",
+   "target": "update_pos"
+  },
+  {
+   "source": "joint_cons",
+   "target": "sequential_eq_joint"
+  },
+  {
+   "source": "joint_nil",
+   "target": "sequential_eq_joint"
+  },
+  {
+   "source": "step_pos",
+   "target": "sequential_eq_joint"
+  },
+  {
+   "source": "update_pos",
+   "target": "sequential_eq_joint"
+  },
+  {
+   "source": "update_sum",
+   "target": "sequential_eq_joint"
+  },
+  {
+   "source": "joint_cons",
+   "target": "share_cons"
+  },
+  {
+   "source": "prod_nonneg_of",
+   "target": "joint_ge_topic"
+  },
+  {
+   "source": "joint_ge_topic",
+   "target": "log_loss_within_share"
+  },
+  {
+   "source": "prod_pos_of",
+   "target": "log_loss_within_share"
+  },
+  {
+   "source": "prod_eq_of_equal",
+   "target": "joint_of_equal_topics"
+  },
+  {
+   "source": "joint_of_equal_topics",
+   "target": "share_of_equal_topics"
+  },
+  {
+   "source": "hasDerivAt_squash",
+   "target": "hasDerivAt_gives"
+  },
+  {
+   "source": "hasDerivAt_gives",
+   "target": "hasDerivAt_log_topic_term"
+  },
+  {
+   "source": "route_score_derivative",
+   "target": "hasDerivAt_log_share_score"
+  },
+  {
+   "source": "logZ_line_deriv",
+   "target": "hasDerivAt_log_mixture_direction"
   }
  ],
- "audited": 649,
+ "audited": 673,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -6513,6 +6769,7 @@
   "ScopePairs",
   "SpanEnd",
   "Pairs",
-  "Bag"
+  "Bag",
+  "Topics"
  ]
 }

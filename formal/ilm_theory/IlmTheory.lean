@@ -46,3 +46,4 @@ import IlmTheory.ScopePairs
 import IlmTheory.SpanEnd
 import IlmTheory.Pairs
 import IlmTheory.Bag
+import IlmTheory.Topics
