@@ -948,3 +948,12 @@ open IlmTheory
 #print axioms IlmTheory.Forget.saving_nonneg
 #print axioms IlmTheory.Forget.saving_mono
 #print axioms IlmTheory.Forget.less_counted_gives_way
+#print axioms IlmTheory.WordFrame.mem_witnesses_iff
+#print axioms IlmTheory.WordFrame.replay_interval
+#print axioms IlmTheory.WordFrame.read_painted
+#print axioms IlmTheory.WordFrame.construction_iff
+#print axioms IlmTheory.WordFrame.witness_endpoints
+#print axioms IlmTheory.WordFrame.fixed_anchor_iff
+#print axioms IlmTheory.WordFrame.expressible_iff
+#print axioms IlmTheory.WordFrame.panel_ceilings
+#print axioms IlmTheory.WordFrame.repeated_tile_has_two_addresses

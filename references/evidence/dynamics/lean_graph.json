@@ -7455,6 +7455,78 @@
    "doc": "**The less counted gives way.** If each of two contexts returns with a chance in proportion to its count, the expected saving that is lost with the less counted context is at most what would be lost with the other.",
    "statement": "theorem less_counted_gives_way {a b : ℕ} (h : b ≤ a) : (b : ℝ) * saving b ≤ (a : ℝ) * saving a",
    "audited": true
+  },
+  {
+   "id": "mem_witnesses_iff",
+   "module": "WordFrame",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mem_witnesses_iff [DecidableEq α] {W : Finset (List α)} {F : Finset (Frame α)} {t : List α} {a : Address} : a ∈ witnesses W F t ↔ a.1 < a.2 ∧ a.2 ≤ t.length ∧ wordAt t a ∈ W ∧ frameAt t a ∈ F",
+   "audited": true
+  },
+  {
+   "id": "replay_interval",
+   "module": "WordFrame",
+   "kind": "theorem",
+   "doc": "Reassemble the prefix, the addressed tiles and the suffix.",
+   "statement": "theorem replay_interval (t : List α) (a : Address) (h : a.1 ≤ a.2) : paint (wordAt t a) (frameAt t a) = t",
+   "audited": true
+  },
+  {
+   "id": "read_painted",
+   "module": "WordFrame",
+   "kind": "theorem",
+   "doc": "Reading a painted word at its construction address recovers both native surfaces.",
+   "statement": "theorem read_painted (w : List α) (f : Frame α) : let a : Address",
+   "audited": true
+  },
+  {
+   "id": "construction_iff",
+   "module": "WordFrame",
+   "kind": "theorem",
+   "doc": "A trained word/frame pair paints the target exactly iff the scanner records an address with that word and those two ends. This holds for each pair separately.",
+   "statement": "theorem construction_iff {W : Finset (List α)} {F : Finset (Frame α)} {w t : List α} {f : Frame α} (hne : w ≠ []) : (w ∈ W ∧ f ∈ F ∧ paint w f = t) ↔ ∃ a ∈ witnesses W F t, wordAt t a = w ∧ frameAt t a = f",
+   "audited": true
+  },
+  {
+   "id": "witness_endpoints",
+   "module": "WordFrame",
+   "kind": "theorem",
+   "doc": "Only one address can account for a specified word and its full frame.",
+   "statement": "theorem witness_endpoints {W : Finset (List α)} {F : Finset (Frame α)} {t : List α} {a : Address} (h : a ∈ witnesses W F t) : a = ((frameAt t a).1.length, (frameAt t a).1.length + (wordAt t a).length)",
+   "audited": true
+  },
+  {
+   "id": "fixed_anchor_iff",
+   "module": "WordFrame",
+   "kind": "theorem",
+   "doc": "For a fixed trained anchor, exact recovery by some trained frame is equivalent to finding its word surface at any one of the target's surviving addresses.",
+   "statement": "theorem fixed_anchor_iff {W : Finset (List α)} {F : Finset (Frame α)} {w t : List α} (hw : w ∈ W) (hne : w ≠ []) : (∃ f ∈ F, paint w f = t) ↔ ∃ a ∈ witnesses W F t, wordAt t a = w",
+   "audited": true
+  },
+  {
+   "id": "expressible_iff",
+   "module": "WordFrame",
+   "kind": "theorem",
+   "doc": "The full word-and-frame ceiling accepts precisely the targets the scanner hits.",
+   "statement": "theorem expressible_iff {W : Finset (List α)} {F : Finset (Frame α)} (hne : ∀ w ∈ W, w ≠ []) (t : List α) : (∃ w ∈ W, ∃ f ∈ F, paint w f = t) ↔ (witnesses W F t).Nonempty",
+   "audited": true
+  },
+  {
+   "id": "panel_ceilings",
+   "module": "WordFrame",
+   "kind": "theorem",
+   "doc": "Count rows by their distinct indices, so repeated target surfaces remain separate. The frozen output's exact count is bounded by the selected-anchor ceiling, which is bounded in turn by unrestricted expressibility.",
+   "statement": "theorem panel_ceilings {ι : Type*} (rows : Finset ι) (W : Finset (List α)) (F : Finset (Frame α)) (target word : ι → List α) (frame : ι → Frame α) (hw : ∀ i ∈ rows, word i ∈ W) (hf : ∀ i ∈ rows, frame i ∈ F) (hne : ∀ w ∈ W, w ≠ []) : let exactRows",
+   "audited": true
+  },
+  {
+   "id": "repeated_tile_has_two_addresses",
+   "module": "WordFrame",
+   "kind": "theorem",
+   "doc": "Repeated tiles can produce two witnesses with the same anchor and different frames.",
+   "statement": "theorem repeated_tile_has_two_addresses : let W : Finset (List ℕ)",
+   "audited": true
   }
  ],
  "edges": [
@@ -9625,9 +9697,37 @@
   {
    "source": "saving_nonneg",
    "target": "less_counted_gives_way"
+  },
+  {
+   "source": "read_painted",
+   "target": "construction_iff"
+  },
+  {
+   "source": "replay_interval",
+   "target": "construction_iff"
+  },
+  {
+   "source": "construction_iff",
+   "target": "fixed_anchor_iff"
+  },
+  {
+   "source": "replay_interval",
+   "target": "fixed_anchor_iff"
+  },
+  {
+   "source": "fixed_anchor_iff",
+   "target": "expressible_iff"
+  },
+  {
+   "source": "replay_interval",
+   "target": "expressible_iff"
+  },
+  {
+   "source": "fixed_anchor_iff",
+   "target": "panel_ceilings"
   }
  ],
- "audited": 932,
+ "audited": 941,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9696,6 +9796,7 @@
   "RasterEscape",
   "InPlace",
   "UsageContrast",
-  "Forget"
+  "Forget",
+  "WordFrame"
  ]
 }

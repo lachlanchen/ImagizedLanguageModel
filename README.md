@@ -6,6 +6,13 @@ From the pictured clause 向聲。 and spelling 時亮 for 尚, ILM wrote **時�
 
 A 3.84-million-parameter writer trained on one RTX 4090 D reads a Chinese headword and usage as two images and writes an English gloss in glyphs. On 204 development headwords it chose both supplied senses for 48, tied with a bilingual lexical baseline. When given no choices, it earned zero complete, supported meanings on 48 masked readings. Two new sentences using 言 both elicited the same incorrect 23-glyph answer. [Run the writer on CPU](models/visual_usage_writer/README.md) · [See both raw replies](models/visual_usage_writer/examples/yan/README.md) · [Inspect the evaluation](references/kaikki_example_sense_assessment_result.md)
 
+A second writer chooses an English content word from the Chinese images and fits it into a learned definition. On 48 different masked usages, a reader credited seven complete meanings, the same total as whole-definition retrieval. The two systems each succeeded twice where the other failed. These are the first such gain and loss in source order. The images are original output strips. [Run the planner](models/visual_usage_planner/README.md) · [Read the assessments](references/visual_usage_planner_assessment_result.md)
+
+| Pictured usage | English output |
+| --- | --- |
+| 球 in 球迷, a sports fan. The writer identifies the sports sense. | ![ball games (as a whole); ball sports](models/visual_usage_planner/examples/ball-sports.png) |
+| 遞 in 请把盐递给我。, “please pass me the salt.” The writer adds a claim that the salt is being returned. | ![to return an object; to give back](models/visual_usage_planner/examples/pass-the-salt.png) |
+
 On a pictured question about 言, the deployed writer copies the oracle, bronze and small-seal specimens from the supplied page and prints the source’s meaning note. A learned reader can follow changes of stage on unfamiliar questions, yet on this same full-history request it stops after the oracle form. Adding 1,944 inclusive instructions produced the same whole-frame score as a matched control in both English and Chinese. The figure contains the raw replies from both systems. [Reproduce the comparison](models/named_example_history/) · [Measured results](references/named_example_history_result.md) · [Current paper](publication/ilm-nature/manuscript.pdf)
 
 ![Actual complete and partial replies about 言, the changed specimen request, and the measured bilingual results](publication/ilm-nature/figures/Selecting_a_specimen_or_a_history.png)

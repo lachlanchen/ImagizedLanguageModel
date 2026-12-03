@@ -66,3 +66,4 @@ import IlmTheory.RasterEscape
 import IlmTheory.InPlace
 import IlmTheory.UsageContrast
 import IlmTheory.Forget
+import IlmTheory.WordFrame
