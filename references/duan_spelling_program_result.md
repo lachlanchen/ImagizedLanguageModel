@@ -18,3 +18,18 @@ For whole notes the learned writer gained 42 and lost zero against the earlier w
 The learned writer completed 1/85 clauses whose pictured lemma recurred in linked training data and 41/941 whose lemma was unseen. Of the 42 exact notes, 26 used a spelling pair unseen among parsed training spellings. All 42 differed from every complete training note, as required by the bank's exact-note split. Across all generated notes, 506 sequences were absent from training and 520 repeated a training note. All five program arms ended on every clause. The earlier writer emitted 1,003 end symbols and reached its cap 23 times. [Source preparation and split restrictions](duan_commentary_preparation_result.md)
 
 The first complete gain over the earlier writer was 尚. From 向聲。 and the pictured spelling 時亮, the learned writer produced Duan's 時亮切。十部。, where the earlier writer produced 今本作从入。. There was no complete-note loss to that comparator. The first clause in source order, 元, was also the first changed answer under exchange. For 始也。, the original-field output 愚袁切。十四部。 used the printed spelling but missed Duan's commentary on beginnings. The fixed-program exchange wrote 兵媚切。十四部。. These comparisons measure agreement with one transcription of a historical edition. The paired headword sample is the development split, and the numbered rhyme division was absent from the spelling field. [Original source, fields, answers and references](evidence/duan_spelling_program/specimens.zip) · [Frozen emissions](evidence/duan_spelling_program/freeze.json)
+
+## Arm-blind reading on 24 reserved headwords
+
+One model reviewer judged all six answers to each of 24 clauses selected before scoring. Each card showed the same original lemma, the original edition spelling and any attached authentic notes. The shuffled cards concealed the writer and the exchange. Eight clauses had no attached note and one lacked a printed spelling field. The reviewer had prepared the source and fields and assessed the previous writer. Recurring answer styles were visible. These are descriptive judgments from one familiar reviewer. [Masked packet and rubric](evidence/duan_program_assessment/blind/packet.json) · [Sealed ballot and familiarity statement](evidence/duan_program_assessment/blind/ballot.json)
+
+| Writer | Any material support | Support beyond the spelling | Wholly supported thought | Readable | Spelling conflicts | Other unsupported claims |
+|---|---:|---:|---:|---:|---:|---:|
+| Learned | 14 | 5 | 4 | 21 | 0 | 20 |
+| Exchanged | 5 | 5 | 0 | 21 | 12 | 22 |
+| Fixed program, exchanged copy | 5 | 5 | 0 | 21 | 13 | 20 |
+| Lemma only | 14 | 5 | 2 | 21 | 0 | 22 |
+| Most frequent program | 23 | 0 | 0 | 24 | 0 | 24 |
+| Earlier autonomous writer | 2 | 2 | 1 | 15 | 5 | 20 |
+
+All four wholly supported learned answers were pronunciation comments on 趮, 鱅, 漳 and 今. The latter two gave a supported narrower account than the complete authentic note. Against the earlier writer there were four gains and one loss in whole support. Against the most frequent program there were four gains and zero losses. The learned writer had zero spelling conflicts but made another unsupported claim on 20 of 24 cards. The 144 cards represented 95 distinct clause–answer pairs. Across 81 pairwise comparisons of identical cards, all six judgments agreed. [Joined counts and comparisons](evidence/duan_program_assessment/reading.json) · [Arm mapping released after ballot seal](evidence/duan_program_assessment/review_key.json)
