@@ -1,0 +1,304 @@
+{
+ "registered_condition": "one arm at a time, nothing else running",
+ "kept": false,
+ "what_ran_beside": "single-thread measurements of other tests at the lowest priority (one to five at a time) during the last third of the beside arm and the first half of the plain arm, and for minutes at a time afterwards",
+ "measured_rates": {
+  "alone_plain_arm": 1.85,
+  "with_one_job_beside": 0.23,
+  "with_five_beside": 0.1,
+  "note": "steps a second of the plain arm in ten-minute intervals; SCHED_IDLE for the job beside made no difference"
+ },
+ "beside": {
+  "steps": 8045,
+  "trained_seconds": 7205.5,
+  "intervals": [
+   {
+    "from_seconds": 0,
+    "to_seconds": 600,
+    "steps": 756,
+    "steps_a_second": 1.26,
+    "slowed": false
+   },
+   {
+    "from_seconds": 600,
+    "to_seconds": 1200,
+    "steps": 908,
+    "steps_a_second": 1.513,
+    "slowed": false
+   },
+   {
+    "from_seconds": 1200,
+    "to_seconds": 1801,
+    "steps": 855,
+    "steps_a_second": 1.424,
+    "slowed": false
+   },
+   {
+    "from_seconds": 1801,
+    "to_seconds": 2401,
+    "steps": 1049,
+    "steps_a_second": 1.747,
+    "slowed": false
+   },
+   {
+    "from_seconds": 2401,
+    "to_seconds": 3001,
+    "steps": 903,
+    "steps_a_second": 1.504,
+    "slowed": false
+   },
+   {
+    "from_seconds": 3001,
+    "to_seconds": 3602,
+    "steps": 863,
+    "steps_a_second": 1.438,
+    "slowed": false
+   },
+   {
+    "from_seconds": 3602,
+    "to_seconds": 4205,
+    "steps": 1087,
+    "steps_a_second": 1.8,
+    "slowed": false
+   },
+   {
+    "from_seconds": 4205,
+    "to_seconds": 4806,
+    "steps": 751,
+    "steps_a_second": 1.251,
+    "slowed": false
+   },
+   {
+    "from_seconds": 4806,
+    "to_seconds": 5406,
+    "steps": 516,
+    "steps_a_second": 0.86,
+    "slowed": true
+   },
+   {
+    "from_seconds": 5406,
+    "to_seconds": 6009,
+    "steps": 136,
+    "steps_a_second": 0.226,
+    "slowed": true
+   },
+   {
+    "from_seconds": 6009,
+    "to_seconds": 6612,
+    "steps": 114,
+    "steps_a_second": 0.189,
+    "slowed": true
+   },
+   {
+    "from_seconds": 6612,
+    "to_seconds": 7206,
+    "steps": 107,
+    "steps_a_second": 0.18,
+    "slowed": true
+   }
+  ],
+  "seconds_slowed": 2400
+ },
+ "plain": {
+  "steps": 7848,
+  "trained_seconds": 7200.3,
+  "intervals": [
+   {
+    "from_seconds": 0,
+    "to_seconds": 602,
+    "steps": 59,
+    "steps_a_second": 0.098,
+    "slowed": true
+   },
+   {
+    "from_seconds": 602,
+    "to_seconds": 1213,
+    "steps": 49,
+    "steps_a_second": 0.08,
+    "slowed": true
+   },
+   {
+    "from_seconds": 1213,
+    "to_seconds": 1824,
+    "steps": 86,
+    "steps_a_second": 0.141,
+    "slowed": true
+   },
+   {
+    "from_seconds": 1824,
+    "to_seconds": 2429,
+    "steps": 104,
+    "steps_a_second": 0.172,
+    "slowed": true
+   },
+   {
+    "from_seconds": 2429,
+    "to_seconds": 3032,
+    "steps": 138,
+    "steps_a_second": 0.229,
+    "slowed": true
+   },
+   {
+    "from_seconds": 3032,
+    "to_seconds": 3633,
+    "steps": 1108,
+    "steps_a_second": 1.846,
+    "slowed": false
+   },
+   {
+    "from_seconds": 3633,
+    "to_seconds": 4233,
+    "steps": 731,
+    "steps_a_second": 1.218,
+    "slowed": false
+   },
+   {
+    "from_seconds": 4233,
+    "to_seconds": 4833,
+    "steps": 1075,
+    "steps_a_second": 1.792,
+    "slowed": false
+   },
+   {
+    "from_seconds": 4833,
+    "to_seconds": 5433,
+    "steps": 900,
+    "steps_a_second": 1.5,
+    "slowed": false
+   },
+   {
+    "from_seconds": 5433,
+    "to_seconds": 6034,
+    "steps": 1219,
+    "steps_a_second": 2.031,
+    "slowed": false
+   },
+   {
+    "from_seconds": 6034,
+    "to_seconds": 6634,
+    "steps": 1232,
+    "steps_a_second": 2.053,
+    "slowed": false
+   },
+   {
+    "from_seconds": 6634,
+    "to_seconds": 7200,
+    "steps": 1147,
+    "steps_a_second": 2.024,
+    "slowed": false
+   }
+  ],
+  "seconds_slowed": 3032
+ },
+ "at_equal_steps": [
+  {
+   "steps": 756,
+   "beside_joined": 3.7908125030373037,
+   "plain_joined_with_the_mixer": 3.7480642082517903,
+   "beside_minus_plain_joined": 0.04274829478551334,
+   "beside_network_alone": 6.9466980557261415,
+   "plain_network_alone": 5.355370005734651
+  },
+  {
+   "steps": 1664,
+   "beside_joined": 3.682790711836548,
+   "plain_joined_with_the_mixer": 3.640772894065809,
+   "beside_minus_plain_joined": 0.042017817770739097,
+   "beside_network_alone": 6.204131130826083,
+   "plain_network_alone": 4.626851960451141
+  },
+  {
+   "steps": 2519,
+   "beside_joined": 3.6203262587832636,
+   "plain_joined_with_the_mixer": 3.561402915090585,
+   "beside_minus_plain_joined": 0.05892334369267882,
+   "beside_network_alone": 5.598101764745245,
+   "plain_network_alone": 4.353937209069575
+  },
+  {
+   "steps": 3568,
+   "beside_joined": 3.5614017376935028,
+   "plain_joined_with_the_mixer": 3.4971767786887327,
+   "beside_minus_plain_joined": 0.0642249590047701,
+   "beside_network_alone": 5.363423114844254,
+   "plain_network_alone": 4.174628755113066
+  },
+  {
+   "steps": 4471,
+   "beside_joined": 3.5100077058556804,
+   "plain_joined_with_the_mixer": 3.458040971975078,
+   "beside_minus_plain_joined": 0.051966733880602245,
+   "beside_network_alone": 5.198303782262527,
+   "plain_network_alone": 4.067274157664672
+  },
+  {
+   "steps": 5334,
+   "beside_joined": 3.4791869419395516,
+   "plain_joined_with_the_mixer": 3.4369775825612967,
+   "beside_minus_plain_joined": 0.042209359378254874,
+   "beside_network_alone": 5.057254070814127,
+   "plain_network_alone": 4.014720215232027
+  },
+  {
+   "steps": 6421,
+   "beside_joined": 3.451727383023472,
+   "plain_joined_with_the_mixer": 3.413906721843077,
+   "beside_minus_plain_joined": 0.03782066118039484,
+   "beside_network_alone": 4.948532491463971,
+   "plain_network_alone": 3.952449270936375
+  },
+  {
+   "steps": 7172,
+   "beside_joined": 3.4344455027346443,
+   "plain_joined_with_the_mixer": 3.4027780112381945,
+   "beside_minus_plain_joined": 0.03166749149644987,
+   "beside_network_alone": 4.905973285134239,
+   "plain_network_alone": 3.926660344343817
+  },
+  {
+   "steps": 7688,
+   "beside_joined": 3.4170663745326344,
+   "plain_joined_with_the_mixer": 3.3968602579762175,
+   "beside_minus_plain_joined": 0.02020611655641691,
+   "beside_network_alone": 4.846873330583885,
+   "plain_network_alone": 3.9151988510918003
+  },
+  {
+   "steps": 7824,
+   "beside_joined": 3.415458006804772,
+   "plain_joined_with_the_mixer": 3.3953666605437407,
+   "beside_minus_plain_joined": 0.020091346261031262,
+   "beside_network_alone": 4.840355311467519,
+   "plain_network_alone": 3.912306054427979
+  },
+  {
+   "steps": 7938,
+   "beside_joined": 3.4129814280496076,
+   "plain_joined_with_the_mixer": null,
+   "beside_minus_plain_joined": null,
+   "beside_network_alone": 4.823855483707273,
+   "plain_network_alone": null
+  },
+  {
+   "steps": 8045,
+   "beside_joined": 3.411999710214753,
+   "plain_joined_with_the_mixer": null,
+   "beside_minus_plain_joined": null,
+   "beside_network_alone": 4.821318235732499,
+   "plain_network_alone": null
+  }
+ ],
+ "at_equal_steps_summary": {
+  "evaluations_of_the_beside_arm_in_the_plain_arms_range": 10,
+  "beside_join_below_plain_join_at": 0,
+  "at_the_last_common": {
+   "steps": 7824,
+   "beside_joined": 3.415458006804772,
+   "plain_joined_with_the_mixer": 3.3953666605437407,
+   "beside_minus_plain_joined": 0.020091346261031262,
+   "beside_network_alone": 4.840355311467519,
+   "plain_network_alone": 3.912306054427979
+  },
+  "caution": "the step size follows the seconds of training, not the steps, so at equal steps the two arms stood at different points of the schedule; a slowed interval early (plain arm) and late (beside arm) are not the same loss"
+ }
+}
