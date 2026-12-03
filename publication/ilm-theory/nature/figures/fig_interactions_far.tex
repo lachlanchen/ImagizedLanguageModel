@@ -1,4 +1,4 @@
-\definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}\definecolor{vizaqua}{HTML}{00B894}
+\definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}\definecolor{vizaqua}{HTML}{00B894}\definecolor{vizgreen}{HTML}{2E9E4F}
 \begin{tikzpicture}
 \begin{axis}[name=order, width=0.335\linewidth, height=50mm, xmode=log, log basis x=2, xmin=0.8, xmax=64, ymin=-9, ymax=23,
   xtick={1,2,4,8,16,32}, xticklabels={1,2,4,8,16,32}, ytick={-5,0,5,10,15,20}, yticklabels={$-$5,0,5,10,15,20},
@@ -23,5 +23,6 @@
 \addplot[vizorange, line width=0.9pt, mark=square*, mark size=1.2pt, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.4pt}] coordinates {(0,100) (1,80.7) += (0,1.6) -= (0,1.6) (2,60.4) += (0,2.1) -= (0,2.0) (3,48.3) += (0,2.2) -= (0,2.3) (4,38.7) += (0,2.3) -= (0,2.5) (5,35.4) += (0,2.4) -= (0,2.5) (6,26.8) += (0,2.7) -= (0,2.4)};
 \addlegendentry{runs in place, the order inside random}
 \addlegendimage{ilmgrey!150, dashed, line width=0.6pt} \addlegendentry{dashed: text new to the network}
+
 \end{axis}
 \end{tikzpicture}

@@ -9,6 +9,7 @@ the texts quote. Called by make_figures.py; can be run alone.
 """
 
 import json
+import math
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -218,6 +219,53 @@ def shuffle_panel(num=None):
 
 
 E87 = HERE.parents[2] / "references/evidence/e87_grain_of_order"
+E88 = HERE.parents[2] / "references/evidence/e88_words_as_the_unit"
+
+
+def words_marks(num=None):
+    """E88 inside E87's panel: units cut at the boundaries of words, and of clauses, kept whole in random order
+    (filled diamonds), against units of the same lengths cut elsewhere (open diamonds), at the mean length of the
+    units. Returns the plot commands, or nothing when the test has no result."""
+    if not (E88 / "result.json").exists():
+        return ""
+    R = json.loads((E88 / "result.json").read_text())
+    own, wiki = R["texts"]["own"], R["texts"]["wikipedia"]
+    out = []
+    for fam, ctl in (("W", "WR"), ("C", "CR")):
+        x = math.log2(own["units"][fam]["mean_tokens"])
+        for k, mark, fill in ((ctl, "diamond", "white"), (fam, "diamond*", "vizgreen")):
+            q = own["share_kept"][k]
+            out.append(r"\addplot[only marks, mark=%s, mark size=2.1pt, vizgreen, mark options={fill=%s, line width=0.6pt}, forget plot, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.4pt}] coordinates {(%.3f,%.1f) += (0,%.1f) -= (0,%.1f)};"
+                       % (mark, fill, x, 100 * q["share"], 100 * (q["high"] - q["share"]), 100 * (q["share"] - q["low"])))
+    w, c = own["share_kept"]["W"], own["share_kept"]["C"]
+    xw, xc = math.log2(own["units"]["W"]["mean_tokens"]), math.log2(own["units"]["C"]["mean_tokens"])
+    out.append(r"\node[font=\sffamily\tiny, vizgreen!70!black, anchor=south east, inner sep=1.5pt] at (axis cs:%.3f,%.1f) {words};" % (xw - 0.08, 100 * w["share"]))
+    out.append(r"\node[font=\sffamily\tiny, vizgreen!70!black, anchor=south, inner sep=2.5pt] at (axis cs:%.3f,%.1f) {clauses};" % (xc, 100 * c["share"]))
+    if num:
+        pc = lambda v: 100 * v
+        for t, suffix in ((own, ""), (wiki, "Wiki")):
+            for k, tag in (("W", "Words"), ("WR", "WordsElsewhere"), ("C", "Clauses"), ("CR", "ClausesElsewhere")):
+                q = t["share_kept"][k]
+                num(f"Unit{tag}{suffix}", pc(q["share"]), "{:.0f}")
+                num(f"Unit{tag}{suffix}Lo", pc(q["low"]), "{:.0f}")
+                num(f"Unit{tag}{suffix}Hi", pc(q["high"]), "{:.0f}")
+                num(f"Unit{tag}{suffix}Control", pc(t["share_kept_from_the_control"][k]["share"]), "{:.0f}")
+                num(f"Unit{tag}{suffix}One", pc(t["share_kept_one_order"][k]["share"]), "{:.0f}")
+            for fam, tag in (("W", "Words"), ("C", "Clauses")):
+                num(f"Unit{tag}{suffix}Length", t["units"][fam]["mean_tokens"], "{:.1f}")
+                num(f"Unit{tag}{suffix}OnCurve", pc(t["fixed_runs_at_the_mean_length"][fam]), "{:.0f}")
+            d = t["words_below_other_cuts_bits"]
+            num(f"UnitWordsGain{suffix}", d["mean"], "{:.2f}")
+            num(f"UnitWordsGain{suffix}Lo", d["low"], "{:.2f}")
+            num(f"UnitWordsGain{suffix}Hi", d["high"], "{:.2f}")
+            d = t["clauses_below_other_cuts_bits"]
+            num(f"UnitClausesGain{suffix}", d["mean"], "{:.2f}")
+            num(f"UnitClausesGain{suffix}Lo", d["low"], "{:.2f}")
+            num(f"UnitClausesGain{suffix}Hi", d["high"], "{:.2f}")
+        num("UnitSingleTokens", pc(own["units"]["W"]["share_of_single_tokens"]), "{:.0f}")
+        num("UnitHeld", R["predictions_held"], "{:d}")
+        num("UnitPredictions", len(R["predictions"]), "{:d}")
+    return "\n".join(out)
 
 
 def grain_panel(num=None):
@@ -256,7 +304,8 @@ def grain_panel(num=None):
 \addplot[vizorange, line width=0.9pt, mark=square*, mark size=1.2pt, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.4pt}] coordinates {%s};
 \addlegendentry{runs in place, the order inside random}
 \addlegendimage{ilmgrey!150, dashed, line width=0.6pt} \addlegendentry{dashed: text new to the network}
-\end{axis}""" % (last, last, ",".join(str(L) for L in Ls), curve(wiki, "P", False), curve(wiki, "I", False), curve(own, "P", True), curve(own, "I", True))
+%s
+\end{axis}""" % (last, last, ",".join(str(L) for L in Ls), curve(wiki, "P", False), curve(wiki, "I", False), curve(own, "P", True), curve(own, "I", True), words_marks(num))
     if num:
         pc = lambda v: 100 * v
         for L in Ls:
@@ -308,7 +357,7 @@ def far_row(num=None):
     if grain or shuffled:
         panels.append(grain or shuffled)
     (HERE / "figures/fig_interactions_far.tex").write_text(
-        "\\definecolor{vizblue}{HTML}{257DE0}\\definecolor{vizorange}{HTML}{F47230}\\definecolor{vizaqua}{HTML}{00B894}\n\\begin{tikzpicture}\n"
+        "\\definecolor{vizblue}{HTML}{257DE0}\\definecolor{vizorange}{HTML}{F47230}\\definecolor{vizaqua}{HTML}{00B894}\\definecolor{vizgreen}{HTML}{2E9E4F}\n\\begin{tikzpicture}\n"
         + "\n".join(panels) + "\n\\end{tikzpicture}\n")
     if num:
         by = {g: {(q["i"], q["j"]): q for q in G[g]["pairs"]} for g in G}
@@ -331,6 +380,54 @@ def far_row(num=None):
         num("OrderHeld", sum(bool(v) for v in R["predictions"].values()), "{:d}")
         num("OrderPredictions", len(R["predictions"]), "{:d}")
         num("OrderScoreFrom", R["score"][0] / 1e6, "{:.1f}")
+    return True
+
+
+def window_numbers(num=None):
+    """E82: what a linear, a squares, a quadratic and a network reading of the count image of a whole far window tell.
+    Numbers for the text and the supplement's table (figures/window_table.tex). Nothing when the test has no result."""
+    if not (E82 / "result.json").exists():
+        return False
+    R = json.loads((E82 / "result.json").read_text())
+    W = R["windows"]
+    names = list(W)
+    rows = []
+    for n in names:
+        w = W[n]
+        net = ("%+.3f" % w["network_adds"]["bits"]).replace("-", "$-$") if "network_adds" in w else "--"
+        rows.append("%s & %d %s %d & %.3f & %s & %s & %s & %s & %s \\\\" % (
+            n, w["window"][0], "and" if n == "2" else "to", w["window"][-1], w["linear_tells"]["bits"],
+            ("%+.3f" % w["squares_add"]["bits"]).replace("-", "$-$"), ("%+.3f" % w["unlike_products_add"]["bits"]).replace("-", "$-$"),
+            ("%+.3f" % w["quadratic_adds"]["bits"]).replace("-", "$-$"), ("%+.1f" % (100 * w["quadratic_share"])).replace("-", "$-$"), net))
+    (HERE / "figures/window_table.tex").write_text(
+        "% generated by make_interactions_figure.py from references/evidence/e82_far_window_readings; do not edit\n"
+        r"\begin{tabular}{@{}rlrrrrrr@{}}\toprule" + "\n"
+        r"signs & places back & a sum tells & squares add & unlike products add & both add & as a share (\%) & a network adds \\\midrule" + "\n"
+        + "\n".join(rows) + "\n" + r"\bottomrule\end{tabular}" + "\n")
+    if num:
+        words = {"2": "Two", "4": "Four", "8": "Eight", "16": "Sixteen", "32": "ThirtyTwo", "49": "All"}
+        for n in names:
+            w, tag = W[n], words[n]
+            num(f"Window{tag}Linear", w["linear_tells"]["bits"], "{:.2f}")
+            num(f"Window{tag}Quadratic", w["quadratic_adds"]["bits"], "{:.3f}")
+            num(f"Window{tag}Share", 100 * w["quadratic_share"], "{:.1f}")
+            num(f"Window{tag}ShareAbs", abs(100 * w["quadratic_share"]), "{:.1f}")
+            num(f"Window{tag}Squares", w["squares_add"]["bits"], "{:.3f}")
+            num(f"Window{tag}Unlike", w["unlike_products_add"]["bits"], "{:.3f}")
+            if "network_adds" in w:
+                num(f"Window{tag}Network", w["network_adds"]["bits"], "{:.3f}")
+                num(f"Window{tag}NetworkAbs", abs(w["network_adds"]["bits"]), "{:.3f}")
+                num(f"Window{tag}NetworkShare", 100 * w["network_share"], "{:.1f}")
+        best = max(names, key=lambda n: W[n]["quadratic_share"])
+        num("WindowBestSigns", int(best), "{:d}")
+        num("WindowBestShare", 100 * W[best]["quadratic_share"], "{:.1f}")
+        num("WindowKinds", W[names[0]]["kinds"], "{:d}")
+        num("WindowHeld", sum(bool(v) for v in R["predictions"].values()), "{:d}")
+        num("WindowPredictions", len(R["predictions"]), "{:d}")
+        num("WindowBuilt", int(bool(R["decisions"]["the_learner_is_given_a_quadratic_reading"])), "{:d}")
+        num("WindowCheckFirst", 100 * json.loads((E82 / "check_first.json").read_text()).get("recovered", 0), "{:.0f}") if (E82 / "check_first.json").exists() else None
+        num("WindowCheck", 100 * R["check"].get("recovered", 0), "{:.0f}")
+        num("WindowSteps", R["steps"], "{:,d}")
     return True
 
 
@@ -395,6 +492,7 @@ def write(num=None):
         num("IntKinds", k if isinstance(k, int) else k[0], "{:d}")
     registered(num)
     far_row(num)
+    window_numbers(num)
     return True
 
 
