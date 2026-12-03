@@ -158,7 +158,7 @@ def gather():
                 temperature=0,
                 seed=20261204,
                 num_predict=64 if mode == "free" else 24,
-                num_ctx=4096,
+                num_ctx=32768,
                 num_thread=2,
             )
             payload = dict(
