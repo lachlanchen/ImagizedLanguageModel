@@ -45,20 +45,23 @@ def registered(num=None):
     G, H = R["grains"], R["three_signs"]
     cal = json.loads((E81 / "calibration.json").read_text()) if (E81 / "calibration.json").exists() else None
     floor = max(g["detection_level"] for g in cal["grains"].values()) if cal else FLOOR  # an evenly spread interaction below this is not found
-    drawn = floor * 0.72
+    found = min(q["needs_both"] for g in G.values() for q in g["pairs"] if q["needs_both"] > 0)  # the smallest part that was found
+    top, drawn, ymin = 0.85 * found, 0.6 * found, 0.4 * found  # the band of pairs at which none was found, below every value found
 
     def series(name, key):
-        return " ".join("(%d,%.5f)" % (q["i"], q[key] if q[key] >= floor else drawn) for q in G[name]["pairs"])
+        return " ".join("(%d,%.5f)" % (q["i"], q[key] if q[key] > 0 else drawn) for q in G[name]["pairs"])
 
     def panel(key, title, legend):
         plots = "\n".join(
             r"\addplot[%s, %s, mark=%s, mark size=1.2pt, line width=0.9pt, mark options={solid}] coordinates {%s};%s"
             % (c, style, m, series(n, key), (r" \addlegendentry{%s}" % (lab % G[n]["info"]["kinds"])) if legend else "")
             for n, lab, c, m, style in FINE)
-        band = "\\fill[ilmgrey!22] (rel axis cs:0,0) rectangle ({rel axis cs:1,0}|-{axis cs:1,%g});\n" % floor
+        band = ("\\fill[ilmgrey!22] (rel axis cs:0,0) rectangle ({rel axis cs:1,0}|-{axis cs:1,%g});\n"
+                "\\node[font=\\sffamily\\tiny, anchor=west, text=ilmgrey!140, inner sep=1.5pt] at (axis cs:0.8,%g) {none found};\n" % (top, drawn))
         if key == "needs_both":
             return "\\nextgroupplot[title={%s}, ylabel={bits per sign}]\n%s%s" % (title, band, plots)
-        return "\\nextgroupplot[title={%s}, ylabel={bits per sign}, ymin=0.005, ytick={0.01,0.1,1}, yticklabels={0.01,0.1,1}]\n%s" % (title, plots)
+        return ("\\nextgroupplot[title={%s}, ylabel={bits per sign}, ymin=0.005, ytick={0.01,0.1,1}, yticklabels={0.01,0.1,1}, "
+                "legend style={at={(1.0,1.0)}, anchor=north east}]\n%s" % (title, plots))
 
     # three signs: the share of what the three tell that a sum cannot tell, split into what pairs hold and what needs all three
     bars, labels = [], []
@@ -82,9 +85,8 @@ def registered(num=None):
 %(a)s
 %(b)s
 \end{groupplot}
-\node[font=\sffamily\tiny, anchor=south east, text=ilmgrey!140] at ({group c2r1.south east}|-{group c2r1.south}) [yshift=0.6pt] {none found};
 \begin{axis}[at={(group c2r1.south east)}, anchor=south west, xshift=17mm, width=0.40\linewidth, height=54mm, xmin=-0.6, xmax=%(n)d.6, ymin=0, ymax=62,
-  xtick={0,...,%(last)d}, xticklabels={%(labels)s}, x tick label style={font=\sffamily\tiny, rotate=40, anchor=north east, inner sep=1pt}, ytick={0,20,40,60},
+  xtick={0,...,%(last)d}, xticklabels={%(labels)s}, x tick label style={font=\sffamily\tiny, rotate=40, anchor=north east, inner sep=1pt}, ytick={0,20,40,60}, yticklabels={0,20,40,60},
   xlabel={the three signs back}, ylabel={share of what the three tell (\%%)}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize},
   title={c What a sum of three terms cannot say}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt}, axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25},
   legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.98,0.98)}, anchor=north east, legend cell align=left, legend columns=2, /tikz/every even column/.append style={column sep=1.5mm}}]
@@ -95,7 +97,7 @@ def registered(num=None):
 %(bars)s
 \end{axis}
 \end{tikzpicture}
-""" % dict(ymin=floor * 0.5, a=panel("told_by_both", "a What two signs say together", True), b=panel("needs_both", "b The part a sum cannot say", False),
+""" % dict(ymin=ymin, a=panel("told_by_both", "a What two signs say together", True), b=panel("needs_both", "b The part a sum cannot say", False),
            n=n - 1, last=n - 1, labels=",".join(labels), bars="\n".join(bars)))
 
     if num:
