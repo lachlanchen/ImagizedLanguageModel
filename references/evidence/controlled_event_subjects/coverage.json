@@ -1,0 +1,444 @@
+{
+  "archives_sha256": {
+    "EWT": "a3f0d6d3e91be1b16d28289a607b8e09f2594243259a0a617ef3eec4d59af1d0",
+    "GUM": "7b8d957923f1142b39eccaf6ae75141c34b8b4a337c96efcb3057f6ccd9886a3",
+    "PUD": "b28b7c2075926a9ab6c8c171e4ea47ca6759c293fe180c4e0321e27dd9dde8a9",
+    "train": "58ba46a8d10c3426bfd29150145537c2a52544851b56dbf9b4f73dbd28636c29"
+  },
+  "audit_code_sha256": "9b31d9f7d5f989c6eaad9f852f13b2d74cdad1b4ba3fc28dcbe64ffc6145ecd0",
+  "by_file": {
+    "EWT/en_ewt-ud-dev.conllu": {
+      "absent_by_incoming": {
+        "acl": 141,
+        "acl:relcl": 3,
+        "advcl": 131,
+        "amod": 84,
+        "appos": 3,
+        "case": 28,
+        "ccomp": 15,
+        "compound": 3,
+        "conj": 114,
+        "csubj": 24,
+        "discourse": 1,
+        "mark": 2,
+        "nsubj": 1,
+        "parataxis": 43,
+        "reparandum": 1,
+        "root": 201,
+        "xcomp": 264
+      },
+      "absent_subjects": 1059,
+      "availability": {
+        "complete": 1059
+      },
+      "by_role": {
+        "actor": 253,
+        "undergoer": 5
+      },
+      "edges_by_incoming_and_relation": {
+        "acl:relcl": {
+          "nsubj": 2,
+          "nsubj:pass": 1
+        },
+        "conj": {
+          "nsubj": 23,
+          "nsubj:pass": 4,
+          "nsubj:xsubj": 17
+        },
+        "reparandum": {
+          "nsubj": 1
+        },
+        "xcomp": {
+          "nsubj:xsubj": 233
+        }
+      },
+      "flags": {
+        "multiple_candidate_heads": 4,
+        "self_edge": 0,
+        "voice_conflict": 15
+      },
+      "outcomes": {
+        "multiple": 4,
+        "no_edge": 782,
+        "self_only": 0,
+        "unavailable": 0,
+        "unique": 258,
+        "voice_conflict": 15
+      },
+      "pages": 1227,
+      "predicates": 2604,
+      "unique_by_incoming": {
+        "acl:relcl": 3,
+        "conj": 43,
+        "reparandum": 1,
+        "xcomp": 211
+      },
+      "unique_relations": {
+        "nsubj": 26,
+        "nsubj:pass": 5,
+        "nsubj:xsubj": 227
+      }
+    },
+    "EWT/en_ewt-ud-train.conllu": {
+      "absent_by_incoming": {
+        "acl": 1238,
+        "acl:relcl": 24,
+        "advcl": 1431,
+        "amod": 639,
+        "appos": 17,
+        "case": 143,
+        "cc": 3,
+        "ccomp": 95,
+        "compound": 44,
+        "conj": 782,
+        "csubj": 199,
+        "csubj:outer": 2,
+        "csubj:pass": 2,
+        "fixed": 8,
+        "list": 1,
+        "mark": 9,
+        "nmod": 1,
+        "nsubj": 3,
+        "obj": 12,
+        "orphan": 5,
+        "parataxis": 227,
+        "reparandum": 3,
+        "root": 1102,
+        "xcomp": 2198
+      },
+      "absent_subjects": 8188,
+      "availability": {
+        "complete": 8188
+      },
+      "by_role": {
+        "actor": 2077,
+        "undergoer": 22
+      },
+      "edges_by_incoming_and_relation": {
+        "acl": {
+          "nsubj": 1
+        },
+        "acl:relcl": {
+          "nsubj": 17,
+          "nsubj:pass": 1
+        },
+        "advcl": {
+          "nsubj": 3,
+          "nsubj:pass": 1,
+          "nsubj:xsubj": 2
+        },
+        "ccomp": {
+          "nsubj": 1
+        },
+        "conj": {
+          "nsubj": 144,
+          "nsubj:outer": 2,
+          "nsubj:pass": 21,
+          "nsubj:xsubj": 156
+        },
+        "orphan": {
+          "nsubj:xsubj": 4
+        },
+        "parataxis": {
+          "nsubj": 2,
+          "nsubj:outer": 1
+        },
+        "xcomp": {
+          "nsubj": 3,
+          "nsubj:xsubj": 2060
+        }
+      },
+      "flags": {
+        "multiple_candidate_heads": 61,
+        "self_edge": 0,
+        "voice_conflict": 199
+      },
+      "outcomes": {
+        "multiple": 52,
+        "no_edge": 5838,
+        "self_only": 0,
+        "unavailable": 0,
+        "unique": 2099,
+        "voice_conflict": 199
+      },
+      "pages": 8835,
+      "predicates": 21291,
+      "unique_by_incoming": {
+        "acl": 1,
+        "acl:relcl": 18,
+        "advcl": 6,
+        "ccomp": 1,
+        "conj": 293,
+        "orphan": 2,
+        "parataxis": 1,
+        "xcomp": 1777
+      },
+      "unique_relations": {
+        "nsubj": 167,
+        "nsubj:pass": 22,
+        "nsubj:xsubj": 1910
+      }
+    },
+    "GUM/en_gum-ud-dev.conllu": {
+      "absent_by_incoming": {
+        "acl": 149,
+        "acl:relcl": 18,
+        "advcl": 160,
+        "amod": 108,
+        "appos": 4,
+        "case": 10,
+        "ccomp": 9,
+        "compound": 3,
+        "conj": 87,
+        "csubj": 19,
+        "csubj:outer": 1,
+        "discourse": 3,
+        "nmod": 2,
+        "nsubj": 2,
+        "obj": 1,
+        "parataxis": 20,
+        "reparandum": 4,
+        "root": 94,
+        "xcomp": 273
+      },
+      "absent_subjects": 967,
+      "availability": {
+        "complete": 967
+      },
+      "by_role": {
+        "actor": 252,
+        "undergoer": 9
+      },
+      "edges_by_incoming_and_relation": {
+        "acl": {
+          "nsubj": 1
+        },
+        "conj": {
+          "nsubj": 7,
+          "nsubj:xsubj": 27
+        },
+        "xcomp": {
+          "nsubj:pass:xsubj": 11,
+          "nsubj:xsubj": 237
+        }
+      },
+      "flags": {
+        "multiple_candidate_heads": 7,
+        "self_edge": 0,
+        "voice_conflict": 11
+      },
+      "outcomes": {
+        "multiple": 4,
+        "no_edge": 691,
+        "self_only": 0,
+        "unavailable": 0,
+        "unique": 261,
+        "voice_conflict": 11
+      },
+      "pages": 1018,
+      "predicates": 2580,
+      "unique_by_incoming": {
+        "conj": 28,
+        "xcomp": 233
+      },
+      "unique_relations": {
+        "nsubj": 6,
+        "nsubj:pass:xsubj": 9,
+        "nsubj:xsubj": 246
+      }
+    },
+    "GUM/en_gum-ud-train.conllu": {
+      "absent_by_incoming": {
+        "acl": 1091,
+        "acl:relcl": 47,
+        "advcl": 1145,
+        "advcl:relcl": 4,
+        "amod": 650,
+        "appos": 25,
+        "case": 78,
+        "ccomp": 37,
+        "compound": 17,
+        "conj": 556,
+        "csubj": 174,
+        "csubj:outer": 3,
+        "csubj:pass": 3,
+        "dep": 13,
+        "discourse": 7,
+        "dislocated": 4,
+        "fixed": 3,
+        "mark": 2,
+        "nmod": 3,
+        "nsubj:pass": 1,
+        "obl": 8,
+        "orphan": 3,
+        "parataxis": 134,
+        "reparandum": 21,
+        "root": 806,
+        "xcomp": 1553
+      },
+      "absent_subjects": 6388,
+      "availability": {
+        "complete": 6388
+      },
+      "by_role": {
+        "actor": 1343,
+        "undergoer": 56
+      },
+      "edges_by_incoming_and_relation": {
+        "conj": {
+          "nsubj": 47,
+          "nsubj:outer": 1,
+          "nsubj:pass": 1,
+          "nsubj:xsubj": 90
+        },
+        "xcomp": {
+          "nsubj:outer": 1,
+          "nsubj:pass:xsubj": 60,
+          "nsubj:xsubj": 1327
+        }
+      },
+      "flags": {
+        "multiple_candidate_heads": 45,
+        "self_edge": 0,
+        "voice_conflict": 39
+      },
+      "outcomes": {
+        "multiple": 41,
+        "no_edge": 4909,
+        "self_only": 0,
+        "unavailable": 0,
+        "unique": 1399,
+        "voice_conflict": 39
+      },
+      "pages": 6931,
+      "predicates": 16471,
+      "unique_by_incoming": {
+        "conj": 115,
+        "xcomp": 1284
+      },
+      "unique_relations": {
+        "nsubj": 37,
+        "nsubj:pass": 1,
+        "nsubj:pass:xsubj": 55,
+        "nsubj:xsubj": 1306
+      }
+    },
+    "PUD/en_pud-ud-test.conllu": {
+      "absent_by_incoming": {
+        "acl": 175,
+        "acl:relcl": 2,
+        "advcl": 150,
+        "amod": 88,
+        "appos": 1,
+        "case": 22,
+        "ccomp": 6,
+        "compound": 2,
+        "conj": 34,
+        "csubj": 18,
+        "fixed": 2,
+        "nmod": 1,
+        "nsubj": 2,
+        "nsubj:pass": 1,
+        "obj": 1,
+        "obl": 1,
+        "orphan": 1,
+        "parataxis": 4,
+        "root": 7,
+        "xcomp": 186
+      },
+      "absent_subjects": 704,
+      "availability": {
+        "complete": 704
+      },
+      "by_role": {
+        "actor": 167
+      },
+      "edges_by_incoming_and_relation": {
+        "conj": {
+          "nsubj": 8,
+          "nsubj:xsubj": 8
+        },
+        "xcomp": {
+          "nsubj:xsubj": 166
+        }
+      },
+      "flags": {
+        "multiple_candidate_heads": 3,
+        "self_edge": 0,
+        "voice_conflict": 9
+      },
+      "outcomes": {
+        "multiple": 3,
+        "no_edge": 525,
+        "self_only": 0,
+        "unavailable": 0,
+        "unique": 167,
+        "voice_conflict": 9
+      },
+      "pages": 926,
+      "predicates": 2109,
+      "unique_by_incoming": {
+        "conj": 16,
+        "xcomp": 151
+      },
+      "unique_relations": {
+        "nsubj": 8,
+        "nsubj:xsubj": 159
+      }
+    }
+  },
+  "held_rows_sha256": "ba90af8701b32352f503f6594b5d9a33fa15dc8339a5c5bf62bf80e6c740c53b",
+  "held_unique": 686,
+  "independent_raw_unique_by_file": {
+    "EWT/en_ewt-ud-dev.conllu": 258,
+    "EWT/en_ewt-ud-train.conllu": 2099,
+    "GUM/en_gum-ud-dev.conllu": 261,
+    "GUM/en_gum-ud-train.conllu": 1399,
+    "PUD/en_pud-ud-test.conllu": 167
+  },
+  "locators_sha256": "3c7612cacfd02db6f5ad5109087d718e8b69a2ba8f267e9aa30db64fb9a3d571",
+  "overlay": "training_heads.jsonl.gz",
+  "overlay_sha256": "d4a667b6ea3ed172778e40bf7acd36c1e3b051a82e0150525331edf88c5ff1ca",
+  "preparation_sha256": "e41255009c404ca48894e2900def8caffd97d89cac17c570f4fb82e1392013fc",
+  "protocol_sha256": "7557875614e57c13f36258490744ecb79e968870ec577b72c34ee101288849e2",
+  "qualifies_comparison": true,
+  "resources": {
+    "address_space_limit_bytes": 2147483648,
+    "cpu_cores": 1,
+    "peak_rss_bytes": 415170560,
+    "seconds": 2.049941513687372
+  },
+  "sources": {
+    "EWT/en_ewt-ud-dev.conllu": {
+      "corpus": "EWT",
+      "revision": "4dc8e10cf32352e11ab2c46e024b19853b91546e",
+      "sha256": "14a82ce2c4c4648c3e7c4efc76872c85c5f4c39643fcb7f9c91a45a58157a270",
+      "split": "EWT"
+    },
+    "EWT/en_ewt-ud-train.conllu": {
+      "corpus": "EWT",
+      "revision": "4dc8e10cf32352e11ab2c46e024b19853b91546e",
+      "sha256": "a049fc40822e21593ff89ccd0a4b081443f09fae71b61f813c624aa598f6c566",
+      "split": "train"
+    },
+    "GUM/en_gum-ud-dev.conllu": {
+      "corpus": "GUM",
+      "revision": "34d01cb603867d0c085896e8286a0fe01229fa37",
+      "sha256": "6625c7dcdf8440cc8d098aef13e84ed5585c7a9484c47a07ac9f15e73a6b02a6",
+      "split": "GUM"
+    },
+    "GUM/en_gum-ud-train.conllu": {
+      "corpus": "GUM",
+      "revision": "34d01cb603867d0c085896e8286a0fe01229fa37",
+      "sha256": "2c25ae2a7c51ac467777eeeb0beae46b46e389c5e8c5d6f8a0513b0e0f7683af",
+      "split": "train"
+    },
+    "PUD/en_pud-ud-test.conllu": {
+      "corpus": "PUD",
+      "revision": "6e328e8195c04a297c1e375d21fe663be1ce6178",
+      "sha256": "63eb7eca373bd45912c01f15f1e445d5cdd41245f20da1669474728e484e096d",
+      "split": "PUD"
+    }
+  },
+  "training_unique": 3498
+}
