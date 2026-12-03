@@ -28,16 +28,18 @@ def file_hash(path):
     return sha(path.read_bytes())
 
 
-def put_image(record, blobs, archive, member, case, label, area):
+def put_image(record, blobs, archive, member, case, label, area, *, native=False):
     original = archive.read(member)
     require(sha(original) + ".png" == member, "Native image digest differs")
     with Image.open(BytesIO(original)) as im:
         original_size = im.size
-    compact = compact_rows(original)
-    data = raw_png(compact)
+    data, size = original, original_size
+    if not native:
+        compact = compact_rows(original)
+        data, size = raw_png(compact), compact.size
     x, y, w, h = area
-    scale = min(w / compact.width, h / compact.height, 1)
-    width, height = compact.width * scale, compact.height * scale
+    scale = min(w / size[0], h / size[1], 1)
+    width, height = size[0] * scale, size[1] * scale
     record["details"].append(
         dict(
             case=case,
@@ -126,10 +128,21 @@ def history_material():
         ["First native loss", 533, 27, 121, 18, 13, "head"],
         ["Raw", 348, 67, 56, 17, 13, "axis"],
         ["Norm.", 348, 106, 58, 17, 13, "axis"],
+        [
+            "e   Changing the scope of a UMing question on the same page",
+            0,
+            149,
+            654,
+            21,
+            17,
+            "head",
+        ],
+        ["Bronze only", 1, 173, 114, 16, 13, "axis"],
+        ["Full history and gloss", 117, 173, 535, 16, 13, "axis"],
     ]
     record["layout"] = dict(
         width=656,
-        height=150,
+        height=215,
         labels=labels,
         table=dict(x=0, y=48, columns=[68, 44, 54, 75, 44, 54], height=88, size=12),
     )
@@ -151,6 +164,29 @@ def history_material():
                 put_image(
                     record, blobs, z, trial[mode]["output"], case, mode, (x, y, 117, 34)
                 )
+    record["scope"] = scope_outcomes()
+    record["notes"] += (
+        " Panel e reproduces the complete, unmodified output files of the normalized shared reader for contrast zh-03 on the catalogue page for 言. Both answers stopped. Original archive: references/evidence/history_scope_transfer/images.zip."
+    )
+    folder = EVIDENCE / "history_scope_transfer"
+    with ZipFile(folder / "images.zip") as archive:
+        for task, x, cells in (("bronze", 1, 5), ("full", 117, 38)):
+            member = record["scope"]["uming_replies"][task]
+            # Both outputs use the same scale and keep their original cell spacing.
+            put_image(
+                record,
+                blobs,
+                archive,
+                member,
+                "zh-03/uming/yan",
+                task,
+                (x, 193, cells * 14, 17),
+                native=True,
+            )
+            require(
+                record["details"][-1]["original_size"] == [32 * cells, 32],
+                "Scope output length differs",
+            )
     return record, blobs
 
 
@@ -186,6 +222,42 @@ def scope_outcomes():
                 == measured["correct_pairs"][arm],
                 "Scope recount differs",
             )
+    failure_path = EVIDENCE / "history_scope_failure/decomposition.json"
+    audit = read(failure_path)
+    for name, digest in audit["input_sha256"].items():
+        require(file_hash(folder / name) == digest, "Scope audit input differs")
+    categories = Counter()
+    for frame in audit["frames"]:
+        shared = frame["arms"]["normalized_shared"]
+        first, second = shared["requests"]
+        # The intended cue must give the exact target and a stop on each page.
+        for request in frame["requests"]:
+            vector = audit["response_map"][str(request["intended"])]
+            require(
+                vector == [[target, True] for target in request["target"]],
+                "Intended cue output differs",
+            )
+        if first["exact"] and second["exact"]:
+            category = "success"
+        elif first["cue"] == second["cue"]:
+            require(
+                not any(frame["equal_targets"].values()),
+                "Common cue with equal targets",
+            )
+            category = "common_cue_different_targets"
+        elif any(q["cue"] != q["intended"] for q in shared["requests"]):
+            category = "wrong_cue_on_failed_request"
+        else:
+            category = "intended_cue_physical"
+        require(category == shared["stage"], "Failure classification differs")
+        categories[category] += 1
+    pooled = audit["tables"]["pooled"]
+    require(
+        len({f["key"] for f in audit["frames"]}) == pooled["n"] == 36
+        and categories == Counter(pooled["normalized_shared"]["stages"]),
+        "Failure totals differ",
+    )
+    replies = {}
     with ZipFile(folder / "images.zip") as archive:
         for task in ("bronze", "full"):
             (row,) = (
@@ -195,6 +267,10 @@ def scope_outcomes():
                 == ("zh-03", "uming", "yan", task)
             )
             member = row["arms"]["normalized_shared"]["output"]
+            replies[task] = member
+            require(
+                row["arms"]["normalized_shared"]["stopped"], "Scope reply did not stop"
+            )
             require(
                 row["target"] == member
                 and archive.read(member)
@@ -206,6 +282,10 @@ def scope_outcomes():
     return dict(
         result=file_hash(folder / "result.json"),
         scores=file_hash(folder / "scores.json"),
+        archive=actual["images_sha256"],
+        audit=file_hash(failure_path),
+        failure_counts=pooled["normalized_shared"]["stages"],
+        uming_replies=replies,
         promote=actual["promote"],
         conditions=actual["conditions"],
     )

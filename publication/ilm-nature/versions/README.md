@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-03 | [27ed93d7](https://github.com/lachlanchen/ImagizedLanguageModel/tree/27ed93d7/publication/ilm-nature) | [Opening choice and historical scope, 31 pages](2026-12-03-27ed93d7/reading.pdf) | [Manuscript source](2026-12-03-27ed93d7/source.zip) and the preceding typeface panel |
 | 2026-12-03 | [04ba3bf8](https://github.com/lachlanchen/ImagizedLanguageModel/commit/04ba3bf8) | [Copying the second clause opening, 30 pages](2026-12-03-04ba3bf8/reading.pdf) | Four reachable references among 256 pages and one complete free reply among 32 |
 | 2026-12-03 | [cf414b4b](https://github.com/lachlanchen/ImagizedLanguageModel/commit/cf414b4b) | [Learned subject reuse, 29 pages](2026-12-03-cf414b4b/reading.pdf) | Figure 17 shows the first GUM gain, first EWT loss and the full-source band failure |
 | 2026-12-03 | [507dc4c0](https://github.com/lachlanchen/ImagizedLanguageModel/commit/507dc4c0) | [Marked event arguments, 29 pages](2026-12-03-507dc4c0/reading.pdf) | Direct head selection, the supplied governor and historical substitutions |
