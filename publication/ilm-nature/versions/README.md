@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-04 | [8790431e](https://github.com/lachlanchen/ImagizedLanguageModel/commit/8790431e) | [Coordination and paired neural revisions, 33 pages](2026-12-04-8790431e/reading.pdf) | [Complete typesetting source and figures](2026-12-04-8790431e/source.zip) |
 | 2026-12-03 | [4b935695](https://github.com/lachlanchen/ImagizedLanguageModel/commit/4b935695) | [Historical scope and opening choice, 31 pages](2026-12-03-4b935695/reading.pdf) | [Complete typesetting source and figures](2026-12-03-4b935695/source.zip) |
 | 2026-12-03 | [27ed93d7](https://github.com/lachlanchen/ImagizedLanguageModel/tree/27ed93d7/publication/ilm-nature) | [Opening choice and historical scope, 31 pages](2026-12-03-27ed93d7/reading.pdf) | [Manuscript source](2026-12-03-27ed93d7/source.zip) and the preceding typeface panel |
 | 2026-12-03 | [04ba3bf8](https://github.com/lachlanchen/ImagizedLanguageModel/commit/04ba3bf8) | [Copying the second clause opening, 30 pages](2026-12-03-04ba3bf8/reading.pdf) | Four reachable references among 256 pages and one complete free reply among 32 |

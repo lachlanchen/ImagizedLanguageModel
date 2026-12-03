@@ -1,0 +1,424 @@
+{
+  "affinity": [
+    4
+  ],
+  "bindings": {
+    "models": {
+      "ordinary": {
+        "complete.json": "5ce0220945cd20ab97e416da458b2d6917cec17fc092738dec051daf53df620c",
+        "model.safetensors": "d22632ce5d39a9e66a95362f3be87ea9cf1280b2a68911265f0d4262d07c76aa",
+        "motor_members": {
+          "bank.json": "1b91e94347fe0433221492b7517ab7844ba4d943674df77d56bb34f5434922be",
+          "edits.json": "a7247086961a2bc3db545b5e60d65f7691935bd4b0d0dac1e064eb8af4a42f58",
+          "glyphs.npy": "540ebadb7d21bcdc1e669b7a04a7aba137b05c8878c58d9ab06ae9241bcb6513"
+        },
+        "motors.zip": "49f2a294ce18c41172ffa99e85d3cdbebece878d8c1df8bb4e53337a33e3a5f9"
+      },
+      "paired": {
+        "complete.json": "ca501ecd9e87d18535ccfe36a66187c439135ddf65f77725cd0db71366e68c09",
+        "model.safetensors": "cbd5980c18994723576ed1d5959407a04e652dd9ccc083ae40ae50d59e72de6a",
+        "motor_members": {
+          "bank.json": "1b91e94347fe0433221492b7517ab7844ba4d943674df77d56bb34f5434922be",
+          "edits.json": "a7247086961a2bc3db545b5e60d65f7691935bd4b0d0dac1e064eb8af4a42f58",
+          "glyphs.npy": "540ebadb7d21bcdc1e669b7a04a7aba137b05c8878c58d9ab06ae9241bcb6513"
+        },
+        "motors.zip": "4fc43fc13155158d6d1f497b6b4a4b7782394ad9b5be382e2344bcf3e73b7331"
+      }
+    },
+    "prepared_manifest": "4af455aa29be725cda15a50f562933c2d23c96685b4ad4b527f9b763dba8c9bf",
+    "scored_packet": {
+      "answers.zip": "eb0985a604cea4f6ff61eb75909b0f00c43ccb312b9e440ae695bfc94c48f86e",
+      "emissions.json": "edafa4fd981f57c045ae52b78f2ae22dad6e567590be7c29a9f3d2667b5e515d",
+      "review.zip": "0bb45ef64d6dc38e79ea4f380453a6aaaf54fc61d9134673a4ed567f6fc0496b"
+    },
+    "scored_result": "6732ca83b46e2999bba4191620848ab86b2c8f5f900df79020b8db6fea9d9893",
+    "source_archives": {
+      "grounded_ink_pages": "d51da23d4d0916c6331c2613da404bdb415917153e8bb8b349e7000d7690d1b7",
+      "visual_boundary_origins": "b2ec980a1948d604e2af5fcf9078f5000d3a631bc19a2c93e238c552f9eb5de2"
+    },
+    "terminal_release": "df54bfa862892060400764aed0f3ecf84e1cfa7a7562f47974a1b92bd3b9ca03"
+  },
+  "cli": [
+    {
+      "arm": "ordinary",
+      "case": "origin/000",
+      "input_sha256": "12b1807547162c04e99e7b4abd8205ac9b2be7e3b97cf9d2dc01c50e2a73af89",
+      "output_sha256": "2f8c758ede2ac2deebd9b03909d99a1e61b1c424fde89b917b52315bc6e5fe82",
+      "panel": "origin",
+      "reference_sha256": "2f8c758ede2ac2deebd9b03909d99a1e61b1c424fde89b917b52315bc6e5fe82",
+      "same_bytes": true,
+      "same_pixels": true,
+      "sentences": 1,
+      "steps": 100,
+      "stopped": false
+    },
+    {
+      "arm": "paired",
+      "case": "origin/000",
+      "input_sha256": "12b1807547162c04e99e7b4abd8205ac9b2be7e3b97cf9d2dc01c50e2a73af89",
+      "output_sha256": "0b63c9e3328e1abcc8de77fc7cf785b7efb6671901fb417c290cff8867e2e744",
+      "panel": "origin",
+      "reference_sha256": "0b63c9e3328e1abcc8de77fc7cf785b7efb6671901fb417c290cff8867e2e744",
+      "same_bytes": true,
+      "same_pixels": true,
+      "sentences": 1,
+      "steps": 100,
+      "stopped": false
+    },
+    {
+      "arm": "ordinary",
+      "case": "natural-edits/00/hypothetical",
+      "input_sha256": "bc97c17973b19004903c95293feb11efa93fe469b37868b2e65d18cac2c47ed4",
+      "output_sha256": "73078f1ee39dc47fa8b8b178958e079d679aa1f8c8f235b4c7cb2d4d90354bb1",
+      "panel": "natural-edits",
+      "reference_sha256": "73078f1ee39dc47fa8b8b178958e079d679aa1f8c8f235b4c7cb2d4d90354bb1",
+      "same_bytes": true,
+      "same_pixels": true,
+      "sentences": 1,
+      "steps": 100,
+      "stopped": false
+    },
+    {
+      "arm": "paired",
+      "case": "natural-edits/00/hypothetical",
+      "input_sha256": "bc97c17973b19004903c95293feb11efa93fe469b37868b2e65d18cac2c47ed4",
+      "output_sha256": "5cb5a178ba88e1a5e6dcce91b640046ffa3893bb70cf80dfb4478215c7afb83b",
+      "panel": "natural-edits",
+      "reference_sha256": "5cb5a178ba88e1a5e6dcce91b640046ffa3893bb70cf80dfb4478215c7afb83b",
+      "same_bytes": true,
+      "same_pixels": true,
+      "sentences": 1,
+      "steps": 100,
+      "stopped": false
+    }
+  ],
+  "optical": {
+    "bank_words": 3428,
+    "feature_components": 200,
+    "palette_glyphs": 936,
+    "panels": {
+      "natural-edits": {
+        "ending": {
+          "attached_period": 24
+        },
+        "first": {
+          "ascii_upper": 24
+        },
+        "pages": 24,
+        "source_words": {
+          "max": 71,
+          "min": 11
+        },
+        "totals": {
+          "bank_words": 387,
+          "blank_lines": 0,
+          "cells": 3924,
+          "contiguous_parent": 24,
+          "longer_than_observed_train_max": 3,
+          "mixed_punctuation_runs": 146,
+          "not_in_catalog": 170,
+          "ordered_parent": 24,
+          "over_page_limit": 0,
+          "over_word_limit": 0,
+          "punctuation_only_runs": 2,
+          "unseen_palette_cells": 5,
+          "unseen_train_cells": 63,
+          "unseen_train_words": 176,
+          "words": 727
+        }
+      },
+      "origin": {
+        "ending": {
+          "attached_period": 23,
+          "other_final_punctuation": 1
+        },
+        "first": {
+          "ascii_upper": 22,
+          "other": 2
+        },
+        "pages": 24,
+        "source_words": {
+          "max": 49,
+          "min": 8
+        },
+        "totals": {
+          "bank_words": 342,
+          "blank_lines": 0,
+          "cells": 3083,
+          "contiguous_parent": 24,
+          "longer_than_observed_train_max": 0,
+          "mixed_punctuation_runs": 110,
+          "not_in_catalog": 123,
+          "ordered_parent": 24,
+          "over_page_limit": 0,
+          "over_word_limit": 0,
+          "punctuation_only_runs": 2,
+          "unseen_palette_cells": 11,
+          "unseen_train_cells": 63,
+          "unseen_train_words": 125,
+          "words": 613
+        }
+      }
+    },
+    "prepared_words": 438372
+  },
+  "periodicity": "Longest exact terminal cycle of period 1 through 16 including controls, at least three complete periods and at least twelve emitted steps.",
+  "rss_bytes": 918474752,
+  "seconds": 42.531386020593345,
+  "source_files": {
+    "ilm/visual_lm/discofuse_writer.py": "d1cb4bdb1743dfc89846e0657027458148bf352becdf7b455bb37ee990b491a8",
+    "ilm/visual_lm/discourse_actions.py": "dde1c3139bd4707f667192eb9e48d2bdb8a85b64dfa93443a10c45ac72e324b1",
+    "ilm/visual_lm/natural_reason.py": "7c945a582aa0316b746b50faf27a37cbc1849d17c962cf8b98676972b137849a",
+    "scripts/audit_discourse_transfer_inputs.py": "e6d78839c2c8d1f3eb66e273cd1f80c7eb0e5612dea08b31fada8c8cab8a9f2d",
+    "scripts/etym/prepare_discourse_twins.py": "f9c8c862f468f97ecb15303cd34adb739780fcf38d622a76f1a52fbb1889cd36",
+    "scripts/evaluate_discourse_twins.py": "04ec90e0349988db639bc74ab1ecf983a3063136e1fb2a039b8cea3a59932db5",
+    "scripts/transfer_discourse_twins.py": "f88baec2a80739680d498bac9b3319a67e428ab3e8468bda40be3ff49d8a92fa"
+  },
+  "trace_reconstruction": {
+    "natural-edits": {
+      "ordinary": {
+        "breaks_per_page": {
+          "0": 24
+        },
+        "counts": {
+          "at_least_one_repeated_word": 24,
+          "at_limit": 24,
+          "final_token_is_last_source": 12,
+          "pages": 24,
+          "periodic_suffix": 18,
+          "stops": 0,
+          "total_breaks": 0,
+          "with_break": 0
+        },
+        "distinct_output_words": {
+          "max": 51,
+          "min": 11
+        },
+        "first_break_step_histogram": {},
+        "periodic_tail_steps": {
+          "max": 96,
+          "min": 19
+        },
+        "terminal_period": {
+          "1": 9,
+          "11": 1,
+          "14": 1,
+          "2": 4,
+          "3": 1,
+          "9": 2
+        }
+      },
+      "paired": {
+        "breaks_per_page": {
+          "0": 24
+        },
+        "counts": {
+          "at_least_one_repeated_word": 24,
+          "at_limit": 24,
+          "final_token_is_last_source": 19,
+          "pages": 24,
+          "periodic_suffix": 23,
+          "stops": 0,
+          "total_breaks": 0,
+          "with_break": 0
+        },
+        "distinct_output_words": {
+          "max": 46,
+          "min": 11
+        },
+        "first_break_step_histogram": {},
+        "periodic_tail_steps": {
+          "max": 95,
+          "min": 19
+        },
+        "terminal_period": {
+          "1": 18,
+          "11": 2,
+          "2": 2,
+          "3": 1
+        }
+      }
+    },
+    "origin": {
+      "ordinary": {
+        "breaks_per_page": {
+          "0": 24
+        },
+        "counts": {
+          "at_least_one_repeated_word": 24,
+          "at_limit": 24,
+          "final_token_is_last_source": 16,
+          "pages": 24,
+          "periodic_suffix": 22,
+          "stops": 0,
+          "total_breaks": 0,
+          "with_break": 0
+        },
+        "distinct_output_words": {
+          "max": 45,
+          "min": 8
+        },
+        "first_break_step_histogram": {},
+        "periodic_tail_steps": {
+          "max": 99,
+          "min": 12
+        },
+        "terminal_period": {
+          "1": 13,
+          "13": 1,
+          "2": 2,
+          "3": 2,
+          "6": 3,
+          "8": 1
+        }
+      },
+      "paired": {
+        "breaks_per_page": {
+          "0": 24
+        },
+        "counts": {
+          "at_least_one_repeated_word": 24,
+          "at_limit": 24,
+          "final_token_is_last_source": 20,
+          "pages": 24,
+          "periodic_suffix": 20,
+          "stops": 0,
+          "total_breaks": 0,
+          "with_break": 0
+        },
+        "distinct_output_words": {
+          "max": 45,
+          "min": 8
+        },
+        "first_break_step_histogram": {},
+        "periodic_tail_steps": {
+          "max": 92,
+          "min": 28
+        },
+        "terminal_period": {
+          "1": 18,
+          "13": 1,
+          "2": 1
+        }
+      }
+    }
+  },
+  "training_cli_selection": "First prepared original plus every original ending in a multi-cell run with final period glyph.",
+  "training_original_cli": [
+    {
+      "arms": {
+        "ordinary": {
+          "input_sha256": "71d6ba73cef7590bec194a1b1c4aba7b32dbc0d7a50a7ad8d4d10e390c330149",
+          "output_sha256": "1db2bf20ca5674c3c65c0c8845c827ae6d77a85d8944b43d0aa70e75245bc97a",
+          "reference_sha256": "1db2bf20ca5674c3c65c0c8845c827ae6d77a85d8944b43d0aa70e75245bc97a",
+          "same_bytes": true,
+          "same_pixels": true,
+          "sentences": 2,
+          "steps": 20,
+          "stopped": true
+        },
+        "paired": {
+          "input_sha256": "71d6ba73cef7590bec194a1b1c4aba7b32dbc0d7a50a7ad8d4d10e390c330149",
+          "output_sha256": "1db2bf20ca5674c3c65c0c8845c827ae6d77a85d8944b43d0aa70e75245bc97a",
+          "reference_sha256": "1db2bf20ca5674c3c65c0c8845c827ae6d77a85d8944b43d0aa70e75245bc97a",
+          "same_bytes": true,
+          "same_pixels": true,
+          "sentences": 2,
+          "steps": 20,
+          "stopped": true
+        }
+      },
+      "final_run_cells": 1,
+      "final_run_only_punctuation": true,
+      "training_original_id": 0
+    },
+    {
+      "arms": {
+        "ordinary": {
+          "input_sha256": "ad920f58e348060388ba491db104781dc30cacf9f54e466685b97d5e87b3c423",
+          "output_sha256": "aeeeb466364598223caba88cc7c50169bcef5b55e4f49f17adb3c6f42f44ca7d",
+          "reference_sha256": "06c2c201eff06da425f0f2fe6b1d8f016a2e8a68d2801193b143c846ede309b7",
+          "same_bytes": false,
+          "same_pixels": false,
+          "sentences": 1,
+          "steps": 100,
+          "stopped": false
+        },
+        "paired": {
+          "input_sha256": "ad920f58e348060388ba491db104781dc30cacf9f54e466685b97d5e87b3c423",
+          "output_sha256": "57617c8f8806cae7c823096364a739399ccd9d682a693921b527192b6cd32894",
+          "reference_sha256": "06c2c201eff06da425f0f2fe6b1d8f016a2e8a68d2801193b143c846ede309b7",
+          "same_bytes": false,
+          "same_pixels": false,
+          "sentences": 1,
+          "steps": 100,
+          "stopped": false
+        }
+      },
+      "final_run_cells": 4,
+      "final_run_only_punctuation": false,
+      "training_original_id": 2995
+    },
+    {
+      "arms": {
+        "ordinary": {
+          "input_sha256": "55ee687644b62d00158f15e79af6a0c94444fa5d355750532efdf8135d4a2b5b",
+          "output_sha256": "c0a3ead8574dd33f6ed206f0571098bf151393b4b4bff66592f1eef52e1d026c",
+          "reference_sha256": "f2662cc1db9d9b9c95812649a53502d2f536126e76d466a0e1eab4942540b5dd",
+          "same_bytes": false,
+          "same_pixels": false,
+          "sentences": 2,
+          "steps": 40,
+          "stopped": true
+        },
+        "paired": {
+          "input_sha256": "55ee687644b62d00158f15e79af6a0c94444fa5d355750532efdf8135d4a2b5b",
+          "output_sha256": "034fdc1fa40173da41db37e555982c7621176cbb8e7ec51f24d1fc9a5d1425fd",
+          "reference_sha256": "f2662cc1db9d9b9c95812649a53502d2f536126e76d466a0e1eab4942540b5dd",
+          "same_bytes": false,
+          "same_pixels": false,
+          "sentences": 2,
+          "steps": 100,
+          "stopped": false
+        }
+      },
+      "final_run_cells": 4,
+      "final_run_only_punctuation": false,
+      "training_original_id": 775420
+    }
+  ],
+  "training_originals": {
+    "first": {
+      "ascii_lower": 1880,
+      "ascii_upper": 993482,
+      "other": 4638
+    },
+    "first_target_ending": {
+      "other_final_punctuation": 119,
+      "standalone_period": 999880,
+      "unmarked": 1
+    },
+    "length": {
+      "max": 50,
+      "min": 8
+    },
+    "mixed_punctuation_runs": 312231,
+    "originals": 1000000,
+    "punctuation_only_runs": 2765201,
+    "second_target_ending": {
+      "attached_period": 3,
+      "other_final_punctuation": 500,
+      "standalone_period": 999491,
+      "standalone_question": 1,
+      "unmarked": 5
+    },
+    "source_ending": {
+      "attached_period": 2,
+      "other_final_punctuation": 619,
+      "standalone_period": 999375,
+      "standalone_question": 1,
+      "unmarked": 3
+    },
+    "words": 26389154
+  }
+}
