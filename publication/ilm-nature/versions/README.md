@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-04 | [4c29420c](https://github.com/lachlanchen/ImagizedLanguageModel/commit/4c29420c) | [Standalone Wikipedia revisions, 36 pages](2026-12-04-4c29420c/reading.pdf) | [Typesetting source and figures](2026-12-04-4c29420c/source.zip) |
 | 2026-12-04 | [76eab109](https://github.com/lachlanchen/ImagizedLanguageModel/commit/76eab109) | [Punctuation and dictionary meaning, 35 pages](2026-12-04-76eab109/reading.pdf) | [Typesetting source and figures](2026-12-04-76eab109/source.zip) |
 | 2026-12-04 | [25481a03](https://github.com/lachlanchen/ImagizedLanguageModel/commit/25481a03) | [Native dictionary transfer, 34 pages](2026-12-04-25481a03/reading.pdf) | [Typesetting source and figures](2026-12-04-25481a03/source.zip) |
 | 2026-12-04 | [8790431e](https://github.com/lachlanchen/ImagizedLanguageModel/commit/8790431e) | [Coordination and paired neural revisions, 33 pages](2026-12-04-8790431e/reading.pdf) | [Complete typesetting source and figures](2026-12-04-8790431e/source.zip) |
