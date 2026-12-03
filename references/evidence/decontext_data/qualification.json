@@ -1,0 +1,69 @@
+{
+  "across_split_identity_collisions": 0,
+  "audit_grades": {
+    "both": 16,
+    "resolved": 22,
+    "stands_alone": 7,
+    "supported": 17
+  },
+  "audit_sizes": {
+    "DONE": 24,
+    "IMPOSSIBLE": 8,
+    "UNNECESSARY": 8
+  },
+  "bindings": {
+    "audit_roster.json": "947a1a8d60107fa859d22cf6504af938bcb5b12410e9adf654f3c94003ee2a4a",
+    "preparation.json": "3eb050fac81cc222220a048401607c297026e505263e5a74dff9208a3b9776bd",
+    "training_audit.jsonl": "209f095cdbf2d633fb143a9a92250d93a7e9728a5c8914c396b5a3c269abe1b3"
+  },
+  "gates": {
+    "changed_train": {
+      "minimum": 1000,
+      "observed": 5360,
+      "passed": true
+    },
+    "grounded_resolved_changes": {
+      "minimum": 20,
+      "observed": 16,
+      "passed": false
+    },
+    "identity_train": {
+      "minimum": 256,
+      "observed": 2822,
+      "passed": true
+    },
+    "labeled_dev": {
+      "minimum": 100,
+      "observed": 1383,
+      "passed": true
+    },
+    "labeled_held": {
+      "minimum": 100,
+      "observed": 1869,
+      "passed": true
+    },
+    "standalone_controls": {
+      "minimum": 6,
+      "observed": 7,
+      "passed": true
+    }
+  },
+  "mirror_and_spans": {
+    "dev": {
+      "exact_spans": 1945,
+      "ordered_votes": 9725,
+      "rows": 1945
+    },
+    "held": {
+      "exact_spans": 1945,
+      "ordered_votes": 9725,
+      "rows": 1945
+    },
+    "train": {
+      "exact_spans": 11290,
+      "ordered_votes": 11290,
+      "rows": 11290
+    }
+  },
+  "qualified": false
+}
