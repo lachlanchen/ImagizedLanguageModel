@@ -776,3 +776,7 @@ open IlmTheory
 #print axioms IlmTheory.Alike.likeness_single_zero_or_one
 #print axioms IlmTheory.Alike.likeness_single_trans
 #print axioms IlmTheory.Alike.likeness_between
+#print axioms IlmTheory.Alike.evidence_ge_self
+#print axioms IlmTheory.Alike.evidence_mono
+#print axioms IlmTheory.Alike.estimate_error_le_of_finer
+#print axioms IlmTheory.Alike.blurred_between

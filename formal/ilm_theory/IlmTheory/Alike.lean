@@ -36,6 +36,10 @@ context was met.
 * `likeness_of_injective`, `evidence_exact`, `evidence_exact_unmet`: a code that tells every two
   contexts apart gives a context never met no evidence at all;
 * `evidence_pos_of_like`: a coarse code gives it evidence as soon as one context that was met is like it.
+* `blurred_between`, `evidence_ge_self`, `evidence_mono`, `estimate_error_le_of_finer`: a context whose
+  farthest sign is blurred stands between the context without that sign and the context with it: at
+  least the evidence of the longer, at most the evidence of the shorter, and its error is held by the
+  bound of the shorter.
 * `likeness_single_zero_or_one`, `likeness_single_trans`: one fixed code, a class, makes likeness all or
   nothing and transitive; `likeness_between`: a family of codes grades it.
 -/
@@ -360,6 +364,49 @@ theorem evidence_pos_of_like (K : X → X → ℝ) (m : X → ℝ) (x y : X) (hK
     _ ≤ ∑ z, K x z * m z :=
         Finset.single_le_sum (f := fun z => K x z * m z)
           (fun z _ => mul_nonneg (hK z) (hm z)) (Finset.mem_univ y)
+
+/-! ### Blurring a sign instead of dropping it -/
+
+/-- A context is like itself: under any likeness the evidence is at least how often the context itself
+was met. -/
+theorem evidence_ge_self (K : X → X → ℝ) (m : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y)
+    (hm : ∀ y, 0 ≤ m y) (h1 : K x x = 1) : m x ≤ evidence K m x := by
+  unfold evidence
+  calc m x = K x x * m x := by rw [h1, one_mul]
+    _ ≤ ∑ y, K x y * m y :=
+        Finset.single_le_sum (f := fun y => K x y * m y)
+          (fun y _ => mul_nonneg (hK y) (hm y)) (Finset.mem_univ x)
+
+/-- A coarser likeness gives more evidence. -/
+theorem evidence_mono (K K' : X → X → ℝ) (m : X → ℝ) (x : X) (hm : ∀ y, 0 ≤ m y)
+    (h : ∀ y, K x y ≤ K' x y) : evidence K m x ≤ evidence K' m x := by
+  unfold evidence
+  exact Finset.sum_le_sum fun y _ => mul_le_mul_of_nonneg_right (h y) (hm y)
+
+/-- A finer likeness is held by the bound of the coarser one: if every context that the coarser
+likeness joins to `x` has a rate within `ε`, the estimate under the finer one is within `ε`. -/
+theorem estimate_error_le_of_finer (K K' : X → X → ℝ) (m p : X → ℝ) (x : X)
+    (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (he : 0 < evidence K m x) (ε : ℝ)
+    (finer : ∀ y, K x y ≠ 0 → K' x y ≠ 0) (h : ∀ y, K' x y * m y ≠ 0 → |p y - p x| ≤ ε) :
+    |estimate K m p x - p x| ≤ ε := by
+  refine estimate_error_le_of_alike K m p x hK hm he ε fun y hy => h y ?_
+  exact mul_ne_zero (finer y (left_ne_zero_of_mul hy)) (right_ne_zero_of_mul hy)
+
+/-- A context whose farthest sign is blurred stands between the context without that sign and the
+context with it: it has at least the evidence of the longer context and at most that of the shorter.
+`K₁` is the likeness of the shorter context, `K₂` that of the blurred sign. -/
+theorem blurred_between (K₁ K₂ : X → X → ℝ) (m : X → ℝ) (x : X) (h1 : ∀ y, 0 ≤ K₁ x y)
+    (h2 : ∀ y, 0 ≤ K₂ x y) (h2' : ∀ y, K₂ x y ≤ 1) (hm : ∀ y, 0 ≤ m y) (s1 : K₁ x x = 1)
+    (s2 : K₂ x x = 1) :
+    m x ≤ evidence (fun a b => K₁ a b * K₂ a b) m x
+      ∧ evidence (fun a b => K₁ a b * K₂ a b) m x ≤ evidence K₁ m x := by
+  constructor
+  · exact evidence_ge_self (fun a b => K₁ a b * K₂ a b) m x
+      (fun y => mul_nonneg (h1 y) (h2 y)) hm (by simp [s1, s2])
+  · exact evidence_mono (fun a b => K₁ a b * K₂ a b) K₁ m x hm
+      (fun y => by
+        show K₁ x y * K₂ x y ≤ K₁ x y
+        nlinarith [h1 y, h2 y, h2' y])
 
 /-- One fixed code, a class: likeness is all or nothing. -/
 theorem likeness_single_zero_or_one (code : X → C) (x y : X) :

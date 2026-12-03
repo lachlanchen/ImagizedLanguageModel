@@ -6073,6 +6073,38 @@
    "audited": true
   },
   {
+   "id": "evidence_ge_self",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A context is like itself: under any likeness the evidence is at least how often the context itself was met.",
+   "statement": "theorem evidence_ge_self (K : X → X → ℝ) (m : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (h1 : K x x = 1) : m x ≤ evidence K m x",
+   "audited": true
+  },
+  {
+   "id": "evidence_mono",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A coarser likeness gives more evidence.",
+   "statement": "theorem evidence_mono (K K' : X → X → ℝ) (m : X → ℝ) (x : X) (hm : ∀ y, 0 ≤ m y) (h : ∀ y, K x y ≤ K' x y) : evidence K m x ≤ evidence K' m x",
+   "audited": true
+  },
+  {
+   "id": "estimate_error_le_of_finer",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A finer likeness is held by the bound of the coarser one: if every context that the coarser likeness joins to `x` has a rate within `ε`, the estimate under the finer one is within `ε`.",
+   "statement": "theorem estimate_error_le_of_finer (K K' : X → X → ℝ) (m p : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (he : 0 < evidence K m x) (ε : ℝ) (finer : ∀ y, K x y ≠ 0 → K' x y ≠ 0) (h : ∀ y, K' x y * m y ≠ 0 → |p y - p x| ≤ ε) : |estimate K m p x - p x| ≤ ε",
+   "audited": true
+  },
+  {
+   "id": "blurred_between",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A context whose farthest sign is blurred stands between the context without that sign and the context with it: it has at least the evidence of the longer context and at most that of the shorter. `K₁` is the likeness of the shorter context, `K₂` that of the blurred sign.",
+   "statement": "theorem blurred_between (K₁ K₂ : X → X → ℝ) (m : X → ℝ) (x : X) (h1 : ∀ y, 0 ≤ K₁ x y) (h2 : ∀ y, 0 ≤ K₂ x y) (h2' : ∀ y, K₂ x y ≤ 1) (hm : ∀ y, 0 ≤ m y) (s1 : K₁ x x = 1) (s2 : K₂ x x = 1) : m x ≤ evidence (fun a b => K₁ a b * K₂ a b) m x ∧ evidence (fun a b => K₁ a b * K₂ a b) m x ≤ evidence K₁ m x",
+   "audited": true
+  },
+  {
    "id": "likeness_single_zero_or_one",
    "module": "Alike",
    "kind": "theorem",
@@ -7721,9 +7753,21 @@
   {
    "source": "evidence_exact",
    "target": "evidence_exact_unmet"
+  },
+  {
+   "source": "estimate_error_le_of_alike",
+   "target": "estimate_error_le_of_finer"
+  },
+  {
+   "source": "evidence_ge_self",
+   "target": "blurred_between"
+  },
+  {
+   "source": "evidence_mono",
+   "target": "blurred_between"
   }
  ],
- "audited": 762,
+ "audited": 766,
  "sorry_free": true,
  "modules": [
   "Information",
