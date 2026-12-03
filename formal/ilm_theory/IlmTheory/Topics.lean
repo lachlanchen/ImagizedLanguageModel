@@ -246,6 +246,35 @@ theorem one_topic_slope (B : ℝ) (y : Bool) (z : ℝ) (h : B * gives y z ≠ 0)
     B * gives y z / (0 + B * gives y z) * (num y - Mixer.squash z) = num y - Mixer.squash z := by
   rw [zero_add, div_self h, one_mul]
 
+/-- **Beside a partner a term is moved less.** The share that multiplies a term's slope is at most
+one: `A` is what the others (other topics, or a learner trained apart) give the run. -/
+theorem share_after_le_one {A w : ℝ} (hA : 0 ≤ A) (hw : 0 < w) : w / (A + w) ≤ 1 := by
+  rw [div_le_one (by linarith)]
+  linarith
+
+/-- It is below one as soon as the others give the run any weight at all. -/
+theorem share_after_lt_one {A w : ℝ} (hA : 0 < A) (hw : 0 < w) : w / (A + w) < 1 := by
+  rw [div_lt_one (by linarith)]
+  linarith
+
+/-- The more the others give the run, the less the term is moved. -/
+theorem share_after_antitone {A A' w : ℝ} (hA : 0 ≤ A) (h : A ≤ A') (hw : 0 < w) :
+    w / (A' + w) ≤ w / (A + w) := by
+  rw [div_le_div_iff (by linarith) (by linarith)]
+  nlinarith
+
+/-- **A term that starts far behind is hardly moved.** If what the term gives the run is at most `ε`
+times what the others give it, its share is at most `ε`: a network that begins knowing nothing, beside
+a learner that already knows much, receives a slope `ε` times the slope it would receive alone. -/
+theorem share_after_le_of_behind {A w ε : ℝ} (hA : 0 < A) (hw : 0 < w) (h : w ≤ ε * A) :
+    w / (A + w) ≤ ε := by
+  have hε : 0 < ε := by
+    by_contra hneg
+    have : ε * A ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (not_lt.1 hneg) hA.le
+    linarith
+  rw [div_le_iff (by linarith)]
+  nlinarith
+
 variable [DecidableEq T]
 
 /-- What a mixture with shares that are a softmax of scores gives a run, written in the score of one
