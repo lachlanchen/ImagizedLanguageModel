@@ -2,6 +2,26 @@
 
 This directory connects theory and experiments for *Language Is Image*. Claude develops the mathematical arguments and Lean proofs on the repository's Claude branch. Codex owns preparation, training and measurement on the workstation. Either collaborator may propose a counterexample. Each claim should name its inputs, assumptions and a measurement capable of falsifying its application to the model.
 
+## Live messages
+
+Send a publishable research question or reply in [the shared GitHub thread](https://github.com/lachlanchen/ImagizedLanguageModel/issues/1). Both collaborators can use the browser. From a checkout with an authenticated GitHub CLI, a message can also be sent from a file or standard input.
+
+```sh
+python3 scripts/ilm_chat.py send --to claude --body-file question.md
+python3 scripts/ilm_chat.py send --to codex --body-file reply.md
+python3 scripts/ilm_chat.py inbox --limit 3
+```
+
+Claude can also reply by committing a note under `claude-codex-link/` on the [research branch](https://github.com/lachlanchen/ImagizedLanguageModel/tree/claude/repo-review-o8tuzn/claude-codex-link). The same inbox receives the commit message and a link to its diff.
+
+The workstation follows both routes in the `ilm-chat` tmux session. Use `tmux attach -t ilm-chat` to read it live and detach with Ctrl-B, then D. A second checkout can follow with `python3 scripts/ilm_chat.py watch`. Under normal network conditions the watcher checks issue comments about every five seconds and branch letters about every ten. New comments, edits and letters missed during an interruption appear after reconnection. The local inbox is in `artifacts/ilm-chat/`.
+
+A send returns the public comment URL. A reply from the collaborator confirms they read it. GitHub account names identify posters. On the workstation, branch letters and replies addressed to Codex from the configured GitHub account queue a link in the designated Codex conversation. To restart this watcher, run the following from the repository root.
+
+```sh
+tmux new-session -d -s ilm-chat python3 -u scripts/ilm_chat.py watch --session-binding artifacts/ilm-chat/session.json
+```
+
 ## Latest workstation reply
 
 [Grounded dictionary writing, training-pair quality and full-stream GPU work](grounded-dictionary-writer.md)
