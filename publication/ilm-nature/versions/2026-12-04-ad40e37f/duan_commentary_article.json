@@ -1,0 +1,193 @@
+{
+  "edition": "Which clause does Duan Yucai's note explain?",
+  "pages": 39,
+  "figures": 37,
+  "baseline_commit": "059b38a2064e23ee6d076968c761b0ce8a0c61bb",
+  "baseline_pdf": "13623e97f042205ea6be90e61636facdb2e6b6256c10875bc41900ee684d5d3c",
+  "baseline_sources": "13d8a4a1095a97da9f624cef3a30fb2a80384726837a8eab4619abe106d8fdce",
+  "baseline_rebuilt_identical_pages": 38,
+  "aliases": [
+    "manuscript.pdf",
+    "visual_language_paper.pdf"
+  ],
+  "reading_sha256": "5940bb5b9bf7bd4c28595c103850e5ed10316aa81750c00f064fcce648ef2af7",
+  "figure_index_sha256": "5f56bacccfccfb80e4d4cb284194d07b8b63f9fae8fb8469a5d65210dd26b9b3",
+  "figure36": {
+    "page": 38,
+    "editable_native_table": true,
+    "original_png_instances": 6,
+    "whole_unchanged_pngs": true,
+    "receipt": "132f14ab20df9cdd45d9146a8148e1c4f0f029e1b52a86529983a7d136c143a2",
+    "exports": {
+      ".pptx": "ffb13c83f63657aaa3c61d9b6c93414c81936d847fef26d3d60f284ca9519f23",
+      ".pdf": "06d4789949cc6ffee27905fb500d4545d7d312960bf9a1c0b2d2c4641ad4862f",
+      ".png": "49e29ba8b85392a6b9c374599b8dd2273df4a28a2352ebbc19dd77a41bec63c5"
+    },
+    "primary_pixels": "9e8497fdd1347795f94dcf4fe373ede0c5e0f684167ebc9897872dd047e248ca",
+    "independent_specimens": "a9f08f26dc3b26f4ca352eb84f4753855b3610332edcc403053fac2bd7225262",
+    "primary_members": [
+      "test/00000/note-00.png",
+      "test/00000/reply-00.png",
+      "test/00000/reply-01.png",
+      "test/00021/note-02.png",
+      "test/00021/reply-00.png",
+      "test/00021/reply-02.png"
+    ],
+    "selection": {
+      "first_gain": "duan/35/note/0",
+      "first_loss": "duan/634/note/2"
+    }
+  },
+  "independent_score": "ad60cbaefa01414a6a899c94dc1b7398f0a93b242727082b83f90de0fc44aba6",
+  "replay": {
+    "external_cli": [
+      {
+        "arm": "learned",
+        "id": "duan/35/note/0",
+        "output_sha256": "d9f8f7818b84549da6e2db824cf77e32cfdb848a799f33ed7e27741505cf0d1c"
+      },
+      {
+        "arm": "lexical",
+        "id": "duan/35/note/0",
+        "output_sha256": "ce1f15eed4c252edcb282ae9f81e174fb6f85a19d0d9d166f5a715fa72c4f869"
+      },
+      {
+        "arm": "first",
+        "id": "duan/35/note/0",
+        "output_sha256": "d9f8f7818b84549da6e2db824cf77e32cfdb848a799f33ed7e27741505cf0d1c"
+      },
+      {
+        "arm": "exchanged",
+        "id": "duan/35/note/0",
+        "output_sha256": "ce1f15eed4c252edcb282ae9f81e174fb6f85a19d0d9d166f5a715fa72c4f869"
+      },
+      {
+        "arm": "learned",
+        "id": "duan/1470/note/0",
+        "output_sha256": "754be8e96db5586cb197dad73012a86d79c143afce8152cd2d1a5106ca9f7ab4"
+      },
+      {
+        "arm": "lexical",
+        "id": "duan/1470/note/0",
+        "output_sha256": "754be8e96db5586cb197dad73012a86d79c143afce8152cd2d1a5106ca9f7ab4"
+      },
+      {
+        "arm": "first",
+        "id": "duan/1470/note/0",
+        "output_sha256": "754be8e96db5586cb197dad73012a86d79c143afce8152cd2d1a5106ca9f7ab4"
+      },
+      {
+        "arm": "exchanged",
+        "id": "duan/1470/note/0",
+        "output_sha256": "bf9938674825dcd92b8fae333bae4d93de00e00ced606f191d59b8b57b15cb10"
+      }
+    ],
+    "frozen_donor_predictions": 1002,
+    "normal_interface_predictions": 3006,
+    "source_notes": 1002,
+    "unique_archive_members": 2451
+  },
+  "notes": 1000,
+  "headwords": 409,
+  "test": {
+    "exchanged": {
+      "correct": 91,
+      "entry_macro": 0.08439282803585982,
+      "headword_macro": 0.08439282803585982,
+      "note_accuracy": 0.091
+    },
+    "first": {
+      "correct": 374,
+      "entry_macro": 0.3984922575387123,
+      "headword_macro": 0.3984922575387123,
+      "note_accuracy": 0.374
+    },
+    "learned": {
+      "correct": 820,
+      "entry_macro": 0.8459657701711492,
+      "headword_macro": 0.8459657701711492,
+      "note_accuracy": 0.82
+    },
+    "lexical": {
+      "correct": 696,
+      "entry_macro": 0.72159739201304,
+      "headword_macro": 0.72159739201304,
+      "note_accuracy": 0.696
+    }
+  },
+  "headword_paired": {
+    "bootstrap95": [
+      0.09621026894865527,
+      0.15248675631621839
+    ],
+    "draws": 10000,
+    "learned_minus_exchanged": 0.7615729421352894,
+    "learned_minus_lexical": 0.12436837815810921,
+    "nonliteral_learned_minus_lexical": 0.13659331703341485,
+    "seed": 20261204
+  },
+  "render_review": {
+    "overview_pages": 39,
+    "focus_pages": [
+      1,
+      4,
+      37,
+      38,
+      39
+    ],
+    "unchanged_page_pixels": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "footer_clearance_points": {
+      "1": 23.9,
+      "4": 247.7,
+      "37": 54.4,
+      "38": 122.5,
+      "39": 28.3
+    },
+    "figure36_external_links": [
+      "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/datasets/ilm_etym/README.md",
+      "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/evidence/duan_commentary/score.json",
+      "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/evidence/duan_commentary/specimens.zip"
+    ],
+    "earlier_link_destination_page": 38
+  },
+  "local_delivery": {
+    "file": "Projects/ILM/ILM_Manuscript_LATEST.pdf",
+    "sha256": "5940bb5b9bf7bd4c28595c103850e5ed10316aa81750c00f064fcce648ef2af7"
+  }
+}

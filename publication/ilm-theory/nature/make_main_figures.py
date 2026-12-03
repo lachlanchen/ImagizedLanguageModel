@@ -21,7 +21,7 @@ EV = HERE.parents[2] / "references/evidence"
 FIG = HERE / "figures"
 BLOCK = 4096
 # proof modules about a writer that answers from a pictured page: companion work, not used by this article
-COMPANION = {"Graph", "Requests", "Reply", "Absence", "Binding", "Free", "Exchange", "Routes", "SpanEnd", "OpeningChoice", "Selector", "ScopePairs", "StandaloneEdit", "EditUtility"}
+COMPANION = {"Graph", "Requests", "Reply", "Absence", "Binding", "Free", "Exchange", "Routes", "SpanEnd", "OpeningChoice", "Selector", "ScopePairs", "StandaloneEdit", "EditUtility", "RasterEscape"}
 
 MODEL = r"""\begin{tikzpicture}[font=\sffamily\tiny, >=Stealth, x=1cm, y=1cm,
   box/.style={draw=#1, fill=#1!10, rounded corners=1.5pt, align=center, inner sep=2.5pt, minimum height=9mm},

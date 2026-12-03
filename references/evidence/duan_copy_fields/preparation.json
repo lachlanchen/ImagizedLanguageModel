@@ -1,0 +1,99 @@
+{
+  "attribution": "Xu Shen, Shuowen Jiezi, transmitted digital fanqie field from shuowen.org (Apache-2.0 data, historical text public domain). Duan Yucai commentary bank supplies retained entry and lemma positions.",
+  "source_card": "datasets/ilm_etym/README.md",
+  "parser_registration": "2347c972",
+  "source_sha256": {
+    "references/duan_spelling_program_protocol.md": "b5a26af8a0c532441f9a2c096a4ac93670ef49f1181c2018f22054a3028c304d",
+    "datasets/ilm_etym/zh/shuowen.jsonl.gz": "862a8878b3af0247e29403c21030c121582e738d875b759048ed5c8bfd2ba944",
+    "references/evidence/duan_commentary/preparation.json": "10a432c8d8a15eda84add8adab0b73080275ee5c9bb58376ceaa76c39f09a1fa",
+    "references/evidence/duan_commentary/train.sources.jsonl.gz": "f9a3de60a5f9baf934a0dc1de927ddc47a753ac253de2f91e8e42445899d7ac6",
+    "references/evidence/duan_commentary/dev.sources.jsonl.gz": "01658e07447d863ffdfa28e17ae01fac9d7c3241fb697a5d6ae0e87fb41935e3",
+    "references/evidence/duan_commentary/palette.bin.gz": "61a652e98ae938915295b5d3438b462bb89239650c56eb5058b6a3cd3f2faf03",
+    "scripts/etym/duan_pronunciation_sources.py": "8df2d2ca5a6de8924c6ded3c8f8cb1a731541446c6480d412cb194c34175e07f",
+    "scripts/etym/prepare_duan_commentary.py": "67fe0a351f136c16a7e95362eea9431d60422265eabdcfb8948c75d45cfb73a2",
+    "scripts/run_duan_glyph_writer.py": "9ae364e17b58f1e9569a8bf130de8efb1a8f2128c94893cb9677acd23df888f8",
+    "ilm/visual_lm/duan_page.py": "e05ded2440cd10aebb4246d7633261d79c2a999d652a9d77d28584191bad0044",
+    "scripts/write_duan_glyph.py": "afb9f0ec40b93f0f07ef660ec5335ff766d3c7a0fccf8a5ef2be183c19eaeafa",
+    "scripts/etym/prepare_duan_copy_fields.py": "7a2403e1f0f30eb087beebffc2c32ca2c83be5db85d705285366472a36883787"
+  },
+  "font": {
+    "name": "Noto Sans CJK TC",
+    "face": 3,
+    "size": 26,
+    "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+  },
+  "missing_spelling_codepoints": [
+    "U+229E2",
+    "U+22FAD",
+    "U+2494E",
+    "U+26C1A"
+  ],
+  "exchange": "Next distinct dev headword in first-occurrence order, cycling regardless of field availability.",
+  "coverage": {
+    "train": {
+      "headwords": {
+        "available": 4002,
+        "missing": 4,
+        "ambiguous": 3,
+        "unsupported": 9
+      },
+      "entries": {
+        "available": 4004,
+        "missing": 4,
+        "ambiguous": 4,
+        "unsupported": 9
+      },
+      "clauses": {
+        "available": 10616,
+        "missing": 9,
+        "ambiguous": 12,
+        "unsupported": 18
+      }
+    },
+    "dev": {
+      "headwords": {
+        "available": 360,
+        "missing": 1,
+        "ambiguous": 2,
+        "unsupported": 2
+      },
+      "entries": {
+        "available": 360,
+        "missing": 1,
+        "ambiguous": 3,
+        "unsupported": 2
+      },
+      "clauses": {
+        "available": 1008,
+        "missing": 2,
+        "ambiguous": 11,
+        "unsupported": 5
+      },
+      "exchanged_clauses": {
+        "available": 1010,
+        "missing": 2,
+        "ambiguous": 8,
+        "unsupported": 6
+      }
+    }
+  },
+  "replay": {
+    "train": {
+      "lemma_addresses": 10655,
+      "native_fields": 10655,
+      "exchanged_fields": 0,
+      "byte_exact_distinct_images": 2344
+    },
+    "dev": {
+      "lemma_addresses": 1026,
+      "native_fields": 1026,
+      "exchanged_fields": 1026,
+      "byte_exact_distinct_images": 340
+    }
+  },
+  "files": {
+    "dev.entries.jsonl.gz": "51afc4cd8f5b407d7040c7f01172e38d30e90ffa2e316d6354d7e9149a76b256",
+    "fields.zip": "0166cbff30f440f4774d2329a1bd40ffa74a36bc103022c147c6e1d824a2c1a0",
+    "train.entries.jsonl.gz": "344537a012a4e9808f780dcc279bde2b120b84114e4e435521b397ab4c5bdbc8"
+  }
+}

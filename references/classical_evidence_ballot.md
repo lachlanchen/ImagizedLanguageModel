@@ -1,0 +1,18 @@
+# Ballot for the source-grounded classical explanation panel
+
+Each reviewer receives 24 headword families in an independent random order. Within a family every answer is judged from the same printed headword, requested lemma and original independent page. Randomize opaque card IDs and card order separately for each reviewer. The review key may map several arms to an identical source–answer card. No card identifies the producing arm, donor, selected passage, writer trace, Duan reference, other ballot or performance. Preserve plain source titles, page order and quoted authority names as printed. Verify any supplied transcriptions tile by tile. For an ambiguous reading preserve the alternatives and render the ambiguity in the ballot. [Reservation and decision rule](classical_evidence_assessment_protocol.md)
+
+Record the following fields for every distinct card. A short rationale must identify the subject and sense being explained.
+
+| Field | Values and judgment |
+|---|---|
+| Central claim | Transcribe the words expressing the main claim. Use empty for blank or uninterpretable output. |
+| Support for that claim | Directly stated on the independent page, inference licensed by the independent page, lemma alone, contradicted, insufficient, or no claim. Give unit and span addresses and quote the decisive wording. For an inference, state the bridge. If more than one witness applies, identify them. |
+| Relation to the requested lemma | Supported, contradicted, missing or indeterminate. Explain why the claim concerns this headword in the requested sense and how it explains the lemma. Shared characters, shared topic or a bibliographical citation cannot by themselves establish that relation. |
+| Complete thought | Yes or no. Read the emitted text on its own, allowing ordinary classical ellipsis. Record an incomplete passage or a missing antecedent. |
+| Specific explanation | Yes or no. State what the definition, contrast, example or textual witness adds for this lemma. A pure pronunciation, rhyme formula, citation label, lemma repetition or unrelated quotation earns no explanatory-content credit. |
+| Wrong topic | Yes, no or indeterminate. Name the displaced headword, sense, entity or relation if identifiable. A correctly quoted sentence can still have the wrong topic. |
+| Other unsupported claim | Yes, no or indeterminate. Identify additional assertions the original page cannot support. Distinguish silence, contradiction and a proposition that is true only of a different sense. |
+| Attribution error | Yes, no or indeterminate. Identify any invented speaker, false source or changed scope of a nested citation. The Kangxi entry may itself quote an earlier work. A system-generated label outside the emitted utterance earns no credit. |
+
+Compute whole support separately for each reviewer. Require direct or inferred support from the original independent page, a supported relation, a complete thought, a specific explanation, and “no” on wrong topic, other unsupported claim and attribution error. A missing independent page leaves the source-supported endpoint at zero. Preserve possible lemma-alone credit in its own column. Missing answers, missing evidence and indeterminate cases stay in the full denominator. After both ballots seal, disclose per-arm votes, both-reviewer whole support and paired comparisons. Give relation credit conditional on a directly supplied claim as a separate diagnostic for copied material. Show each reviewer's vote even when the joint endpoint is zero. Record any prior exposure to the sources or an earlier writer. Model reviewers' agreements do not establish independent human validation.

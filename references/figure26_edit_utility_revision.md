@@ -19,3 +19,7 @@ Use native source and answer pixels for the first gain and loss against copying 
 Update the lead and concluding interpretation in proportion to the outcome. Compile both canonical aliases, verify figure numbers, links and raw pixels, and inspect the new and adjacent pages and complete layout. Sync the sole local Nutstore latest, verify its hash and commit the paper paths together. Reuse the archived baseline above.
 
 The archived bundle contains 73 typesetting inputs read from commit 776396cc. Rebuilding it reproduced all 37 pages pixel for pixel. [Archived reading edition](../publication/ilm-nature/versions/2026-12-04-776396cc/reading.pdf) · [Typesetting source and figures](../publication/ilm-nature/versions/2026-12-04-776396cc/source.zip)
+
+## Verified release
+
+Page 26 of the 38-page edition compares all six policies. The original gain and loss strips match the frozen archive in the slide, figure PDF and final article. The release uses the single archived 776396cc baseline prepared in d48546ff. Both public PDFs and the local Nutstore latest are byte-identical. [Release receipt](../publication/ilm-nature/evidence/edit_utility_article.json)

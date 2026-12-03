@@ -1,5 +1,7 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+A partir de las imágenes de la cláusula 向聲。 y los dos caracteres fonéticos 時亮 de la entrada 尚, ILM escribió **時亮切。十部。**, exactamente la nota de Duan Yucai. De las 891 cláusulas del conjunto de desarrollo con una nota de referencia, reprodujo 42 notas completas, todas sobre pronunciación. En la entrada 元 dio una pronunciación donde la cláusula explicaba el significado. [Ver las dos imágenes originales y ejecutar el modelo](../models/duan_spelling_program/examples/README.md)
+
 Este modelo de 696.309 parámetros se entrenó con 28.469 entradas etimológicas en inglés. Lee la pregunta y los datos en imágenes y escribe la respuesta en otra imagen. Al cambiar por separado la forma anterior y la lengua de origen, escribió ambos datos y se detuvo en las cuatro versiones de la página para 237 de 240 familias reservadas. Nueve de las doce primeras respuestas añadieron detalles sin respaldo. Funciona en CPU. [Ejecutar el modelo](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
 
 ![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)

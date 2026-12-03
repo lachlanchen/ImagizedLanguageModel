@@ -1,5 +1,7 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+「尚」 항목의 구절 「向聲。」과 반절 두 글자 「時亮」를 이미지로 주자 ILM은 **時亮切。十部。** 를 출력했습니다. 단옥재의 주석과 정확히 일치합니다. 개발 자료에서 주석과 대조할 수 있었던 891개 구절 중 42개에서 주석 전체가 일치했고, 모두 발음 주석이었습니다. 「元」에서는 뜻을 풀이하는 구절에도 발음 주석을 붙였습니다. [두 출력 이미지와 실행 방법](../models/duan_spelling_program/examples/README.md)
+
 매개변수 696,309개인 모델을 영어 어원 항목 28,469개로 학습했습니다. 질문과 자료를 이미지로 읽고 답도 이미지로 씁니다. 어원형과 출처 언어를 각각 바꾼 네 가지 페이지에서 평가한 결과, 학습에 쓰지 않은 240개 어족 가운데 237개에서 두 값을 모두 쓰고 스스로 멈췄습니다. 처음 12개 답 중 9개에는 근거 없는 세부 설명이 들어갔습니다. CPU에서 실행할 수 있습니다. [실행 방법](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
 
 ![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)

@@ -1,0 +1,15 @@
+# Nearby ink reduces the cost of an unfamiliar glyph
+
+The original Duan writer used **3,260.62 bits per occurrence** for glyphs absent from its training repertoire. A model that conditions each pixel on three preceding neighbours uses **2,323.23 bits**, a reduction of **28.75%**. This is a paired recalculation on the same 1,000 previously assessed notes, including all 742 occurrences of 338 unfamiliar printed forms. Training used the 8,537 forms and 370,923 glyph occurrences in the original writer’s training notes. Fitting the byte law took 0.63 s on one CPU core. [Registered comparison](duan_spatial_ink_protocol.md) · [Measurements and bindings](evidence/duan_spatial_ink/result.json)
+
+| Predictive context | Independent intensities, bits/event | Spatial intensities, bits/event |
+| --- | ---: | ---: |
+| Original lemma | 66.158 | 49.581 |
+| Corpus only | 65.414 | 48.837 |
+| Exchanged lemma | 66.763 | 50.186 |
+
+Each column covers 41,959 reference glyphs and end events. Only the probability assigned to individual unseen glyph images changed. The largest possible probability of any such image is at most 0.000000603. In every context, at least one known glyph or end event has probability at least 0.0001170. Consequently the same event wins every greedy decoding step, including the original stopping decisions. The original **zero complete reference matches in 999 clauses** and the masked meaning judgments still apply. The savings explain how a visual language score can improve substantially with exactly the same free answers. [Original generated notes and assessment](duan_glyph_writer_result.md)
+
+**Probability calculation.** Neighbouring pixels form a context for predicting the next intensity. The 256 strictly positive integer frequencies for each context sum to 65,536. Multiplying the successive conditional probabilities gives a normalized law on full tiles. Conditioning that law on visible tiles outside the training repertoire retains mass 0.99999998825. For any unseen tile, consider its first nonzero pixel. Its mass cannot exceed the mass of that all-zero prefix times the most likely nonzero intensity at that position. Taking the maximum over positions and applying the fixed escape weight gives the bound above. [Physical model](../ilm/spatial_ink.py)
+
+**Lossless storage.** All 338 unseen tiles were restored from 97,266 bytes of arithmetic-coded frames, with exact agreement on all 346,112 pixel intensities. Frame boundaries are recorded in the separate ledger. The fitted frequency table occupies another 22,539 bytes. As an additional storage comparison, compressing the same tiles individually with default zlib took 116,781 bytes. Charging the full learned table once raises the arithmetic total to 119,805 bytes on this collection, before indexing. The language-model table above reports conditional prediction cost with the trained state available. [Recount and storage comparisons](evidence/duan_spatial_ink/verification.json) · [Model and PNG interface](../models/duan_spatial_ink/README.md)

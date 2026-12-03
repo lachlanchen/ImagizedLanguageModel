@@ -1,5 +1,7 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+Khi nhận hình ảnh của mệnh đề 向聲。 và hai chữ phiên thiết 時亮 trong mục 尚, ILM viết **時亮切。十部。**, khớp hoàn toàn với lời chú của Đoàn Ngọc Tài. Trong 891 mệnh đề có lời chú để đối chiếu ở tập phát triển, mô hình viết đúng trọn vẹn 42 lời chú, tất cả đều về cách đọc. Với mục 元, mô hình lại ghi cách đọc ở chỗ cần giải nghĩa. [Xem hai ảnh đầu ra gốc và chạy mô hình](../models/duan_spelling_program/examples/README.md)
+
 Mô hình có 696.309 tham số, được huấn luyện trên 28.469 mục từ nguyên tiếng Anh. Mô hình đọc câu hỏi và dữ liệu dưới dạng ảnh, rồi viết câu trả lời cũng bằng ảnh. Khi thay đổi riêng dạng từ cổ và ngôn ngữ nguồn, mô hình ghi đúng cả hai giá trị và tự dừng trên cả bốn phiên bản của trang ở 237 trong 240 họ từ dành riêng cho đánh giá. Chín trong mười hai câu trả lời đầu tiên thêm chi tiết thiếu căn cứ. Có thể chạy mô hình trên CPU. [Chạy mô hình](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
 
 ![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)

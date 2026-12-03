@@ -2,6 +2,8 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+From the pictured clause 向聲。 and spelling 時亮 for 尚, ILM wrote **時亮切。十部。**, exactly matching Duan Yucai’s note. It matched 42 complete notes on 891 development clauses with references. All 42 give pronunciations. On 元 it wrote a pronunciation where the clause explained the meaning. [See both original outputs and run the writer](models/duan_spelling_program/examples/README.md)
+
 On a pictured question about 言, the deployed writer copies the oracle, bronze and small-seal specimens from the supplied page and prints the source’s meaning note. A learned reader can follow changes of stage on unfamiliar questions, yet on this same full-history request it stops after the oracle form. Adding 1,944 inclusive instructions produced the same whole-frame score as a matched control in both English and Chinese. The figure contains the raw replies from both systems. [Reproduce the comparison](models/named_example_history/) · [Measured results](references/named_example_history_result.md) · [Current paper](publication/ilm-nature/manuscript.pdf)
 
 ![Actual complete and partial replies about 言, the changed specimen request, and the measured bilingual results](publication/ilm-nature/figures/Selecting_a_specimen_or_a_history.png)

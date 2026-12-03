@@ -1,5 +1,7 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+À partir des images de la proposition 向聲。 et des deux caractères phonétiques 時亮 de l’entrée 尚, ILM a écrit **時亮切。十部。**, reproduisant exactement la note de Duan Yucai. Sur les 891 propositions du jeu de développement accompagnées d’une note de référence, 42 notes ont été reproduites intégralement, toutes sur la prononciation. Pour 元, le modèle a donné une prononciation là où la proposition expliquait le sens. [Voir les deux images produites et exécuter le modèle](../models/duan_spelling_program/examples/README.md)
+
 Ce modèle de 696 309 paramètres a été entraîné sur 28 469 notices étymologiques anglaises. Il lit la question et les sources sous forme d’images et produit une réponse en image. En faisant varier séparément la forme ancienne et la langue source, il a restitué les deux données puis s’est arrêté sur les quatre versions de la page pour 237 des 240 familles réservées. Neuf des douze premières réponses ajoutaient des détails sans fondement. Le modèle fonctionne sur processeur. [Exécuter le modèle](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
 
 ![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)

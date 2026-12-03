@@ -2,6 +2,8 @@
 from collections import Counter
 from hashlib import sha256
 from io import BytesIO
+from gzip import open as open_gzip
+from math import fsum, isclose
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -131,6 +133,66 @@ def verify_optical_field(details):
             h,w=ink.shape
             packed=np.packbits(ink.reshape(h//32,32,w//32,32).transpose(0,2,1,3).reshape(-1,1024),axis=1)
             assert np.array_equal(packed[:len(expected)],expected) and not packed[len(expected):].any()
+
+
+def verify_spatial_ink(writer):
+    folder = EVIDENCE / "duan_spatial_ink"
+    result = read(folder / "result.json")
+    independent = read(folder / "verification.json")
+    model = PAPER.parents[1] / "models/duan_spatial_ink/frequencies.npz"
+    assert result["old_score_sha256"] == writer["score"] and result["old_freeze_sha256"] == writer["freeze"]
+    assert hash_file(model) == result["byte_model_sha256"]
+    assert hash_file(folder / "tiles.bin") == result["distinct_wire_sha256"]
+    assert hash_file(folder / "tiles.jsonl.gz") == result["ledger_sha256"]
+    with open_gzip(folder / "tiles.jsonl.gz", "rt") as stream:
+        tiles = [json.loads(line) for line in stream]
+    total = sum(row["occurrences"] for row in tiles)
+    assert total == result["unseen_occurrences"] and len(tiles) == result["distinct_unseen"] == independent["verified_forms"]
+    assert len({row["tile"] for row in tiles}) == len(tiles)
+    offset = 0
+    for row in tiles:
+        assert row["offset"] == offset
+        offset += row["frame_bytes"]
+    assert offset == (folder / "tiles.bin").stat().st_size == independent["spatial_frame_bytes"]
+    assert model.stat().st_size == independent["additional_model_bytes"] == result["stored_model_bytes"]
+    old = fsum(row["iid_escape_bits"] * row["occurrences"] for row in tiles) / total
+    new = fsum(row["spatial_escape_bits"] * row["occurrences"] for row in tiles) / total
+    assert isclose(old, result["old_unseen_bpg"]) and isclose(new, result["new_unseen_bpg"])
+    scores = read(EVIDENCE / "duan_glyph_writer/score.json")
+    for arm, values in result["arms"].items():
+        control = scores["arms"][arm]["likelihood"]
+        assert values["events"] == control["events"] and isclose(values["old_bpe"], control["bits_per_event"])
+        assert isclose(values["new_bpe"], values["old_bpe"] + (new - old) * total / values["events"])
+    assert result["greedy_unchanged_certificate"]
+    assert result["unseen_probability_upper_bound"] < result["best_seen_or_eos_lower_bound"]
+    return dict(result=hash_file(folder / "result.json"), verification=hash_file(folder / "verification.json"))
+
+
+def verify_kangxi_source():
+    folder = EVIDENCE / "duan_kangxi"
+    result = read(folder / "result.json")
+    assert all(hash_file(folder / name) == digest for name, digest in result["assets"].items())
+    coverage = read(folder / "coverage.json")
+    review = read(folder / "material_review.json")
+    replay = read(folder / "pixel_replay.json")
+    assert hash_file(folder / "train.jsonl.gz") == coverage["ledger_sha256"]
+    assert hash_file(folder / "coverage.json") == replay["coverage_sha256"]
+    assert hash_file(folder / "examples.zip") == replay["examples_sha256"]
+    assert review["packet_sha256"] == coverage["training_review_packet_sha256"]
+    with open_gzip(folder / "train.jsonl.gz", "rt") as stream:
+        eligible = [row for line in stream if (row := json.loads(line))["eligible"]]
+    assert len(eligible) == coverage["counts"]["eligible"]
+    for arm in ("native", "exchanged_native"):
+        hits = [row for row in eligible if row[arm]]
+        assert len(hits) == coverage["counts"][arm] == replay["per_condition"][arm]
+        assert len({row["head"] for row in hits}) == coverage["heads"][arm]
+    for panel, cases in review["panels"].items():
+        assert [case["id"] for case in cases] == coverage["panel_ids"][panel]
+        assert sum(case["material"] for case in cases) == review["counts"][panel]["material"]
+    assert result["qualifies"] and review["qualifies"]
+    return dict(result=hash_file(folder / "result.json"), coverage=hash_file(folder / "coverage.json"),
+                review=hash_file(folder / "material_review.json"),
+                pixels=hash_file(folder / "pixel_replay.json"))
 
 
 def main():
@@ -542,10 +604,32 @@ def main():
     plates.insert(24, (pointer_edit["file"], pointer_edit["details"], pointer_edit["file"] + ".pptx"))
     choice_pixels[pointer_edit["file"]] = span_ink
 
+    from scripts.figure_edit_utility import publish as utility_figure
+    edit_value, value_ink = utility_figure()
+    plates.insert(25, (edit_value["file"], edit_value["details"], edit_value["file"] + ".pptx"))
+    choice_pixels[edit_value["file"]] = value_ink
+
+    from scripts.figure_duan_commentary import publish as duan_figure
+    duan, duan_ink = duan_figure()
+    plates.insert(-1, (duan["file"], duan["details"], duan["file"] + ".pptx"))
+    choice_pixels[duan["file"]] = duan_ink
+
+    from scripts.figure_duan_glyph_writer import publish as duan_writer_figure
+    duan_writer, writer_ink = duan_writer_figure()
+    spatial_ink = verify_spatial_ink(duan_writer)
+    kangxi_source = verify_kangxi_source()
+    plates.insert(-1, (duan_writer["file"], duan_writer["details"], duan_writer["file"] + ".pptx"))
+    choice_pixels[duan_writer["file"]] = writer_ink
+
+    from scripts.figure_duan_spelling_program import publish as duan_program_figure
+    program, program_ink = duan_program_figure()
+    plates.insert(-1, (program["file"], program["details"], program["file"] + ".pptx"))
+    choice_pixels[program["file"]] = program_ink
+
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==37, len(paper)
-        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (30,35)),plates,strict=True):
+        assert len(paper)==41, len(paper)
+        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (31,36)),plates,strict=True):
             expected=Counter()
             for i, row in enumerate(items):
                 if filename in choice_pixels:
@@ -634,8 +718,8 @@ def main():
             if filename == inclusive["file"]:
                 index[-1]["typeface_panel"] = dict(file=typeface["file"], hashes=typeface["outputs"],
                                                   original_png_instances=sum(companion.values()))
-        assert '66,987' in paper[-2].get_text() and '256 pairs' in ' '.join(paper[-2].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=37,context_span=pointer_edit["score"],standalone_editor=edits["comparison"],fresh_origins=fresh_origins,terminal_mark=terminal_mark["result"],dictionary_transfer=dictionary_transfer["scoring"],coordination_meaning=meaning_hash,neural_writer_selection=neural["selection"],coordination_endpoint=endpoint["result"],opening_choice_language=opening_choice["language"],history_prompt_face=typeface["result"],history_scope_transfer=fresh_scope,clause_splice_language=splice["language"],clause_splice_support=splice["support"],optical_event_arguments=arguments["result"],learned_subject_route=arguments["route"]["result"],event_specimens=arguments["specimens"],governing_subject_replay=arguments["replay"],finite_subject=finite["result"],finite_reversal=hash_file(EVIDENCE/"finite_subject_writer/probability_replay.json"),reviewed_span_choice=choice["result"],span_choice_companions=choice_companions,visual_span_grammar=span["result"],span_grammar_proof=hash_file(EVIDENCE/"visual_span_grammar/formal.json"),conditional_word_witness=hash_file(EVIDENCE/'conditional_word_witness/result.json'),paired_word_binding=hash_file(EVIDENCE/'paired_word_binding/result.json'),discofuse_reference_coverage=hash_file(EVIDENCE/'discofuse_optical_training/result.json'),attested_openings=opening['assessment'],standalone_confirmation=hash_file(EVIDENCE/'standalone_etymology/result.json'),word_derivation=hash_file(EVIDENCE/'optical_word_derivation/result.json'),grounded_ink_writing=grounded['assessment'],origin_transfer=origins['assessment'],whole_source_boundary=boundary['study'],subject_selection=pointer['research'],clause_splitting=clause['assessment'],contextual_edits=ctx['study'],paired_reasons=paired['result'],natural_reasons=natural['result'],inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
+        assert '66,987' in paper[-5].get_text() and '256 pairs' in ' '.join(paper[-5].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=41,duan_spatial_ink=spatial_ink,duan_kangxi_source=kangxi_source,duan_program=program["score"],duan_program_reading=program["reading"],duan_writer=duan_writer["score"],duan_reading=duan_writer["reading"],duan_cross_font=duan["serif"]["score"],duan_commentary=duan["score"],edit_utility=edit_value["score"],context_span=pointer_edit["score"],standalone_editor=edits["comparison"],fresh_origins=fresh_origins,terminal_mark=terminal_mark["result"],dictionary_transfer=dictionary_transfer["scoring"],coordination_meaning=meaning_hash,neural_writer_selection=neural["selection"],coordination_endpoint=endpoint["result"],opening_choice_language=opening_choice["language"],history_prompt_face=typeface["result"],history_scope_transfer=fresh_scope,clause_splice_language=splice["language"],clause_splice_support=splice["support"],optical_event_arguments=arguments["result"],learned_subject_route=arguments["route"]["result"],event_specimens=arguments["specimens"],governing_subject_replay=arguments["replay"],finite_subject=finite["result"],finite_reversal=hash_file(EVIDENCE/"finite_subject_writer/probability_replay.json"),reviewed_span_choice=choice["result"],span_choice_companions=choice_companions,visual_span_grammar=span["result"],span_grammar_proof=hash_file(EVIDENCE/"visual_span_grammar/formal.json"),conditional_word_witness=hash_file(EVIDENCE/'conditional_word_witness/result.json'),paired_word_binding=hash_file(EVIDENCE/'paired_word_binding/result.json'),discofuse_reference_coverage=hash_file(EVIDENCE/'discofuse_optical_training/result.json'),attested_openings=opening['assessment'],standalone_confirmation=hash_file(EVIDENCE/'standalone_etymology/result.json'),word_derivation=hash_file(EVIDENCE/'optical_word_derivation/result.json'),grounded_ink_writing=grounded['assessment'],origin_transfer=origins['assessment'],whole_source_boundary=boundary['study'],subject_selection=pointer['research'],clause_splitting=clause['assessment'],contextual_edits=ctx['study'],paired_reasons=paired['result'],natural_reasons=natural['result'],inclusive_history=inclusive['archive'],shared_stage=shared['archive'],pictured_modifiers=modifier['archive'],page_inventory=inventory['archive'],sourced_history=history['archive'],scope_field=scope['archive'],optical_question=question['archive'],origin_prose=prose['archive'],lexical_clause=transfer['archive'],graph_selection=graph['archive'],graph_continuation=free['archive'],dictionary_stream=stream['archive'],figures=index,dictionary_parts=dictionary['archive'],optical_field=optical['source'],sampled_field=optical['samples'],causal_book_streams=results['archive'],causal_book_receipts={n:hash_file(new/(n+'.json')) for n in ('scores','replay','lambada','dense_counts','histories','copa','copa_audit','figures')},passage_words=scored['archive'],page_memory=outcome['archive'],scores={n:hash_file(folder/(n+'.json')) for n in
         ('data','prose','generation','meaning','source_interaction','counts','grammar','distant_context','context_clues','discourse','optical_replay','figures')})
     (ARCHIVES/'visual_output_figure_index.json').write_text(json.dumps(result,indent=2)+'\n')
     print(f'Verified {len(index)} figure panels against original output archives and checked the editable score charts.')

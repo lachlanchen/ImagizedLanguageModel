@@ -1,0 +1,121 @@
+{
+  "raw_structural_exclusions": 2570,
+  "initial_distinct_headwords": 2568,
+  "initial_variant_families": 2544,
+  "exclusions": {
+    "train": {
+      "heads": 4018,
+      "candidate_families_overlapping": 67,
+      "additional_removed": 67,
+      "remaining": 2477
+    },
+    "dev": {
+      "heads": 365,
+      "candidate_families_overlapping": 7,
+      "additional_removed": 4,
+      "remaining": 2473
+    },
+    "test": {
+      "heads": 409,
+      "candidate_families_overlapping": 15,
+      "additional_removed": 10,
+      "remaining": 2463
+    },
+    "demo": {
+      "heads": 1,
+      "candidate_families_overlapping": 0,
+      "additional_removed": 0,
+      "remaining": 2463
+    },
+    "pictured_parts": {
+      "heads": 3284,
+      "candidate_families_overlapping": 935,
+      "additional_removed": 898,
+      "remaining": 1565
+    },
+    "dictionary_stream": {
+      "heads": 5196,
+      "candidate_families_overlapping": 1491,
+      "additional_removed": 730,
+      "remaining": 835
+    },
+    "historical_atlas": {
+      "heads": 6971,
+      "candidate_families_overlapping": 1087,
+      "additional_removed": 239,
+      "remaining": 596
+    },
+    "hanziyuan_queries": {
+      "heads": 9055,
+      "candidate_families_overlapping": 1301,
+      "additional_removed": 38,
+      "remaining": 558
+    },
+    "word_graph": {
+      "heads": 17444,
+      "candidate_families_overlapping": 1087,
+      "additional_removed": 0,
+      "remaining": 558
+    }
+  },
+  "source_renderable_families": 222,
+  "reserved": 128,
+  "panel_ids": [
+    "duan/9652/source/0",
+    "duan/2805/source/0",
+    "duan/5118/source/0",
+    "duan/4095/source/0",
+    "duan/4140/source/0",
+    "duan/7134/source/0",
+    "duan/2262/source/0",
+    "duan/7567/source/0",
+    "duan/1000/source/0",
+    "duan/7570/source/0",
+    "duan/3487/source/0",
+    "duan/2334/source/0",
+    "duan/6631/source/0",
+    "duan/4320/source/0",
+    "duan/5868/source/0",
+    "duan/506/source/0",
+    "duan/8926/source/0",
+    "duan/860/source/0",
+    "duan/4017/source/0",
+    "duan/9823/source/0",
+    "duan/166/source/0",
+    "duan/3643/source/0",
+    "duan/1371/source/0",
+    "duan/180/source/0"
+  ],
+  "old_split_counts": {
+    "dev": 19,
+    "train": 96,
+    "test": 13
+  },
+  "dispositions": {
+    "fewer_than_two_answered_clauses": 91,
+    "fewer_than_two_visible_clauses": 37
+  },
+  "inputs": {
+    "references/classical_evidence_assessment_protocol.md": "2a611ead30d027181cf5992d489b50d11b43692e4ac24de2b73037a6a7b34e8a",
+    "scripts/etym/reserve_classical_evidence.py": "0874d1784b4f5ede2a0cfa019cc03b5bf54afcaf089bed7d83623eae69adc50e",
+    "datasets/ilm_etym/zh/shuowen_duan_notes.jsonl.gz": "6588a4c0d914e84cade347733cbe41e6ed737c76208ea03f5e594359b679e3f7",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "references/evidence/duan_commentary/preparation.json": "10a432c8d8a15eda84add8adab0b73080275ee5c9bb58376ceaa76c39f09a1fa",
+    "data/chinese_origin_library_v1/origin.sqlite3": "1959b9d691cd29826264cc6d2caa0a4f197115153d89ca848d1f64f8a2ba7623",
+    "artifacts/glyph_atlas_v1/sources.json": "e288515b9275878d48bb75f9f5790e423858a7d564f79eb4366a175f9100426e",
+    "artifacts/dictionary_stream_v1/corpus.json": "b11f50928cbcebed1a02e94fe73f160c488bf64067c64c1d4587308d722b8aaf",
+    "artifacts/word_graph_v1/corpus.json": "4eb88f23769c3bca470027dc6bf55525d8e7bae785a80a7257b845d7134936ba",
+    "datasets/ilm_etym/pictured_parts/zh.jsonl.gz": "798bb96a2ab2fef0533722923fe150df2e22f92e208996eb237cacc00a753b39",
+    "datasets/ilm_etym/zh/unihan.jsonl.gz": "526af50a543bae54958a2dbf962c1e514e9a96e9bd8d23524319706bd82945eb",
+    "datasets/ilm_etym/zh/shuowen.jsonl.gz": "862a8878b3af0247e29403c21030c121582e738d875b759048ed5c8bfd2ba944",
+    "references/evidence/duan_commentary/train.sources.jsonl.gz": "f9a3de60a5f9baf934a0dc1de927ddc47a753ac253de2f91e8e42445899d7ac6",
+    "references/evidence/duan_commentary/dev.sources.jsonl.gz": "01658e07447d863ffdfa28e17ae01fac9d7c3241fb697a5d6ae0e87fb41935e3",
+    "references/evidence/duan_commentary/test.sources.jsonl.gz": "8092a0136365082b9d887429953824b2983f631f2c0e7d54c94563f7a6bc6d9b",
+    "references/evidence/duan_commentary/demo.sources.jsonl.gz": "6d55a7b095f3dace15c77f58768bc3417979548b943c25dd55414efe3b87c884",
+    "references/evidence/duan_commentary/excluded_entries.jsonl.gz": "74defbfd78637b26858aa0287b580b738c75d5323672330f082885c24755f5dd"
+  },
+  "files": {
+    "sources.jsonl.gz": "dd823854ef48b41f57ffea96b062174d5a030f7f85f75d06272c2f4ac21f5aae",
+    "source_tiles.bin.gz": "1a54a844227dbd4d70ff10954e0e2d4b3bd5043609e3f25e775f108535b94ac8"
+  }
+}

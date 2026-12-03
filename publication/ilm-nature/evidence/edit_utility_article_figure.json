@@ -1,0 +1,293 @@
+{
+  "file": "Deciding_whether_to_change_a_pictured_sentence",
+  "score": "5b4875a218cbd4d7376efdcf8ccefe73dbc8716e4fac58b7fadaa3b385844d20",
+  "roster": "b633ea912433e4efa8e82862655e683fa0cb5181fced7b856d8e527e675d6ba6",
+  "archive": "480efb0d05832c3d067375c82649995a18926892e126d2fd33d13e08a6dedd45",
+  "freeze": "11d475da74b688a60075afe42b5f5b814531993f17ac07ff9b6b2d099f8feed9",
+  "table": [
+    [
+      "Outcome",
+      "Full",
+      "Restricted",
+      "Pointer",
+      "Copy",
+      "Rules",
+      "Exchanged"
+    ],
+    [
+      "Exact on all 256 pages",
+      "75",
+      "95",
+      "89",
+      "90",
+      "91",
+      "56"
+    ],
+    [
+      "Exact, must edit (165)",
+      "1",
+      "7",
+      "18",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "Edited (of 256)",
+      "79",
+      "29",
+      "110",
+      "0",
+      "4",
+      "94"
+    ]
+  ],
+  "details": [
+    {
+      "case": "decontext/dev/-2633111471296096740",
+      "label": "source",
+      "member": "gain/source.png",
+      "original_sha256": "6e823e2a6e678d4d646553ff2c0b2ffee1c598377995167f2c7d125e3bc0f250",
+      "source_rectangle": [
+        0,
+        0,
+        2560,
+        32
+      ],
+      "original_size": [
+        2560,
+        736
+      ],
+      "display_sha256": "01969385650504ffeb9d599c7f396aec76dff76305b54986c6d7de460d2a6b59",
+      "box_css": [
+        462,
+        160,
+        118,
+        18
+      ]
+    },
+    {
+      "case": "decontext/dev/-2633111471296096740",
+      "label": "identity",
+      "member": "gain/identity.png",
+      "original_sha256": "708c59526a45f04d837e468faa33e184e673431133ce8f8a4ac8aadfc2c6c846",
+      "source_rectangle": [
+        0,
+        0,
+        2528,
+        64
+      ],
+      "original_size": [
+        2528,
+        64
+      ],
+      "display_sha256": "be9d002a9386648481f15ef60539800a1336e628fbb5c04dccd55c0650f97157",
+      "box_css": [
+        4,
+        212,
+        622,
+        39
+      ]
+    },
+    {
+      "case": "decontext/dev/-2633111471296096740",
+      "label": "full",
+      "member": "gain/full.png",
+      "original_sha256": "afd0358a815d3a0a4a4d932044278a8562ce774aad259eb4db563a106611b4b4",
+      "source_rectangle": [
+        0,
+        0,
+        2560,
+        64
+      ],
+      "original_size": [
+        2560,
+        64
+      ],
+      "display_sha256": "d473d69389a0bf766371ec18b0d1d484ec12dc0e2092c17b2cb5527d40b08ace",
+      "box_css": [
+        4,
+        287,
+        636,
+        39
+      ]
+    },
+    {
+      "case": "decontext/dev/6884578831788136101",
+      "label": "source",
+      "member": "loss/source.png",
+      "original_sha256": "205fdded317279907c90b13bd5ca5a39e9cb33e5e484fb3833dca9bf6ac537fd",
+      "source_rectangle": [
+        0,
+        0,
+        2528,
+        32
+      ],
+      "original_size": [
+        2528,
+        640
+      ],
+      "display_sha256": "88c636ce221f32aac5f6ae43c95b844498131c98b8787d74908e6ac602ed19c7",
+      "box_css": [
+        462,
+        348,
+        174,
+        18
+      ]
+    },
+    {
+      "case": "decontext/dev/6884578831788136101",
+      "label": "identity",
+      "member": "loss/identity.png",
+      "original_sha256": "24d7f18b20497869ffe2e6343e7f2dcb9e8f0a57bb84d7aa7ef048508ff96a97",
+      "source_rectangle": [
+        0,
+        0,
+        2464,
+        64
+      ],
+      "original_size": [
+        2464,
+        64
+      ],
+      "display_sha256": "60f1e3173c5d4c09ac4902f633593ccae351906b02abe820188c2e1c0695ee41",
+      "box_css": [
+        4,
+        400,
+        644.0,
+        37.533742331288344
+      ]
+    },
+    {
+      "case": "decontext/dev/6884578831788136101",
+      "label": "full",
+      "member": "loss/full.png",
+      "original_sha256": "0d86248ac110b4bbbe69f60196617224023300e35e5c672bf79bff26ec4c20ec",
+      "source_rectangle": [
+        0,
+        0,
+        2464,
+        64
+      ],
+      "original_size": [
+        2464,
+        64
+      ],
+      "display_sha256": "50d8497f3760e4ccc1bcbb631748e12a3f70a89a34ce24d059ec7a8fffd3014b",
+      "box_css": [
+        4,
+        475,
+        644.0,
+        37.361832061068704
+      ]
+    }
+  ],
+  "layout": {
+    "width": 656,
+    "height": 527,
+    "labels": [
+      [
+        "a   Complete reference matches and changes to the original sentence",
+        4,
+        0,
+        647,
+        23,
+        16,
+        "heading"
+      ],
+      [
+        "b   First exact gain over copying",
+        4,
+        157,
+        346,
+        23,
+        17,
+        "heading"
+      ],
+      [
+        "Pictured title",
+        357,
+        159,
+        102,
+        19,
+        13,
+        "axis"
+      ],
+      [
+        "Copied sentence",
+        4,
+        191,
+        430,
+        18,
+        13,
+        "axis"
+      ],
+      [
+        "Full, restricted and original pointer",
+        4,
+        266,
+        430,
+        18,
+        13,
+        "axis"
+      ],
+      [
+        "c   First exact loss against copying",
+        4,
+        345,
+        346,
+        23,
+        17,
+        "heading"
+      ],
+      [
+        "Pictured title",
+        357,
+        347,
+        102,
+        19,
+        13,
+        "axis"
+      ],
+      [
+        "Copy, restricted and original pointer",
+        4,
+        379,
+        430,
+        18,
+        13,
+        "axis"
+      ],
+      [
+        "Full policy",
+        4,
+        454,
+        430,
+        18,
+        13,
+        "axis"
+      ]
+    ],
+    "table": {
+      "x": 4,
+      "y": 28,
+      "height": 108,
+      "columns": [
+        188,
+        53,
+        91,
+        77,
+        60,
+        62,
+        117
+      ],
+      "size": 13
+    }
+  },
+  "notes": "Original Wikipedia title and output pixels via Choi et al., Decontextualization, CC BY-SA 3.0. Only blank spacing is reduced in title and complete answer strips.",
+  "outputs": {
+    ".pptx": "8194ccac3b231c8fffaa6f792f3ab0929499a62de7dd0331854dc3fc380851c2",
+    ".pdf": "1cb570b088ce8f913c358255f88c37154f2bac194de7a3568bb184a7128e2742",
+    ".png": "3c6212601e9b38664848f7ad289cb62faab7094a9d546f0636353820d934f116"
+  }
+}
