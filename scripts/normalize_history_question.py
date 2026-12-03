@@ -10,6 +10,11 @@ from ilm.visual_lm.dictionary_stream import read_strip, strip
 from ilm.visual_lm.prompt_face import PromptFaceNormalizer
 
 
+def normalize_question(cells, bank):
+    with np.load(bank, allow_pickle=False) as data, threadpool_limits(1):
+        return PromptFaceNormalizer(data["glyphs"])(cells)
+
+
 def main():
     default = Path(__file__).resolve().parents[1] / "models/page_inventory/pictured_cues.npz"
     parser = argparse.ArgumentParser(description=__doc__)
@@ -17,8 +22,7 @@ def main():
     parser.add_argument("output", type=Path, help="New normalized PNG for the writer's --question")
     parser.add_argument("--cue-bank", type=Path, default=default)
     args = parser.parse_args()
-    with np.load(args.cue_bank, allow_pickle=False) as data, threadpool_limits(1):
-        normalized = PromptFaceNormalizer(data["glyphs"])(read_strip(args.question))
+    normalized = normalize_question(read_strip(args.question), args.cue_bank)
     with args.output.open("xb") as out:
         strip(normalized).save(out, format="PNG")
 

@@ -67,6 +67,10 @@ def main():
         type=Path,
         help="Use a fitted optical modifier reader to choose the calibrated cue",
     )
+    p.add_argument(
+        "--normalize-question-face", action="store_true",
+        help="Match aligned input ink to the cue bank before selecting an instruction",
+    )
     p.add_argument("--cue-bank", type=Path, default=defaults / "pictured_cues.npz")
     p.add_argument(
         "--output",
@@ -84,6 +88,8 @@ def main():
         p.error("--calibration requires --reader calibrated")
     if a.modifier_model and a.reader != "calibrated":
         p.error("--modifier-model requires calibrated cues")
+    if a.normalize_question_face and a.reader == "direct":
+        p.error("--normalize-question-face requires a cue-based reader")
     if a.entry and not a.character:
         p.error("--entry requires --character")
     if a.output.exists():
@@ -105,7 +111,15 @@ def main():
     request = read_strip(a.question) if a.question else pixels(a.question_text)
     if not len(request):
         p.error("The question must contain at least one glyph")
-    cue = request
+    reader_input = request
+    if a.normalize_question_face:
+        from scripts.normalize_history_question import normalize_question
+
+        reader_input = normalize_question(request, a.cue_bank)
+        info["normalized_question_cells_changed"] = int(
+            (reader_input != request).any(axis=(1, 2)).sum()
+        )
+    cue = reader_input
     info["reader"] = a.reader
     if a.reader != "direct":
         router = PicturedCues(a.cue_bank)
@@ -113,14 +127,14 @@ def main():
             from ilm.visual_lm.modifier_reader import ModifierReader
 
             reader = ModifierReader.load(a.modifier_model)
-            idx, score = reader.locate(request)
+            idx, score = reader.locate(reader_input)
             info["modifier_model_sha256"] = sha256(
                 a.modifier_model.read_bytes()
             ).hexdigest()
             info["modifier_mode"] = reader.mode
             info["selected_logit"] = score[idx]
         else:
-            idx, score = router.locate(request)
+            idx, score = router.locate(reader_input)
             info["similarity"] = score[idx]
         candidates = router.cues
         slot = 0
@@ -158,6 +172,8 @@ def main():
         stage.mkdir()
         (stage / "page.png").write_bytes(page)
         strip(request).save(stage / "question.png")
+        if a.normalize_question_face:
+            strip(reader_input).save(stage / "normalized-question.png")
         if a.reader != "direct":
             strip(cue).save(stage / "selected-cue.png")
         if len(y):

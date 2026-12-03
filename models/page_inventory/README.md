@@ -26,3 +26,11 @@ Lookup uses one distinct representative per available stage and the eligible mea
 On a fresh panel the model passed all six page edits on 32/32 full-history trials per language. The wordings were two fixed English and two fixed Chinese requests for this operation. The model frequently included unwanted information on Chinese list requests. The published failure preserves the original output. [Measurements, sources and limitations](../../references/page_inventory_result.md) · [Question that excludes commentary](examples/confirmed-scope-error/question.png) · [Incorrect reply](examples/confirmed-scope-error/answer.png)
 
 The two from-scratch checkpoints, pictured cue bank and writer-specific selections are included here. The training implementation reads the local historical catalogue. Its retained-run guard protects the published measurements. [Training code](../../scripts/train_page_inventory.py). The frozen calibration and evaluation scripts are linked through the registration and results. [Selection and confirmation protocol](../../references/history_cue_calibration_protocol.md)
+
+For a printed request in another typeface, pass the original question strip directly. This example asks for the full history of 言 using the same two named stages as the corresponding bronze-only request. The output directory keeps the original request, the normalized strip, the chosen cue and the actual answer pixels.
+
+```sh
+python -m scripts.write_character_history --page references/evidence/history_prompt_face/page.png --question references/evidence/history_scope_transfer/uming-full-request.png --normalize-question-face --modifier-model models/shared_stage/shared-stage.npz --output /tmp/ilm-yan-full
+```
+
+Substitute `uming-bronze-request.png` and a fresh output directory for the single bronze specimen. On six new Chinese UMing scope pairs this setup returned both correct answers on all three pages for three pairs. English Serif and Chinese UKai each scored zero complete pairs. [Full comparison and original PNGs](../../references/visual_history_scope_transfer_result.md)
