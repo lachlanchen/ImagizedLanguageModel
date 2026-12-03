@@ -2,6 +2,32 @@
  "what": "Development: the part that scores a few candidates sign by sign (scripts/dev_candidates_sign_by_sign.py), trained apart in a first pass, read by E78's learner as one more view of its join in a second pass. Bits per token on the second half of the first n tokens of MiniMind's token stream; difference = learner with the part less E78's frozen tok_svec_reset. Not a registered test.",
  "rows": [
   {
+   "arm": "counts",
+   "log2_tokens": 22,
+   "followers_kept": [
+    16,
+    32,
+    64
+   ],
+   "learner_second_half": 5.2856,
+   "with_the_part_second_half": 5.2311,
+   "difference_second_half": -0.0546,
+   "standard_error": 0.0003,
+   "difference_by_eighth": [
+    -0.0888,
+    -0.0689,
+    -0.0617,
+    -0.0582,
+    -0.0565,
+    -0.0556,
+    -0.053,
+    -0.0532
+   ],
+   "linear_mixture_outside_second_half": -0.0282,
+   "cpu_seconds_part": 35,
+   "cpu_seconds_learner": 556
+  },
+  {
    "arm": "field",
    "log2_tokens": 22,
    "learner_second_half": 5.2856,
@@ -20,7 +46,38 @@
    ],
    "linear_mixture_outside_second_half": -0.0699,
    "cpu_seconds_part": 76,
-   "cpu_seconds_learner": 582
+   "cpu_seconds_learner": 582,
+   "followers_kept": [
+    4,
+    8,
+    16
+   ]
+  },
+  {
+   "arm": "field",
+   "log2_tokens": 22,
+   "followers_kept": [
+    16,
+    32,
+    64
+   ],
+   "learner_second_half": 5.2856,
+   "with_the_part_second_half": 5.1566,
+   "difference_second_half": -0.129,
+   "standard_error": 0.0005,
+   "difference_by_eighth": [
+    -0.1145,
+    -0.1191,
+    -0.1251,
+    -0.128,
+    -0.1306,
+    -0.1295,
+    -0.1282,
+    -0.1278
+   ],
+   "linear_mixture_outside_second_half": -0.0983,
+   "cpu_seconds_part": 174,
+   "cpu_seconds_learner": 561
   }
  ]
 }

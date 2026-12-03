@@ -19,6 +19,11 @@ data/dev/candidates/mixer_cand.py and the development arm f_base of scripts/dev_
 
     python3 -W ignore scripts/dev_candidates_in_the_join.py field 22     the part with its field
     python3 -W ignore scripts/dev_candidates_in_the_join.py counts 22    the part without a field (the control)
+    python3 -W ignore scripts/dev_candidates_in_the_join.py field 22 64 32 16     with longer lists of followers
+    python3 -W ignore scripts/dev_candidates_in_the_join.py pieces 24             the loop of scripts/e90_candidates.py (the part of
+                                                                                  ilm/candidates.py and the learner piece by piece, lists
+                                                                                  of 64, 32, 16), nothing saved on the way: a length the
+                                                                                  form above cannot hold in memory
 
 against E78's frozen tok_svec_reset. Results are added to references/evidence/candidates_sign_by_sign/in_the_join.json.
 """
@@ -33,7 +38,6 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "data/dev/candidates"
 OUT = ROOT / "references/evidence/candidates_sign_by_sign/in_the_join.json"
-SHAPE = (16, 8, 4, 0)  # followers kept for the last one, two, three signs; signs of the passage taken as candidates
 
 EDITS = [
     # one more input of the join
@@ -79,7 +83,8 @@ def kernel():
     return mixer_cand
 
 
-def main(arm, lg):
+def main(arm, lg, m1=16, m2=8, m3=4):
+    """m1, m2, m3: the followers kept for the last one, two and three signs."""
     assert arm in ("field", "counts")
     t0 = time.process_time()
     m = kernel()
@@ -94,7 +99,7 @@ def main(arm, lg):
     first = np.load(ROOT / "data/minimind/train_tokens.npy").astype(np.int64)
     tree = m.tree_by_likeness(np.bincount(first, minlength=n), m.neighbour_vectors(first, n))  # the tree the learner is given below
     ext = np.zeros((N, 2 * int(tree["length"].max())), np.float32)
-    mix = part.run(T, B, n, end, part.DIM, part.SCALES, arm == "field", 0.05, 0.02, 0.05, 22, 22, 16, 0, tree["node"], tree["bit"], tree["length"], ext, *SHAPE)[0]
+    mix = part.run(T, B, n, end, part.DIM, part.SCALES, arm == "field", 0.05, 0.02, 0.05, 22, 22, 16, 0, tree["node"], tree["bit"], tree["length"], ext, m1, m2, m3, 0)[0]
     t1 = time.process_time()
     m.EXT = ext
     d.mixer, d.OUT = m, WORK
@@ -104,24 +109,67 @@ def main(arm, lg):
         got_file.unlink()
     d.main(name, lg)
     got = np.load(got_file).astype(np.float64)
-    got_file.rename(WORK / f"join_{arm}_{lg}.npy")
+    got_file.rename(WORK / f"join_{arm}_{lg}_{m1}.npy")
     h = N // 2
     dd = (got - B)[h:]
     blocks = dd.reshape(-1, 1 << 14).mean(1)
-    row = dict(arm=arm, log2_tokens=lg, learner_second_half=round(float(B[h:].mean()), 4), with_the_part_second_half=round(float(got[h:].mean()), 4),
+    row = dict(arm=arm, log2_tokens=lg, followers_kept=[m3, m2, m1], learner_second_half=round(float(B[h:].mean()), 4), with_the_part_second_half=round(float(got[h:].mean()), 4),
                difference_second_half=round(float(dd.mean()), 4), standard_error=round(float(blocks.std(ddof=1) / np.sqrt(len(blocks))), 4),
                difference_by_eighth=[round(float(x), 4) for x in (got - B).reshape(8, -1).mean(1)],
                linear_mixture_outside_second_half=round(float((mix.astype(np.float64) - B)[h:].mean()), 4),
                cpu_seconds_part=round(t1 - t0), cpu_seconds_learner=round(time.process_time() - t1))
     print(json.dumps(row))
     rows = json.loads(OUT.read_text())["rows"] if OUT.exists() else []
-    rows = [r for r in rows if (r["arm"], r["log2_tokens"]) != (arm, lg)] + [row]
+    for r in rows:
+        r.setdefault("followers_kept", [4, 8, 16])
+    rows = [r for r in rows if (r["arm"], r["log2_tokens"], r["followers_kept"]) != (arm, lg, [m3, m2, m1])] + [row]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(dict(
         what="Development: the part that scores a few candidates sign by sign (scripts/dev_candidates_sign_by_sign.py), trained apart in a first pass, read by E78's learner as one more view of its join in a second pass. "
              "Bits per token on the second half of the first n tokens of MiniMind's token stream; difference = learner with the part less E78's frozen tok_svec_reset. Not a registered test.",
-        rows=sorted(rows, key=lambda r: (r["arm"], r["log2_tokens"]))), indent=1) + "\n")
+        rows=sorted(rows, key=lambda r: (r["arm"], r["log2_tokens"], r["followers_kept"]))), indent=1) + "\n")
+
+
+def pieces(lg):
+    import shutil
+
+    import e77_pair_vectors as e77
+    import e90_candidates as e90
+
+    t0 = time.process_time()
+    e77.checkpoint = lambda *a: None  # development: no saved state
+    work = WORK / f"pieces_{lg}"
+    shutil.rmtree(work, ignore_errors=True)
+    N = 1 << lg
+    e90.run("tok_cand", N, work)
+    got = np.load(work / "tok_cand.npy").astype(np.float64)
+    said = np.load(work / "tok_cand_said.npz")
+    B = np.asarray(np.load(ROOT / "data/e78/tok_svec_reset.npy", mmap_mode="r")[:N], np.float64)
+    h = N // 2
+    dd = (got - B)[h:]
+    blocks = dd.reshape(-1, 1 << 14).mean(1)
+    inside = said["among"][h:] == 1
+    keep = list(e90.PART["keep"])[::-1]
+    row = dict(arm="field_in_pieces", log2_tokens=lg, followers_kept=keep, learner_second_half=round(float(B[h:].mean()), 4), with_the_part_second_half=round(float(got[h:].mean()), 4),
+               difference_second_half=round(float(dd.mean()), 4), standard_error=round(float(blocks.std(ddof=1) / np.sqrt(len(blocks))), 4),
+               difference_by_eighth=[round(float(x), 4) for x in (got - B).reshape(8, -1).mean(1)],
+               sign_among_the_candidates=round(float(inside.mean()), 4), difference_where_among=round(float(dd[inside].mean()), 4), difference_where_not=round(float(dd[~inside].mean()), 4),
+               cpu_seconds=round(time.process_time() - t0), peak_gb=json.loads((work / "tok_cand.json").read_text())["peak_gb"])
+    print(json.dumps(row))
+    rows = json.loads(OUT.read_text())["rows"] if OUT.exists() else []
+    for r in rows:
+        r.setdefault("followers_kept", [4, 8, 16])
+    rows = [r for r in rows if (r["arm"], r["log2_tokens"], r["followers_kept"]) != (row["arm"], lg, keep)] + [row]
+    doc = json.loads(OUT.read_text())
+    doc["rows"] = sorted(rows, key=lambda r: (r["arm"], r["log2_tokens"], r["followers_kept"]))
+    OUT.write_text(json.dumps(doc, indent=1) + "\n")
+    shutil.rmtree(work, ignore_errors=True)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]))
+    if sys.argv[1] == "pieces":
+        sys.path.insert(0, str(ROOT))
+        sys.path.insert(0, str(ROOT / "scripts"))
+        pieces(int(sys.argv[2]))
+    else:
+        main(sys.argv[1], int(sys.argv[2]), *[int(v) for v in sys.argv[3:6]])

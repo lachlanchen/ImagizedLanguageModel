@@ -6863,6 +6863,150 @@
    "doc": "Calibration is exact and selects the edit at +1/2. With the same evidence, candidate and reference labels, changed frequencies yield -1/2 for that action and make keeping optimal.",
    "statement": "theorem reference_shift_reverses_edit : let cal",
    "audited": true
+  },
+  {
+   "id": "completed_mass",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "Its mass on a set of signs.",
+   "statement": "theorem completed_mass (c : Y → ℝ) (o : ℝ) (p : Y → ℝ) (L : Finset Y) : mass (completed c o p) L = mass c L + o * mass p L",
+   "audited": true
+  },
+  {
+   "id": "completed_sum",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "The completed part is a distribution over the signs.",
+   "statement": "theorem completed_sum [Fintype Y] (c : Y → ℝ) (o : ℝ) (p : Y → ℝ) (hp : ∑ y, p y = 1) (hc : ∑ y, c y + o = 1) : ∑ y, completed c o p y = 1",
+   "audited": true
+  },
+  {
+   "id": "completed_nonneg",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem completed_nonneg (c : Y → ℝ) (o : ℝ) (p : Y → ℝ) (hc : ∀ y, 0 ≤ c y) (ho : 0 ≤ o) (hp : ∀ y, 0 ≤ p y) (y : Y) : 0 ≤ completed c o p y",
+   "audited": true
+  },
+  {
+   "id": "loss_le_candidate",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "A candidate costs the completed part at most what it costs the part.",
+   "statement": "theorem loss_le_candidate (c : Y → ℝ) (o : ℝ) (p : Y → ℝ) (ho : 0 ≤ o) (hp : ∀ y, 0 ≤ p y) (y : Y) (hcy : 0 < c y) : -Real.log (completed c o p y) ≤ -Real.log (c y)",
+   "audited": true
+  },
+  {
+   "id": "loss_le_learner",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "Any sign costs the completed part at most what it costs the learner, and the price of the mass kept back.",
+   "statement": "theorem loss_le_learner (c : Y → ℝ) (o : ℝ) (p : Y → ℝ) (hc : ∀ y, 0 ≤ c y) (ho : 0 < o) (y : Y) (hpy : 0 < p y) : -Real.log (completed c o p y) ≤ -Real.log (p y) + -Real.log o",
+   "audited": true
+  },
+  {
+   "id": "loss_of_other",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "A sign that is no candidate costs exactly the learner's price and the price of the mass kept back.",
+   "statement": "theorem loss_of_other (c : Y → ℝ) (o : ℝ) (p : Y → ℝ) (ho : 0 < o) (y : Y) (hpy : 0 < p y) (hcy : c y = 0) : -Real.log (completed c o p y) = -Real.log (p y) + -Real.log o",
+   "audited": true
+  },
+  {
+   "id": "completed_answer",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "The answer of the completed part at a fork is this view, with the learner's mass below the fork for the weight and the learner's own answer for `b`.",
+   "statement": "theorem completed_answer (c : Y → ℝ) (o : ℝ) (p : Y → ℝ) (L R : Finset Y) (h : mass p L + mass p R ≠ 0) : mass (completed c o p) L / (mass (completed c o p) L + mass (completed c o p) R) = view (mass c L) (mass c R) (o * (mass p L + mass p R)) (mass p L / (mass p L + mass p R))",
+   "audited": true
+  },
+  {
+   "id": "view_eq_weighted",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "The view is a weighted mean of the candidates' own answer and the answer given to another sign.",
+   "statement": "theorem view_eq_weighted (my mn w b : ℝ) (hm : my + mn ≠ 0) (hs : my + mn + w ≠ 0) : view my mn w b = (my + mn) / (my + mn + w) * (my / (my + mn)) + w / (my + mn + w) * b",
+   "audited": true
+  },
+  {
+   "id": "view_sub_candidates",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "How far the view stands from the candidates' answer.",
+   "statement": "theorem view_sub_candidates (my mn w b : ℝ) (hm : my + mn ≠ 0) (hs : my + mn + w ≠ 0) : view my mn w b - my / (my + mn) = w / (my + mn + w) * (b - my / (my + mn))",
+   "audited": true
+  },
+  {
+   "id": "view_sub_other",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "How far the view stands from the other answer.",
+   "statement": "theorem view_sub_other (my mn w b : ℝ) (hm : my + mn ≠ 0) (hs : my + mn + w ≠ 0) : view my mn w b - b = (my + mn) / (my + mn + w) * (my / (my + mn) - b)",
+   "audited": true
+  },
+  {
+   "id": "view_between",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "The view lies between the two answers (the candidates' answer below).",
+   "statement": "theorem view_between (my mn w b : ℝ) (hm : 0 < my + mn) (hw : 0 ≤ w) (hab : my / (my + mn) ≤ b) : my / (my + mn) ≤ view my mn w b ∧ view my mn w b ≤ b",
+   "audited": true
+  },
+  {
+   "id": "view_between'",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "The view lies between the two answers (the candidates' answer above).",
+   "statement": "theorem view_between' (my mn w b : ℝ) (hm : 0 < my + mn) (hw : 0 ≤ w) (hab : b ≤ my / (my + mn)) : b ≤ view my mn w b ∧ view my mn w b ≤ my / (my + mn)",
+   "audited": true
+  },
+  {
+   "id": "view_of_no_candidate",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "Where no candidate lies below the question the view says what is said for another sign: nothing new.",
+   "statement": "theorem view_of_no_candidate (w b : ℝ) (hw : w ≠ 0) : view 0 0 w b = b",
+   "audited": true
+  },
+  {
+   "id": "view_of_no_other",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "Where nothing is held for another sign the view is the candidates' answer.",
+   "statement": "theorem view_of_no_other (my mn b : ℝ) : view my mn 0 b = my / (my + mn)",
+   "audited": true
+  },
+  {
+   "id": "view_pos",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "The view is an answer: above zero.",
+   "statement": "theorem view_pos (my mn w b : ℝ) (hmy : 0 ≤ my) (hmn : 0 ≤ mn) (hw : 0 < w) (hb : 0 < b) : 0 < view my mn w b",
+   "audited": true
+  },
+  {
+   "id": "view_lt_one",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "The view is an answer: below one.",
+   "statement": "theorem view_lt_one (my mn w b : ℝ) (hmy : 0 ≤ my) (hmn : 0 ≤ mn) (hw : 0 < w) (hb : b < 1) : view my mn w b < 1",
+   "audited": true
+  },
+  {
+   "id": "candidates_weight_antitone",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "The weight of the candidates' answer falls as more is held for another sign at this question, and rises toward one as that falls: deep on a path the learner thinks unlikely, the candidates that lie there decide.",
+   "statement": "theorem candidates_weight_antitone (m w w' : ℝ) (hm : 0 < m) (hw : 0 ≤ w) (hww : w ≤ w') : m / (m + w') ≤ m / (m + w)",
+   "audited": true
+  },
+  {
+   "id": "view_near_candidates",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "The view is within the weight of the other answer of the candidates' answer.",
+   "statement": "theorem view_near_candidates (my mn w b : ℝ) (hm : 0 < my + mn) (hw : 0 ≤ w) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) (hmy : 0 ≤ my) (hmn : 0 ≤ mn) : |view my mn w b - my / (my + mn)| ≤ w / (my + mn + w)",
+   "audited": true
   }
  ],
  "edges": [
@@ -8793,9 +8937,33 @@
   {
    "source": "value_eq_conditional_gain",
    "target": "expected_policy_regret"
+  },
+  {
+   "source": "completed_mass",
+   "target": "completed_answer"
+  },
+  {
+   "source": "view_sub_candidates",
+   "target": "view_between"
+  },
+  {
+   "source": "view_sub_other",
+   "target": "view_between"
+  },
+  {
+   "source": "view_sub_candidates",
+   "target": "view_between'"
+  },
+  {
+   "source": "view_sub_other",
+   "target": "view_between'"
+  },
+  {
+   "source": "view_sub_candidates",
+   "target": "view_near_candidates"
   }
  ],
- "audited": 858,
+ "audited": 876,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -8858,6 +9026,7 @@
   "Parent",
   "FirstMet",
   "Overlap",
-  "EditUtility"
+  "EditUtility",
+  "Candidates"
  ]
 }
