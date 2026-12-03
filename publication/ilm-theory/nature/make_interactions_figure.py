@@ -217,6 +217,67 @@ def shuffle_panel(num=None):
     return axis
 
 
+E87 = HERE.parents[2] / "references/evidence/e87_grain_of_order"
+
+
+def grain_panel(num=None):
+    """At what grain a past turns from a sequence into a bag (E87): the share a released network keeps of what far
+    context is worth to it, against the length of the runs the far part is cut into, with the runs whole and in random
+    order, and with the runs in place and shuffled inside. Returns the axis, or None when the test has no result."""
+    if not (E87 / "result.json").exists():
+        return None
+    R = json.loads((E87 / "result.json").read_text())
+    own, wiki, Ls = R["texts"]["own"], R["texts"]["wikipedia"], R["lengths"]
+    last = len(Ls) + 1
+
+    def curve(t, family, bars):
+        sh = t["share_kept"]
+        keys = ["S"] + [f"P{L}" for L in Ls] + [None] if family == "P" else [None] + [f"I{L}" for L in Ls] + ["S"]
+        out = []
+        for x, k in enumerate(keys):
+            if k is None:
+                out.append("(%d,100)" % x)
+            elif bars:
+                out.append("(%d,%.1f) += (0,%.1f) -= (0,%.1f)" % (x, 100 * sh[k]["share"], 100 * (sh[k]["high"] - sh[k]["share"]), 100 * (sh[k]["share"] - sh[k]["low"])))
+            else:
+                out.append("(%d,%.1f)" % (x, 100 * sh[k]["share"]))
+        return " ".join(out)
+
+    axis = r"""\begin{axis}[name=shuffle, at={(order.outer north east)}, anchor=outer north west, xshift=3mm, width=0.50\linewidth, height=50mm,
+  xmin=-0.35, xmax=%d.35, ymin=0, ymax=108, xtick={0,...,%d}, xticklabels={1,%s,all}, ytick={0,25,50,75,100},
+  xlabel={tokens in a run of the far context}, ylabel={share kept of its worth (\%%)}, title={e A network's far context, reordered},
+  tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt},
+  axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25},
+  legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.5,0.0)}, anchor=south, legend cell align=left, row sep=-2pt}]
+\addplot[vizblue!55, dashed, line width=0.6pt, mark=o, mark size=1.0pt, mark options={solid}, forget plot] coordinates {%s};
+\addplot[vizorange!60, dashed, line width=0.6pt, mark=square, mark size=1.0pt, mark options={solid}, forget plot] coordinates {%s};
+\addplot[vizblue, line width=0.9pt, mark=*, mark size=1.3pt, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.4pt}] coordinates {%s};
+\addlegendentry{runs whole, their order random}
+\addplot[vizorange, line width=0.9pt, mark=square*, mark size=1.2pt, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.4pt}] coordinates {%s};
+\addlegendentry{runs in place, the order inside random}
+\addlegendimage{ilmgrey!150, dashed, line width=0.6pt} \addlegendentry{dashed: text new to the network}
+\end{axis}""" % (last, last, ",".join(str(L) for L in Ls), curve(wiki, "P", False), curve(wiki, "I", False), curve(own, "P", True), curve(own, "I", True))
+    if num:
+        pc = lambda v: 100 * v
+        for L in Ls:
+            for fam, tag in (("P", "Whole"), ("I", "Inside")):
+                word = {2: "Two", 4: "Four", 8: "Eight", 16: "Sixteen", 32: "ThirtyTwo"}[L]
+                for t, suffix in ((own, ""), (wiki, "Wiki")):
+                    q = t["share_kept"][f"{fam}{L}"]
+                    num(f"Grain{tag}{word}{suffix}", pc(q["share"]), "{:.0f}")
+                    num(f"Grain{tag}{word}{suffix}Lo", pc(q["low"]), "{:.0f}")
+                    num(f"Grain{tag}{word}{suffix}Hi", pc(q["high"]), "{:.0f}")
+                num(f"Grain{tag}{word}Control", pc(wiki["share_kept_from_the_control"][f"{fam}{L}"]["share"]), "{:.0f}")
+        num("GrainHeld", R["predictions_held"], "{:d}")
+        num("GrainPredictions", len(R["predictions"]), "{:d}")
+        d = R["decision"]
+        if d["shortest_length_at_which_whole_runs_keep_0p6"]:
+            num("GrainShortest", d["shortest_length_at_which_whole_runs_keep_0p6"], "{:d}")
+        if d["whole_runs_first_ahead_of_shuffled_runs_at"]:
+            num("GrainCrossing", d["whole_runs_first_ahead_of_shuffled_runs_at"], "{:d}")
+    return axis
+
+
 def far_row(num=None):
     """The second row of the article's figure: what the order of two signs tells (E83) and, when it exists, what
     readings of the whole far window tell (E82). Writes figures/fig_interactions_far.tex."""
@@ -237,9 +298,9 @@ def far_row(num=None):
 \draw[ilmgrey!150, line width=0.5pt] (axis cs:0.8,0) -- (axis cs:64,0);
 %s
 \end{axis}""" % plots]
-    shuffled = shuffle_panel(num)
-    if shuffled:
-        panels.append(shuffled)
+    shuffled, grain = shuffle_panel(num), grain_panel(num)  # E85's bars give way to E87's curves once they exist
+    if grain or shuffled:
+        panels.append(grain or shuffled)
     (HERE / "figures/fig_interactions_far.tex").write_text(
         "\\definecolor{vizblue}{HTML}{257DE0}\\definecolor{vizorange}{HTML}{F47230}\\definecolor{vizaqua}{HTML}{00B894}\n\\begin{tikzpicture}\n"
         + "\n".join(panels) + "\n\\end{tikzpicture}\n")
