@@ -11,6 +11,9 @@ mkdir -p data/zh_glyph data/ptlm data/cuneiform
 
 note() { echo "$(date -u +%H:%M:%S) $*" >> "$LOG"; }
 
+# the queue is held while data/queue.hold exists (the machine is wanted for something else); remove the file and run this script again
+if [ -e data/queue.hold ]; then note "held (data/queue.hold)"; exit 0; fi
+
 # stage <result file> <log file> <command...>
 stage() {
   local result="$1" log="$2"; shift 2
