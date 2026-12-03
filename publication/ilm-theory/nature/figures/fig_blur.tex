@@ -11,12 +11,19 @@
 \addplot[fill=vizblue!70, draw=none] coordinates {(0.1093,1)};
 \addplot[fill=vizblue, draw=none] coordinates {(0.1307,0)};
 \end{axis}
-\begin{axis}[name=stream, at={(codes.outer north east)}, anchor=outer north west, xshift=2mm, width=0.50\linewidth, height=46mm, xmin=0.5, xmax=8.3, ymin=0, ymax=0.17,
+\begin{axis}[name=stream, at={(codes.outer north east)}, anchor=outer north west, xshift=2mm, width=0.34\linewidth, height=46mm, xmin=0.5, xmax=8.3, ymin=0, ymax=0.17,
   xtick={1,...,8}, ytick={0,0.05,0.1,0.15}, yticklabel style={/pgf/number format/fixed}, xlabel={million tokens read}, ylabel={bits per token gained}, title={b\enspace The far sign of the sixteen views},
   tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt, at={(0,1)}, anchor=south west}, axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25}, clip=false]
 \addplot[vizblue, line width=0.9pt, mark=*, mark size=1.2pt] coordinates {(1,0.0540) (2,0.0712) (3,0.0918) (4,0.1068) (5,0.1190) (6,0.1286) (7,0.1356) (8,0.1436)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt, yshift=2.0pt] {blurred by company};
 \addplot[vizorange, line width=0.9pt, mark=square*, mark size=1.2pt] coordinates {(1,0.0462) (2,0.0621) (3,0.0816) (4,0.0962) (5,0.1086) (6,0.1176) (7,0.1253) (8,0.1333)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt, yshift=-2.0pt] {blurred at random};
 \addplot[ilmgrey, line width=0.9pt, mark=triangle*, mark size=1.2pt] coordinates {(1,0.0155) (2,0.0251) (3,0.0438) (4,0.0578) (5,0.0706) (6,0.0801) (7,0.0879) (8,0.0963)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt, yshift=2.5pt] {dropped};
 \addplot[vizaqua, line width=0.9pt, mark=diamond*, mark size=1.2pt] coordinates {(1,0.0041) (2,0.0184) (3,0.0364) (4,0.0509) (5,0.0637) (6,0.0731) (7,0.0802) (8,0.0885)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt, yshift=-2.5pt] {kept exactly};
+\end{axis}
+\begin{axis}[name=registered, at={(stream.outer north east)}, anchor=outer north west, xshift=14mm, width=0.34\linewidth, height=46mm, xmin=33.6, xmax=67.1, ymin=0.000, ymax=0.048,
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}, scaled y ticks=false, xlabel={million tokens read}, ylabel={bits per token gained}, title={c\enspace Beside the learned field (E89)},
+  tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt, at={(0,1)}, anchor=south west}, axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25}, clip=false]
+\addplot[ilmgrey, line width=0.4pt, forget plot] coordinates {(33.6,0) (67.1,0)};
+\addplot[vizblue, line width=0.9pt, mark=*, mark size=1.2pt] coordinates {(35.65,0.0381) (39.85,0.0321) (44.04,0.0320) (48.23,0.0349) (52.43,0.0238) (56.62,0.0296) (60.82,0.0295) (65.01,0.0336)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt] {sixteen views, eight codes};
+\addplot[vizorange, line width=0.9pt, mark=square*, mark size=1.2pt] coordinates {(35.65,0.0144) (39.85,0.0122) (44.04,0.0119) (48.23,0.0132) (52.43,0.0094) (56.62,0.0112) (60.82,0.0112) (65.01,0.0127)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt] {two views, one code};
 \end{axis}
 \end{tikzpicture}

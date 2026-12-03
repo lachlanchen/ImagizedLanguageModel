@@ -1,0 +1,149 @@
+{
+ "protocol": "references/like_contexts_protocol.md",
+ "signs_read": 67108864,
+ "measured": {
+  "first": 33554432,
+  "last": 67108863
+ },
+ "cells_log2": 22,
+ "field": {
+  "field_scales": [
+   0.5,
+   0.9,
+   0.98,
+   0.995
+  ],
+  "field_rate": 0.1,
+  "field_gate_depth": 0,
+  "field_learn": 16,
+  "field_vector_rate": 0.01,
+  "field_sign_gain": true,
+  "field_pairs": 18,
+  "field_scale_vectors": true,
+  "field_reset": true
+ },
+ "code_widths": [
+  3,
+  4,
+  5,
+  6,
+  3,
+  4,
+  5,
+  6
+ ],
+ "places": [
+  [
+   3,
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   2,
+   [
+    1
+   ]
+  ]
+ ],
+ "views_added": {
+  "tok_like": 16,
+  "tok_one": 2
+ },
+ "controls": "E78's tok_svec_reset and E69's tok_plain: their frozen per-token bits",
+ "arms": {
+  "tok_like": {
+   "bits_per_token": 4.164468540792428,
+   "cpu_seconds": 9993.790271011,
+   "peak_gb": 5.090608,
+   "cells": 587202560,
+   "views": 47
+  },
+  "tok_one": {
+   "bits_per_token": 4.184143882925703,
+   "cpu_seconds": 9226.746844705,
+   "peak_gb": 3.853672,
+   "cells": 352321536,
+   "views": 33
+  },
+  "tok_svec_reset": {
+   "bits_per_token": 4.196164391921218,
+   "cpu_seconds": 8021.536551757999,
+   "peak_gb": 3.633548,
+   "cells": 318767104,
+   "field_weights": 13105153
+  },
+  "tok_plain": {
+   "bits_per_token": 4.756452821580898,
+   "cpu_seconds": 2392.5827911799997,
+   "peak_gb": 2.287916,
+   "cells": 318767104,
+   "bag_cells": 2
+  }
+ },
+ "differences": {
+  "like_minus_control": {
+   "mean": -0.031695851128789594,
+   "lo": -0.03185068063119085,
+   "hi": -0.03154127341024673
+  },
+  "one_minus_control": {
+   "mean": -0.012020508995514738,
+   "lo": -0.012097630416968016,
+   "hi": -0.0119437683659269
+  },
+  "like_minus_one": {
+   "mean": -0.019675342133274855,
+   "lo": -0.01979348597206984,
+   "hi": -0.019560991986194372
+  },
+  "like_minus_plain": {
+   "mean": -0.5919842807884693,
+   "lo": -0.5931141438979515,
+   "hi": -0.5908149001155538
+  },
+  "like_minus_control_third_quarter": {
+   "mean": -0.03426059208023505,
+   "lo": -0.03446052839400375,
+   "hi": -0.03406477218946896
+  },
+  "like_minus_control_last_quarter": {
+   "mean": -0.02913111017734414,
+   "lo": -0.029349545156566823,
+   "hi": -0.028904569098344046
+  }
+ },
+ "by_block_of_2_22": {
+  "tok_like": [
+   -0.03811849809019975,
+   -0.03208584636665474,
+   -0.03197170573800777,
+   -0.03486631812607793,
+   -0.023812309937200547,
+   -0.029586881000809057,
+   -0.02950479966539381,
+   -0.03362045010597315
+  ],
+  "tok_one": [
+   -0.014412880703557606,
+   -0.012159654365021559,
+   -0.011889636053416558,
+   -0.013234145337027287,
+   -0.00938123048725932,
+   -0.011185802554555173,
+   -0.011209484327810073,
+   -0.012691238135470323
+  ]
+ },
+ "predictions": {
+  "blurred_signs_help_beside_the_field": true,
+  "the_gain_does_not_fade": true,
+  "several_codes_not_a_class": true,
+  "cost": false
+ },
+ "decisions": {
+  "views_of_blurred_signs_in_the_next_learner_at_scale": true,
+  "several_codes_carry_the_gain_and_a_class_does_not": true
+ }
+}

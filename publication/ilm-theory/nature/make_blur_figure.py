@@ -129,8 +129,8 @@ def write(num=None):
             D, A, P = R["differences"], R["arms"], R["predictions"]
             d = D["like_minus_control"]
             num("BlurGain", -d["mean"], "{:.3f}")
-            num("BlurGainLo", -d["hi"], "{:.3f}")
-            num("BlurGainHi", -d["lo"], "{:.3f}")
+            num("BlurGainLo", -d["hi"], "{:.4f}")
+            num("BlurGainHi", -d["lo"], "{:.4f}")
             num("BlurOne", -D["one_minus_control"]["mean"], "{:.3f}")
             num("BlurOverOne", -D["like_minus_one"]["mean"], "{:.3f}")
             num("BlurRatio", D["like_minus_control"]["mean"] / D["one_minus_control"]["mean"], "{:.1f}")
