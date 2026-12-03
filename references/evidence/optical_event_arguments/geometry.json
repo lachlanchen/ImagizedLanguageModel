@@ -1,0 +1,570 @@
+{
+  "arm": "geometry",
+  "training": {
+    "events": 37762
+  },
+  "held": 7293,
+  "measurements": {
+    "EWT": {
+      "all": {
+        "events": 2604,
+        "joint": 607,
+        "joint_ink": 607,
+        "actor_expressed": 1414,
+        "actor_expressed_correct": 254,
+        "undergoer_absent": 1257,
+        "undergoer_absent_correct": 1257,
+        "undergoer_expressed": 1347,
+        "undergoer_expressed_correct": 0,
+        "actor_absent": 1190,
+        "actor_absent_correct": 1052
+      },
+      "active": {
+        "events": 2301,
+        "joint": 497,
+        "joint_ink": 497,
+        "actor_expressed": 1386,
+        "actor_expressed_correct": 254,
+        "undergoer_absent": 1113,
+        "undergoer_absent_correct": 1113,
+        "undergoer_expressed": 1188,
+        "undergoer_expressed_correct": 0,
+        "actor_absent": 915,
+        "actor_absent_correct": 807
+      },
+      "passive": {
+        "events": 303,
+        "joint": 110,
+        "joint_ink": 110,
+        "actor_absent": 275,
+        "actor_absent_correct": 245,
+        "undergoer_expressed": 159,
+        "undergoer_expressed_correct": 0,
+        "undergoer_absent": 144,
+        "undergoer_absent_correct": 144,
+        "actor_expressed": 28,
+        "actor_expressed_correct": 0
+      },
+      "passive_expressed_undergoer": {
+        "events": 159,
+        "joint": 0,
+        "joint_ink": 0,
+        "actor_absent": 143,
+        "actor_absent_correct": 135,
+        "undergoer_expressed": 159,
+        "undergoer_expressed_correct": 0,
+        "actor_expressed": 16,
+        "actor_expressed_correct": 0
+      },
+      "inherited": {
+        "events": 70,
+        "joint": 0,
+        "joint_ink": 0,
+        "actor_expressed": 66,
+        "actor_expressed_correct": 0,
+        "undergoer_expressed": 47,
+        "undergoer_expressed_correct": 0,
+        "actor_absent": 4,
+        "actor_absent_correct": 4,
+        "undergoer_absent": 23,
+        "undergoer_absent_correct": 23
+      }
+    },
+    "GUM": {
+      "all": {
+        "events": 2580,
+        "joint": 649,
+        "joint_ink": 649,
+        "actor_absent": 1084,
+        "actor_absent_correct": 1026,
+        "undergoer_absent": 1331,
+        "undergoer_absent_correct": 1331,
+        "actor_expressed": 1496,
+        "actor_expressed_correct": 236,
+        "undergoer_expressed": 1249,
+        "undergoer_expressed_correct": 0
+      },
+      "passive": {
+        "events": 330,
+        "joint": 149,
+        "joint_ink": 149,
+        "actor_absent": 290,
+        "actor_absent_correct": 276,
+        "undergoer_absent": 173,
+        "undergoer_absent_correct": 173,
+        "undergoer_expressed": 157,
+        "undergoer_expressed_correct": 0,
+        "actor_expressed": 40,
+        "actor_expressed_correct": 0
+      },
+      "active": {
+        "events": 2250,
+        "joint": 500,
+        "joint_ink": 500,
+        "actor_expressed": 1456,
+        "actor_expressed_correct": 236,
+        "undergoer_expressed": 1092,
+        "undergoer_expressed_correct": 0,
+        "actor_absent": 794,
+        "actor_absent_correct": 750,
+        "undergoer_absent": 1158,
+        "undergoer_absent_correct": 1158
+      },
+      "passive_expressed_undergoer": {
+        "events": 157,
+        "joint": 0,
+        "joint_ink": 0,
+        "actor_absent": 135,
+        "actor_absent_correct": 127,
+        "undergoer_expressed": 157,
+        "undergoer_expressed_correct": 0,
+        "actor_expressed": 22,
+        "actor_expressed_correct": 0
+      },
+      "inherited": {
+        "events": 108,
+        "joint": 0,
+        "joint_ink": 0,
+        "actor_expressed": 105,
+        "actor_expressed_correct": 0,
+        "undergoer_absent": 48,
+        "undergoer_absent_correct": 48,
+        "undergoer_expressed": 60,
+        "undergoer_expressed_correct": 0,
+        "actor_absent": 3,
+        "actor_absent_correct": 3
+      }
+    },
+    "PUD": {
+      "all": {
+        "events": 2109,
+        "joint": 448,
+        "joint_ink": 448,
+        "actor_expressed": 1154,
+        "actor_expressed_correct": 138,
+        "undergoer_absent": 996,
+        "undergoer_absent_correct": 996,
+        "undergoer_expressed": 1113,
+        "undergoer_expressed_correct": 0,
+        "actor_absent": 955,
+        "actor_absent_correct": 902
+      },
+      "active": {
+        "events": 1838,
+        "joint": 429,
+        "joint_ink": 429,
+        "actor_expressed": 1154,
+        "actor_expressed_correct": 138,
+        "undergoer_absent": 976,
+        "undergoer_absent_correct": 976,
+        "undergoer_expressed": 862,
+        "undergoer_expressed_correct": 0,
+        "actor_absent": 684,
+        "actor_absent_correct": 654
+      },
+      "passive": {
+        "events": 271,
+        "joint": 19,
+        "joint_ink": 19,
+        "actor_absent": 271,
+        "actor_absent_correct": 248,
+        "undergoer_expressed": 251,
+        "undergoer_expressed_correct": 0,
+        "undergoer_absent": 20,
+        "undergoer_absent_correct": 20
+      },
+      "passive_expressed_undergoer": {
+        "events": 251,
+        "joint": 0,
+        "joint_ink": 0,
+        "actor_absent": 251,
+        "actor_absent_correct": 229,
+        "undergoer_expressed": 251,
+        "undergoer_expressed_correct": 0
+      },
+      "inherited": {
+        "events": 84,
+        "joint": 0,
+        "joint_ink": 0,
+        "actor_expressed": 72,
+        "actor_expressed_correct": 0,
+        "undergoer_absent": 32,
+        "undergoer_absent_correct": 32,
+        "undergoer_expressed": 52,
+        "undergoer_expressed_correct": 0,
+        "actor_absent": 12,
+        "actor_absent_correct": 12
+      }
+    }
+  },
+  "error_ranks": {
+    "EWT": {
+      "actor_all_errors": {
+        "n": 1298,
+        "top3": 938,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 20
+      },
+      "actor_expressed": {
+        "n": 1160,
+        "top3": 800,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 20
+      },
+      "actor_absent": {
+        "n": 138,
+        "top3": 138,
+        "median_rank": 2.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 0
+      },
+      "undergoer_all_errors": {
+        "n": 1347,
+        "top3": 853,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 3
+      },
+      "undergoer_expressed": {
+        "n": 1347,
+        "top3": 853,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 3
+      },
+      "undergoer_absent": {
+        "n": 0,
+        "top3": 0,
+        "median_rank": null,
+        "same_bitmap": 0,
+        "tied_at_gold": 0
+      }
+    },
+    "GUM": {
+      "actor_all_errors": {
+        "n": 1318,
+        "top3": 880,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 37
+      },
+      "actor_expressed": {
+        "n": 1260,
+        "top3": 822,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 37
+      },
+      "actor_absent": {
+        "n": 58,
+        "top3": 58,
+        "median_rank": 2.5,
+        "same_bitmap": 0,
+        "tied_at_gold": 0
+      },
+      "undergoer_all_errors": {
+        "n": 1249,
+        "top3": 840,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 2
+      },
+      "undergoer_expressed": {
+        "n": 1249,
+        "top3": 840,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 2
+      },
+      "undergoer_absent": {
+        "n": 0,
+        "top3": 0,
+        "median_rank": null,
+        "same_bitmap": 0,
+        "tied_at_gold": 0
+      }
+    },
+    "PUD": {
+      "actor_all_errors": {
+        "n": 1069,
+        "top3": 690,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 27
+      },
+      "actor_expressed": {
+        "n": 1016,
+        "top3": 637,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 27
+      },
+      "actor_absent": {
+        "n": 53,
+        "top3": 53,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 0
+      },
+      "undergoer_all_errors": {
+        "n": 1113,
+        "top3": 620,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 4
+      },
+      "undergoer_expressed": {
+        "n": 1113,
+        "top3": 620,
+        "median_rank": 3.0,
+        "same_bitmap": 0,
+        "tied_at_gold": 4
+      },
+      "undergoer_absent": {
+        "n": 0,
+        "top3": 0,
+        "median_rank": null,
+        "same_bitmap": 0,
+        "tied_at_gold": 0
+      }
+    }
+  },
+  "band": {
+    "full_source": {
+      "clause": 0,
+      "predicate": 10,
+      "n": 21,
+      "roles": [
+        {
+          "pred": 21,
+          "gold": 1,
+          "rank": 6,
+          "tied": 1,
+          "p_gold": 0.018434459232901605,
+          "p_top": 0.5681125472881647,
+          "same_ink": false
+        },
+        {
+          "pred": 21,
+          "gold": 21,
+          "rank": 1,
+          "tied": 1,
+          "p_gold": 0.6291829199757517,
+          "p_top": 0.6291829199757517,
+          "same_ink": true
+        }
+      ],
+      "distributions": [
+        [
+          0.023915236179068853,
+          0.018434459232901605,
+          0.01093902541066024,
+          0.008705830396533448,
+          0.007438495489801777,
+          0.008280315908241225,
+          0.012024052455209034,
+          0.04436992539733844,
+          0.09922313629127985,
+          0.18348657212167202,
+          0.0007744927942338076,
+          0.0010017105995484097,
+          0.0036338073202184695,
+          0.003762792054031198,
+          0.0023486885549879517,
+          0.0014171956743238823,
+          0.0007704715684226532,
+          0.0007704715684226532,
+          0.00021357552677802607,
+          0.00022856400550019218,
+          0.00014863416266151704,
+          0.5681125472881647
+        ],
+        [
+          0.0026729632770238414,
+          0.0027239859715741583,
+          0.0034156677365733555,
+          0.002785479275715426,
+          0.002543849506554552,
+          0.00337500928271836,
+          0.00490889146044714,
+          0.011657275095834155,
+          0.017574896577182458,
+          0.0013850381961932748,
+          0.0006518574483456602,
+          0.10564837186515876,
+          0.11928406606954307,
+          0.0549598305483641,
+          0.020022455048346054,
+          0.008838077723089498,
+          0.003911370753141695,
+          0.0020387920366127413,
+          0.0011729378253177267,
+          0.0009808839220754417,
+          0.0002653804044367909,
+          0.6291829199757517
+        ]
+      ],
+      "input_sha256": "52c9024a01b68211186d627fe41419754392d2c6e830ce1298a7cba853e7fb62"
+    },
+    "short_active": {
+      "clause": 0,
+      "predicate": 2,
+      "n": 8,
+      "roles": [
+        {
+          "pred": 0,
+          "gold": 1,
+          "rank": 2,
+          "tied": 1,
+          "p_gold": 0.37844967112006267,
+          "p_top": 0.4000080365700609,
+          "same_ink": false
+        },
+        {
+          "pred": 8,
+          "gold": 8,
+          "rank": 1,
+          "tied": 1,
+          "p_gold": 0.6205055342343875,
+          "p_top": 0.6205055342343875,
+          "same_ink": true
+        }
+      ],
+      "distributions": [
+        [
+          0.4000080365700609,
+          0.37844967112006267,
+          0.0021969727408703227,
+          0.0006544840890686854,
+          0.0015115438039609173,
+          0.001508555572116568,
+          0.0017413930176143233,
+          0.000392159248991882,
+          0.2135371838372538
+        ],
+        [
+          0.02760681534977879,
+          0.003170926854246269,
+          0.001156443802010285,
+          0.14046074843675527,
+          0.12327595684806573,
+          0.025385293231116306,
+          0.056369371911891,
+          0.0020689093317489003,
+          0.6205055342343875
+        ]
+      ],
+      "input_sha256": "f84e47d22e76bb3cb3e1d96cbcbc6af3d61dcfff2626a6ed32cbdf249bffdc93"
+    },
+    "actual_reply": {
+      "clause": 1,
+      "predicate": 3,
+      "n": 14,
+      "roles": [
+        {
+          "pred": 14,
+          "gold": 14,
+          "rank": 1,
+          "tied": 1,
+          "p_gold": 0.309904994633403,
+          "p_top": 0.309904994633403,
+          "same_ink": true
+        },
+        {
+          "pred": 14,
+          "gold": 1,
+          "rank": 5,
+          "tied": 1,
+          "p_gold": 0.026640889244922365,
+          "p_top": 0.6032319734012767,
+          "same_ink": false
+        }
+      ],
+      "distributions": [
+        [
+          0.2617606285588303,
+          0.17392912921885673,
+          0.2436718969824855,
+          0.0008458716896826029,
+          0.0008225546454456315,
+          0.0024095579088909604,
+          0.0023375908148784573,
+          0.0018139464378017773,
+          0.0010240695199464833,
+          0.0005175548072408457,
+          0.0005167597604510041,
+          0.00018024504270394693,
+          0.00017570335021956972,
+          8.94966291630376e-05,
+          0.309904994633403
+        ],
+        [
+          0.023869754515912518,
+          0.026640889244922365,
+          0.0013955688609865805,
+          0.0010283713678003396,
+          0.11894802033983361,
+          0.12967608528749514,
+          0.05872302768558022,
+          0.020129557727082015,
+          0.00861824572212998,
+          0.0036931860364173576,
+          0.002110035553532844,
+          0.0009227518281529406,
+          0.0007969230595289907,
+          0.0002156093693485401,
+          0.6032319734012767
+        ]
+      ],
+      "input_sha256": "fe0cf24ff009507b15147a8e61c7606aa43aa749efb818f5bdf4df51716dcb55"
+    }
+  },
+  "examples": {
+    "EWT/first_error": {
+      "source": "EWT/EWT/weblog-blogspot.com_nominations_20041117172713_ENG_20041117_172713-0001#4",
+      "verb": 3
+    },
+    "EWT/first_success": {
+      "source": "EWT/EWT/weblog-blogspot.com_nominations_20041117172713_ENG_20041117_172713-0002#10",
+      "verb": 9
+    },
+    "GUM/first_success": {
+      "source": "GUM/GUM/GUM_academic_exposure-2#5",
+      "verb": 4
+    },
+    "GUM/first_error": {
+      "source": "GUM/GUM/GUM_academic_exposure-2#12",
+      "verb": 11
+    },
+    "PUD/first_error": {
+      "source": "PUD/PUD/n01001011#29",
+      "verb": 28
+    },
+    "PUD/first_success": {
+      "source": "PUD/PUD/n01002017#30",
+      "verb": 29
+    }
+  },
+  "input_hashes": {
+    "scripts/train_optical_event_arguments.py": "5ce34d592f7aa34196226f489319fd3c266f7589833e499aab8827c8443cbe63",
+    "scripts/read_event_arguments.py": "329361121243c696b20bb3466c44277c3111cead6d1d7b60a2b066239e2195db",
+    "scripts/etym/prepare_event_arguments.py": "77ba3d79d09ec464490fac9181bf73f81f49adc1a39cb55de98e84cfb3a6fd9f",
+    "ilm/visual_lm/event_arguments.py": "4a51aa88b6d30c28eabece41ea3ddb4dcd97e06e5298f69916b38275e90f275d",
+    "ilm/visual_lm/argument_distance.py": "513070aa12f3e508f46285fa357e14fc8d36fd2c855f1cad6ce918f1259064be",
+    "references/optical_event_arguments_protocol.md": "2e278a54291357952dfb065456fef719cfb59e3568cd40e8582101125283b40c",
+    "references/optical_event_argument_estimator.md": "c2954208190fe3182bb41229203dc926370b8d4013d8bb6bdece587555b30042",
+    "references/evidence/optical_event_arguments/preparation.json": "e41255009c404ca48894e2900def8caffd97d89cac17c570f4fb82e1392013fc"
+  },
+  "files": {
+    "geometry.pkl": "2fa1bc479c0bd51a8a74b95626d1202fdccb18e322c646ca2a6cf47f3c58787d",
+    "geometry_events.jsonl.gz": "7fbc9b8a71c1b14497a1ef198eba1da32e383ab4eed6bcc328f6cf055bca03e2",
+    "geometry_examples.zip": "029882d0e2778a9965ef7ff338a876c49a57d6bf94c54ada46072d80d7964c12"
+  },
+  "sklearn_version": "1.7.2",
+  "fit_seconds": 6.973944622091949,
+  "total_seconds": 37.39512970484793,
+  "peak_rss_bytes": 1033043968,
+  "max_restore_error": 0.0
+}
