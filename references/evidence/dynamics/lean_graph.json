@@ -4257,6 +4257,86 @@
    "audited": true
   },
   {
+   "id": "copy_bank_surface",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "The two action families contribute additively, including every alias in each family. The weights here are already joint action weights (including any family gate).",
+   "statement": "theorem copy_bank_surface {C B S : Type*} [Fintype C] [Fintype B] [DecidableEq S] (wc : C → ℝ) (wb : B → ℝ) (copy : C → S) (bank : B → S) (y : S) : endpointMass (Sum.elim wc wb) (Sum.elim copy bank) y = endpointMass wc copy y + endpointMass wb bank y",
+   "audited": true
+  },
+  {
+   "id": "softmax_surface",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "Softmax action logits give the sum of matching exponentials divided by the partition function over *all* legal actions.",
+   "statement": "theorem softmax_surface {A S : Type*} [Fintype A] [DecidableEq S] (logit : A → ℝ) (render : A → S) (y : S) : endpointMass (fun a => Real.exp (logit a) / ∑ b, Real.exp (logit b)) render y = (∑ a, if render a = y then Real.exp (logit a) else 0) / ∑ b, Real.exp (logit b)",
+   "audited": true
+  },
+  {
+   "id": "statistic_identifiable_iff",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "Knowing every surface probability determines the mean of an action statistic under every stochastic router exactly when that statistic is constant on each fibre. Take the statistic to be the indicator of copying, or of choosing a particular offset.",
+   "statement": "theorem statistic_identifiable_iff {A S : Type*} [Fintype A] [Fintype S] [DecidableEq S] (render : A → S) (f : A → ℝ) : (∀ w v : A → ℝ, (∀ a, 0 ≤ w a) → ∑ a, w a = 1 → (∀ a, 0 ≤ v a) → ∑ a, v a = 1 → (∀ y, endpointMass w render y = endpointMass v render y) → ∑ a, w a * f a = ∑ a, v a * f a) ↔ ∀ a b, render a = render b → f a = f b",
+   "audited": true
+  },
+  {
+   "id": "feasible_copy_count",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "On the fixed observations, each mixed page can be assigned either of its two matching families. Every integer between the two reported copy counts is attained.",
+   "statement": "theorem feasible_copy_count {I : Type*} [DecidableEq I] (onlyCopy both : Finset I) (h : Disjoint onlyCopy both) (n : ℕ) : (∃ picked ⊆ both, (onlyCopy ∪ picked).card = n) ↔ onlyCopy.card ≤ n ∧ n ≤ onlyCopy.card + both.card",
+   "audited": true
+  },
+  {
+   "id": "screened_copy_deficit",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "At the top-four start cutoff, dropping starts without renormalizing can only decrease a surface score. Its deficit is at most the discarded copy-start mass. Each q is the conditional probability of ends at this start rendering the surface.",
+   "statement": "theorem screened_copy_deficit {I : Type*} [DecidableEq I] (kept allStarts : Finset I) (h : kept ⊆ allStarts) (w q : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hq : ∀ i, 0 ≤ q i ∧ q i ≤ 1) : let deficit",
+   "audited": true
+  },
+  {
+   "id": "attempt_scale_cancels",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "If only retained edit endpoints enter the conditional likelihood, a common probability of attempting an edit cancels. This objective alone cannot identify the complementary abstention probability, even with exact surface labels.",
+   "statement": "theorem attempt_scale_cancels {Y : Type*} (retained : Finset Y) (q : Y → ℝ) (y : Y) (attempt : ℝ) (positive : 0 < attempt) : (attempt * q y) / (∑ z ∈ retained, attempt * q z) = q y / (∑ z ∈ retained, q z)",
+   "audited": true
+  },
+  {
+   "id": "missing_le_abstained_add_wrong",
+   "module": "OpeningChoice",
+   "kind": "theorem",
+   "doc": "On any selected panel, a writer with a restricted repertoire must abstain or miss the exact target on every page outside that repertoire's support. With no abstentions this lower-bounds wrong outputs on the same denominator.",
+   "statement": "theorem missing_le_abstained_add_wrong {I Y : Type*} [DecidableEq I] [DecidableEq Y] (selected support : Finset I) (target : I → Y) (prediction : I → Option Y) (sound : ∀ i ∈ selected, prediction i = some (target i) → i ∈ support) : (selected \\ support).card ≤ (selected.filter fun i => prediction i = none).card + (selected.filter fun i => prediction i ≠ none ∧ prediction i ≠ some (target i)).card",
+   "audited": true
+  },
+  {
+   "id": "exact_roster_iff",
+   "module": "ScopePairs",
+   "kind": "theorem",
+   "doc": "Some deterministic readout of the frozen question features gets the whole roster right iff each entire target vector has a cue witness and targets agree on every fibre of the features. The writer is fixed throughout.",
+   "statement": "theorem exact_roster_iff {I S C V : Type*} [Nonempty C] (feature : I → S) (write : C → V) (target : I → V) : (∃ chooseCue : S → C, ∀ i, write (chooseCue (feature i)) = target i) ↔ (∀ i, ∃ c, write c = target i) ∧ (∀ i j, feature i = feature j → target i = target j)",
+   "audited": true
+  },
+  {
+   "id": "chosen_collision_misses",
+   "module": "ScopePairs",
+   "kind": "theorem",
+   "doc": "A common cue cannot hit two different target vectors, even when the representations supplied to a learned router were different.",
+   "statement": "theorem chosen_collision_misses {S C V : Type*} (route : S → C) (write : C → V) {x z : S} {u v : V} (h : route x = route z) (different : u ≠ v) : ¬ (write (route x) = u ∧ write (route z) = v)",
+   "audited": true
+  },
+  {
+   "id": "common_reply_page_ceiling",
+   "module": "ScopePairs",
+   "kind": "theorem",
+   "doc": "The best common response gets at most one hit on each differing page and two on each equal page. This holds even for unrestricted output vectors.",
+   "statement": "theorem common_reply_page_ceiling {P Y : Type*} [DecidableEq P] [DecidableEq Y] (pages : Finset P) (a b reply : P → Y) : (pages.filter fun p => reply p = a p).card + (pages.filter fun p => reply p = b p).card ≤ pages.card + (pages.filter fun p => a p = b p).card",
+   "audited": true
+  },
+  {
    "id": "same_ink_same_rate",
    "module": "SpanEnd",
    "kind": "theorem",
@@ -5563,6 +5643,10 @@
    "target": "endpoint_mass_identified"
   },
   {
+   "source": "same_endpoint_mass_same_marginal",
+   "target": "statistic_identifiable_iff"
+  },
+  {
    "source": "sq_nonneg",
    "target": "blind_twin_quarter"
   },
@@ -5591,7 +5675,7 @@
    "target": "blind_twin_likelihood"
   }
  ],
- "audited": 525,
+ "audited": 535,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -5636,6 +5720,8 @@
   "Free",
   "Exchange",
   "Routes",
+  "OpeningChoice",
+  "ScopePairs",
   "SpanEnd"
  ]
 }
