@@ -1,0 +1,17 @@
+# Writing commentary from a pictured lemma and spelling
+
+This writer takes two grayscale PNGs, a *Shuowen* lemma and a two-glyph spelling from a separate field of the dictionary. It chooses a complete commentary program learned from Duan’s training notes. A program can emit remembered glyphs and insert the two input glyphs at one or more learned positions. The field contains no numbered rhyme division. Any division in the answer comes from the selected training program. [Registered method](../../references/duan_spelling_program_protocol.md)
+
+Run the packaged writer from the repository root. A lemma uses contiguous 32 × 32 cells in the published Traditional Chinese face. A spelling PNG is 64 × 32, or a single white 32 × 32 cell for an unavailable field.
+
+```sh
+python3 -m scripts.write_duan_program --lemma lemma.png --field spelling.png --output commentary.png
+```
+
+The default `learned` arm uses the pictured lemma, the final glyph of the supplied spelling, and corpus frequencies for program selection. To replace the spelling after selecting the original program, add `--arm slot_swap --exchanged-field donor.png`. The `exchanged` arm uses the donor for both selection and copying. The `lemma_only` and `global` arms omit the field from selection but may still copy it into the output. The `prior` arm invokes the earlier autonomous next-glyph writer. The CLI reports the stopping rule, output length and how the program used the field. The supplied Python pickle should be loaded only from a trusted source. [Native PNG writer](../../scripts/write_duan_program.py) · [Earlier glyph writer](../duan_glyph_writer/README.md)
+
+The 9,710 training links comprise 370,923 target glyph occurrences and 9,186 distinct pictured input lemmata. On 3,284 links, a contiguous match to the pictured spelling supplied a total of 3,320 copy instructions. The resulting 7,822 distinct programs include 1,467 with at least one slot. Executing the program induced from each training link reproduced its training note on all 9,710 links. This checks that program induction preserves the training targets. [Fit receipt](fit.json) · [Instruction catalogue and counts](programs.jsonl.gz)
+
+The checkpoint SHA-256 is `87500f7399e650ef05dbe678e1510c2d0e262c3000d2e4c17156adab91f671e9`. All six outputs on every one of 1,026 development clauses were frozen before the reference join. The learned arm copied the current spelling on 593 clauses, used a literal program on 423 and used the selected program’s most frequent training spelling on 10 clauses with a missing field. Each of the five program arms ended at the last instruction on all clauses. The prior glyph writer selected EOS on 1,003 and reached its cap on 23. Linked image digests address original PNG files in the archive. [Emission ledger](../../references/evidence/duan_spelling_program/emissions.json) · [Original images](../../references/evidence/duan_spelling_program/pixels.zip) · [Authenticated freeze](../../references/evidence/duan_spelling_program/freeze.json)
+
+The model learns formulae from a particular transcription of historical Chinese and a single modern font. A newly combined pictured sequence can place an authentic spelling into an inappropriate note or assign an incorrect rhyme group. [Pictured spelling release](../../references/evidence/duan_copy_fields/preparation.json) · [Corpus provenance and licences](../../datasets/ilm_etym/README.md)
