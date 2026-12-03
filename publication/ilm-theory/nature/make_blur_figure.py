@@ -34,15 +34,18 @@ def write(num=None):
 \end{axis}""" % (",".join(str(i) for i in range(len(bars))), ",".join("{" + n + "}" for n, _, _ in reversed(bars)), len(bars) - 0.4, AXIS,
                  "\n".join("\\addplot[fill=%s, draw=none] coordinates {(%.4f,%d)};" % (c, gain(k), len(bars) - 1 - i) for i, (_, k, c) in enumerate(bars)))
 
-    # b: the gain through the stream (development): each million tokens read
-    lines = [("eight codes, mixed widths", "k23mix", "vizblue", "*"), ("one code", "k23c1b3", "vizorange", "square*"), ("one class", "h23", "ilmgrey", "triangle*")]
+    # b: the gain through the stream (development): each million tokens read, for the change and its controls
+    lines = [("blurred by company", "k23mix", "vizblue", "*", 2), ("blurred at random", "krandom", "vizorange", "square*", -2), ("dropped", "kconst", "ilmgrey", "triangle*", 2.5), ("kept exactly", "kexact", "vizaqua", "diamond*", -2.5)]
+    lines = [L for L in lines if L[1] in arms and arms[L[1]].get("by_block")]
+    if len(lines) < 4:  # before the controls were run
+        lines = [("eight codes, mixed widths", "k23mix", "vizblue", "*", 0), ("one code", "k23c1b3", "vizorange", "square*", 0), ("one class", "h23", "ilmgrey", "triangle*", 0)]
     plots = []
-    for name, k, c, mark in lines:
+    for name, k, c, mark, up in lines:
         blk = arms[k]["by_block"]
-        plots.append("\\addplot[%s, line width=0.9pt, mark=%s, mark size=1.2pt] coordinates {%s} node[pos=1, anchor=west, font=\\sffamily\\tiny, text=black, xshift=1pt] {%s};"
-                     % (c, mark, " ".join("(%d,%.4f)" % (i + 1, -v) for i, v in enumerate(blk)), name))
+        plots.append("\\addplot[%s, line width=0.9pt, mark=%s, mark size=1.2pt] coordinates {%s} node[pos=1, anchor=west, font=\\sffamily\\tiny, text=black, xshift=1pt, yshift=%.1fpt] {%s};"
+                     % (c, mark, " ".join("(%d,%.4f)" % (i + 1, -v) for i, v in enumerate(blk)), up, name))
     b = r"""\begin{axis}[name=stream, at={(codes.outer north east)}, anchor=outer north west, xshift=2mm, width=%s\linewidth, height=46mm, xmin=0.5, xmax=%.1f, ymin=0, ymax=0.17,
-  xtick={1,...,8}, ytick={0,0.05,0.1,0.15}, yticklabel style={/pgf/number format/fixed}, xlabel={million tokens read}, ylabel={bits per token gained}, title={b\enspace Through the first eight million tokens},
+  xtick={1,...,8}, ytick={0,0.05,0.1,0.15}, yticklabel style={/pgf/number format/fixed}, xlabel={million tokens read}, ylabel={bits per token gained}, title={b\enspace The far sign of the sixteen views},
   %s, ymajorgrids, grid style={ilmgrey!25}, clip=false]
 %s
 \end{axis}""" % ("0.34" if R else "0.50", 8.3, AXIS, "\n".join(plots))
@@ -75,6 +78,37 @@ def write(num=None):
         num("BlurDevFieldFirst", -arms["f_k23mix"]["by_block"][0], "{:.3f}")
         num("BlurDevFieldLast", -arms["f_k23mix"]["by_block"][-1], "{:.3f}")
         num("BlurDevCpu", arms["k23mix"]["cpu_seconds"] / arms["base"]["cpu_seconds"], "{:.2f}")
+        if all(k in arms for k in ("kexact", "krandom")):  # the controls: more tables of the exact contexts; random partitions
+            num("BlurDevExact", gain("kexact"), "{:.3f}")
+            num("BlurDevRandom", gain("krandom"), "{:.3f}")
+            num("BlurDevPooling", gain("krandom") - gain("kexact"), "{:.3f}")
+            num("BlurDevLikeness", round(gain("k23mix"), 3) - round(gain("krandom"), 3), "{:.3f}")
+            num("BlurDevExactShare", 100 * gain("kexact") / gain("k23mix"), "{:.0f}")
+            num("BlurDevExactFirst", -arms["kexact"]["by_block"][0], "{:.3f}")
+            num("BlurDevExactLast", -arms["kexact"]["by_block"][-1], "{:.3f}")
+            pool = [e - r for e, r in zip(arms["kexact"]["by_block"], arms["krandom"]["by_block"])]
+            num("BlurDevPoolingLeast", min(pool), "{:.3f}")
+            num("BlurDevPoolingMost", max(pool), "{:.3f}")
+        if all(k in arms for k in ("kexact", "kconst", "krandom")):  # the far sign kept, dropped, blurred at random, blurred by company
+            end = "kexact" if gain("kexact") >= gain("kconst") else "kconst"
+            num("BlurDevEnds", gain(end), "{:.3f}")
+            num("BlurDevBlurring", round(gain("krandom"), 3) - round(gain(end), 3), "{:.3f}")
+            num("BlurDevEndsShare", 100 * gain(end) / gain("k23mix"), "{:.0f}")
+            more = [e - r for e, r in zip(arms[end]["by_block"], arms["krandom"]["by_block"])]
+            num("BlurDevBlurringLeast", min(more), "{:.3f}")
+            num("BlurDevBlurringMost", max(more), "{:.3f}")
+            num("BlurDevConstFirst", -arms["kconst"]["by_block"][0], "{:.3f}")
+            num("BlurDevConstLast", -arms["kconst"]["by_block"][-1], "{:.3f}")
+        for tag, k in (("RandomOne", "krandom1"), ("Learned", "klearned"), ("Const", "kconst"), ("FieldExact", "f_kexact"), ("FieldRandom", "f_krandom"), ("FieldConst", "f_kconst")):
+            if k in arms:
+                num("BlurDev" + tag, gain(k), "{:.3f}")
+        Z = json.loads(f.read_text()).get("chinese_characters")
+        if Z:
+            zh = {a["arm"]: a for a in Z["arms"]}
+            num("BlurZhBase", zh["base"]["validation"], "{:.2f}")
+            for tag, k in (("Random", "random"), ("Company", "company"), ("Shape", "shape"), ("Both", "both"), ("CompanySixteen", "company16")):
+                if k in zh:
+                    num("BlurZh" + tag, -zh[k]["minus_base"], "{:.3f}")
         if R:
             D, A, P = R["differences"], R["arms"], R["predictions"]
             d = D["like_minus_control"]

@@ -1291,6 +1291,8 @@ def main():
     write_like_text(num)  # E66b, setting A: trained alone, joined afterwards, trained beside, on held-out lines
     from make_blur_figure import write as write_blur
     write_blur(num)  # counted views in which the farthest sign is known by a few bits (development, and E89 when it has a result)
+    from make_price_figure import write as write_price
+    write_price(num)  # what a count pays for its contexts: single views as counted, in hindsight, and the price (IlmTheory/Price.lean)
 
     e71 = load("e71_beside_the_mixer_on_cpu/result.json")
     if e71:  # a small network trained beside the learner, and alone and joined afterwards

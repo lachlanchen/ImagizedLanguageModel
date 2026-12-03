@@ -12,10 +12,11 @@
 \addplot[fill=vizblue, draw=none] coordinates {(0.1307,0)};
 \end{axis}
 \begin{axis}[name=stream, at={(codes.outer north east)}, anchor=outer north west, xshift=2mm, width=0.50\linewidth, height=46mm, xmin=0.5, xmax=8.3, ymin=0, ymax=0.17,
-  xtick={1,...,8}, ytick={0,0.05,0.1,0.15}, yticklabel style={/pgf/number format/fixed}, xlabel={million tokens read}, ylabel={bits per token gained}, title={b\enspace Through the first eight million tokens},
+  xtick={1,...,8}, ytick={0,0.05,0.1,0.15}, yticklabel style={/pgf/number format/fixed}, xlabel={million tokens read}, ylabel={bits per token gained}, title={b\enspace The far sign of the sixteen views},
   tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt, at={(0,1)}, anchor=south west}, axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25}, clip=false]
-\addplot[vizblue, line width=0.9pt, mark=*, mark size=1.2pt] coordinates {(1,0.0540) (2,0.0712) (3,0.0918) (4,0.1068) (5,0.1190) (6,0.1286) (7,0.1356) (8,0.1436)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt] {eight codes, mixed widths};
-\addplot[vizorange, line width=0.9pt, mark=square*, mark size=1.2pt] coordinates {(1,0.0241) (2,0.0279) (3,0.0359) (4,0.0427) (5,0.0478) (6,0.0519) (7,0.0551) (8,0.0586)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt] {one code};
-\addplot[ilmgrey, line width=0.9pt, mark=triangle*, mark size=1.2pt] coordinates {(1,0.0121) (2,0.0130) (3,0.0131) (4,0.0126) (5,0.0140) (6,0.0140) (7,0.0133) (8,0.0130)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt] {one class};
+\addplot[vizblue, line width=0.9pt, mark=*, mark size=1.2pt] coordinates {(1,0.0540) (2,0.0712) (3,0.0918) (4,0.1068) (5,0.1190) (6,0.1286) (7,0.1356) (8,0.1436)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt, yshift=2.0pt] {blurred by company};
+\addplot[vizorange, line width=0.9pt, mark=square*, mark size=1.2pt] coordinates {(1,0.0462) (2,0.0621) (3,0.0816) (4,0.0962) (5,0.1086) (6,0.1176) (7,0.1253) (8,0.1333)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt, yshift=-2.0pt] {blurred at random};
+\addplot[ilmgrey, line width=0.9pt, mark=triangle*, mark size=1.2pt] coordinates {(1,0.0155) (2,0.0251) (3,0.0438) (4,0.0578) (5,0.0706) (6,0.0801) (7,0.0879) (8,0.0963)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt, yshift=2.5pt] {dropped};
+\addplot[vizaqua, line width=0.9pt, mark=diamond*, mark size=1.2pt] coordinates {(1,0.0041) (2,0.0184) (3,0.0364) (4,0.0509) (5,0.0637) (6,0.0731) (7,0.0802) (8,0.0885)} node[pos=1, anchor=west, font=\sffamily\tiny, text=black, xshift=1pt, yshift=-2.5pt] {kept exactly};
 \end{axis}
 \end{tikzpicture}
