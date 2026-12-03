@@ -1,0 +1,172 @@
+{
+  "freeze_sha256": "e25703cde260c864e5fd7e162758f3d99967d3bc755ea7ae65dc1849ac5ba7b7",
+  "cases_in_release": 204,
+  "selection": "First and last head, both examples, separate CPU subprocess per mode",
+  "checks": [
+    {
+      "head": "f74bcc3b14cb2b623fd4b2975c1b13709413de82b6d530ded8ba78b8ac1d8224",
+      "example": "87bfd667966c6a8e1fc2b03db826cedad376aca6acb1e6d6748c19c4c16e24cd",
+      "mode": "conditioned",
+      "expected": {
+        "png": "e0c43066b2f2427bc39ae482881e32853e9f6fe968a119ddd865e2d25713b385",
+        "length": 17,
+        "stop": "eos"
+      },
+      "actual_png": "e0c43066b2f2427bc39ae482881e32853e9f6fe968a119ddd865e2d25713b385",
+      "actual_stop": "eos",
+      "actual_length": 17,
+      "matches": true
+    },
+    {
+      "head": "f74bcc3b14cb2b623fd4b2975c1b13709413de82b6d530ded8ba78b8ac1d8224",
+      "example": "87bfd667966c6a8e1fc2b03db826cedad376aca6acb1e6d6748c19c4c16e24cd",
+      "mode": "blind_free",
+      "expected": {
+        "png": "cfb6df85802e21b2e498f0b9787ad2fac19b5467399ea438573bcb6f4a181914",
+        "length": 21,
+        "stop": "eos"
+      },
+      "actual_png": "cfb6df85802e21b2e498f0b9787ad2fac19b5467399ea438573bcb6f4a181914",
+      "actual_stop": "eos",
+      "actual_length": 21,
+      "matches": true
+    },
+    {
+      "head": "f74bcc3b14cb2b623fd4b2975c1b13709413de82b6d530ded8ba78b8ac1d8224",
+      "example": "87bfd667966c6a8e1fc2b03db826cedad376aca6acb1e6d6748c19c4c16e24cd",
+      "mode": "calibrated",
+      "expected": {
+        "index": 1,
+        "png": "c5820aacb4f4b2732842292e389321e618bef48adb46a218ae686786400dc837"
+      },
+      "actual_png": "c5820aacb4f4b2732842292e389321e618bef48adb46a218ae686786400dc837",
+      "actual_stop": "selected",
+      "actual_length": 11,
+      "matches": true
+    },
+    {
+      "head": "f74bcc3b14cb2b623fd4b2975c1b13709413de82b6d530ded8ba78b8ac1d8224",
+      "example": "97c72bf8e6de328a4587494adaf86951be27265f9d360ba7aafe1c05f1414c66",
+      "mode": "conditioned",
+      "expected": {
+        "png": "1c989b04a842592a8ac9fe1a6c48be19dccb0f049392af31f22c45537a137a3a",
+        "length": 23,
+        "stop": "eos"
+      },
+      "actual_png": "1c989b04a842592a8ac9fe1a6c48be19dccb0f049392af31f22c45537a137a3a",
+      "actual_stop": "eos",
+      "actual_length": 23,
+      "matches": true
+    },
+    {
+      "head": "f74bcc3b14cb2b623fd4b2975c1b13709413de82b6d530ded8ba78b8ac1d8224",
+      "example": "97c72bf8e6de328a4587494adaf86951be27265f9d360ba7aafe1c05f1414c66",
+      "mode": "blind_free",
+      "expected": {
+        "png": "cfb6df85802e21b2e498f0b9787ad2fac19b5467399ea438573bcb6f4a181914",
+        "length": 21,
+        "stop": "eos"
+      },
+      "actual_png": "cfb6df85802e21b2e498f0b9787ad2fac19b5467399ea438573bcb6f4a181914",
+      "actual_stop": "eos",
+      "actual_length": 21,
+      "matches": true
+    },
+    {
+      "head": "f74bcc3b14cb2b623fd4b2975c1b13709413de82b6d530ded8ba78b8ac1d8224",
+      "example": "97c72bf8e6de328a4587494adaf86951be27265f9d360ba7aafe1c05f1414c66",
+      "mode": "calibrated",
+      "expected": {
+        "index": 1,
+        "png": "c5820aacb4f4b2732842292e389321e618bef48adb46a218ae686786400dc837"
+      },
+      "actual_png": "c5820aacb4f4b2732842292e389321e618bef48adb46a218ae686786400dc837",
+      "actual_stop": "selected",
+      "actual_length": 11,
+      "matches": true
+    },
+    {
+      "head": "81bedf136e104597dbf29e476f3b86257664754b78c9fde4dde162d9286b554a",
+      "example": "11bbdcb5b58dd0ad4dec18be25809a1985659225d146c4de98ed16be54af38a1",
+      "mode": "conditioned",
+      "expected": {
+        "png": "27aed5876672dc0479de73df73d288a36237c1ce12c10be670499717eda540ec",
+        "length": 192,
+        "stop": "cap"
+      },
+      "actual_png": "27aed5876672dc0479de73df73d288a36237c1ce12c10be670499717eda540ec",
+      "actual_stop": "cap",
+      "actual_length": 192,
+      "matches": true
+    },
+    {
+      "head": "81bedf136e104597dbf29e476f3b86257664754b78c9fde4dde162d9286b554a",
+      "example": "11bbdcb5b58dd0ad4dec18be25809a1985659225d146c4de98ed16be54af38a1",
+      "mode": "blind_free",
+      "expected": {
+        "png": "4ef4069f39bd2ae48d12c32c43f8718734184ce11dfb0c5869660bc378cd7400",
+        "length": 48,
+        "stop": "eos"
+      },
+      "actual_png": "4ef4069f39bd2ae48d12c32c43f8718734184ce11dfb0c5869660bc378cd7400",
+      "actual_stop": "eos",
+      "actual_length": 48,
+      "matches": true
+    },
+    {
+      "head": "81bedf136e104597dbf29e476f3b86257664754b78c9fde4dde162d9286b554a",
+      "example": "11bbdcb5b58dd0ad4dec18be25809a1985659225d146c4de98ed16be54af38a1",
+      "mode": "calibrated",
+      "expected": {
+        "index": 1,
+        "png": "fc8359ca6b31a9e7836255d13071b96207505c8cd508d4c4dc79610808fa62a9"
+      },
+      "actual_png": "fc8359ca6b31a9e7836255d13071b96207505c8cd508d4c4dc79610808fa62a9",
+      "actual_stop": "selected",
+      "actual_length": 35,
+      "matches": true
+    },
+    {
+      "head": "81bedf136e104597dbf29e476f3b86257664754b78c9fde4dde162d9286b554a",
+      "example": "f1d8a60989d93c765b9e55a3c072d44804e9c831e498e2b423a6f0c989a177bf",
+      "mode": "conditioned",
+      "expected": {
+        "png": "8c31fa6de02fc54d8343dc20cb0b128b9ae28df4172f95cd629d3e114d719fcd",
+        "length": 192,
+        "stop": "cap"
+      },
+      "actual_png": "8c31fa6de02fc54d8343dc20cb0b128b9ae28df4172f95cd629d3e114d719fcd",
+      "actual_stop": "cap",
+      "actual_length": 192,
+      "matches": true
+    },
+    {
+      "head": "81bedf136e104597dbf29e476f3b86257664754b78c9fde4dde162d9286b554a",
+      "example": "f1d8a60989d93c765b9e55a3c072d44804e9c831e498e2b423a6f0c989a177bf",
+      "mode": "blind_free",
+      "expected": {
+        "png": "4ef4069f39bd2ae48d12c32c43f8718734184ce11dfb0c5869660bc378cd7400",
+        "length": 48,
+        "stop": "eos"
+      },
+      "actual_png": "4ef4069f39bd2ae48d12c32c43f8718734184ce11dfb0c5869660bc378cd7400",
+      "actual_stop": "eos",
+      "actual_length": 48,
+      "matches": true
+    },
+    {
+      "head": "81bedf136e104597dbf29e476f3b86257664754b78c9fde4dde162d9286b554a",
+      "example": "f1d8a60989d93c765b9e55a3c072d44804e9c831e498e2b423a6f0c989a177bf",
+      "mode": "calibrated",
+      "expected": {
+        "index": 1,
+        "png": "fc8359ca6b31a9e7836255d13071b96207505c8cd508d4c4dc79610808fa62a9"
+      },
+      "actual_png": "fc8359ca6b31a9e7836255d13071b96207505c8cd508d4c4dc79610808fa62a9",
+      "actual_stop": "selected",
+      "actual_length": 35,
+      "matches": true
+    }
+  ],
+  "exact": 12
+}
