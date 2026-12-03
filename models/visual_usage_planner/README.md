@@ -9,6 +9,22 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.write_usage_planner \
   --head head.png --example usage.png --output definition.png --trace definition.json
 ```
 
+## CPU inference
+
+The standalone package reads the same two grayscale PNGs as the evaluation. Python 3.10 and six CPU packages suffice. From the repository root, the commands below reproduce the released free answer for 言.
+
+```sh
+python3.10 -m venv /tmp/ilm-gloss-env
+/tmp/ilm-gloss-env/bin/python -m pip install -r models/visual_usage_planner/requirements.txt
+/tmp/ilm-gloss-env/bin/python -I models/visual_usage_planner/inference.pyz \
+    --head models/visual_usage_writer/examples/yan/speaking/head.png \
+    --example models/visual_usage_writer/examples/yan/speaking/example.png \
+    --output /tmp/ilm-gloss.png
+cmp /tmp/ilm-gloss.png models/visual_usage_planner/examples/yan/speaking/planned.png
+```
+
+For use outside the repository, take `inference.pyz`, `planner.joblib` and `requirements.txt` from this directory. Keep the checkpoint alongside the archive. The archive checks its digest before restoring it. In a clean CPU environment, all 408 planned replies, 408 retrieved replies and 408 plan traces matched the original run exactly. [Replay receipt](../../references/evidence/visual_usage_planner_replay/portable.json) · [Rebuild the source archive](../../scripts/package_usage_planner.py)
+
 Inputs are grayscale PNG strips, 32 pixels high, one 32-by-32 tile per character, as in the Kaikki release. An all-white tile is a space. Headwords and usages may contain new tile images. The sparse reader recognizes exact training features, including the local context of a visible occurrence of the headword. If every feature is new, word planning uses the trained priors. Pass `--mode retrieval` to return a whole training gloss using the same source reader. The checkpoint contains the trained arrays and the native ink needed by both modes. Load this trusted joblib release with NumPy, SciPy, scikit-learn, joblib and Pillow. [Source and training protocol](../../references/visual_usage_planner_protocol.md) · [Native source examples and output archive](../../references/evidence/visual_usage_planner/freeze.json)
 
 The training bank contains 36,808 usage–gloss links across 9,520 pictured headwords. A qualified same-head cue pair supplied the primary word for 968 rows. Exact pictured overlap with the row’s training translation supplied another 18,425. A further 16,264 used a word from the gloss alone. The remaining 1,151 contributed to complete-gloss retrieval. The 4,180 directions in 2,090 qualified pairs trained the source contrast term. These qualified pairs retain the original strict reading criterion. General word labels retain the actual tile sequence even where Latin and Cyrillic letters share the same ink. [Training receipt](fit.json) · [Cue qualification](../../references/kaikki_translation_cues_result.md)
