@@ -48,3 +48,4 @@ import IlmTheory.Pairs
 import IlmTheory.Bag
 import IlmTheory.Topics
 import IlmTheory.Shuffle
+import IlmTheory.Hidden

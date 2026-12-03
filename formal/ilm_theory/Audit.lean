@@ -709,3 +709,9 @@ open IlmTheory
 #print axioms IlmTheory.Shuffle.exists_bag_reader_equal_on_sorted
 #print axioms IlmTheory.Shuffle.orders_false_true
 #print axioms IlmTheory.Shuffle.shuffled_loss_can_overstate
+#print axioms IlmTheory.Hidden.squares_eq_quadratic
+#print axioms IlmTheory.Hidden.formOf_symm
+#print axioms IlmTheory.Hidden.squares_read_pair_terms
+#print axioms IlmTheory.Hidden.symmetric_is_squares
+#print axioms IlmTheory.Hidden.every_pair_table_of_a_field_by_squares
+#print axioms IlmTheory.Hidden.one_unit_reads_agreement_along
