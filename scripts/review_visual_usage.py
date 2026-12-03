@@ -247,6 +247,7 @@ def reduce_votes(ledger, free_ballot, choice_ballot):
                     unsupported=vote["unsupported"],
                     ambiguous=vote["ambiguity"],
                     exact=f["exact"],
+                    visually_exact=f["visually_exact"],
                     stop=f["stop"],
                 )
             joined.append(
@@ -280,6 +281,7 @@ def reduce_votes(ledger, free_ballot, choice_ballot):
         ("free", list(joined[0]["free"])),
     ):
         stats = {}
+        joint_heads = {}
         for a in arms:
             yes = {}
             counts = Counter()
@@ -292,6 +294,9 @@ def reduce_votes(ledger, free_ballot, choice_ballot):
                     ok = v["whole"]
                     counts["whole_eos"] += v["whole_eos"]
                     counts["supported_nonexact"] += ok and not v["exact"]
+                    counts["supported_different_pixels"] += (
+                        ok and not v["visually_exact"]
+                    )
                     counts["unsupported_assertions"] += v["unsupported"] == "yes"
                     counts["possible"] += v["fidelity"] == "possible"
                     counts["unreadable"] += v["fidelity"] == "unreadable"
@@ -301,7 +306,17 @@ def reduce_votes(ledger, free_ballot, choice_ballot):
                 supported=sum(map(sum, yes.values())),
                 both=sum(map(all, yes.values())),
             )
+            joint_heads[a] = {i for i, flags in yes.items() if all(flags)}
         summary[mode] = stats
+        main = "calibrated" if mode == "choices" else "conditioned"
+        summary[mode + "_paired"] = {
+            a: dict(
+                gains=len(joint_heads[main] - heads),
+                losses=len(heads - joint_heads[main]),
+            )
+            for a, heads in joint_heads.items()
+            if a != main
+        }
     return summary, joined
 
 

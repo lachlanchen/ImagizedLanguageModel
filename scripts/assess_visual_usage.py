@@ -495,6 +495,22 @@ def summarize(ledger, overlap):
                 (r["id"] for r, ok in zip(ledger, mask) if ok), None
             )
         if mode == "choice":
+            result["discrimination"]["positive_without_both"] = int(
+                ((d > 1e-12) & ~full).sum()
+            )
+            result["discrimination"]["nonpositive_with_both"] = int(
+                ((d <= 0) & full).sum()
+            )
+            incidental = np.array(
+                [r["exposure"]["head_inside_train_example"] for r in ledger]
+            )
+            result["calibrated_by_head_exposure"] = {
+                group: dict(heads=int(mask.sum()), both=int(full[mask].sum()))
+                for group, mask in (
+                    ("inside_training_usage", incidental),
+                    ("absent_from_training_usages", ~incidental),
+                )
+            }
             other = flags["lexical"].all(axis=1)
             for label, mask in (
                 ("first_gain", full & ~other),
