@@ -19,7 +19,8 @@ On 1,000 held note links, the conditional writer used 66.158 bits per event, the
 An optional source pointer uses this checkpoint and the fitted spatial ink law. It can emit a previously unseen glyph directly from the supplied lemma. Starting in the repository root, the following command runs the released writer on a grayscale input and saves its actual output.
 
 ```sh
-python3 -m scripts.write_duan_visible --lemma models/duan_commentary/examples/yan-1/reply.png --output /tmp/visible-yan.png
+python3 -m scripts.write_duan_visible --lemma models/duan_glyph_writer/examples/visible-mu/lemma.png --output /tmp/visible-mu.png
+cmp /tmp/visible-mu.png models/duan_glyph_writer/examples/visible-mu/answer.png
 ```
 
-With the pointer, the model wrote 46 previously unseen forms on the assessed corpus. It reached the length limit on 315 of 1,157 clauses and matched zero whole notes. [Paired evaluation and source pixels](../../references/duan_visible_glyph_result.md)
+For the [pictured 蒮 clause](examples/visible-mu/lemma.png), the [actual reply](examples/visible-mu/answer.png) reads 。隺聲。 The central 隺 was absent from the training answers. With the pointer, the model wrote 46 previously unseen forms on the assessed corpus. It reached the length limit on 315 of 1,157 clauses and matched zero whole notes. [Paired evaluation and source pixels](../../references/duan_visible_glyph_result.md)
