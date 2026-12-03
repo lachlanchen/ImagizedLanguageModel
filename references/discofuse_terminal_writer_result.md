@@ -1,0 +1,15 @@
+# Paired visual training improves free writing on held Wikipedia revisions
+
+A 510,898-parameter independent recurrent writer completed one pass over one million prepared DiscoFuse Wikipedia families on a single RTX 4090 D. Its matched control saw each original twice. The intervention replaced the second copy with a corresponding edit to the source and the two-clause target. Each fit took 62,500 optimizer steps and processed two million sequences. The paired fit took 811.8 seconds and processed 60,593,270 target positions. The ordinary fit took 822.5 seconds and processed 60,616,124. These durations cover fitting after corpus preparation. Peak reported PyTorch allocation was 119.7 MiB per fit. [Training protocol](discofuse_paired_writer_protocol.md) · [Public weights and inference](../models/discofuse_visual_twins/README.md)
+
+| Outcome | Ordinary | Paired |
+|---|---:|---:|
+| Both stopped answers exactly reproduce reference pixels / 1,024 families | 463 | 489 |
+| Both answers preserve the stipulated word or hedge change in the correct clauses / 1,024 | 704 | 747 |
+| Both sources prefer the corresponding supplied target / 1,024 | 1,024 | 1,024 |
+| Two nonempty clauses and a stop / 2,048 outputs | 1,985 | 2,021 |
+| Punctuation failures / 2,048 | 531 | 508 |
+
+A source-conditioned preference between two supplied targets was substantially easier than generating the two complete pages. On free exact output, 398 families succeeded with either fit, 91 succeeded only after paired training, 65 only with ordinary training and 470 with neither. The two-sided paired sign test gives 0.045 for exact output. Preservation of the stipulated change gained 98 families and lost 55 (p = 0.00064). These are individual-family comparisons within one pair of seeded fits. Accuracy against the rule-generated corpus does not settle preservation of the whole source meaning. [Ordinary per-family scores](evidence/discofuse_paired_writer/terminal/ordinary.json) · [Paired per-family scores](evidence/discofuse_paired_writer/terminal/paired.json) · [Accounting and selection](evidence/discofuse_paired_writer/terminal/release.json)
+
+The public archive contains all 5,730 distinct original PNGs from the two evaluation archives, indexed by family, source version and role. This includes model outputs, sources, references and whole-source copy controls. Every PNG is named by its original file digest. A pixel recount with the saved stop decisions recovered all 4,096 individual exact-output flags. The named examples follow the first occurrence of each gain, loss, shared success and shared failure in the fixed development order. The public CLI restores the terminal weights and motor images independently of the training files. [Original images](evidence/discofuse_paired_writer/terminal/held-images.zip) · [Index](evidence/discofuse_paired_writer/terminal/held-index.json) · [First paired gain](evidence/discofuse_paired_writer/terminal/examples/gain/0-paired.png) · [First paired loss](evidence/discofuse_paired_writer/terminal/examples/loss/0-paired.png)

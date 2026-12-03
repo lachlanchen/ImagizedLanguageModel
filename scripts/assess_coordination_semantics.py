@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo
 
 from scripts.etym import prepare_coordination_endpoint as data
-from scripts.etym.audit_discourse_coverage import read, require, save, sha
+from scripts.etym.audit_discourse_coverage import line, read, require, save, sha
 from scripts.assess_visual_clause_splice import ratings, sign_p
 from scripts.evaluate_visual_clause_split import Readback, groups_from_png
 from scripts.natural_reason_data import runs
@@ -211,7 +211,8 @@ def votes(rows, ids):
     lut = ratings(rows, ids)
     for r in lut.values():
         require(
-            set(r) == {"id", "note", *KEYS} and all(isinstance(r[k], bool) for k in KEYS),
+            set(r) == {"id", "note", *KEYS}
+            and all(isinstance(r[k], bool) for k in KEYS),
             "Ballot schema",
         )
         require(
@@ -340,6 +341,29 @@ def score():
         original_exact_result_sha256=sha(BASE / "result.json"),
         ballot_seal_sha256=sha(OUT / "ballot_seal.json"),
     )
+    masked = {item["id"]: item for item in read(OUT / "panel_A.json")}
+    with (OUT / "catalogue.jsonl").open("xb") as stream:
+        for page in pages:
+            answers = {}
+            for arm, answer in page["arms"].items():
+                entry = answers.get(answer["answer"])
+                if entry is None:
+                    ids = answer["ratings"]
+                    item = masked[ids["A"]]
+                    entry = dict(
+                        source_id=page["id"],
+                        source=item["source"],
+                        answer=item["answer"],
+                        arms=[],
+                        exact_reference=answer["exact"],
+                        both_pass=answer["both"],
+                        ballots={w: ballots[w][ids[w]] for w in WHO},
+                    )
+                    answers[answer["answer"]] = entry
+                entry["arms"].append(arm)
+            for entry in answers.values():
+                stream.write(line(entry))
+    result["catalogue_sha256"] = sha(OUT / "catalogue.jsonl")
     save(OUT / "result.json", result)
 
 

@@ -1,0 +1,478 @@
+{
+  "addresses": "Integer CoNLL-U word IDs, one-based inclusive. Source offsets are zero-based uncompressed bytes.",
+  "affinity": [
+    4
+  ],
+  "counts": {
+    "EWT": {
+      "actions": {
+        "compatible_passive": 16,
+        "compatible_progressive": 5,
+        "omit": 0,
+        "retain_passive": 0,
+        "retain_progressive": 0,
+        "unknown": 2349
+      },
+      "earlier_passive_plain_second": {
+        "separate_second_auxiliary_or_copula": 1
+      },
+      "groups": {
+        "compatible_passive": {
+          "adjacent": 14,
+          "be_forms": {
+            "are": 3,
+            "is": 3,
+            "was": 5,
+            "were": 5
+          },
+          "distinct": {
+            "be_forms": 4,
+            "documents": 13,
+            "first_forms": 13,
+            "second_forms": 16,
+            "subject_forms": 14,
+            "subject_spans": 14
+          },
+          "initial": 7,
+          "proper_heads": 1
+        },
+        "compatible_progressive": {
+          "adjacent": 5,
+          "be_forms": {
+            "ARE": 1,
+            "are": 1,
+            "is": 1,
+            "was": 2
+          },
+          "distinct": {
+            "be_forms": 4,
+            "documents": 5,
+            "first_forms": 5,
+            "second_forms": 5,
+            "subject_forms": 5,
+            "subject_spans": 5
+          },
+          "initial": 2,
+          "proper_heads": 2
+        },
+        "omit": {
+          "adjacent": 0,
+          "be_forms": {},
+          "distinct": {
+            "be_forms": 0,
+            "documents": 0,
+            "first_forms": 0,
+            "second_forms": 0,
+            "subject_forms": 0,
+            "subject_spans": 0
+          },
+          "initial": 0,
+          "proper_heads": 0
+        },
+        "retain_passive": {
+          "adjacent": 0,
+          "be_forms": {},
+          "distinct": {
+            "be_forms": 0,
+            "documents": 0,
+            "first_forms": 0,
+            "second_forms": 0,
+            "subject_forms": 0,
+            "subject_spans": 0
+          },
+          "initial": 0,
+          "proper_heads": 0
+        },
+        "retain_progressive": {
+          "adjacent": 0,
+          "be_forms": {},
+          "distinct": {
+            "be_forms": 0,
+            "documents": 0,
+            "first_forms": 0,
+            "second_forms": 0,
+            "subject_forms": 0,
+            "subject_spans": 0
+          },
+          "initial": 0,
+          "proper_heads": 0
+        },
+        "unknown": {
+          "adjacent": 13,
+          "be_forms": {
+            "are": 3,
+            "is": 10,
+            "was": 6,
+            "were": 2
+          },
+          "distinct": {
+            "be_forms": 4,
+            "documents": 443,
+            "first_forms": 994,
+            "second_forms": 1015,
+            "subject_forms": 166,
+            "subject_spans": 177
+          },
+          "initial": 10,
+          "proper_heads": 74
+        }
+      },
+      "reasons": {
+        "conjunct_has_basic_subject_or_expletive": 228,
+        "first_auxiliary_not_intervening_finite_be": 56,
+        "first_basic_subject_missing_multiple_or_outside_relation": 690,
+        "first_enhanced_subject_missing_or_conflicting": 12,
+        "first_subject_not_earlier_common_or_proper_noun": 1217,
+        "no_contiguous_pre_auxiliary_subject_span": 2,
+        "no_enhanced_second_subject": 2,
+        "no_single_first_auxiliary": 123,
+        "separate_second_auxiliary_or_copula": 10,
+        "voice_or_morphology_insufficient_or_conflicting": 9
+      },
+      "shared_subject_relations": {
+        "nsubj / nsubj": 169,
+        "nsubj / nsubj:pass": 6,
+        "nsubj:pass / nsubj": 3,
+        "nsubj:pass / nsubj:pass": 43
+      }
+    },
+    "GUM": {
+      "actions": {
+        "compatible_passive": 0,
+        "compatible_progressive": 0,
+        "omit": 0,
+        "retain_passive": 12,
+        "retain_progressive": 11,
+        "unknown": 1608
+      },
+      "earlier_passive_plain_second": {},
+      "groups": {
+        "compatible_passive": {
+          "adjacent": 0,
+          "be_forms": {},
+          "distinct": {
+            "be_forms": 0,
+            "documents": 0,
+            "first_forms": 0,
+            "second_forms": 0,
+            "subject_forms": 0,
+            "subject_spans": 0
+          },
+          "initial": 0,
+          "proper_heads": 0
+        },
+        "compatible_progressive": {
+          "adjacent": 0,
+          "be_forms": {},
+          "distinct": {
+            "be_forms": 0,
+            "documents": 0,
+            "first_forms": 0,
+            "second_forms": 0,
+            "subject_forms": 0,
+            "subject_spans": 0
+          },
+          "initial": 0,
+          "proper_heads": 0
+        },
+        "omit": {
+          "adjacent": 0,
+          "be_forms": {},
+          "distinct": {
+            "be_forms": 0,
+            "documents": 0,
+            "first_forms": 0,
+            "second_forms": 0,
+            "subject_forms": 0,
+            "subject_spans": 0
+          },
+          "initial": 0,
+          "proper_heads": 0
+        },
+        "retain_passive": {
+          "adjacent": 9,
+          "be_forms": {
+            "are": 3,
+            "is": 3,
+            "was": 4,
+            "were": 2
+          },
+          "distinct": {
+            "be_forms": 4,
+            "documents": 12,
+            "first_forms": 12,
+            "second_forms": 12,
+            "subject_forms": 12,
+            "subject_spans": 12
+          },
+          "initial": 7,
+          "proper_heads": 2
+        },
+        "retain_progressive": {
+          "adjacent": 10,
+          "be_forms": {
+            "are": 1,
+            "is": 6,
+            "was": 3,
+            "were": 1
+          },
+          "distinct": {
+            "be_forms": 4,
+            "documents": 8,
+            "first_forms": 8,
+            "second_forms": 11,
+            "subject_forms": 8,
+            "subject_spans": 8
+          },
+          "initial": 5,
+          "proper_heads": 1
+        },
+        "unknown": {
+          "adjacent": 15,
+          "be_forms": {
+            "are": 4,
+            "is": 5,
+            "was": 7,
+            "were": 3
+          },
+          "distinct": {
+            "be_forms": 4,
+            "documents": 163,
+            "first_forms": 855,
+            "second_forms": 902,
+            "subject_forms": 176,
+            "subject_spans": 184
+          },
+          "initial": 8,
+          "proper_heads": 78
+        }
+      },
+      "reasons": {
+        "conjunct_has_basic_subject_or_expletive": 218,
+        "first_auxiliary_not_intervening_finite_be": 38,
+        "first_basic_subject_missing_multiple_or_outside_relation": 509,
+        "first_enhanced_subject_missing_or_conflicting": 10,
+        "first_subject_not_earlier_common_or_proper_noun": 642,
+        "no_contiguous_pre_auxiliary_subject_span": 2,
+        "no_single_first_auxiliary": 172,
+        "separate_second_auxiliary_or_copula": 8,
+        "voice_or_morphology_insufficient_or_conflicting": 9
+      },
+      "shared_subject_relations": {
+        "nsubj / nsubj": 201,
+        "nsubj / nsubj:pass": 16,
+        "nsubj:pass / nsubj:pass": 35
+      }
+    },
+    "all": {
+      "actions": {
+        "compatible_passive": 16,
+        "compatible_progressive": 5,
+        "omit": 0,
+        "retain_passive": 12,
+        "retain_progressive": 11,
+        "unknown": 3957
+      },
+      "earlier_passive_plain_second": {
+        "separate_second_auxiliary_or_copula": 1
+      },
+      "groups": {
+        "compatible_passive": {
+          "adjacent": 14,
+          "be_forms": {
+            "are": 3,
+            "is": 3,
+            "was": 5,
+            "were": 5
+          },
+          "distinct": {
+            "be_forms": 4,
+            "documents": 13,
+            "first_forms": 13,
+            "second_forms": 16,
+            "subject_forms": 14,
+            "subject_spans": 14
+          },
+          "initial": 7,
+          "proper_heads": 1
+        },
+        "compatible_progressive": {
+          "adjacent": 5,
+          "be_forms": {
+            "ARE": 1,
+            "are": 1,
+            "is": 1,
+            "was": 2
+          },
+          "distinct": {
+            "be_forms": 4,
+            "documents": 5,
+            "first_forms": 5,
+            "second_forms": 5,
+            "subject_forms": 5,
+            "subject_spans": 5
+          },
+          "initial": 2,
+          "proper_heads": 2
+        },
+        "omit": {
+          "adjacent": 0,
+          "be_forms": {},
+          "distinct": {
+            "be_forms": 0,
+            "documents": 0,
+            "first_forms": 0,
+            "second_forms": 0,
+            "subject_forms": 0,
+            "subject_spans": 0
+          },
+          "initial": 0,
+          "proper_heads": 0
+        },
+        "retain_passive": {
+          "adjacent": 9,
+          "be_forms": {
+            "are": 3,
+            "is": 3,
+            "was": 4,
+            "were": 2
+          },
+          "distinct": {
+            "be_forms": 4,
+            "documents": 12,
+            "first_forms": 12,
+            "second_forms": 12,
+            "subject_forms": 12,
+            "subject_spans": 12
+          },
+          "initial": 7,
+          "proper_heads": 2
+        },
+        "retain_progressive": {
+          "adjacent": 10,
+          "be_forms": {
+            "are": 1,
+            "is": 6,
+            "was": 3,
+            "were": 1
+          },
+          "distinct": {
+            "be_forms": 4,
+            "documents": 8,
+            "first_forms": 8,
+            "second_forms": 11,
+            "subject_forms": 8,
+            "subject_spans": 8
+          },
+          "initial": 5,
+          "proper_heads": 1
+        },
+        "unknown": {
+          "adjacent": 28,
+          "be_forms": {
+            "are": 7,
+            "is": 15,
+            "was": 13,
+            "were": 5
+          },
+          "distinct": {
+            "be_forms": 4,
+            "documents": 606,
+            "first_forms": 1526,
+            "second_forms": 1572,
+            "subject_forms": 331,
+            "subject_spans": 360
+          },
+          "initial": 18,
+          "proper_heads": 152
+        }
+      },
+      "reasons": {
+        "conjunct_has_basic_subject_or_expletive": 446,
+        "first_auxiliary_not_intervening_finite_be": 94,
+        "first_basic_subject_missing_multiple_or_outside_relation": 1199,
+        "first_enhanced_subject_missing_or_conflicting": 22,
+        "first_subject_not_earlier_common_or_proper_noun": 1859,
+        "no_contiguous_pre_auxiliary_subject_span": 4,
+        "no_enhanced_second_subject": 2,
+        "no_single_first_auxiliary": 295,
+        "separate_second_auxiliary_or_copula": 18,
+        "voice_or_morphology_insufficient_or_conflicting": 18
+      },
+      "shared_subject_relations": {
+        "nsubj / nsubj": 370,
+        "nsubj / nsubj:pass": 22,
+        "nsubj:pass / nsubj": 3,
+        "nsubj:pass / nsubj:pass": 78
+      }
+    }
+  },
+  "denominators": {
+    "EWT": {
+      "documents": 540,
+      "sentences": 12544
+    },
+    "GUM": {
+      "documents": 165,
+      "sentences": 9520
+    }
+  },
+  "examples_sha256": "3e97ad99011a5816d9dd38f9251312cb138176d804628ebce3b4904e06f4fa69",
+  "ledger_sha256": "9bc24425eaa8c658e6e43489138c0541358f132cb077ca4f100927f1a25aad36",
+  "peak_rss_bytes": 712626176,
+  "registration_sha256": "c0f013c8efab05eae27ad6434d4a563e17473bc40fa32687e70fbb8018ea9a7e",
+  "script_sha256": "2513f3cf170508d26e57af86e943307ca2505703c5c02a8015f669cad9b0e846",
+  "seconds": 3.2333402018994093,
+  "sources": {
+    "EWT": {
+      "files": {
+        "LICENSE.txt": {
+          "bytes": 20014,
+          "git_blob": "547fb999d1fc888c7071f50a0cf6b7338eeae2fe",
+          "sha256": "b3d1b0f4c6ae151f7eb78738f46ebd5ee140f8a7f76501ba26af123140d35ae7",
+          "url": "https://github.com/UniversalDependencies/UD_English-EWT/blob/4dc8e10cf32352e11ab2c46e024b19853b91546e/LICENSE.txt"
+        },
+        "README.md": {
+          "bytes": 16722,
+          "git_blob": "ce36f8ca6af132ecb40c22dc6e2ecae2682425be",
+          "sha256": "fc0c5d1344f56442af1501c8c2c850c002924ab6fe20f7de6f8667c1ebc46a79",
+          "url": "https://github.com/UniversalDependencies/UD_English-EWT/blob/4dc8e10cf32352e11ab2c46e024b19853b91546e/README.md"
+        },
+        "en_ewt-ud-train.conllu": {
+          "bytes": 14190227,
+          "git_blob": "923bf1833b001b61ef4d269a7341f556330387e3",
+          "sha256": "a049fc40822e21593ff89ccd0a4b081443f09fae71b61f813c624aa598f6c566",
+          "url": "https://github.com/UniversalDependencies/UD_English-EWT/blob/4dc8e10cf32352e11ab2c46e024b19853b91546e/en_ewt-ud-train.conllu"
+        }
+      },
+      "official_tree": "https://api.github.com/repos/UniversalDependencies/UD_English-EWT/git/trees/4dc8e10cf32352e11ab2c46e024b19853b91546e",
+      "revision": "4dc8e10cf32352e11ab2c46e024b19853b91546e",
+      "train": "en_ewt-ud-train.conllu"
+    },
+    "GUM": {
+      "files": {
+        "LICENSE.txt": {
+          "bytes": 1455,
+          "git_blob": "5fe53ed9f235f20fcab1b4d5d547185f75378d94",
+          "sha256": "b6310e2df084d7cf04d592a748a1449439768afe8c68d49a4248237db646915f",
+          "url": "https://github.com/UniversalDependencies/UD_English-GUM/blob/34d01cb603867d0c085896e8286a0fe01229fa37/LICENSE.txt"
+        },
+        "README.md": {
+          "bytes": 37552,
+          "git_blob": "fb35b8aaa6d08e3ac9e8e0c9163ebe198f4b1af3",
+          "sha256": "21fa1d058c33a06d95019651b8a8fff362e33a803e214797c4a33983b29e40cb",
+          "url": "https://github.com/UniversalDependencies/UD_English-GUM/blob/34d01cb603867d0c085896e8286a0fe01229fa37/README.md"
+        },
+        "en_gum-ud-train.conllu": {
+          "bytes": 16533561,
+          "git_blob": "8980d7d70ce8ac922e517016cf41473ce9fe630c",
+          "sha256": "2c25ae2a7c51ac467777eeeb0beae46b46e389c5e8c5d6f8a0513b0e0f7683af",
+          "url": "https://github.com/UniversalDependencies/UD_English-GUM/blob/34d01cb603867d0c085896e8286a0fe01229fa37/en_gum-ud-train.conllu"
+        }
+      },
+      "official_tree": "https://api.github.com/repos/UniversalDependencies/UD_English-GUM/git/trees/34d01cb603867d0c085896e8286a0fe01229fa37",
+      "revision": "34d01cb603867d0c085896e8286a0fe01229fa37",
+      "train": "en_gum-ud-train.conllu"
+    }
+  }
+}

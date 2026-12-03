@@ -1,0 +1,155 @@
+{
+  "actions": {
+    "EWT": {
+      "compatible_passive": 16,
+      "compatible_progressive": 5,
+      "unknown": 2349
+    },
+    "GUM": {
+      "retain_passive": 12,
+      "retain_progressive": 11,
+      "unknown": 1608
+    }
+  },
+  "affinity": [
+    4
+  ],
+  "candidates": {
+    "EWT": 2370,
+    "GUM": 1631
+  },
+  "code_sha256": "abeb49fc1eb7da83210e0703173fd46747405a5ec0fd4d025eafb25d70e284da",
+  "counts_sha256": "cb00821ca962bc9ba04e7a624441d0a13430a4f00a918b9a15646768b1252c07",
+  "image_checks": [
+    {
+      "corpus": "EWT",
+      "images": {
+        "source": "e3d8c087c901f99c3fb684d6b5f50c76761aad81ab204f55e9d36c2ecef6a0a6",
+        "subject": "0f6c5a10c19f0b625b691d62969ceefb5d50ab81ecdc674689b402be5c1e31f4",
+        "subject-be": "8c2f6c3ff95a28605bd25ff6dc9eb04c996a38dbfa93c35068f95cc526051dd9"
+      },
+      "own_auxiliary_copy": null,
+      "second": 6,
+      "sent_id": "weblog-blogspot.com_healingiraq_20050121235804_ENG_20050121_235804-0026"
+    },
+    {
+      "corpus": "EWT",
+      "images": {
+        "source": "167684e52535afcbc4afed6ebb14c67cb83de0eec742917e0163600960b95907",
+        "subject": "3e97a0f4fd6b7957a49ea8220858811a38186099cab951d1b2503a5f816c2cef",
+        "subject-be": "e15c0dd239215c993043680ee2e53a953f946422d6ab01809b324ee0e91409e5"
+      },
+      "own_auxiliary_copy": null,
+      "second": 8,
+      "sent_id": "weblog-blogspot.com_rigorousintuition_20050518101500_ENG_20050518_101500-0026"
+    },
+    {
+      "corpus": "EWT",
+      "images": {
+        "source": "0ce170df69bf07c37cd1234f0e01026aaf398f99e76e3294ef20900181f1e3c9",
+        "subject": "e5ea2000b1b3aac2c8fcee3f609369f7e422dcdcccb5ca804e32f182f5ae033d",
+        "subject-be": "df105352389fc9369e0b6afcbe066d51d25bde22eac441ddad63e330fb4e9e62"
+      },
+      "own_auxiliary_copy": {
+        "file": "near-subject-own-aux.png",
+        "forms": [
+          "Places",
+          "should",
+          "provide"
+        ],
+        "ids": [
+          1,
+          11,
+          12
+        ],
+        "sha256": "9f7ce9853f6787382add031b863490d99717783a0dc3adcb0cd9704a591dbe1a"
+      },
+      "second": 12,
+      "sent_id": "answers-20111108104206AAygiaE_ans-0007"
+    },
+    {
+      "corpus": "GUM",
+      "images": {
+        "source": "73fe270adc1bc774ecb7e4bccf07e1d3a7adf9fbba7c7b8ec8a7eae1a3f9752b",
+        "subject": "c2476d243da5888afbcdfca238d80d69b77a11a08384e4db66f464e52ede36f3",
+        "subject-be": "4a16c44472cedf469bbb6d3f7092ed14196d764fcc19b66d32c95c2e113dbc8f"
+      },
+      "own_auxiliary_copy": null,
+      "second": 10,
+      "sent_id": "GUM_bio_fillmore-45"
+    },
+    {
+      "corpus": "GUM",
+      "images": {
+        "source": "e2b3d50c6765246c89eb33d0833c50632137a5d7c47de06050613674f927b59f",
+        "subject": "08659e5a3b675cb063f4bd86046d8aac4c6c92b10303dfd4b8a892e1cc2b083d",
+        "subject-be": "ceee362fd6d18f4473268a1f9cceb8371ca766d336056e2ce7b7c1bc0862c6ef"
+      },
+      "own_auxiliary_copy": null,
+      "second": 23,
+      "sent_id": "GUM_bio_hadid-26"
+    }
+  ],
+  "passive_to_plain": [
+    {
+      "corpus": "EWT",
+      "document": "newsgroup-groups.google.com_humanities.lit.authors.shakespeare_0018a7697318f71f_ENG_20031006_163200",
+      "first": "9",
+      "first_aux": [],
+      "first_tag": "VBN",
+      "reason": "no_single_first_auxiliary",
+      "second": "11",
+      "second_aux": [],
+      "second_features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin",
+      "second_tag": "VBZ",
+      "sent_id": "newsgroup-groups.google.com_humanities.lit.authors.shakespeare_0018a7697318f71f_ENG_20031006_163200-0056"
+    },
+    {
+      "corpus": "EWT",
+      "document": "newsgroup-groups.google.com_humanities.lit.authors.shakespeare_0018a7697318f71f_ENG_20031006_163200",
+      "first": "3",
+      "first_aux": [],
+      "first_tag": "VBN",
+      "reason": "no_single_first_auxiliary",
+      "second": "7",
+      "second_aux": [],
+      "second_features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin",
+      "second_tag": "VBZ",
+      "sent_id": "newsgroup-groups.google.com_humanities.lit.authors.shakespeare_0018a7697318f71f_ENG_20031006_163200-0074"
+    },
+    {
+      "corpus": "EWT",
+      "document": "answers-20111108104206AAygiaE_ans",
+      "first": "5",
+      "first_aux": [
+        [
+          4,
+          "are",
+          "be",
+          "aux:pass"
+        ]
+      ],
+      "first_tag": "VBN",
+      "reason": "separate_second_auxiliary_or_copula",
+      "second": "12",
+      "second_aux": [
+        [
+          "11",
+          "should",
+          "aux"
+        ]
+      ],
+      "second_features": "VerbForm=Inf",
+      "second_tag": "VB",
+      "sent_id": "answers-20111108104206AAygiaE_ans-0007"
+    }
+  ],
+  "peak_rss_bytes": 743247872,
+  "relation_matrix": {
+    "nsubj / nsubj": 370,
+    "nsubj / nsubj:pass": 22,
+    "nsubj:pass / nsubj": 3,
+    "nsubj:pass / nsubj:pass": 78
+  },
+  "seconds": 2.7113285828381777
+}

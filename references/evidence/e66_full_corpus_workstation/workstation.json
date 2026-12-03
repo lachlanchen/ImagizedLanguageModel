@@ -1,0 +1,78 @@
+{
+  "inputs": {
+    "source_sha256": "6dd6716c84ab36897bdbfc7f88e04f4441c48c1ab7ecee88ce0b0e7d4685560c",
+    "train_sha256": "390177ef5e06f03b6d7ded00e0a3c76779314b66cbacb713db4e4c2d0a88c862",
+    "heldout_sha256": "9c2e8e10b85c78625e08bbb0e986a474452743b66d7331e29d2b5296df3639ce",
+    "prefix_sha256": "c0aef3417820af04ec651c7d33fae4b8a76e9cbb16226dddf63bfa9037df12e9",
+    "tokenizer_revision": "8c0c0de640cd532fee03d329b95a58c56591b5bc",
+    "train_tokens": 342118730,
+    "train_chars": 485761943,
+    "heldout_chars": 2000000,
+    "equal_prefix_tokens": 50000000,
+    "all_tokens_sha256": "2542fffcede48bf768ed604bd9bff7006781be795c091bd791194f22e7489381",
+    "preparation_seconds": 628.620870500803
+  },
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "evaluation": "65,536 held tokens. The joined model fits its share on the first half. Compare network_second_half against joined on the second half.",
+  "model": "25,829,888 parameters, seeded from scratch, MiniMind tokenizer",
+  "scope": "Token prediction efficiency comparator. Bilingual visual answer quality is measured separately.",
+  "runs": {
+    "plain": {
+      "start_latest": "2026-12-03T04:50:12+08:00",
+      "end": "2026-12-03T06:51:26+08:00",
+      "latest_invocation_wall_seconds": 7274.0,
+      "measured_gpu_training_seconds": 7200.0,
+      "evaluations": 25,
+      "final": {
+        "mode": "plain",
+        "step": 108012,
+        "trained_seconds": 7200.0,
+        "memory_seconds": 0.0,
+        "tokens_seen": 1769668608,
+        "bits_per_character": {
+          "network": 0.9644090291310674,
+          "network_second_half": 0.9764068484567078
+        }
+      },
+      "log_sha256": "3c88f677ae35a2f0bdca7b201dc76764016ee7391c633c1103b46a9d06f23b60",
+      "first_start": "2026-12-03T04:50:12+08:00",
+      "wall_seconds_including_interruptions": 7274.0
+    },
+    "mixer": {
+      "start_latest": "2026-12-03T06:51:26+08:00",
+      "end": "2026-12-03T13:38:26+08:00",
+      "latest_invocation_wall_seconds": 24420.0,
+      "measured_gpu_training_seconds": 7200.0,
+      "evaluations": 25,
+      "final": {
+        "mode": "mixer",
+        "step": 106940,
+        "trained_seconds": 7200.0,
+        "memory_seconds": 17152.7,
+        "tokens_seen": 1752104960,
+        "bits_per_character": {
+          "network": 1.092348362101546,
+          "network_second_half": 1.1091797368717629,
+          "memory": 1.257149302472637,
+          "joined": 0.9335430120987034,
+          "share": 0.2877443097395027
+        }
+      },
+      "log_sha256": "9bbbdb2eafb671825f38804cc983109641b826e6aeea3e26490c0dfb6a5329d6",
+      "first_start": "2026-12-03T06:51:26+08:00",
+      "wall_seconds_including_interruptions": 24420.0
+    }
+  },
+  "protocol": "e66_full_corpus_workstation_protocol.md",
+  "protocol_sha256": "83e23d477e2a2397a19b8b5943213c2b2e5bf7201a4572bd8d0619addfab267f",
+  "costs": {
+    "runner_start": "2026-12-03T04:39:37+08:00",
+    "through_training_end_seconds": 32329.0,
+    "token_preparation_seconds": 628.620870500803,
+    "online_memory_build_seconds": 17152.7,
+    "memory_timing_source": "build invocation, curve (0.1 s)",
+    "replay_and_verification_seconds": 12.765325266867876,
+    "replay_finished": "2026-12-03T05:38:38.995015+00:00",
+    "runner_start_through_replay_seconds": 32341.995015
+  }
+}
