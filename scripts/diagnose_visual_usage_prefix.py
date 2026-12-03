@@ -254,22 +254,17 @@ def summarize(rows):
     return result
 
 
-@torch.inference_mode()
-def run(freeze_sha, join_sha):
-    seal_path, ledger_path = GEN / "freeze.json", JOIN / "scores.jsonl.gz"
-    require(
-        hashfile(seal_path) == freeze_sha and hashfile(ledger_path) == join_sha,
-        "Unauthenticated freeze/join",
-    )
+def authenticate_freeze(freeze_sha):
+    seal_path = GEN / "freeze.json"
+    require(hashfile(seal_path) == freeze_sha, "Unauthenticated freeze")
     seal = json.loads(seal_path.read_bytes())
-    join = json.loads((JOIN / "score.json").read_bytes())
     require(
-        join["files"][ledger_path.name] == join_sha
-        and join["freeze_sha256"] == freeze_sha,
-        "Join for another freeze",
+        set(seal["files"]) == {"emissions.json", "pixels.zip"}, "Incomplete panel files"
     )
     for n in ("emissions.json", "pixels.zip"):
         require(hashfile(GEN / n) == seal["files"][n], "Changed emission file")
+    for name, expected in seal["bindings"].items():
+        require(hashfile(ROOT / name) == expected, f"Changed production binding {name}")
     for path in [
         Path(core.__file__),
         *(
@@ -284,9 +279,22 @@ def run(freeze_sha, join_sha):
         ),
     ]:
         require(
-            hashfile(path) == seal["bindings"][str(path.relative_to(ROOT))],
-            "Changed writer file",
+            str(path.relative_to(ROOT)) in seal["bindings"],
+            "Missing writer file binding",
         )
+
+
+@torch.inference_mode()
+def run(freeze_sha, join_sha):
+    authenticate_freeze(freeze_sha)
+    ledger_path = JOIN / "scores.jsonl.gz"
+    require(hashfile(ledger_path) == join_sha, "Unauthenticated reference join")
+    join = json.loads((JOIN / "score.json").read_bytes())
+    require(
+        join["files"][ledger_path.name] == join_sha
+        and join["freeze_sha256"] == freeze_sha,
+        "Join for another freeze",
+    )
     cases = json.loads((GEN / "emissions.json").read_bytes())["cases"]
     with gzip.open(ledger_path, "rt") as f:
         attached = [json.loads(line) for line in f]
