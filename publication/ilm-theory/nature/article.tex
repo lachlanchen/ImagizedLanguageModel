@@ -253,6 +253,15 @@ E74 & Does the learned field keep its gain over all of the baseline's text? & Ye
 \ifdefined\nGainVsWide
 E76 & Can each sign's gains replace the units by kind, and the memory saved buy width? & Yes: \nGainVsWide{} bits per token better in less than half the memory; all four predictions held \\
 \fi
+\ifdefined\nSignPairGain
+E77 & Do learned vectors for pairs of neighbouring signs, a second layer of signs in the field, add to it? & Yes: \nSignPairGain{} bits per token (0.04 predicted), not fading (\nSignPairThird{} then \nSignPairLast{} by quarters), for \nSignPairMoreGb{} GB more and no more time; all three predictions held \\
+\fi
+\ifdefined\nSvecGain
+E78 & Does a vector for each sign at each time scale help, and clearing the field where a passage ends? & Yes: \nSvecGain{} bits per token (0.02 predicted) and a further \nResetGain{} (0.008 predicted); the field is \nResetPlain{} below the plain learner; all four predictions held \\
+\fi
+\ifdefined\nSignPairGain
+E79 & At equal quality on held-out lines, how much arithmetic does a network of the baseline's shape need against the learner with every adopted step? & Registered; running on a workstation, one processor core; not yet read \\
+\fi
 \fi
 \fi
 \fi

@@ -32,7 +32,10 @@ def main():
     N = {}
 
     def num(name, value, fmt="{:.3f}"):
-        N[name] = fmt.format(value) if not isinstance(value, str) else value
+        new = fmt.format(value) if not isinstance(value, str) else value
+        if name in N and N[name] != new:  # two tests must not share a name: the later would silently replace the earlier in the text
+            raise SystemExit(f"number {name} is defined twice: {N[name]} and {new}")
+        N[name] = new
 
     e14, curve, hist = load("e14/zh.json"), load("e14/zh_learning_curve.json")["curve"], load("e14/zh_history.json")
     cun = load("e14/cuneiform.json")
@@ -1172,14 +1175,41 @@ def main():
         num("GainCpu", A6["tok_gain"]["cpu_seconds"] / A6["tok_wide"]["cpu_seconds"], "{:.2f}")
         num("GainHeld", sum(bool(v) for v in e76["predictions"].values()), "{:d}")
         num("GainPredictions", len(e76["predictions"]), "{:d}")
+    e77, e78 = load("e77_pair_vectors/result.json"), load("e78_scale_vectors/result.json")
+    if e77:
+        D7, A7 = e77["differences"], e77["arms"]
+        num("SignPairGain", -D7["pairs_minus_gain"]["mean"], "{:.3f}")
+        num("SignPairPlain", -D7["pairs_minus_plain"]["mean"], "{:.3f}")
+        num("SignPairThird", -D7["pairs_minus_gain_third_quarter"]["mean"], "{:.3f}")
+        num("SignPairLast", -D7["pairs_minus_gain_last_quarter"]["mean"], "{:.3f}")
+        num("SignPairCpu", A7["tok_pairs"]["cpu_seconds"] / A7["tok_gain"]["cpu_seconds"], "{:.2f}")
+        num("SignPairMoreGb", A7["tok_pairs"]["peak_gb"] - A7["tok_gain"]["peak_gb"], "{:.2f}")
+        num("SignPairHeld", sum(bool(v) for v in e77["predictions"].values()), "{:d}")
+        num("SignPairPredictions", len(e77["predictions"]), "{:d}")
+    if e78:
+        D8, A8 = e78["differences"], e78["arms"]
+        num("SvecGain", -D8["svec_minus_pairs"]["mean"], "{:.3f}")
+        num("ResetGain", -D8["svec_reset_minus_svec"]["mean"], "{:.3f}")
+        num("SvecBoth", -D8["svec_reset_minus_pairs"]["mean"], "{:.3f}")
+        num("ResetPlain", -D8["svec_reset_minus_plain"]["mean"], "{:.3f}")
+        num("SvecCpu", A8["tok_svec"]["cpu_seconds"] / A8["tok_pairs"]["cpu_seconds"], "{:.2f}")
+        num("SvecMoreGb", A8["tok_svec"]["peak_gb"] - A8["tok_pairs"]["peak_gb"], "{:.2f}")
+        num("SvecHeld", sum(bool(v) for v in e78["predictions"].values()), "{:d}")
+        num("SvecPredictions", len(e78["predictions"]), "{:d}")
+    if e77 and e78 and e76:
+        num("LaterSteps", -(e78["arms"]["tok_svec_reset"]["bits_per_token"] - e76["arms"]["tok_gain"]["bits_per_token"]), "{:.3f}")
     if e72 and e73 and e75:  # the field's steps, bits per token on tokens 2^25 to 2^26: a horizontal bar each
         steps = [("the learner (E64's settings)", e72["arms"]["tok_plain"]["bits_per_token"]), ("with the passage superposed (E69)", e72["arms"]["tok_bag"]["bits_per_token"]),
                  ("with the field instead (E72)", e72["arms"]["tok_field"]["bits_per_token"]), ("its vectors learned (E73)", e73["arms"]["tok_learn"]["bits_per_token"]),
                  ("and twice as wide (E75)", e75["arms"]["tok_wide"]["bits_per_token"])] + ([("read through each sign's gains (E76)", load("e76_sign_gains/result.json")["arms"]["tok_gain"]["bits_per_token"])] if load("e76_sign_gains/result.json") else [])
+        if e77:
+            steps.append(("pairs of signs as well (E77)", e77["arms"]["tok_pairs"]["bits_per_token"]))
+        if e77 and e78:
+            steps += [("a vector for each time scale (E78)", e78["arms"]["tok_svec"]["bits_per_token"]), ("cleared where a passage ends (E78)", e78["arms"]["tok_svec_reset"]["bits_per_token"])]
         ys = " ".join(f"({v:.4f},{len(steps) - 1 - i})" for i, (_, v) in enumerate(steps))
         labels = ",".join("{" + n + "}" for n, _ in reversed(steps))
         (FIG / "fig_field.tex").write_text(r"""\begin{tikzpicture}
-\begin{axis}[width=0.74\linewidth, height=44mm, xbar, xmin=4.3, xmax=4.9, xtick={4.3,4.4,4.5,4.6,4.7,4.8}, bar width=6pt, ytick={%s}, yticklabels={%s}, xlabel={bits per token on tokens $2^{25}$ to $2^{26}$ of MiniMind's text},
+\begin{axis}[width=0.72\linewidth, height=56mm, xbar, xmin=4.1, xmax=4.9, xtick={4.1,4.3,4.5,4.7,4.9}, bar width=4.5pt, ytick={%s}, yticklabels={%s}, xlabel={bits per token on tokens $2^{25}$ to $2^{26}$ of MiniMind's text},
   nodes near coords, nodes near coords style={font=\sffamily\tiny, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=3}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, enlarge y limits=0.15, axis x line*=bottom, axis y line*=left]
 \addplot[fill=%s, draw=none] coordinates {%s};
 \end{axis}
