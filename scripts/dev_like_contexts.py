@@ -99,6 +99,8 @@ def code_vectors(kind, first, n, vectors):
         return company(first, n)
     if kind == "learned":
         return np.load(ROOT / "data/e74/state/shape.npz")["fvec"]
+    if kind == "random":  # the control: vectors that say nothing about the signs, so that every code is a random partition
+        return np.random.default_rng(99).standard_normal((n, vectors.shape[1]))
     return vectors
 
 
@@ -139,6 +141,8 @@ ARMS = dict(
     kwide=dict(like=dict(raw([], []), vec="wide")),  # k23mix with codes cut from other vectors
     ktwo=dict(like=dict(raw([], []), vec="two")),
     klearned=dict(like=dict(raw([], []), vec="learned")),
+    krandom=dict(like=dict(raw([], []), vec="random")),  # k23mix with codes that are random partitions of the signs: what coarseness alone gives
+    krandom1=dict(like=dict(codes=1, bits=3, views=[(3, (1, 2)), (2, (1,))], vec="random")),  # one random partition into eight (against k23c1b3)
     k234m=dict(like=dict(codes=8, bits=6, views=[(3, (1, 2)), (2, (1,)), (4, (1, 2, 3))])),
     k23s=dict(like=dict(codes=8, bits=6, views=[(3, (1, 2)), (2, (1,)), (3, (1,)), (2, ())])),  # and with fewer exact signs
     s1=dict(aux=soft(1, ())),  # the last sign itself known only by its bits

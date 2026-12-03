@@ -11,6 +11,7 @@ while it reads, after one pass over the training text. The test split is not rea
     both        eight codes of each (thirty-two views)
     company16   sixteen codes of the company vector (thirty-two views): what more codes of one kind give
     parts       codes from the picture's quadrants (four codes of 4 bits for each quadrant's own main directions)
+    random      the control: eight codes of 3..6 bits cut from vectors that say nothing about the characters
 """
 
 import json
@@ -66,6 +67,8 @@ def main(arm, bits=22):
         codes = np.concatenate([mixer.like_codes(q, 2, [4, 4], seed=3 + i) for i, q in enumerate(quadrant_vectors(D["glyphs"], n))])
     elif arm == "company_parts":
         codes = np.concatenate([mixer.like_codes(company, 8, WIDTHS)] + [mixer.like_codes(q, 2, [4, 4], seed=3 + i) for i, q in enumerate(quadrant_vectors(D["glyphs"], n))])
+    elif arm == "random":  # the control: codes that are random partitions of the characters (what coarseness alone gives)
+        codes = mixer.like_codes(np.random.default_rng(99).standard_normal((n, 64)), 8, WIDTHS, seed=4)
     else:
         assert arm == "base"
     like = [] if codes is None else [(c, place, back) for place, back in PLACES for c in range(len(codes))]

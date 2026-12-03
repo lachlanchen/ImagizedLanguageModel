@@ -11,7 +11,9 @@ in the order of the text. Per token and view:
     price       counted - hindsight: between 0 and the sum of log2(n_c + 1) (Price.price_of_a_count, counted_le_best_rate)
     bound       sum over cells of log2(n_c + 1), and C log2(1 + N / C) for C cells and N answers (Price.price_le_of_cells)
 
-    python3 -W ignore scripts/measure_price_of_views.py [largest log2 n, default 26]
+    python3 -W ignore scripts/measure_price_of_views.py [largest log2 n, default 26] [output folder]
+
+The result is written after every size, and a size already in it is not measured again.
 """
 
 import json
@@ -34,8 +36,13 @@ LN2 = np.log(2.0)
 
 
 def cells(keys, bits):
-    """For answers with their cell keys: the number of yes and of no in every cell."""
-    u, cnt = np.unique(keys * np.uint64(2) + bits.astype(np.uint64), return_counts=True)
+    """For answers with their cell keys: the number of yes and of no in every cell. The keys are sorted in place."""
+    keys *= np.uint64(2)
+    keys += bits.astype(np.uint64)
+    keys.sort()
+    start = np.concatenate([[0], np.flatnonzero(keys[1:] != keys[:-1]) + 1])
+    cnt = np.diff(np.concatenate([start, [len(keys)]]))
+    u = keys[start]
     cell, yes = u >> np.uint64(1), (u & np.uint64(1)).astype(bool)
     first = np.ones(len(u), bool)
     first[1:] = cell[1:] != cell[:-1]
@@ -63,17 +70,21 @@ def main(top=26):
     codes = mixer.like_codes(vectors, 8, [3, 4, 5, 6, 3, 4, 5, 6]).astype(np.uint64)  # the codes of E89
     c3, c6 = codes[0], codes[3]
     Vu = np.uint64(V)
-    rows = []
+    out = OUT / "result.json"
+    rows = json.loads(out.read_text())["rows"] if out.exists() else []  # sizes already measured are kept
     for lg in [s for s in SIZES if s <= top]:
+        if any(r["log2_tokens"] == lg for r in rows):
+            continue
         n = 1 << lg
         x = np.asarray(ids[:n]).astype(np.uint64)
         tgt = np.asarray(ids[3:n])
         x1, x2, x3 = x[2 : n - 1], x[1 : n - 2], x[0 : n - 3]
-        views = dict(one=x1, one_and_3_bits=x1 * np.uint64(8) + c3[x2], one_and_6_bits=x1 * np.uint64(64) + c6[x2], two=x1 * Vu + x2,
-                     two_and_3_bits=(x1 * Vu + x2) * np.uint64(8) + c3[x3], two_and_6_bits=(x1 * Vu + x2) * np.uint64(64) + c6[x3], three=(x1 * Vu + x2) * Vu + x3)
+        views = dict(one=lambda: x1.copy(), one_and_3_bits=lambda: x1 * np.uint64(8) + c3[x2], one_and_6_bits=lambda: x1 * np.uint64(64) + c6[x2], two=lambda: x1 * Vu + x2,
+                     two_and_3_bits=lambda: (x1 * Vu + x2) * np.uint64(8) + c3[x3], two_and_6_bits=lambda: (x1 * Vu + x2) * np.uint64(64) + c6[x3], three=lambda: (x1 * Vu + x2) * Vu + x3)
         depth = length[tgt]
-        for name, ctx in views.items():
+        for name, make in views.items():  # one view in memory at a time
             t0 = time.process_time()
+            ctx = make()
             C = N = 0
             counted = hindsight = bound = 0.0
             for d in range(int(depth.max())):
@@ -87,16 +98,17 @@ def main(top=26):
                 bound += float(np.log2(tot + 1).sum())
                 C += len(k)
                 N += int(tot.sum())
+            del ctx
             T = len(tgt)
             row = dict(view=name, log2_tokens=lg, tokens=T, answers=N, cells=C, counted=counted / T, hindsight=hindsight / T, price=(counted - hindsight) / T, bound_by_cells=bound / T,
                        bound_by_number_of_cells=C * np.log2(1 + N / C) / T, cpu_seconds=round(time.process_time() - t0, 1))
             assert -1e-6 <= row["price"] <= row["bound_by_cells"] + 1e-6 <= row["bound_by_number_of_cells"] + 2e-6, row
             rows.append(row)
             print(json.dumps(row), flush=True)
-    (OUT / "result.json").write_text(json.dumps(dict(
-        what="The loss of single counted views of the history read once by Laplace's rule, question by question of the learner's tree, on the first n tokens of MiniMind's token stream; "
-             "bits per token. counted = hindsight + price. A measurement beside IlmTheory/Price.lean, not a registered test.",
-        signs=int(V), rows=rows), indent=1) + "\n")
+        out.write_text(json.dumps(dict(
+            what="The loss of single counted views of the history read once by Laplace's rule, question by question of the learner's tree, on the first n tokens of MiniMind's token stream; "
+                 "bits per token. counted = hindsight + price. A measurement beside IlmTheory/Price.lean, not a registered test.",
+            signs=int(V), rows=rows), indent=1) + "\n")  # written after every size: the machine restarts without notice
 
 
 if __name__ == "__main__":
