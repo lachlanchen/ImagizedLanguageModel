@@ -5,7 +5,7 @@ moment and give the same command again.
 The data folder is one written by scripts/gpu/prepare_like_text.py (train_tokens.npy, dev_tokens.npy,
 test_tokens.npy, manifest.json). Needs numpy, numba and this repository's ilm/mixer.py; nothing else.
 
-  admit     the bytes a run would need; allocates nothing
+  admit     authenticate input arrays and size the run from scalar dimensions
       python3 scripts/e79_learner_over_like_text.py admit --data runs/e66b_B/data --bits 24 --recipe e78r
   run       the pass (start it, or go on with it)
       python3 -W ignore scripts/e79_learner_over_like_text.py run --data runs/e66b_B/data --also runs/e66b_A/data --out runs/e79_24 --bits 24 --recipe e78r --max-gb 16
@@ -181,7 +181,8 @@ def save_state(m, folder, progress):
         with path.open("rb") as f:
             os.fsync(f.fileno())
         files[path.name] = file_digest(path)
-    atomic_json(new / "progress.json", dict(progress, files_sha256=files))
+    details = dict(progress(), files_sha256=files)
+    atomic_json(new / "progress.json", dict(details, receipt_sha256=binding_digest(details)))
     if folder.exists():
         if old.exists():
             shutil.rmtree(old)
@@ -197,6 +198,8 @@ def state_progress(folder, tokens, binding):
     from ilm.mixer import Mixer
 
     progress = json.loads((folder / "progress.json").read_bytes())
+    if progress.pop("receipt_sha256") != binding_digest(progress):
+        raise ValueError("checkpoint progress checksum differs")
     if progress["tokens"] != tokens or progress["binding"] != binding:
         raise ValueError("checkpoint position or run binding differs")
     files = progress["files_sha256"]
@@ -210,8 +213,14 @@ def state_progress(folder, tokens, binding):
 
 def checkpoint_dirs(states):
     for folder in states.iterdir():
-        if folder.suffix == ".old" and not folder.with_suffix("").exists():
-            folder.rename(folder.with_suffix(""))
+        stem = folder.with_suffix("")
+        prefix, _, number = stem.name.partition("_")
+        if prefix not in ("at", "roll") or not number.isdecimal():
+            continue
+        if folder.suffix == ".new" or (folder.suffix == ".old" and stem.exists()):
+            shutil.rmtree(folder)
+        elif folder.suffix == ".old":
+            folder.rename(stem)
             sync_dir(states)
     for folder in states.iterdir():
         prefix, _, number = folder.name.partition("_")
@@ -309,30 +318,142 @@ def prepare(a):
     return man, train, parts, also, cfg
 
 
+def allocation(a, total, longest, points):
+    """Mirror the fixed E79 Mixer layout using scalar dimensions only."""
+    from ilm import mixer
+
+    if not (2 <= a.signs <= 65536 and 2 <= a.bits <= 32 and 1 <= a.dim <= 1024
+            and 1 <= a.pairs_bits <= 30 and a.step > 0 and a.save_every > 0
+            and 0 <= a.first_doubling < 62 and 0 <= a.line_end < a.signs):
+        raise ValueError("invalid E79 dimensions or training schedule")
+    table = mixer.views(**VIEWS)
+    offsets = table["offs"]
+    chain = table["chain"] == 1
+    marked = (table["auxc"] != 0).any(1) & ((offsets > 0).any(1) | (table["wordk"] > 0))
+    high = (chain & ((offsets > 0).sum(1) >= 3)) | marked
+    cells = sum(1 << int(v) for v in a.bits + MODEL["high"] * high + layout(table))
+    views, nodes = len(chain), a.signs - 1
+    inputs, buckets = views + 8, (int(chain.sum()) + 1) * mixer.MB
+    count_pairs = (30 + 1) ** 2  # Mixer count limit and the two counts of a binary question
+    width = 2 * a.dim
+    field = width * len(FIELD["field_scales"])
+    recipe = RECIPES[a.recipe]
+    sizes = dict(cell=4*cells, w_prev=8*views*count_pairs, w_own=8*views*count_pairs,
+                 base=8*nodes, base_n=8*nodes, match_worth=8*mixer.MB,
+                 Wa=8*nodes*inputs, Wb=8*buckets*inputs, Wc=8*1024*inputs, U=8*buckets*3,
+                 Ra=8*nodes*mixer.RB, Rb=8*(1 << 18)*mixer.RB, mtab=8*(1 << 22),
+                 si=40, su=32, cur=8*16, curw=0, curp=8*16, last_member=0,
+                 rtab=0, rworth=0, bcell=4*(1 << MODEL["bag_bits"]), bfam=8, fcell=8, wcell=8,
+                 mvec=8, mstate=16, fvec=8*a.signs*width, fstate=8*field,
+                 fw=4*nodes*field, fwm=4*nodes*field, fgh=4*a.signs*field, fgh2=4, fgw=4,
+                 fpv=8*width*(1 << a.pairs_bits) if "field_pairs" in recipe else 8,
+                 ftv=8, fwv=8, fvs=8*a.signs*field if recipe.get("field_scale_vectors") else 8,
+                 aq=8, ak=8, ab=8)
+    sizes.update({k: 8*count_pairs for k in ("wb_prev", "wb_own", "wf_prev", "wf_own", "ww_prev", "ww_own")})
+    if set(sizes) != set(mixer.Mixer.STATE) | {"fvec"}:
+        raise ValueError("admission inventory differs from Mixer.STATE")
+    state = sum(sizes.values())
+    stream = (total + 2 * longest) * 8
+    # P5 uses exactly the registered allowance. Launch headroom is separate.
+    admitted = state + stream + sum(sizes[k] for k in KEPT) + (1 << 29)
+    # Scratch for neighbour COO/CSR conversion and vector/tree temporaries.
+    preprocessing = 80 * min(total, FIRST) + 128 * a.signs * max(width, 128)
+    # Both int32 file mappings may be resident alongside the int64 stream.
+    resource_plan = admitted + 8*total + preprocessing + 32*max(longest, min(total, a.step))
+    # Uncompressed immutable tree/shape, NPY headers, NPZ overhead and directory blocks.
+    state_disk = state + a.signs * (5*mixer.MAXD + 64) + (2 << 20)
+    return dict(state_bytes=state, stream_bytes=stream, admitted_bytes=admitted,
+                admitted_gib=round(admitted / 2**30, 3), resource_plan_bytes=resource_plan,
+                states_to_keep=points, state_disk_bytes=state_disk,
+                disk_bytes_for_all_states=state_disk*(points + 2),
+                largest_arrays=dict(sorted(sizes.items(), key=lambda pair: -pair[1])[:8]))
+
+
 def admit(a):
     man, train, parts, also, cfg = prepare(a)
-    m, counts = build(train, a.signs, a.line_end, a.bits, a.recipe, a.dim, a.pairs_bits)
     longest = max([len(p) for p in parts.values()] + ([len(p) for p in also["parts"].values()] if also else []))
-    stream = (len(train) + 2 * longest) * 8
-    state = state_bytes(m)
-    needed = state + stream + sum(getattr(m, k).nbytes for k in KEPT) + (1 << 29)
-    res = dict(state_bytes=state, stream_bytes=int(stream), admitted_bytes=int(needed), admitted_gib=round(needed / 2**30, 3), states_to_keep=len(cfg["points"]),
-               disk_bytes_for_all_states=int(state * (len(cfg["points"]) + 2)), operations=operations_per_token(m, counts), largest_arrays={k: int(v.nbytes) for k, v in sorted(state_arrays(m), key=lambda x: -x[1].nbytes)[:8]})
-    return m, counts, res, (man, train, parts, also, cfg, longest)
+    res = allocation(a, len(train), longest, len(cfg["points"]))
+    if res["resource_plan_bytes"] > a.max_gb * 2**30:
+        raise SystemExit(f"planned peak {res['resource_plan_bytes'] / 2**30:.2f} GiB exceeds --max-gb {a.max_gb}")
+    return res, (man, train, parts, also, cfg, longest)
+
+
+def committed_measurement(out, t, binding, expected_digest=None):
+    point = out / "evals" / f"at_{t}"
+    rec = json.loads(point.with_suffix(".json").read_bytes())
+    payload = {k: v for k, v in rec.items() if k != "receipt_sha256"}
+    if rec["receipt_sha256"] != binding_digest(payload):
+        raise ValueError("measurement checksum differs")
+    if rec["tokens"] != t or rec["binding"] != binding or (expected_digest and rec["state_digest"] != expected_digest):
+        raise ValueError("measurement position, binding or checkpoint differs")
+    if file_digest(point.with_suffix(".npz")) != rec["eval_sha256"]:
+        raise ValueError("evaluation archive checksum differs")
+    return rec
+
+
+def write_ledger(out, measured):
+    atomic_text(out / "measurements.jsonl", "".join(json.dumps(measured[t]) + "\n" for t in sorted(measured)))
+
+
+def recover(out, cfg, train_bits, log):
+    """Choose a restart point at or before the earliest missing evidence."""
+    binding = binding_digest(cfg)
+    points = cfg["points"]
+    folders = dict(checkpoint_dirs(out / "states"))
+    measured, valid = {}, {}
+    ceiling = cfg["train_tokens"]
+    prefix = hashlib.sha256()
+    hashed = 0
+    for t in sorted(set(folders) | set(points)):
+        if t > ceiling:
+            break
+        state = None
+        if t in folders:
+            try:
+                folder = folders[t]
+                if folder.name != (f"at_{t}" if t in points else f"roll_{t}"):
+                    raise ValueError("unexpected checkpoint name")
+                if train_bits is None or t <= 0 or t > len(train_bits):
+                    raise ValueError("training ledger missing or out of range")
+                for i in range(hashed, t, 1 << 20):
+                    prefix.update(train_bits[i:min(i + (1 << 20), t)])
+                hashed = t
+                state = state_progress(folder, t, binding)
+                if state["train_bits_sha256"] != prefix.hexdigest():
+                    raise ValueError("training ledger prefix checksum differs")
+                valid[t] = folder, state, prefix.copy()
+            except (ValueError, OSError, KeyError) as exc:
+                log(f"checkpoint at {t} requires recovery: {exc}")
+                break
+        if t in points:
+            if state is None and cfg["keep_states"] == "all":
+                break
+            try:
+                measured[t] = committed_measurement(out, t, binding, state["digest"] if state else None)
+            except (ValueError, KeyError, OSError) as exc:
+                log(f"measurement at {t} requires recovery: {exc}")
+                break
+    done = max(valid, default=0)
+    measured = {t: rec for t, rec in measured.items() if t <= done}
+    write_ledger(out, measured)
+    return done, valid.get(done), measured
 
 
 def run(a):
     out = Path(a.out)
     (out / "states").mkdir(parents=True, exist_ok=True)
     (out / "evals").mkdir(exist_ok=True)
-    owner = open(out / "owner.lock", "a")
-    try:
-        fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        raise SystemExit(f"{out} has an owner already: another process is running this pass")
-    if (out / "finished.json").exists():
-        raise SystemExit(f"{out / 'finished.json'} exists: this pass is done")
-    t_wall = time.time()
+    with (out / "owner.lock").open("a") as owner:
+        try:
+            fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit(f"{out} has an owner already")
+        run_locked(a, out)
+
+
+def run_locked(a, out):
+    t_cpu = time.process_time()
+    t_wall = time.monotonic()
 
     def log(msg):
         line = f"[{time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())}] {msg}"
@@ -340,73 +461,151 @@ def run(a):
         with open(out / "log.txt", "a") as f:
             f.write(line + "\n")
 
-    m, counts, adm, (man, train, parts, also, cfg, longest) = admit(a)
-    cfg.update(admitted_bytes=adm["admitted_bytes"], state_bytes=adm["state_bytes"], operations=adm["operations"])
+    adm, (man, train, parts, also, cfg, longest) = admit(a)
+    cfg.update(admitted_bytes=adm["admitted_bytes"], state_bytes=adm["state_bytes"])
+    inputs = out / "input_binding.json"
+    if inputs.exists() and json.loads(inputs.read_bytes()) != cfg:
+        raise SystemExit("data, code, retention or settings differ from the input binding")
+    if not inputs.exists():
+        atomic_json(inputs, cfg)
     bound = out / "run.json"
     if bound.exists():
-        was = json.loads(bound.read_text())
-        differ = [k for k in cfg if was.get(k) != cfg[k]]
-        if differ:
-            raise SystemExit(f"this start differs from the run in {out} in {differ}: a run goes on with the data, code and settings it began with")
+        was = json.loads(bound.read_bytes())
+        if {k: v for k, v in was.items() if k != "operations"} != cfg:
+            raise SystemExit("data, code, retention or settings differ from the bound run")
+        cfg = was
+
+    T, points, D = len(train), cfg["points"], len(parts["dev"])
+    bitfile = out / "train_bits.f32"
+    train_bits = None
+    if bitfile.exists() and bitfile.stat().st_size == 4*T:
+        train_bits = np.memmap(bitfile, dtype=np.float32, mode="r+", shape=(T,))
+    done, restored, measured = recover(out, cfg, train_bits, log)
+    finish = out / "finished.json"
+    if finish.exists():
+        try:
+            finished = json.loads(finish.read_bytes())
+            if (finished.pop("receipt_sha256") == binding_digest(finished)
+                    and restored and done == T and set(measured) == set(points)
+                    and finished["binding"] == binding_digest(cfg)
+                    and finished["ledger_sha256"] == file_digest(out / "measurements.jsonl")):
+                log("all finished checkpoints and evaluations verified")
+                return
+        except (ValueError, KeyError):
+            pass
+        finish.unlink()
+        sync_dir(out)
+
+    # Account for allocated filesystem blocks. The unwritten training trace is sparse.
+    slots = len(points) + 2 if a.keep_states == "all" else 3
+    state_disk = adm["state_disk_bytes"]
+    reusable = 0
+    if a.keep_states == "all":
+        for t in points:
+            folder = out / "states" / f"at_{t}"
+            if folder.is_dir():
+                allocated = sum(p.stat().st_blocks * 512 for p in folder.iterdir() if p.is_file())
+                reusable += min(allocated, state_disk)
+    trace_disk = bitfile.stat().st_blocks * 512 if train_bits is not None else 0
+    needed_disk = (slots * state_disk - reusable + max(0, 4*T - trace_disk)
+                   + (len(points) + 2) * (4*longest*6 + (1 << 20)))
+    free_disk = shutil.disk_usage(out).free
+    if free_disk < needed_disk:
+        raise SystemExit(f"checkpoint and evaluation writes need {needed_disk / 2**30:.2f} GiB free under {out}")
+
+    invdir = out / "invocations"
+    invdir.mkdir(exist_ok=True)
+    previous = [json.loads(p.read_bytes()) for p in sorted(invdir.glob("*.json"))]
+    starts = len(previous) + 1
+    invocation = invdir / f"{starts:06d}.json"
+    phases = ("validation", "preprocessing", "loading", "learning", "saving", "evaluation")
+    cpu = {k: sum(r["cpu_seconds"][k] for r in previous) for k in phases}
+    local = dict.fromkeys(phases, 0.0)
+    wall_before = sum(r["wall_seconds"] for r in previous)
+    peak_before = max((r["peak_rss_bytes"] for r in previous), default=0)
+    prefix_tokens = min(T, FIRST)
+    exposure = dict(mode="restore" if restored else "cold", training_prefix_positions=0 if restored else prefix_tokens,
+                    preprocessing_completed=False, preprocessing_wall_seconds=0.0,
+                    description="frequency counts, code tree and two neighbour-vector constructions on the same training prefix")
+
+    address_limit = resource.getrlimit(resource.RLIMIT_AS)[0]
+    resources = dict(resource_plan_bytes=adm["resource_plan_bytes"], max_gib=a.max_gb,
+                     address_space_limit_bytes=None if address_limit == resource.RLIM_INFINITY else address_limit,
+                     required_free_disk_bytes=needed_disk, free_disk_bytes=free_disk)
+
+    def record(phase):
+        atomic_json(invocation, dict(start=starts, phase=phase, restart_token=done_at_start, preprocessing=exposure, resources=resources,
+                                     cpu_seconds=local, wall_seconds=time.monotonic()-t_wall, peak_rss_bytes=peak_rss()))
+
+    def charge(phase, start):
+        seconds = time.process_time() - start
+        local[phase] += seconds
+        cpu[phase] += seconds
+
+    done_at_start = done
+    charge("validation", t_cpu)
+    record("restoring" if restored else "initializing")
+    c0 = time.process_time()
+    if restored:
+        from ilm.mixer import Mixer
+        folder, progress, prefix_hash = restored
+        m = Mixer.load(folder)
+        if digest(m) != progress["digest"]:
+            raise ValueError("restored learner differs from checkpoint")
+        charge("loading", c0)
+        log(f"resumed from {folder.name} on invocation {starts}")
     else:
-        if adm["admitted_bytes"] > a.max_gb * 2**30:
-            raise SystemExit(f"needs {adm['admitted_gib']} GiB (state {adm['state_bytes'] / 2**30:.2f}, token stream {adm['stream_bytes'] / 2**30:.2f}), more than --max-gb {a.max_gb}")
-        free = shutil.disk_usage(out).free
-        wanted = adm["disk_bytes_for_all_states"] if a.keep_states == "all" else 3 * adm["state_bytes"]
-        if free < wanted + len(train) * 4:
-            raise SystemExit(f"{free / 2**30:.1f} GiB free under {out}; the states need {wanted / 2**30:.1f} (use --keep-states last to keep only the newest)")
-        bound.write_text(json.dumps(cfg, indent=1) + "\n")
-    T, points = len(train), cfg["points"]
-    D = len(parts["dev"])
+        prefix_hash = hashlib.sha256()
+        cold_wall = time.monotonic()
+        m, counts = build(train, a.signs, a.line_end, a.bits, a.recipe, a.dim, a.pairs_bits)
+        operations = operations_per_token(m, counts)
+        exposure.update(preprocessing_completed=True, preprocessing_wall_seconds=time.monotonic()-cold_wall)
+        charge("preprocessing", c0)
+        if "operations" in cfg and cfg["operations"] != operations:
+            raise ValueError("cold initialization changed operation counts")
+        cfg["operations"] = operations
+        atomic_json(bound, cfg)
+        log(f"initialized on {prefix_tokens:,} training positions in {local['preprocessing']:.3f} CPU seconds")
+    binding = binding_digest(cfg)
+    record("running")
+    if state_bytes(m) != adm["state_bytes"]:
+        raise ValueError("admission shape inventory differs from allocated learner")
     ids = np.empty(T + 2 * longest, np.int64)
     ids[:T] = train
+    del train
     ids[T:] = 0
-    train_bits = np.memmap(out / "train_bits.f32", dtype=np.float32, mode="r+" if (out / "train_bits.f32").exists() else "w+", shape=(T,))
-    measured = {}
-    if (out / "measurements.jsonl").exists():
-        for line in (out / "measurements.jsonl").read_text().splitlines():
-            try:
-                rec = json.loads(line)
-                measured[int(rec["tokens"])] = rec
-            except ValueError:
-                pass  # a line cut off by a kill: its evaluation is made again
-
-    from ilm import mixer
-
-    done, cpu = 0, dict(learning=0.0, evaluation=0.0, saving=0.0)
-    wall_before, starts, peak_before = 0.0, 1, 0
-    for tokens, folder, progress in kept_states(out / "states"):
-        try:
-            got = mixer.Mixer.load(folder)
-            if digest(got) != progress["digest"]:
-                log(f"{folder.name}: its digest is not the one recorded; trying an older state")
-                continue
-        except (OSError, ValueError, KeyError) as e:
-            log(f"{folder.name}: cannot be loaded ({e}); trying an older state")
-            continue
-        m, done, cpu = got, tokens, progress["cpu_seconds"]
-        wall_before, starts, peak_before = progress["wall_seconds"], progress["starts"] + 1, progress["peak_rss_bytes"]
-        log(f"resumed from {folder.name}: {done:,} of {T:,} training tokens read, start number {starts}")
-        break
-    else:
-        log(f"new pass: recipe {a.recipe}, 2^{a.bits} cells a view, {T:,} training tokens, {adm['admitted_gib']} GiB admitted, {adm['operations']['operations_per_token']:,.0f} operations a token")
+    if train_bits is None:
+        train_bits = np.memmap(bitfile, dtype=np.float32, mode="w+", shape=(T,))
 
     def progress_now(dg):
-        return dict(tokens=int(done), digest=dg, cpu_seconds=cpu, wall_seconds=wall_before + time.time() - t_wall, starts=starts, peak_rss_bytes=max(peak_before, peak_rss()),
-                    state_bytes=adm["state_bytes"], written=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+        return dict(tokens=int(done), digest=dg, binding=binding, train_bits_sha256=prefix_hash.hexdigest(),
+                    cpu_seconds=dict(cpu), wall_seconds=wall_before + time.monotonic() - t_wall, starts=starts,
+                    peak_rss_bytes=max(peak_before, peak_rss()), state_bytes=adm["state_bytes"])
 
     def checkpoint(name):
+        record("saving")
         c0 = time.process_time()
         train_bits.flush()
+        with bitfile.open("rb") as f:
+            os.fsync(f.fileno())
         dg = digest(m)
-        cpu["saving"] += time.process_time() - c0  # the seconds of this write are counted in the next state
-        save_state(m, out / "states" / name, progress_now(dg))
-        for tokens, folder, _ in kept_states(out / "states"):
+        def stamp():
+            nonlocal c0
+            charge("saving", c0)
+            record("saving")
+            c0 = time.process_time()
+            return progress_now(dg)
+
+        save_state(m, out / "states" / name, stamp)
+        for tokens, folder in checkpoint_dirs(out / "states"):
             if tokens < done and (folder.name.startswith("roll_") or a.keep_states == "last"):
                 shutil.rmtree(folder)
+        charge("saving", c0)
+        record("running")
         return dg
 
     def evaluate(dg):
+        record("evaluating")
         c0 = time.process_time()
         arrays, rec = {}, dict(frozen={})
         todo = [("", parts, man)] + ([("also_", also["parts"], also["manifest"])] if also and done == also["tokens"] else [])
@@ -428,16 +627,21 @@ def run(a):
                 rec["learning"][k] = dict(bits_per_token=per_token(b), bits_per_character=per_token(b) * man[f"{k}_tokens"] / man[f"{k}_characters"])
         tmp = out / "evals" / f"at_{done}.tmp.npz"
         np.savez(tmp, **arrays)
-        tmp.replace(out / "evals" / f"at_{done}.npz")
-        cpu["evaluation"] += time.process_time() - c0
-        last = train_bits[max(0, done - (1 << 22)) : done]
-        rec.update(tokens=int(done), share_of_the_text=done / T, cpu_seconds=dict(cpu), wall_seconds=wall_before + time.time() - t_wall, starts=starts, peak_rss_bytes=max(peak_before, peak_rss()),
-                   admitted_bytes=adm["admitted_bytes"], state_bytes=adm["state_bytes"], state_digest=dg, training_bits_per_token_last_stretch=float(np.asarray(last, np.float64).mean()))
-        with open(out / "measurements.jsonl", "a") as f:
-            f.write(json.dumps(rec) + "\n")
-            f.flush()
+        with tmp.open("rb") as f:
             os.fsync(f.fileno())
+        archive = out / "evals" / f"at_{done}.npz"
+        tmp.replace(archive)
+        sync_dir(archive.parent)
+        rec.update(binding=binding, eval_sha256=file_digest(archive), initialization_training_prefix_positions=prefix_tokens)
+        charge("evaluation", c0)
+        last = train_bits[max(0, done - (1 << 22)) : done]
+        rec.update(tokens=int(done), share_of_the_text=done / T, cpu_seconds=dict(cpu), wall_seconds=wall_before + time.monotonic() - t_wall, starts=starts, peak_rss_bytes=max(peak_before, peak_rss()),
+                   admitted_bytes=adm["admitted_bytes"], state_bytes=adm["state_bytes"], state_digest=dg, training_bits_per_token_last_stretch=float(np.asarray(last, np.float64).mean()))
+        rec["receipt_sha256"] = binding_digest(rec)
+        atomic_json(out / "evals" / f"at_{done}.json", rec)
         measured[done] = rec
+        write_ledger(out, measured)
+        record("running")
         log(f"after {done:,} tokens: development {rec['frozen']['dev']['bits_per_token']:.4f}, test {rec['frozen']['test']['bits_per_token']:.4f} bits per token frozen; "
             f"{cpu['learning']:.0f} CPU-seconds of learning; peak {rec['peak_rss_bytes'] / 2**30:.2f} GiB")
 
@@ -448,18 +652,27 @@ def run(a):
         stop = min(ahead)
         c0 = time.process_time()
         train_bits[done:stop] = m.read(ids, done, stop)
-        cpu["learning"] += time.process_time() - c0
+        charge("learning", c0)
+        prefix_hash.update(train_bits[done:stop])
         done = stop
+        record("running")
         if done % (1 << 22) == 0 or done == T:
-            log(f"{done:,} of {T:,} tokens read; {float(np.asarray(train_bits[max(0, done - (1 << 22)) : done], np.float64).mean()):.4f} bits per token at first sight on the last stretch; {cpu['learning']:.0f} CPU-seconds")
+            log(f"{done:,} of {T:,} tokens read; {float(np.asarray(train_bits[max(0, done - (1 << 22)) : done], np.float64).mean()):.4f} pre-update bits per token on the last stretch; {cpu['learning']:.0f} CPU-seconds")
         if done in points:
             evaluate(checkpoint(f"at_{done}"))
         elif done % a.save_every == 0:
             checkpoint(f"roll_{done}")
-    res = dict(protocol=PROTOCOL, recipe=a.recipe, bits=a.bits, train_tokens=int(T), cpu_seconds=cpu, wall_seconds=wall_before + time.time() - t_wall, starts=starts,
+    if set(measured) != set(points):
+        raise ValueError("incomplete set of registered evaluation receipts")
+    record("complete")
+    res = dict(binding=binding, ledger_sha256=file_digest(out / "measurements.jsonl"),
+               initialization_training_prefix_positions=prefix_tokens,
+               interrupted_invocations=[r["start"] for r in previous if r["phase"] != "complete"],
+               protocol=PROTOCOL, recipe=a.recipe, bits=a.bits, train_tokens=int(T), cpu_seconds=cpu, wall_seconds=wall_before + time.monotonic() - t_wall, starts=starts,
                peak_rss_bytes=max(peak_before, peak_rss()), admitted_bytes=adm["admitted_bytes"], state_bytes=adm["state_bytes"], smoke_test=cfg["smoke_test"],
                evaluations=len(measured), at_the_end=measured[T]["frozen"])
-    (out / "finished.json").write_text(json.dumps(res, indent=1) + "\n")
+    res["receipt_sha256"] = binding_digest(res)
+    atomic_json(finish, res)
     log("finished: " + json.dumps(res))
 
 
@@ -469,11 +682,13 @@ def at_state(a):
 
     out = Path(a.out)
     cfg = json.loads((out / "run.json").read_text())
-    man, train, parts = load_data(a.data)
-    if man["sha256"] != cfg["data_sha256"]:
+    if any(file_digest(ROOT / path) != sha for path, sha in cfg["code_sha256"].items()):
+        raise ValueError("replay code differs from the bound run")
+    man, train, parts = load_data(a.data, cfg["signs"])
+    if man["sha256"] != cfg["data_sha256"] or file_digest(Path(a.data) / "manifest.json") != cfg["manifest_sha256"]:
         raise SystemExit("--data is not the folder this run read")
     folder = out / "states" / f"at_{a.at}"
-    progress = json.loads((folder / "progress.json").read_text())
+    progress = state_progress(folder, a.at, binding_digest(cfg))
     m = mixer.Mixer.load(folder)
     if digest(m) != progress["digest"]:
         raise SystemExit(f"{folder}: its digest is not the one recorded")
@@ -486,6 +701,7 @@ def at_state(a):
 
 def replay(a):
     out, cfg, man, parts, m, ids, t = at_state(a)
+    committed_measurement(out, t, binding_digest(cfg), digest(m))
     saved = np.load(out / "evals" / f"at_{t}.npz")
     res = dict(tokens=t)
     for k in ("dev", "test"):
@@ -552,16 +768,26 @@ def assemble(a):
     for folder in a.runs:
         folder = Path(folder)
         cfg, fin = json.loads((folder / "run.json").read_text()), json.loads((folder / "finished.json").read_text())
-        recs = {}
-        for line in (folder / "measurements.jsonl").read_text().splitlines():
-            r = json.loads(line)
-            recs[int(r["tokens"])] = r
+        binding = binding_digest(cfg)
+        ledger = folder / "measurements.jsonl"
+        if (fin.pop("receipt_sha256") != binding_digest(fin) or fin["binding"] != binding
+                or fin["ledger_sha256"] != file_digest(ledger)):
+            raise ValueError("finished measurement ledger binding differs")
+        recs = {t: committed_measurement(folder, t, binding) for t in cfg["points"]}
+        if list(recs.values()) != [json.loads(line) for line in ledger.read_text().splitlines()]:
+            raise ValueError("ledger differs from the complete ordered point receipts")
+        if cfg["bits"] in runs:
+            raise ValueError("duplicate table size")
         runs[cfg["bits"]] = dict(folder=folder, cfg=cfg, fin=fin, recs=recs)
+    smoke_flags = {r["cfg"]["smoke_test"] for r in runs.values()}
+    if len(smoke_flags) != 1 or (False in smoke_flags and 24 not in runs):
+        raise ValueError("registered primary predictions require the production 2^24 arm")
     small = min(runs)
     base = runs[small]
     T = base["cfg"]["train_tokens"]
     smoke = any(r["cfg"]["smoke_test"] for r in runs.values())
-    if len({(r["cfg"]["recipe"], r["cfg"]["train_tokens"], json.dumps(r["cfg"]["data_sha256"], sort_keys=True)) for r in runs.values()}) != 1:
+    matched_fields = ("recipe", "train_tokens", "manifest_sha256", "also", "points", "code_sha256")
+    if any(any(r["cfg"].get(k) != base["cfg"].get(k) for k in matched_fields) for r in runs.values()):
         raise SystemExit("the runs do not share their recipe and data")
     bits_at = lambda r, t, k="test_frozen": np.asarray(np.load(r["folder"] / "evals" / f"at_{t}.npz")[k], np.float64)
     test = lambda r, t: r["recs"][t]["frozen"]["test"]["bits_per_token"]
@@ -586,6 +812,9 @@ def assemble(a):
         p["larger_tables_pay_late"] = dict(after_2_24=early, at_the_end=late, held=bool(abs(early["mean"]) < 0.02 and late["mean"] >= 0.02 and late["lo"] > 0))
     p["the_memory_is_as_admitted"] = dict(peak_over_admitted={str(b): r["fin"]["peak_rss_bytes"] / r["fin"]["admitted_bytes"] for b, r in runs.items()}, held=all(r["fin"]["peak_rss_bytes"] <= r["fin"]["admitted_bytes"] for r in runs.values()))
     res["predictions"] = p
+    res["initialization"] = dict(training_prefix_positions=min(FIRST, T),
+                                 cpu_seconds_by_size={str(b): r["fin"]["cpu_seconds"]["preprocessing"] for b, r in runs.items()},
+                                 arithmetic_scope="Online updates only. Code construction and field initialization read the training prefix before the first update; their operation count is unmeasured.")
     ops_learner = base["cfg"]["operations"]["operations_per_token"]
     ops_net = json.loads(NETWORK_OPERATIONS.read_text())["network"]["operations_per_token_to_train"]
     res["against_the_network"] = {}
@@ -595,7 +824,13 @@ def assemble(a):
         res["against_the_network"]["A"] = against_network(base["folder"], a.e66b_a, "also_", base["cfg"]["also"]["tokens"], ops_learner, ops_net)
     res["decisions"] = dict(the_article_takes_this_curve=bool(p["more_text_keeps_paying"]["held"] and p["the_level"]["held"]), a_second_stage_over_more_text=bool(p["more_text_keeps_paying"]["held"]),
                             its_cells_log2=(max(runs) if p.get("larger_tables_pay_late", {}).get("held") else small))
-    target = Path(a.out) if a.out else EVID / "result.json"
+    partial = not smoke and 25 not in runs
+    if partial:
+        p["larger_tables_pay_late"] = dict(held=None, pending_bits=25)
+        if p["the_memory_is_as_admitted"]["held"]:
+            p["the_memory_is_as_admitted"].update(held=None, pending_bits=25)
+        res["decisions"]["its_cells_log2"] = None
+    target = Path(a.out) if a.out else EVID / ("result_24_only.json" if partial else "result.json")
     if smoke and not a.out:
         raise SystemExit("a smoke test is not evidence: give --out")
     if target.exists():
@@ -644,8 +879,16 @@ def main():
     s.add_argument("--e66b-a", default="", help="E66b's setting A folder")
     s.add_argument("--out", default="")
     a = ap.parse_args()
+    if a.what in ("admit", "run"):
+        if not np.isfinite(a.max_gb) or a.max_gb <= 0:
+            raise ValueError("--max-gb must be finite and positive")
+        # Linux enforces this even inside NumPy, scipy and numba allocation paths.
+        soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+        cap = min([int(a.max_gb * 2**30)] + [n for n in (soft, hard) if n != resource.RLIM_INFINITY])
+        resource.setrlimit(resource.RLIMIT_AS, (cap, hard))
+        a.max_gb = cap / 2**30
     if a.what == "admit":
-        print(json.dumps(admit(a)[2], indent=1))
+        print(json.dumps(admit(a)[0], indent=1))
     else:
         dict(run=run, replay=replay, write=write, assemble=assemble)[a.what](a)
 
