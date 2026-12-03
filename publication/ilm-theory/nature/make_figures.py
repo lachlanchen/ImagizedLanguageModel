@@ -221,7 +221,7 @@ def main():
     read_plot = ""
     if e19:
         names = [("shape_alone", "shape alone", GREY), ("context_alone", "context alone", BLUE), ("shape_and_context", "shape and context", GREEN),
-                 ("shape_and_context_true_history", "the same, true history", ORANGE)]
+                 ("shape_and_context_true_history", "both, true earlier text", ORANGE)]
         read_plot = "\n".join(
             r"\addplot[fill=%s!60, draw=%s] coordinates {%s};" % (col, col, coords([(i, round(100 * e19["pages"][pg][k]["accuracy"], 1)) for i, pg in enumerate(("seal", "clerical"))]))
             + "\n\\addlegendentry{%s}" % lab for k, lab, col in names)
@@ -258,7 +258,7 @@ def main():
 \addlegendentry{learned, top 10}
 \nextgroupplot[width=58mm, height=58mm, title={b}, view={0}{90}, colormap={ilm}{rgb255=(247,251,255) rgb255=(107,174,214) rgb255=(8,48,107)}, point meta min=0.59,
   point meta max=0.78, xtick={0,...,6}, ytick={0,...,6}, xticklabels={O,B,SA,WS,S,C,M}, yticklabels={M,C,S,WS,SA,B,O}, enlargelimits=false, xmin=-0.5, xmax=6.5, ymin=-0.5, ymax=6.5,
-  axis on top, xlabel={O oracle, B bronze, SA, WS, S seal, C clerical, M modern}, xlabel style={font=\sffamily\tiny}]
+  axis on top, xlabel={stage of the script}, xlabel style={font=\sffamily\scriptsize}]
 \addplot[draw=none, forget plot] coordinates {(0,0) (6,6)};
 %(labels)s
 \nextgroupplot[width=60mm, title={c}, axis lines=left, ybar=0.6pt, area legend, bar width=6pt, ymin=0, ymax=%(readmax)s, ylabel={re-rendered characters read (\%%)}, xtick={0,1}, ytick={0,20,40,60},
@@ -1257,7 +1257,7 @@ def main():
             steps += [("an image for each time scale", e78["arms"]["tok_svec"]["bits_per_token"], GREEN),
                       ("cleared where a passage ends", e78["arms"]["tok_svec_reset"]["bits_per_token"], GREEN)]
         rows = [(n, plain - v, c) for n, v, c in steps]
-        plots = "\n".join("\\addplot[fill=%s, draw=none] coordinates {(%.4f,%d)};" % (c, g, len(rows) - 1 - i) for i, (_, g, c) in enumerate(rows))
+        plots = "\n".join("\\addplot[fill=%s, draw=none] coordinates {(%.3f,%d)};" % (c, g, len(rows) - 1 - i) for i, (_, g, c) in enumerate(rows))
         labels = ",".join("{" + n + "}" for n, _, _ in reversed(rows))
         (FIG / "fig_field.tex").write_text(r"""\begin{tikzpicture}
 \begin{axis}[width=0.62\linewidth, height=54mm, xbar, bar shift=0pt, xmin=0, xmax=0.68, xtick={0,0.2,0.4,0.6}, bar width=4.5pt, ytick={%s}, yticklabels={%s},

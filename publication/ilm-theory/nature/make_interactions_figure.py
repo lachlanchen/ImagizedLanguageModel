@@ -80,7 +80,7 @@ def registered(num=None):
     (HERE / "figures/fig_interactions.tex").write_text(r"""\definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}\definecolor{vizaqua}{HTML}{00B894}
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=2 by 1, horizontal sep=15mm}, width=0.335\linewidth, height=54mm, xmode=log, ymode=log, log basis x=2,
-  xmin=0.8, xmax=64, ymin=%(ymin).5f, ymax=4, xtick={1,2,4,8,16,32}, xticklabels={1,2,4,8,16,32}, ytick={0.001,0.01,0.1,1}, yticklabels={0.001,0.01,0.1,1},
+  xmin=0.8, xmax=64, ymin=%(ymin).5f, ymax=4, xtick={1,2,4,8,16,32,48}, xticklabels={1,2,4,8,16,32,48}, ytick={0.001,0.01,0.1,1}, yticklabels={0.001,0.01,0.1,1},
   xlabel={signs back to the nearer of the two}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt},
   axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25}, legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.02,0.02)}, anchor=south west, legend cell align=left}]
 %(a)s
@@ -326,7 +326,7 @@ def far_row(num=None):
         r"\addplot[%s, mark=%s, mark size=1.2pt, line width=0.9pt, mark options={solid}] coordinates {%s}; \addlegendentry{%s}"
         % (c, m, " ".join("(%d,%.2f)" % (q["i"], 100 * q["share"]) for q in G[n]["pairs"]), lab % G[n]["kinds"]) for n, lab, c, m in look)
     panels = [r"""\begin{axis}[name=order, width=0.335\linewidth, height=50mm, xmode=log, log basis x=2, xmin=0.8, xmax=64, ymin=-9, ymax=23,
-  xtick={1,2,4,8,16,32}, xticklabels={1,2,4,8,16,32}, ytick={-5,0,5,10,15,20}, yticklabels={$-$5,0,5,10,15,20},
+  xtick={1,2,4,8,16,32,48}, xticklabels={1,2,4,8,16,32,48}, ytick={-5,0,5,10,15,20}, yticklabels={$-$5,0,5,10,15,20},
   xlabel={signs back to the nearer of the two}, ylabel={share of what the two tell (\%%)}, title={d What their order tells},
   tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt},
   axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25},

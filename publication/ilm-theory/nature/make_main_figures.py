@@ -21,7 +21,7 @@ EV = HERE.parents[2] / "references/evidence"
 FIG = HERE / "figures"
 BLOCK = 4096
 # proof modules about a writer that answers from a pictured page: companion work, not used by this article
-COMPANION = {"Graph", "Requests", "Reply", "Absence", "Binding", "Free", "Exchange", "Routes", "SpanEnd", "OpeningChoice", "Selector", "ScopePairs"}
+COMPANION = {"Graph", "Requests", "Reply", "Absence", "Binding", "Free", "Exchange", "Routes", "SpanEnd", "OpeningChoice", "Selector", "ScopePairs", "StandaloneEdit", "EditUtility"}
 
 MODEL = r"""\begin{tikzpicture}[font=\sffamily\tiny, >=Stealth, x=1cm, y=1cm,
   box/.style={draw=#1, fill=#1!10, rounded corners=1.5pt, align=center, inner sep=2.5pt, minimum height=9mm},
@@ -237,6 +237,42 @@ def write(num, N):
         num("LeadTripleAhead", -g["by_class"]["met before; the triple repeats"]["gap"], "{:.2f}")
         for tag, key in (("A", "0 to 15"), ("B", "16 to 63"), ("C", "64 to 255"), ("D", "256 and beyond")):
             num(f"LeadNewPlace{tag}", g["by_place_in_the_passage"][key]["new"]["gap"], "{:.2f}")
+
+    # the lead by how many tokens of the passage stand before the target (development; scripts/dev_gap_by_position.py)
+    p = EV / "minimind_baseline/gap_by_position_in_passage.json"
+    if p.exists():
+        g = json.loads(p.read_text())
+        row = {r["tokens_before"][0]: r["learner_minus_network"] for r in g["rows"]}
+        num("PlaceTokens", g["tokens"], "{:,d}")
+        num("PlaceFirst", -row[0], "{:.1f}")
+        num("PlaceFour", row[4], "{:.2f}")
+        num("PlaceEarly", row[8], "{:.2f}")
+        num("PlaceMid", row[32], "{:.2f}")
+        num("PlaceLate", row[128], "{:.2f}")
+
+    # two experts joined sign by sign and fork by fork (development; scripts/dev_overlap_within_a_branch.py)
+    p = EV / "overlap_within_a_branch/result.json"
+    if p.exists():
+        g = json.loads(p.read_text())
+        t = g["trees"]
+        num("ForkTokens", g["counted_tokens"] / 1e6, "{:.1f}")
+        num("ForkLocal", g["local"], "{:.3f}")
+        num("ForkTopical", g["topical"]["bits"], "{:.2f}")
+        num("ForkMixture", g["mixture"]["bits"], "{:.3f}")
+        num("ForkProduct", g["product_sign_by_sign"]["bits"], "{:.3f}")
+        num("ForkProductGain", g["local"] - g["product_sign_by_sign"]["bits"], "{:.3f}")
+        num("ForkJoin", t["likeness"]["join_fork_by_fork"]["bits"], "{:.3f}")
+        num("ForkJoinFrequency", t["frequency"]["join_fork_by_fork"]["bits"], "{:.3f}")
+        num("ForkJoinRandom", t["random_halves"]["join_fork_by_fork"]["bits"], "{:.3f}")
+        lost = [t[k]["lost_to_the_forks"] for k in ("likeness", "frequency", "random_halves")]
+        kept = [100 * t[k]["share_of_the_product's_gain_kept"] for k in ("likeness", "frequency", "random_halves")]
+        num("ForkLostLo", min(lost), "{:.2f}")
+        num("ForkLostHi", max(lost), "{:.2f}")
+        num("ForkKeptLo", min(kept), "{:.0f}")
+        num("ForkKeptHi", max(kept), "{:.0f}")
+        num("ForkWithCandidates", t["likeness"]["join_with_the_product_over_first_16_as_a_view"]["bits"], "{:.3f}")
+        num("ForkCandidatesAmong", 100 * g["product_over_first_16"]["true_sign_among_them"], "{:.0f}")
+        num("ForkCandidatesAlone", g["product_over_first_16"]["bits"], "{:.3f}")
 
     # the commit the availability statement points at: the one this build was made from
     try:

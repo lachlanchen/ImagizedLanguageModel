@@ -1,0 +1,26 @@
+{
+ "what": "Development: the part that scores a few candidates sign by sign (scripts/dev_candidates_sign_by_sign.py), trained apart in a first pass, read by E78's learner as one more view of its join in a second pass. Bits per token on the second half of the first n tokens of MiniMind's token stream; difference = learner with the part less E78's frozen tok_svec_reset. Not a registered test.",
+ "rows": [
+  {
+   "arm": "field",
+   "log2_tokens": 22,
+   "learner_second_half": 5.2856,
+   "with_the_part_second_half": 5.1922,
+   "difference_second_half": -0.0935,
+   "standard_error": 0.0004,
+   "difference_by_eighth": [
+    -0.1076,
+    -0.0986,
+    -0.0964,
+    -0.0964,
+    -0.0959,
+    -0.0945,
+    -0.0926,
+    -0.0908
+   ],
+   "linear_mixture_outside_second_half": -0.0699,
+   "cpu_seconds_part": 76,
+   "cpu_seconds_learner": 582
+  }
+ ]
+}
