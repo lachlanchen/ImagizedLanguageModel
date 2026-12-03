@@ -1,0 +1,100 @@
+{
+ "protocol": "references/pair_vectors_protocol.md",
+ "signs_read": 67108864,
+ "measured": {
+  "first": 33554432,
+  "last": 67108863
+ },
+ "cells_log2": 22,
+ "field": {
+  "field_scales": [
+   0.5,
+   0.9,
+   0.98,
+   0.995
+  ],
+  "field_rate": 0.1,
+  "field_gate_depth": 0,
+  "field_learn": 16,
+  "field_vector_rate": 0.01,
+  "field_sign_gain": true,
+  "field_pairs": 18
+ },
+ "vector_numbers_a_side": 256,
+ "controls": "E76's tok_gain, E75's tok_wide and E69's tok_plain, as frozen",
+ "arms": {
+  "tok_pairs": {
+   "bits_per_token": 4.261773107415735,
+   "cpu_seconds": 7707.7774779169995,
+   "peak_gb": 3.521452,
+   "cells": 318767104,
+   "field_weights": 13105153
+  },
+  "tok_gain": {
+   "bits_per_token": 4.3814025878307366,
+   "cpu_seconds": 8117.42282139,
+   "peak_gb": 2.4597,
+   "cells": 318767104,
+   "field_weights": 13105153
+  },
+  "tok_wide": {
+   "bits_per_token": 4.409930407175078,
+   "cpu_seconds": 4889.926770391,
+   "peak_gb": 5.606664,
+   "cells": 318767104,
+   "field_weights": 799414272
+  },
+  "tok_plain": {
+   "bits_per_token": 4.756452821580898,
+   "cpu_seconds": 2392.5827911799997,
+   "peak_gb": 2.287916,
+   "cells": 318767104,
+   "bag_cells": 2
+  }
+ },
+ "differences": {
+  "pairs_minus_gain": {
+   "mean": -0.11962948041500113,
+   "lo": -0.11997972484070413,
+   "hi": -0.11925641302874303
+  },
+  "pairs_minus_wide": {
+   "mean": -0.14815729975934266,
+   "lo": -0.14857563021175732,
+   "hi": -0.1477400747459823
+  },
+  "pairs_minus_plain": {
+   "mean": -0.49467971416516254,
+   "lo": -0.49562802456711463,
+   "hi": -0.4936937569886492
+  },
+  "pairs_minus_gain_third_quarter": {
+   "mean": -0.11290661003661201,
+   "lo": -0.11336210598743761,
+   "hi": -0.11243642415592062
+  },
+  "pairs_minus_gain_last_quarter": {
+   "mean": -0.12635235079339024,
+   "lo": -0.1268437533199301,
+   "hi": -0.1258767626394408
+  }
+ },
+ "by_block_of_2_22": [
+  -0.11858826896521725,
+  -0.1179368088247764,
+  -0.10279780185418805,
+  -0.11230356050226634,
+  -0.09594566064979676,
+  -0.13147720117835243,
+  -0.14295183355169616,
+  -0.13503470779371568
+ ],
+ "predictions": {
+  "pairs_help": true,
+  "the_gain_does_not_fade": true,
+  "cost": true
+ },
+ "decisions": {
+  "pairs_in_the_next_learner_at_scale": true
+ }
+}

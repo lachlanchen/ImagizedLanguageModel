@@ -1,0 +1,150 @@
+{
+ "protocol": "references/scale_vectors_protocol.md",
+ "signs_read": 67108864,
+ "measured": {
+  "first": 33554432,
+  "last": 67108863
+ },
+ "cells_log2": 22,
+ "fields": {
+  "tok_svec": {
+   "field_scales": [
+    0.5,
+    0.9,
+    0.98,
+    0.995
+   ],
+   "field_rate": 0.1,
+   "field_gate_depth": 0,
+   "field_learn": 16,
+   "field_vector_rate": 0.01,
+   "field_sign_gain": true,
+   "field_pairs": 18,
+   "field_scale_vectors": true
+  },
+  "tok_svec_reset": {
+   "field_scales": [
+    0.5,
+    0.9,
+    0.98,
+    0.995
+   ],
+   "field_rate": 0.1,
+   "field_gate_depth": 0,
+   "field_learn": 16,
+   "field_vector_rate": 0.01,
+   "field_sign_gain": true,
+   "field_pairs": 18,
+   "field_scale_vectors": true,
+   "field_reset": true
+  }
+ },
+ "vector_numbers_a_side": 256,
+ "controls": "E77's tok_pairs, E76's tok_gain and E69's tok_plain: their frozen per-token bits",
+ "arms": {
+  "tok_svec": {
+   "bits_per_token": 4.235078440274027,
+   "cpu_seconds": 8107.739552810999,
+   "peak_gb": 3.634456,
+   "cells": 318767104,
+   "field_weights": 13105153
+  },
+  "tok_svec_reset": {
+   "bits_per_token": 4.196164391921218,
+   "cpu_seconds": 8021.536551757999,
+   "peak_gb": 3.633548,
+   "cells": 318767104,
+   "field_weights": 13105153
+  },
+  "tok_pairs": {
+   "bits_per_token": 4.261773107415735,
+   "cpu_seconds": 7707.7774779169995,
+   "peak_gb": 3.521452,
+   "cells": 318767104,
+   "field_weights": 13105153
+  },
+  "tok_gain": {
+   "bits_per_token": 4.3814025878307366,
+   "cpu_seconds": 8117.42282139,
+   "peak_gb": 2.4597,
+   "cells": 318767104,
+   "field_weights": 13105153
+  },
+  "tok_plain": {
+   "bits_per_token": 4.756452821580898,
+   "cpu_seconds": 2392.5827911799997,
+   "peak_gb": 2.287916,
+   "cells": 318767104,
+   "bag_cells": 2
+  }
+ },
+ "differences": {
+  "svec_minus_pairs": {
+   "mean": -0.02669466714170847,
+   "lo": -0.026933421667141574,
+   "hi": -0.026467312595101787
+  },
+  "svec_reset_minus_svec": {
+   "mean": -0.03891404835280865,
+   "lo": -0.03915512014903964,
+   "hi": -0.03867207807166525
+  },
+  "svec_reset_minus_pairs": {
+   "mean": -0.0656087154945171,
+   "lo": -0.0659193397322233,
+   "hi": -0.06529109280439654
+  },
+  "svec_minus_gain": {
+   "mean": -0.14632414755670958,
+   "lo": -0.14674899612303957,
+   "hi": -0.1458852193182167
+  },
+  "svec_reset_minus_plain": {
+   "mean": -0.5602884296596796,
+   "lo": -0.5613782490018054,
+   "hi": -0.559175615957188
+  },
+  "svec_minus_pairs_third_quarter": {
+   "mean": -0.026307484734570254,
+   "lo": -0.02662311632331335,
+   "hi": -0.025992329049978717
+  },
+  "svec_minus_pairs_last_quarter": {
+   "mean": -0.02708184954884669,
+   "lo": -0.027415620541774315,
+   "hi": -0.026737030710019764
+  }
+ },
+ "by_block_of_2_22": {
+  "tok_svec": [
+   -0.02884917300631836,
+   -0.027803911467410666,
+   -0.022757908443618045,
+   -0.025818946020933944,
+   -0.022576732858154314,
+   -0.027561613636263117,
+   -0.030236434673831986,
+   -0.027952617027137326
+  ],
+  "tok_svec_reset": [
+   -0.07086468058292146,
+   -0.07024794506744297,
+   -0.05524141110389041,
+   -0.0636411409336717,
+   -0.06357814358357829,
+   -0.06892530144066067,
+   -0.0746880597728449,
+   -0.05768304147112658
+  ]
+ },
+ "predictions": {
+  "a_vector_a_scale_helps": true,
+  "the_gain_does_not_fade": true,
+  "clearing_the_field_helps_on_top": true,
+  "cost": true
+ },
+ "decisions": {
+  "a_vector_a_scale_in_the_next_learner_at_scale": true,
+  "the_field_cleared_at_passage_ends_in_the_next_learner_at_scale": true
+ }
+}
