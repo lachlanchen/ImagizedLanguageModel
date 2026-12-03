@@ -2,7 +2,6 @@
 
 import argparse
 from collections import defaultdict
-import gzip
 from hashlib import sha256
 from io import BytesIO
 import json
