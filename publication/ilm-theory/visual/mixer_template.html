@@ -137,7 +137,7 @@ footer { color: var(--muted); font-size: 0.9rem; display: grid; gap: 8px; }
 
 <section id="field-s" hidden>
   <h2>A field of meaning images</h2>
-  <p>Every sign adds its vector to a field that fades at four rates (about 2, 10, 50 and 200 signs); learned units read it at every question of the code, and in the last three rows the vectors themselves are learned while reading (in the last, twice as wide). Bits per token on tokens 33.5 to 67.1 million of MiniMind's text, each learner having read everything before (E72, E73, E75).</p>
+  <p>Every sign adds its vector to a field that fades at four rates (about 2, 10, 50 and 200 signs); learned units read it at every question of the code, and from the fourth row on the vectors themselves are learned while reading. Each later row adds one step to the row above it: vectors twice as wide; the field read through gains set by the last sign; a learned vector for every pair of neighbouring signs; a vector of its own for each sign at each rate of fading; and the field cleared where a passage ends. Every step was registered with its prediction before it was run. Bits per token on tokens 33.5 to 67.1 million of MiniMind's text, each learner having read everything before (E72 to E78).</p>
   <div class="plate"><div id="field"></div><details><summary>Table</summary><div id="field-t"></div></details></div>
 </section>
 
@@ -304,10 +304,10 @@ if (D.built) {
 }
 if (D.field) {
   $("field-s").hidden = false;
-  const rows = D.field.rows, W = 760, rh = 34, L = 250, R = 70, T = 12, H = T + rows.length * rh + 34, x0 = 4.3, x1 = 4.8;
+  const rows = D.field.rows, W = 760, rh = 34, L = 250, R = 70, T = 12, H = T + rows.length * rh + 34, x0 = 4.1, x1 = 4.8;
   const x = (v) => L + (W - L - R) * (v - x0) / (x1 - x0);
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
-  for (let v = 4.3; v <= 4.8001; v += 0.1) { svg.appendChild(el("line", { class: "grid", x1: x(v), x2: x(v), y1: T, y2: H - 30 })); svg.appendChild(txt(f(v, 1), { x: x(v), y: H - 14, "text-anchor": "middle" })); }
+  for (let v = 4.1; v <= 4.8001; v += 0.1) { svg.appendChild(el("line", { class: "grid", x1: x(v), x2: x(v), y1: T, y2: H - 30 })); svg.appendChild(txt(f(v, 1), { x: x(v), y: H - 14, "text-anchor": "middle" })); }
   rows.forEach((r, i) => {
     const yy = T + i * rh;
     svg.appendChild(txt(r.name, { x: L - 10, y: yy + 19, "text-anchor": "end" }));
@@ -316,7 +316,7 @@ if (D.field) {
     const hit = el("rect", { x: L, y: yy, width: W - L - R, height: rh, fill: "transparent" });
     hit.addEventListener("mousemove", (e) => show(e, `${r.name}<br>${f(r.bits, 3)} bits per token, ${f(rows[0].bits - r.bits, 3)} below the learner`)); hit.addEventListener("mouseleave", hide); svg.appendChild(hit);
   });
-  svg.appendChild(txt("bits per token (axis from 4.3)", { x: (L + W - R) / 2, y: H - 1, "text-anchor": "middle" }));
+  svg.appendChild(txt("bits per token (axis from 4.1)", { x: (L + W - R) / 2, y: H - 1, "text-anchor": "middle" }));
   $("field").appendChild(svg);
   table("field-t", ["Learner", "Bits per token", "Below the learner"], rows.map((r) => [r.name, f(r.bits, 4), f(rows[0].bits - r.bits, 3)]));
 }
