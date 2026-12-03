@@ -268,6 +268,12 @@ def grain_panel(num=None):
                     num(f"Grain{tag}{word}{suffix}Lo", pc(q["low"]), "{:.0f}")
                     num(f"Grain{tag}{word}{suffix}Hi", pc(q["high"]), "{:.0f}")
                 num(f"Grain{tag}{word}Control", pc(wiki["share_kept_from_the_control"][f"{fam}{L}"]["share"]), "{:.0f}")
+            one = own["share_kept_one_order"]
+            num(f"GrainWhole{word}One", pc(one[f"P{L}"]["share"]), "{:.0f}")
+            num(f"GrainInside{word}One", pc(one[f"I{L}"]["share"]), "{:.0f}")
+        num("GrainPlaceAdds", pc(own["share_kept"][f"I{Ls[-1]}"]["share"] - own["share_kept"]["S"]["share"]), "{:.0f}")
+        num("GrainPlaceAddsWiki", pc(wiki["share_kept"][f"I{Ls[-1]}"]["share"] - wiki["share_kept"]["S"]["share"]), "{:.0f}")
+        num("GrainReproduced", max(own["reproduced"]["largest_difference_bits"], wiki["reproduced"]["largest_difference_bits"]), "{:.5f}")
         num("GrainHeld", R["predictions_held"], "{:d}")
         num("GrainPredictions", len(R["predictions"]), "{:d}")
         d = R["decision"]
