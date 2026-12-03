@@ -199,7 +199,7 @@ def test_tally_keeps_duplicate_panels_and_missing_references():
                     id=id_,
                     lemma_png=source + ".png",
                     answer_png="same-output.png",
-                    authentic_notes=[{}] if source == "x" else [],
+                    authentic_notes=[{"image": "fixture.png"}] if source == "x" else [],
                 )
             )
             keys[id_] = dict(id=source, arm=arm)

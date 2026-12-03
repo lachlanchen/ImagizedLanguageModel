@@ -53,6 +53,9 @@ def tally(packet, key, ballot, emissions):
             source_id=link["id"],
             arm=arm,
             has_reference=bool(c["authentic_notes"]),
+            lemma_png=c["lemma_png"],
+            answer_png=c["answer_png"],
+            reference_pngs=[n["image"] for n in c["authentic_notes"]],
             **{k: g[k] for k in FIELDS},
         )
         records.append(record)
@@ -61,11 +64,20 @@ def tally(packet, key, ballot, emissions):
         raise ValueError("Missing or duplicated source/arm")
 
     def counts(records):
-        return {
-            a: dict(cards=len(group), **{f: sum(r[f] for r in group) for f in FIELDS})
-            for a in run.ARMS
-            for group in [[r for r in records if r["arm"] == a]]
-        }
+        totals = {}
+        for a in run.ARMS:
+            group = [r for r in records if r["arm"] == a]
+            totals[a] = dict(
+                cards=len(group), **{f: sum(r[f] for r in group) for f in FIELDS}
+            )
+            totals[a]["all_positive_and_no_unsupported"] = sum(
+                r["supported_material_explanation"]
+                and r["grammatical_readable"]
+                and r["complete"]
+                and not r["unsupported_content"]
+                for r in group
+            )
+        return totals
 
     return dict(
         reviewer=ballot["reviewer"],
