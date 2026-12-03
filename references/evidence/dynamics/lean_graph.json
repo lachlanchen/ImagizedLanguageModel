@@ -5903,6 +5903,198 @@
    "doc": "Two pasts of the same length: the scores of a kind differ by the difference of the logarithms of its shifted counts, whatever else the pasts hold.",
    "statement": "theorem urn_score_difference (α : ℝ) (m : ι → ℝ) (hα : 0 < α) (hm : ∀ a, 0 < m a) (l l' : List ι) (hlen : l.length = l'.length) (y : ι) : Real.log (Bag.predictive (Bag.urn α m) l y) - Real.log (Bag.predictive (Bag.urn α m) l' y) = Real.log (α * m y + l.count y) - Real.log (α * m y + l'.count y)",
    "audited": true
+  },
+  {
+   "id": "likeness_self",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem likeness_self (w : H → ℝ) (code : H → X → C) (hw : ∑ h, w h = 1) (x : X) : likeness w code x x = 1",
+   "audited": true
+  },
+  {
+   "id": "likeness_symm",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem likeness_symm (w : H → ℝ) (code : H → X → C) (x y : X) : likeness w code x y = likeness w code y x",
+   "audited": true
+  },
+  {
+   "id": "likeness_nonneg",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem likeness_nonneg (w : H → ℝ) (code : H → X → C) (hw0 : ∀ h, 0 ≤ w h) (x y : X) : 0 ≤ likeness w code x y",
+   "audited": true
+  },
+  {
+   "id": "likeness_le_one",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem likeness_le_one (w : H → ℝ) (code : H → X → C) (hw0 : ∀ h, 0 ≤ w h) (hw : ∑ h, w h = 1) (x y : X) : likeness w code x y ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "unlikeness_triangle",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "The chance of being told apart is a distance: it obeys the triangle inequality.",
+   "statement": "theorem unlikeness_triangle (w : H → ℝ) (code : H → X → C) (hw0 : ∀ h, 0 ≤ w h) (hw : ∑ h, w h = 1) (x y z : X) : 1 - likeness w code x z ≤ (1 - likeness w code x y) + (1 - likeness w code y z)",
+   "audited": true
+  },
+  {
+   "id": "cell_square",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "Under one code, the weights of two contexts multiplied where they share a cell and summed, are the sum over cells of the squared total of each cell.",
+   "statement": "theorem cell_square [Fintype C] (code : X → C) (a : X → ℝ) : ∑ x, ∑ y, a x * a y * (if code x = code y then (1 : ℝ) else 0) = ∑ c, (∑ x, if code x = c then a x else 0) ^ 2",
+   "audited": true
+  },
+  {
+   "id": "likeness_quadratic",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "The quadratic form of likeness is the mean over codes of the squared cell totals.",
+   "statement": "theorem likeness_quadratic [Fintype C] (w : H → ℝ) (code : H → X → C) (a : X → ℝ) : ∑ x, ∑ y, a x * a y * likeness w code x y = ∑ h, w h * ∑ c, (∑ x, if code h x = c then a x else 0) ^ 2",
+   "audited": true
+  },
+  {
+   "id": "likeness_posSemidef",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "Likeness is a positive semidefinite kernel.",
+   "statement": "theorem likeness_posSemidef [Fintype C] (w : H → ℝ) (code : H → X → C) (hw0 : ∀ h, 0 ≤ w h) (a : X → ℝ) : 0 ≤ ∑ x, ∑ y, a x * a y * likeness w code x y",
+   "audited": true
+  },
+  {
+   "id": "expected_cell_count",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "The count that a context finds in its cell is, on average over codes, the sum of all contexts' counts weighted by their likeness to it.",
+   "statement": "theorem expected_cell_count (w : H → ℝ) (code : H → X → C) (n : X → ℝ) (x : X) : ∑ h, w h * (∑ y, if code h x = code h y then n y else 0) = ∑ y, likeness w code x y * n y",
+   "audited": true
+  },
+  {
+   "id": "likeness_prod",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "Two codes drawn independently and used together: their likenesses multiply.",
+   "statement": "theorem likeness_prod {H₂ C₂ : Type*} [Fintype H₂] [DecidableEq C₂] (w₁ : H → ℝ) (w₂ : H₂ → ℝ) (c₁ : H → X → C) (c₂ : H₂ → X → C₂) (x y : X) : likeness (fun h : H × H₂ => w₁ h.1 * w₂ h.2) (fun h x => (c₁ h.1 x, c₂ h.2 x)) x y = likeness w₁ c₁ x y * likeness w₂ c₂ x y",
+   "audited": true
+  },
+  {
+   "id": "likeness_prod_le",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A finer code shares less.",
+   "statement": "theorem likeness_prod_le {H₂ C₂ : Type*} [Fintype H₂] [DecidableEq C₂] (w₁ : H → ℝ) (w₂ : H₂ → ℝ) (c₁ : H → X → C) (c₂ : H₂ → X → C₂) (h1 : ∀ h, 0 ≤ w₁ h) (h2 : ∀ h, 0 ≤ w₂ h) (s2 : ∑ h, w₂ h = 1) (x y : X) : likeness (fun h : H × H₂ => w₁ h.1 * w₂ h.2) (fun h x => (c₁ h.1 x, c₂ h.2 x)) x y ≤ likeness w₁ c₁ x y",
+   "audited": true
+  },
+  {
+   "id": "likeness_bit_sampling",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A code that reads one coordinate, chosen at random, of an image of `d` bits.",
+   "statement": "theorem likeness_bit_sampling {d : ℕ} (hd : 0 < d) (x y : Fin d → Bool) : likeness (fun _ : Fin d => (1 : ℝ) / d) (fun i (v : Fin d → Bool) => v i) x y = 1 - (hammingDist x y : ℝ) / d",
+   "audited": true
+  },
+  {
+   "id": "estimate_sub",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem estimate_sub (K : X → X → ℝ) (m p : X → ℝ) (x : X) (he : evidence K m x ≠ 0) : estimate K m p x - p x = (∑ y, K x y * m y * (p y - p x)) / evidence K m x",
+   "audited": true
+  },
+  {
+   "id": "estimate_error_le",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "The error of the estimate is at most the weighted mean of how far the rates of like contexts are from the rate of this one.",
+   "statement": "theorem estimate_error_le (K : X → X → ℝ) (m p : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (he : 0 < evidence K m x) : |estimate K m p x - p x| ≤ (∑ y, K x y * m y * |p y - p x|) / evidence K m x",
+   "audited": true
+  },
+  {
+   "id": "estimate_error_le_of_alike",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "If every context that shares evidence with `x` has a rate within `ε` of that of `x`, so has the estimate.",
+   "statement": "theorem estimate_error_le_of_alike (K : X → X → ℝ) (m p : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (he : 0 < evidence K m x) (ε : ℝ) (h : ∀ y, K x y * m y ≠ 0 → |p y - p x| ≤ ε) : |estimate K m p x - p x| ≤ ε",
+   "audited": true
+  },
+  {
+   "id": "estimate_exact_of_same",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "If the contexts that share evidence with `x` all have its rate, the estimate is exact.",
+   "statement": "theorem estimate_exact_of_same (K : X → X → ℝ) (m p : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (he : 0 < evidence K m x) (h : ∀ y, K x y * m y ≠ 0 → p y = p x) : estimate K m p x = p x",
+   "audited": true
+  },
+  {
+   "id": "estimate_mem_Icc",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "The estimate lies between the least and the greatest rate that contributes.",
+   "statement": "theorem estimate_mem_Icc (K : X → X → ℝ) (m p : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (he : 0 < evidence K m x) (lo hi : ℝ) (h : ∀ y, K x y * m y ≠ 0 → lo ≤ p y ∧ p y ≤ hi) : lo ≤ estimate K m p x ∧ estimate K m p x ≤ hi",
+   "audited": true
+  },
+  {
+   "id": "likeness_of_injective",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "Codes that tell every two contexts apart: likeness is identity.",
+   "statement": "theorem likeness_of_injective [DecidableEq X] (w : H → ℝ) (code : H → X → C) (hw : ∑ h, w h = 1) (inj : ∀ h, Function.Injective (code h)) (x y : X) : likeness w code x y = if x = y then 1 else 0",
+   "audited": true
+  },
+  {
+   "id": "evidence_exact",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "Counting on the exact context: the evidence at a context is how often it was itself met.",
+   "statement": "theorem evidence_exact [DecidableEq X] (m : X → ℝ) (x : X) : evidence (fun x y : X => if x = y then (1 : ℝ) else 0) m x = m x",
+   "audited": true
+  },
+  {
+   "id": "evidence_exact_unmet",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "So a context never met has no evidence there.",
+   "statement": "theorem evidence_exact_unmet [DecidableEq X] (m : X → ℝ) (x : X) (h : m x = 0) : evidence (fun x y : X => if x = y then (1 : ℝ) else 0) m x = 0",
+   "audited": true
+  },
+  {
+   "id": "evidence_pos_of_like",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "With a coarse code a context never met has evidence as soon as one context that was met is like it.",
+   "statement": "theorem evidence_pos_of_like (K : X → X → ℝ) (m : X → ℝ) (x y : X) (hK : ∀ z, 0 ≤ K x z) (hm : ∀ z, 0 ≤ m z) (hy : 0 < K x y) (my : 0 < m y) : 0 < evidence K m x",
+   "audited": true
+  },
+  {
+   "id": "likeness_single_zero_or_one",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "One fixed code, a class: likeness is all or nothing.",
+   "statement": "theorem likeness_single_zero_or_one (code : X → C) (x y : X) : likeness (fun _ : Unit => (1 : ℝ)) (fun _ => code) x y = 0 ∨ likeness (fun _ : Unit => (1 : ℝ)) (fun _ => code) x y = 1",
+   "audited": true
+  },
+  {
+   "id": "likeness_single_trans",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "And it is transitive: classes cannot say that `x` is like `y` and `y` like `z` but `x` not like `z`.",
+   "statement": "theorem likeness_single_trans (code : X → C) (x y z : X) (h1 : likeness (fun _ : Unit => (1 : ℝ)) (fun _ => code) x y = 1) (h2 : likeness (fun _ : Unit => (1 : ℝ)) (fun _ => code) y z = 1) : likeness (fun _ : Unit => (1 : ℝ)) (fun _ => code) x z = 1",
+   "audited": true
+  },
+  {
+   "id": "likeness_between",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A family of codes grades likeness: two contexts that some code of positive weight joins and some code of positive weight parts are neither wholly alike nor wholly unlike.",
+   "statement": "theorem likeness_between (w : H → ℝ) (code : H → X → C) (hw0 : ∀ h, 0 ≤ w h) (hw : ∑ h, w h = 1) (x y : X) (hj hp : H) (wj : 0 < w hj) (wp : 0 < w hp) (join : code hj x = code hj y) (part : code hp x ≠ code hp y) : 0 < likeness w code x y ∧ likeness w code x y < 1",
+   "audited": true
   }
  ],
  "edges": [
@@ -7485,9 +7677,53 @@
   {
    "source": "urn_score_is_log_of_count",
    "target": "urn_score_difference"
+  },
+  {
+   "source": "cell_square",
+   "target": "likeness_quadratic"
+  },
+  {
+   "source": "likeness_quadratic",
+   "target": "likeness_posSemidef"
+  },
+  {
+   "source": "sq_nonneg",
+   "target": "likeness_posSemidef"
+  },
+  {
+   "source": "likeness_le_one",
+   "target": "likeness_prod_le"
+  },
+  {
+   "source": "likeness_nonneg",
+   "target": "likeness_prod_le"
+  },
+  {
+   "source": "likeness_prod",
+   "target": "likeness_prod_le"
+  },
+  {
+   "source": "estimate_sub",
+   "target": "estimate_error_le"
+  },
+  {
+   "source": "estimate_error_le",
+   "target": "estimate_error_le_of_alike"
+  },
+  {
+   "source": "estimate_error_le_of_alike",
+   "target": "estimate_exact_of_same"
+  },
+  {
+   "source": "likeness_self",
+   "target": "likeness_of_injective"
+  },
+  {
+   "source": "evidence_exact",
+   "target": "evidence_exact_unmet"
   }
  ],
- "audited": 738,
+ "audited": 762,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -7542,6 +7778,7 @@
   "Shuffle",
   "Hidden",
   "Orbit",
-  "Saturation"
+  "Saturation",
+  "Alike"
  ]
 }

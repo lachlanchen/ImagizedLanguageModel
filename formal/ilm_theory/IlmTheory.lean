@@ -51,3 +51,4 @@ import IlmTheory.Shuffle
 import IlmTheory.Hidden
 import IlmTheory.Orbit
 import IlmTheory.Saturation
+import IlmTheory.Alike
