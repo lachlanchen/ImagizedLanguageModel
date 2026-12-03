@@ -12,7 +12,7 @@
 \addlegendentry{learned, top 10}
 \nextgroupplot[width=58mm, height=58mm, title={b}, view={0}{90}, colormap={ilm}{rgb255=(247,251,255) rgb255=(107,174,214) rgb255=(8,48,107)}, point meta min=0.59,
   point meta max=0.78, xtick={0,...,6}, ytick={0,...,6}, xticklabels={O,B,SA,WS,S,C,M}, yticklabels={M,C,S,WS,SA,B,O}, enlargelimits=false, xmin=-0.5, xmax=6.5, ymin=-0.5, ymax=6.5,
-  axis on top, xlabel={O oracle, B bronze, SA, WS, S seal, C clerical, M modern}, xlabel style={font=\sffamily\tiny}]
+  axis on top, xlabel={stage of the script}, xlabel style={font=\sffamily\scriptsize}]
 \addplot[draw=none, forget plot] coordinates {(0,0) (6,6)};
 \fill[ilmblue!86!white] (axis cs:0.5,5.5) rectangle (axis cs:1.5,6.5);
 \node[font=\sffamily\tiny, text=white] at (axis cs:1,6) {0.75};
@@ -107,7 +107,7 @@
 \addplot[fill=ilmgreen!60, draw=ilmgreen] coordinates {(0,22.1) (1,20.0)};
 \addlegendentry{shape and context}
 \addplot[fill=ilmorange!60, draw=ilmorange] coordinates {(0,43.9) (1,49.5)};
-\addlegendentry{the same, true history}
+\addlegendentry{both, true earlier text}
 \addplot[fill=ilmpurple!70, draw=ilmpurple] coordinates {(0,43.7) (1,48.4)};
 \addlegendentry{decipherment by EM}
 \end{groupplot}

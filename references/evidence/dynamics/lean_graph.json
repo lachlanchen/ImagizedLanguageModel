@@ -6623,6 +6623,110 @@
    "doc": "The all-answers rate can be worse than the rate of first occurrences, on the answers at new contexts, by any amount `M`: enough returns of yes at contexts already met do it.",
    "statement": "theorem all_rate_arbitrarily_worse (k l L M : ℝ) (hk : 0 < k) (hl : 0 < l) (hL : 0 ≤ L) : ∃ K₀ : ℝ, ∀ K : ℝ, K₀ ≤ K → 0 < K → fit k l (allRate k l K L) ≤ fit k l (k / (k + l)) - M",
    "audited": true
+  },
+  {
+   "id": "product_mass",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "The mass of the product on a branch is the product of the masses times the overlap inside the branch.",
+   "statement": "theorem product_mass (p q : Y → ℝ) (L : Finset Y) (hp : mass p L ≠ 0) (hq : mass q L ≠ 0) : mass (fun y => p y * q y) L = mass p L * mass q L * overlap p q L",
+   "audited": true
+  },
+  {
+   "id": "productShare_eq",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "The product's share at a fork: the join's terms, each weighted by the overlap inside its branch.",
+   "statement": "theorem productShare_eq (p q : Y → ℝ) (L R : Finset Y) (hpL : mass p L ≠ 0) (hqL : mass q L ≠ 0) (hpR : mass p R ≠ 0) (hqR : mass q R ≠ 0) : productShare p q L R = mass p L * mass q L * overlap p q L / (mass p L * mass q L * overlap p q L + mass p R * mass q R * overlap p q R)",
+   "audited": true
+  },
+  {
+   "id": "product_odds_iff",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "The product's odds between two branches are the join's odds exactly when the experts overlap as much inside one branch as inside the other.",
+   "statement": "theorem product_odds_iff (p q : Y → ℝ) (L R : Finset Y) (hpL : 0 < mass p L) (hqL : 0 < mass q L) (hpR : 0 < mass p R) (hqR : 0 < mass q R) : mass (fun y => p y * q y) L * (mass p R * mass q R) = mass (fun y => p y * q y) R * (mass p L * mass q L) ↔ overlap p q L = overlap p q R",
+   "audited": true
+  },
+  {
+   "id": "productShare_eq_joinShare",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "Equal overlaps: the join at the fork is the product's answer.",
+   "statement": "theorem productShare_eq_joinShare (p q : Y → ℝ) (L R : Finset Y) (hpL : 0 < mass p L) (hqL : 0 < mass q L) (hpR : 0 < mass p R) (hqR : 0 < mass q R) (h : overlap p q L = overlap p q R) (hov : overlap p q L ≠ 0) : productShare p q L R = joinShare p q L R",
+   "audited": true
+  },
+  {
+   "id": "overlap_le_one",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "The overlap inside a branch is at most one.",
+   "statement": "theorem overlap_le_one (p q : Y → ℝ) (L : Finset Y) (hp : ∀ y ∈ L, 0 ≤ p y) (hq : ∀ y ∈ L, 0 ≤ q y) (hpL : 0 < mass p L) (hqL : 0 < mass q L) : overlap p q L ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "overlap_eq_zero_iff",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "The overlap is nothing exactly when no sign of the branch has weight from both experts.",
+   "statement": "theorem overlap_eq_zero_iff (p q : Y → ℝ) (L : Finset Y) (hp : ∀ y ∈ L, 0 ≤ p y) (hq : ∀ y ∈ L, 0 ≤ q y) (hpL : 0 < mass p L) (hqL : 0 < mass q L) : overlap p q L = 0 ↔ ∀ y ∈ L, p y * q y = 0",
+   "audited": true
+  },
+  {
+   "id": "product_mass_zero_of_no_overlap",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "A branch in which the experts share no sign has no mass under the product, whatever the join gives it.",
+   "statement": "theorem product_mass_zero_of_no_overlap (p q : Y → ℝ) (L : Finset Y) (hpL : mass p L ≠ 0) (hqL : mass q L ≠ 0) (h : overlap p q L = 0) : mass (fun y => p y * q y) L = 0",
+   "audited": true
+  },
+  {
+   "id": "joinShare_pos",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "The join's share of a branch does not depend on where inside the branches the experts put their mass.",
+   "statement": "theorem joinShare_pos (p q : Y → ℝ) (L R : Finset Y) (hpL : 0 < mass p L) (hqL : 0 < mass q L) (hpR : 0 < mass p R) (hqR : 0 < mass q R) : 0 < joinShare p q L R",
+   "audited": true
+  },
+  {
+   "id": "join_misses_what_product_sees",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "Two experts and a fork at which the product is sure of one branch and the join gives it one half: the experts split their mass evenly between the branches, share a sign in the first and none in the second.",
+   "statement": "theorem join_misses_what_product_sees : ∃ (p q : Fin 4 → ℝ) (L R : Finset (Fin 4)), (∀ y, 0 ≤ p y) ∧ (∀ y, 0 ≤ q y) ∧ Disjoint L R ∧ productShare p q L R = 1 ∧ joinShare p q L R = 1 / 2",
+   "audited": true
+  },
+  {
+   "id": "overCandidates_mass",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "The candidates keep their mass.",
+   "statement": "theorem overCandidates_mass (p e : Y → ℝ) (K : Finset Y) (h : mass (fun z => p z * e z) K ≠ 0) : mass (overCandidates p e K) K = mass p K",
+   "audited": true
+  },
+  {
+   "id": "overCandidates_sum",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "The product over candidates is a distribution whenever the first expert is one.",
+   "statement": "theorem overCandidates_sum [Fintype Y] (p e : Y → ℝ) (K : Finset Y) (h : mass (fun z => p z * e z) K ≠ 0) : ∑ y, overCandidates p e K y = ∑ y, p y",
+   "audited": true
+  },
+  {
+   "id": "overCandidates_odds",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "Inside the candidates the odds between two signs are the product's odds.",
+   "statement": "theorem overCandidates_odds (p e : Y → ℝ) (K : Finset Y) (a b : Y) (ha : a ∈ K) (hb : b ∈ K) : overCandidates p e K a * (p b * e b) = overCandidates p e K b * (p a * e a)",
+   "audited": true
+  },
+  {
+   "id": "overCandidates_of_const",
+   "module": "Overlap",
+   "kind": "theorem",
+   "doc": "A second expert that does not tell the candidates apart changes nothing.",
+   "statement": "theorem overCandidates_of_const (p e : Y → ℝ) (K : Finset Y) (c : ℝ) (hc : c ≠ 0) (he : ∀ y ∈ K, e y = c) (hK : mass p K ≠ 0) (y : Y) : overCandidates p e K y = p y",
+   "audited": true
   }
  ],
  "edges": [
@@ -8501,9 +8605,29 @@
   {
    "source": "fit_first_ge",
    "target": "all_rate_arbitrarily_worse"
+  },
+  {
+   "source": "product_mass",
+   "target": "productShare_eq"
+  },
+  {
+   "source": "product_mass",
+   "target": "product_odds_iff"
+  },
+  {
+   "source": "productShare_eq",
+   "target": "productShare_eq_joinShare"
+  },
+  {
+   "source": "product_mass",
+   "target": "product_mass_zero_of_no_overlap"
+  },
+  {
+   "source": "overCandidates_mass",
+   "target": "overCandidates_sum"
   }
  ],
- "audited": 828,
+ "audited": 841,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -8563,6 +8687,7 @@
   "Price",
   "Blind",
   "Parent",
-  "FirstMet"
+  "FirstMet",
+  "Overlap"
  ]
 }
