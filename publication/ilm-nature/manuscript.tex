@@ -5,7 +5,7 @@
 \graphicspath{{figures/}{../figures/}}
 \fancyhead[L]{\sffamily\footnotesize RESEARCH ARTICLE}
 \setlength{\multicolsep}{8pt}\setlength{\columnsep}{6mm}\raggedcolumns
-\newcommand{\displayfigure}[3]{\par\medskip{\centering\includegraphics[width=\linewidth]{#1}\par}\vspace{3pt}\begingroup\captionsetup{hypcap=false}\captionof{figure}{\textbf{#2.} #3}\endgroup\par}
+\newcommand{\displayfigure}[4][]{\par\medskip{\centering\includegraphics[width=\linewidth]{#2}#1\par}\vspace{3pt}\begingroup\captionsetup{hypcap=false}\captionof{figure}{\textbf{#3.} #4}\endgroup\par}
 \newcommand{\pageheading}[1]{\noindent{\sffamily\bfseries\fontsize{17}{20}\selectfont #1\par}\vspace{4pt}}
 \newcommand{\repo}[2]{\href{https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/#1}{\underline{#2}}}
 \newcommand{\repodir}[2]{\href{https://github.com/lachlanchen/ImagizedLanguageModel/tree/main/#1}{\underline{#2}}}
@@ -46,6 +46,8 @@
 \input{optical_event_arguments_results}
 \newpage
 \input{clause_splice_results}
+\newpage
+\input{opening_choice_results}
 \newpage
 \input{lexical_clause_lead}
 \newpage
@@ -142,7 +144,7 @@ The match-aware reader returned all four answers for each of 152 held entries in
 \displayfigure{Pictured_path_origins.pdf}{The specimen itself can appear in a reply}{First held dictionary request and first failure after rephrasing. The latter example shows the question, requested answer and actual model response. The earlier selector copied the chosen region of the supplied page. A copied historical form and an English word selected by the book predictor have different origins. Each image here is traced to its original output archive.}
 \begin{multicols}{2}
 \section*{Limits of the present system}
-Restoring a clause opening could preserve a fictional namesake. Free dictionary writers often preferred a competing word given the correct prefix. Flexible spans carried unfamiliar ink through English clauses. Some passages offered a better split. Others offered none. The splice writer could copy the band as subject but copied only its article. On 24 fresh dictionary passages no plan applied.
+Restoring a clause opening could preserve a fictional namesake. Free dictionary writers often preferred a competing word given the correct prefix. Flexible spans carried unfamiliar ink through English clauses. Some passages offered a better split. Others offered none. The splice writer copied only the band’s article. The later bank writer supplied “He” and gave fewer complete answers than its boundary comparator. On 24 fresh dictionary passages no plan applied.
 
 The independent bilingual writer consumes aligned cells and draws from a finite repertoire. On four held books it conveyed 5/192 whole meanings, compared with 45/192 for a writer retaining pretrained translation layers and 167/192 for quantized Qwen. These books and models differ from the news comparison.
 \columnbreak

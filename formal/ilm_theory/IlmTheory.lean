@@ -41,4 +41,5 @@ import IlmTheory.Free
 import IlmTheory.Exchange
 import IlmTheory.Routes
 import IlmTheory.OpeningChoice
+import IlmTheory.ScopePairs
 import IlmTheory.SpanEnd
