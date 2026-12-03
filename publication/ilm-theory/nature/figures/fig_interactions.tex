@@ -1,16 +1,53 @@
 \definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}\definecolor{vizaqua}{HTML}{00B894}
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 1, horizontal sep=18mm}, width=0.44\linewidth, height=56mm, xmode=log, ymode=log, log basis x=2,
-  xmin=0.8, xmax=64, ymin=0.0008, ymax=2.5, xtick={1,2,4,8,16,32}, xticklabels={1,2,4,8,16,32}, ytick={0.001,0.01,0.1,1}, yticklabels={$\le$0.001,0.01,0.1,1},
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=15mm}, width=0.335\linewidth, height=54mm, xmode=log, ymode=log, log basis x=2,
+  xmin=0.8, xmax=64, ymin=0.00040, ymax=4, xtick={1,2,4,8,16,32}, xticklabels={1,2,4,8,16,32}, ytick={0.001,0.01,0.1,1}, yticklabels={0.001,0.01,0.1,1},
   xlabel={signs back to the nearer of the two}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt},
-  axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25}, legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.98,0.98)}, anchor=north east, legend cell align=left}]
-\nextgroupplot[title={a What the two signs say together}, ylabel={bits a sign}]
-\addplot[vizblue, mark=*, mark size=1.2pt, line width=0.9pt] coordinates {(1,1.5506) (2,0.7757) (3,0.4023) (4,0.2105) (6,0.0858) (8,0.0308) (12,0.0098) (16,0.0070) (24,0.0051) (32,0.0025) (48,0.0010)}; \addlegendentry{English characters}
-\addplot[vizorange, mark=square*, mark size=1.2pt, line width=0.9pt] coordinates {(1,0.5377) (2,0.2180) (3,0.1213) (4,0.0590) (6,0.0343) (8,0.0211) (12,0.0147) (16,0.0111) (24,0.0089) (32,0.0056) (48,0.0025)}; \addlegendentry{Chinese tokens, kinds by place}
-\addplot[vizaqua, mark=triangle*, mark size=1.2pt, line width=0.9pt] coordinates {(1,0.7938) (2,0.4318) (3,0.3100) (4,0.2316) (6,0.1857) (8,0.1574) (12,0.1306) (16,0.1078) (24,0.0821) (32,0.0554) (48,0.0285)}; \addlegendentry{Chinese tokens, kinds by topic}
-\nextgroupplot[title={b The part a sum cannot say}, ylabel={bits a sign}]
-\addplot[vizblue, mark=*, mark size=1.2pt, line width=0.9pt] coordinates {(1,0.3142) (2,0.2743) (3,0.1661) (4,0.0937) (6,0.0360) (8,0.0071) (12,0.0013) (16,0.0010) (24,0.0010) (32,0.0010) (48,0.0010)};
-\addplot[vizorange, mark=square*, mark size=1.2pt, line width=0.9pt] coordinates {(1,0.2907) (2,0.1227) (3,0.0651) (4,0.0242) (6,0.0129) (8,0.0039) (12,0.0014) (16,0.0010) (24,0.0010) (32,0.0010) (48,0.0010)};
-\addplot[vizaqua, mark=triangle*, mark size=1.2pt, line width=0.9pt] coordinates {(1,0.2559) (2,0.1138) (3,0.0650) (4,0.0245) (6,0.0166) (8,0.0080) (12,0.0054) (16,0.0029) (24,0.0024) (32,0.0014) (48,0.0010)};
+  axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25}, legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.02,0.02)}, anchor=south west, legend cell align=left}]
+\nextgroupplot[title={a What two signs say together}, ylabel={bits per sign}, ymin=0.005, ytick={0.01,0.1,1}, yticklabels={0.01,0.1,1}, legend style={at={(1.0,1.0)}, anchor=north east}]
+\addplot[vizorange, dashed, mark=square, mark size=1.2pt, line width=0.9pt, mark options={solid}] coordinates {(1,0.58603) (2,0.24608) (3,0.12674) (4,0.05583) (6,0.03422) (8,0.01890) (12,0.01348) (16,0.01025) (24,0.00989) (32,0.00965) (48,0.00805)}; \addlegendentry{62 kinds by place}
+\addplot[vizorange, solid, mark=square*, mark size=1.2pt, line width=0.9pt, mark options={solid}] coordinates {(1,2.11418) (2,1.01824) (3,0.58247) (4,0.27803) (6,0.16488) (8,0.08537) (12,0.06441) (16,0.05044) (24,0.04551) (32,0.04177) (48,0.03607)}; \addlegendentry{236 kinds by place}
+\addplot[vizaqua, solid, mark=triangle*, mark size=1.2pt, line width=0.9pt, mark options={solid}] coordinates {(1,2.19320) (2,1.19655) (3,0.80385) (4,0.53005) (6,0.42129) (8,0.33673) (12,0.30642) (16,0.28055) (24,0.26493) (32,0.24998) (48,0.22735)}; \addlegendentry{247 kinds by topic}
+\nextgroupplot[title={b The part a sum cannot say}, ylabel={bits per sign}]
+\fill[ilmgrey!22] (rel axis cs:0,0) rectangle ({rel axis cs:1,0}|-{axis cs:1,0.00085928});
+\node[font=\sffamily\tiny, anchor=west, text=ilmgrey!140, inner sep=1.5pt] at (axis cs:0.8,0.00060655) {none found};
+\addplot[vizorange, dashed, mark=square, mark size=1.2pt, line width=0.9pt, mark options={solid}] coordinates {(1,0.27038) (2,0.10648) (3,0.05010) (4,0.01599) (6,0.00890) (8,0.00176) (12,0.00101) (16,0.00061) (24,0.00061) (32,0.00061) (48,0.00061)};
+\addplot[vizorange, solid, mark=square*, mark size=1.2pt, line width=0.9pt, mark options={solid}] coordinates {(1,1.10639) (2,0.61211) (3,0.35618) (4,0.13766) (6,0.07169) (8,0.01584) (12,0.00833) (16,0.00204) (24,0.00117) (32,0.00061) (48,0.00061)};
+\addplot[vizaqua, solid, mark=triangle*, mark size=1.2pt, line width=0.9pt, mark options={solid}] coordinates {(1,0.91388) (2,0.51660) (3,0.31853) (4,0.13636) (6,0.08468) (8,0.02866) (12,0.02081) (16,0.00803) (24,0.00647) (32,0.00432) (48,0.00375)};
 \end{groupplot}
+\begin{axis}[at={(group c2r1.south east)}, anchor=south west, xshift=17mm, width=0.40\linewidth, height=54mm, xmin=-0.6, xmax=7.6, ymin=0, ymax=62,
+  xtick={0,...,7}, xticklabels={{1$\cdot$2$\cdot$3},{1$\cdot$2$\cdot$4},{1$\cdot$4$\cdot$8},{1$\cdot$8$\cdot$16},{1$\cdot$16$\cdot$32},{4$\cdot$8$\cdot$16},{8$\cdot$16$\cdot$32},{16$\cdot$32$\cdot$64}}, x tick label style={font=\sffamily\tiny, rotate=40, anchor=north east, inner sep=1pt}, ytick={0,20,40,60}, yticklabels={0,20,40,60},
+  xlabel={the three signs back}, ylabel={share of what the three tell (\%)}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize},
+  title={c What a sum of three terms cannot say}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt}, axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25},
+  legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.98,0.98)}, anchor=north east, legend cell align=left, legend columns=2, /tikz/every even column/.append style={column sep=1.5mm}}]
+\addlegendimage{area legend, fill=vizorange!42, draw=none} \addlegendentry{by place, in pairs}
+\addlegendimage{area legend, fill=vizorange, draw=none} \addlegendentry{needs all three}
+\addlegendimage{area legend, fill=vizaqua!42, draw=none} \addlegendentry{by topic, in pairs}
+\addlegendimage{area legend, fill=vizaqua, draw=none} \addlegendentry{needs all three}
+\fill[vizorange!42] (axis cs:-0.37,0) rectangle (axis cs:-0.03,26.023);
+\fill[vizorange] (axis cs:-0.37,26.023) rectangle (axis cs:-0.03,55.716);
+\fill[vizaqua!42] (axis cs:0.03,0) rectangle (axis cs:0.37,22.553);
+\fill[vizaqua] (axis cs:0.03,22.553) rectangle (axis cs:0.37,37.153);
+\fill[vizorange!42] (axis cs:0.63,0) rectangle (axis cs:0.97,27.685);
+\fill[vizorange] (axis cs:0.63,27.685) rectangle (axis cs:0.97,45.746);
+\fill[vizaqua!42] (axis cs:1.03,0) rectangle (axis cs:1.37,21.159);
+\fill[vizaqua] (axis cs:1.03,21.159) rectangle (axis cs:1.37,29.934);
+\fill[vizorange!42] (axis cs:1.63,0) rectangle (axis cs:1.97,9.841);
+\fill[vizorange] (axis cs:1.63,9.841) rectangle (axis cs:1.97,12.948);
+\fill[vizaqua!42] (axis cs:2.03,0) rectangle (axis cs:2.37,12.299);
+\fill[vizaqua] (axis cs:2.03,12.299) rectangle (axis cs:2.37,14.322);
+\fill[vizorange!42] (axis cs:2.63,0) rectangle (axis cs:2.97,3.276);
+\fill[vizorange] (axis cs:2.63,3.276) rectangle (axis cs:2.97,3.303);
+\fill[vizaqua!42] (axis cs:3.03,0) rectangle (axis cs:3.37,8.505);
+\fill[vizaqua] (axis cs:3.03,8.505) rectangle (axis cs:3.37,8.925);
+\fill[vizorange!42] (axis cs:3.63,0) rectangle (axis cs:3.97,1.781);
+\fill[vizaqua!42] (axis cs:4.03,0) rectangle (axis cs:4.37,7.014);
+\fill[vizaqua] (axis cs:4.03,7.014) rectangle (axis cs:4.37,7.185);
+\fill[vizorange!42] (axis cs:4.63,0) rectangle (axis cs:4.97,5.924);
+\fill[vizaqua!42] (axis cs:5.03,0) rectangle (axis cs:5.37,9.169);
+\fill[vizaqua] (axis cs:5.03,9.169) rectangle (axis cs:5.37,9.523);
+\fill[vizaqua!42] (axis cs:6.03,0) rectangle (axis cs:6.37,6.675);
+\fill[vizaqua] (axis cs:6.03,6.675) rectangle (axis cs:6.37,6.741);
+\fill[vizaqua!42] (axis cs:7.03,0) rectangle (axis cs:7.37,5.448);
+\end{axis}
 \end{tikzpicture}

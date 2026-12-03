@@ -108,6 +108,13 @@ def main():
         e75 = read("e75_wider_vectors/result.json")
         if e75:
             data["field"]["rows"].append(dict(name="learned field, twice as wide", bits=round(e75["arms"]["tok_wide"]["bits_per_token"], 4)))
+        for folder, arm, name in (("e76_sign_gains", "tok_gain", "read through each sign's gains"),
+                                  ("e77_pair_vectors", "tok_pairs", "pairs of signs as well"),
+                                  ("e78_scale_vectors", "tok_svec", "a vector for each time scale"),
+                                  ("e78_scale_vectors", "tok_svec_reset", "cleared where a passage ends")):
+            later = read(f"{folder}/result.json")
+            if later and arm in later.get("arms", {}):
+                data["field"]["rows"].append(dict(name=name, bits=round(later["arms"][arm]["bits_per_token"], 4)))
     reach = read("minimind_baseline/network_by_context_length.json")
     if reach:  # development: MiniMind given only the last k tokens
         data["reach"] = dict(points=[dict(k=int(k), bits=round(v, 3)) for k, v in sorted(reach["by_context_length"].items(), key=lambda kv: int(kv[0]))], learner=round(reach["full_context"]["learner"], 3))

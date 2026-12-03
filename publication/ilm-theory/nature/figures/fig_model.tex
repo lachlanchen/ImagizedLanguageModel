@@ -1,13 +1,13 @@
 \begin{tikzpicture}[font=\sffamily\tiny, >=Stealth, x=1cm, y=1cm,
   box/.style={draw=#1, fill=#1!10, rounded corners=1.5pt, align=center, inner sep=2.5pt, minimum height=9mm},
   lane/.style={font=\sffamily\tiny\bfseries, text=ilmgrey, anchor=west}, note/.style={font=\sffamily\tiny\itshape, text=ilmgrey}]
-\node[lane] at (-0.2,2.25) {READING \textemdash{} nothing trained};
+\node[lane] at (-0.2,2.25) {READING \textemdash{} an eye that is not trained};
 \node[box=ilmgrey, text width=11mm] (page) at (0.55,1.45) {page\\image};
 \node[box=ilmorange, text width=23mm] (eye) at (2.95,1.45) {\textbf{the eye}\\positions in cumulative ink,\\directions of strokes};
 \node[box=ilmorange, text width=24mm] (dec) at (6.0,1.45) {\textbf{the page decides}\\each form takes the sign under\\which the page is most probable};
 \node[box=ilmgrey, text width=9mm] (sign) at (8.55,1.45) {signs};
 \draw[->] (page) -- (eye); \draw[->] (eye) -- (dec); \draw[->] (dec) -- (sign);
-\node[lane] at (0.85,0.22) {LEARNING \textemdash{} one pass, nothing propagated backward};
+\node[lane] at (0.85,0.22) {LEARNING \textemdash{} one pass, each unit by its own error};
 \node[box=ilmgrey, text width=11mm] (hist) at (0.55,-1.5) {signs\\so far};
 \node[box=ilmblue, text width=27mm] (near) at (3.25,-0.85) {\textbf{near: counted views}\\the last signs, skips, the word,\\the longest match met before};
 \node[box=ilmgreen, text width=27mm] (far) at (3.25,-2.15) {\textbf{far: a field of meaning images}\\each sign adds its image to\\sums that fade at four rates};

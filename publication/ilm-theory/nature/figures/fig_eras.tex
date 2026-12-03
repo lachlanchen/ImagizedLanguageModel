@@ -1,8 +1,8 @@
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=3 by 1, horizontal sep=15mm}, height=52mm, tick label style={font=\sffamily\scriptsize},
-  label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, at={(0,1.02)}, anchor=south west},
-  legend style={font=\sffamily\tiny, draw=none, fill=none}, tick align=outside]
-\nextgroupplot[width=58mm, title={a}, axis lines=left, ybar=0.6pt, bar width=5pt, ymin=0, ymax=40, ylabel={held-out characters matched (\%)}, xtick={0,1,2,3,4,5},
+  label style={font=\sffamily\scriptsize}, title style={font=\sffamily\small\bfseries, at={(-0.24,1.0)}, anchor=south west},
+  legend style={font=\sffamily\tiny, draw=none, fill=none}, legend cell align=left, tick align=outside]
+\nextgroupplot[width=58mm, title={a}, axis lines=left, ybar=0.6pt, area legend, bar width=5pt, ymin=0, ymax=40, ylabel={held-out characters matched (\%)}, xtick={0,1,2,3,4,5},
   xticklabels={oracle,bronze,Spr.\ \& Aut.,Warring St.,seal,clerical}, x tick label style={font=\sffamily\tiny, rotate=30, anchor=east}, enlarge x limits=0.12, legend pos=north west]
 \addplot[fill=ilmgrey!50, draw=ilmgrey] coordinates {(0,0.34) (1,0.76) (2,0.33) (3,0.8) (4,0.45) (5,1.82)};
 \addlegendentry{raw pixels, top 1}
@@ -98,8 +98,8 @@
 \node[font=\sffamily\tiny, text=black] at (axis cs:4,0) {0.66};
 \fill[ilmblue!28!white] (axis cs:4.5,-0.5) rectangle (axis cs:5.5,0.5);
 \node[font=\sffamily\tiny, text=black] at (axis cs:5,0) {0.63};
-\nextgroupplot[width=50mm, title={c}, axis lines=left, ybar=0.6pt, bar width=6pt, ymin=0, ymax=75, ylabel={re-rendered characters read (\%)}, xtick={0,1},
-  xticklabels={seal page,clerical page}, enlarge x limits=0.5, legend style={at={(0.02,1.0)}, anchor=north west, font=\sffamily\tiny, draw=none, fill=none}]
+\nextgroupplot[width=60mm, title={c}, axis lines=left, ybar=0.6pt, area legend, bar width=6pt, ymin=0, ymax=92, ylabel={re-rendered characters read (\%)}, xtick={0,1}, ytick={0,20,40,60},
+  xticklabels={seal page,clerical page}, enlarge x limits=0.5, legend columns=2, legend style={at={(0.04,1.0)}, anchor=north west, font=\sffamily\tiny, draw=none, fill=none, /tikz/every even column/.append style={column sep=1.5mm}}]
 \addplot[fill=ilmgrey!60, draw=ilmgrey] coordinates {(0,3.2) (1,4.4)};
 \addlegendentry{shape alone}
 \addplot[fill=ilmblue!60, draw=ilmblue] coordinates {(0,2.9) (1,4.6)};

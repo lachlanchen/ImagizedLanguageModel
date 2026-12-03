@@ -41,5 +41,12 @@ import IlmTheory.Free
 import IlmTheory.Exchange
 import IlmTheory.Routes
 import IlmTheory.OpeningChoice
+import IlmTheory.Selector
 import IlmTheory.ScopePairs
 import IlmTheory.SpanEnd
+import IlmTheory.Pairs
+import IlmTheory.Bag
+import IlmTheory.Topics
+import IlmTheory.Shuffle
+import IlmTheory.Hidden
+import IlmTheory.Orbit

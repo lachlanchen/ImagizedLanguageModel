@@ -6,7 +6,7 @@
    "kind": "lemma",
    "doc": "One term of the Gibbs argument: `p - q ≤ p log (p/q)`.",
    "statement": "lemma gibbs_term {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hs : 0 < a → 0 < b) : a - b ≤ a * Real.log (a / b)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gibbs_term_strict",
@@ -14,7 +14,7 @@
    "kind": "lemma",
    "doc": "Strict version of `gibbs_term` when the two masses differ on the support.",
    "statement": "lemma gibbs_term_strict {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hne : b ≠ a) : a - b < a * Real.log (a / b)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gibbs",
@@ -38,7 +38,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem kl_eq_zero_support (p q : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i) (hs : ∀ i, 0 < p i → 0 < q i) (hp1 : ∑ i, p i = 1) (hq1 : ∑ i, q i ≤ 1) (h0 : kl p q = 0) : ∀ i, 0 < p i → q i = p i",
-   "audited": false
+   "audited": true
   },
   {
    "id": "crossEntropy_eq",
@@ -54,7 +54,7 @@
    "kind": "theorem",
    "doc": "The Bayes predictor is optimal under log-loss.",
    "statement": "theorem crossEntropy_ge_entropy (p q : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i) (hs : ∀ i, 0 < p i → 0 < q i) (hp1 : ∑ i, p i = 1) (hq1 : ∑ i, q i ≤ 1) : entropy p ≤ crossEntropy p q",
-   "audited": false
+   "audited": true
   },
   {
    "id": "neg_log_max_le_entropy",
@@ -78,7 +78,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma le_px (hP : ∀ x y, 0 ≤ P x y) (x : X) (y : Y) : P x y ≤ px P x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "le_pRY",
@@ -86,7 +86,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma le_pRY (hP : ∀ x y, 0 ≤ P x y) (x : X) (y : Y) : P x y ≤ pRY P φ (φ x) y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "pRY_nonneg",
@@ -94,7 +94,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma pRY_nonneg (hP : ∀ x y, 0 ≤ P x y) (r : R) (y : Y) : 0 ≤ pRY P φ r y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "le_pR",
@@ -102,7 +102,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma le_pR (hP : ∀ x y, 0 ≤ P x y) (r : R) (y : Y) : pRY P φ r y ≤ pR P φ r",
-   "audited": false
+   "audited": true
   },
   {
    "id": "condR_nonneg",
@@ -110,7 +110,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma condR_nonneg (hP : ∀ x y, 0 ≤ P x y) (r : R) (y : Y) : 0 ≤ condR P φ r y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "condR_pos",
@@ -118,7 +118,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma condR_pos (hP : ∀ x y, 0 ≤ P x y) (x : X) (y : Y) (h : 0 < P x y) : 0 < condR P φ (φ x) y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sum_condR_le",
@@ -126,7 +126,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma sum_condR_le (hP : ∀ x y, 0 ≤ P x y) (r : R) : ∑ y, condR P φ r y ≤ 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sum_px",
@@ -134,7 +134,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma sum_px (P : X → Y → ℝ) : ∑ x, px P x = ∑ xy : X × Y, P xy.1 xy.2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "proxy_sum_le",
@@ -142,7 +142,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma proxy_sum_le (hP : ∀ x y, 0 ≤ P x y) (hP1 : ∑ xy : X × Y, P xy.1 xy.2 = 1) : ∑ xy, proxy P φ xy ≤ 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "excessRisk_eq_kl",
@@ -198,7 +198,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma partition_pos (q₀ r : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) : 0 < partition q₀ r",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tilt_nonneg",
@@ -206,7 +206,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma tilt_nonneg (q₀ r : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) (y : Y) : 0 ≤ tilt q₀ r y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tilt_pos",
@@ -214,7 +214,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma tilt_pos (q₀ r : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) (y : Y) (h : 0 < q₀ y) : 0 < tilt q₀ r y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tilt_sum",
@@ -222,7 +222,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma tilt_sum (q₀ r : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) : ∑ y, tilt q₀ r y = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gain_le_kl",
@@ -262,7 +262,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem bkl_nonneg (a b : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 < b) (hb1 : b < 1) : 0 ≤ bkl a b",
-   "audited": false
+   "audited": true
   },
   {
    "id": "presence_gain",
@@ -310,7 +310,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma le_pageMix (w : D → ℝ) (p : D → Y → ℝ) (hw : ∀ d, 0 ≤ w d) (hp : ∀ d y, 0 ≤ p d y) (d : D) (y : Y) : w d * p d y ≤ pageMix w p y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "compensation",
@@ -326,7 +326,7 @@
    "kind": "theorem",
    "doc": "Expected log-loss of a page-*blind* predictor equals its log-loss on the mixture. This is why exchanging the page cannot be used to fake page use.",
    "statement": "theorem blind_loss (w : D → ℝ) (p : D → Y → ℝ) (q : Y → ℝ) : ∑ d, w d * crossEntropy (p d) q = crossEntropy (pageMix w p) q",
-   "audited": false
+   "audited": true
   },
   {
    "id": "blind_gain_le",
@@ -342,7 +342,7 @@
    "kind": "lemma",
    "doc": "Support of the base predictor on every page implies support on the mixture.",
    "statement": "lemma mix_support (w : D → ℝ) (p : D → Y → ℝ) (q₀ : Y → ℝ) (hp : ∀ d y, 0 ≤ p d y) (hsd : ∀ d y, 0 < p d y → 0 < q₀ y) : ∀ y, 0 < pageMix w p y → 0 < q₀ y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "aware_gain_le",
@@ -398,7 +398,7 @@
    "kind": "theorem",
    "doc": "Summing two glyphs gives the same plate in either order.",
    "statement": "theorem plate_swap (a b : M) : plate [a, b] = plate [b, a]",
-   "audited": false
+   "audited": true
   },
   {
    "id": "order_task_impossible",
@@ -430,7 +430,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma succ_lt_two_pow (k : ℕ) (hk : 2 ≤ k) : k + 1 < 2 ^ k",
-   "audited": false
+   "audited": true
   },
   {
    "id": "binary_superposition_not_injective",
@@ -486,7 +486,7 @@
    "kind": "theorem",
    "doc": "The concrete length-6 case: `sacred` and `scared` (positions 1 and 2 exchanged) have identical first letter, last letter and bin sums.",
    "statement": "theorem six_letter_isomers {M : Type*} [AddCommMonoid M] (a b c d e f : M) : (a, f, a, b + c, d, e + f) = (a, f, a, c + b, d, e + f)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "invariant_state_fails",
@@ -518,7 +518,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma selfRun_length (dec : List O → W) (fb : W → O) (h : List O) (k : ℕ) : (selfRun dec fb h k).length = k",
-   "audited": false
+   "audited": true
   },
   {
    "id": "refWords_length",
@@ -526,7 +526,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma refWords_length (ws : ℕ → W) (k : ℕ) : (refWords ws k).length = k",
-   "audited": false
+   "audited": true
   },
   {
    "id": "refWords_succ",
@@ -534,7 +534,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma refWords_succ (ws : ℕ → W) (k : ℕ) : refWords ws (k + 1) = refWords ws k ++ [ws k]",
-   "audited": false
+   "audited": true
   },
   {
    "id": "map_refWords",
@@ -542,7 +542,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma map_refWords (ws : ℕ → W) (os : ℕ → O) (fb : W → O) (k : ℕ) (hid : ∀ j < k, fb (ws j) = os j) : (refWords ws k).map fb = refObs os k",
-   "audited": false
+   "audited": true
   },
   {
    "id": "exact_self_fed_iff",
@@ -566,7 +566,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma killed_nonneg (K : S → S → ℝ) (G : Finset S) (μ₀ : S → ℝ) (hK : ∀ s s', 0 ≤ K s s') (hμ : ∀ s, 0 ≤ μ₀ s) (t : ℕ) (s : S) : 0 ≤ killed K G μ₀ t s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "killed_chain_mass",
@@ -654,7 +654,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma hasDerivAt_partition_line (w r v : Y → ℝ) (t : ℝ) : HasDerivAt (fun s => ∑ y, w y * Real.exp (r y + s * v y)) (∑ y, w y * (Real.exp (r y + t * v y) * v y)) t",
-   "audited": false
+   "audited": true
   },
   {
    "id": "partition_line_pos",
@@ -662,7 +662,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma partition_line_pos [Nonempty Y] (w r v : Y → ℝ) (hw : ∀ y, 0 < w y) (t : ℝ) : 0 < ∑ y, w y * Real.exp (r y + t * v y)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "logZ_line_deriv",
@@ -670,7 +670,7 @@
    "kind": "theorem",
    "doc": "The log-partition along the line `r + t v` has derivative `E_q v` at `t = 0`.",
    "statement": "theorem logZ_line_deriv [Nonempty Y] (w r v : Y → ℝ) (hw : ∀ y, 0 < w y) : HasDerivAt (fun t => Real.log (∑ y, w y * Real.exp (r y + t * v y))) (∑ y, tilt w r y * v y) 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "neg_log_tilt",
@@ -678,7 +678,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma neg_log_tilt [Nonempty Y] (w r : Y → ℝ) (hw : ∀ y, 0 < w y) (y : Y) : -Real.log (tilt w r y) = -Real.log (w y) - r y + Real.log (partition w r)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tiltLoss_line",
@@ -686,7 +686,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma tiltLoss_line [Nonempty Y] (p w r v : Y → ℝ) (hw : ∀ y, 0 < w y) (hp1 : ∑ y, p y = 1) (t : ℝ) : tiltLoss p w (fun y => r y + t * v y) = (∑ y, p y * (-Real.log (w y))) - (∑ y, p y * (r y + t * v y)) + Real.log (∑ y, w y * Real.exp (r y + t * v y))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tilt_loss_deriv",
@@ -726,7 +726,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma hasDerivAt_mix (a c : ℝ) (γ : ℝ) : HasDerivAt (fun g => (1 - g) * a + g * c) (c - a) γ",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gate_deriv",
@@ -750,7 +750,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem gate_curvature_nonneg (p a c : Y → ℝ) (hp : ∀ y, 0 ≤ p y) (γ : ℝ) : 0 ≤ ∑ y, p y * ((c y - a y) ^ 2 / ((1 - γ) * a y + γ * c y) ^ 2)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gate_slope_zero",
@@ -766,7 +766,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma logit_line (A : C → Fin m → ℝ) (θ u : Fin m → ℝ) (t : ℝ) : logit A (fun k => θ k + t * u k) = fun c => logit A θ c + t * logit A u c",
-   "audited": false
+   "audited": true
   },
   {
    "id": "softmax_grad",
@@ -838,7 +838,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma sum_pruneK (k : Y → ℝ) (P : Finset Y) (d : ℝ) (hP : ∀ y ∈ P, k y = 1 - d) : ∑ y, pruneK k P y = ∑ y, k y - (1 - d) * P.card",
-   "audited": false
+   "audited": true
   },
   {
    "id": "cutoff_normalised",
@@ -1406,7 +1406,7 @@
    "kind": "theorem",
    "doc": "Darkening all the ink by a factor scales the coordinate by that factor.",
    "statement": "theorem cumInk_scale (x w : ι → ℝ) (c : ℝ) (i : ι) : cumInk x (fun j => c * w j) i = c * cumInk x w i",
-   "audited": false
+   "audited": true
   },
   {
    "id": "cumInk_share_ink_invariant",
@@ -4313,6 +4313,286 @@
    "audited": true
   },
   {
+   "id": "selected_sub_baseline",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The success of the selected answers less the success of the baseline's.",
+   "statement": "theorem selected_sub_baseline (w s a b : I → ℝ) : ∑ i, w i * (s i * a i + (1 - s i) * b i) - ∑ i, w i * b i = gain w s a b",
+   "audited": true
+  },
+  {
+   "id": "gain_eq_rescue_sub_harm",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The gain is what is recovered less what is harmed. Pages where both answers are faithful, or neither, do not enter.",
+   "statement": "theorem gain_eq_rescue_sub_harm (w s a b : I → ℝ) : gain w s a b = rescue w s a b - harm w s a b",
+   "audited": true
+  },
+  {
+   "id": "gain_eq_marginals",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The gain needs no pairwise label: it is the alternative's faithfulness on the switched pages less the baseline's on the same pages.",
+   "statement": "theorem gain_eq_marginals (w s a b : I → ℝ) : gain w s a b = ∑ i, w i * s i * a i - ∑ i, w i * s i * b i",
+   "audited": true
+  },
+  {
+   "id": "replaced_faithful_split",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Replacing an answer that was already faithful is a harm or a change of surface.",
+   "statement": "theorem replaced_faithful_split (w s a b : I → ℝ) : ∑ i, w i * s i * b i = harm w s a b + ∑ i, w i * s i * (a i * b i)",
+   "audited": true
+  },
+  {
+   "id": "rescue_nonneg",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem rescue_nonneg (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, b i ≤ 1) : 0 ≤ rescue w s a b",
+   "audited": true
+  },
+  {
+   "id": "harm_nonneg",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem harm_nonneg (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i) (ha : ∀ i, a i ≤ 1) (hb : ∀ i, 0 ≤ b i) : 0 ≤ harm w s a b",
+   "audited": true
+  },
+  {
+   "id": "rescue_le_exclusive",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "No selector recovers more than the alternative's exclusive successes.",
+   "statement": "theorem rescue_le_exclusive (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, s i ≤ 1) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, b i ≤ 1) : rescue w s a b ≤ ∑ i, w i * (a i * (1 - b i))",
+   "audited": true
+  },
+  {
+   "id": "harm_le_exclusive",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "No selector harms more than the baseline's exclusive successes.",
+   "statement": "theorem harm_le_exclusive (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, s i ≤ 1) (ha : ∀ i, a i ≤ 1) (hb : ∀ i, 0 ≤ b i) : harm w s a b ≤ ∑ i, w i * (b i * (1 - a i))",
+   "audited": true
+  },
+  {
+   "id": "gain_le_exclusive",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The union of the two writers is a ceiling for every selector.",
+   "statement": "theorem gain_le_exclusive (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i ∧ s i ≤ 1) (ha : ∀ i, 0 ≤ a i ∧ a i ≤ 1) (hb : ∀ i, 0 ≤ b i ∧ b i ≤ 1) : gain w s a b ≤ ∑ i, w i * (a i * (1 - b i))",
+   "audited": true
+  },
+  {
+   "id": "neg_exclusive_le_gain",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "And the worst selector loses the baseline's exclusive successes, no more.",
+   "statement": "theorem neg_exclusive_le_gain (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i ∧ s i ≤ 1) (ha : ∀ i, 0 ≤ a i ∧ a i ≤ 1) (hb : ∀ i, 0 ≤ b i ∧ b i ≤ 1) : -(∑ i, w i * (b i * (1 - a i))) ≤ gain w s a b",
+   "audited": true
+  },
+  {
+   "id": "gain_pos_iff_ratio",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "With a share `t` of the alternative's exclusive successes caught and a share `f` of the baseline's replaced, the selector gains exactly when `t / f` exceeds the ratio of the two exclusive masses.",
+   "statement": "theorem gain_pos_iff_ratio (α β t f : ℝ) (hα : 0 < α) (hf : 0 < f) : 0 < α * t - β * f ↔ β / α < t / f",
+   "audited": true
+  },
+  {
+   "id": "levelGain_le_best",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "No selector that reads the feature gains more than the positive parts.",
+   "statement": "theorem levelGain_le_best {X : Type*} [Fintype X] (α β : X → ℝ) (S : Finset X) : levelGain α β S ≤ ∑ x, max (α x - β x) 0",
+   "audited": true
+  },
+  {
+   "id": "best_attained",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Switching exactly where the alternative's exclusive mass is the larger attains it.",
+   "statement": "theorem best_attained {X : Type*} [Fintype X] (α β : X → ℝ) : levelGain α β (univ.filter fun x => β x < α x) = ∑ x, max (α x - β x) 0",
+   "audited": true
+  },
+  {
+   "id": "best_formula",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The best gain is half the difference of the two exclusive masses plus half the distance between them as measures over the feature.",
+   "statement": "theorem best_formula {X : Type*} [Fintype X] (α β : X → ℝ) : ∑ x, max (α x - β x) 0 = (∑ x, (α x - β x) + ∑ x, |α x - β x|) / 2",
+   "audited": true
+  },
+  {
+   "id": "beats_fixed_iff_reversal",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A selector beats the better of the two fixed writers exactly when the feature has a reversal: a level where the alternative's exclusive successes outweigh the baseline's and a level where they are outweighed.",
+   "statement": "theorem beats_fixed_iff_reversal {X : Type*} [Fintype X] (α β : X → ℝ) : max (∑ x, (α x - β x)) 0 < ∑ x, max (α x - β x) 0 ↔ (∃ x, β x < α x) ∧ (∃ y, α y < β y)",
+   "audited": true
+  },
+  {
+   "id": "no_reversal_no_gain",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A feature along which the two exclusive masses keep one proportion gives no selector anything over the better fixed writer.",
+   "statement": "theorem no_reversal_no_gain {X : Type*} [Fintype X] (α β : X → ℝ) (h : (∀ x, β x ≤ α x) ∨ (∀ x, α x ≤ β x)) : ∑ x, max (α x - β x) 0 = max (∑ x, (α x - β x)) 0",
+   "audited": true
+  },
+  {
+   "id": "noise_shrinks_margin",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Labels of the two exclusive kinds exchanged at rate `ε` shrink the margin.",
+   "statement": "theorem noise_shrinks_margin (ε α β : ℝ) : ((1 - ε) * α + ε * β) - ((1 - ε) * β + ε * α) = (1 - 2 * ε) * (α - β)",
+   "audited": true
+  },
+  {
+   "id": "noisy_gain",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "So the gain of any selector, measured with such labels, is the true gain shrunk.",
+   "statement": "theorem noisy_gain {X : Type*} (ε : ℝ) (α β : X → ℝ) (S : Finset X) : levelGain (fun x => (1 - ε) * α x + ε * β x) (fun x => (1 - ε) * β x + ε * α x) S = (1 - 2 * ε) * levelGain α β S",
+   "audited": true
+  },
+  {
+   "id": "noisy_selector_same",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Below one half the best selector read from exchanged labels is the true one.",
+   "statement": "theorem noisy_selector_same (ε α β : ℝ) (hε : ε < 1 / 2) : (1 - ε) * β + ε * α < (1 - ε) * α + ε * β ↔ β < α",
+   "audited": true
+  },
+  {
+   "id": "true_gain_ge_noisy",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A gain measured with exchanged labels and found nonnegative understates the true one.",
+   "statement": "theorem true_gain_ge_noisy (ε G : ℝ) (h0 : 0 ≤ ε) (h1 : ε < 1 / 2) (hG : 0 ≤ (1 - 2 * ε) * G) : (1 - 2 * ε) * G ≤ G",
+   "audited": true
+  },
+  {
+   "id": "gain_ge_adjudicated",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "With a share `m i` of page `i` adjudicated, the gain is at least the adjudicated part less every switched page left unadjudicated.",
+   "statement": "theorem gain_ge_adjudicated (w s a b m : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, b i ≤ 1) (hm : ∀ i, m i ≤ 1) : ∑ i, w i * s i * m i * (a i - b i) - ∑ i, w i * s i * (1 - m i) ≤ gain w s a b",
+   "audited": true
+  },
+  {
+   "id": "gain_le_adjudicated",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "And at most the adjudicated part plus the same mass.",
+   "statement": "theorem gain_le_adjudicated (w s a b m : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i) (ha : ∀ i, a i ≤ 1) (hb : ∀ i, 0 ≤ b i) (hm : ∀ i, m i ≤ 1) : gain w s a b ≤ ∑ i, w i * s i * m i * (a i - b i) + ∑ i, w i * s i * (1 - m i)",
+   "audited": true
+  },
+  {
+   "id": "adjudicated_at_one_rate",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Pages adjudicated at one rate whatever their outcome give the gain by a division.",
+   "statement": "theorem adjudicated_at_one_rate (w s a b m : I → ℝ) (c : ℝ) (hm : ∀ i, m i = c) : ∑ i, w i * s i * m i * (a i - b i) = c * gain w s a b",
+   "audited": true
+  },
+  {
+   "id": "margin_within_neutral",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A forced preference is also given where both answers are faithful or neither is. The margin of preferences then stands within that neutral mass of the true margin.",
+   "statement": "theorem margin_within_neutral (α β nC nB : ℝ) (hC : 0 ≤ nC) (hB : 0 ≤ nB) : |((α + nC) - (β + nB)) - (α - β)| ≤ nC + nB",
+   "audited": true
+  },
+  {
+   "id": "margin_beyond_neutral",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "So a margin of preferences larger than the neutral mass has the true sign.",
+   "statement": "theorem margin_beyond_neutral (α β nC nB : ℝ) (hB : 0 ≤ nB) (h : nC + nB < (α + nC) - (β + nB)) : β < α",
+   "audited": true
+  },
+  {
+   "id": "gain_sub_reference",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The gain counted by exact agreement with a reference (`eC`, `eB`) differs from the true gain by four masses over the switched pages: alternative answers that are faithful without matching and baseline answers that match without being faithful add; baseline answers faithful without matching and alternative answers that match without being faithful subtract.",
+   "statement": "theorem gain_sub_reference (w s a b eC eB : I → ℝ) : gain w s a b - gain w s eC eB = ∑ i, w i * s i * (a i * (1 - eC i)) + ∑ i, w i * s i * (eB i * (1 - b i)) - ∑ i, w i * s i * (b i * (1 - eB i)) - ∑ i, w i * s i * (eC i * (1 - a i))",
+   "audited": true
+  },
+  {
+   "id": "gain_ge_reference",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A usable lower bound: the reference's gain less the switched baseline answers that are faithful without matching and the switched alternative answers that match without being faithful.",
+   "statement": "theorem gain_ge_reference (w s a b eC eB : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, b i ≤ 1) (hC : ∀ i, eC i ≤ 1) (hB : ∀ i, 0 ≤ eB i) : gain w s eC eB - ∑ i, w i * s i * (b i * (1 - eB i)) - ∑ i, w i * s i * (eC i * (1 - a i)) ≤ gain w s a b",
+   "audited": true
+  },
+  {
+   "id": "reference_lower_attained",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Every reference is consistent with a truth in which each switched baseline answer that does not match is faithful and no alternative answer is beyond its matches.",
+   "statement": "theorem reference_lower_attained (w s eC eB : I → ℝ) : gain w s eC (fun _ => 1) = gain w s eC eB - ∑ i, w i * s i * (1 - eB i)",
+   "audited": true
+  },
+  {
+   "id": "reference_upper_attained",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "And with the truth in which every alternative answer is faithful and no baseline answer is beyond its matches.",
+   "statement": "theorem reference_upper_attained (w s eC eB : I → ℝ) : gain w s (fun _ => 1) eB = gain w s eC eB + ∑ i, w i * s i * (1 - eC i)",
+   "audited": true
+  },
+  {
+   "id": "silent_references",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Where neither switched answer matches its reference the reference counts no gain, and the true gain may be all of the switched mass or all of it lost.",
+   "statement": "theorem silent_references (w s : I → ℝ) : gain w s (fun _ => 0) (fun _ => 0) = 0 ∧ gain w s (fun _ => 1) (fun _ => 0) = ∑ i, w i * s i ∧ gain w s (fun _ => 0) (fun _ => 1) = -∑ i, w i * s i",
+   "audited": true
+  },
+  {
+   "id": "stops_before_first_bad",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A rule loosens its threshold step by step while each step passes its own test. If the first step without a gain fails its test, the rule stops at or before it.",
+   "statement": "theorem stops_before_first_bad (pass : ℕ → Prop) (K k₀ : ℕ) (taken : ∀ j < K, pass j) (fails : ¬ pass k₀) : K ≤ k₀",
+   "audited": true
+  },
+  {
+   "id": "fixed_sequence_gain_nonneg",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Then every step taken gains, and so does the rule. No allowance for the number of thresholds is needed: one test, of the first bad step, carries the risk.",
+   "statement": "theorem fixed_sequence_gain_nonneg (g : ℕ → ℝ) (pass : ℕ → Prop) (K k₀ : ℕ) (taken : ∀ j < K, pass j) (fails : ¬ pass k₀) (good : ∀ j < k₀, 0 ≤ g j) : 0 ≤ ∑ j in Finset.range K, g j",
+   "audited": true
+  },
+  {
+   "id": "all_recoveries_under_no_gain",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "If a selector does not gain, the chance that `m` switched pages on which the two writers differ in faithfulness are all recoveries is at most `2⁻ᵐ`.",
+   "statement": "theorem all_recoveries_under_no_gain (ρ : ℝ) (m : ℕ) (h0 : 0 ≤ ρ) (h : ρ ≤ 1 / 2) : ρ ^ m ≤ (1 / 2) ^ m",
+   "audited": true
+  },
+  {
+   "id": "five_recoveries_needed",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Five recoveries without a harm is the least evidence at one chance in twenty; three, the most an oracle finds on a panel with three exclusive successes, is not.",
+   "statement": "theorem five_recoveries_needed : (1 / 2 : ℝ) ^ 5 ≤ 1 / 20 ∧ (1 / 20 : ℝ) < (1 / 2) ^ 4 ∧ (1 / 20 : ℝ) < (1 / 2) ^ 3",
+   "audited": true
+  },
+  {
+   "id": "no_harm_seen_le",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "With harm at rate `h` on the pages a rule switches, `m` of them show no harm with chance at most `exp (−m h)`.",
+   "statement": "theorem no_harm_seen_le (h : ℝ) (m : ℕ) (h1 : h ≤ 1) : (1 - h) ^ m ≤ Real.exp (-(m * h))",
+   "audited": true
+  },
+  {
    "id": "exact_roster_iff",
    "module": "ScopePairs",
    "kind": "theorem",
@@ -4590,6 +4870,854 @@
    "kind": "theorem",
    "doc": "It is the copied openings' own rate exactly when the two kinds stop at the same rate.",
    "statement": "theorem pooled_eq_of_same_rate (d₁ n₁ d₂ n₂ : ℝ) (h1 : 0 < n₁) (h2 : 0 < n₂) : (d₁ + d₂) / (n₁ + n₂) = d₁ / n₁ ↔ d₁ / n₁ = d₂ / n₂",
+   "audited": true
+  },
+  {
+   "id": "pairsOnly_iff_third_difference",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "The same said with differences: the third difference of the score vanishes everywhere.",
+   "statement": "theorem pairsOnly_iff_third_difference (F : Multiset ι → ℝ) : PairsOnly F ↔ ∀ (h : Multiset ι) (a b c : ι), F (a ::ₘ b ::ₘ c ::ₘ h) - F (b ::ₘ c ::ₘ h) - F (a ::ₘ c ::ₘ h) - F (a ::ₘ b ::ₘ h) + F (a ::ₘ h) + F (b ::ₘ h) + F (c ::ₘ h) - F h = 0",
+   "audited": true
+  },
+  {
+   "id": "no_interaction_explicit",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A score without interaction written out: its value on nothing, and for each sign present the change that sign makes alone.",
+   "statement": "theorem no_interaction_explicit (F : Multiset ι → ℝ) (hF : NoInteraction F) (h : Multiset ι) : F h = F 0 + (h.map fun a => F {a} - F 0).sum",
+   "audited": true
+  },
+  {
+   "id": "pairTerm_comm",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "The order of the two signs does not matter.",
+   "statement": "theorem pairTerm_comm (F : Multiset ι → ℝ) (a b : ι) : pairTerm F a b = pairTerm F b a",
+   "audited": true
+  },
+  {
+   "id": "pairSum_zero",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem pairSum_zero (B : ι → ι → ℝ) : pairSum B 0 = 0",
+   "audited": true
+  },
+  {
+   "id": "pairSum_cons",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A sign read in addition meets itself and, in both orders, everything already there.",
+   "statement": "theorem pairSum_cons (B : ι → ι → ℝ) (a : ι) (h : Multiset ι) : pairSum B (a ::ₘ h) = pairSum B h + B a a + (h.map (B a)).sum + (h.map fun x => B x a).sum",
+   "audited": true
+  },
+  {
+   "id": "pairSum_smul",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem pairSum_smul (c : ℝ) (B : ι → ι → ℝ) (h : Multiset ι) : pairSum (fun a b => c * B a b) h = c * pairSum B h",
+   "audited": true
+  },
+  {
+   "id": "pairsOnly_step",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "With no term of three signs, a sign read in addition changes the score by what it says alone and by its pair term with every sign already there.",
+   "statement": "theorem pairsOnly_step (F : Multiset ι → ℝ) (hF : PairsOnly F) (a : ι) (h : Multiset ι) : F (a ::ₘ h) = F h + single F a + (h.map (pairTerm F a)).sum",
+   "audited": true
+  },
+  {
+   "id": "pairsOnly_explicit",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "The score written out: a constant, what each sign present says alone, and half the double sum of the pair terms (each pair is met in both orders, and a sign's term with itself is taken back).",
+   "statement": "theorem pairsOnly_explicit (F : Multiset ι → ℝ) (hF : PairsOnly F) (h : Multiset ι) : F h = F 0 + (h.map fun a => single F a - 2⁻¹ * pairTerm F a a).sum + 2⁻¹ * pairSum (pairTerm F) h",
+   "audited": true
+  },
+  {
+   "id": "pairsOnly_iff_singles_and_pairs",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A score has no term of three signs exactly when it is a constant, a term for each sign present and a symmetric term for each pair of signs present.",
+   "statement": "theorem pairsOnly_iff_singles_and_pairs (F : Multiset ι → ℝ) : PairsOnly F ↔ ∃ (c : ℝ) (w : ι → ℝ) (B : ι → ι → ℝ), (∀ a b, B a b = B b a) ∧ ∀ h, F h = c + (h.map w).sum + pairSum B h",
+   "audited": true
+  },
+  {
+   "id": "pairSum_eq_quadratic",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "The double sum over the signs present is a quadratic reading of the superposed image.",
+   "statement": "theorem pairSum_eq_quadratic [Fintype ι] (B : Matrix ι ι ℝ) (h : Multiset ι) : pairSum (fun a b => B a b) h = superposed h ⬝ᵥ (B *ᵥ superposed h)",
+   "audited": true
+  },
+  {
+   "id": "pairsOnly_iff_quadratic_reading",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A score has no term of three signs exactly when it is a constant, a linear reading and a quadratic reading of the superposed image: what pairs of signs say is held by the same sum of images that holds what single signs say, read a second time.",
+   "statement": "theorem pairsOnly_iff_quadratic_reading [Fintype ι] (F : Multiset ι → ℝ) : PairsOnly F ↔ ∃ (c : ℝ) (w : ι → ℝ) (B : Matrix ι ι ℝ), B.IsSymm ∧ ∀ h, F h = c + w ⬝ᵥ superposed h + superposed h ⬝ᵥ (B *ᵥ superposed h)",
+   "audited": true
+  },
+  {
+   "id": "quadratic_reads_agreement",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "Whether two past signs agree, which no sum of a term for each sign reads (`IlmTheory.Operators.additive_cannot_read_agreement`), is read by a quadratic reading of the superposed image: two of the same sign score four, two different signs two.",
+   "statement": "theorem quadratic_reads_agreement (a b : ι) (hab : a ≠ b) : pairSum (fun x y : ι => if x = y then (1 : ℝ) else 0) (a ::ₘ {a}) = 4 ∧ pairSum (fun x y : ι => if x = y then (1 : ℝ) else 0) (b ::ₘ {b}) = 4 ∧ pairSum (fun x y : ι => if x = y then (1 : ℝ) else 0) (a ::ₘ {b}) = 2",
+   "audited": true
+  },
+  {
+   "id": "cube_not_pairsOnly",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A term of three signs is not held: the cube of how often a sign has been read has a third difference of six.",
+   "statement": "theorem cube_not_pairsOnly (a : ι) : ¬ PairsOnly fun h : Multiset ι => ((h.count a : ℝ)) ^ 3",
+   "audited": true
+  },
+  {
+   "id": "field_cons",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem field_cons (e : ι → n → ℝ) (a : ι) (h : Multiset ι) : field e (a ::ₘ h) = e a + field e h",
+   "audited": true
+  },
+  {
+   "id": "linear_reading_of_field",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A linear reading of the field is a term for each sign present.",
+   "statement": "theorem linear_reading_of_field [Fintype n] (e : ι → n → ℝ) (w : n → ℝ) (h : Multiset ι) : w ⬝ᵥ field e h = (h.map fun a => w ⬝ᵥ e a).sum",
+   "audited": true
+  },
+  {
+   "id": "quadratic_reading_of_field",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A quadratic reading of the field gives every pair of signs present the term `e a ⬝ᵥ M *ᵥ e b`: `d` numbers hold pair terms of rank at most `d`, at the cost of `d * d` multiplications a reading.",
+   "statement": "theorem quadratic_reading_of_field [Fintype n] (e : ι → n → ℝ) (M : Matrix n n ℝ) (h : Multiset ι) : field e h ⬝ᵥ (M *ᵥ field e h) = pairSum (fun a b => e a ⬝ᵥ (M *ᵥ e b)) h",
+   "audited": true
+  },
+  {
+   "id": "quadratic_reading_of_field_pairsOnly",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "So a constant, a linear and a quadratic reading of the field has no term of three signs.",
+   "statement": "theorem quadratic_reading_of_field_pairsOnly [Fintype n] (e : ι → n → ℝ) (c : ℝ) (w : n → ℝ) (M : Matrix n n ℝ) : PairsOnly fun h => c + w ⬝ᵥ field e h + field e h ⬝ᵥ (M *ᵥ field e h)",
+   "audited": true
+  },
+  {
+   "id": "predictive_of_perm",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "For an exchangeable source a past and any reordering of it say the same of the next sign.",
+   "statement": "theorem predictive_of_perm (p : List ι → ℝ) (hp : Exchangeable p) {l l' : List ι} (h : l.Perm l') (y : ι) : predictive p l y = predictive p l' y",
+   "audited": true
+  },
+  {
+   "id": "predictive_of_same_bag",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "Two pasts with the same signs, each as often, say the same of the next sign.",
+   "statement": "theorem predictive_of_same_bag (p : List ι → ℝ) (hp : Exchangeable p) (l l' : List ι) (h : (l : Multiset ι) = l') (y : ι) : predictive p l y = predictive p l' y",
+   "audited": true
+  },
+  {
+   "id": "superposed_injective",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The superposed image determines which signs were read and how often.",
+   "statement": "theorem superposed_injective [DecidableEq ι] : Function.Injective (superposed : Multiset ι → ι → ℝ)",
+   "audited": true
+  },
+  {
+   "id": "exists_reading_of_image",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "For an exchangeable source, one reading of the superposed image gives what every past says of the next sign: the image is a sufficient record of the past.",
+   "statement": "theorem exists_reading_of_image [DecidableEq ι] (p : List ι → ℝ) (hp : Exchangeable p) : ∃ g : (ι → ℝ) → ι → ℝ, ∀ (l : List ι) (y : ι), predictive p l y = g (superposed (l : Multiset ι)) y",
+   "audited": true
+  },
+  {
+   "id": "alternating_order_matters",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "In it the same two past signs say opposite things of the next in their two orders.",
+   "statement": "theorem alternating_order_matters : predictive alternating [true, false] true = 1 ∧ predictive alternating [false, true] true = 0",
+   "audited": true
+  },
+  {
+   "id": "alternating_not_reading_of_image",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "So no reading of the superposed image gives its predictions: where order matters the image is not enough.",
+   "statement": "theorem alternating_not_reading_of_image : ¬ ∃ g : (Bool → ℝ) → Bool → ℝ, ∀ (l : List Bool) (y : Bool), predictive alternating l y = g (superposed (l : Multiset Bool)) y",
+   "audited": true
+  },
+  {
+   "id": "mixture_exchangeable",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The order of the signs does not matter to it.",
+   "statement": "theorem mixture_exchangeable (π : T → ℝ) (q : T → ι → ℝ) : Exchangeable (mixture π q)",
+   "audited": true
+  },
+  {
+   "id": "mixture_eq_sum_topicWeight",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mixture_eq_sum_topicWeight (π : T → ℝ) (q : T → ι → ℝ) (l : List ι) : mixture π q l = ∑ t, topicWeight π q l t",
+   "audited": true
+  },
+  {
+   "id": "mixture_append",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mixture_append (π : T → ℝ) (q : T → ι → ℝ) (l : List ι) (y : ι) : mixture π q (l ++ [y]) = ∑ t, topicWeight π q l t * q t y",
+   "audited": true
+  },
+  {
+   "id": "mixture_predictive",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "What the past says of the next sign is the topics' own predictions, mixed by the share of each topic in the weight of the past.",
+   "statement": "theorem mixture_predictive (π : T → ℝ) (q : T → ι → ℝ) (l : List ι) (y : ι) : predictive (mixture π q) l y = ∑ t, topicWeight π q l t / mixture π q l * q t y",
+   "audited": true
+  },
+  {
+   "id": "topic_shares_sum",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "Those shares add up to one.",
+   "statement": "theorem topic_shares_sum (π : T → ℝ) (q : T → ι → ℝ) (l : List ι) (h : mixture π q l ≠ 0) : ∑ t, topicWeight π q l t / mixture π q l = 1",
+   "audited": true
+  },
+  {
+   "id": "topicWeight_eq_exp",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The weight of a topic is the exponential of a linear reading of the superposed image of the past: evidence for a topic adds, one term for each sign.",
+   "statement": "theorem topicWeight_eq_exp [Fintype ι] [DecidableEq ι] (π : T → ℝ) (q : T → ι → ℝ) (hπ : ∀ t, 0 < π t) (hq : ∀ t a, 0 < q t a) (l : List ι) (t : T) : topicWeight π q l t = Real.exp (Real.log (π t) + (fun a => Real.log (q t a)) ⬝ᵥ superposed (l : Multiset ι))",
+   "audited": true
+  },
+  {
+   "id": "mixture_predictive_softmax",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "So the prediction of a mixture of topics is read from the superposed image in two steps: a linear reading for each topic, made into shares by exponential and normalisation, and then a mixture of the topics' own predictions.",
+   "statement": "theorem mixture_predictive_softmax [Fintype ι] [DecidableEq ι] (π : T → ℝ) (q : T → ι → ℝ) (hπ : ∀ t, 0 < π t) (hq : ∀ t a, 0 < q t a) (l : List ι) (y : ι) : predictive (mixture π q) l y = ∑ t, Real.exp (Real.log (π t) + (fun a => Real.log (q t a)) ⬝ᵥ superposed (l : Multiset ι)) / (∑ u, Real.exp (Real.log (π u) + (fun a => Real.log (q u a)) ⬝ᵥ superposed (l : Multiset ι))) * q t y",
+   "audited": true
+  },
+  {
+   "id": "twoTopics_saturates",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "A first sign of a topic raises the prediction of that sign from 1/2 to 41/50; a second raises it only to 73/82.",
+   "statement": "theorem twoTopics_saturates : predictive twoTopics [] true = 1 / 2 ∧ predictive twoTopics [true] true = 41 / 50 ∧ predictive twoTopics [true, true] true = 73 / 82",
+   "audited": true
+  },
+  {
+   "id": "twoTopics_second_witness_says_less",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The second witness for a topic says less than the first did.",
+   "statement": "theorem twoTopics_second_witness_says_less : predictive twoTopics [true, true] true / predictive twoTopics [true] true < predictive twoTopics [true] true / predictive twoTopics [] true",
+   "audited": true
+  },
+  {
+   "id": "twoTopics_not_linear_reading",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "So the logarithm of the prediction is not a sum of a term for each past sign: a mixture of topics is read from the superposed image, and not by a linear reading of it.",
+   "statement": "theorem twoTopics_not_linear_reading : ¬ ∃ F : Multiset Bool → ℝ, NoInteraction F ∧ ∀ l : List Bool, F (l : Multiset Bool) = Real.log (predictive twoTopics l true)",
+   "audited": true
+  },
+  {
+   "id": "twoTopics_three",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "Three signs of the topic give 3281/3650.",
+   "statement": "theorem twoTopics_three : predictive twoTopics [true, true, true] true = 3281 / 3650",
+   "audited": true
+  },
+  {
+   "id": "twoTopics_not_quadratic_reading",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "Nor is the logarithm of the prediction a score without a term of three signs: what a mixture of topics says is not held by a linear and a quadratic reading of the image either.",
+   "statement": "theorem twoTopics_not_quadratic_reading : ¬ ∃ F : Multiset Bool → ℝ, IlmTheory.Pairs.PairsOnly F ∧ ∀ l : List Bool, F (l : Multiset Bool) = Real.log (predictive twoTopics l true)",
+   "audited": true
+  },
+  {
+   "id": "topicWeight_snoc",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "Reading one more sign multiplies the weight of each topic by the topic's weight for that sign.",
+   "statement": "theorem topicWeight_snoc (π : T → ℝ) (q : T → ι → ℝ) (l : List ι) (a : ι) (t : T) : topicWeight π q (l ++ [a]) t = topicWeight π q l t * q t a",
+   "audited": true
+  },
+  {
+   "id": "topicWeight_eq_exp_field",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The weight of a topic is the exponential of the logarithm of its prior plus one coordinate of the field of the past: the sum of the topic images of the signs read, as many numbers as there are topics.",
+   "statement": "theorem topicWeight_eq_exp_field (π : T → ℝ) (q : T → ι → ℝ) (hπ : ∀ t, 0 < π t) (hq : ∀ t a, 0 < q t a) (l : List ι) (t : T) : topicWeight π q l t = Real.exp (Real.log (π t) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) t)",
+   "audited": true
+  },
+  {
+   "id": "mixture_predictive_field",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "So a mixture of topics is predicted from a field of as many numbers as there are topics: every sign adds its topic image, and the prediction is the topics' own predictions mixed with the normalised exponentials of the field.",
+   "statement": "theorem mixture_predictive_field (π : T → ℝ) (q : T → ι → ℝ) (hπ : ∀ t, 0 < π t) (hq : ∀ t a, 0 < q t a) (l : List ι) (y : ι) : predictive (mixture π q) l y = ∑ t, Real.exp (Real.log (π t) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) t) / (∑ u, Real.exp (Real.log (π u) + IlmTheory.Pairs.field (topicImage q) (l : Multiset ι) u)) * q t y",
+   "audited": true
+  },
+  {
+   "id": "urn_exchangeable",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The order of the signs does not matter to it.",
+   "statement": "theorem urn_exchangeable (α : ℝ) (m : ι → ℝ) : Exchangeable (urn α m)",
+   "audited": true
+  },
+  {
+   "id": "urn_predictive",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "What a past says of the next sign: the sign's weight in the urn at the start plus the number of times it has been read, over the weight of the urn now. A linear reading of the superposed image of the past, of the probability itself and not of its logarithm.",
+   "statement": "theorem urn_predictive (α : ℝ) (m : ι → ℝ) (hα : 0 < α) (hm : ∀ a, 0 < m a) (l : List ι) (y : ι) : predictive (urn α m) l y = (α * m y + l.count y) / (α + l.length)",
+   "audited": true
+  },
+  {
+   "id": "joint_nil",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem joint_nil (w : T → ℝ) : joint w [] = ∑ t, w t",
+   "audited": true
+  },
+  {
+   "id": "joint_cons",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem joint_cons (w : T → ℝ) (f : T → ℝ) (fs : List (T → ℝ)) (h : step w f ≠ 0) : joint w (f :: fs) = step w f * joint (update w f) fs",
+   "audited": true
+  },
+  {
+   "id": "step_pos",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem step_pos (w f : T → ℝ) (hw : ∑ t, w t = 1) (hpos : ∀ t, 0 < w t) (hf : ∀ t, 0 < f t) : 0 < step w f",
+   "audited": true
+  },
+  {
+   "id": "update_sum",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The shares after an answer add up to one.",
+   "statement": "theorem update_sum (w f : T → ℝ) (h : step w f ≠ 0) : ∑ t, update w f t = 1",
+   "audited": true
+  },
+  {
+   "id": "update_pos",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem update_pos (w f : T → ℝ) (hw : ∑ t, w t = 1) (hpos : ∀ t, 0 < w t) (hf : ∀ t, 0 < f t) (t : T) : 0 < update w f t",
+   "audited": true
+  },
+  {
+   "id": "sequential_eq_joint",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**One model, question by question.** The estimates the mixture makes at each question with the shares as they then stand multiply to the mixture of what the topics give the whole run.",
+   "statement": "theorem sequential_eq_joint (fs : List (T → ℝ)) : ∀ w : T → ℝ, ∑ t, w t = 1 → (∀ t, 0 < w t) → (∀ f ∈ fs, ∀ t, 0 < f t) → sequential w fs = joint w fs",
+   "audited": true
+  },
+  {
+   "id": "share_cons",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "Updating the shares after each answer gives the shares of the whole run.",
+   "statement": "theorem share_cons (w : T → ℝ) (f : T → ℝ) (fs : List (T → ℝ)) (h : step w f ≠ 0) (t : T) : share w (f :: fs) t = share (update w f) fs t",
+   "audited": true
+  },
+  {
+   "id": "share_sum",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The shares after a run add up to one.",
+   "statement": "theorem share_sum (w : T → ℝ) (fs : List (T → ℝ)) (h : joint w fs ≠ 0) : ∑ t, share w fs t = 1",
+   "audited": true
+  },
+  {
+   "id": "prod_nonneg_of",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem prod_nonneg_of (fs : List (T → ℝ)) (hf : ∀ f ∈ fs, ∀ t, 0 ≤ f t) (t : T) : 0 ≤ (fs.map fun f => f t).prod",
+   "audited": true
+  },
+  {
+   "id": "prod_pos_of",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem prod_pos_of (fs : List (T → ℝ)) (hf : ∀ f ∈ fs, ∀ t, 0 < f t) (t : T) : 0 < (fs.map fun f => f t).prod",
+   "audited": true
+  },
+  {
+   "id": "joint_ge_topic",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The mixture gives a run at least what one topic gives it, times that topic's share.",
+   "statement": "theorem joint_ge_topic (w : T → ℝ) (fs : List (T → ℝ)) (hw : ∀ t, 0 ≤ w t) (hf : ∀ f ∈ fs, ∀ t, 0 ≤ f t) (t : T) : w t * (fs.map fun f => f t).prod ≤ joint w fs",
+   "audited": true
+  },
+  {
+   "id": "log_loss_within_share",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**What a topic costs.** Over any run of answers the mixture's loss is above the loss of any one topic by at most the cost of that topic's share, however long the run.",
+   "statement": "theorem log_loss_within_share (w : T → ℝ) (fs : List (T → ℝ)) (hw : ∀ t, 0 < w t) (hf : ∀ f ∈ fs, ∀ t, 0 < f t) (t : T) : -Real.log (joint w fs) ≤ -Real.log ((fs.map fun f => f t).prod) + Real.log (1 / w t)",
+   "audited": true
+  },
+  {
+   "id": "prod_eq_of_equal",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem prod_eq_of_equal (fs : List (T → ℝ)) (h : ∀ f ∈ fs, ∀ t s : T, f t = f s) (t s : T) : (fs.map fun f => f t).prod = (fs.map fun f => f s).prod",
+   "audited": true
+  },
+  {
+   "id": "joint_of_equal_topics",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "Topics that give every answer the same give the run what any one of them gives it.",
+   "statement": "theorem joint_of_equal_topics (w : T → ℝ) (fs : List (T → ℝ)) (hw : ∑ t, w t = 1) (h : ∀ f ∈ fs, ∀ t s : T, f t = f s) (t : T) : joint w fs = (fs.map fun f => f t).prod",
+   "audited": true
+  },
+  {
+   "id": "share_of_equal_topics",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**Why the topics must start apart.** Topics that give every answer the same cannot be told apart by any run of answers: the share of each after the run is its share before.",
+   "statement": "theorem share_of_equal_topics (w : T → ℝ) (fs : List (T → ℝ)) (hw : ∑ t, w t = 1) (h : ∀ f ∈ fs, ∀ t s : T, f t = f s) (t : T) (hP : (fs.map fun f => f t).prod ≠ 0) : share w fs t = w t",
+   "audited": true
+  },
+  {
+   "id": "hasDerivAt_squash",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem hasDerivAt_squash (z : ℝ) : HasDerivAt Mixer.squash (Mixer.squash z * (1 - Mixer.squash z)) z",
+   "audited": true
+  },
+  {
+   "id": "hasDerivAt_gives",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem hasDerivAt_gives (y : Bool) (z : ℝ) : HasDerivAt (gives y) (gives y z * (num y - Mixer.squash z)) z",
+   "audited": true
+  },
+  {
+   "id": "hasDerivAt_log_topic_term",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**How a topic's term learns.** Write the likelihood of a run as `A + B * gives y z`: `z` is one topic's exponent at one question whose answer was `y`, `B` is that topic's share times what it gave the other answers of the run, and `A` is what the other topics gave the run. The slope of the log likelihood in `z` is the topic's share after the run times (answer − the topic's estimate).",
+   "statement": "theorem hasDerivAt_log_topic_term (A B : ℝ) (y : Bool) (z : ℝ) (h : A + B * gives y z ≠ 0) : HasDerivAt (fun x => Real.log (A + B * gives y x)) (B * gives y z / (A + B * gives y z) * (num y - Mixer.squash z)) z",
+   "audited": true
+  },
+  {
+   "id": "one_topic_slope",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "With one topic only the slope is the familiar one: answer − estimate.",
+   "statement": "theorem one_topic_slope (B : ℝ) (y : Bool) (z : ℝ) (h : B * gives y z ≠ 0) : B * gives y z / (0 + B * gives y z) * (num y - Mixer.squash z) = num y - Mixer.squash z",
+   "audited": true
+  },
+  {
+   "id": "share_after_le_one",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**Beside a partner a term is moved less.** The share that multiplies a term's slope is at most one: `A` is what the others (other topics, or a learner trained apart) give the run.",
+   "statement": "theorem share_after_le_one {A w : ℝ} (hA : 0 ≤ A) (hw : 0 < w) : w / (A + w) ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "share_after_lt_one",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "It is below one as soon as the others give the run any weight at all.",
+   "statement": "theorem share_after_lt_one {A w : ℝ} (hA : 0 < A) (hw : 0 < w) : w / (A + w) < 1",
+   "audited": true
+  },
+  {
+   "id": "share_after_antitone",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The more the others give the run, the less the term is moved.",
+   "statement": "theorem share_after_antitone {A A' w : ℝ} (hA : 0 ≤ A) (h : A ≤ A') (hw : 0 < w) : w / (A' + w) ≤ w / (A + w)",
+   "audited": true
+  },
+  {
+   "id": "share_after_le_of_behind",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**A term that starts far behind is hardly moved.** If what the term gives the run is at most `ε` times what the others give it, its share is at most `ε`: a network that begins knowing nothing, beside a learner that already knows much, receives a slope `ε` times the slope it would receive alone.",
+   "statement": "theorem share_after_le_of_behind {A w ε : ℝ} (hA : 0 < A) (hw : 0 < w) (h : w ≤ ε * A) : w / (A + w) ≤ ε",
+   "audited": true
+  },
+  {
+   "id": "mixture_in_one_score",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "What a mixture with shares that are a softmax of scores gives a run, written in the score of one topic: `L t` is what topic `t` gave the run.",
+   "statement": "theorem mixture_in_one_score (a L : T → ℝ) (s : T) : ∑ t, Attention.weight a t * L t = (L s * Real.exp (a s) + ∑ t in Finset.univ.erase s, Real.exp (a t) * L t) / (Real.exp (a s) + ∑ t in Finset.univ.erase s, Real.exp (a t))",
+   "audited": true
+  },
+  {
+   "id": "hasDerivAt_log_share_score",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**How the shares learn.** As the score `x` of one topic moves, the log likelihood of a run moves by that topic's share after the run less its share before. `q` is what the topic gave the run, `b` what the other topics gave it weighted by the exponentials of their scores, `c` the sum of those exponentials (the form of `mixture_in_one_score`).",
+   "statement": "theorem hasDerivAt_log_share_score {q b c : ℝ} (hc : 0 < c) (x : ℝ) (hpos : 0 < q * Real.exp x + b) : HasDerivAt (fun u => Real.log ((q * Real.exp u + b) / (Real.exp u + c))) (q * Real.exp x / (q * Real.exp x + b) - Real.exp x / (Real.exp x + c)) x",
+   "audited": true
+  },
+  {
+   "id": "hasDerivAt_log_mixture_direction",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**What the shares want of the field.** Let the scores of the topics be read from a field, so that moving the field along one direction moves the score of topic `t` at the rate `d t`. Then the log likelihood of a run (`L t` what topic `t` gave it) moves at the rate of the sum over topics of (share after the run − share before) times `d t`.",
+   "statement": "theorem hasDerivAt_log_mixture_direction (a L d : T → ℝ) (hL : ∀ t, 0 < L t) : HasDerivAt (fun u => Real.log (∑ t, L t * Real.exp (a t + u * d t)) - Real.log (∑ t, (1 : ℝ) * Real.exp (a t + u * d t))) (∑ t, (tilt L a t - tilt (fun _ => (1 : ℝ)) a t) * d t) 0",
+   "audited": true
+  },
+  {
+   "id": "tilt_one_eq_weight",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The share before the run is the softmax of the scores.",
+   "statement": "theorem tilt_one_eq_weight (a : T → ℝ) (t : T) : tilt (fun _ => (1 : ℝ)) a t = Attention.weight a t",
+   "audited": true
+  },
+  {
+   "id": "tilt_eq_share_after",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The share after the run is the share before times what the topic gave the run, over what the mixture gave it.",
+   "statement": "theorem tilt_eq_share_after (a L : T → ℝ) (t : T) : tilt L a t = Attention.weight a t * L t / ∑ s, Attention.weight a s * L s",
+   "audited": true
+  },
+  {
+   "id": "meanPrediction_sum",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "The mean of predictions is a prediction: it sums to one.",
+   "statement": "theorem meanPrediction_sum [Fintype Y] (μ : Ω → ℝ) (p : Ω → Y → ℝ) (hμ : ∑ ω, μ ω = 1) (hp : ∀ ω, ∑ y, p ω y = 1) : ∑ y, meanPrediction μ p y = 1",
+   "audited": true
+  },
+  {
+   "id": "loss_of_mean_le_mean_loss",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**A mean of predictions loses no more than the mean of the losses.**",
+   "statement": "theorem loss_of_mean_le_mean_loss (μ : Ω → ℝ) (p : Ω → Y → ℝ) (hμ : ∑ ω, μ ω = 1) (hμ0 : ∀ ω, 0 ≤ μ ω) (y : Y) (hp : ∀ ω, 0 < p ω y) : -Real.log (meanPrediction μ p y) ≤ ∑ ω, μ ω * -Real.log (p ω y)",
+   "audited": true
+  },
+  {
+   "id": "mem_orders",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mem_orders {l π : List ι} : π ∈ orders l ↔ π.Perm l",
+   "audited": true
+  },
+  {
+   "id": "orders_of_perm",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "Two pasts with the same signs have the same orders.",
+   "statement": "theorem orders_of_perm {l l' : List ι} (h : l.Perm l') : orders l = orders l'",
+   "audited": true
+  },
+  {
+   "id": "self_mem_orders",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem self_mem_orders (l : List ι) : l ∈ orders l",
+   "audited": true
+  },
+  {
+   "id": "orders_card_pos",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem orders_card_pos (l : List ι) : 0 < ((orders l).card : ℝ)",
+   "audited": true
+  },
+  {
+   "id": "symmetrised_of_perm",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "The averaged reader says the same of two pasts with the same signs.",
+   "statement": "theorem symmetrised_of_perm (r : List ι → Y → ℝ) {l l' : List ι} (h : l.Perm l') (y : Y) : symmetrised r l y = symmetrised r l' y",
+   "audited": true
+  },
+  {
+   "id": "exists_reading_of_image_symmetrised",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**The averaged reader reads only the image.** Whatever the reader, what it says averaged over the orders of a past is one function of the superposed image of the past.",
+   "statement": "theorem exists_reading_of_image_symmetrised (r : List ι → Y → ℝ) : ∃ g : (ι → ℝ) → Y → ℝ, ∀ (l : List ι) (y : Y), symmetrised r l y = g (superposed (l : Multiset ι)) y",
+   "audited": true
+  },
+  {
+   "id": "symmetrised_sum",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "The averaged reader's predictions sum to one where the reader's do.",
+   "statement": "theorem symmetrised_sum [Fintype Y] (r : List ι → Y → ℝ) (l : List ι) (hr : ∀ π ∈ orders l, ∑ y, r π y = 1) : ∑ y, symmetrised r l y = 1",
+   "audited": true
+  },
+  {
+   "id": "symmetrised_of_order_free",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "Where the reader did not use the order, averaging over orders changes nothing.",
+   "statement": "theorem symmetrised_of_order_free (r : List ι → Y → ℝ) (l : List ι) (y : Y) (h : ∀ π ∈ orders l, r π y = r l y) : symmetrised r l y = r l y",
+   "audited": true
+  },
+  {
+   "id": "symmetrised_predictive_of_exchangeable",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "The exact reader of a source that does not depend on the order of its signs loses nothing when its past is shuffled.",
+   "statement": "theorem symmetrised_predictive_of_exchangeable (p : List ι → ℝ) (hp : Exchangeable p) (l : List ι) (y : ι) : symmetrised (predictive p) l y = predictive p l y",
+   "audited": true
+  },
+  {
+   "id": "loss_of_symmetrised_le",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**The averaged reader loses no more than the reader does on a shuffled past.** Its loss on an answer is at most the mean, over the orders of the past, of the reader's loss.",
+   "statement": "theorem loss_of_symmetrised_le (r : List ι → Y → ℝ) (l : List ι) (y : Y) (hr : ∀ π ∈ orders l, 0 < r π y) : -Real.log (symmetrised r l y) ≤ (∑ π in orders l, -Real.log (r π y)) / (orders l).card",
+   "audited": true
+  },
+  {
+   "id": "exists_bag_reader_within_shuffled_loss",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**What a shuffled past certifies.** For any reader of a context and a past, there is a reader of the context and the superposed image of the past, a prediction for every image, whose loss on every case is at most the first reader's mean loss over the orders of the past. The loss of a trained reader on shuffled pasts is an upper bound on the loss of the best reader of a bag.",
+   "statement": "theorem exists_bag_reader_within_shuffled_loss {C : Type*} [Fintype Y] (r : C → List ι → Y → ℝ) (hsum : ∀ c π, ∑ y, r c π y = 1) (hpos : ∀ c π y, 0 < r c π y) : ∃ g : C → (ι → ℝ) → Y → ℝ, (∀ c (l : List ι), ∑ y, g c (superposed (l : Multiset ι)) y = 1) ∧ ∀ c (l : List ι) y, -Real.log (g c (superposed (l : Multiset ι)) y) ≤ (∑ π in orders l, -Real.log (r c π y)) / (orders l).card",
+   "audited": true
+  },
+  {
+   "id": "bag_reader_expected_loss_le",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "The same over any weighted set of cases: the mean loss of that reader of the image is at most the mean loss of the first reader with the pasts shuffled.",
+   "statement": "theorem bag_reader_expected_loss_le {C K : Type*} [Fintype Y] [Fintype K] (r : C → List ι → Y → ℝ) (hsum : ∀ c π, ∑ y, r c π y = 1) (hpos : ∀ c π y, 0 < r c π y) : ∃ g : C → (ι → ℝ) → Y → ℝ, (∀ c (l : List ι), ∑ y, g c (superposed (l : Multiset ι)) y = 1) ∧ ∀ (ρ : K → ℝ) (ctx : K → C) (past : K → List ι) (next : K → Y), (∀ k, 0 ≤ ρ k) → ∑ k, ρ k * -Real.log (g (ctx k) (superposed (past k : Multiset ι)) (next k)) ≤ ∑ k, ρ k * ((∑ π in orders (past k), -Real.log (r (ctx k) π (next k))) / (orders (past k)).card)",
+   "audited": true
+  },
+  {
+   "id": "order_worth_le",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**What order is worth, bounded.** If a reader's loss is `inOrder` with pasts as they stood and a reader of the image has loss at most `shuffled`, that reader of the image is behind the first by at most the rise under shuffling.",
+   "statement": "theorem order_worth_le {bag inOrder shuffled : ℝ} (h : bag ≤ shuffled) : bag - inOrder ≤ shuffled - inOrder",
+   "audited": true
+  },
+  {
+   "id": "exists_bag_reader_equal_on_sorted",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**A rise under shuffling does not show that order is needed.** On pasts that stand in sorted order, every reader is equalled by one reading of the image, whatever the reader does to pasts in other orders.",
+   "statement": "theorem exists_bag_reader_equal_on_sorted (r : List ι → Y → ℝ) : ∃ g : (ι → ℝ) → Y → ℝ, ∀ (l : List ι) (y : Y), l.Sorted (· ≤ ·) → r l y = g (superposed (l : Multiset ι)) y",
+   "audited": true
+  },
+  {
+   "id": "orders_false_true",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem orders_false_true : orders [false, true] = {[false, true], [true, false]}",
+   "audited": true
+  },
+  {
+   "id": "shuffled_loss_can_overstate",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**The bound has one side.** On the past `[false, true]` followed by `true` the fussy reader loses nothing; shuffled, it loses half a bit on average (its loss is `log 2` in one of the two orders); yet a reader of the image that says what the fussy reader says of the sorted past loses nothing there either. A rise under shuffling is a bound on what order is worth, and not a measurement of it.",
+   "statement": "theorem shuffled_loss_can_overstate : -Real.log (fussy [false, true] true) = 0 ∧ (∑ π in orders [false, true], -Real.log (fussy π true)) / (orders [false, true]).card = Real.log 2 / 2 ∧ ∃ g : (Bool → ℝ) → Bool → ℝ, -Real.log (g (superposed (([false, true] : List Bool) : Multiset Bool)) true) = 0",
+   "audited": true
+  },
+  {
+   "id": "squares_eq_quadratic",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "**Squares of linear readings are a quadratic reading of the field.**",
+   "statement": "theorem squares_eq_quadratic (v : H → ℝ) (a : H → n → ℝ) (φ : n → ℝ) : ∑ k, v k * (a k ⬝ᵥ φ) ^ 2 = φ ⬝ᵥ (formOf v a *ᵥ φ)",
+   "audited": true
+  },
+  {
+   "id": "formOf_symm",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "The form is symmetric.",
+   "statement": "theorem formOf_symm (v : H → ℝ) (a : H → n → ℝ) : (formOf v a).IsSymm",
+   "audited": true
+  },
+  {
+   "id": "squares_read_pair_terms",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "**Hidden squares read pair terms.** Over a field that is the sum of its signs' images, `H` units give every pair of signs present the term of their form.",
+   "statement": "theorem squares_read_pair_terms {ι : Type*} (e : ι → n → ℝ) (v : H → ℝ) (a : H → n → ℝ) (h : Multiset ι) : ∑ k, v k * (a k ⬝ᵥ field e h) ^ 2 = pairSum (fun x y => e x ⬝ᵥ (formOf v a *ᵥ e y)) h",
+   "audited": true
+  },
+  {
+   "id": "symmetric_is_squares",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "**Every symmetric form is read by as many units as the field has numbers.**",
+   "statement": "theorem symmetric_is_squares [DecidableEq n] (M : Matrix n n ℝ) (hM : M.IsSymm) : ∃ (v : n → ℝ) (a : n → n → ℝ), ∀ φ : n → ℝ, φ ⬝ᵥ (M *ᵥ φ) = ∑ k, v k * (a k ⬝ᵥ φ) ^ 2",
+   "audited": true
+  },
+  {
+   "id": "every_pair_table_of_a_field_by_squares",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "So whatever a field of `d` numbers holds of pairs of signs through a symmetric form, `d` hidden units with a square give.",
+   "statement": "theorem every_pair_table_of_a_field_by_squares [DecidableEq n] {ι : Type*} (e : ι → n → ℝ) (M : Matrix n n ℝ) (hM : M.IsSymm) : ∃ (v : n → ℝ) (a : n → n → ℝ), ∀ h : Multiset ι, pairSum (fun x y => e x ⬝ᵥ (M *ᵥ e y)) h = ∑ k, v k * (a k ⬝ᵥ field e h) ^ 2",
+   "audited": true
+  },
+  {
+   "id": "one_unit_reads_agreement_along",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "**One unit reads agreement along its direction.** Two images that the unit reads as `1` and `-1`: the unit gives the fields of two that agree the value `4` and the field of two that differ `0`, while every linear reading gives the mixed pair the mean of the two agreeing ones.",
+   "statement": "theorem one_unit_reads_agreement_along (a p q : n → ℝ) (hp : a ⬝ᵥ p = 1) (hq : a ⬝ᵥ q = -1) : (a ⬝ᵥ (p + p)) ^ 2 = 4 ∧ (a ⬝ᵥ (q + q)) ^ 2 = 4 ∧ (a ⬝ᵥ (p + q)) ^ 2 = 0 ∧ ∀ w : n → ℝ, w ⬝ᵥ (p + q) = (w ⬝ᵥ (p + p) + w ⬝ᵥ (q + q)) / 2",
+   "audited": true
+  },
+  {
+   "id": "card_pos",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem card_pos (G : Type*) [Group G] [Fintype G] : (0 : ℝ) < Fintype.card G",
+   "audited": true
+  },
+  {
+   "id": "averaged_smul",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**The averaged reader cannot see the rearrangements.**",
+   "statement": "theorem averaged_smul (r : X → Y → ℝ) (h : G) (x : X) (y : Y) : averaged G r (h • x) y = averaged G r x y",
+   "audited": true
+  },
+  {
+   "id": "averaged_of_mem_orbit",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "It reads only the orbit of the past: two pasts that the group carries into one another get the same prediction.",
+   "statement": "theorem averaged_of_mem_orbit (r : X → Y → ℝ) {x x' : X} (h : x' ∈ MulAction.orbit G x) (y : Y) : averaged G r x' y = averaged G r x y",
+   "audited": true
+  },
+  {
+   "id": "averaged_sum",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "The averaged reader gives a prediction: it sums to one.",
+   "statement": "theorem averaged_sum [Fintype Y] (r : X → Y → ℝ) (x : X) (hr : ∀ x, ∑ y, r x y = 1) : ∑ y, averaged G r x y = 1",
+   "audited": true
+  },
+  {
+   "id": "averaged_of_blind",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "A reader that could not see the rearrangements is its own average.",
+   "statement": "theorem averaged_of_blind (r : X → Y → ℝ) (hr : ∀ (g : G) x, r (g • x) = r x) (x : X) (y : Y) : averaged G r x y = r x y",
+   "audited": true
+  },
+  {
+   "id": "loss_of_averaged_le",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**The averaged reader loses no more than the reader does on a rearranged past**: its loss on an answer is at most the mean, over the group, of the reader's loss on the rearranged past.",
+   "statement": "theorem loss_of_averaged_le (r : X → Y → ℝ) (x : X) (y : Y) (hr : ∀ g : G, 0 < r (g • x) y) : -Real.log (averaged G r x y) ≤ (∑ g : G, -Real.log (r (g • x) y)) / Fintype.card G",
+   "audited": true
+  },
+  {
+   "id": "exists_blind_reader_within_mean_loss",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**What a rearranged past certifies.** For any reader there is a reader that cannot see the group's rearrangements, a prediction for every past, whose loss on every case is at most the first reader's mean loss over the rearrangements of the past.",
+   "statement": "theorem exists_blind_reader_within_mean_loss [Fintype Y] (r : X → Y → ℝ) (hsum : ∀ x, ∑ y, r x y = 1) (hpos : ∀ x y, 0 < r x y) : ∃ r' : X → Y → ℝ, (∀ (g : G) x, r' (g • x) = r' x) ∧ (∀ x, ∑ y, r' x y = 1) ∧ ∀ x y, -Real.log (r' x y) ≤ (∑ g : G, -Real.log (r (g • x) y)) / Fintype.card G",
+   "audited": true
+  },
+  {
+   "id": "blind_reader_expected_loss_le",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "The same over any weighted set of cases: the mean loss of that blind reader is at most the mean loss of the first reader with the pasts rearranged.",
+   "statement": "theorem blind_reader_expected_loss_le {K : Type*} [Fintype K] [Fintype Y] (r : X → Y → ℝ) (hsum : ∀ x, ∑ y, r x y = 1) (hpos : ∀ x y, 0 < r x y) : ∃ r' : X → Y → ℝ, (∀ (g : G) x, r' (g • x) = r' x) ∧ (∀ x, ∑ y, r' x y = 1) ∧ ∀ (ρ : K → ℝ) (past : K → X) (next : K → Y), (∀ k, 0 ≤ ρ k) → ∑ k, ρ k * -Real.log (r' (past k) (next k)) ≤ ∑ k, ρ k * ((∑ g : G, -Real.log (r (g • past k) (next k))) / Fintype.card G)",
+   "audited": true
+  },
+  {
+   "id": "blind_to_subgroup",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "A reader blind to a group of rearrangements is blind to every part of it.",
+   "statement": "theorem blind_to_subgroup (H : Subgroup G) (r : X → Y → ℝ) (hr : ∀ (g : G) x, r (g • x) = r x) : ∀ (h : H) x, r (h • x) = r x",
+   "audited": true
+  },
+  {
+   "id": "bound_for_larger_group",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**Fewer rearrangements, more left to read.** Whatever bounds from below a quantity of every reader blind to a part of the group bounds it for every reader blind to the whole group: the best reader of what the smaller group leaves loses no more than the best reader of what the larger leaves.",
+   "statement": "theorem bound_for_larger_group (H : Subgroup G) (L : (X → Y → ℝ) → ℝ) (b : ℝ) (hb : ∀ r, (∀ (h : H) x, r (h • x) = r x) → b ≤ L r) : ∀ r, (∀ (g : G) x, r (g • x) = r x) → b ≤ L r",
+   "audited": true
+  },
+  {
+   "id": "sum_eval",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "Summed over all ways of making the draws, what one draw contributes is the sum over the group, as many times as the other draws can be made.",
+   "statement": "theorem sum_eval (i : ι) (f : G → ℝ) : ∑ ω : ι → G, f (ω i) = (Fintype.card ({j // j ≠ i} → G) : ℝ) * ∑ g, f g",
+   "audited": true
+  },
+  {
+   "id": "card_draws",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem card_draws (i : ι) : (Fintype.card (ι → G) : ℝ) = Fintype.card G * Fintype.card ({j // j ≠ i} → G)",
+   "audited": true
+  },
+  {
+   "id": "mean_of_sampled",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**The mean of the sampled reader over the draws is the reader averaged over the whole group.**",
+   "statement": "theorem mean_of_sampled [Nonempty ι] (r : X → Y → ℝ) (x : X) (y : Y) : (∑ ω : ι → G, sampled r ω x y) / Fintype.card (ι → G) = averaged G r x y",
+   "audited": true
+  },
+  {
+   "id": "loss_of_averaged_le_mean_sampled_loss",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**A few rearrangements averaged still give an upper bound, on average.** The loss of the reader averaged over the whole group is at most the mean, over the draws, of the loss of the reader averaged over the rearrangements drawn.",
+   "statement": "theorem loss_of_averaged_le_mean_sampled_loss [Nonempty ι] (r : X → Y → ℝ) (x : X) (y : Y) (hr : ∀ g : G, 0 < r (g • x) y) : -Real.log (averaged G r x y) ≤ (∑ ω : ι → G, -Real.log (sampled r ω x y)) / Fintype.card (ι → G)",
    "audited": true
   }
  ],
@@ -5087,6 +6215,10 @@
    "target": "pooled_right_by_majority"
   },
   {
+   "source": "card_pos",
+   "target": "page_rate_log_ratio_nonpos"
+  },
+  {
    "source": "no_reading_beats_table",
    "target": "table_is_best"
   },
@@ -5357,6 +6489,10 @@
   {
    "source": "weight_sum",
    "target": "attend_norm_le"
+  },
+  {
+   "source": "card_pos",
+   "target": "weight_of_lead"
   },
   {
    "source": "weight_pos",
@@ -5643,8 +6779,48 @@
    "target": "endpoint_mass_identified"
   },
   {
+   "source": "card_pos",
+   "target": "mean_score_le_kept_share"
+  },
+  {
    "source": "same_endpoint_mass_same_marginal",
    "target": "statistic_identifiable_iff"
+  },
+  {
+   "source": "gain_eq_rescue_sub_harm",
+   "target": "gain_le_exclusive"
+  },
+  {
+   "source": "harm_nonneg",
+   "target": "gain_le_exclusive"
+  },
+  {
+   "source": "rescue_le_exclusive",
+   "target": "gain_le_exclusive"
+  },
+  {
+   "source": "gain_eq_rescue_sub_harm",
+   "target": "neg_exclusive_le_gain"
+  },
+  {
+   "source": "harm_le_exclusive",
+   "target": "neg_exclusive_le_gain"
+  },
+  {
+   "source": "rescue_nonneg",
+   "target": "neg_exclusive_le_gain"
+  },
+  {
+   "source": "beats_fixed_iff_reversal",
+   "target": "no_reversal_no_gain"
+  },
+  {
+   "source": "gain_sub_reference",
+   "target": "gain_ge_reference"
+  },
+  {
+   "source": "stops_before_first_bad",
+   "target": "fixed_sequence_gain_nonneg"
   },
   {
    "source": "sq_nonneg",
@@ -5673,9 +6849,377 @@
   {
    "source": "blind_twin_quarter",
    "target": "blind_twin_likelihood"
+  },
+  {
+   "source": "no_interaction_explicit",
+   "target": "pairsOnly_step"
+  },
+  {
+   "source": "pairSum_cons",
+   "target": "pairsOnly_explicit"
+  },
+  {
+   "source": "pairTerm_comm",
+   "target": "pairsOnly_explicit"
+  },
+  {
+   "source": "pairsOnly_step",
+   "target": "pairsOnly_explicit"
+  },
+  {
+   "source": "pairSum_cons",
+   "target": "pairsOnly_iff_singles_and_pairs"
+  },
+  {
+   "source": "pairSum_smul",
+   "target": "pairsOnly_iff_singles_and_pairs"
+  },
+  {
+   "source": "pairTerm_comm",
+   "target": "pairsOnly_iff_singles_and_pairs"
+  },
+  {
+   "source": "pairsOnly_explicit",
+   "target": "pairsOnly_iff_singles_and_pairs"
+  },
+  {
+   "source": "sum_is_reading_of_superposed",
+   "target": "pairSum_eq_quadratic"
+  },
+  {
+   "source": "pairSum_eq_quadratic",
+   "target": "pairsOnly_iff_quadratic_reading"
+  },
+  {
+   "source": "pairsOnly_iff_singles_and_pairs",
+   "target": "pairsOnly_iff_quadratic_reading"
+  },
+  {
+   "source": "sum_is_reading_of_superposed",
+   "target": "pairsOnly_iff_quadratic_reading"
+  },
+  {
+   "source": "pairsOnly_iff_third_difference",
+   "target": "cube_not_pairsOnly"
+  },
+  {
+   "source": "field_cons",
+   "target": "linear_reading_of_field"
+  },
+  {
+   "source": "field_cons",
+   "target": "quadratic_reading_of_field"
+  },
+  {
+   "source": "linear_reading_of_field",
+   "target": "quadratic_reading_of_field"
+  },
+  {
+   "source": "pairSum_cons",
+   "target": "quadratic_reading_of_field"
+  },
+  {
+   "source": "linear_reading_of_field",
+   "target": "quadratic_reading_of_field_pairsOnly"
+  },
+  {
+   "source": "pairSum_cons",
+   "target": "quadratic_reading_of_field_pairsOnly"
+  },
+  {
+   "source": "quadratic_reading_of_field",
+   "target": "quadratic_reading_of_field_pairsOnly"
+  },
+  {
+   "source": "predictive_of_perm",
+   "target": "predictive_of_same_bag"
+  },
+  {
+   "source": "predictive_of_same_bag",
+   "target": "exists_reading_of_image"
+  },
+  {
+   "source": "superposed_injective",
+   "target": "exists_reading_of_image"
+  },
+  {
+   "source": "mixture_append",
+   "target": "mixture_predictive"
+  },
+  {
+   "source": "mixture_eq_sum_topicWeight",
+   "target": "topic_shares_sum"
+  },
+  {
+   "source": "sum_is_reading_of_superposed",
+   "target": "topicWeight_eq_exp"
+  },
+  {
+   "source": "mixture_eq_sum_topicWeight",
+   "target": "mixture_predictive_softmax"
+  },
+  {
+   "source": "mixture_predictive",
+   "target": "mixture_predictive_softmax"
+  },
+  {
+   "source": "topicWeight_eq_exp",
+   "target": "mixture_predictive_softmax"
+  },
+  {
+   "source": "twoTopics_saturates",
+   "target": "twoTopics_second_witness_says_less"
+  },
+  {
+   "source": "twoTopics_saturates",
+   "target": "twoTopics_not_linear_reading"
+  },
+  {
+   "source": "pairsOnly_iff_third_difference",
+   "target": "twoTopics_not_quadratic_reading"
+  },
+  {
+   "source": "twoTopics_saturates",
+   "target": "twoTopics_not_quadratic_reading"
+  },
+  {
+   "source": "twoTopics_three",
+   "target": "twoTopics_not_quadratic_reading"
+  },
+  {
+   "source": "field_cons",
+   "target": "topicWeight_eq_exp_field"
+  },
+  {
+   "source": "mixture_eq_sum_topicWeight",
+   "target": "mixture_predictive_field"
+  },
+  {
+   "source": "mixture_predictive",
+   "target": "mixture_predictive_field"
+  },
+  {
+   "source": "topicWeight_eq_exp_field",
+   "target": "mixture_predictive_field"
+  },
+  {
+   "source": "step_pos",
+   "target": "update_pos"
+  },
+  {
+   "source": "joint_cons",
+   "target": "sequential_eq_joint"
+  },
+  {
+   "source": "joint_nil",
+   "target": "sequential_eq_joint"
+  },
+  {
+   "source": "step_pos",
+   "target": "sequential_eq_joint"
+  },
+  {
+   "source": "update_pos",
+   "target": "sequential_eq_joint"
+  },
+  {
+   "source": "update_sum",
+   "target": "sequential_eq_joint"
+  },
+  {
+   "source": "joint_cons",
+   "target": "share_cons"
+  },
+  {
+   "source": "prod_nonneg_of",
+   "target": "joint_ge_topic"
+  },
+  {
+   "source": "joint_ge_topic",
+   "target": "log_loss_within_share"
+  },
+  {
+   "source": "prod_pos_of",
+   "target": "log_loss_within_share"
+  },
+  {
+   "source": "prod_eq_of_equal",
+   "target": "joint_of_equal_topics"
+  },
+  {
+   "source": "joint_of_equal_topics",
+   "target": "share_of_equal_topics"
+  },
+  {
+   "source": "hasDerivAt_squash",
+   "target": "hasDerivAt_gives"
+  },
+  {
+   "source": "hasDerivAt_gives",
+   "target": "hasDerivAt_log_topic_term"
+  },
+  {
+   "source": "route_score_derivative",
+   "target": "hasDerivAt_log_share_score"
+  },
+  {
+   "source": "logZ_line_deriv",
+   "target": "hasDerivAt_log_mixture_direction"
+  },
+  {
+   "source": "mem_orders",
+   "target": "orders_of_perm"
+  },
+  {
+   "source": "self_mem_orders",
+   "target": "orders_card_pos"
+  },
+  {
+   "source": "orders_of_perm",
+   "target": "symmetrised_of_perm"
+  },
+  {
+   "source": "superposed_injective",
+   "target": "exists_reading_of_image_symmetrised"
+  },
+  {
+   "source": "symmetrised_of_perm",
+   "target": "exists_reading_of_image_symmetrised"
+  },
+  {
+   "source": "orders_card_pos",
+   "target": "symmetrised_sum"
+  },
+  {
+   "source": "orders_card_pos",
+   "target": "symmetrised_of_order_free"
+  },
+  {
+   "source": "predictive_of_perm",
+   "target": "symmetrised_predictive_of_exchangeable"
+  },
+  {
+   "source": "symmetrised_of_order_free",
+   "target": "symmetrised_predictive_of_exchangeable"
+  },
+  {
+   "source": "orders_card_pos",
+   "target": "loss_of_symmetrised_le"
+  },
+  {
+   "source": "exists_reading_of_image_symmetrised",
+   "target": "exists_bag_reader_within_shuffled_loss"
+  },
+  {
+   "source": "loss_of_symmetrised_le",
+   "target": "exists_bag_reader_within_shuffled_loss"
+  },
+  {
+   "source": "symmetrised_sum",
+   "target": "exists_bag_reader_within_shuffled_loss"
+  },
+  {
+   "source": "exists_bag_reader_within_shuffled_loss",
+   "target": "bag_reader_expected_loss_le"
+  },
+  {
+   "source": "superposed_injective",
+   "target": "exists_bag_reader_equal_on_sorted"
+  },
+  {
+   "source": "mem_orders",
+   "target": "orders_false_true"
+  },
+  {
+   "source": "exists_bag_reader_equal_on_sorted",
+   "target": "shuffled_loss_can_overstate"
+  },
+  {
+   "source": "orders_false_true",
+   "target": "shuffled_loss_can_overstate"
+  },
+  {
+   "source": "quadratic_reading_of_field",
+   "target": "squares_read_pair_terms"
+  },
+  {
+   "source": "squares_eq_quadratic",
+   "target": "squares_read_pair_terms"
+  },
+  {
+   "source": "squares_eq_quadratic",
+   "target": "symmetric_is_squares"
+  },
+  {
+   "source": "quadratic_reading_of_field",
+   "target": "every_pair_table_of_a_field_by_squares"
+  },
+  {
+   "source": "symmetric_is_squares",
+   "target": "every_pair_table_of_a_field_by_squares"
+  },
+  {
+   "source": "averaged_smul",
+   "target": "averaged_of_mem_orbit"
+  },
+  {
+   "source": "card_pos",
+   "target": "averaged_sum"
+  },
+  {
+   "source": "card_pos",
+   "target": "averaged_of_blind"
+  },
+  {
+   "source": "card_pos",
+   "target": "loss_of_averaged_le"
+  },
+  {
+   "source": "loss_of_mean_le_mean_loss",
+   "target": "loss_of_averaged_le"
+  },
+  {
+   "source": "averaged_smul",
+   "target": "exists_blind_reader_within_mean_loss"
+  },
+  {
+   "source": "averaged_sum",
+   "target": "exists_blind_reader_within_mean_loss"
+  },
+  {
+   "source": "loss_of_averaged_le",
+   "target": "exists_blind_reader_within_mean_loss"
+  },
+  {
+   "source": "exists_blind_reader_within_mean_loss",
+   "target": "blind_reader_expected_loss_le"
+  },
+  {
+   "source": "blind_to_subgroup",
+   "target": "bound_for_larger_group"
+  },
+  {
+   "source": "card_draws",
+   "target": "mean_of_sampled"
+  },
+  {
+   "source": "sum_eval",
+   "target": "mean_of_sampled"
+  },
+  {
+   "source": "card_pos",
+   "target": "loss_of_averaged_le_mean_sampled_loss"
+  },
+  {
+   "source": "loss_of_mean_le_mean_loss",
+   "target": "loss_of_averaged_le_mean_sampled_loss"
+  },
+  {
+   "source": "mean_of_sampled",
+   "target": "loss_of_averaged_le_mean_sampled_loss"
   }
  ],
- "audited": 535,
+ "audited": 715,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -5721,7 +7265,14 @@
   "Exchange",
   "Routes",
   "OpeningChoice",
+  "Selector",
   "ScopePairs",
-  "SpanEnd"
+  "SpanEnd",
+  "Pairs",
+  "Bag",
+  "Topics",
+  "Shuffle",
+  "Hidden",
+  "Orbit"
  ]
 }

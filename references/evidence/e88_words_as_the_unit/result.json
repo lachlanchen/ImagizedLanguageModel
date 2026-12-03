@@ -1,0 +1,314 @@
+{
+ "protocol": "references/words_as_the_unit_protocol.md",
+ "seed": 88,
+ "orders": 4,
+ "segmenter": "jieba 0.42.1, default dictionary and mode",
+ "targets_per_case": 8,
+ "near_window": 16,
+ "texts": {
+  "own": {
+   "cases": 800,
+   "reproduced": {
+    "cases": 40,
+    "largest_difference_bits": 1.9766305396906603e-05
+   },
+   "units": {
+    "W": {
+     "units": 96281,
+     "units_a_case": 120.35125,
+     "mean_tokens": 1.4794300017656652,
+     "share_of_single_tokens": 0.6934286100061279,
+     "share_of_tokens_in_single_token_units": 0.46871336202357466,
+     "longest": 27,
+     "lengths": {
+      "1": 66764,
+      "2": 18197,
+      "3": 7587,
+      "4": 2674,
+      "5": 736,
+      "6": 237,
+      "7": 29,
+      "8": 45
+     }
+    },
+    "C": {
+     "units": 14266,
+     "units_a_case": 17.8325,
+     "mean_tokens": 9.984648815365205,
+     "share_of_single_tokens": 0.006729286415253049,
+     "share_of_tokens_in_single_token_units": 0.0006739632549617034,
+     "longest": 100,
+     "lengths": {
+      "1": 96,
+      "2": 1590,
+      "3": 620,
+      "4": 711,
+      "5": 856,
+      "6": 1006,
+      "7": 1039,
+      "8": 970
+     }
+    }
+   },
+   "far_context_is_worth": {
+    "mean": 1.5489870367569938,
+    "low": 1.4431648113358417,
+    "high": 1.6630799837943353
+   },
+   "bits_per_token": {
+    "A": 2.70988309635164,
+    "N16": 4.258870133108633,
+    "R16": 4.720377833916456,
+    "W": 3.4788458886204374,
+    "WR": 3.500996492514263,
+    "C": 2.921335255014656,
+    "CR": 2.9110251836414744
+   },
+   "bits_per_token_one_order": {
+    "W": 3.629680534570692,
+    "WR": 3.7473970023110543,
+    "C": 3.0358244330291266,
+    "CR": 3.0867963964433627
+   },
+   "share_kept": {
+    "W": {
+     "share": 0.5035705438318443,
+     "low": 0.47893605285788365,
+     "high": 0.5285903598141233
+    },
+    "WR": {
+     "share": 0.4892704862017941,
+     "low": 0.46613177652964843,
+     "high": 0.514186198805817
+    },
+    "C": {
+     "share": 0.8634900398484163,
+     "low": 0.8422562078131373,
+     "high": 0.883632785968396
+    },
+    "CR": {
+     "share": 0.8701460486648411,
+     "low": 0.8523757377564727,
+     "high": 0.8879959185063819
+    }
+   },
+   "share_kept_one_order": {
+    "W": {
+     "share": 0.406194231202368,
+     "low": 0.37742412314105234,
+     "high": 0.4329221173888767
+    },
+    "WR": {
+     "share": 0.3301984578698701,
+     "low": 0.3033340353186348,
+     "high": 0.35433160945893266
+    },
+    "C": {
+     "share": 0.7895777505279267,
+     "low": 0.7674490987187497,
+     "high": 0.8125647996756312
+    },
+    "CR": {
+     "share": 0.7566711075382272,
+     "low": 0.7373317188915054,
+     "high": 0.7764475670408424
+    }
+   },
+   "share_kept_from_the_control": {
+    "W": {
+     "share": 0.61752558815439,
+     "low": 0.5956639087490679,
+     "high": 0.6394952783464745
+    },
+    "WR": {
+     "share": 0.6065080990359378,
+     "low": 0.5882415517999119,
+     "high": 0.6257095722447067
+    },
+    "C": {
+     "share": 0.8948258084380092,
+     "low": 0.8789342767492481,
+     "high": 0.9109168538949722
+    },
+    "CR": {
+     "share": 0.8999539349536098,
+     "low": 0.8866274043402945,
+     "high": 0.9131158771071096
+    }
+   },
+   "words_below_other_cuts_bits": {
+    "mean": 0.022150603893825647,
+    "low": -0.003725686832813715,
+    "high": 0.04684126508864614
+   },
+   "clauses_below_other_cuts_bits": {
+    "mean": -0.010310071373182019,
+    "low": -0.03133949188783237,
+    "high": 0.009813212539894525
+   },
+   "fixed_runs_at_the_mean_length": {
+    "W": 0.38613094271265513,
+    "C": 0.8325901953682192
+   }
+  },
+  "wikipedia": {
+   "cases": 400,
+   "reproduced": {
+    "cases": 40,
+    "largest_difference_bits": 3.435409335317274e-05
+   },
+   "units": {
+    "W": {
+     "units": 37673,
+     "units_a_case": 94.1825,
+     "mean_tokens": 2.0928251002043905,
+     "share_of_single_tokens": 0.44299631035489606,
+     "share_of_tokens_in_single_token_units": 0.2116738328069708,
+     "longest": 11,
+     "lengths": {
+      "1": 16689,
+      "2": 9286,
+      "3": 6481,
+      "4": 3195,
+      "5": 1187,
+      "6": 580,
+      "7": 152,
+      "8": 72
+     }
+    },
+    "C": {
+     "units": 6148,
+     "units_a_case": 15.37,
+     "mean_tokens": 12.824170461938841,
+     "share_of_single_tokens": 0.006018217306441119,
+     "share_of_tokens_in_single_token_units": 0.00046928706416549343,
+     "longest": 61,
+     "lengths": {
+      "1": 37,
+      "2": 86,
+      "3": 168,
+      "4": 261,
+      "5": 341,
+      "6": 455,
+      "7": 351,
+      "8": 410
+     }
+    }
+   },
+   "far_context_is_worth": {
+    "mean": 1.024498547848954,
+    "low": 0.938684383161986,
+    "high": 1.1217065799783659
+   },
+   "bits_per_token": {
+    "A": 5.084770192099862,
+    "N16": 6.109268739948816,
+    "R16": 5.592557380641108,
+    "W": 5.224479735505545,
+    "WR": 5.270252615000557,
+    "C": 5.08722487187852,
+    "CR": 5.076418767129195
+   },
+   "bits_per_token_one_order": {
+    "W": 5.341884466413768,
+    "WR": 5.436549324584356,
+    "C": 5.156343532277036,
+    "CR": 5.182647462062672
+   },
+   "share_kept": {
+    "W": {
+     "share": 0.8636312919144515,
+     "low": 0.8217656578668975,
+     "high": 0.9072547210979377
+    },
+    "WR": {
+     "share": 0.8189529665121182,
+     "low": 0.7758633526423947,
+     "high": 0.8576183446212023
+    },
+    "C": {
+     "share": 0.9976040182938164,
+     "low": 0.9720770273292101,
+     "high": 1.0220307059693077
+    },
+    "CR": {
+     "share": 1.00815171967613,
+     "low": 0.9855511022794804,
+     "high": 1.0326410291912538
+    }
+   },
+   "share_kept_one_order": {
+    "W": {
+     "share": 0.7490340275701258,
+     "low": 0.7071279585802779,
+     "high": 0.791958234822857
+    },
+    "WR": {
+     "share": 0.656632863733099,
+     "low": 0.6099951923633535,
+     "high": 0.7018578823788062
+    },
+    "C": {
+     "share": 0.9301381731311861,
+     "low": 0.9029417266086776,
+     "high": 0.9563202462314111
+    },
+    "CR": {
+     "share": 0.9044632418773901,
+     "low": 0.8760243951305471,
+     "high": 0.9300622735471289
+    }
+   },
+   "share_kept_from_the_control": {
+    "W": {
+     "share": 0.7248659545605417,
+     "low": 0.6453724413981214,
+     "high": 0.8043882167223754
+    },
+    "WR": {
+     "share": 0.6347240988226912,
+     "low": 0.5519558414864403,
+     "high": 0.7037739498762022
+    },
+    "C": {
+     "share": 0.9951659281012795,
+     "low": 0.9508353778701313,
+     "high": 1.046040719633195
+    },
+    "CR": {
+     "share": 1.016446702790314,
+     "low": 0.9657522195989713,
+     "high": 1.0714196338233672
+    }
+   },
+   "words_below_other_cuts_bits": {
+    "mean": 0.04577287949501373,
+    "low": 0.014786383664654925,
+    "high": 0.0738441798021541
+   },
+   "clauses_below_other_cuts_bits": {
+    "mean": -0.010806104749324601,
+    "low": -0.03139620188920483,
+    "high": 0.008028382807702357
+   },
+   "fixed_runs_at_the_mean_length": {
+    "W": 0.7240112643261613,
+    "C": 0.9842367815940103
+   }
+  }
+ },
+ "predictions": {
+  "1 cuts at word boundaries keep more (W - WR at least 0.10, the interval of the difference in bits above zero)": false,
+  "2 a bag of words holds at least half (W at least 0.50)": true,
+  "3 random cuts behave as fixed cuts (WR within 0.08 of E87's curve at the mean length of W's units)": false,
+  "4 clauses are nearly the passage (C at least 0.85 and C - CR at least 0.03)": false,
+  "5 the same on text the network never read (from the control, W - WR at least 0.10)": false
+ },
+ "predictions_held": 1,
+ "decision": {
+  "the_runs_that_matter_are_words": false,
+  "the_word_is_not_the_unit": true,
+  "numbers_reported_without_a_statement_about_the_unit": false,
+  "random_cuts_are_a_fair_stand_in_for_fixed_cuts": false
+ }
+}

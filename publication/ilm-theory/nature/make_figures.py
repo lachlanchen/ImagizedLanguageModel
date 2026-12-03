@@ -115,10 +115,10 @@ def main():
         num(f"Arm{arm}Unseen", e4["final"][arm]["0"]["bpc"], "{:.1f}")
     (FIG / "fig_learning.tex").write_text(r"""\begin{tikzpicture}
 \begin{groupplot}[group style={group size=3 by 1, horizontal sep=14mm}, height=50mm, tick label style={font=\sffamily\scriptsize},
-  label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, at={(0,1.02)}, anchor=south west},
+  label style={font=\sffamily\scriptsize}, title style={font=\sffamily\small\bfseries, at={(-0.24,1.0)}, anchor=south west},
   legend style={font=\sffamily\tiny, draw=none, fill=none, row sep=-2pt}, axis lines=left, tick align=outside, enlargelimits=0.04]
-\nextgroupplot[width=62mm, title={a}, xlabel={training characters}, ylabel={bits per character}, xmin=18, xmax=27.5, ymin=5, ymax=10.2,
-  xtick={18,20,22,24,26}, xticklabels={$2^{18}$,$2^{20}$,$2^{22}$,$2^{24}$,$2^{26}$}, legend pos=north east]
+\nextgroupplot[width=62mm, title={a}, xlabel={training characters}, ylabel={bits per character}, xmin=18, xmax=27.5, ymin=5, ymax=11.8,
+  xtick={18,20,22,24,26}, xticklabels={$2^{18}$,$2^{20}$,$2^{22}$,$2^{24}$,$2^{26}$}, ytick={6,8,10}, legend cell align=left, legend style={at={(1.0,1.0)}, anchor=north east, font=\sffamily\tiny, draw=none, fill=none, row sep=-2pt}]
 \addplot[%(orange)s, mark=square*, mark size=1.4pt, thick] coordinates {%(t_one)s};
 \addlegendentry{transformer, one pass}
 \addplot[%(blue)s, mark=*, mark size=1.4pt, thick] coordinates {%(count)s};
@@ -127,26 +127,32 @@ def main():
 \addlegendentry{count memory, new sizes}
 \addplot[%(grey)s, dashed, thick] coordinates {%(law)s};
 \addlegendentry{power law fixed in advance}
-\nextgroupplot[width=62mm, title={b}, xmode=log, xlabel={training CPU-seconds}, ylabel={bits per character}, ymin=5, ymax=8.7, xmin=0.15, xmax=120000,
-  legend style={at={(0.52,0.99)}, anchor=north, font=\sffamily\tiny, draw=none, fill=none}]
+\nextgroupplot[width=62mm, title={b}, xmode=log, xlabel={training CPU-seconds}, ylabel={bits per character}, ymin=5, ymax=9.9, xmin=0.15, xmax=120000,
+  ytick={5,6,7,8,9}, legend cell align=left, legend style={at={(1.0,1.0)}, anchor=north east, font=\sffamily\tiny, draw=none, fill=none, row sep=-2pt}]
 \addplot[%(blue)s, mark=*, mark size=1.4pt, thick] coordinates {%(count_cpu)s};
 \addlegendentry{count memory}
-\addplot[%(blue)s, only marks, mark=o, mark size=1.9pt, thick, forget plot] coordinates {%(ext_cpu)s};
+\addplot[%(blue)s, only marks, mark=o, mark size=1.9pt, thick] coordinates {%(ext_cpu)s};
+\addlegendentry{count memory, new sizes}
 \addplot[%(green)s, only marks, mark=diamond*, mark size=2.4pt] coordinates {(%(sys_cpu)s,%(sys_bits)s)};
 \addlegendentry{count system}
 \addplot[%(orange)s, mark=square*, mark size=1.4pt, thick] coordinates {%(t_cpu)s};
 \addlegendentry{transformer, by pass}
-\nextgroupplot[width=46mm, title={c}, ybar, bar width=7pt, ymin=0, ymax=38, ylabel={bits, never-seen characters}, symbolic x coords={T,KN,G,CS},
+\nextgroupplot[width=46mm, title={c}, ybar, bar width=7pt, ymin=0, ymax=38, ylabel={bits per never-seen character}, symbolic x coords={T,KN,G,CS},
   xtick=data, xticklabels={table,counts,pixels,count system}, x tick label style={font=\sffamily\tiny, rotate=25, anchor=east}, enlarge x limits=0.2,
-  nodes near coords, nodes near coords style={font=\sffamily\tiny}]
+  nodes near coords={\pgfmathprintnumber[fixed, fixed zerofill, precision=1, assume math mode=true]{\pgfplotspointmeta}}, nodes near coords style={font=\sffamily\tiny}]
 \addplot[fill=%(blue)s!55, draw=%(blue)s] coordinates {(T,%(uT)s) (KN,%(uKN)s) (G,%(uG)s) (CS,%(uCS)s)};
+\draw[%(grey)s, dashed, thick] ({rel axis cs:0,0}|-{axis cs:T,%(uniform)s}) -- ({rel axis cs:1,0}|-{axis cs:T,%(uniform)s});
+\node[font=\sffamily\tiny, anchor=south east, inner sep=1pt] (u) at ({rel axis cs:1,0}|-{axis cs:T,20.5}) {uniform guess};
+\coordinate (uline) at ({rel axis cs:1,0}|-{axis cs:T,%(uniform)s});
+\draw[%(grey)s, thin] ([xshift=-2pt]u.south east) -- ([xshift=-2pt]uline);
 \end{groupplot}
 \end{tikzpicture}
 """ % dict(orange=ORANGE, blue=BLUE, grey=GREY, green=GREEN, t_one=coords([(round(a, 2), round(b, 3)) for a, b in t_one]),
            count=coords([(a, round(b, 3)) for a, b in count_pts]), ext=coords([(a, round(b, 3)) for a, b in ext_pts]) or "(18,-1)",
            law=coords([(round(a, 2), round(b, 3)) for a, b in law]), count_cpu=coords([(a, round(b, 3)) for a, b in count_cpu]),
            ext_cpu=coords([(a, round(b, 3)) for a, b in ext_cpu]) or "(1,-1)", sys_cpu=N["CountSystemCPU"], sys_bits=N["CountSystemBits"],
-           t_cpu=coords([(round(a), round(b, 3)) for a, b, _ in t_cpu]), uT=N["ArmTUnseen"], uKN=N["KNUnseen"], uG=N["ArmGUnseen"], uCS=N["CountSystemUnseen"]))
+           t_cpu=coords([(round(a), round(b, 3)) for a, b, _ in t_cpu]), uT=N["ArmTUnseen"], uKN=N["KNUnseen"], uG=N["ArmGUnseen"], uCS=N["CountSystemUnseen"],
+           uniform="%.2f" % np.log2(e4["vocabulary"] if "vocabulary" in e4 else 22298)))
 
     # ---------------- what a shape adds
     bars = "\n".join(
@@ -240,9 +246,9 @@ def main():
         num("ReadDecisionSeal", "yes" if e19["decisions"]["modern_memory_reads_seal_page"] else "no")
     (FIG / "fig_eras.tex").write_text(r"""\begin{tikzpicture}
 \begin{groupplot}[group style={group size=3 by 1, horizontal sep=15mm}, height=52mm, tick label style={font=\sffamily\scriptsize},
-  label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, at={(0,1.02)}, anchor=south west},
-  legend style={font=\sffamily\tiny, draw=none, fill=none}, tick align=outside]
-\nextgroupplot[width=58mm, title={a}, axis lines=left, ybar=0.6pt, bar width=5pt, ymin=0, ymax=40, ylabel={held-out characters matched (\%%)}, xtick={0,1,2,3,4,5},
+  label style={font=\sffamily\scriptsize}, title style={font=\sffamily\small\bfseries, at={(-0.24,1.0)}, anchor=south west},
+  legend style={font=\sffamily\tiny, draw=none, fill=none}, legend cell align=left, tick align=outside]
+\nextgroupplot[width=58mm, title={a}, axis lines=left, ybar=0.6pt, area legend, bar width=5pt, ymin=0, ymax=40, ylabel={held-out characters matched (\%%)}, xtick={0,1,2,3,4,5},
   xticklabels={%(short)s}, x tick label style={font=\sffamily\tiny, rotate=30, anchor=east}, enlarge x limits=0.12, legend pos=north west]
 \addplot[fill=%(grey)s!50, draw=%(grey)s] coordinates {%(raw)s};
 \addlegendentry{raw pixels, top 1}
@@ -255,13 +261,13 @@ def main():
   axis on top, xlabel={O oracle, B bronze, SA, WS, S seal, C clerical, M modern}, xlabel style={font=\sffamily\tiny}]
 \addplot[draw=none, forget plot] coordinates {(0,0) (6,6)};
 %(labels)s
-\nextgroupplot[width=50mm, title={c}, axis lines=left, ybar=0.6pt, bar width=6pt, ymin=0, ymax=%(readmax)s, ylabel={re-rendered characters read (\%%)}, xtick={0,1},
-  xticklabels={seal page,clerical page}, enlarge x limits=0.5, legend style={at={(0.02,1.0)}, anchor=north west, font=\sffamily\tiny, draw=none, fill=none}]
+\nextgroupplot[width=60mm, title={c}, axis lines=left, ybar=0.6pt, area legend, bar width=6pt, ymin=0, ymax=%(readmax)s, ylabel={re-rendered characters read (\%%)}, xtick={0,1}, ytick={0,20,40,60},
+  xticklabels={seal page,clerical page}, enlarge x limits=0.5, legend columns=2, legend style={at={(0.04,1.0)}, anchor=north west, font=\sffamily\tiny, draw=none, fill=none, /tikz/every even column/.append style={column sep=1.5mm}}]
 %(read)s
 \end{groupplot}
 \end{tikzpicture}
 """ % dict(short=",".join(short), grey=GREY, green=GREEN, raw=raw, lea=lea, top10=top10, cells=cells, labels=labels,
-           read=read_plot or r"\addplot[draw=none] coordinates {(0,0) (1,0)};", readmax="75" if e19 else "10"))
+           read=read_plot or r"\addplot[draw=none] coordinates {(0,0) (1,0)};", readmax="92" if e19 else "10"))
 
     # ---------------- the dataset
     per = gstats["evobc"]["per_stage"]
@@ -826,6 +832,40 @@ def main():
         num("CamHeld", sum(bool(v) for v in e56["predictions"].values()), "{:d}")
         num("CamPredictions", len(e56["predictions"]), "{:d}")
         num("CamDecision", "yes" if e56["decisions"]["reads_a_page_as_this_camera_gives_it"] else "no")
+    e80 = load("e80_trained_engine_same_pages/result.json")
+    if e80:  # the trained engine on the pages of E56: its better setting at each level, the page scored as one string
+        S = e80["summary"]
+        num("EngName", "Tesseract " + e80["engine"][0].split()[-1])
+        for tag, lv in (("Clean", "clean"), ("Mild", "mild"), ("Medium", "medium"), ("Heavy", "heavy")):
+            b = S[lv][S[lv]["better_setting"]]["as_page"]
+            num(f"Eng{tag}", 100 * b["median"], "{:.1f}")
+            num(f"Eng{tag}Share", 100 * b["at_95_or_more"], "{:.0f}")
+        num("EngEasyGap", max(abs(100 * S[lv]["reader_minus_engine"]["medians"]) for lv in ("clean", "mild", "medium")), "{:.1f}")
+        num("EngHeavyDefault", 100 * S["heavy"]["default"]["as_page"]["median"], "{:.1f}")
+        num("EngHeavyBest", 100 * max(f["pages"]["heavy"][t]["as_page"] for f in e80["faces"].values() for t in e80["settings"]), "{:.1f}")
+        num("EngHeavyLines", sum(f["pages"]["heavy"]["block"]["lines"] == 24 for f in e80["faces"].values()), "{:d}")
+        g = S["heavy"]["reader_minus_engine"]["as_page"]
+        num("EngHeavyGap", 100 * g["median"], "{:.0f}")
+        num("EngHeavyGapLo", 100 * g["lo"], "{:.0f}")
+        num("EngHeavyGapHi", 100 * g["hi"], "{:.0f}")
+        num("EngHeld", sum(bool(v) for v in e80["predictions"].values()), "{:d}")
+        num("EngPredictions", len(e80["predictions"]), "{:d}")
+    e80b = load("e80b_trained_engine_prepared_pages/result.json")
+    if e80b:  # the same engine given each page as the reader prepares it
+        S = e80b["summary"]
+        for tag, lv in (("Clean", "clean"), ("Mild", "mild"), ("Medium", "medium"), ("Heavy", "heavy")):
+            b = S[lv][S[lv]["better_setting"]]["as_page"]
+            num(f"Prep{tag}", 100 * b["median"], "{:.1f}")
+            num(f"Prep{tag}Share", 100 * b["at_95_or_more"], "{:.0f}")
+        num("PrepHeavyLowest", 100 * S["heavy"][S["heavy"]["better_setting"]]["as_page"]["lowest"], "{:.0f}")
+        num("PrepHeavyBelow", 100 * S["heavy"][S["heavy"]["better_setting"]]["as_page"]["below_90"], "{:.0f}")
+        g = S["heavy"]["reader_minus_engine"]["as_page"]
+        num("PrepHeavyGap", 100 * g["median"], "{:+.1f}")
+        num("PrepHeavyGapLo", 100 * g["lo"], "{:+.1f}")
+        num("PrepHeavyGapHi", 100 * g["hi"], "{:+.1f}")
+        num("PrepHeld", sum(bool(v) for v in e80b["predictions"].values()), "{:d}")
+        num("PrepPredictions", len(e80b["predictions"]), "{:d}")
+        num("PrepLead", e80b["decisions"]["the_readers_lead_at_the_heavy_level_is"])
     cj = HERE / "figures/camera.json"
     if cj.exists():
         J = json.loads(cj.read_text())
@@ -964,7 +1004,7 @@ def main():
                 ("view mixer, frozen", [T[k]["arms"]["frozen"]["bits_per_character"] + add[k] for k in ("en", "zh", "mm")], PURPLE), ("view mixer", [T[k]["arms"]["main"]["bits_per_character"] + add[k] for k in ("en", "zh", "mm")], BLUE)]
         plots = "\n".join("\\addplot[fill=%s!70, draw=%s] coordinates {%s};" % (c, c, coords(zip(("English", "Wikipedia", "MiniMind"), [round(x, 3) for x in v]))) for _, v, c in bars)
         xs = ["0--15", "16--63", "64--255", "256+"]
-        where = r"""\begin{axis}[at={(0.56\linewidth,0)}, width=0.47\linewidth, height=42mm, symbolic x coords={%s}, xtick=data, ymin=0, ymax=6.6, xlabel={characters into the passage}, ylabel={bits per token},
+        where = r"""\begin{axis}[at={(0.56\linewidth,0)}, width=0.47\linewidth, height=42mm, clip=false, symbolic x coords={%s}, xtick=data, ymin=0, ymax=6.6, xlabel={characters into the passage}, ylabel={bits per token},
   legend style={at={(0.03,0.03)}, anchor=south west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
 \addplot[mark=*, mark size=1.3pt, thick, color=%s] coordinates {%s};
 \addplot[mark=square*, mark size=1.3pt, thick, color=%s] coordinates {%s};
@@ -972,7 +1012,7 @@ def main():
 \node[font=\sffamily\scriptsize\bfseries, anchor=north west] at (rel axis cs:-0.22,1.12) {b};
 \end{axis}""" % (",".join(xs), BLUE, coords(zip(xs, [round(r["mixer_bits_per_token"], 3) for r in place])), RED, coords(zip(xs, [round(r["network_bits_per_token"], 3) for r in place])))
         (FIG / "fig_mixer.tex").write_text((r"""\begin{tikzpicture}
-\begin{axis}[width=0.52\linewidth, height=42mm, ybar, bar width=4.2pt, symbolic x coords={English,Wikipedia,MiniMind}, xtick=data, enlarge x limits=0.25, ymin=0, ymax=7.4, ylabel={bits per character},
+\begin{axis}[width=0.52\linewidth, height=42mm, clip=false, ybar, area legend, bar width=4.2pt, symbolic x coords={English,Wikipedia,MiniMind}, xtick=data, enlarge x limits=0.25, ymin=0, ymax=7.4, ylabel={bits per character},
   legend style={at={(0.02,0.98)}, anchor=north west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
 %s
 \legend{%s}
@@ -980,7 +1020,7 @@ def main():
 \end{axis}
 %s
 \end{tikzpicture}
-""" % (plots, ", ".join(n for n, _, _ in bars), where)).replace("\\", "\\"))
+""" % (plots, ", ".join("{%s}" % n for n, _, _ in bars), where)).replace("\\", "\\"))
     e67 = load("e67_sentence_structure/result.json")
     if e67:
         L, J = e67["learners"], e67["joined_with_minimind"]
@@ -1029,20 +1069,24 @@ def main():
         pts = [(round(float(np.log2(n)), 3), round(v, 3)) for n, v in cv]
         here = (round(float(np.log2(sl["read_after_characters"])), 3), round(sl["bits_per_character"], 3))
         built = load("e70_best_learner_at_scale/result.json")  # E70's token learner on the same slice, in place
-        built_mark = ("\\addplot[only marks, mark=square*, mark size=1.6pt, color=%s] coordinates {%s};\n" % (GREEN, coords([(round(here[0] + 0.3, 3), round(built["e70"]["slice_bits_per_character"], 3))]))) if built else ""
-        built_legend = ", {the learner of E70 (on tokens), in place}" if built else ""
+        built_mark = "\\addplot[only marks, mark=o, mark size=2.0pt, thick, color=%s] coordinates {%s};\n" % (GREEN, coords([(here[0], round(tl["bits_per_character_on_the_slice"], 3))]))
+        built_legend = ", {tokens as signs: counted views}"
+        if built:
+            built_mark += "\\addplot[only marks, mark=square*, mark size=1.7pt, color=%s] coordinates {%s};\n" % (GREEN, coords([(here[0], round(built["e70"]["slice_bits_per_character"], 3))]))
+            built_legend += ", {memory used better, passage superposed}"
         full = load("e74_field_at_scale/result.json")  # E74: the same with the learned field
         if built and full:
-            built_mark += "\\addplot[only marks, mark=triangle*, mark size=2.2pt, color=%s] coordinates {%s};\n" % (GREEN, coords([(round(here[0] + 0.6, 3), round(full["e74"]["slice_bits_per_character"], 3))]))
-            built_legend += ", {with the learned field (E74), in place}"
+            built_mark += "\\addplot[only marks, mark=triangle*, mark size=2.3pt, color=%s] coordinates {%s};\n" % (GREEN, coords([(here[0], round(full["e74"]["slice_bits_per_character"], 3))]))
+            built_legend += ", {with the learned field}"
         (FIG / "fig_scale.tex").write_text(r"""\begin{tikzpicture}
-\begin{axis}[width=\linewidth, height=50mm, xlabel={characters of the baseline's text read before the slice}, ylabel={bits per character on the slice}, ymin=2, ymax=4.4,
-  xtick={20,22,24,26,28}, xticklabels={1M,4M,16M,64M,256M}, legend style={at={(0.03,0.2)}, anchor=south west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left,
+\begin{axis}[width=\linewidth, height=54mm, xlabel={characters of MiniMind's text read before the slice}, ylabel={bits per character on the slice}, ymin=2, ymax=4.4, xmin=19.6, xmax=29.1,
+  xtick={20,22,24,26,28}, xticklabels={1M,4M,16M,64M,256M}, legend style={at={(0.03,0.2)}, anchor=south west, draw=none, fill=none, font=\sffamily\tiny, row sep=-2pt}, legend cell align=left,
   tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
 \addplot[mark=*, mark size=1.3pt, thick, color=%s] coordinates {%s};
 \addplot[only marks, mark=diamond*, mark size=2.4pt, color=%s] coordinates {%s};
-\addplot[thick, dashed, color=%s, domain=20:28.7] {%s};
-%s\legend{{after the first $2^k$ characters}, {in place, after all before it}, {MiniMind, trained on all of it}%s}
+\addplot[thick, dashed, color=%s, domain=19.6:29.1, forget plot] {%s};
+\node[font=\sffamily\tiny, anchor=south west, inner sep=1.5pt] at (rel axis cs:0.03,0.14) {MiniMind, trained on the whole text};
+%s\legend{{characters as signs, after the first $2^k$}, {characters as signs, in place}%s}
 \end{axis}
 \end{tikzpicture}
 """.replace("\\\\", "\\") % (BLUE, coords(pts), BLUE, coords([here]), RED, round(nw["network_bits_per_character"], 3), built_mark, built_legend))
@@ -1070,7 +1114,7 @@ def main():
   tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
 \addplot[mark=*, mark size=1.3pt, thick, color=%s] coordinates {%s};
 \addplot[thick, dashed, color=%s, domain=1:128] {%s};
-\legend{{MiniMind, last $k$ tokens}, {view mixer, whole passage}}
+\legend{{MiniMind, given the last $k$ tokens}, {the learner (counted views), whole passage}}
 \end{axis}
 \end{tikzpicture}
 """.replace("\\\\", "\\") % (RED, " ".join(f"({k},{v:.3f})" for k, v in byk), BLUE, round(reach["full_context"]["learner"], 3)))
@@ -1198,23 +1242,31 @@ def main():
         num("SvecPredictions", len(e78["predictions"]), "{:d}")
     if e77 and e78 and e76:
         num("LaterSteps", -(e78["arms"]["tok_svec_reset"]["bits_per_token"] - e76["arms"]["tok_gain"]["bits_per_token"]), "{:.3f}")
-    if e72 and e73 and e75:  # the field's steps, bits per token on tokens 2^25 to 2^26: a horizontal bar each
-        steps = [("the learner (E64's settings)", e72["arms"]["tok_plain"]["bits_per_token"]), ("with the passage superposed (E69)", e72["arms"]["tok_bag"]["bits_per_token"]),
-                 ("with the field instead (E72)", e72["arms"]["tok_field"]["bits_per_token"]), ("its vectors learned (E73)", e73["arms"]["tok_learn"]["bits_per_token"]),
-                 ("and twice as wide (E75)", e75["arms"]["tok_wide"]["bits_per_token"])] + ([("read through each sign's gains (E76)", load("e76_sign_gains/result.json")["arms"]["tok_gain"]["bits_per_token"])] if load("e76_sign_gains/result.json") else [])
+    if e72 and e73 and e75:  # the field's steps: bits per token below the learner without a field, tokens 2^25 to 2^26
+        plain = e72["arms"]["tok_plain"]["bits_per_token"]
+        e76 = load("e76_sign_gains/result.json")
+        steps = [("passage superposed, no field", e72["arms"]["tok_bag"]["bits_per_token"], GREY),
+                 ("field, images fixed beforehand", e72["arms"]["tok_field"]["bits_per_token"], GREEN),
+                 ("images learned while reading", e73["arms"]["tok_learn"]["bits_per_token"], GREEN),
+                 ("images twice as wide", e75["arms"]["tok_wide"]["bits_per_token"], GREEN)]
+        if e76:
+            steps.append(("read through each sign's gains", e76["arms"]["tok_gain"]["bits_per_token"], GREEN))
         if e77:
-            steps.append(("pairs of signs as well (E77)", e77["arms"]["tok_pairs"]["bits_per_token"]))
+            steps.append(("an image for each pair of signs", e77["arms"]["tok_pairs"]["bits_per_token"], GREEN))
         if e77 and e78:
-            steps += [("a vector for each time scale (E78)", e78["arms"]["tok_svec"]["bits_per_token"]), ("cleared where a passage ends (E78)", e78["arms"]["tok_svec_reset"]["bits_per_token"])]
-        ys = " ".join(f"({v:.4f},{len(steps) - 1 - i})" for i, (_, v) in enumerate(steps))
-        labels = ",".join("{" + n + "}" for n, _ in reversed(steps))
+            steps += [("an image for each time scale", e78["arms"]["tok_svec"]["bits_per_token"], GREEN),
+                      ("cleared where a passage ends", e78["arms"]["tok_svec_reset"]["bits_per_token"], GREEN)]
+        rows = [(n, plain - v, c) for n, v, c in steps]
+        plots = "\n".join("\\addplot[fill=%s, draw=none] coordinates {(%.4f,%d)};" % (c, g, len(rows) - 1 - i) for i, (_, g, c) in enumerate(rows))
+        labels = ",".join("{" + n + "}" for n, _, _ in reversed(rows))
         (FIG / "fig_field.tex").write_text(r"""\begin{tikzpicture}
-\begin{axis}[width=0.72\linewidth, height=56mm, xbar, xmin=4.1, xmax=4.9, xtick={4.1,4.3,4.5,4.7,4.9}, bar width=4.5pt, ytick={%s}, yticklabels={%s}, xlabel={bits per token on tokens $2^{25}$ to $2^{26}$ of MiniMind's text},
-  nodes near coords, nodes near coords style={font=\sffamily\tiny, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=3}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, enlarge y limits=0.15, axis x line*=bottom, axis y line*=left]
-\addplot[fill=%s, draw=none] coordinates {%s};
+\begin{axis}[width=0.62\linewidth, height=54mm, xbar, bar shift=0pt, xmin=0, xmax=0.68, xtick={0,0.2,0.4,0.6}, bar width=4.5pt, ytick={%s}, yticklabels={%s},
+  xlabel={bits per token below the learner without a field},
+  nodes near coords={\pgfmathprintnumber[fixed, fixed zerofill, precision=3, assume math mode=true]{\pgfplotspointmeta}}, nodes near coords style={font=\sffamily\tiny, text=black}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, enlarge y limits=0.12, axis x line*=bottom, axis y line*=left]
+%s
 \end{axis}
 \end{tikzpicture}
-""" % (",".join(str(i) for i in range(len(steps))), labels, GREEN, ys))
+""" % (",".join(str(i) for i in range(len(rows))), labels, plots))
     pg = HERE / "figures/passage.json"
     if pg.exists() and e64:
         G = json.loads(pg.read_text())
@@ -1234,6 +1286,16 @@ def main():
         H = json.loads(hc.read_text())
         num("HeldLatin", 100 * H["held_out"]["share_of_latin_letters"], "{:.0f}")
         num("HeadChinese", 100 * H["along_the_file"][0]["share_of_chinese_characters"], "{:.0f}")
+
+    e71 = load("e71_beside_the_mixer_on_cpu/result.json")
+    if e71:  # a small network trained beside the learner, and alone and joined afterwards
+        num("BesideJoin", e71["end"]["beside_joined"], "{:.3f}")
+        num("BesideApart", e71["end"]["plain_joined_with_the_mixer"], "{:.3f}")
+        num("BesideNet", e71["end"]["beside_network_alone"], "{:.2f}")
+        num("BesidePlainNet", e71["end"]["plain_network_alone"], "{:.2f}")
+        num("BesideMixer", e71["end"]["mixer_alone"], "{:.2f}")
+        num("BesideHeld", sum(bool(v) for v in e71["predictions"].values()), "{:d}")
+        num("BesidePredictions", len(e71["predictions"]), "{:d}")
 
     with open(HERE / "numbers.tex", "w") as f:
         f.write("% generated by make_figures.py from the frozen result files; do not edit\n")
