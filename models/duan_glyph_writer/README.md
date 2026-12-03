@@ -1,0 +1,13 @@
+# Generating a pictured Shuowen commentary
+
+The writer takes a single rendered *Shuowen Jiezi* lemma and emits a commentary one glyph at a time. Its global counts came from 9,710 authentic training notes. The conditional writer also consults note counts from up to eight optically similar training lemmata. It starts with an empty history and writes until EOS wins or it has emitted 256 glyphs. The fitted glyph inventory and starting, continuation and stopping counts are in the checkpoint. [Training receipt](fit.json) · [Registered experiment](../../references/duan_glyph_writer_protocol.md)
+
+Run this from the repository root with a black-on-white grayscale lemma PNG laid out in contiguous 32 × 32 cells. Use the same Noto Sans CJK TC rendering as the published images. The command prints the stopping reason and number of emitted glyphs.
+
+```sh
+python3 -m scripts.write_duan_glyph --lemma lemma.png --output commentary.png
+```
+
+The default state is the released Python pickle in this directory (SHA-256 `6bb9ffda786b6e4a22313d976f4d2b34b1b93b6fc30331262a92303f64006a7c`). Load a pickle only from a trusted source. Pass `--global-only` to run the corpus model alone. For the exchange control, pass another pictured lemma using the default conditional writer. In the evaluation this was the next distinct clause in cyclic order within the same entry.
+
+On 1,000 held note links, the conditional writer used 66.158 bits per event, the corpus writer used 65.414 and the exchanged-lemma writer used 66.763. Each writer reproduced zero complete authentic commentaries among 999 clauses with a retained reference. The outputs come from a historical transcription through one modern font. Commentary accuracy requires assessment against the individual lemma and note. [Evaluation and original PNGs](../../references/duan_glyph_writer_result.md) · [Dataset attribution and licence](../../datasets/ilm_etym/README.md)

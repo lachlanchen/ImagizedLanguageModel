@@ -124,6 +124,27 @@ def blind_packet(emit, pixels, links, expected):
     dest = run.PUBLIC / "blind"
     private = run.WORK / "blind"
     run.PUBLIC.mkdir(parents=True, exist_ok=True)
+    if dest.exists() and not private.exists():
+        # Recounting a published experiment requires the sealed panel, never a new shuffle.
+        packet = json.loads((dest / "packet.json").read_bytes())
+        cards = packet["cards"]
+        selected = set(emit["blind_sample"])
+        expected_items = Counter(
+            (r["headword"], r["source"] + ".png", v["png"] + ".png")
+            for r in emit["cases"]
+            if r["id"] in selected
+            for v in r["arms"].values()
+        )
+        items = Counter((c["headword"], c["lemma_png"], c["answer_png"]) for c in cards)
+        if (
+            items != expected_items
+            or len({c["id"] for c in cards}) != len(cards)
+            or run.digest(dest / "images.zip") != packet["images_sha256"]
+        ):
+            raise ValueError(
+                "Published anonymous packet does not match the frozen sample"
+            )
+        return run.digest(dest / "packet.json")
     if private.exists():
         if json.loads((private / "key.json").read_bytes())["freeze_sha256"] != expected:
             raise ValueError("Existing blind packet belongs to another freeze")
@@ -391,7 +412,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--freeze-sha256", required=True)
     p.add_argument("--packet-only", action="store_true")
+    p.add_argument("--emission-dir", type=Path, default=GEN)
     args = p.parse_args()
+    GEN = args.emission_dir
     emit, pixels = verified(args.freeze_sha256)
     links = gold()
     packet = blind_packet(emit, pixels, links, args.freeze_sha256)
