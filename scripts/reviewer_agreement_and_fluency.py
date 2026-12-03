@@ -10,9 +10,8 @@ references/evidence/exchange_twins/reviewers.json:
   those judged not, their difference, and the two-sided chance of a difference at least as large when the meaning
   verdicts are dealt to the answers at random (20,000 deals, seed 0).
 
-A judge that accepted meaning because an answer reads well would show a positive difference. This is a check on one
-panel with no twins in it; the measurement the theorems call for (the same answer beside its own source and beside an
-exchanged twin) has not been made.
+The difference measures association between the judge's two verdicts on this panel. Estimating reliance on fluency
+requires additional evidence. The panel contains no presentations of the same answer beside an exchanged source.
 """
 
 import json

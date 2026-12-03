@@ -1,0 +1,398 @@
+{
+  "result_sha256": "3b018c7b5de473a1e45abf47bc2997ca89d3a4511710cf62a170c7c7db590fd4",
+  "arm_receipts_sha256": {
+    "geometry": "6bd596e31770f04d639db0e12d5b0f5cea7f947db7cf7ce96ad2255fe0921b7e",
+    "ink": "f547f953cc6a87843fd0239912d2ee4c9c9c29505f6a7d794c111098bc4b9255"
+  },
+  "audit_sha256": "b54010ed0f27e4f30c4ce8db3fe497dda8a092dbad202cdd7b1e39760a06689e",
+  "outcome": "Both selected positions equal the labelled actor and undergoer. A gain is a joint success only for the first named reader in the comparison. Net change is gains minus losses.",
+  "bootstrap": {
+    "seed": 20261203,
+    "generator": "PCG64",
+    "draws": 10000,
+    "units": "percentage points",
+    "method": "Within EWT and GUM independently, sample as many pictured sentences with replacement as observed. All predicates on one page share a draw. Compute the net change in joint successes divided by the resampled event count for each panel. Pool by adding resampled stratum totals. Linear 2.5th and 97.5th percentiles omit draws with no eligible events.",
+    "scope": "Descriptive uncertainty for this finite panel. Intervals do not enter the registered conditions."
+  },
+  "counts": {
+    "EWT": {
+      "all": {
+        "events": 2488,
+        "sentences": 1190,
+        "ink_vs_direct": {
+          "both": 1796,
+          "gain": 18,
+          "loss": 4,
+          "neither": 670,
+          "candidate_correct": 1814,
+          "reference_correct": 1800,
+          "net_events": 14,
+          "net_pp": 0.5627009646302251,
+          "percentile95_pp": [
+            0.20753996808326394,
+            0.9426237556823304
+          ]
+        },
+        "ink_vs_geometry": {
+          "both": 1796,
+          "gain": 18,
+          "loss": 4,
+          "neither": 670,
+          "candidate_correct": 1814,
+          "reference_correct": 1800,
+          "net_events": 14,
+          "net_pp": 0.5627009646302251,
+          "percentile95_pp": [
+            0.20753996808326394,
+            0.9426237556823304
+          ]
+        },
+        "geometry_vs_direct": {
+          "both": 1800,
+          "gain": 0,
+          "loss": 0,
+          "neither": 688,
+          "candidate_correct": 1800,
+          "reference_correct": 1800,
+          "net_events": 0,
+          "net_pp": 0.0
+        },
+        "valid_bootstrap_draws": 10000
+      },
+      "inherited": {
+        "events": 83,
+        "sentences": 79,
+        "ink_vs_direct": {
+          "both": 20,
+          "gain": 18,
+          "loss": 1,
+          "neither": 44,
+          "candidate_correct": 38,
+          "reference_correct": 21,
+          "net_events": 17,
+          "net_pp": 20.481927710843372,
+          "percentile95_pp": [
+            11.62706437478935,
+            29.85123085869354
+          ]
+        },
+        "ink_vs_geometry": {
+          "both": 20,
+          "gain": 18,
+          "loss": 1,
+          "neither": 44,
+          "candidate_correct": 38,
+          "reference_correct": 21,
+          "net_events": 17,
+          "net_pp": 20.481927710843372,
+          "percentile95_pp": [
+            11.62706437478935,
+            29.85123085869354
+          ]
+        },
+        "geometry_vs_direct": {
+          "both": 21,
+          "gain": 0,
+          "loss": 0,
+          "neither": 62,
+          "candidate_correct": 21,
+          "reference_correct": 21,
+          "net_events": 0,
+          "net_pp": 0.0
+        },
+        "valid_bootstrap_draws": 10000
+      }
+    },
+    "GUM": {
+      "all": {
+        "events": 2380,
+        "sentences": 1000,
+        "ink_vs_direct": {
+          "both": 1621,
+          "gain": 12,
+          "loss": 3,
+          "neither": 744,
+          "candidate_correct": 1633,
+          "reference_correct": 1624,
+          "net_events": 9,
+          "net_pp": 0.37815126050420167,
+          "percentile95_pp": [
+            0.08254145162762253,
+            0.7045171985080813
+          ]
+        },
+        "ink_vs_geometry": {
+          "both": 1621,
+          "gain": 12,
+          "loss": 3,
+          "neither": 744,
+          "candidate_correct": 1633,
+          "reference_correct": 1624,
+          "net_events": 9,
+          "net_pp": 0.37815126050420167,
+          "percentile95_pp": [
+            0.08254145162762253,
+            0.7045171985080813
+          ]
+        },
+        "geometry_vs_direct": {
+          "both": 1624,
+          "gain": 0,
+          "loss": 0,
+          "neither": 756,
+          "candidate_correct": 1624,
+          "reference_correct": 1624,
+          "net_events": 0,
+          "net_pp": 0.0
+        },
+        "valid_bootstrap_draws": 10000
+      },
+      "inherited": {
+        "events": 93,
+        "sentences": 77,
+        "ink_vs_direct": {
+          "both": 20,
+          "gain": 12,
+          "loss": 0,
+          "neither": 61,
+          "candidate_correct": 32,
+          "reference_correct": 20,
+          "net_events": 12,
+          "net_pp": 12.903225806451612,
+          "percentile95_pp": [
+            6.451612903225806,
+            20.0
+          ]
+        },
+        "ink_vs_geometry": {
+          "both": 20,
+          "gain": 12,
+          "loss": 0,
+          "neither": 61,
+          "candidate_correct": 32,
+          "reference_correct": 20,
+          "net_events": 12,
+          "net_pp": 12.903225806451612,
+          "percentile95_pp": [
+            6.451612903225806,
+            20.0
+          ]
+        },
+        "geometry_vs_direct": {
+          "both": 20,
+          "gain": 0,
+          "loss": 0,
+          "neither": 73,
+          "candidate_correct": 20,
+          "reference_correct": 20,
+          "net_events": 0,
+          "net_pp": 0.0
+        },
+        "valid_bootstrap_draws": 10000
+      }
+    },
+    "pooled": {
+      "all": {
+        "events": 4868,
+        "sentences": 2190,
+        "ink_vs_direct": {
+          "both": 3417,
+          "gain": 30,
+          "loss": 7,
+          "neither": 1414,
+          "candidate_correct": 3447,
+          "reference_correct": 3424,
+          "net_events": 23,
+          "net_pp": 0.4724732949876746,
+          "percentile95_pp": [
+            0.2328399902718778,
+            0.7244914336456281
+          ]
+        },
+        "ink_vs_geometry": {
+          "both": 3417,
+          "gain": 30,
+          "loss": 7,
+          "neither": 1414,
+          "candidate_correct": 3447,
+          "reference_correct": 3424,
+          "net_events": 23,
+          "net_pp": 0.4724732949876746,
+          "percentile95_pp": [
+            0.2328399902718778,
+            0.7244914336456281
+          ]
+        },
+        "geometry_vs_direct": {
+          "both": 3424,
+          "gain": 0,
+          "loss": 0,
+          "neither": 1444,
+          "candidate_correct": 3424,
+          "reference_correct": 3424,
+          "net_events": 0,
+          "net_pp": 0.0
+        },
+        "valid_bootstrap_draws": 10000
+      },
+      "inherited": {
+        "events": 176,
+        "sentences": 156,
+        "ink_vs_direct": {
+          "both": 40,
+          "gain": 30,
+          "loss": 1,
+          "neither": 105,
+          "candidate_correct": 70,
+          "reference_correct": 41,
+          "net_events": 29,
+          "net_pp": 16.477272727272727,
+          "percentile95_pp": [
+            11.03448275862069,
+            22.15568862275449
+          ]
+        },
+        "ink_vs_geometry": {
+          "both": 40,
+          "gain": 30,
+          "loss": 1,
+          "neither": 105,
+          "candidate_correct": 70,
+          "reference_correct": 41,
+          "net_events": 29,
+          "net_pp": 16.477272727272727,
+          "percentile95_pp": [
+            11.03448275862069,
+            22.15568862275449
+          ]
+        },
+        "geometry_vs_direct": {
+          "both": 41,
+          "gain": 0,
+          "loss": 0,
+          "neither": 135,
+          "candidate_correct": 41,
+          "reference_correct": 41,
+          "net_events": 0,
+          "net_pp": 0.0
+        },
+        "valid_bootstrap_draws": 10000
+      }
+    }
+  },
+  "recounted_conditions": {
+    "inherited": true,
+    "all_events": true,
+    "geometry": true,
+    "band": false
+  },
+  "cli_module": "scripts.read_routed_arguments",
+  "cli": {
+    "ink": {
+      "full_source": {
+        "input_png_sha256": "52c9024a01b68211186d627fe41419754392d2c6e830ce1298a7cba853e7fb62",
+        "clause": 0,
+        "predicate": 10,
+        "roles": {
+          "actor": {
+            "index": 21,
+            "png_sha256": "51c6e063819e26501dba6feeb5574ca6dc68ad5acc7be1c96ae2ff17dacd14cb",
+            "png_bytes_equal": true,
+            "distributions_equal": true,
+            "max_absolute_difference": 0.0,
+            "choices": 22,
+            "distribution_le_f64_sha256": "aaad4532abcaa468250cd280e8e28696dd79ae6f9f38abfcf4387c065e37ee01"
+          },
+          "undergoer": {
+            "index": 21,
+            "png_sha256": "51c6e063819e26501dba6feeb5574ca6dc68ad5acc7be1c96ae2ff17dacd14cb",
+            "png_bytes_equal": true,
+            "distributions_equal": true,
+            "max_absolute_difference": 0.0,
+            "choices": 22,
+            "distribution_le_f64_sha256": "29d0418c2711dd63181ff74656a6e64b73578beccc2e7bd458c73bcc7e63d04a"
+          }
+        }
+      },
+      "actual_reply": {
+        "input_png_sha256": "fe0cf24ff009507b15147a8e61c7606aa43aa749efb818f5bdf4df51716dcb55",
+        "clause": 1,
+        "predicate": 3,
+        "roles": {
+          "actor": {
+            "index": 14,
+            "png_sha256": "51c6e063819e26501dba6feeb5574ca6dc68ad5acc7be1c96ae2ff17dacd14cb",
+            "png_bytes_equal": true,
+            "distributions_equal": true,
+            "max_absolute_difference": 0.0,
+            "choices": 15,
+            "distribution_le_f64_sha256": "2d0894b16da65c38ae0c2677f035d9e7e3f7a34770896ff137c2af084dec27e0"
+          },
+          "undergoer": {
+            "index": 1,
+            "png_sha256": "2069078647b25520eea85759a79a20363061e65a62bf6c91cceae6634661d462",
+            "png_bytes_equal": true,
+            "distributions_equal": true,
+            "max_absolute_difference": 0.0,
+            "choices": 15,
+            "distribution_le_f64_sha256": "63ba0515885858549ee02659ad42a41cfc5ae2e0b51e737473e60764f92497f3"
+          }
+        }
+      }
+    },
+    "geometry": {
+      "full_source": {
+        "input_png_sha256": "52c9024a01b68211186d627fe41419754392d2c6e830ce1298a7cba853e7fb62",
+        "clause": 0,
+        "predicate": 10,
+        "roles": {
+          "actor": {
+            "index": 21,
+            "png_sha256": "51c6e063819e26501dba6feeb5574ca6dc68ad5acc7be1c96ae2ff17dacd14cb",
+            "png_bytes_equal": true,
+            "distributions_equal": true,
+            "max_absolute_difference": 0.0,
+            "choices": 22,
+            "distribution_le_f64_sha256": "aaad4532abcaa468250cd280e8e28696dd79ae6f9f38abfcf4387c065e37ee01"
+          },
+          "undergoer": {
+            "index": 21,
+            "png_sha256": "51c6e063819e26501dba6feeb5574ca6dc68ad5acc7be1c96ae2ff17dacd14cb",
+            "png_bytes_equal": true,
+            "distributions_equal": true,
+            "max_absolute_difference": 0.0,
+            "choices": 22,
+            "distribution_le_f64_sha256": "29d0418c2711dd63181ff74656a6e64b73578beccc2e7bd458c73bcc7e63d04a"
+          }
+        }
+      },
+      "actual_reply": {
+        "input_png_sha256": "fe0cf24ff009507b15147a8e61c7606aa43aa749efb818f5bdf4df51716dcb55",
+        "clause": 1,
+        "predicate": 3,
+        "roles": {
+          "actor": {
+            "index": 14,
+            "png_sha256": "51c6e063819e26501dba6feeb5574ca6dc68ad5acc7be1c96ae2ff17dacd14cb",
+            "png_bytes_equal": true,
+            "distributions_equal": true,
+            "max_absolute_difference": 0.0,
+            "choices": 15,
+            "distribution_le_f64_sha256": "2d0894b16da65c38ae0c2677f035d9e7e3f7a34770896ff137c2af084dec27e0"
+          },
+          "undergoer": {
+            "index": 1,
+            "png_sha256": "2069078647b25520eea85759a79a20363061e65a62bf6c91cceae6634661d462",
+            "png_bytes_equal": true,
+            "distributions_equal": true,
+            "max_absolute_difference": 0.0,
+            "choices": 15,
+            "distribution_le_f64_sha256": "63ba0515885858549ee02659ad42a41cfc5ae2e0b51e737473e60764f92497f3"
+          }
+        }
+      }
+    }
+  },
+  "mismatches": [],
+  "verified": true
+}

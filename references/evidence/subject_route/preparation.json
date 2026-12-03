@@ -1,0 +1,235 @@
+{
+  "by_source": {
+    "EWT/en_ewt-ud-test.conllu": {
+      "choices": {
+        "not_inherited": 2405,
+        "route": 83
+      },
+      "predicates": {
+        "direct_expletive": 56,
+        "direct_multiple_subjects": 9,
+        "duplicate_in_EWT/en_ewt-ud-test.conllu": 21,
+        "duplicate_in_EWT/en_ewt-ud-train.conllu": 8,
+        "inherited_multiple_subjects": 1,
+        "kept": 2488,
+        "seen": 2605,
+        "word_count": 22
+      },
+      "sentences": {
+        "duplicate_in_EWT/en_ewt-ud-test.conllu": 11,
+        "duplicate_in_EWT/en_ewt-ud-train.conllu": 8,
+        "kept": 1190,
+        "no_eligible_predicate": 18,
+        "no_verb": 560,
+        "seen": 2077,
+        "word_count": 290
+      }
+    },
+    "EWT/en_ewt-ud-train.conllu": {
+      "choices": {
+        "not_inherited": 20367,
+        "route": 924
+      },
+      "predicates": {
+        "direct_expletive": 434,
+        "direct_multiple_subjects": 94,
+        "duplicate_in_EWT/en_ewt-ud-train.conllu": 518,
+        "inherited_multiple_subjects": 6,
+        "kept": 21291,
+        "seen": 22577,
+        "word_count": 234
+      },
+      "sentences": {
+        "duplicate_in_EWT/en_ewt-ud-train.conllu": 240,
+        "kept": 8835,
+        "no_eligible_predicate": 99,
+        "no_verb": 2208,
+        "seen": 12544,
+        "word_count": 1162
+      }
+    },
+    "GUM/en_gum-ud-test.conllu": {
+      "choices": {
+        "not_inherited": 2287,
+        "route": 93
+      },
+      "predicates": {
+        "direct_expletive": 49,
+        "direct_multiple_subjects": 7,
+        "duplicate_in_EWT/en_ewt-ud-train.conllu": 1,
+        "duplicate_in_GUM/en_gum-ud-test.conllu": 9,
+        "duplicate_in_GUM/en_gum-ud-train.conllu": 1,
+        "kept": 2380,
+        "seen": 2470,
+        "word_count": 23
+      },
+      "sentences": {
+        "duplicate_in_EWT/en_ewt-ud-train.conllu": 1,
+        "duplicate_in_GUM/en_gum-ud-test.conllu": 5,
+        "duplicate_in_GUM/en_gum-ud-train.conllu": 1,
+        "kept": 1000,
+        "no_eligible_predicate": 6,
+        "no_verb": 187,
+        "seen": 1285,
+        "word_count": 85
+      }
+    },
+    "GUM/en_gum-ud-train.conllu": {
+      "choices": {
+        "not_inherited": 15858,
+        "route": 613
+      },
+      "predicates": {
+        "direct_expletive": 362,
+        "direct_multiple_subjects": 67,
+        "duplicate_in_EWT/en_ewt-ud-train.conllu": 20,
+        "duplicate_in_GUM/en_gum-ud-train.conllu": 25,
+        "inherited_expletive": 2,
+        "inherited_multiple_subjects": 5,
+        "kept": 16471,
+        "multiple_objects": 2,
+        "seen": 17134,
+        "word_count": 180
+      },
+      "sentences": {
+        "duplicate_in_EWT/en_ewt-ud-train.conllu": 20,
+        "duplicate_in_GUM/en_gum-ud-train.conllu": 23,
+        "kept": 6931,
+        "no_eligible_predicate": 98,
+        "no_verb": 1711,
+        "seen": 9520,
+        "word_count": 737
+      }
+    }
+  },
+  "code_sha256": "dff9ce8c875c401e32b5412a435c7d3b143f2a7a54c7d8ba51684bdb3be3c588",
+  "corpus_pin_sha256": "f4d1a4101c19e57a98c7b61800b4f30a75f1f15a63fabfcc05e9b0803cc362e0",
+  "deduplication": "Exclude every renderable ink in the five primary files, then earlier admitted test inks in EWT followed by GUM source order. Ink is SHA-256 of the concatenated SHA-256 digests of native word rasters.",
+  "indexing": "Integer CoNLL-U words in sentence order, including punctuation, from zero. An event ID ends in # and the one-based verb ID. Absent argument or direct donor equals the word count. Role 0 is actor and role 1 is undergoer. Both roles are null for a direct choice. immediate_donor_ineligible lists inherited verbs whose immediate basic head has no eligible event on the page.",
+  "locators_sha256": "ec555e937f813f2854ea2becc75b61be8428daa7e8aa4165fac3e1368ab85164",
+  "native_files_sha256": {
+    "EWT.routes.jsonl.gz": "ea0788277592e9d5bba5ec0f0d034b5e42024e6cf0c60c494103efad9c5c7d87",
+    "EWT.zip": "d241313f167e2dafda98891c1d7439572f9190bb0c1d604db3a0b7d5a1ac0495",
+    "GUM.routes.jsonl.gz": "1d9f69a790030276fa5d69cb8fd78cc5d48026a2913de348e51f52908291d06f",
+    "GUM.zip": "90b04aab10be1c64acfc88a7d4c9a1180f0b3a4145cdb9ecde0c827d5bbf6413",
+    "train.routes.jsonl.gz": "33be12053abb8fa7407bae57744c16e27f991065499d7e0329f14686adb36318",
+    "train.zip": "58ba46a8d10c3426bfd29150145537c2a52544851b56dbf9b4f73dbd28636c29"
+  },
+  "primary_distinct_inks": 24906,
+  "primary_exclusion_coverage": {
+    "EWT/en_ewt-ud-dev.conllu": {
+      "first_occurrence": 1874,
+      "renderable": 2001,
+      "seen": 2001
+    },
+    "EWT/en_ewt-ud-train.conllu": {
+      "first_occurrence": 11734,
+      "renderable": 12544,
+      "seen": 12544
+    },
+    "GUM/en_gum-ud-dev.conllu": {
+      "first_occurrence": 1264,
+      "renderable": 1341,
+      "seen": 1341
+    },
+    "GUM/en_gum-ud-train.conllu": {
+      "first_occurrence": 9034,
+      "renderable": 9520,
+      "seen": 9520
+    },
+    "PUD/en_pud-ud-test.conllu": {
+      "first_occurrence": 1000,
+      "renderable": 1000,
+      "seen": 1000
+    }
+  },
+  "primary_preparation_sha256": "e41255009c404ca48894e2900def8caffd97d89cac17c570f4fb82e1392013fc",
+  "primary_sources": {
+    "EWT/en_ewt-ud-dev.conllu": {
+      "corpus": "EWT",
+      "revision": "4dc8e10cf32352e11ab2c46e024b19853b91546e",
+      "sha256": "14a82ce2c4c4648c3e7c4efc76872c85c5f4c39643fcb7f9c91a45a58157a270",
+      "split": "EWT"
+    },
+    "EWT/en_ewt-ud-train.conllu": {
+      "corpus": "EWT",
+      "revision": "4dc8e10cf32352e11ab2c46e024b19853b91546e",
+      "sha256": "a049fc40822e21593ff89ccd0a4b081443f09fae71b61f813c624aa598f6c566",
+      "split": "train"
+    },
+    "GUM/en_gum-ud-dev.conllu": {
+      "corpus": "GUM",
+      "revision": "34d01cb603867d0c085896e8286a0fe01229fa37",
+      "sha256": "6625c7dcdf8440cc8d098aef13e84ed5585c7a9484c47a07ac9f15e73a6b02a6",
+      "split": "GUM"
+    },
+    "GUM/en_gum-ud-train.conllu": {
+      "corpus": "GUM",
+      "revision": "34d01cb603867d0c085896e8286a0fe01229fa37",
+      "sha256": "2c25ae2a7c51ac467777eeeb0beae46b46e389c5e8c5d6f8a0513b0e0f7683af",
+      "split": "train"
+    },
+    "PUD/en_pud-ud-test.conllu": {
+      "corpus": "PUD",
+      "revision": "6e328e8195c04a297c1e375d21fe663be1ce6178",
+      "sha256": "63eb7eca373bd45912c01f15f1e445d5cdd41245f20da1669474728e484e096d",
+      "split": "PUD"
+    }
+  },
+  "primary_train_archive_sha256": "58ba46a8d10c3426bfd29150145537c2a52544851b56dbf9b4f73dbd28636c29",
+  "protocol_sha256": "c7c9b12fb6dcebf06c570dbb40e8da0c6a9fd85bbb8e49db6e2002107a7f8594",
+  "reconstruction": "Place the pinned source files under data/raw/ud_english_roles_215 using the manifest paths. Run python -m scripts.etym.prepare_subject_routes to reconstruct all private archives. Add --verify to audit installed files.",
+  "release": "UD English v2.15",
+  "resources": {
+    "cpu_cores": 1,
+    "gpu_used": false,
+    "peak_rss_bytes": 1089355776,
+    "seconds": 10.987309129908681
+  },
+  "source_audit": {
+    "EWT": {
+      "events": 2488,
+      "not_inherited": 2405,
+      "pages": 1190,
+      "route": 83
+    },
+    "GUM": {
+      "events": 2380,
+      "not_inherited": 2287,
+      "pages": 1000,
+      "route": 93
+    },
+    "train": {
+      "events": 37762,
+      "not_inherited": 36225,
+      "pages": 15766,
+      "route": 1537
+    }
+  },
+  "sources": {
+    "EWT/en_ewt-ud-test.conllu": {
+      "corpus": "EWT",
+      "revision": "4dc8e10cf32352e11ab2c46e024b19853b91546e",
+      "sha256": "0612e45914359e4b36d187ef2bfeaf66fc8933210925be985c5fbf6a9e311036",
+      "split": "EWT"
+    },
+    "EWT/en_ewt-ud-train.conllu": {
+      "corpus": "EWT",
+      "revision": "4dc8e10cf32352e11ab2c46e024b19853b91546e",
+      "sha256": "a049fc40822e21593ff89ccd0a4b081443f09fae71b61f813c624aa598f6c566",
+      "split": "train"
+    },
+    "GUM/en_gum-ud-test.conllu": {
+      "corpus": "GUM",
+      "revision": "34d01cb603867d0c085896e8286a0fe01229fa37",
+      "sha256": "99deb5746618d8ab83e5cafc2d07851e76389b2c8babf5ad9e5ef176a4619114",
+      "split": "GUM"
+    },
+    "GUM/en_gum-ud-train.conllu": {
+      "corpus": "GUM",
+      "revision": "34d01cb603867d0c085896e8286a0fe01229fa37",
+      "sha256": "2c25ae2a7c51ac467777eeeb0beae46b46e389c5e8c5d6f8a0513b0e0f7683af",
+      "split": "train"
+    }
+  }
+}

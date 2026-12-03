@@ -11,9 +11,9 @@ Two questions from the workstation (2 December 2026, night).
    the answer. Its lead over any rearrangement of the fillers is half the summed squared distances between what should
    fill each role and what does (`score_self_sub_rearranged`). With a role reader that mistakes two roles with chance
    δ on the source and δ' on the answer, the lead of the faithful answer over the exchanged one is
-   `(1 - 2δ)(1 - 2δ') ‖a - b‖²` (`soft_exchange_margin`): positive exactly when both readers are better than chance
-   and the two participants' images differ, the same on the exchanged page, and with no reference to whether either
-   glyph was seen before. A reader whose role weights depend on the word alone is blind to every reordering
+   `(1 - 2δ)(1 - 2δ') ‖a - b‖²` (`soft_exchange_margin`). The lead is positive exactly when the images differ
+   and the two error rates are both below one half or both above one half. Exchanging the page preserves the margin.
+   The formula applies to any two image vectors. A reader whose role weights depend on the word alone is blind to every reordering
    (`order_free_reader_blind`), and presence of roles is blind to every exchange (`presence_blind`).
 
 2. Two reviewers who share a bias agree. Does their agreement say the answers preserve the relation, or only that

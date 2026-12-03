@@ -1,0 +1,156 @@
+{
+  "arms": {
+    "geometry": "49b10e13bf804127423e977e401224964c58d7d1a5c22e698ed204ce4274c5e1",
+    "ink": "c1e7844038fba0c7093784a1b25dc33fa4944b592b010788cbed86cc99b91404"
+  },
+  "joint_paired": {
+    "EWT": {
+      "neither": 649,
+      "gain": 1348,
+      "both": 496,
+      "loss": 111
+    },
+    "GUM": {
+      "both": 537,
+      "neither": 674,
+      "gain": 1257,
+      "loss": 112
+    },
+    "PUD": {
+      "neither": 679,
+      "gain": 982,
+      "loss": 107,
+      "both": 341
+    }
+  },
+  "pud_joint_advantage": 0.41488857278330965,
+  "passive_expressed": {
+    "correct": 285,
+    "n": 567
+  },
+  "band_correct": {
+    "full_source": false,
+    "short_active": true,
+    "actual_reply": true
+  },
+  "conditions": {
+    "pud": true,
+    "passive": true,
+    "band": false
+  },
+  "extend": false,
+  "band_distances": {
+    "geometry": {
+      "full_source_vs_actual_reply": {
+        "actor": {
+          "same_endpoint": false,
+          "left_gold_mass": 0.018434459232901605,
+          "right_gold_mass": 0.309904994633403,
+          "variation": 0.6261443128329908,
+          "lower_bound": 0.0,
+          "upper_bound": 1.0
+        },
+        "undergoer": {
+          "same_endpoint": false,
+          "left_gold_mass": 0.6291829199757517,
+          "right_gold_mass": 0.026640889244922365,
+          "variation": 0.06814328447982336,
+          "lower_bound": 0.0,
+          "upper_bound": 1.0
+        }
+      },
+      "short_active_vs_actual_reply": {
+        "actor": {
+          "same_endpoint": false,
+          "left_gold_mass": 0.37844967112006267,
+          "right_gold_mass": 0.309904994633403,
+          "variation": 0.34442171358345297,
+          "lower_bound": 0.0,
+          "upper_bound": 1.0
+        },
+        "undergoer": {
+          "same_endpoint": false,
+          "left_gold_mass": 0.6205055342343875,
+          "right_gold_mass": 0.026640889244922365,
+          "variation": 0.08074453634531807,
+          "lower_bound": 0.0,
+          "upper_bound": 1.0
+        }
+      },
+      "full_source_vs_short_active": {
+        "actor": {
+          "same_endpoint": true,
+          "left_gold_mass": 0.018434459232901605,
+          "right_gold_mass": 0.37844967112006267,
+          "variation": 0.7377740173111199,
+          "lower_bound": 0.0,
+          "upper_bound": 0.9815655407670983
+        },
+        "undergoer": {
+          "same_endpoint": true,
+          "left_gold_mass": 0.6291829199757517,
+          "right_gold_mass": 0.6205055342343875,
+          "variation": 0.09884820167154522,
+          "lower_bound": 0.0,
+          "upper_bound": 0.3794944657656125
+        }
+      }
+    },
+    "ink": {
+      "full_source_vs_actual_reply": {
+        "actor": {
+          "same_endpoint": false,
+          "left_gold_mass": 0.042022536206457385,
+          "right_gold_mass": 0.945856128454138,
+          "variation": 0.012950341732569152,
+          "lower_bound": 0.0,
+          "upper_bound": 1.0
+        },
+        "undergoer": {
+          "same_endpoint": false,
+          "left_gold_mass": 0.9792918855020298,
+          "right_gold_mass": 0.9460377268871613,
+          "variation": 0.9438803166913574,
+          "lower_bound": 0.925329612389191,
+          "upper_bound": 1.0
+        }
+      },
+      "short_active_vs_actual_reply": {
+        "actor": {
+          "same_endpoint": false,
+          "left_gold_mass": 0.9548206470760364,
+          "right_gold_mass": 0.945856128454138,
+          "variation": 0.9052061197388758,
+          "lower_bound": 0.9006767755301746,
+          "upper_bound": 1.0
+        },
+        "undergoer": {
+          "same_endpoint": false,
+          "left_gold_mass": 0.9868162301211376,
+          "right_gold_mass": 0.9460377268871613,
+          "variation": 0.9467028799781214,
+          "lower_bound": 0.932853957008299,
+          "upper_bound": 1.0
+        }
+      },
+      "full_source_vs_short_active": {
+        "actor": {
+          "same_endpoint": true,
+          "left_gold_mass": 0.042022536206457385,
+          "right_gold_mass": 0.9548206470760364,
+          "variation": 0.912798110869579,
+          "lower_bound": 0.0,
+          "upper_bound": 0.9579774637935426
+        },
+        "undergoer": {
+          "same_endpoint": true,
+          "left_gold_mass": 0.9792918855020298,
+          "right_gold_mass": 0.9868162301211376,
+          "variation": 0.008638117084259272,
+          "lower_bound": 0.0,
+          "upper_bound": 0.020708114497970165
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "quantity": "Per-role total variation D = (1/2) sum_k |p(k) - q(k)| at two aligned, marked predicates. Compare actor with actor and undergoer with undergoer.",
+  "outcomes": "Use the union of the physical word bitmaps on both pages. Equality requires equal dimensions and pixels. Each clause maps its own positions to these keys and assigns zero to unseen keys. None represents the absent position alone.",
+  "laws": {
+    "pooling": "For any finite real masses on a common position space, pooling both by the same key map cannot increase half-L1. Across layouts, comparing raw slot numbers under different maps has no such guarantee.",
+    "endpoints": "For nonnegative normalized estimates with at least 1 - eps_s and 1 - eps_t on their designated keys, equal keys give D <= max(eps_s, eps_t). Distinct keys give D >= max(0, 1 - eps_s - eps_t). A mass lower bound at an individual position transfers to its key.",
+    "perfect_endpoints": "With unit mass at each correct endpoint, a voice change preserving the printed participant gives D = 0 for that role. Swapping two distinct participant bitmaps gives D = 1 for each role that changes."
+  },
+  "applicability": [
+    "Apply the laws to each reader's complete position estimates, including absence, after exact normalization. An argmax or aggregate accuracy supplies no per-case bound on correct-endpoint mass.",
+    "An interpretation about participants requires aligned predicates, correct role labels and comparable renderings. Homonyms with identical bitmaps share one key. Aliases or visually different renderings of one referent can occupy different keys.",
+    "The bounds concern estimated distributions over the protocol's dependency-based roles. Endpoint correctness, calibration and sentence meaning require separate evidence."
+  ],
+  "sources_sha256": {
+    "formal/span_list/EventArgumentInk.lean": "084ce446fd5de0aaa92a16be36dbda66087079290b8f4d7355aa714252354edb",
+    "references/optical_event_arguments_protocol.md": "2e278a54291357952dfb065456fef719cfb59e3568cd40e8582101125283b40c",
+    "formal/ilm_theory/lean-toolchain": "e6930c662006db4d6dc76c651d60a608e4f6a18bcfd53e6b0167d70a125285d5",
+    "formal/ilm_theory/lakefile.lean": "913b7e53bd8b043b8dd2cd4a7e6853a31ddf293e858deddfb4199071da999c3a",
+    "formal/ilm_theory/lake-manifest.json": "fe1cddeb51429fecb1cd7c687257004c3370007b7f98187fbf184d68a2ee6921"
+  },
+  "kernel_check": {
+    "cwd": "formal/ilm_theory",
+    "command": "lake env lean -j1 ../span_list/EventArgumentInk.lean",
+    "version": "Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)",
+    "mathlib_revision": "809c3fb3b5c8f5d7dace56e200b426187516535a",
+    "exit_code": 0,
+    "stdout": [
+      "'EventArgumentInk.tv_pool_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EventArgumentInk.rolePosterior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EventArgumentInk.rolePosterior_none' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EventArgumentInk.position_le_rolePosterior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EventArgumentInk.same_endpoint_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EventArgumentInk.distinct_endpoints_lower' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  }
+}
