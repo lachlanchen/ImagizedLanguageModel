@@ -142,6 +142,57 @@ def registered(num=None):
     return True
 
 
+E83 = HERE.parents[2] / "references/evidence/e83_order_of_far_signs"
+E82 = HERE.parents[2] / "references/evidence/e82_far_window_readings"
+
+
+def far_row(num=None):
+    """The second row of the article's figure: what the order of two signs tells (E83) and, when it exists, what
+    readings of the whole far window tell (E82). Writes figures/fig_interactions_far.tex."""
+    if not (E83 / "result.json").exists():
+        return False
+    R = json.loads((E83 / "result.json").read_text())
+    G = R["grains"]
+    look = [("place", "%d kinds by place", "vizorange", "square*"), ("topic", "%d kinds by topic", "vizaqua", "triangle*")]
+    plots = "\n".join(
+        r"\addplot[%s, mark=%s, mark size=1.2pt, line width=0.9pt, mark options={solid}] coordinates {%s}; \addlegendentry{%s}"
+        % (c, m, " ".join("(%d,%.2f)" % (q["i"], 100 * q["share"]) for q in G[n]["pairs"]), lab % G[n]["kinds"]) for n, lab, c, m in look)
+    panels = [r"""\begin{axis}[name=order, width=0.335\linewidth, height=50mm, xmode=log, log basis x=2, xmin=0.8, xmax=64, ymin=-9, ymax=23,
+  xtick={1,2,4,8,16,32}, xticklabels={1,2,4,8,16,32}, ytick={-5,0,5,10,15,20}, yticklabels={$-$5,0,5,10,15,20},
+  xlabel={signs back to the nearer of the two}, ylabel={share of what the two tell (\%%)}, title={d What their order tells},
+  tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt},
+  axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25},
+  legend style={font=\sffamily\tiny, draw=none, fill=none, at={(1.0,1.0)}, anchor=north east, legend cell align=left}]
+\draw[ilmgrey!150, line width=0.5pt] (axis cs:0.8,0) -- (axis cs:64,0);
+%s
+\end{axis}""" % plots]
+    (HERE / "figures/fig_interactions_far.tex").write_text(
+        "\\definecolor{vizblue}{HTML}{257DE0}\\definecolor{vizorange}{HTML}{F47230}\\definecolor{vizaqua}{HTML}{00B894}\n\\begin{tikzpicture}\n"
+        + "\n".join(panels) + "\n\\end{tikzpicture}\n")
+    if num:
+        by = {g: {(q["i"], q["j"]): q for q in G[g]["pairs"]} for g in G}
+        far = [(16, 24), (24, 32), (32, 48), (48, 64)]
+        for g, tag in (("place", "Place"), ("topic", "Topic")):
+            num(f"Order{tag}Kinds", G[g]["kinds"], "{:d}")
+            num(f"OrderNear{tag}", 100 * by[g][(1, 2)]["share"], "{:.0f}")
+            num(f"OrderNear{tag}Bits", by[g][(1, 2)]["order_tells"]["bits"], "{:.2f}")
+            num(f"OrderNear{tag}All", by[g][(1, 2)]["told_in_order"]["bits"], "{:.2f}")
+            num(f"OrderMid{tag}", 100 * by[g][(4, 6)]["share"], "{:.0f}")
+            num(f"OrderEight{tag}", 100 * by[g][(8, 12)]["share"], "{:.1f}")
+            num(f"OrderBagKeeps{tag}", 100 * (1 - by[g][(1, 2)]["share"]), "{:.0f}")
+            num(f"OrderFarWorst{tag}", max(100 * by[g][p]["share"] for p in far), "{:.1f}")
+            num(f"OrderPairBag{tag}Lo", min(100 * by[g][p]["needs_both_as_bag"]["bits"] / by[g][p]["told_in_order"]["bits"] for p in far), "{:.1f}")
+            num(f"OrderPairBag{tag}Hi", max(100 * by[g][p]["needs_both_as_bag"]["bits"] / by[g][p]["told_in_order"]["bits"] for p in far), "{:.1f}")
+        gains = [-by[g][p]["order_tells"]["bits"] for g in G for p in far]
+        num("OrderBagAheadLo", min(gains), "{:.4f}")
+        num("OrderBagAheadHi", max(gains), "{:.4f}")
+        num("OrderPlaceInSumFar", max(by[g][p]["place_tells_in_a_sum"]["bits"] for g in G for p in far), "{:.3f}")
+        num("OrderHeld", sum(bool(v) for v in R["predictions"].values()), "{:d}")
+        num("OrderPredictions", len(R["predictions"]), "{:d}")
+        num("OrderScoreFrom", R["score"][0] / 1e6, "{:.1f}")
+    return True
+
+
 def write(num=None):
     D = load()
     if not all(g[0] in D for g in GRAINS):
@@ -202,6 +253,7 @@ def write(num=None):
         k = D["tokens"]["kinds"]
         num("IntKinds", k if isinstance(k, int) else k[0], "{:d}")
     registered(num)
+    far_row(num)
     return True
 
 
