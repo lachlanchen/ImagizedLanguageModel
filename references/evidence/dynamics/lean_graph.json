@@ -6319,6 +6319,246 @@
    "doc": "**The view that blurs the sign is within its own, smaller, price and what the forgotten bits tell.** There are rates `θ` for the fine contexts such that for every assignment `ρ` of rates to merged contexts: (probability by the fine counts) × (probability by `ρ`) ≤ (probability by `θ`) × (merged price) × (probability by the merged counts). In logarithms, the blurred view loses to the exact one at most the merged price plus how much better the fine rates fit the answers than rates that do not use what the code forgets.",
    "statement": "theorem blurred_within_gap_and_price (g : ι → κ) (ans : ι → List Bool) (mans : κ → List Bool) (ht : ∀ j, (mans j).count true = ∑ c in Finset.univ.filter (fun c => g c = j), (ans c).count true) (hf : ∀ j, (mans j).count false = ∑ c in Finset.univ.filter (fun c => g c = j), (ans c).count false) : ∃ θ : ι → ℝ, (∀ c, 0 ≤ θ c) ∧ (∀ c, θ c ≤ 1) ∧ ∀ ρ : κ → ℝ, (∀ j, 0 ≤ ρ j) → (∀ j, ρ j ≤ 1) → (∏ c, counted 0 0 (ans c)) * ∏ c, (ρ (g c) ^ (ans c).count true * (1 - ρ (g c)) ^ (ans c).count false) ≤ (∏ c, (θ c ^ (ans c).count true * (1 - θ c) ^ (ans c).count false)) * ((∏ j, (((mans j).length : ℝ) + 1))",
    "audited": true
+  },
+  {
+   "id": "sum_flat",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem sum_flat (q : ℝ) (a : X → ℝ) (x : X) : ∑ y, flat q x y * a y = a x + q * (∑ y, a y - a x)",
+   "audited": true
+  },
+  {
+   "id": "evidence_flat",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "A context met `n` times beside others met `R` times in all finds `n + q R` answers in its cell.",
+   "statement": "theorem evidence_flat (q : ℝ) (m : X → ℝ) (x : X) : evidence (flat q) m x = m x + q * (∑ y, m y - m x)",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem estimate_flat (q : ℝ) (m p : X → ℝ) (x : X) : estimate (flat q) m p x = (m x * p x + q * (∑ y, m y * p y - m x * p x)) / (m x + q * (∑ y, m y - m x))",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_shrinks",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "Under a blind code a context reads its own rate shrunk toward the rate of the rest.",
+   "statement": "theorem estimate_flat_shrinks (q : ℝ) (m p : X → ℝ) (x : X) (hq : 0 ≤ q) (hm : 0 < m x) (hR : 0 < ∑ y, m y - m x) : estimate (flat q) m p x = keep q (m x) (∑ y, m y - m x) * p x + (1 - keep q (m x) (∑ y, m y - m x)) * restRate m p x",
+   "audited": true
+  },
+  {
+   "id": "keep_mem_Icc",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem keep_mem_Icc (q n R : ℝ) (hq : 0 ≤ q) (hn : 0 < n) (hR : 0 ≤ R) : 0 ≤ keep q n R ∧ keep q n R ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "keep_mono_count",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The more often a context was met, the more of its own rate it keeps.",
+   "statement": "theorem keep_mono_count (q R : ℝ) (hq : 0 ≤ q) (hR : 0 ≤ R) {n n' : ℝ} (hn : 0 < n) (h : n ≤ n') : keep q n R ≤ keep q n' R",
+   "audited": true
+  },
+  {
+   "id": "keep_anti_blur",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The coarser the code, the less of its own rate a context keeps.",
+   "statement": "theorem keep_anti_blur (n R : ℝ) (hn : 0 < n) (hR : 0 ≤ R) {q q' : ℝ} (hq : 0 ≤ q) (h : q ≤ q') : keep q' n R ≤ keep q n R",
+   "audited": true
+  },
+  {
+   "id": "keep_eq_half_iff",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "A context keeps half of its own rate exactly when its count equals the blur times the count of the rest.",
+   "statement": "theorem keep_eq_half_iff (q n R : ℝ) (hq : 0 ≤ q) (hn : 0 < n) (hR : 0 ≤ R) : keep q n R = 1 / 2 ↔ n = q * R",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_error",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The error against the context's own rate is the share not kept times the distance to the rate of the rest.",
+   "statement": "theorem estimate_flat_error (q : ℝ) (m p : X → ℝ) (x : X) (hq : 0 ≤ q) (hm : 0 < m x) (hR : 0 < ∑ y, m y - m x) : estimate (flat q) m p x - p x = (1 - keep q (m x) (∑ y, m y - m x)) * (restRate m p x - p x)",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_error_le",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem estimate_flat_error_le (q : ℝ) (m p : X → ℝ) (x : X) (hq : 0 ≤ q) (hm : 0 < m x) (hR : 0 < ∑ y, m y - m x) : |estimate (flat q) m p x - p x| ≤ |restRate m p x - p x|",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_exact",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The sign kept: with no blur a context that was met reads its own rate.",
+   "statement": "theorem estimate_flat_exact (m p : X → ℝ) (x : X) (hm : m x ≠ 0) : estimate (flat 0) m p x = p x",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_dropped",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The sign dropped: with full blur every context reads the rate of all contexts together.",
+   "statement": "theorem estimate_flat_dropped (m p : X → ℝ) (x : X) : estimate (flat 1) m p x = (∑ y, m y * p y) / ∑ y, m y",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_unmet",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "A context never met reads the rate of the rest, whatever the blur: a blind code tells a new context nothing that the shorter context does not tell.",
+   "statement": "theorem estimate_flat_unmet (q : ℝ) (m p : X → ℝ) (x : X) (hq : q ≠ 0) (hm : m x = 0) (hR : ∑ y, m y - m x ≠ 0) : estimate (flat q) m p x = restRate m p x",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_between",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The reading lies between the context's own rate and the rate of the rest.",
+   "statement": "theorem estimate_flat_between (q : ℝ) (m p : X → ℝ) (x : X) (hq : 0 ≤ q) (hm : 0 < m x) (hR : 0 < ∑ y, m y - m x) : min (p x) (restRate m p x) ≤ estimate (flat q) m p x ∧ estimate (flat q) m p x ≤ max (p x) (restRate m p x)",
+   "audited": true
+  },
+  {
+   "id": "rule_first",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "The first answer at a new context is given the probability the parent gives it.",
+   "statement": "theorem rule_first (s π : ℝ) (hs : s ≠ 0) : rule s π 0 0 = π",
+   "audited": true
+  },
+  {
+   "id": "one_sub_rule",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "Exchanging yes and no exchanges the parent's probability with its complement.",
+   "statement": "theorem one_sub_rule (s π : ℝ) (a b : ℕ) (h : (a : ℝ) + b + s ≠ 0) : 1 - rule s π a b = rule s (1 - π) b a",
+   "audited": true
+  },
+  {
+   "id": "rule_laplace",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "Laplace's rule is the case of a parent that says one half with strength two.",
+   "statement": "theorem rule_laplace (a b : ℕ) : rule 2 (1 / 2) a b = ((a : ℝ) + 1) / ((a : ℝ) + b + 2)",
+   "audited": true
+  },
+  {
+   "id": "rule_nonneg",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem rule_nonneg (s π : ℝ) (a b : ℕ) (hs : 0 < s) (hπ : 0 ≤ π) : 0 ≤ rule s π a b",
+   "audited": true
+  },
+  {
+   "id": "rule_le_one",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem rule_le_one (s π : ℝ) (a b : ℕ) (hs : 0 < s) (hπ : π ≤ 1) : rule s π a b ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "rule_shrinks",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "After `n` answers the rule is the context's own rate shrunk toward the parent's, keeping the share `n / (n + s)` of its own.",
+   "statement": "theorem rule_shrinks (s π : ℝ) (a b : ℕ) (hs : 0 ≤ s) (hn : 0 < a + b) : rule s π a b = ((a : ℝ) + b) / ((a : ℝ) + b + s) * ((a : ℝ) / ((a : ℝ) + b)) + (1 - ((a : ℝ) + b) / ((a : ℝ) + b + s)) * π",
+   "audited": true
+  },
+  {
+   "id": "exception_prob",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "After `a` equal answers the other answer has probability `s (1 - π) / (a + s)`.",
+   "statement": "theorem exception_prob (s π : ℝ) (a : ℕ) (h : (a : ℝ) + s ≠ 0) : 1 - rule s π a 0 = s * (1 - π) / ((a : ℝ) + s)",
+   "audited": true
+  },
+  {
+   "id": "led_mem",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "The rule gives every run a probability between zero and one.",
+   "statement": "theorem led_mem (s π : ℝ) (hs : 0 < s) (h0 : 0 ≤ π) (h1 : π ≤ 1) (l : List Bool) : ∀ a b : ℕ, 0 ≤ led s π a b l ∧ led s π a b l ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "led_first_yes_le",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "A run that begins with yes is given at most what the parent gave that first answer.",
+   "statement": "theorem led_first_yes_le (s π : ℝ) (hs : 0 < s) (h0 : 0 ≤ π) (h1 : π ≤ 1) (l : List Bool) : led s π 0 0 (true :: l) ≤ π",
+   "audited": true
+  },
+  {
+   "id": "led_laplace",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "Laplace's rule, run by run, is the rule of a parent that says one half with strength two.",
+   "statement": "theorem led_laplace (l : List Bool) : ∀ a b : ℕ, led 2 (1 / 2) a b l = IlmTheory.Price.counted a b l",
+   "audited": true
+  },
+  {
+   "id": "laplace_all_yes",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "Under Laplace's rule a context that gives the same answer `n` times is given `1 / (n + 1)`.",
+   "statement": "theorem laplace_all_yes (n : ℕ) : IlmTheory.Price.counted 0 0 (List.replicate n true) = 1 / ((n : ℝ) + 1)",
+   "audited": true
+  },
+  {
+   "id": "exp_neg_le",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem exp_neg_le (a s : ℝ) (ha : 0 < a) (hs : 0 ≤ s) : Real.exp (-(s / a)) ≤ a / (a + s)",
+   "audited": true
+  },
+  {
+   "id": "led_all_yes_ge",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "A run of equal answers at a context that already holds `a ≥ 1` of them: each costs at most the strength times the parent's doubt, `s (1 - π)`, over the answers counted.",
+   "statement": "theorem led_all_yes_ge (s π : ℝ) (hs : 0 ≤ s) (h0 : 0 ≤ π) (h1 : π ≤ 1) (n : ℕ) : ∀ a : ℕ, 1 ≤ a → Real.exp (-(s * (1 - π) * ∑ i in range n, (1 : ℝ) / ((a : ℝ) + i))) ≤ led s π a 0 (List.replicate n true)",
+   "audited": true
+  },
+  {
+   "id": "led_swap",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "The rule does not care which answer is called yes.",
+   "statement": "theorem led_swap (s π : ℝ) (hs : 0 < s) (l : List Bool) : ∀ a b : ℕ, led s π a b l = led s (1 - π) b a (l.map fun x => !x)",
+   "audited": true
+  },
+  {
+   "id": "led_all_no_ge",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "The same for the other answer: each costs at most `s π` over the answers counted.",
+   "statement": "theorem led_all_no_ge (s π : ℝ) (hs : 0 < s) (h0 : 0 ≤ π) (h1 : π ≤ 1) (n b : ℕ) (hb : 1 ≤ b) : Real.exp (-(s * π * ∑ i in range n, (1 : ℝ) / ((b : ℝ) + i))) ≤ led s π 0 b (List.replicate n false)",
+   "audited": true
+  },
+  {
+   "id": "fact_written_once",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "**A fact is paid for once.** A context that gives the same answer `n + 1` times is given, for all of them together, at least `π exp (-s (1 - π) H_n)` and at most `π`, where `π` is what the shorter context gave its first answer and `H_n = 1 + 1/2 + ... + 1/n`.",
+   "statement": "theorem fact_written_once (s π : ℝ) (hs : 0 < s) (h0 : 0 ≤ π) (h1 : π ≤ 1) (n : ℕ) : π * Real.exp (-(s * (1 - π) * ∑ i in range n, (1 : ℝ) / ((1 : ℝ) + i))) ≤ led s π 0 0 (List.replicate (n + 1) true) ∧ led s π 0 0 (List.replicate (n + 1) true) ≤ π",
+   "audited": true
   }
  ],
  "edges": [
@@ -8073,9 +8313,109 @@
   {
    "source": "table_within_price",
    "target": "blurred_within_gap_and_price"
+  },
+  {
+   "source": "sum_flat",
+   "target": "evidence_flat"
+  },
+  {
+   "source": "evidence_flat",
+   "target": "estimate_flat"
+  },
+  {
+   "source": "sum_flat",
+   "target": "estimate_flat"
+  },
+  {
+   "source": "estimate_flat",
+   "target": "estimate_flat_shrinks"
+  },
+  {
+   "source": "estimate_flat_shrinks",
+   "target": "estimate_flat_error"
+  },
+  {
+   "source": "estimate_flat_error",
+   "target": "estimate_flat_error_le"
+  },
+  {
+   "source": "keep_mem_Icc",
+   "target": "estimate_flat_error_le"
+  },
+  {
+   "source": "estimate_flat",
+   "target": "estimate_flat_exact"
+  },
+  {
+   "source": "estimate_flat",
+   "target": "estimate_flat_dropped"
+  },
+  {
+   "source": "estimate_flat",
+   "target": "estimate_flat_unmet"
+  },
+  {
+   "source": "estimate_flat_shrinks",
+   "target": "estimate_flat_between"
+  },
+  {
+   "source": "keep_mem_Icc",
+   "target": "estimate_flat_between"
+  },
+  {
+   "source": "rule_le_one",
+   "target": "led_mem"
+  },
+  {
+   "source": "rule_nonneg",
+   "target": "led_mem"
+  },
+  {
+   "source": "led_mem",
+   "target": "led_first_yes_le"
+  },
+  {
+   "source": "rule_first",
+   "target": "led_first_yes_le"
+  },
+  {
+   "source": "rule_laplace",
+   "target": "led_laplace"
+  },
+  {
+   "source": "counted_eq",
+   "target": "laplace_all_yes"
+  },
+  {
+   "source": "exp_neg_le",
+   "target": "led_all_yes_ge"
+  },
+  {
+   "source": "one_sub_rule",
+   "target": "led_swap"
+  },
+  {
+   "source": "led_all_yes_ge",
+   "target": "led_all_no_ge"
+  },
+  {
+   "source": "led_swap",
+   "target": "led_all_no_ge"
+  },
+  {
+   "source": "led_all_yes_ge",
+   "target": "fact_written_once"
+  },
+  {
+   "source": "led_first_yes_le",
+   "target": "fact_written_once"
+  },
+  {
+   "source": "rule_first",
+   "target": "fact_written_once"
   }
  ],
- "audited": 790,
+ "audited": 820,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -8132,6 +8472,8 @@
   "Orbit",
   "Saturation",
   "Alike",
-  "Price"
+  "Price",
+  "Blind",
+  "Parent"
  ]
 }
