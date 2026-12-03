@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-04 | [ad40e37f](https://github.com/lachlanchen/ImagizedLanguageModel/commit/ad40e37f) | [Reading Duan’s linked clauses, 39 pages](2026-12-04-ad40e37f/reading.pdf) | [Typesetting source and figures](2026-12-04-ad40e37f/source.zip) |
 | 2026-12-04 | [059b38a2](https://github.com/lachlanchen/ImagizedLanguageModel/commit/059b38a2) | [Learning when to edit a pictured sentence, 38 pages](2026-12-04-059b38a2/reading.pdf) | [Typesetting source and figures](2026-12-04-059b38a2/source.zip) |
 | 2026-12-04 | [776396cc](https://github.com/lachlanchen/ImagizedLanguageModel/commit/776396cc) | [Contextual span editing, 37 pages](2026-12-04-776396cc/reading.pdf) | [Typesetting source and figures](2026-12-04-776396cc/source.zip) |
 | 2026-12-04 | [4c29420c](https://github.com/lachlanchen/ImagizedLanguageModel/commit/4c29420c) | [Standalone Wikipedia revisions, 36 pages](2026-12-04-4c29420c/reading.pdf) | [Typesetting source and figures](2026-12-04-4c29420c/source.zip) |

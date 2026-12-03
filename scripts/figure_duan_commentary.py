@@ -23,6 +23,42 @@ ARMS = ("learned", "lexical", "first", "exchanged")
 COLUMNS = [203, 102, 107, 101, 135]
 
 
+def serif_panel(labels, details, blobs):
+    folder = ROOT / "references/evidence/duan_cross_font"
+    score = read(folder / "score.json")
+    freeze = read(folder / "freeze.json")
+    require(score["freeze"] == file_hash(folder / "freeze.json"), "Serif freeze differs")
+    for name, digest in {**score["files"], **freeze["files"]}.items():
+        require(file_hash(folder / name) == digest, f"Serif archive differs: {name}")
+    with open_gzip(folder / "scores.jsonl.gz", "rt") as stream:
+        rows = [json.loads(line) for line in stream]
+    counts = {a: sum(r["correct"][a] for r in rows) for a in score["correct"]}
+    require(len(rows) == score["notes"] and counts == score["correct"], "Serif count differs")
+    labels.extend([
+        ["d   Reading the same notes in Serif", 4, 455, 645, 21, 17, "heading"],
+        ["First gain", 144, 481, 160, 18, 13, "axis"], ["First loss", 348, 481, 180, 18, 13, "axis"],
+        ["Raw Serif", 4, 503, 126, 18, 13, "axis"], ["Adapted Serif", 4, 533, 137, 18, 13, "axis"],
+    ])
+    with ZipFile(folder / "specimens.zip") as specimens, ZipFile(folder / "serif_pixels.zip") as primary:
+        for won, name, x in ((True, "first_gain", 144), (False, "first_loss", 348)):
+            case = next(r for r in rows if r["correct"]["adapted"] == won and r["correct"]["raw"] != won)
+            spec = score["specimens"][name]
+            require(case["id"] == spec["id"], "Serif specimen selection differs")
+            for role, y in (("raw", 501), ("adapted", 531)):
+                member = f"{name}/{role}.png"
+                data = specimens.read(member)
+                digest = spec["images"][role]
+                require(sha(data) == digest and data == primary.read(digest + ".png"), "Original Serif output differs")
+                with Image.open(BytesIO(data)) as image:
+                    w, h = image.size
+                details.append(dict(case=case["id"], label=role, member=member, primary_member=digest + ".png",
+                                    archive="serif_pixels.zip", original_size=[w, h], display_sha256=digest,
+                                    box_css=[x, y, w * 0.63, h * 0.63]))
+                blobs.append(data)
+    return dict(score=file_hash(folder / "score.json"), freeze=score["freeze"], counts=counts,
+                archive=score["files"]["specimens.zip"], pairs=score["pairs"])
+
+
 def material():
     score = read(PUBLIC / "score.json")
     for filename, field in (("specimens.zip", "specimens_sha256"), ("scores.jsonl.gz", "rows_sha256"),
@@ -66,9 +102,10 @@ def material():
                                     original_size=[w, h], display_sha256=sha(data),
                                     box_css=[x, top+20, w*scale, h*scale]))
                 blobs.append(data)
-    return dict(file=NAME, score=file_hash(PUBLIC / "score.json"), archive=score["specimens_sha256"],
+    serif = serif_panel(labels, details, blobs)
+    return dict(file=NAME, serif=serif, score=file_hash(PUBLIC / "score.json"), archive=score["specimens_sha256"],
                 rows=score["rows_sha256"], freeze=score["freeze_sha256"], table=table, details=details,
-                layout=dict(width=656, height=456, labels=labels,
+                layout=dict(width=656, height=557, labels=labels,
                             table=dict(x=4, y=29, height=102, columns=COLUMNS, size=13)),
                 notes="Complete original note and answer PNGs. Xu Shen, Shuowen Jiezi; Duan Yucai, "
                       "Shuowen Jiezi Zhu (1815). Transcription from shuowen.org, Apache-2.0."), blobs
