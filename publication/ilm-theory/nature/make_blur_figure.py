@@ -1,0 +1,101 @@
+"""A sign blurred instead of dropped: counted views in which the farthest sign of a context is known only by a few bits
+of where its vector lies. Numbers for the text and the supplement's figure, from the development record
+(references/evidence/like_contexts/development.json) and, when it exists, the registered test E89
+(references/evidence/e89_like_contexts/result.json). Nothing is written when the development record is absent."""
+
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+EV = HERE.parents[2] / "references/evidence"
+MILLION = 1 << 20
+
+COLOURS = "\\definecolor{vizblue}{HTML}{257DE0}\\definecolor{vizorange}{HTML}{F47230}\\definecolor{vizaqua}{HTML}{00B894}\n"
+AXIS = (r"tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt, at={(0,1)}, anchor=south west}, "
+        r"axis x line*=bottom, axis y line*=left")
+
+
+def write(num=None):
+    f = EV / "like_contexts/development.json"
+    if not f.exists():
+        return False
+    arms = {a["arm"]: a for a in json.loads(f.read_text())["arms"]}
+    gain = lambda a: -arms[a]["minus_base_second_half"]
+    r = EV / "e89_like_contexts/result.json"
+    R = json.loads(r.read_text()) if r.exists() else None
+
+    # a: by how many codes the third sign back is known (development; learner of counted views)
+    bars = [("one class of the tree", "h23", "ilmgrey"), ("one code", "k23c1b3", "vizorange"), ("two codes", "k23c2b3", "vizblue!45"), ("four codes", "k23c4b3", "vizblue!70"), ("eight codes", "k23b3", "vizblue")]
+    a = r"""\begin{axis}[name=codes, width=0.36\linewidth, height=46mm, xbar, bar shift=0pt, bar width=5pt, xmin=0, xmax=0.17, xtick={0,0.05,0.1,0.15},
+  xticklabel style={/pgf/number format/fixed}, ytick={%s}, yticklabels={%s}, ymin=-0.6, ymax=%.1f, xlabel={bits per token gained}, title={a\enspace How the sign is known},
+  nodes near coords={\pgfmathprintnumber[fixed, fixed zerofill, precision=3, assume math mode=true]{\pgfplotspointmeta}}, nodes near coords style={font=\sffamily\tiny, text=black},
+  %s, xmajorgrids, grid style={ilmgrey!25}]
+%s
+\end{axis}""" % (",".join(str(i) for i in range(len(bars))), ",".join("{" + n + "}" for n, _, _ in reversed(bars)), len(bars) - 0.4, AXIS,
+                 "\n".join("\\addplot[fill=%s, draw=none] coordinates {(%.4f,%d)};" % (c, gain(k), len(bars) - 1 - i) for i, (_, k, c) in enumerate(bars)))
+
+    # b: the gain through the stream (development): each million tokens read
+    lines = [("eight codes, mixed widths", "k23mix", "vizblue", "*"), ("one code", "k23c1b3", "vizorange", "square*"), ("one class", "h23", "ilmgrey", "triangle*")]
+    plots = []
+    for name, k, c, mark in lines:
+        blk = arms[k]["by_block"]
+        plots.append("\\addplot[%s, line width=0.9pt, mark=%s, mark size=1.2pt] coordinates {%s} node[pos=1, anchor=west, font=\\sffamily\\tiny, text=black, xshift=1pt] {%s};"
+                     % (c, mark, " ".join("(%d,%.4f)" % (i + 1, -v) for i, v in enumerate(blk)), name))
+    b = r"""\begin{axis}[name=stream, at={(codes.outer north east)}, anchor=outer north west, xshift=2mm, width=%s\linewidth, height=46mm, xmin=0.5, xmax=%.1f, ymin=0, ymax=0.17,
+  xtick={1,...,8}, ytick={0,0.05,0.1,0.15}, yticklabel style={/pgf/number format/fixed}, xlabel={million tokens read}, ylabel={bits per token gained}, title={b\enspace Through the first eight million tokens},
+  %s, ymajorgrids, grid style={ilmgrey!25}, clip=false]
+%s
+\end{axis}""" % ("0.34" if R else "0.50", 8.3, AXIS, "\n".join(plots))
+
+    c = ""
+    if R:  # c: the registered test, beside the learned field, tokens 2^25 to 2^26 in blocks of 2^22
+        step, first = (1 << 22) / 1e6, R["measured"]["first"] / 1e6
+        pl = []
+        for name, k, col, mark in (("sixteen views, eight codes", "tok_like", "vizblue", "*"), ("two views, one code", "tok_one", "vizorange", "square*")):
+            blk = R["by_block_of_2_22"][k]
+            pl.append("\\addplot[%s, line width=0.9pt, mark=%s, mark size=1.2pt] coordinates {%s} node[pos=1, anchor=west, font=\\sffamily\\tiny, text=black, xshift=1pt] {%s};"
+                      % (col, mark, " ".join("(%.2f,%.4f)" % (first + (i + 0.5) * step, -v) for i, v in enumerate(blk)), name))
+        top = max(0.02, 1.25 * max(-v for k in ("tok_like", "tok_one") for v in R["by_block_of_2_22"][k]))
+        c = r"""
+\begin{axis}[name=registered, at={(stream.outer north east)}, anchor=outer north west, xshift=14mm, width=0.34\linewidth, height=46mm, xmin=%.1f, xmax=%.1f, ymin=%.3f, ymax=%.3f,
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}, scaled y ticks=false, xlabel={million tokens read}, ylabel={bits per token gained}, title={c\enspace Beside the learned field (E89)},
+  %s, ymajorgrids, grid style={ilmgrey!25}, clip=false]
+\addplot[ilmgrey, line width=0.4pt, forget plot] coordinates {(%.1f,0) (%.1f,0)};
+%s
+\end{axis}""" % (first, first + 8 * step, min(0.0, 1.25 * min(-v for k in ("tok_like", "tok_one") for v in R["by_block_of_2_22"][k])), top, AXIS, first, first + 8 * step, "\n".join(pl))
+
+    (HERE / "figures/fig_blur.tex").write_text("% generated by make_blur_figure.py from references/evidence/like_contexts and e89_like_contexts; do not edit\n"
+                                               + COLOURS + "\\begin{tikzpicture}\n" + a + "\n" + b + c + "\n\\end{tikzpicture}\n")
+    if num:
+        for tag, k in (("Class", "h23"), ("One", "k23c1b3"), ("Two", "k23c2b3"), ("Four", "k23c4b3"), ("Eight", "k23b3"), ("Mix", "k23mix"), ("SevenBits", "k23b7"), ("TwoBlurred", "kA"),
+                       ("FourthPlace", "s234"), ("ThirdPlaceBase", "s23"), ("Joint", "i3"), ("Field", "f_k23mix"), ("ThirdOnly", "k3b3"), ("SecondOnly", "k2b3")):
+            num("BlurDev" + tag, gain(k), "{:.3f}")
+        num("BlurDevMixFirst", -arms["k23mix"]["by_block"][0], "{:.3f}")
+        num("BlurDevMixLast", -arms["k23mix"]["by_block"][-1], "{:.3f}")
+        num("BlurDevFieldFirst", -arms["f_k23mix"]["by_block"][0], "{:.3f}")
+        num("BlurDevFieldLast", -arms["f_k23mix"]["by_block"][-1], "{:.3f}")
+        num("BlurDevCpu", arms["k23mix"]["cpu_seconds"] / arms["base"]["cpu_seconds"], "{:.2f}")
+        if R:
+            D, A, P = R["differences"], R["arms"], R["predictions"]
+            d = D["like_minus_control"]
+            num("BlurGain", -d["mean"], "{:.3f}")
+            num("BlurGainLo", -d["hi"], "{:.3f}")
+            num("BlurGainHi", -d["lo"], "{:.3f}")
+            num("BlurOne", -D["one_minus_control"]["mean"], "{:.3f}")
+            num("BlurOverOne", -D["like_minus_one"]["mean"], "{:.3f}")
+            num("BlurRatio", D["like_minus_control"]["mean"] / D["one_minus_control"]["mean"], "{:.1f}")
+            num("BlurThird", -D["like_minus_control_third_quarter"]["mean"], "{:.3f}")
+            num("BlurLast", -D["like_minus_control_last_quarter"]["mean"], "{:.3f}")
+            num("BlurPlain", -D["like_minus_plain"]["mean"], "{:.3f}")
+            num("BlurCpu", A["tok_like"]["cpu_seconds"] / A["tok_svec_reset"]["cpu_seconds"], "{:.2f}")
+            num("BlurMoreGb", A["tok_like"]["peak_gb"] - A["tok_svec_reset"]["peak_gb"], "{:.2f}")
+            num("BlurHeld", sum(bool(v) for v in P.values()), "{:d}")
+            num("BlurPredictions", len(P), "{:d}")
+            for tag, k in (("HeldGain", "blurred_signs_help_beside_the_field"), ("HeldFade", "the_gain_does_not_fade"), ("HeldCodes", "several_codes_not_a_class"), ("HeldCost", "cost")):
+                if P[k]:
+                    num("Blur" + tag, 1, "{:d}")
+    return True
+
+
+if __name__ == "__main__":
+    print(write())
