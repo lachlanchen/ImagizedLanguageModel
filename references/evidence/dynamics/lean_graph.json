@@ -5903,6 +5903,38 @@
    "doc": "Two pasts of the same length: the scores of a kind differ by the difference of the logarithms of its shifted counts, whatever else the pasts hold.",
    "statement": "theorem urn_score_difference (α : ℝ) (m : ι → ℝ) (hα : 0 < α) (hm : ∀ a, 0 < m a) (l l' : List ι) (hlen : l.length = l'.length) (y : ι) : Real.log (Bag.predictive (Bag.urn α m) l y) - Real.log (Bag.predictive (Bag.urn α m) l' y) = Real.log (α * m y + l.count y) - Real.log (α * m y + l'.count y)",
    "audited": true
+  },
+  {
+   "id": "mem_tails",
+   "module": "StandaloneEdit",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mem_tails {xs ys u v : List G} : (u, v) ∈ tails xs ys ↔ ∃ p, xs = p ++ u ∧ ys = p ++ v",
+   "audited": true
+  },
+  {
+   "id": "mem_gaps",
+   "module": "StandaloneEdit",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mem_gaps {xs ys a b : List G} : (a,b) ∈ gaps xs ys ↔ ∃ p s, xs = p ++ a ++ s ∧ ys = p ++ b ++ s",
+   "audited": true
+  },
+  {
+   "id": "writable_iff",
+   "module": "StandaloneEdit",
+   "kind": "theorem",
+   "doc": "Checking the motor on these gaps decides exact surface reachability.",
+   "statement": "theorem writable_iff {motor : List G → List G → Prop} {xs ys : List G} : (∃ e ∈ gaps xs ys, motor e.1 e.2) ↔ ∃ p a b s, xs = p ++ a ++ s ∧ ys = p ++ b ++ s ∧ motor a b",
+   "audited": true
+  },
+  {
+   "id": "smallest_gap_can_miss_title_copy",
+   "module": "StandaloneEdit",
+   "kind": "theorem",
+   "doc": "A surname is expanded to a full pictured name. The shortest difference inserts the forename; a motor allowed to copy only the whole title can still write the answer by replacing the surname. The two operations are observationally identical.",
+   "statement": "theorem smallest_gap_can_miss_title_copy : let titleMotor",
+   "audited": true
   }
  ],
  "edges": [
@@ -7487,7 +7519,7 @@
    "target": "urn_score_difference"
   }
  ],
- "audited": 738,
+ "audited": 742,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -7542,6 +7574,7 @@
   "Shuffle",
   "Hidden",
   "Orbit",
-  "Saturation"
+  "Saturation",
+  "StandaloneEdit"
  ]
 }

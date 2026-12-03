@@ -752,3 +752,8 @@ open IlmTheory
 #print axioms IlmTheory.Saturation.score_is_linear_in_log_count
 #print axioms IlmTheory.Saturation.urn_score_is_log_of_count
 #print axioms IlmTheory.Saturation.urn_score_difference
+
+#print axioms IlmTheory.StandaloneEdit.mem_tails
+#print axioms IlmTheory.StandaloneEdit.mem_gaps
+#print axioms IlmTheory.StandaloneEdit.writable_iff
+#print axioms IlmTheory.StandaloneEdit.smallest_gap_can_miss_title_copy
