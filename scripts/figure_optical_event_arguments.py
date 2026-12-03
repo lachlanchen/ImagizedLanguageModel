@@ -25,7 +25,6 @@ RECEIPT = ROOT / PAPER / "evidence/optical_event_arguments_figure.json"
 ARMS = ("ink", "geometry")
 ROLES = ("actor", "undergoer")
 SPLITS = ("EWT", "GUM", "PUD")
-SERIES = ("Ink and position", "Position only")
 
 
 def exact(row):
@@ -43,16 +42,6 @@ def word_boxes(page):
             (32 * int(a), y, 32 * int(b), y + 32) for a, b in ends.reshape(-1, 2)
         )
     return boxes
-
-
-def excerpt(page, boxes):
-    width = sum(right - left for left, _, right, _ in boxes) + 32 * (len(boxes) - 1)
-    line = Image.new("L", (width, 32), 255)
-    x = 0
-    for box in boxes:
-        line.paste(page.crop(box), (x, 0))
-        x += box[2] - box[0] + 32
-    return line
 
 
 def figures_sources(joined):
@@ -103,6 +92,146 @@ def figures_sources(joined):
                 "Arm count differs",
             )
     return arms, ledgers, counts
+
+
+def route_results():
+    """Recount the joined readers on the same predicates without model execution."""
+    route = ROOT / "references/evidence/subject_route"
+    joined = read(route / "result.json")
+    fits, ledgers = {}, {}
+    for arm in ARMS:
+        fit = fits[arm] = json.loads(
+            authenticated(route / (arm + ".json"), joined["arms"][arm])
+        )
+        for filename in (arm + "_examples.zip", arm + "_events.jsonl.gz"):
+            authenticated(route / filename, fit["files"][filename])
+        ledgers[arm] = list(
+            map(
+                json.loads,
+                gzip.decompress(
+                    (route / (arm + "_events.jsonl.gz")).read_bytes()
+                ).splitlines(),
+            )
+        )
+    signature = ("split", "source", "verb", "n", "gold", "inherited", "direct")
+    panels = {}
+    for ink, geo in zip(ledgers["ink"], ledgers["geometry"], strict=True):
+        require(all(ink[k] == geo[k] for k in signature), "Unmatched route cases")
+        original, routed, geometry = (
+            answer == ink["gold"]
+            for answer in (ink["direct"], ink["routed"], geo["routed"])
+        )
+        group = "inherited" if ink["inherited"] else "noninherited"
+        for split in (ink["split"], "pooled"):
+            for subset in ("all", group):
+                c = panels.setdefault(split, {}).setdefault(subset, Counter())
+                c.update(
+                    n=1,
+                    direct=int(original),
+                    routed=int(routed),
+                    geometry=int(geometry),
+                    gain=int(routed and not original),
+                    loss=int(original and not routed),
+                )
+    for split in ("EWT", "GUM"):
+        for group, c in panels[split].items():
+            require(
+                all(
+                    fits["ink"]["summaries"][split][group][k] == c[k]
+                    for k in ("n", "direct", "routed", "gain", "loss")
+                ),
+                "Saved ink count differs",
+            )
+            require(
+                fits["geometry"]["summaries"][split][group]["routed"] == c["geometry"],
+                "Geometry count differs",
+            )
+    audit = read(route / "replay.json")
+    require(
+        audit["verified"]
+        and not audit["mismatches"]
+        and audit["result_sha256"] == sha((route / "result.json").read_bytes()),
+        "Independent route audit differs",
+    )
+    require(
+        audit["recounted_conditions"] == joined["conditions"]
+        and all(joined["conditions"].values()) == joined["extend"],
+        "Route decision differs",
+    )
+    for group in ("all", "inherited"):
+        c = panels["pooled"][group]
+        res = audit["counts"]["pooled"][group]["ink_vs_direct"]
+        require(
+            (c["direct"], c["routed"], c["gain"], c["loss"])
+            == (
+                res["reference_correct"],
+                res["candidate_correct"],
+                res["gain"],
+                res["loss"],
+            ),
+            "Pooled recount differs",
+        )
+    fit = fits["ink"]
+    prep_rel = str((route / "preparation.json").relative_to(ROOT))
+    prep = json.loads(authenticated(ROOT / prep_rel, fit["bindings"][prep_rel]))
+    require(
+        prep["source_audit"]["train"]["events"] == fit["training"]["events"]
+        and prep["source_audit"]["train"]["route"] == fit["training"]["routed"],
+        "Training exposure differs",
+    )
+    choices = read(route / "band_choices.json")
+    require(
+        choices["answers_sha256"] == joined["arms"]["ink"]
+        and choices["model_sha256"] == fit["files"]["ink.pkl"],
+        "Different band selector",
+    )
+    top = choices["top"][:3]
+    require(
+        [r["index"] for r in top] == list(np.argsort(choices["masses"])[::-1][:3])
+        and [r["label"] for r in top] == ["direct", "allowed", "perform"]
+        and all(r["mass"] == choices["masses"][r["index"]] for r in top),
+        "Band donor order differs",
+    )
+    for name, reading in fit["band"].items():
+        require(
+            (reading["routed"] == reading["gold"]) == joined["band"][name],
+            "Band decision differs",
+        )
+    require(
+        top[0]["index"] == fit["band"]["full_source"]["n"]
+        and top[0]["mass"] == fit["band"]["full_source"]["p_selected"],
+        "Direct mass differs from restored selection",
+    )
+    record = dict(
+        result=sha((route / "result.json").read_bytes()),
+        arms=joined["arms"],
+        audit=sha((route / "replay.json").read_bytes()),
+        preparation=fit["bindings"][prep_rel],
+        archive=fit["files"]["ink_examples.zip"],
+        band_choices=sha((route / "band_choices.json").read_bytes()),
+        band_top=top,
+        training=fit["training"],
+        seconds=fit["fit_seconds"],
+        panels=panels,
+        conditions=joined["conditions"],
+    )
+    return route, fit, ledgers["ink"], record
+
+
+def native_crop(page, boxes, index, blob):
+    """Check a returned, unmodified PNG against the selected cells or blank."""
+    with Image.open(BytesIO(blob)) as im:
+        expected = (
+            Image.new("L", (32, 32), 255)
+            if index == len(boxes)
+            else page.crop(boxes[index])
+        )
+        require(
+            im.size == expected.size
+            and im.mode == expected.mode
+            and im.tobytes() == expected.tobytes(),
+            "Returned native crop differs from source pixels",
+        )
 
 
 def evidence():
@@ -161,248 +290,175 @@ def evidence():
         missing=missing,
         sha256=sha(annotation_file.read_bytes()),
     )
-    details, blobs, labels, cases = [], [], [], []
-    archives = {a: arms[a]["files"][a + "_examples.zip"] for a in ARMS}
-    archives["specimens"] = specimens["archive_sha256"]
-
-    def add_row(
-        archive, members, label, top, height, event, indices, selection=None, clause=0
-    ):
-        """Display the returned PNGs and independently compare each to its selected source word."""
-        labels.append(dict(label=label, top=top))
-        with ZipFile(FOLDER / archive) as z:
-            inputs = [z.read(member) for member in members]
-        with Image.open(BytesIO(inputs[0])) as page:
-            page.load()
-            boxes = word_boxes(page)
-            if clause:
-                empty_rows = [
-                    y
-                    for y in range(0, page.height, 32)
-                    if page.crop((0, y, page.width, y + 32)).getextrema()[0] == 255
-                ]
-                require(
-                    clause == 1 and len(empty_rows) == 1, "Unexpected sentence boundary"
-                )
-                boxes = [b for b in boxes if b[1] > empty_rows[0]]
-            require(len(boxes) == event["n"], "Pictured word count differs")
-            crop_boxes = boxes[slice(*selection)] if selection else []
-            displayed = (
-                compact_rows(raw_png(excerpt(page, crop_boxes)))
-                if selection
-                else compact_rows(inputs[0])
-            )
-            images = [raw_png(displayed)]
-            for blob, idx in zip(inputs[1:], indices, strict=True):
-                with Image.open(BytesIO(blob)) as output:
-                    expected = (
-                        Image.new("L", (32, 32), 255)
-                        if idx == len(boxes)
-                        else page.crop(boxes[idx])
-                    )
-                    require(
-                        output.size == expected.size
-                        and output.tobytes() == expected.tobytes(),
-                        "Emitted crop differs from selected native source cells",
-                    )
-                    images.append(
-                        blob if output.width == 32 else raw_png(compact_rows(blob))
-                    )
-        for col, (member, original, blob) in enumerate(
-            zip(members, inputs, images, strict=True)
-        ):
-            x = (14, 461, 553)[col]
-            with Image.open(BytesIO(blob)) as image:
-                null = image.getextrema()[0] == 255
-                scale = min(
-                    (434, 83, 89)[col] / image.width,
-                    height / image.height,
-                    0.72 if col == 0 else 0.94,
-                )
-                w, h = image.width * scale, image.height * scale
-            details.append(
-                dict(
-                    archive=archive,
-                    member=member,
-                    sha256=sha(original),
-                    display_sha256=sha(blob),
-                    null=null,
-                    boxes=[list(b) for b in crop_boxes] if col == 0 else [],
-                    box_css=[x, top + 15 + (height - h) / 2, w, h],
-                )
-            )
-            blobs.append(blob)
-        cases.append(dict(label=label, **event, predicted=indices))
-
-    parent = ROOT / "references/evidence/finite_subject_writer"
-    old = read(parent / "fit.json")
-    roster = json.loads(
-        authenticated(parent / "emissions.json", old["files"]["emissions.json"])
+    route, fit, events, routed = route_results()
+    require(
+        fit["bindings"]["references/evidence/optical_event_arguments/ink.json"]
+        == joined["arms"]["ink"],
+        "Route received a different direct reader",
     )
-    family = next(row for row in roster if row["family"] == 33075)
-    for key, label, top, height in (
-        ("full_source", "Original coordinated sentence", 219, 28),
-        ("short_active", "Short active diagnostic", 264, 16),
-        ("actual_reply", "Two sentences emitted by the writer", 298, 36),
-    ):
-        entry = arms["ink"]["band"][key]
-        if key != "short_active":
-            historical = (
-                family["source"]
-                if key == "full_source"
-                else family["arms"]["ordered"]["image"]
-            )
-            require(
-                entry["input_sha256"] == historical,
-                "Band input differs from original writer archive",
-            )
-        members = [f"band/{key}/{v}.png" for v in ("page", *ROLES)]
-        with ZipFile(FOLDER / "ink_examples.zip") as z:
-            require(sha(z.read(members[0])) == entry["input_sha256"], "Wrong band page")
-        predicted = [r["pred"] for r in entry["roles"]]
-        require(
-            predicted == [int(np.argmax(p)) for p in entry["distributions"]],
-            "Band modes differ",
-        )
-        add_row(
-            "ink_examples.zip",
-            members,
-            label,
-            top,
-            height,
-            dict(
-                source=key,
-                n=entry["n"],
-                predicate=entry["predicate"],
-                gold=[r["gold"] for r in entry["roles"]],
-                geometry=[r["pred"] for r in arms["geometry"]["band"][key]["roles"]],
-            ),
-            predicted,
-            clause=entry["clause"],
-        )
+    details, blobs, examples = [], [], {}
 
-    for hit, kind, label, top, selection in (
-        (True, "success", "First exact pair  ·  curtailing", 375, (7, 11)),
-        (False, "error", "First miss  ·  wrote", 407, (23, 29)),
-    ):
-        i, event = next(
-            (i, r)
-            for i, r in enumerate(rows["ink"])
-            if r["split"] == "PUD" and exact(r) == hit
-        )
-        key = "PUD/first_" + kind
-        require(
-            arms["ink"]["examples"][key]
-            == dict(source=event["source"], verb=event["verb"]),
-            "First held example differs from ledger",
-        )
-        add_row(
-            "ink_examples.zip",
-            [f"{key}/{v}.png" for v in ("page", *ROLES)],
-            label,
-            top,
-            15,
+    def place(member, raw, display, x, y, width, height, cap, show_null=False):
+        with Image.open(BytesIO(display)) as im:
+            scale = min(width / im.width, height / im.height, cap)
+            w, h = im.width * scale, im.height * scale
+            blank = im.getextrema()[0] == 255
+        details.append(
             dict(
-                source=event["source"],
-                n=event["n"],
-                predicate=event["verb"],
-                gold=[r["gold"] for r in event["roles"]],
-                geometry=[r["pred"] for r in rows["geometry"][i]["roles"]],
-            ),
-            [r["pred"] for r in event["roles"]],
-            selection,
+                archive="subject_route/ink_examples.zip",
+                member=member,
+                sha256=sha(raw),
+                display_sha256=sha(display),
+                null=blank and show_null,
+                box_css=[x, y + (height - h) / 2, w, h],
+            )
         )
+        blobs.append(display)
+
+    with ZipFile(route / "ink_examples.zip") as z:
+        for key, source_y, height in (
+            ("full_source", 231, 31),
+            ("actual_reply", 280, 39),
+        ):
+            folder = "band/" + key + "/"
+            row = fit["band"][key]
+            member = folder + "page.png"
+            blob = z.read(member)
+            require(
+                sha(blob) == arms["ink"]["band"][key]["input_sha256"],
+                "Band source differs from initial figure",
+            )
+            place(
+                member,
+                blob,
+                raw_png(compact_rows(blob)),
+                14,
+                source_y,
+                438,
+                height,
+                0.78,
+            )
+            with Image.open(BytesIO(blob)) as im:
+                boxes = word_boxes(im)
+                if row["clause"] == 1:
+                    (separator,) = [
+                        y
+                        for y in range(0, im.height, 32)
+                        if im.crop((0, y, im.width, y + 32)).getextrema()[0] == 255
+                    ]
+                    boxes = [b for b in boxes if b[1] > separator]
+                require(len(boxes) == row["n"], "Band word count differs")
+                for i, role in enumerate(ROLES):
+                    member = folder + "routed_" + role + ".png"
+                    crop = z.read(member)
+                    require(
+                        crop == z.read(folder + "direct_" + role + ".png"),
+                        "Direct and learned band crops differ",
+                    )
+                    native_crop(im, boxes, row["routed"][i], crop)
+                    place(
+                        member,
+                        crop,
+                        crop,
+                        461 + 93 * i,
+                        source_y,
+                        90,
+                        height,
+                        0.76,
+                        True,
+                    )
+
+        for split, kind, source_y, out_y in (
+            ("GUM", "gain", 365, 411),
+            ("EWT", "loss", 458, 505),
+        ):
+            gain = kind == "gain"
+            row = next(
+                r
+                for r in events
+                if r["split"] == split
+                and (r["direct"] != r["gold"]) == gain
+                and (r["routed"] == r["gold"]) == gain
+            )
+            key = split + "/first_" + kind
+            require(
+                row == fit["examples"][key], "Not the first within-split joint outcome"
+            )
+            examples[key] = row
+            member = key + "/page.png"
+            blob = z.read(member)
+            place(member, blob, raw_png(compact_rows(blob)), 14, source_y, 630, 42, 0.8)
+            with Image.open(BytesIO(blob)) as im:
+                boxes = word_boxes(im)
+                require(len(boxes) == row["n"], "Wrong example page")
+                for method in ("direct", "routed"):
+                    for i, role in enumerate(ROLES):
+                        member = key + "/" + method + "_" + role + ".png"
+                        crop = z.read(member)
+                        native_crop(im, boxes, row[method][i], crop)
+                        if role == "actor":
+                            place(
+                                member,
+                                crop,
+                                crop,
+                                92 if method == "direct" else 281,
+                                out_y,
+                                182,
+                                22,
+                                0.69,
+                                True,
+                            )
+                        elif method == "routed":
+                            require(
+                                crop == z.read(key + "/direct_undergoer.png"),
+                                "Two undergoer crops differ",
+                            )
+                            place(member, crop, crop, 599, out_y, 45, 22, 0.69, True)
 
     summaries = {}
     for arm in ARMS:
-        outcomes = []
+        english, swapped = 0, 0
         for event in specimens["cases"]:
-            hits = []
-            for view in event["views"].values():
+            hits = {}
+            for key, view in event["views"].items():
                 roles = view["arms"][arm]["roles"]
-                hit = all(
+                hits[key] = all(
                     roles[r]["index"] == event["gold"][r]
                     and roles[r]["crop"] == view["expected_crops"][r]
                     for r in ROLES
                 )
-                require(hit == view["arms"][arm]["joint"], "Specimen grades differ")
-                hits.append(hit)
-            require(
-                list(event["views"]) == ["english", "actor_yan", "actor_zhong"],
-                "Unexpected view order",
-            )
-            outcomes.append((hits[0], all(hits[1:])))
-        summary = specimens["summary"][arm]
-        totals = [
-            len(outcomes),
-            sum(a for a, _ in outcomes),
-            sum(b for _, b in outcomes),
-        ]
+            english += hits["english"]
+            swapped += hits["actor_yan"] and hits["actor_zhong"]
+        totals = [len(specimens["cases"]), english, swapped]
+        s = specimens["summary"][arm]
         require(
             totals
-            == [
-                summary["families"],
-                summary["joint_by_view"]["english"],
-                summary["both_substitutions"],
-            ],
-            "Substitution totals differ",
+            == [s["families"], s["joint_by_view"]["english"], s["both_substitutions"]],
+            "Specimen totals differ",
         )
         summaries[arm] = totals
-        if arm == "geometry":
-            continue
-        for success, kind, label, top, selection in (
-            (True, "success", "First exact family  ·  face", 461, (1, 7)),
-            (False, "failure", "First missed family  ·  follow", 495, (0, 7)),
-        ):
-            idx = next(i for i, (_, hit) in enumerate(outcomes) if hit == success)
-            event = specimens["cases"][idx]
-            require(
-                all(
-                    event[k] == v for k, v in summary["first_historical"][kind].items()
-                ),
-                "Wrong family",
-            )
-            view = event["views"]["actor_yan"]
-            roles = view["arms"]["ink"]["roles"]
-            keys = [view["source"], *(roles[r]["crop"] for r in ROLES)]
-            add_row(
-                "specimens.zip",
-                [k + ".png" for k in keys],
-                label,
-                top,
-                17,
-                dict(
-                    source=event["source_id"],
-                    n=event["null_index"],
-                    predicate=event["predicate"],
-                    gold=[event["gold"][r] for r in ROLES],
-                ),
-                [roles[r]["index"] for r in ROLES],
-                selection,
-            )
-            require(
-                all(d["member"] == d["sha256"] + ".png" for d in details[-3:]),
-                "Wrong specimen member",
-            )
-
+    groups = [routed["panels"][s]["inherited"] for s in ("EWT", "GUM", "pooled")]
     return dict(
         file=NAME,
         result=sha(primary.read_bytes()),
         preparation=specimens["preparation_sha256"],
         arms=joined["arms"],
-        archives=archives,
         specimens=sha((FOLDER / "specimens.json").read_bytes()),
         replay=sha((FOLDER / "governing_subject_replay.json").read_bytes()),
         governor={k: replay_counts["all/" + k] for k in ("governor", "preceding")},
+        annotation=annotation_totals,
         specimen_counts=summaries,
         counts=counts,
-        annotation=annotation_totals,
-        categories=[f"{s} ({counts[s][0]:,})" for s in SPLITS],
+        route=routed,
+        examples=examples,
+        categories=[
+            f"{s} ({c['n']})"
+            for s, c in zip(("EWT", "GUM", "Combined"), groups, strict=True)
+        ],
         series={
-            name: [counts[s][i] for s in SPLITS] for i, name in enumerate(SERIES, 1)
+            name: [c[key] for c in groups]
+            for name, key in (("Direct reader", "direct"), ("Learned route", "routed"))
         },
-        labels=labels,
-        cases=cases,
         details=details,
     ), blobs
 
@@ -415,14 +471,39 @@ def check(folder, record, blobs):
         blobs,
         name=NAME,
         categories=record["categories"],
-        tick=2000,
+        tick=80,
     )
     return {ext: sha((folder / (NAME + ext)).read_bytes()) for ext in EXTENSIONS}
+
+
+def example_files(record, *, publish=False):
+    archive = ROOT / "references/evidence/subject_route/ink_examples.zip"
+    authenticated(archive, record["route"]["archive"])
+    destination = ROOT / PAPER / "evidence/subject_route_examples"
+    with ZipFile(archive) as z:
+        for case in record["examples"]:
+            for name in (
+                "page",
+                "direct_actor",
+                "direct_undergoer",
+                "routed_actor",
+                "routed_undergoer",
+            ):
+                member = case + "/" + name + ".png"
+                output = destination / member
+                if publish:
+                    output.parent.mkdir(parents=True, exist_ok=True)
+                    output.write_bytes(z.read(member))
+                require(
+                    output.read_bytes() == z.read(member),
+                    "Linked example differs from archive",
+                )
 
 
 def verify_figure():
     record, blobs = evidence()
     record["outputs"] = check(ROOT / PAPER / "figures", record, blobs)
+    example_files(record)
     require(record == read(RECEIPT), "Figure receipt differs")
     return record, blobs
 
@@ -442,11 +523,12 @@ def build():
             categories=record["categories"],
             slide=Path(__file__).with_suffix(".mjs").read_text(),
             title="Reading the participants of a marked predicate",
-            subject="Joint head positions, band source and reply, and unfamiliar participant crops",
+            subject="Direct reading and learned subject reuse on new marked predicates",
         )
         record["outputs"] = check(stage, record, blobs)
         for ext in EXTENSIONS:
             copyfile(stage / (NAME + ext), ROOT / PAPER / "figures" / (NAME + ext))
+        example_files(record, publish=True)
         RECEIPT.write_text(json.dumps(record, indent=2) + "\n")
 
 

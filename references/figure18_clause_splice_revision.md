@@ -1,0 +1,24 @@
+# Writing the missing clause opening
+
+## Baseline and placement
+
+The [archived reading edition](../publication/ilm-nature/versions/2026-12-03-cf414b4b/reading.pdf) is the 29-page, 27-figure article at `cf414b4b`. Its SHA-256 is `cc624c17f4555d876d0ef4c501b0f260ddc33aa7de141df3ec0ae49da13e9a78`. Both public aliases, the local Nutstore latest file and the three current Figure 17 exports were checked against the [baseline release record](../publication/ilm-nature/versions/2026-12-03-cf414b4b/optical_event_arguments_article.json).
+
+Page 16 quotes the ordered writer's “The band was left”. Page 17 tests which heads a reader recovers when given the location of *left*. Family 33075 binds these pages to the same source PNG (`52c9024a01b68211186d627fe41419754392d2c6e830ce1298a7cba853e7fb62`) and the same ordered answer (`fe0cf24ff009507b15147a8e61c7606aa43aa749efb818f5bdf4df51716dcb55`). The registered writing trial asks whether a writer given the source alone can copy an opening appropriate to its second clause. Place its free replies immediately after Figure 17, before the article turns to dictionary requests. Preserve the earlier scored sentences, argument-reader results and their original denominators. [Writing protocol](visual_clause_splice_protocol.md)
+
+## Evidence needed for the revision
+
+- Read the released preparation, fit, held roster, archive, frozen masked verdicts and final join from `references/evidence/clause_splice/` when the science owner signals. Derive file and field names from the released records. Verify that all three arms face the same sources in the same order. Trace the older comparison to its actual output on these new pages.
+- Describe the writer's two cuts, optional earlier contiguous opening, learned full stop, clause break and retained final punctuation. Give actual training admission, reachable revisions used to fit, training cost and model size from the receipts. State the held file, exclusions and relevant prior exposure.
+- Report reference reachability, exact first clause, exact second clause, exact pair and opening use on the entire held set, with each actual denominator. Separately show two standalone grammatical sentences, faithful source meaning and joint credit on the consecutive reviewed subset for the full writer, opening disabled and older ordered writer. Use the frozen grading rule, identify the assessors and masking as recorded, and preserve disagreement and any material review limitations.
+- Trace paired gains and losses on joint credit against each control. Report whether the full writer gains at least four complete answers over each control, retains at least as many faithful answers as the older writer and writes the required active answer on the band page. Give the band output its own provenance and verdict. A protocol example cannot supply a measured answer.
+
+## Figure and wording
+
+Use a full-width plate with a native editable chart or table for the three writers. For the first gain and first loss, follow the joined comparison and released selection rule. If the join gives firsts separately for each comparator, show the first gain and loss against the older ordered writer in the principal specimens and identify the corresponding firsts against opening disabled in the caption or linked original examples. Report an empty gain or loss class explicitly. Include the pictured source and the actual contrasting answers; identify any outputs that coincide byte for byte. Preserve original line and clause boundaries. If space requires an excerpt, record the native crop coordinates and link the complete source and all three answer PNGs. Make the band answer visible or link it directly from its account in the text.
+
+Keep the interpretation tied to the paired free answers. Reassess the abstract, transition out of Figure 17 and closing discussion after the join. The first new result belongs in that narrative sequence even if an extension criterion fails. The separate theory article, model, training and review are outside this editorial work.
+
+## Release checks
+
+Bind the verdicts, held order, first-gain/first-loss identifiers, chart values, original archive members and displayed pixels in a figure receipt. Check the PPTX chart or table, native images, figure PDF and PNG, then compare the embedded images in the built manuscript with the source archive. Inspect the examples and labels at reading size, all revised pages and neighboring pages, render the full article, and compare unaffected pages with the archived edition. Verify both public aliases after running `publication/ilm-nature/build_current_article.py`. Run `scripts/sync_manuscript_pdf.py` for the single local latest PDF, verify its hash, and commit and push the paper and figure paths together. Record actual results, locations and delivery checks here.

@@ -1,0 +1,107 @@
+{
+  "acquisition": "Reuse data/wiki_split_source files. For any missing release file retrieve its exact name from https://raw.githubusercontent.com/google-research-datasets/wiki-split/80f5bddf42d1a68201b7b107ee4b8d86d82e9fde/ and verify its Git blob. test.tsv may also be placed under artifacts/clause_splice/data.",
+  "attribution": "English text by Wikipedia contributors. Jan Botha and colleagues compiled WikiSplit from Wikipedia revision histories. ILM selected the rows and rendered the word images. CC BY-SA 4.0; third-party material as is.",
+  "exclusion_scope": "Held sources checked by exact native word sequence against this training split, the earlier 100,000-row fitted WikiSplit roster, full WikiSplit tune and validation, ASSET validation, earlier naming/transfer inputs, both earlier UD event rosters, and prepared DiscoFuse train/dev originals and twins (including both later 32-page reviews, the band page and the paired training reviews). Retokenized or paraphrased families and unrecorded exposures can escape exact equality.",
+  "exposure": "The earlier visual_clause_split_protocol.md used tune and reserved official test for that trial. No earlier use of official test was identified in the searched project protocols, data operators or cached WikiSplit inputs. Public releases and unaudited external pretraining prevent a universal non-exposure claim.",
+  "files": {
+    "test.tsv": {
+      "bytes": 1926782,
+      "git_blob": "1667b7055fc84bfc21a93657e498412982061f3d",
+      "sha256": "88c3eff253f7ff3fcce9370bb54f750bc35f646c1b6d2a45df2b993c96670f7f"
+    },
+    "train.tsv.zip": {
+      "bytes": 96439435,
+      "git_blob": "96a849da444a62400d0e6063eb31acaf5316a5b1",
+      "sha256": "42234243209fbb8f11405372284d634728faf47eafd5799cefb932c06c7b3a54"
+    },
+    "tune.tsv": {
+      "bytes": 1928137,
+      "git_blob": "feb50fbc1196b6ee0515a57b9a294dbbbe31dddd",
+      "sha256": "67118f483438fc9f0ba12e63dc37f0eeff8bbad1873157509ced7e3e46582312"
+    },
+    "validation.tsv": {
+      "bytes": 1912947,
+      "git_blob": "939a76a23a7ba66bc2a48050a4d399bcab6866dc",
+      "sha256": "63931ff45b7d95d60480bdcd466d69894fc02a0ec975cab8d0955e9b8cceb922"
+    }
+  },
+  "historical_sources": {
+    "band_family": 33075,
+    "band_ink_sha256": "7d284d82f3b1c789c17baf5c6fb11058da18fc86d218fbe5d89ad17aa9ff79c6",
+    "coverage": {
+      "artifacts/attested_openings/inputs/pages.json": {
+        "distinct_renderable": 24,
+        "source_rows": 24
+      },
+      "artifacts/grounded_ink_eval/inputs/pages.json": {
+        "distinct_renderable": 24,
+        "source_rows": 24
+      },
+      "artifacts/visual_boundary_origins/inputs.json": {
+        "distinct_renderable": 48,
+        "source_rows": 48
+      },
+      "artifacts/visual_boundary_origins/training_pairs.json": {
+        "distinct_renderable": 24,
+        "source_rows": 24
+      },
+      "boundary_comparator_100k": {
+        "distinct_renderable": 99982,
+        "source_rows": 100000,
+        "unrenderable_source": 18
+      },
+      "data/asset_valid/asset.valid.orig": {
+        "distinct_renderable": 2000,
+        "source_rows": 2000
+      },
+      "datasets/ilm_etym/origin_revisions/en_wikisplit.jsonl.gz": {
+        "distinct_renderable": 4268,
+        "source_rows": 4268
+      },
+      "discofuse_dev_originals_and_twins": {
+        "distinct_renderable": 2048,
+        "pairs": 1024
+      },
+      "discofuse_train_originals_and_twins": {
+        "distinct_renderable": 1999998,
+        "pairs": 1000000
+      },
+      "references/evidence/optical_event_arguments/source_locators.jsonl.gz": {
+        "distinct_renderable": 18937,
+        "source_rows": 18937
+      },
+      "references/evidence/subject_route/locators.jsonl.gz": {
+        "distinct_renderable": 17956,
+        "source_rows": 17956
+      },
+      "wikisplit_tune.tsv": {
+        "distinct_renderable": 5000,
+        "source_rows": 5000
+      },
+      "wikisplit_validation.tsv": {
+        "distinct_renderable": 5000,
+        "source_rows": 5000
+      }
+    },
+    "files": {
+      "artifacts/attested_openings/inputs/pages.json": "b6b25ae94dd164ac5bb3918a15ec4c4274344aa12a1c9ba3e92e7a9c5326fb5b",
+      "artifacts/discofuse_paired_writer/data/dev.jsonl": "a95506c11c7c364c43ff6751f452498a87908ae42966334f6f5a52314d2c441e",
+      "artifacts/discofuse_paired_writer/data/glyphs.npy": "540ebadb7d21bcdc1e669b7a04a7aba137b05c8878c58d9ab06ae9241bcb6513",
+      "artifacts/discofuse_paired_writer/data/manifest.json": "4af455aa29be725cda15a50f562933c2d23c96685b4ad4b527f9b763dba8c9bf",
+      "artifacts/discofuse_paired_writer/data/train.jsonl": "efbb5c178d0f1d98737c316c6d90e552c0256d91683cbc9afce42d2929eedc4b",
+      "artifacts/discofuse_paired_writer/data/words.jsonl": "cc4c13873e9cacb949d58fe80dc9a27e664fe31680415fa4493c91fe42e541a1",
+      "artifacts/grounded_ink_eval/inputs/pages.json": "af2472e0a8822590a4525866e506eec767fc7cc2286e99196a276f8181261523",
+      "artifacts/visual_boundary_origins/inputs.json": "54cbe45e5e9c566ba7485ddf2265e78b62f1f58832efc0c4550f10dace42524c",
+      "artifacts/visual_boundary_origins/training_pairs.json": "67768033ef033d320865a4cb0c817ecc7e0d0cbbf0d398a8deacf272d9932ebf",
+      "artifacts/visual_clause_split/training/rows.jsonl.gz": "e428d792942df058e275119aea9f89cfaf4df3f94ebc3ee1ad7897b37a8ee521",
+      "data/asset_valid/asset.valid.orig": "83dca90b5c53365a9c4a70222aed129c6df3c3f6b5da82ee94312e179b93fff1",
+      "datasets/ilm_etym/origin_revisions/en_wikisplit.jsonl.gz": "33ea3eb2ea3b97bb081c75d973fc62aaa32b0a553ef6fa2e9e5e20763afdd112",
+      "references/evidence/finite_subject_writer/held_sources.json": "266e1469e07715b58980e156847309503a48c9837fa430f637568df5fd2fb057",
+      "references/evidence/optical_event_arguments/source_locators.jsonl.gz": "3c7612cacfd02db6f5ad5109087d718e8b69a2ba8f267e9aa30db64fb9a3d571",
+      "references/evidence/subject_route/locators.jsonl.gz": "ec555e937f813f2854ea2becc75b61be8428daa7e8aa4165fac3e1368ab85164"
+    }
+  },
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "revision": "80f5bddf42d1a68201b7b107ee4b8d86d82e9fde",
+  "tree": "https://github.com/google-research-datasets/wiki-split/tree/80f5bddf42d1a68201b7b107ee4b8d86d82e9fde"
+}
