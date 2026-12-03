@@ -13,17 +13,29 @@ SRC = ROOT / "formal/ilm_theory/IlmTheory"
 AUDIT = ROOT / "references/evidence/ilm_theory_axioms.txt"
 OUT = ROOT / "references/evidence/dynamics/lean_graph.json"
 MODULES = ["Information", "Tilt", "Superposition", "Specimen", "Autonomy", "Intervention", "Induction", "Dynamics", "Memory", "SideInformation", "Counts", "Sufficiency", "Recognition", "Efficiency", "Chronology", "Decoding", "Composition", "Associative", "Invariance", "PageImage", "Eye", "Line", "Slant", "PageDecides", "Camera", "Layers", "Gist", "Mixer", "Compact", "Passage", "Beside", "Field", "Graph", "Requests", "Attention", "Reply", "Absence", "Binding", "Operators", "Free", "Exchange"]
-DECL = re.compile(r"^(theorem|lemma)\s+([A-Za-z_][\w.']*)", re.M)
+COMMAND = re.compile(r"^(theorem|lemma)[ \t]+([A-Za-z_][\w.']*)|"
+                     r"^(namespace|section|end)(?:[ \t]+([\w.']+))?[ \t]*$", re.M)
+
+
+def declarations(text):
+    scopes = []
+    for match in COMMAND.finditer(text):
+        if match[1]:
+            yield match, ".".join([s for s in scopes if s] + [match[2]])
+        elif match[3] == "end":
+            scopes.pop()
+        else:
+            scopes.append(match[4] if match[3] == "namespace" else None)
 
 
 def main():
-    nodes, bodies = [], {}
+    nodes, bodies, qualified = [], {}, {}
     for mod in MODULES:
         text = (SRC / f"{mod}.lean").read_text()
-        decls = list(DECL.finditer(text))
-        for i, m in enumerate(decls):
+        decls = list(declarations(text))
+        for i, (m, full_name) in enumerate(decls):
             start = m.start()
-            end = decls[i + 1].start() if i + 1 < len(decls) else len(text)
+            end = decls[i + 1][0].start() if i + 1 < len(decls) else len(text)
             chunk = text[start:end]
             # trim the next declaration's docstring or section comments from this chunk
             for marker in ("\n/--", "\n/-!", "\nnoncomputable def", "\ndef ", "\nend ", "\nvariable", "\nopen "):
@@ -38,6 +50,7 @@ def main():
                 if j >= 0 and "/-!" not in before[j:]:
                     doc = " ".join(before[j + 3 : -2].split())
             name = m.group(2)
+            qualified[mod, name] = full_name
             nodes.append(dict(id=name, module=mod, kind=m.group(1), doc=doc,
                               statement=" ".join(sig.split())[:600]))
             bodies[name] = proof
@@ -55,10 +68,10 @@ def main():
                 used.add(target)
         for u in sorted(used):
             edges.append(dict(source=u, target=n["id"]))
-    audited = {m.group(1) for m in re.finditer(r"'IlmTheory\.([\w.']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",
+    audited = {m.group(1) for m in re.finditer(r"'(IlmTheory\.[\w.']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",
                                                AUDIT.read_text()) if "sorryAx" not in (m.group(2) or "")}
     for n in nodes:
-        n["audited"] = n["id"] in audited
+        n["audited"] = qualified[n["module"], n["id"]] in audited
     clean = "sorryAx" not in AUDIT.read_text()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(dict(nodes=nodes, edges=edges, audited=len(audited), sorry_free=clean,

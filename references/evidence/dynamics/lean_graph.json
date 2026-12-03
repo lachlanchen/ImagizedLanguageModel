@@ -462,7 +462,7 @@
    "kind": "theorem",
    "doc": "For lengths 1–5 every bin is a single letter or ends on the last letter, which the descriptor also stores separately: the descriptor determines the whole word (given distinct letter shapes, which hold for all 52 letters).",
    "statement": "theorem short_words_resolved : ∀ n, 1 ≤ n → n ≤ 5 → ∀ b, b < 4 → binEnd n b - binStart n b ≤ 1 ∨ (binEnd n b - binStart n b = 2 ∧ binEnd n b = n)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "long_words_merge",
@@ -470,7 +470,7 @@
    "kind": "theorem",
    "doc": "For every length 6–23 the descriptor averages two letters that are neither the first nor the last.",
    "statement": "theorem long_words_merge : ∀ n, 6 ≤ n → n ≤ 23 → ∃ b, b < 4 ∧ 1 ≤ binStart n b ∧ binEnd n b + 1 ≤ n ∧ binStart n b + 2 ≤ binEnd n b",
-   "audited": false
+   "audited": true
   },
   {
    "id": "bin_transposition_invariant",
@@ -478,7 +478,7 @@
    "kind": "theorem",
    "doc": "Any permutation that moves letters only inside one index set leaves that set's ink sum unchanged (the descriptor uses the mean, i.e. sum ÷ size).",
    "statement": "theorem bin_transposition_invariant {M : Type*} [AddCommMonoid M] {n : ℕ} (g : Fin n → M) (s : Finset (Fin n)) (i j : Fin n) (hi : i ∈ s) (hj : j ∈ s) (t : Finset (Fin n)) (hst : i ∈ t ↔ j ∈ t) : (∑ k in s, g (Equiv.swap i j k) = ∑ k in s, g k) ∧ (∑ k in t, g (Equiv.swap i j k) = ∑ k in t, g k)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "six_letter_isomers",
@@ -1510,7 +1510,7 @@
    "kind": "theorem",
    "doc": "No reading scores more than the table's entry.",
    "statement": "theorem no_reading_beats_table {w : ℕ → ℕ → ℝ} {best : ℕ → ℝ} (hb : Filled w best) : ∀ {n : ℕ} (s : Cuts n), score w s ≤ best n | _, .start => by simp [score, hb.zero] | j, @Cuts.cut i _ s h => by have",
-   "audited": false
+   "audited": true
   },
   {
    "id": "table_is_a_reading",
@@ -1518,7 +1518,7 @@
    "kind": "theorem",
    "doc": "Some reading scores exactly the table's entry.",
    "statement": "theorem table_is_a_reading {w : ℕ → ℕ → ℝ} {best : ℕ → ℝ} (hb : Filled w best) : ∀ n : ℕ, ∃ s : Cuts n, score w s = best n",
-   "audited": false
+   "audited": true
   },
   {
    "id": "table_filled",
@@ -1526,7 +1526,7 @@
    "kind": "theorem",
    "doc": "The table filled from left to right is a filled table.",
    "statement": "theorem table_filled (w : ℕ → ℕ → ℝ) : Filled w (table w) where zero",
-   "audited": false
+   "audited": true
   },
   {
    "id": "table_is_best",
@@ -1534,7 +1534,7 @@
    "kind": "theorem",
    "doc": "**The best reading of a line.** The table's last entry is the largest score among all the ways of cutting the line into signs, and one of them attains it.",
    "statement": "theorem table_is_best (w : ℕ → ℕ → ℝ) (n : ℕ) : IsGreatest (Set.range (fun s : Cuts n => score w s)) (table w n)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "score_mono",
@@ -1542,7 +1542,7 @@
    "kind": "theorem",
    "doc": "A reading scores no less when every piece scores no less.",
    "statement": "theorem score_mono {w w' : ℕ → ℕ → ℝ} (h : ∀ i j, w i j ≤ w' i j) : ∀ {n : ℕ} (s : Cuts n), score w s ≤ score w' s | _, .start => le_refl _ | j, @Cuts.cut i _ s _ => by have",
-   "audited": false
+   "audited": true
   },
   {
    "id": "table_mono",
@@ -1550,7 +1550,7 @@
    "kind": "theorem",
    "doc": "**More places to cut can only help.** Offering the reader more pieces (a piece that was not allowed scores as low as one likes; allowing it raises its score) never lowers the best total: the best reading with the larger choice is at least as good.",
    "statement": "theorem table_mono {w w' : ℕ → ℕ → ℝ} (h : ∀ i j, w i j ≤ w' i j) (n : ℕ) : table w n ≤ table w' n",
-   "audited": false
+   "audited": true
   },
   {
    "id": "signs_le",
@@ -1558,7 +1558,7 @@
    "kind": "theorem",
    "doc": "A reading has at most as many signs as the line has columns.",
    "statement": "theorem signs_le : ∀ {n : ℕ} (s : Cuts n), signs s ≤ n | _, .start => le_refl 0 | j, @Cuts.cut i _ s h => by have",
-   "audited": false
+   "audited": true
   },
   {
    "id": "score_le_of_cost",
@@ -1566,7 +1566,7 @@
    "kind": "theorem",
    "doc": "**Pieces of ink that cannot stand alone.** If every piece's score is at most `-c` for a cost `c > 0` charged per sign, a reading with `k` signs scores at most `-c * k`: charging each sign keeps the reader from cutting letters into crumbs.",
    "statement": "theorem score_le_of_cost {w : ℕ → ℕ → ℝ} {c : ℝ} (hw : ∀ i j, w i j ≤ -c) : ∀ {n : ℕ} (s : Cuts n), score w s ≤ -c * signs s | _, .start => by simp [score, signs] | j, @Cuts.cut i _ s h => by have",
-   "audited": false
+   "audited": true
   },
   {
    "id": "ink_weighted_bound",
@@ -1574,7 +1574,7 @@
    "kind": "theorem",
    "doc": "**Score per unit of ink.** If the score of a piece is its ink times a quality at most `q`, any reading of the line scores at most `q` times the ink of the line: with ink-weighted scores, cutting a piece in two cannot add credit.",
    "statement": "theorem ink_weighted_bound {ink : ℕ → ℝ} {quality : ℕ → ℕ → ℝ} {q : ℝ} (hink : Monotone ink) (hq : ∀ i j, quality i j ≤ q) : ∀ {n : ℕ} (s : Cuts n), score (fun i j => (ink j - ink i) * quality i j) s ≤ q * (ink n - ink 0) | _, .start => by simp [score] | j, @Cuts.cut i _ s h => by have h1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "dirt_never_lowers",
@@ -1582,7 +1582,7 @@
    "kind": "theorem",
    "doc": "**Allowing dirt never lowers the best reading.**",
    "statement": "theorem dirt_never_lowers (w d : ℕ → ℕ → ℝ) (n : ℕ) : table w n ≤ table (fun i j => max (w i j) (d i j)) n",
-   "audited": false
+   "audited": true
   },
   {
    "id": "speck_costs_at_most_its_ink",
@@ -1590,7 +1590,7 @@
    "kind": "theorem",
    "doc": "**A speck costs at most its ink.** If the piece from column `i` to column `j` may be left unread at a cost of `c * e`, the best reading up to `j` scores at most `c * e` below the best reading up to `i`, whatever the speck looks like and however unlikely any sign is there. Without the option the loss has no bound.",
    "statement": "theorem speck_costs_at_most_its_ink {w : ℕ → ℕ → ℝ} {c e : ℝ} {i j : ℕ} (hij : i < j) (h : -(c * e) ≤ w i j) : table w i - c * e ≤ table w j",
-   "audited": false
+   "audited": true
   },
   {
    "id": "never_worse_than_unread",
@@ -1598,7 +1598,7 @@
    "kind": "theorem",
    "doc": "**No line reads worse than leaving it all unread.** If every piece may be left unread at `c` per unit of ink, the best reading of a line scores at least `-c` times the ink of the line.",
    "statement": "theorem never_worse_than_unread {w : ℕ → ℕ → ℝ} {ink : ℕ → ℝ} {c : ℝ} (h : ∀ i j, -(c * (ink j - ink i)) ≤ w i j) (n : ℕ) : -(c * (ink n - ink 0)) ≤ table w n",
-   "audited": false
+   "audited": true
   },
   {
    "id": "read_rather_than_passed_over",
@@ -1606,7 +1606,7 @@
    "kind": "theorem",
    "doc": "**A full stop is not dirt.** A piece is read rather than passed over exactly when what its best sign gives exceeds minus the cost of its ink: with the shape credit `c * e * q` (ink `e`, likeness `q`) and the sign's log-probability `l`, that is `l > -(c * e * (1 + q))`. The more ink a mark has and the more it looks like a sign, the less probable the sign may be and still be read.",
    "statement": "theorem read_rather_than_passed_over {c e q l : ℝ} : -(c * e) < c * e * q + l ↔ -(c * e * (1 + q)) < l",
-   "audited": false
+   "audited": true
   },
   {
    "id": "cross_shear",
@@ -1614,7 +1614,7 @@
    "kind": "theorem",
    "doc": "**One cell.** Moving every point sideways by `t` times its height adds `t` times the tallness to the cross sum.",
    "statement": "theorem cross_shear (s : Finset ι) (w x y : ι → ℝ) (t : ℝ) : cross s w (fun k => x k + t * y k) y = cross s w x y + t * tall s w y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "shear_keeps_centre",
@@ -1622,7 +1622,7 @@
    "kind": "theorem",
    "doc": "The shear does not move the centre of the ink: heights measured from the centre sum to nothing, so the sideways moves cancel.",
    "statement": "theorem shear_keeps_centre (s : Finset ι) (w x y : ι → ℝ) (t : ℝ) (hy : ∑ k in s, w k * y k = 0) : ∑ k in s, w k * (x k + t * y k) = ∑ k in s, w k * x k",
-   "audited": false
+   "audited": true
   },
   {
    "id": "pooled_slant_equivariant",
@@ -1630,7 +1630,7 @@
    "kind": "theorem",
    "doc": "**A page.** If every cell is sheared by `t`, the page's slant goes up by exactly `t`, whatever the cells are and however often each occurs.",
    "statement": "theorem pooled_slant_equivariant (I : Finset κ) (n a h : κ → ℝ) (t : ℝ) (hh : ∑ i in I, n i * h i ≠ 0) : slant I n (fun i => a i + t * h i) h = slant I n a h + t",
-   "audited": false
+   "audited": true
   },
   {
    "id": "deslanted_page_has_reference_slant",
@@ -1638,7 +1638,7 @@
    "kind": "theorem",
    "doc": "**Taking the slant out.** Shearing the page back by its measured slant, less the reference, leaves it with the reference slant.",
    "statement": "theorem deslanted_page_has_reference_slant (I : Finset κ) (n a h : κ → ℝ) (ref : ℝ) (hh : ∑ i in I, n i * h i ≠ 0) : slant I n (fun i => a i + (-(slant I n a h - ref)) * h i) h = ref",
-   "audited": false
+   "audited": true
   },
   {
    "id": "slant_measured_exactly",
@@ -1646,7 +1646,7 @@
    "kind": "theorem",
    "doc": "**The measurement is exact on the reader's own print.** If the page is print whose upright slant is the reference, sheared by `t`, the page's slant less the reference is `t`.",
    "statement": "theorem slant_measured_exactly (I : Finset κ) (n a h : κ → ℝ) (ref t : ℝ) (hh : ∑ i in I, n i * h i ≠ 0) (hup : slant I n a h = ref) : slant I n (fun i => a i + t * h i) h - ref = t",
-   "audited": false
+   "audited": true
   },
   {
    "id": "slant_measured_within",
@@ -1654,7 +1654,7 @@
    "kind": "theorem",
    "doc": "**And nearly exact on another face.** If the face's upright slant is within `ε` of the reference, the measured slant is within `ε` of the true one.",
    "statement": "theorem slant_measured_within (I : Finset κ) (n a h : κ → ℝ) (ref t ε : ℝ) (hh : ∑ i in I, n i * h i ≠ 0) (hup : |slant I n a h - ref| ≤ ε) : |(slant I n (fun i => a i + t * h i) h - ref) - t| ≤ ε",
-   "audited": false
+   "audited": true
   },
   {
    "id": "canonical_form_invariant",
@@ -1662,7 +1662,7 @@
    "kind": "theorem",
    "doc": "**Undoing what was measured gives a form that does not change.** Let changes `t` act on things `x` (doing `b` then `a` is doing `a + b`), and let a measurement move with the change: `est (act t x) = t + est x`. Then undoing the measured amount gives the same result for `x` and for every changed `x`. Nothing about slant is used: the same holds for any change that can be measured this way.",
    "statement": "theorem canonical_form_invariant {G X : Type*} [AddGroup G] (act : G → X → X) (est : X → G) (hact : ∀ a b x, act a (act b x) = act (a + b) x) (hest : ∀ t x, est (act t x) = t + est x) (t : G) (x : X) : act (-(est (act t x))) (act t x) = act (-(est x)) x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "reading_after_undoing_invariant",
@@ -1670,7 +1670,7 @@
    "kind": "theorem",
    "doc": "So anything computed after the undoing (the eye's description, the reading) is the same for a page and for every slanted copy of it.",
    "statement": "theorem reading_after_undoing_invariant {G X D : Type*} [AddGroup G] (act : G → X → X) (est : X → G) (describe : X → D) (hact : ∀ a b x, act a (act b x) = act (a + b) x) (hest : ∀ t x, est (act t x) = t + est x) (t : G) (x : X) : describe (act (-(est (act t x))) (act t x)) = describe (act (-(est x)) x)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "undoing_twice",
@@ -1678,7 +1678,7 @@
    "kind": "theorem",
    "doc": "The undone form is a fixed point of undoing, when the measurement of a thing with nothing to undo is zero for it: measuring again finds nothing.",
    "statement": "theorem undoing_twice {G X : Type*} [AddGroup G] (act : G → X → X) (est : X → G) (hest : ∀ t x, est (act t x) = t + est x) (x : X) : est (act (-(est x)) x) = 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "left_mul_right",
@@ -1686,7 +1686,7 @@
    "kind": "theorem",
    "doc": "The two factors multiply back to the joint share.",
    "statement": "theorem left_mul_right (hP : ∀ l c r, 0 < P l c r) [Nonempty R] (l : L) (c : C) (r : R) : left P l c * right P l c r = P l c r / ∑ c', ∑ r', P l c' r'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "both_sides_posterior",
@@ -1694,7 +1694,7 @@
    "kind": "theorem",
    "doc": "**Both sides.** The probability of a sign given the text on both sides is the product of its probability given what stands before and the probability of what stands after, made to sum to one. Using only what stands before leaves the second factor out.",
    "statement": "theorem both_sides_posterior (hP : ∀ l c r, 0 < P l c r) [Nonempty R] [Nonempty C] (l : L) (c : C) (r : R) : P l c r / ∑ c', P l c' r = left P l c * right P l c r / ∑ c', left P l c' * right P l c' r",
-   "audited": false
+   "audited": true
   },
   {
    "id": "both_sides_ratio",
@@ -1702,7 +1702,7 @@
    "kind": "theorem",
    "doc": "For two signs, the odds given both sides are the odds given what stands before times the ratio of how well each explains what stands after.",
    "statement": "theorem both_sides_ratio (hP : ∀ l c r, 0 < P l c r) [Nonempty R] (l : L) (c c' : C) (r : R) : P l c r / P l c' r = (left P l c / left P l c') * (right P l c r / right P l c' r)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "once_per_context",
@@ -1710,7 +1710,7 @@
    "kind": "theorem",
    "doc": "**A repeated phrase counts once.** Weight each occurrence by one over the number of occurrences that have the same context. Then the sum over occurrences of anything that depends on the context alone is its sum over the distinct contexts.",
    "statement": "theorem once_per_context (s : Finset ι) (ctx : ι → κ) (g : κ → ℝ) : ∑ t in s, g (ctx t) / ((s.filter (fun u => ctx u = ctx t)).card : ℝ) = ∑ y in s.image ctx, g y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "once_bounds_bias",
@@ -1718,7 +1718,7 @@
    "kind": "theorem",
    "doc": "So a bias of at most `b` in the reader's memory for each context adds at most `b` times the number of distinct contexts, however often the page repeats them.",
    "statement": "theorem once_bounds_bias (s : Finset ι) (ctx : ι → κ) (g : κ → ℝ) (b : ℝ) (hg : ∀ y, g y ≤ b) : ∑ t in s, g (ctx t) / ((s.filter (fun u => ctx u = ctx t)).card : ℝ) ≤ (s.image ctx).card * b",
-   "audited": false
+   "audited": true
   },
   {
    "id": "contexts_overcome_shape",
@@ -1726,7 +1726,7 @@
    "kind": "theorem",
    "doc": "**A form the eye does not know.** Let the eye prefer a wrong sign by `G`, and let every distinct context favour the right sign by at least `d`. With more than `G / d` distinct contexts the right sign has the greater evidence.",
    "statement": "theorem contexts_overcome_shape (T : Finset κ) (right wrong : κ → ℝ) (sr sw G d : ℝ) (hG : sw - sr ≤ G) (hd : ∀ y ∈ T, d ≤ right y - wrong y) (hn : G < T.card * d) : sw + ∑ y in T, wrong y < sr + ∑ y in T, right y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "small_bias_keeps_the_eye",
@@ -1734,7 +1734,7 @@
    "kind": "theorem",
    "doc": "**A small bias does not overturn the eye.** If the eye prefers its sign by `G` and each distinct context favours another sign by at most `b`, the eye's sign keeps the greater evidence as long as the page has fewer than `G / b` distinct contexts.",
    "statement": "theorem small_bias_keeps_the_eye (T : Finset κ) (eye other : κ → ℝ) (se so G b : ℝ) (hG : G ≤ se - so) (hb : ∀ y ∈ T, other y - eye y ≤ b) (hn : T.card * b < G) : so + ∑ y in T, other y < se + ∑ y in T, eye y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "same_contexts_same_evidence",
@@ -1742,7 +1742,7 @@
    "kind": "theorem",
    "doc": "**What context cannot tell apart.** If two signs are equally likely in every context that occurs on the page, the contexts give them the same evidence, however many there are: the choice between them rests on shape alone. (Digits standing in the same places are the case met in practice.)",
    "statement": "theorem same_contexts_same_evidence {κ : Type*} (T : Finset κ) (a b : κ → ℝ) (sa sb : ℝ) (h : ∀ y ∈ T, a y = b y) : (sa + ∑ y in T, a y) - (sb + ∑ y in T, b y) = sa - sb",
-   "audited": false
+   "audited": true
   },
   {
    "id": "enough_contexts",
@@ -1750,7 +1750,7 @@
    "kind": "theorem",
    "doc": "**How many occurrences a form needs.** If each distinct context favours the right sign by at least `d > 0` and the eye prefers a wrong sign by at most `G`, any number of distinct contexts above `G / d` is enough.",
    "statement": "theorem enough_contexts (G d : ℝ) (hd : 0 < d) (n : ℕ) (hn : G / d < n) : G < n * d",
-   "audited": false
+   "audited": true
   },
   {
    "id": "unread_decays_geometrically",
@@ -1758,7 +1758,7 @@
    "kind": "theorem",
    "doc": "**Each new occurrence helps by a factor.** Suppose each of a form's occurrences fails to settle its sign with a chance at most `ρ`, independently, so that the chance that none does is the product of those chances. That product is at most `ρ ^ k` for `k` occurrences: the share of forms left unread falls geometrically with the number of times they occur. (The measured shares after E51 are 47%, 33%, 19%, 9%.)",
    "statement": "theorem unread_decays_geometrically {κ : Type*} (T : Finset κ) (fail : κ → ℝ) (ρ : ℝ) (h0 : ∀ y ∈ T, 0 ≤ fail y) (h1 : ∀ y ∈ T, fail y ≤ ρ) : ∏ y in T, fail y ≤ ρ ^ T.card",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gap_protects",
@@ -1766,7 +1766,7 @@
    "kind": "theorem",
    "doc": "**The surest first.** Let the evidence the reader measures for each sign differ from the true evidence by at most `δ` (some of the contexts it used were misread). If the measured evidence of one sign exceeds every other by more than `2 * δ`, that sign has the greatest true evidence as well. A form with a large gap can be committed before the rest of the page is read.",
    "statement": "theorem gap_protects {ι : Type*} (measured true_ : ι → ℝ) (δ : ℝ) (i : ι) (h : ∀ j, |measured j - true_ j| ≤ δ) (hgap : ∀ j, j ≠ i → measured j + 2 * δ < measured i) : ∀ j, j ≠ i → true_ j < true_ i",
-   "audited": false
+   "audited": true
   },
   {
    "id": "kept_is_no_less_probable",
@@ -1774,7 +1774,7 @@
    "kind": "theorem",
    "doc": "**Two ways, one judge.** Keeping, of two readings, the one under which the page is more probable gives a page at least as probable as either.",
    "statement": "theorem kept_is_no_less_probable {X : Type*} (J : X → ℝ) (a b : X) : J a ≤ J (if J a < J b then b else a) ∧ J b ≤ J (if J a < J b then b else a)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "surer_form_keeps_the_sign",
@@ -1782,7 +1782,7 @@
    "kind": "theorem",
    "doc": "**One sign per form.** Two forms want the same sign. The first has evidence `a₁` for it and `a₂` for its next choice, the second `b₁` and `b₂`. Letting the form with the larger gap keep the sign gives the larger total.",
    "statement": "theorem surer_form_keeps_the_sign (a₁ a₂ b₁ b₂ : ℝ) (h : b₁ - b₂ ≤ a₁ - a₂) : a₂ + b₁ ≤ a₁ + b₂",
-   "audited": false
+   "audited": true
   },
   {
    "id": "kept_not_lower",
@@ -1790,7 +1790,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem kept_not_lower (J : X → ℝ) (step : X → X) (x : X) : J x ≤ J (kept J step x)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "kept_rounds_never_lower",
@@ -1798,7 +1798,7 @@
    "kind": "theorem",
    "doc": "**The check.** Whatever the rule proposes, the page as read is never less probable after any number of rounds than at the first reading.",
    "statement": "theorem kept_rounds_never_lower (J : X → ℝ) (step : X → X) (x : X) (k : ℕ) : J x ≤ J (after J step x k)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "refused_round_changes_nothing",
@@ -1806,7 +1806,7 @@
    "kind": "theorem",
    "doc": "And once a round is refused the reading stays: a refused proposal changes nothing.",
    "statement": "theorem refused_round_changes_nothing (J : X → ℝ) (step : X → X) (x : X) (h : ¬ J x < J (step x)) : kept J step x = x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "lighting_cancels",
@@ -1814,7 +1814,7 @@
    "kind": "theorem",
    "doc": "**Uneven light cancels.** A pixel of paper with reflectance `paper` and a pixel of print with reflectance `p`, both under light `L`: the share by which the print is darker than its ground is the same under any light.",
    "statement": "theorem lighting_cancels {L : ℝ} (paper p : ℝ) (hL : 0 < L) : (L * paper - L * p) / (L * paper) = (paper - p) / paper",
-   "audited": false
+   "audited": true
   },
   {
    "id": "ink_share_in_unit",
@@ -1822,7 +1822,7 @@
    "kind": "theorem",
    "doc": "The share is between nothing and all when print reflects no more than paper.",
    "statement": "theorem ink_share_in_unit {paper p : ℝ} (hpaper : 0 < paper) (h0 : 0 ≤ p) (h1 : p ≤ paper) : 0 ≤ (paper - p) / paper ∧ (paper - p) / paper ≤ 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "smoothing_keeps_flat_print",
@@ -1830,7 +1830,7 @@
    "kind": "theorem",
    "doc": "**Smoothing leaves a stroke as it is.** Where the print is the same over the window, a weighted average with weights that sum to one returns it unchanged.",
    "statement": "theorem smoothing_keeps_flat_print (s : Finset ι) (w : ι → ℝ) (c : ℝ) (h1 : ∑ i in s, w i = 1) : ∑ i in s, w i * c = c",
-   "audited": false
+   "audited": true
   },
   {
    "id": "smoothing_is_linear",
@@ -1838,7 +1838,7 @@
    "kind": "theorem",
    "doc": "Smoothing is linear: the smoothed page is the smoothed print plus the smoothed grain.",
    "statement": "theorem smoothing_is_linear (s : Finset ι) (w print grain : ι → ℝ) : ∑ i in s, w i * (print i + grain i) = ∑ i in s, w i * print i + ∑ i in s, w i * grain i",
-   "audited": false
+   "audited": true
   },
   {
    "id": "smoothing_never_amplifies",
@@ -1846,7 +1846,7 @@
    "kind": "theorem",
    "doc": "Smoothing never makes grain larger than its largest value.",
    "statement": "theorem smoothing_never_amplifies (s : Finset ι) (w e : ι → ℝ) {b : ℝ} (hw : ∀ i ∈ s, 0 ≤ w i) (h1 : ∑ i in s, w i = 1) (he : ∀ i ∈ s, |e i| ≤ b) : |∑ i in s, w i * e i| ≤ b",
-   "audited": false
+   "audited": true
   },
   {
    "id": "grain_falls",
@@ -1854,7 +1854,7 @@
    "kind": "theorem",
    "doc": "**Averaging shrinks grain.** The variance of a weighted sum of independent grains of variance `v` is `v` times the sum of the squared weights. With weights that sum to one and none above `m`, that sum is at most `m`: an even average over `n` pixels leaves a share `1 / n` of the variance.",
    "statement": "theorem grain_falls (s : Finset ι) (w : ι → ℝ) {m : ℝ} (hw : ∀ i ∈ s, 0 ≤ w i) (h1 : ∑ i in s, w i = 1) (hm : ∀ i ∈ s, w i ≤ m) : ∑ i in s, w i ^ 2 ≤ m",
-   "audited": false
+   "audited": true
   },
   {
    "id": "even_average_grain",
@@ -1862,7 +1862,7 @@
    "kind": "theorem",
    "doc": "An even average over `n` pixels: the sum of squared weights is exactly `1 / n`.",
    "statement": "theorem even_average_grain (n : ℕ) (hn : 0 < n) : ∑ _i in Finset.range n, ((1 : ℝ) / n) ^ 2 = 1 / n",
-   "audited": false
+   "audited": true
   },
   {
    "id": "half_height_stays",
@@ -1870,7 +1870,7 @@
    "kind": "theorem",
    "doc": "**Blur does not move the half-height crossing.** Under any symmetric blur of total one, the last pixel of ground and the first pixel of the stroke are together exactly as dark as one full pixel: one is as far below half as the other is above. A floor at half height therefore finds the edge where it was, however wide the blur.",
    "statement": "theorem half_height_stays (k : ℤ → ℝ) (r : ℕ) (hsym : ∀ j, k (-j) = k j) (h1 : ∑ j in Finset.Icc (-(r : ℤ)) r, k j = 1) : blurred k r step (-1) + blurred k r step 0 = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sq_mean_le_mean_sq",
@@ -1878,7 +1878,7 @@
    "kind": "theorem",
    "doc": "A weighted mean squared is at most the weighted mean of the squares.",
    "statement": "theorem sq_mean_le_mean_sq (s : Finset ι) (w x : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i) (h1 : ∑ i in s, w i = 1) : (∑ i in s, w i * x i) ^ 2 ≤ ∑ i in s, w i * x i ^ 2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tilt_blunts_rows",
@@ -1886,7 +1886,7 @@
    "kind": "theorem",
    "doc": "**A tilt can only blunt the rows.** On a level page each row of the profile is a row of the print. Tilted, each row is a mix of the level rows (weights `a i j`: the share of level row `j` that falls into row `i`; every row is made up of shares that sum to one, and every level row is shared out completely). Then the profile's energy, the sum of its squares, is no greater than on the level page. The level page is found as the turn under which the rows are sharpest.",
    "statement": "theorem tilt_blunts_rows {κ : Type*} (rows : Finset ι) (level : Finset κ) (a : ι → κ → ℝ) (p : κ → ℝ) (ha : ∀ i ∈ rows, ∀ j ∈ level, 0 ≤ a i j) (hrow : ∀ i ∈ rows, ∑ j in level, a i j = 1) (hcol : ∀ j ∈ level, ∑ i in rows, a i j = 1) : ∑ i in rows, (∑ j in level, a i j * p j) ^ 2 ≤ ∑ j in level, p j ^ 2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "cap_forgets_how_wide",
@@ -1894,7 +1894,7 @@
    "kind": "theorem",
    "doc": "**How wide a stray gap is does not matter.** With gaps capped at `c`, two gaps that are both at least `c` wide count the same: a speck far from the print cannot move the cut between letter gaps and word gaps by being farther away.",
    "statement": "theorem cap_forgets_how_wide {g g' c : ℝ} (hg : c ≤ g) (hg' : c ≤ g') : min g c = min g' c",
-   "audited": false
+   "audited": true
   },
   {
    "id": "cap_keeps_the_rest",
@@ -1902,7 +1902,7 @@
    "kind": "theorem",
    "doc": "A gap below the cap is left as it is.",
    "statement": "theorem cap_keeps_the_rest {g c : ℝ} (hg : g ≤ c) : min g c = g",
-   "audited": false
+   "audited": true
   },
   {
    "id": "letters_multiply_to_the_word",
@@ -1910,7 +1910,7 @@
    "kind": "theorem",
    "doc": "**The letters of a word multiply to the word.** Let `m k` be the probability, under a model of words, of all words that begin with the first `k` letters of this one (so `m 0` is everything and `m n` the word itself, its closing gap included). The letter probabilities the model implies, `m (k + 1) / m k`, multiply to `m n / m 0`.",
    "statement": "theorem letters_multiply_to_the_word (m : ℕ → ℝ) (n : ℕ) (hm : ∀ k, k ≤ n → m k ≠ 0) : ∏ k in Finset.range n, m (k + 1) / m k = m n / m 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "letter_bits_add_to_word_bits",
@@ -1918,7 +1918,7 @@
    "kind": "theorem",
    "doc": "**The same bits at either layer.** The letters' surprisals add up to the word's.",
    "statement": "theorem letter_bits_add_to_word_bits (m : ℕ → ℝ) (n : ℕ) (hm : ∀ k, k ≤ n → 0 < m k) : ∑ k in Finset.range n, -Real.log (m (k + 1) / m k) = -Real.log (m n / m 0)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "implied_letters_sum_to_one",
@@ -1926,7 +1926,7 @@
    "kind": "theorem",
    "doc": "The letter probabilities a word model implies after a beginning sum to one, when every word that begins with it goes on with some next letter (the closing gap counts as a letter).",
    "statement": "theorem implied_letters_sum_to_one {α : Type*} [Fintype α] (mass : List α → ℝ) (pre : List α) (hpre : mass pre ≠ 0) (hsplit : mass pre = ∑ c, mass (pre ++ [c])) : ∑ c, mass (pre ++ [c]) / mass pre = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "joined_within_letters",
@@ -1934,7 +1934,7 @@
    "kind": "theorem",
    "doc": "**Joined, never much worse than the letter route.** `pw`, `pl`: the probability of the word by the word route and by the letter route; `a`: the share given to the letter route. A word the word route does not know (`pw = 0`) costs `log (1 / a)` more than spelling it.",
    "statement": "theorem joined_within_letters {a pw pl : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) (hw : 0 ≤ pw) (hl : 0 < pl) : -Real.log ((1 - a) * pw + a * pl) ≤ -Real.log pl + Real.log (1 / a)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "joined_within_words",
@@ -1942,7 +1942,7 @@
    "kind": "theorem",
    "doc": "**Joined, never much worse than the word route.**",
    "statement": "theorem joined_within_words {a pw pl : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) (hw : 0 < pw) (hl : 0 ≤ pl) : -Real.log ((1 - a) * pw + a * pl) ≤ -Real.log pw + Real.log (1 / (1 - a))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "joined_letter_by_letter",
@@ -1950,7 +1950,7 @@
    "kind": "theorem",
    "doc": "**The joined model is a model of letters.** With `A`, `B` the probabilities the two routes gave to the word so far and `A'`, `B'` those with one more letter, the joined model's probability of that letter is the two routes' own predictions of it, weighted by how much of the joined probability so far each route holds.",
    "statement": "theorem joined_letter_by_letter {a A A' B B' : ℝ} (hA : 0 < A) (hB : 0 < B) (ha0 : 0 < a) (ha1 : a < 1) : ((1 - a) * A' + a * B') / ((1 - a) * A + a * B) = (1 - a) * A / ((1 - a) * A + a * B) * (A' / A) + a * B / ((1 - a) * A + a * B) * (B' / B)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "route_shares_add_to_one",
@@ -1958,7 +1958,7 @@
    "kind": "theorem",
    "doc": "The weights of the two routes are shares: they add up to one.",
    "statement": "theorem route_shares_add_to_one {a A B : ℝ} (hden : (1 - a) * A + a * B ≠ 0) : (1 - a) * A / ((1 - a) * A + a * B) + a * B / ((1 - a) * A + a * B) = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tilts_superpose",
@@ -1966,7 +1966,7 @@
    "kind": "theorem",
    "doc": "**Two images, one tilt.** Tilting a prediction by the fit to one meaning image and then by the fit to another is tilting once by the sum of the fits: evidence from two layers adds in the exponent.",
    "statement": "theorem tilts_superpose (q₀ r₁ r₂ : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) : tilt (tilt q₀ r₁) r₂ = tilt q₀ (fun y => r₁ y + r₂ y)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tilts_in_either_order",
@@ -1974,7 +1974,7 @@
    "kind": "theorem",
    "doc": "**The order of the layers does not matter.**",
    "statement": "theorem tilts_in_either_order (q₀ r₁ r₂ : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) : tilt (tilt q₀ r₁) r₂ = tilt (tilt q₀ r₂) r₁",
-   "audited": false
+   "audited": true
   },
   {
    "id": "constant_changes_nothing",
@@ -1982,7 +1982,7 @@
    "kind": "theorem",
    "doc": "**Only differences between candidates matter.** A constant added to an image leaves the tilted prediction as it was.",
    "statement": "theorem constant_changes_nothing (q₀ r : Y → ℝ) (c : ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) : tilt q₀ (fun y => r y + c) = tilt q₀ r",
-   "audited": false
+   "audited": true
   },
   {
    "id": "flat_image_changes_nothing",
@@ -1990,7 +1990,7 @@
    "kind": "theorem",
    "doc": "**A flat image changes nothing.**",
    "statement": "theorem flat_image_changes_nothing (q₀ : Y → ℝ) (hq1 : ∑ y, q₀ y = 1) : tilt q₀ (fun _ => 0) = q₀",
-   "audited": false
+   "audited": true
   },
   {
    "id": "fit_of_superposition",
@@ -1998,7 +1998,7 @@
    "kind": "theorem",
    "doc": "**The fit of a candidate to a page is the sum of its fits to the page's signs.** `image u a`: the image of sign `u` at anchor `a`; `T a`: the candidate's image.",
    "statement": "theorem fit_of_superposition {U A : Type*} (page : Finset U) (anchors : Finset A) (image : U → A → ℝ) (T : A → ℝ) : ∑ a in anchors, (∑ u in page, image u a) * T a = ∑ u in page, ∑ a in anchors, image u a * T a",
-   "audited": false
+   "audited": true
   },
   {
    "id": "page_image_any_order",
@@ -2006,7 +2006,7 @@
    "kind": "theorem",
    "doc": "**The image of a page does not depend on the order of its signs.**",
    "statement": "theorem page_image_any_order {U : Type*} (image : U → ℝ) {l₁ l₂ : List U} (h : l₁.Perm l₂) : (l₁.map image).sum = (l₂.map image).sum",
-   "audited": false
+   "audited": true
   },
   {
    "id": "page_image_grows_by_one",
@@ -2014,7 +2014,7 @@
    "kind": "theorem",
    "doc": "Reading one more sign adds its image to the page's.",
    "statement": "theorem page_image_grows_by_one {U : Type*} (image : U → ℝ) (l : List U) (u : U) : ((u :: l).map image).sum = image u + (l.map image).sum",
-   "audited": false
+   "audited": true
   },
   {
    "id": "independent_sign_has_flat_image",
@@ -2022,7 +2022,7 @@
    "kind": "theorem",
    "doc": "**A sign that says nothing about what follows has a flat image.** If a candidate follows a sign exactly as often as it occurs at all (`n = nh * pc`), its entry in the sign's image, the log of the ratio, is zero.",
    "statement": "theorem independent_sign_has_flat_image {n nh pc : ℝ} (hnh : 0 < nh) (hpc : 0 < pc) (h : n = nh * pc) : Real.log (n / (nh * pc)) = 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "mean_fit_is_mutual_information",
@@ -2030,7 +2030,7 @@
    "kind": "theorem",
    "doc": "**The average fit of the sign that follows is the mutual information.** With `P h c` the share of places where sign `h` stands before and `c` follows, the mean over those places of the image's entry `log (P h c / (P h · P c))` is the divergence of `P` from the product of its margins: never negative. A layer has meaning to offer exactly as far as its signs and what follows them are not independent.",
    "statement": "theorem mean_fit_is_mutual_information (P : H → C → ℝ) (hP : ∀ h c, 0 ≤ P h c) (hP1 : ∑ hc : H × C, P hc.1 hc.2 = 1) : 0 ≤ kl (fun hc : H × C => P hc.1 hc.2) (fun hc => (∑ c, P hc.1 c) * (∑ h, P h hc.2))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "counts_do_not_depend_on_names",
@@ -2038,7 +2038,7 @@
    "kind": "theorem",
    "doc": "**Counting does not depend on what the signs are called.** Renaming the signs by any one-to-one rule leaves every count as it was.",
    "statement": "theorem counts_do_not_depend_on_names {α β : Type*} [DecidableEq α] [DecidableEq β] (φ : α → β) (hφ : Function.Injective φ) (data : List α) (x : α) : (data.map φ).count (φ x) = data.count x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "estimate_does_not_depend_on_names",
@@ -2046,7 +2046,7 @@
    "kind": "theorem",
    "doc": "**Nor does what is learned from the counts.** An event is a context together with the sign that follows it. The share of a context's occurrences at which a given sign follows, a count of events over a count of contexts, is the same under any one-to-one renaming of events and of contexts. A learner whose own forms correspond one to one to the characters therefore learns exactly what a learner given the characters learns.",
    "statement": "theorem estimate_does_not_depend_on_names {α β γ δ : Type*} [DecidableEq α] [DecidableEq β] [DecidableEq γ] [DecidableEq δ] (φ : α → β) (ψ : γ → δ) (hφ : Function.Injective φ) (hψ : Function.Injective ψ) (events : List α) (contexts : List γ) (x : α) (c : γ) : (((events.map φ).count (φ x) : ℕ) : ℝ) / (((contexts.map ψ).count (ψ c) : ℕ) : ℝ) = ((events.count x : ℕ) : ℝ) / ((contexts.count c : ℕ) : ℝ)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "finer_signs_cost_no_less",
@@ -2054,7 +2054,7 @@
    "kind": "theorem",
    "doc": "**Finer signs cost no less than the characters they are.** If several of the learner's forms are one character (`m` sends a form to its character), the character is at least as probable as any one of its forms: read back as characters, the learner's predictions cost no more bits than they cost on its own forms.",
    "statement": "theorem finer_signs_cost_no_less {F C : Type*} [Fintype F] [DecidableEq C] (P : F → ℝ) (m : F → C) (hP : ∀ f, 0 ≤ P f) (f : F) (hf : 0 < P f) : -Real.log (∑ g in Finset.univ.filter (fun g => m g = m f), P g) ≤ -Real.log (P f)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "superposition_reads_back",
@@ -2062,7 +2062,7 @@
    "kind": "theorem",
    "doc": "**A superposition can be read back.** Let every sign have an image of unit length, and let the images of two different signs overlap by at most `ε`. Add the images of the signs of a set, each with its own weight, into one field. The inner product of the field with one sign's image returns that sign's weight, up to `ε` times the total weight of the others. With images that do not overlap at all the weight comes back exactly.",
    "statement": "theorem superposition_reads_back {U ι : Type*} [DecidableEq U] [Fintype ι] (image : U → ι → ℝ) (ε : ℝ) (hunit : ∀ u, ∑ i, image u i * image u i = 1) (hover : ∀ u v, u ≠ v → |∑ i, image u i * image v i| ≤ ε) (signs : Finset U) (weight : U → ℝ) (v : U) (hv : v ∈ signs) : |∑ i, (∑ u in signs, weight u * image u i) * image v i - weight v| ≤ ε * ∑ u in signs.erase v, |weight u|",
-   "audited": false
+   "audited": true
   },
   {
    "id": "orthogonal_superposition_is_exact",
@@ -2070,7 +2070,7 @@
    "kind": "theorem",
    "doc": "With images that do not overlap, the weight is read back exactly.",
    "statement": "theorem orthogonal_superposition_is_exact {U ι : Type*} [DecidableEq U] [Fintype ι] (image : U → ι → ℝ) (hunit : ∀ u, ∑ i, image u i * image u i = 1) (horth : ∀ u v, u ≠ v → ∑ i, image u i * image v i = 0) (signs : Finset U) (weight : U → ℝ) (v : U) (hv : v ∈ signs) : ∑ i, (∑ u in signs, weight u * image u i) * image v i = weight v",
-   "audited": false
+   "audited": true
   },
   {
    "id": "following_success_is_one_mixture",
@@ -2078,7 +2078,7 @@
    "kind": "theorem",
    "doc": "**Following success is one mixture over the whole text.** The joined probability of the next sign, given the text so far, is the routes' own predictions of it, each weighted by its share of the joined probability so far: the share of a route rises and falls with how well it has predicted, with no rule added.",
    "statement": "theorem following_success_is_one_mixture {ι : Type*} [Fintype ι] (w : ι → ℝ) (joint p : ℕ → ι → ℝ) (hstep : ∀ t i, joint (t + 1) i = joint t i * p t i) (t : ℕ) (hmix : ∑ i, w i * joint t i ≠ 0) : (∑ i, w i * joint (t + 1) i) / (∑ i, w i * joint t i) = ∑ i, (w i * joint t i / ∑ j, w j * joint t j) * p t i",
-   "audited": false
+   "audited": true
   },
   {
    "id": "whole_text_within_best_route",
@@ -2086,7 +2086,7 @@
    "kind": "theorem",
    "doc": "**Over any text, within the log of its share of the best route.** The mixture of the routes over the whole text loses, against any one route, at most the log of one over that route's starting share, however long the text.",
    "statement": "theorem whole_text_within_best_route {ι : Type*} [Fintype ι] (w joint : ι → ℝ) (i : ι) (hw : ∀ j, 0 ≤ w j) (hj : ∀ j, 0 ≤ joint j) (hwi : 0 < w i) (hji : 0 < joint i) : -Real.log (∑ j, w j * joint j) ≤ -Real.log (joint i) + Real.log (1 / w i)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "even_join_within_one_bit",
@@ -2094,7 +2094,7 @@
    "kind": "theorem",
    "doc": "**An even join is within one bit of the better part at every token.** Whatever two routes say of a token, joining them half and half loses at most `log 2` against the better of the two. Choosing the right part at every token, which no mixer can do, is therefore never worth more than one bit per token over the even join.",
    "statement": "theorem even_join_within_one_bit {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hpos : 0 < max p q) : -Real.log ((p + q) / 2) ≤ -Real.log (max p q) + Real.log 2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "larger_units_save_only_the_body",
@@ -2102,7 +2102,7 @@
    "kind": "theorem",
    "doc": "**Larger units save only the body.** A reader spends `body` per position and `spell` per sign on spelling the unit out. With `k` signs per position its cost per sign is `body / k + spell`. Against one sign per position that is a saving, and the cost never falls below the spelling: however large the unit, the share `spell / (body + spell)` of the cost remains.",
    "statement": "theorem larger_units_save_only_the_body {body spell : ℝ} {k : ℕ} (hb : 0 ≤ body) (hk : 1 ≤ k) : spell ≤ body / k + spell ∧ body / k + spell ≤ body + spell",
-   "audited": false
+   "audited": true
   },
   {
    "id": "units_divide_the_body",
@@ -2110,7 +2110,7 @@
    "kind": "theorem",
    "doc": "With nothing spent on spelling, `k` signs per position cost exactly a `k`-th.",
    "statement": "theorem units_divide_the_body {body : ℝ} {k : ℕ} (hk : 0 < k) : body / k * k = body",
-   "audited": false
+   "audited": true
   },
   {
    "id": "fit_is_a_readout_of_the_field",
@@ -2118,7 +2118,7 @@
    "kind": "theorem",
    "doc": "**A layer reads the passage's field.** The fit of a class to a passage, the sum over the passage's words of the class's image at each, is the sum over the distinct words of how often the word stands there times the image: the passage enters only through its field of counts.",
    "statement": "theorem fit_is_a_readout_of_the_field [DecidableEq W] (passage : List W) (image : W → ℝ) : (passage.map image).sum = ∑ w in passage.toFinset, (passage.count w : ℝ) * image w",
-   "audited": false
+   "audited": true
   },
   {
    "id": "same_field_same_reading",
@@ -2126,7 +2126,7 @@
    "kind": "theorem",
    "doc": "Two passages with the same field are read alike by every layer.",
    "statement": "theorem same_field_same_reading [DecidableEq W] (p q : List W) (image : W → ℝ) (h : ∀ w, p.count w = q.count w) : (p.map image).sum = (q.map image).sum",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gist_survives_skipping",
@@ -2134,7 +2134,7 @@
    "kind": "theorem",
    "doc": "**The gist survives skipped words.** `d w` is what word `w` adds to the fit of one class over another. If the page as a whole favours the class by more than `B` for every word skipped, and no skipped word adds more than `B`, the words that were read still favour it.",
    "statement": "theorem gist_survives_skipping [DecidableEq W] (page skipped : Finset W) (d : W → ℝ) (B : ℝ) (hsub : skipped ⊆ page) (hB : ∀ w ∈ skipped, d w ≤ B) (hmargin : B * skipped.card < ∑ w in page, d w) : 0 < ∑ w in page \\ skipped, d w",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gist_survives_misreading",
@@ -2142,7 +2142,7 @@
    "kind": "theorem",
    "doc": "**The gist survives misread words.** If the words in `misread` are taken for others, each changing what it adds by at most `C`, and the rest are read as they are, a page that favoured a class by more than `C` for every misread word still favours it.",
    "statement": "theorem gist_survives_misreading [DecidableEq W] (page misread : Finset W) (d d' : W → ℝ) (C : ℝ) (hsub : misread ⊆ page) (hC : ∀ w ∈ misread, |d' w - d w| ≤ C) (hsame : ∀ w ∈ page \\ misread, d' w = d w) (hmargin : C * misread.card < ∑ w in page, d w) : 0 < ∑ w in page, d' w",
-   "audited": false
+   "audited": true
   },
   {
    "id": "longer_page_forgives_more",
@@ -2150,7 +2150,7 @@
    "kind": "theorem",
    "doc": "**A longer page forgives more.** If every word of a page of `n` words adds at least `m > 0` in favour of a class and none adds more than `B`, any `k` words with `B * k < m * n` may be skipped: the number that may be skipped grows with the page.",
    "statement": "theorem longer_page_forgives_more [DecidableEq W] (page skipped : Finset W) (d : W → ℝ) (m B : ℝ) (hsub : skipped ⊆ page) (hm : ∀ w ∈ page, m ≤ d w) (hB : ∀ w ∈ skipped, d w ≤ B) (hk : B * skipped.card < m * page.card) : 0 < ∑ w in page \\ skipped, d w",
-   "audited": false
+   "audited": true
   },
   {
    "id": "paths_sum_to_one",
@@ -2158,7 +2158,7 @@
    "kind": "theorem",
    "doc": "The probabilities of all the signs of a tree sum to one, whatever the answers' probabilities are.",
    "statement": "theorem paths_sum_to_one {α : Type} (t : Tree α) : (t.leaves.map Prod.snd).sum = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "odds_multiply",
@@ -2166,7 +2166,7 @@
    "kind": "theorem",
    "doc": "The odds of \"yes\" after seeing two things that are independent given the answer are the odds after each, multiplied, over the odds before either. `π`: probability of yes beforehand; `a₁ a₀`: how likely the first thing is under yes and under no; `b₁ b₀`: the second.",
    "statement": "theorem odds_multiply {π a₁ a₀ b₁ b₀ : ℝ} (hπ : 0 < π) (hπ' : π < 1) (ha₀ : 0 < a₀) (hb₀ : 0 < b₀) : (π * a₁ * b₁) / ((1 - π) * a₀ * b₀) = ((π * a₁) / ((1 - π) * a₀)) * ((π * b₁) / ((1 - π) * b₀)) / (π / (1 - π))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "evidence_adds_in_the_exponent",
@@ -2174,7 +2174,7 @@
    "kind": "theorem",
    "doc": "The same in the exponent: the log odds given both are the log odds given each, added, less the log odds beforehand. This is what a unit with weights one computes.",
    "statement": "theorem evidence_adds_in_the_exponent {π a₁ a₀ b₁ b₀ : ℝ} (hπ : 0 < π) (hπ' : π < 1) (ha₁ : 0 < a₁) (ha₀ : 0 < a₀) (hb₁ : 0 < b₁) (hb₀ : 0 < b₀) : Real.log ((π * a₁ * b₁) / ((1 - π) * a₀ * b₀)) = Real.log ((π * a₁) / ((1 - π) * a₀)) + Real.log ((π * b₁) / ((1 - π) * b₀)) - Real.log (π / (1 - π))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "mixture_is_a_model",
@@ -2182,7 +2182,7 @@
    "kind": "theorem",
    "doc": "A mixture of two models of the same events is a model: if each gives the events probabilities that sum to one, so does the mixture, whatever the share.",
    "statement": "theorem mixture_is_a_model {ι : Type*} (s : Finset ι) (p q : ι → ℝ) (a : ℝ) (hp : ∑ i in s, p i = 1) (hq : ∑ i in s, q i = 1) : ∑ i in s, (a * p i + (1 - a) * q i) = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "mixture_nonneg",
@@ -2190,7 +2190,7 @@
    "kind": "theorem",
    "doc": "With a share between 0 and 1 the mixture of two models gives no event a negative probability.",
    "statement": "theorem mixture_nonneg {p q a : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (ha : 0 ≤ a) (ha' : a ≤ 1) : 0 ≤ a * p + (1 - a) * q",
-   "audited": false
+   "audited": true
   },
   {
    "id": "mixture_with_overcount",
@@ -2198,7 +2198,7 @@
    "kind": "theorem",
    "doc": "**Scores that overcount do not make a model.** If one part's scores sum to `1 + δ` over the events (as when a token is scored by the probability of its characters, which are also the beginning of longer tokens), the mixture's scores sum to `1 + a δ`: more than one by exactly the share times the overcount. A loss computed from such a mixture credits that part with what it has not earned.",
    "statement": "theorem mixture_with_overcount {ι : Type*} (s : Finset ι) (p q : ι → ℝ) (a δ : ℝ) (hp : ∑ i in s, p i = 1 + δ) (hq : ∑ i in s, q i = 1) : ∑ i in s, (a * p i + (1 - a) * q i) = 1 + a * δ",
-   "audited": false
+   "audited": true
   },
   {
    "id": "a_beginning_is_at_least_any_longer_token",
@@ -2206,7 +2206,7 @@
    "kind": "theorem",
    "doc": "The probability that a text begins with a string is at least the probability that it begins with that string followed by anything more: scoring a token by its characters also counts every longer token that begins with them. `P` is the probability of each continuation `c` of the string.",
    "statement": "theorem a_beginning_is_at_least_any_longer_token {ι : Type*} (s : Finset ι) (P : ι → ℝ) (hP : ∀ i ∈ s, 0 ≤ P i) {c : ι} (hc : c ∈ s) : P c ≤ ∑ i in s, P i",
-   "audited": false
+   "audited": true
   },
   {
    "id": "all_texts_sum_to_one",
@@ -2214,7 +2214,7 @@
    "kind": "theorem",
    "doc": "If after every history the scores of the next signs sum to one, the scores of all texts of any length sum to one: the predictor is a model of texts.",
    "statement": "theorem all_texts_sum_to_one {α : Type*} [Fintype α] (q : List α → α → ℝ) (hq : ∀ h, ∑ a, q h a = 1) (n : ℕ) (h : List α) : total q n h = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "any_view_of_the_past_is_a_model",
@@ -2222,7 +2222,7 @@
    "kind": "theorem",
    "doc": "**Any view of the past keeps the learner a model.** Whatever is computed from the signs already read (the last few signs, the passage, how long the clause has run, what is open, which class of signs was last met) may choose the distribution of the next sign. The result is a model of texts.",
    "statement": "theorem any_view_of_the_past_is_a_model {α κ : Type*} [Fintype α] (view : List α → κ) (r : κ → α → ℝ) (hr : ∀ k, ∑ a, r k a = 1) (n : ℕ) (h : List α) : total (fun h a => r (view h) a) n h = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "overcount_compounds",
@@ -2230,7 +2230,7 @@
    "kind": "theorem",
    "doc": "Scores that overcount by `δ` at every step overcount a text of `n` signs by the factor `(1 + δ) ^ n`: the fault compounds with length.",
    "statement": "theorem overcount_compounds {α : Type*} [Fintype α] (q : List α → α → ℝ) (δ : ℝ) (hq : ∀ h, ∑ a, q h a = 1 + δ) (n : ℕ) (h : List α) : total q n h = (1 + δ) ^ n",
-   "audited": false
+   "audited": true
   },
   {
    "id": "squash_pos",
@@ -2238,7 +2238,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem squash_pos (z : ℝ) : 0 < squash z",
-   "audited": false
+   "audited": true
   },
   {
    "id": "squash_lt_one",
@@ -2246,7 +2246,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem squash_lt_one (z : ℝ) : squash z < 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "loss_of_yes",
@@ -2254,7 +2254,7 @@
    "kind": "theorem",
    "doc": "When the answer is yes the loss is the cost in nats of having said `squash z`.",
    "statement": "theorem loss_of_yes (z : ℝ) : loss 1 z = -Real.log (squash z)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "loss_of_no",
@@ -2262,7 +2262,7 @@
    "kind": "theorem",
    "doc": "When the answer is no the loss is the cost in nats of having said `1 - squash z` for no.",
    "statement": "theorem loss_of_no (z : ℝ) : loss 0 z = -Real.log (1 - squash z)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "loss_above_tangent",
@@ -2270,7 +2270,7 @@
    "kind": "theorem",
    "doc": "The loss lies above its tangent at every point: moving the sum from `a` to `b` costs at least the slope at `a`, which is `squash a - y`, times the move.",
    "statement": "theorem loss_above_tangent (y a b : ℝ) : loss y a + (squash a - y) * (b - a) ≤ loss y b",
-   "audited": false
+   "audited": true
   },
   {
    "id": "loss_convex",
@@ -2278,7 +2278,7 @@
    "kind": "theorem",
    "doc": "The loss is convex in the sum, hence in the weights (the sum is linear in them): between two sums it lies below the straight line.",
    "statement": "theorem loss_convex (y a b θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1) : loss y (θ * a + (1 - θ) * b) ≤ θ * loss y a + (1 - θ) * loss y b",
-   "audited": false
+   "audited": true
   },
   {
    "id": "steps_telescope",
@@ -2286,7 +2286,7 @@
    "kind": "theorem",
    "doc": "Steps `w (t+1) = w t - η • g t` telescope: what the directions `g t` gained against a fixed point `u` is the distance closed, over `2η`, plus `η/2` times the squared lengths of the steps' directions.",
    "statement": "theorem steps_telescope (w g : ℕ → E) (u : E) {η : ℝ} (hη : 0 < η) (hstep : ∀ t, w (t + 1) = w t - η • g t) (T : ℕ) : ∑ t in range T, ⟪g t, w t - u⟫ = (‖w 0 - u‖ ^ 2 - ‖w T - u‖ ^ 2) / (2 * η) + η / 2 * ∑ t in range T, ‖g t‖ ^ 2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "unit_within_best_fixed_weights",
@@ -2294,7 +2294,7 @@
    "kind": "theorem",
    "doc": "**A unit is never far behind the best fixed weights.** Inputs `x t` no longer than `X`, answers `y t` between 0 and 1, and a unit that after every answer moves its weights by `η` times its error times its input. Then over any `T` answers, whatever they are, its total loss exceeds the total loss of any fixed weights `u` by at most `‖w 0 - u‖² / (2η) + η T X² / 2`.",
    "statement": "theorem unit_within_best_fixed_weights (x : ℕ → E) (y : ℕ → ℝ) (w : ℕ → E) (u : E) {η X : ℝ} (hη : 0 < η) (hy : ∀ t, 0 ≤ y t ∧ y t ≤ 1) (hx : ∀ t, ‖x t‖ ≤ X) (hstep : ∀ t, w (t + 1) = w t - η • ((squash ⟪w t, x t⟫ - y t) • x t)) (T : ℕ) : ∑ t in range T, loss (y t) ⟪w t, x t⟫ - ∑ t in range T, loss (y t) ⟪u, x t⟫ ≤ ‖w 0 - u‖ ^ 2 / (2 * η) + η * T * X ^ 2 / 2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "join_within_best_view",
@@ -2302,7 +2302,7 @@
    "kind": "theorem",
    "doc": "**A joining unit is never far behind its best view.** When the inputs are the views' own estimates in log odds, the fixed weights \"all on view `i`\" say exactly what view `i` says. So over any text the joining unit's total loss exceeds that of any single view by at most the same bound.",
    "statement": "theorem join_within_best_view {n : ℕ} (x : ℕ → EuclideanSpace ℝ (Fin n)) (y : ℕ → ℝ) (w : ℕ → EuclideanSpace ℝ (Fin n)) (i : Fin n) {η X : ℝ} (hη : 0 < η) (hy : ∀ t, 0 ≤ y t ∧ y t ≤ 1) (hx : ∀ t, ‖x t‖ ≤ X) (hstep : ∀ t, w (t + 1) = w t - η • ((squash ⟪w t, x t⟫ - y t) • x t)) (T : ℕ) : ∑ t in range T, loss (y t) ⟪w t, x t⟫ - ∑ t in range T, loss (y t) (x t i) ≤ ‖w 0 - EuclideanSpace.single i (1 : ℝ)‖ ^ 2 / (2 * η) + η * T * X ^ 2 / 2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "bound_with_the_best_step",
@@ -2310,7 +2310,7 @@
    "kind": "theorem",
    "doc": "With the step chosen for the length of the text, a unit that starts from nothing is within `‖u‖ X √T` of any fixed weights `u`.",
    "statement": "theorem bound_with_the_best_step {D X : ℝ} {T : ℕ} (hD : 0 < D) (hX : 0 < X) (hT : 0 < T) : D ^ 2 / (2 * (D / (X * Real.sqrt T))) + (D / (X * Real.sqrt T)) * T * X ^ 2 / 2 = D * X * Real.sqrt T",
-   "audited": false
+   "audited": true
   },
   {
    "id": "excess_per_answer_vanishes",
@@ -2318,7 +2318,7 @@
    "kind": "theorem",
    "doc": "The excess over the best fixed weights, shared among the answers, goes to nothing: for any margin there is a length of text from which `D X √T / T` stays below it.",
    "statement": "theorem excess_per_answer_vanishes {D X ε : ℝ} (hD : 0 ≤ D) (hX : 0 ≤ X) (hε : 0 < ε) : ∃ T₀ : ℕ, ∀ T : ℕ, T₀ ≤ T → 0 < T → D * X * Real.sqrt T / T ≤ ε",
-   "audited": false
+   "audited": true
   },
   {
    "id": "answers_cons",
@@ -2326,7 +2326,7 @@
    "kind": "theorem",
    "doc": "Counting is additive: one more sign adds one where its path goes.",
    "statement": "theorem answers_cons (path : σ → List Bool) (met : List σ) (g : σ) (q : List Bool) (b : Bool) : answers path (g :: met) q b = answers path met q b + if (q ++ [b]) <+: path g then 1 else 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "one_cell_stands_for_the_tail",
@@ -2334,7 +2334,7 @@
    "kind": "theorem",
    "doc": "If every sign met below the question `q` is the same sign `f`, the count of an answer `b` at any question `q'` below `q` is the number of times `f` was met when `b` lies on `f`'s path there, and zero otherwise. One cell holding `f` and that number stands for all the cells below `q`.",
    "statement": "theorem one_cell_stands_for_the_tail (path : σ → List Bool) (met : List σ) (q : List Bool) (f : σ) (h : ∀ s ∈ met, q <+: path s → s = f) (q' : List Bool) (b : Bool) (hq : q <+: q') : answers path met q' b = if (q' ++ [b]) <+: path f then met.count f else 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "nothing_off_the_path",
@@ -2342,7 +2342,7 @@
    "kind": "theorem",
    "doc": "Below `q`, off the path of the one sign met, nothing has been counted.",
    "statement": "theorem nothing_off_the_path (path : σ → List Bool) (met : List σ) (q : List Bool) (f : σ) (h : ∀ s ∈ met, q <+: path s → s = f) (q' : List Bool) (b : Bool) (hq : q <+: q') (off : ¬ (q' ++ [b]) <+: path f) : answers path met q' b = 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "opening_the_path",
@@ -2350,7 +2350,7 @@
    "kind": "theorem",
    "doc": "When a further sign `g` comes, every count below `q` is what the one cell says, plus one where `g`'s path goes: what the library writes when it opens the path into cells.",
    "statement": "theorem opening_the_path (path : σ → List Bool) (met : List σ) (q : List Bool) (f g : σ) (h : ∀ s ∈ met, q <+: path s → s = f) (q' : List Bool) (b : Bool) (hq : q <+: q') : answers path (g :: met) q' b = (if (q' ++ [b]) <+: path f then met.count f else 0) + if (q' ++ [b]) <+: path g then 1 else 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "many_odds_multiply",
@@ -2358,7 +2358,7 @@
    "kind": "theorem",
    "doc": "The odds of \"yes\" given many signs that are independent given the answer are the odds before, times, for each sign, the odds given that sign alone over the odds before. `π`: probability of \"yes\" before any sign; `a i`, `b i`: how likely sign `i` is to stand in the passage when the answer is yes, and when it is no.",
    "statement": "theorem many_odds_multiply {ι : Type*} (s : Finset ι) {π : ℝ} (a b : ι → ℝ) (hπ : 0 < π) (hπ' : π < 1) (hb : ∀ i ∈ s, 0 < b i) : (π * ∏ i in s, a i) / ((1 - π) * ∏ i in s, b i) = (π / (1 - π)) * ∏ i in s, (((π * a i) / ((1 - π) * b i)) / (π / (1 - π)))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "many_evidence_adds_in_the_exponent",
@@ -2366,7 +2366,7 @@
    "kind": "theorem",
    "doc": "The same in the exponent: the log odds given all the signs are the log odds before, plus, for each sign, what it alone adds to them.",
    "statement": "theorem many_evidence_adds_in_the_exponent {ι : Type*} (s : Finset ι) {π : ℝ} (a b : ι → ℝ) (hπ : 0 < π) (hπ' : π < 1) (ha : ∀ i ∈ s, 0 < a i) (hb : ∀ i ∈ s, 0 < b i) : Real.log ((π * ∏ i in s, a i) / ((1 - π) * ∏ i in s, b i)) = Real.log (π / (1 - π)) + ∑ i in s, (Real.log ((π * a i) / ((1 - π) * b i)) - Real.log (π / (1 - π)))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "a_silent_sign_changes_nothing",
@@ -2374,7 +2374,7 @@
    "kind": "theorem",
    "doc": "A sign that is as likely under either answer moves nothing: its factor is one.",
    "statement": "theorem a_silent_sign_changes_nothing {π x : ℝ} (hπ : 0 < π) (hπ' : π < 1) (hx : 0 < x) : ((π * x) / ((1 - π) * x)) / (π / (1 - π)) = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "joined_log_derivative",
@@ -2382,7 +2382,7 @@
    "kind": "theorem",
    "doc": "The derivative of the log of the joined probability, as the network's probability moves.",
    "statement": "theorem joined_log_derivative {a m : ℝ} {n : ℝ → ℝ} {n' θ : ℝ} (hn : HasDerivAt n n' θ) (hpos : 0 < a * m + (1 - a) * n θ) : HasDerivAt (fun x => Real.log (a * m + (1 - a) * n x)) ((1 - a) * n' / (a * m + (1 - a) * n θ)) θ",
-   "audited": false
+   "audited": true
   },
   {
    "id": "joined_gradient_is_weighted",
@@ -2390,7 +2390,7 @@
    "kind": "theorem",
    "doc": "That derivative is the network's own (of the log of its probability) times its responsibility.",
    "statement": "theorem joined_gradient_is_weighted {a m n n' : ℝ} (hn : 0 < n) (hpos : 0 < a * m + (1 - a) * n) : (1 - a) * n' / (a * m + (1 - a) * n) = responsibility a m n * (n' / n)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "responsibility_nonneg",
@@ -2398,7 +2398,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem responsibility_nonneg {a m n : ℝ} (ha : a ≤ 1) (hn : 0 ≤ n) (hpos : 0 < a * m + (1 - a) * n) : 0 ≤ responsibility a m n",
-   "audited": false
+   "audited": true
   },
   {
    "id": "responsibility_le_one",
@@ -2406,7 +2406,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem responsibility_le_one {a m n : ℝ} (ha0 : 0 ≤ a) (hm : 0 ≤ m) (hpos : 0 < a * m + (1 - a) * n) : responsibility a m n ≤ 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "responsibility_antitone",
@@ -2414,7 +2414,7 @@
    "kind": "theorem",
    "doc": "The better the memory predicts the token, the less the token asks of the network.",
    "statement": "theorem responsibility_antitone {a m₁ m₂ n : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hn : 0 ≤ n) (h : m₁ ≤ m₂) (hpos : 0 < a * m₁ + (1 - a) * n) : responsibility a m₂ n ≤ responsibility a m₁ n",
-   "audited": false
+   "audited": true
   },
   {
    "id": "responsibility_without_memory",
@@ -2422,7 +2422,7 @@
    "kind": "theorem",
    "doc": "Without a memory the network carries the whole loss.",
    "statement": "theorem responsibility_without_memory {m n : ℝ} (hn : 0 < n) : responsibility 0 m n = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "field_closed_form",
@@ -2430,7 +2430,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem field_closed_form (l : ℝ) (u : ℕ → E) (t : ℕ) : field l u t = ∑ k in range t, l ^ (t - 1 - k) • u k",
-   "audited": false
+   "audited": true
   },
   {
    "id": "field_add",
@@ -2438,7 +2438,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem field_add (l : ℝ) (u w : ℕ → E) (t : ℕ) : field l (u + w) t = field l u t + field l w t",
-   "audited": false
+   "audited": true
   },
   {
    "id": "field_smul",
@@ -2446,7 +2446,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem field_smul (l c : ℝ) (u : ℕ → E) (t : ℕ) : field l (c • u) t = c • field l u t",
-   "audited": false
+   "audited": true
   },
   {
    "id": "field_bounded",
@@ -2454,7 +2454,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem field_bounded {l : ℝ} (hl0 : 0 ≤ l) (hl1 : l < 1) (u : ℕ → E) (hu : ∀ k, ‖u k‖ ≤ 1) (t : ℕ) : ‖field l u t‖ ≤ 1 / (1 - l)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "field_moves_with_one_vector",
@@ -2462,7 +2462,7 @@
    "kind": "theorem",
    "doc": "Changing the vector of one sign by `δ` moves the field by exactly that sign's share times `δ`. So the gradient of anything read from the field with respect to that sign's vector is its share times the gradient with respect to the field: the step the `field_learn` option of `ilm/mixer.py` gives the vectors of the last signs, each weighted by the decay raised to its age (the library keeps only the last K places of each share).",
    "statement": "theorem field_moves_with_one_vector {σ : Type*} [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → E) (x : σ) (δ : E) (t : ℕ) : field l (fun k => v (s k) + if s k = x then δ else 0) t = field l (fun k => v (s k)) t + share l s x t • δ",
-   "audited": false
+   "audited": true
   },
   {
    "id": "share_of_absent",
@@ -2470,7 +2470,7 @@
    "kind": "theorem",
    "doc": "A sign that has not stood in the text has no share, and changing its vector does not move the field.",
    "statement": "theorem share_of_absent {σ : Type*} [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (x : σ) (t : ℕ) (hx : ∀ k < t, s k ≠ x) : share l s x t = 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "projected_step_orthogonal",
@@ -2478,7 +2478,7 @@
    "kind": "theorem",
    "doc": "The readouts see each time scale's block of the field normalised to length one. A step `g` asked of the normalised block `x` is passed back to the field as `g - ⟨x, g⟩ x` (divided by the block's length): the part of `g` that would only lengthen `x` is removed. What is passed back is orthogonal to `x`, so to first order the step turns the block and does not stretch it.",
    "statement": "theorem projected_step_orthogonal {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (x g : F) (hx : ‖x‖ = 1) : (inner x (g - (inner x g : ℝ) • x) : ℝ) = 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "field_of_parts",
@@ -2486,7 +2486,7 @@
    "kind": "theorem",
    "doc": "Signs built from parts. If each sign's vector is the sum of the vectors of its parts (a character's components, a word's letters), the field of the signs is the superposition of the parts' vectors, each weighted by its own share: the decay raised to the age of every place where a sign containing it stood. A part met in many signs is one image, seen through all of them.",
    "statement": "theorem field_of_parts {σ π : Type*} [Fintype π] [DecidableEq π] (l : ℝ) (s : ℕ → σ) (P : σ → Finset π) (w : π → E) (t : ℕ) : field l (fun k => ∑ p in P (s k), w p) t = ∑ p : π, (∑ k in range t, if p ∈ P (s k) then l ^ (t - 1 - k) else 0) • w p",
-   "audited": false
+   "audited": true
   },
   {
    "id": "field_is_shares",
@@ -2494,7 +2494,7 @@
    "kind": "theorem",
    "doc": "The field is the superposition of the signs' vectors, each weighted by its share: what has been read enters only through how much of each sign is still present.",
    "statement": "theorem field_is_shares {σ : Type*} [Fintype σ] [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → E) (t : ℕ) : field l (fun k => v (s k)) t = ∑ x : σ, share l s x t • v x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "readout_is_tied_bag",
@@ -2502,7 +2502,7 @@
    "kind": "theorem",
    "doc": "A linear readout `w` of the field is a model of the decayed bag of signs read so far whose weight for each sign is `⟨w, v x⟩`: one weight a sign, but tied through the signs' vectors, a factorisation of rank at most the dimension of the vectors. What a readout learns about one sign it has learned, in proportion, about every sign whose vector lies near it: the mathematical form of the field's generalisation.",
    "statement": "theorem readout_is_tied_bag {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {σ : Type*} [Fintype σ] [DecidableEq σ] (l : ℝ) (s : ℕ → σ) (v : σ → F) (w : F) (t : ℕ) : (inner w (field l (fun k => v (s k)) t) : ℝ) = ∑ x : σ, share l s x t * (inner w (v x) : ℝ)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "scales_combine",
@@ -2510,7 +2510,7 @@
    "kind": "theorem",
    "doc": "Fields at several time scales, combined with weights `c`, are one superposition whose weight for the sign read `a + 1` places back is `∑ₖ cₖ λₖ ^ a`: the scales mix into a single weighting by age.",
    "statement": "theorem scales_combine {K : ℕ} (lam : Fin K → ℝ) (c : Fin K → ℝ) (u : ℕ → E) (t : ℕ) : ∑ k, c k • field (lam k) u t = ∑ j in range t, (∑ k, c k * lam k ^ (t - 1 - j)) • u j",
-   "audited": false
+   "audited": true
   },
   {
    "id": "scales_place_any_weights",
@@ -2518,7 +2518,7 @@
    "kind": "theorem",
    "doc": "With `K` distinct decays, weights on the scales can be chosen to give the last `K` signs any weights at all (a Vandermonde system): a linear readout of a field at `K` time scales can single out each of the last `K` signs, so the field carries their order as well as the gist of the passage.",
    "statement": "theorem scales_place_any_weights {K : ℕ} (lam : Fin K → ℝ) (hl : Function.Injective lam) (β : Fin K → ℝ) : ∃ c : Fin K → ℝ, ∀ a : Fin K, ∑ k, c k * lam k ^ (a : ℕ) = β a",
-   "audited": false
+   "audited": true
   },
   {
    "id": "linrec_is_bank_of_fields",
@@ -2526,7 +2526,7 @@
    "kind": "theorem",
    "doc": "Every linear recurrent memory whose matrix is diagonalisable over the reals, `A = P D P⁻¹`, is a bank of fields: in the coordinates of `P` its state is, coordinate by coordinate, a leaky integrator with decay `d i` fed by the `i`-th coordinate of `P⁻¹ u`. The field is the canonical form of such memories; a diagonal state-space model is a field of meaning images in other coordinates.",
    "statement": "theorem linrec_is_bank_of_fields (A P : Matrix n n ℝ) (d : n → ℝ) (hP : IsUnit P.det) (hA : A = P * diagonal d * P⁻¹) (u : ℕ → n → ℝ) (t : ℕ) : linrec A u t = P *ᵥ (fun i => field (d i) (fun k => (P⁻¹ *ᵥ u k) i) t)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "shared_vector_same_division",
@@ -2534,7 +2534,7 @@
    "kind": "theorem",
    "doc": "With one number for a sign, how its weight divides among the time scales is the same for every sign: whatever the readout's weights `w₁`, `w₂` at two scales, two signs' weights there stand in one proportion.",
    "statement": "theorem shared_vector_same_division {σ : Type*} (w₁ w₂ : ℝ) (v : σ → ℝ) (c c' : σ) : (w₁ * v c) * (w₂ * v c') = (w₂ * v c) * (w₁ * v c')",
-   "audited": false
+   "audited": true
   },
   {
    "id": "scale_vectors_divide_freely",
@@ -2542,7 +2542,7 @@
    "kind": "theorem",
    "doc": "With a number for each sign at each scale (`field_scale_vectors` in `ilm/mixer.py`) two signs can divide themselves differently, one wholly in the fast scale and the other wholly in the slow one, which no readout of one number a sign reproduces.",
    "statement": "theorem scale_vectors_divide_freely : ∃ v₁ v₂ : Bool → ℝ, ¬ ∃ (w₁ w₂ : ℝ) (v : Bool → ℝ), ∀ c, v₁ c = w₁ * v c ∧ v₂ c = w₂ * v c",
-   "audited": false
+   "audited": true
   },
   {
    "id": "stable_of_margin",
@@ -2550,7 +2550,7 @@
    "kind": "theorem",
    "doc": "If the state moves by at most `ε` and the margin along `d` exceeds `ε ‖d‖`, the sign of the comparison is kept.",
    "statement": "theorem stable_of_margin (u u' d : E) (ε : ℝ) (hu : ‖u' - u‖ ≤ ε) (hm : ε * ‖d‖ < ⟪u, d⟫) : 0 < ⟪u', d⟫",
-   "audited": false
+   "audited": true
   },
   {
    "id": "retrieval_stable",
@@ -2558,7 +2558,7 @@
    "kind": "theorem",
    "doc": "Stable retrieval: with a margin over every other candidate, the answer stays first for every state within `ε`.",
    "statement": "theorem retrieval_stable {Y : Type*} (v : Y → E) (u u' : E) (ystar : Y) (ε : ℝ) (hu : ‖u' - u‖ ≤ ε) (hm : ∀ y, y ≠ ystar → ε * ‖v ystar - v y‖ < ⟪u, v ystar - v y⟫) : ∀ y, y ≠ ystar → ⟪u', v y⟫ < ⟪u', v ystar⟫",
-   "audited": false
+   "audited": true
   },
   {
    "id": "margin_is_tight",
@@ -2566,7 +2566,7 @@
    "kind": "theorem",
    "doc": "The margin is exact: where it fails for a competitor, a state within `ε` no longer prefers the answer.",
    "statement": "theorem margin_is_tight (u d : E) (ε : ℝ) (hε : 0 ≤ ε) (hd : d ≠ 0) (hm : ⟪u, d⟫ ≤ ε * ‖d‖) : ∃ u' : E, ‖u' - u‖ ≤ ε ∧ ⟪u', d⟫ ≤ 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "stable_two_sided",
@@ -2574,7 +2574,7 @@
    "kind": "theorem",
    "doc": "When the candidates' pictures move as well (the difference of two candidates by at most `η`).",
    "statement": "theorem stable_two_sided (u u' d d' : E) (ε η : ℝ) (hu : ‖u' - u‖ ≤ ε) (hd : ‖d' - d‖ ≤ η) (hm : ε * ‖d‖ + η * ‖u'‖ < ⟪u, d⟫) : 0 < ⟪u', d'⟫",
-   "audited": false
+   "audited": true
   },
   {
    "id": "switch_requires_separation",
@@ -2582,7 +2582,7 @@
    "kind": "theorem",
    "doc": "A switch of answer needs separated states: if `u₁` prefers `y₁` to `y₂` by `m₁` and `u₂` prefers `y₂` to `y₁` by `m₂` (with `d = v y₁ - v y₂`), then `m₁ + m₂ ≤ ‖u₁ - u₂‖ ‖d‖`.",
    "statement": "theorem switch_requires_separation (u₁ u₂ d : E) : ⟪u₁, d⟫ + ⟪u₂, -d⟫ ≤ ‖u₁ - u₂‖ * ‖d‖",
-   "audited": false
+   "audited": true
   },
   {
    "id": "stable_switch_needs_twice",
@@ -2590,7 +2590,7 @@
    "kind": "theorem",
    "doc": "Two requests whose answers differ and are each stable against a displacement `ε` have states more than `2 ε` apart: the distance between requests must exceed twice the scatter of paraphrases.",
    "statement": "theorem stable_switch_needs_twice (u₁ u₂ d : E) (ε : ℝ) (hd : d ≠ 0) (h₁ : ε * ‖d‖ < ⟪u₁, d⟫) (h₂ : ε * ‖d‖ < ⟪u₂, -d⟫) : 2 * ε < ‖u₁ - u₂‖",
-   "audited": false
+   "audited": true
   },
   {
    "id": "additive_state_no_interaction",
@@ -2598,7 +2598,7 @@
    "kind": "theorem",
    "doc": "A state that adds a subject part and a request part: the effect of changing the request on any comparison of two candidates is the same for every subject.",
    "statement": "theorem additive_state_no_interaction (a₁ a₂ b₁ b₂ d : E) : (⟪a₁ + b₁, d⟫ - ⟪a₁ + b₂, d⟫) - (⟪a₂ + b₁, d⟫ - ⟪a₂ + b₂, d⟫) = 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "additive_cannot_cross",
@@ -2606,7 +2606,7 @@
    "kind": "theorem",
    "doc": "So an additive state cannot answer a crossed pattern: the same two candidate pictures, preferred one way by (subject 1, request 1) and (subject 2, request 2) and the other way by the two mixed pairs.",
    "statement": "theorem additive_cannot_cross (a₁ a₂ b₁ b₂ d : E) : ¬ (0 < ⟪a₁ + b₁, d⟫ ∧ ⟪a₁ + b₂, d⟫ < 0 ∧ ⟪a₂ + b₁, d⟫ < 0 ∧ 0 < ⟪a₂ + b₂, d⟫)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gains_can_cross",
@@ -2614,7 +2614,7 @@
    "kind": "theorem",
    "doc": "A state in which the request multiplies the subject (gains) can: one number each is enough.",
    "statement": "theorem gains_can_cross : ∃ a₁ a₂ g₁ g₂ d : ℝ, 0 < a₁ * g₁ * d ∧ a₁ * g₂ * d < 0 ∧ a₂ * g₁ * d < 0 ∧ 0 < a₂ * g₂ * d",
-   "audited": false
+   "audited": true
   },
   {
    "id": "successes_le_ceiling",
@@ -2622,7 +2622,7 @@
    "kind": "theorem",
    "doc": "No deterministic reader exceeds the sum over observable states of the largest compatible answer set.",
    "statement": "theorem successes_le_ceiling (o : I → O) (A : I → Finset Y) (f : O → Y) : successes o A f ≤ ∑ s, classBest o A s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "ceiling_attained",
@@ -2630,7 +2630,7 @@
    "kind": "theorem",
    "doc": "And some deterministic reader reaches it: the bound is the best possible exact success.",
    "statement": "theorem ceiling_attained [Nonempty Y] (o : I → O) (A : I → Finset Y) : ∃ f : O → Y, successes o A f = ∑ s, classBest o A s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "randomised_le_ceiling",
@@ -2638,7 +2638,7 @@
    "kind": "theorem",
    "doc": "A reader that draws its reply at random is a mixture of deterministic readers and has the same ceiling.",
    "statement": "theorem randomised_le_ceiling {F : Type*} [Fintype F] (o : I → O) (A : I → Finset Y) (reader : F → O → Y) (w : F → ℝ) (hw : ∀ r, 0 ≤ w r) (hw1 : ∑ r, w r = 1) : ∑ r, w r * (successes o A (reader r) : ℝ) ≤ ((∑ s, classBest o A s : ℕ) : ℝ)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "classBest_le_one_of_disjoint",
@@ -2646,7 +2646,7 @@
    "kind": "theorem",
    "doc": "Where the items of a state accept disjoint sets of replies (distinct required answers), one reply satisfies at most one of them.",
    "statement": "theorem classBest_le_one_of_disjoint (o : I → O) (A : I → Finset Y) (s : O) (hdis : ∀ i j, o i = s → o j = s → i ≠ j → Disjoint (A i) (A j)) : classBest o A s ≤ 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "classBest_eq_zero_of_unseen",
@@ -2654,7 +2654,7 @@
    "kind": "theorem",
    "doc": "A state that no item shows contributes nothing.",
    "statement": "theorem classBest_eq_zero_of_unseen (o : I → O) (A : I → Finset Y) (s : O) (hs : ∀ i, o i ≠ s) : classBest o A s = 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "successes_le_classes",
@@ -2662,7 +2662,7 @@
    "kind": "theorem",
    "doc": "With distinct required answers inside every observable state, exact success is at most the number of distinct states shown: a reader whose state is the same for both questions of a pair answers at most one of them.",
    "statement": "theorem successes_le_classes (o : I → O) (A : I → Finset Y) (f : O → Y) (hdis : ∀ i j, o i = o j → i ≠ j → Disjoint (A i) (A j)) : successes o A f ≤ (univ.image o).card",
-   "audited": false
+   "audited": true
   },
   {
    "id": "collapsed_pair",
@@ -2670,7 +2670,7 @@
    "kind": "theorem",
    "doc": "The pair form (compare `PicturedQuestionSwitch.both_require_change`): two items with the same observable state and disjoint accepted replies are never both answered.",
    "statement": "theorem collapsed_pair (o : I → O) (A : I → Finset Y) (f : O → Y) {i j : I} (ho : o i = o j) (hd : Disjoint (A i) (A j)) : ¬ (f (o i) ∈ A i ∧ f (o j) ∈ A j)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "shared_answer_all_right",
@@ -2678,7 +2678,7 @@
    "kind": "theorem",
    "doc": "The other end: where every item of a state accepts a common reply (any exemplar of the requested stage), a reader that gives it answers all of them.",
    "statement": "theorem shared_answer_all_right (o : I → O) (A : I → Finset Y) (f : O → Y) (s : O) (y : Y) (hy : ∀ i, o i = s → y ∈ A i) (hf : f s = y) : ∀ i, o i = s → f (o i) ∈ A i",
-   "audited": false
+   "audited": true
   },
   {
    "id": "ceiling_mono",
@@ -2686,7 +2686,7 @@
    "kind": "theorem",
    "doc": "Seeing less cannot raise the ceiling: if `o₂` is computed from `o₁`, the best exact success with `o₂` is at most that with `o₁`.",
    "statement": "theorem ceiling_mono {O₂ : Type*} [Fintype O₂] [DecidableEq O₂] [Nonempty Y] (o₁ : I → O) (o₂ : I → O₂) (h : O → O₂) (ho : ∀ i, o₂ i = h (o₁ i)) (A : I → Finset Y) : ∑ s, classBest o₂ A s ≤ ∑ s, classBest o₁ A s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "parts_from_headword_add_nothing",
@@ -2694,7 +2694,7 @@
    "kind": "theorem",
    "doc": "Parts that are a function of the headword add no information: showing the reader the headword and its parts has the same ceiling as showing the headword. Whatever such parts gain in practice is learning, not evidence.",
    "statement": "theorem parts_from_headword_add_nothing {R : Type*} [Fintype R] [DecidableEq R] [Nonempty Y] (o : I → O) (g : O → R) (A : I → Finset Y) : ∑ s : O × R, classBest (fun i => (o i, g (o i))) A s = ∑ s, classBest o A s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "heldout_labels_are_free",
@@ -2702,7 +2702,7 @@
    "kind": "theorem",
    "doc": "Labels never trained on are free: two labellings that give a learner the same training data give the same reader, which cannot be right on a held-out key where they differ.",
    "statement": "theorem heldout_labels_are_free {K Y D : Type*} (train : (K → Y) → D) (learn : D → K → Y) (L₁ L₂ : K → Y) (hsame : train L₁ = train L₂) (k : K) (hk : L₁ k ≠ L₂ k) : ¬ (learn (train L₁) k = L₁ k ∧ learn (train L₂) k = L₂ k)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "exists_labelling_all_wrong",
@@ -2710,7 +2710,7 @@
    "kind": "theorem",
    "doc": "With at least two labels, some labelling agrees with the training labels on every training key and makes a given reader wrong on every held-out key.",
    "statement": "theorem exists_labelling_all_wrong {K Y : Type*} [DecidableEq Y] (T : K → Prop) [DecidablePred T] (L₀ f : K → Y) (y₁ y₂ : Y) (hy : y₁ ≠ y₂) : ∃ L : K → Y, (∀ k, T k → L k = L₀ k) ∧ ∀ k, ¬ T k → f k ≠ L k",
-   "audited": false
+   "audited": true
   },
   {
    "id": "fiber_card_eq",
@@ -2718,7 +2718,7 @@
    "kind": "theorem",
    "doc": "The labellings that give a key the label `y` are as many as those that give it `y'`.",
    "statement": "theorem fiber_card_eq (k : K) (y y' : Y) : (univ.filter fun L : K → Y => L k = y).card = (univ.filter fun L : K → Y => L k = y').card",
-   "audited": false
+   "audited": true
   },
   {
    "id": "arbitrary_labels_average",
@@ -2726,7 +2726,7 @@
    "kind": "theorem",
    "doc": "Averaged over all labellings, every reader is at chance: the number of keys it labels correctly, summed over all labellings and multiplied by the number of labels, is the number of keys times the number of labellings.",
    "statement": "theorem arbitrary_labels_average (f : K → Y) : Fintype.card Y * ∑ L : K → Y, (univ.filter fun k => f k = L k).card = Fintype.card K * Fintype.card (K → Y)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "additive_determined_on_span",
@@ -2734,7 +2734,7 @@
    "kind": "theorem",
    "doc": "A score that is additive in parts (a linear function of an item's part vector) is determined on the span of the training items: two such scores that agree on every training item agree on every item whose part vector is a combination of theirs, a held-out headword made of trained roots and affixes among them.",
    "statement": "theorem additive_determined_on_span (S : Set V) (f g : V →ₗ[ℝ] ℝ) (h : ∀ x ∈ S, f x = g x) {x : V} (hx : x ∈ Submodule.span ℝ S) : f x = g x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "additive_free_off_span",
@@ -2742,7 +2742,7 @@
    "kind": "theorem",
    "doc": "And free off it: for an item whose part vector is not such a combination (a held-out root family brings a new direction), there is an additive score that agrees with `f` on every training item and differs from it there.",
    "statement": "theorem additive_free_off_span (S : Set V) (f : V →ₗ[ℝ] ℝ) {x : V} (hx : x ∉ Submodule.span ℝ S) : ∃ g : V →ₗ[ℝ] ℝ, (∀ y ∈ S, g y = f y) ∧ g x ≠ f x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "exact_run_needs_step_accuracy",
@@ -2750,7 +2750,7 @@
    "kind": "theorem",
    "doc": "Writing an image stream cell by cell: sixteen cells in a row are all right half the time only if each is right at least 95.7% of the time (cells taken as independent).",
    "statement": "theorem exact_run_needs_step_accuracy (p : ℝ) (hp0 : 0 ≤ p) (hp : p < 0.957) : p ^ 16 < 1 / 2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "step_accuracy_predicts_no_run",
@@ -2758,7 +2758,7 @@
    "kind": "theorem",
    "doc": "At the per-cell accuracy measured with the true history supplied (171,260 of 321,136, under 0.534), a run of sixteen is right less than once in twenty thousand: 0 of 41 is what the per-cell accuracy predicts.",
    "statement": "theorem step_accuracy_predicts_no_run (p : ℝ) (hp0 : 0 ≤ p) (hp : p ≤ 0.534) : p ^ 16 < 1 / 20000",
-   "audited": false
+   "audited": true
   },
   {
    "id": "pooled_edit",
@@ -2766,7 +2766,7 @@
    "kind": "theorem",
    "doc": "Two requests that agree outside `D` have states at most `2 B` times the weight on `D` apart.",
    "statement": "theorem pooled_edit (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) : ‖pooled w φ x' - pooled w φ x‖ ≤ 2 * B * ∑ i ∈ D, w i",
-   "audited": false
+   "audited": true
   },
   {
    "id": "edit_keeps_answer",
@@ -2774,7 +2774,7 @@
    "kind": "theorem",
    "doc": "An edit whose weight is small against the margin leaves the comparison as it was.",
    "statement": "theorem edit_keeps_answer (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) (d : E) (hm : 2 * B * (∑ i ∈ D, w i) * ‖d‖ < ⟪pooled w φ x, d⟫) : 0 < ⟪pooled w φ x', d⟫",
-   "audited": false
+   "audited": true
   },
   {
    "id": "switch_needs_weight",
@@ -2782,7 +2782,7 @@
    "kind": "theorem",
    "doc": "An edit that changes the answer carries at least the margin's worth of weight.",
    "statement": "theorem switch_needs_weight (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) (d : E) (hflip : ⟪pooled w φ x', d⟫ ≤ 0) : ⟪pooled w φ x, d⟫ ≤ 2 * B * (∑ i ∈ D, w i) * ‖d‖",
-   "audited": false
+   "audited": true
   },
   {
    "id": "uniform_switch_margin",
@@ -2790,7 +2790,7 @@
    "kind": "theorem",
    "doc": "With equal weights on `n` places, a pair that differs at `|D|` places and is answered differently leaves a margin of at most `2 B ‖d‖ |D| / n`: it shrinks with the length of the request.",
    "statement": "theorem uniform_switch_margin (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) (d : E) (hflip : ⟪pooled (fun _ : ι => (1 : ℝ) / Fintype.card ι) φ x', d⟫ ≤ 0) : ⟪pooled (fun _ : ι => (1 : ℝ) / Fintype.card ι) φ x, d⟫ ≤ 2 * B * ((D.card : ℝ) / Fintype.card ι) * ‖d‖",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tolerated_weighs_less",
@@ -2798,7 +2798,7 @@
    "kind": "theorem",
    "doc": "The dilemma. If the edit on `D` changes the answer and the reader is certified to ignore the edit on `D'`, then `D'` weighs less than `D`.",
    "statement": "theorem tolerated_weighs_less (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D D' : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) (d : E) (hBd : 0 < B * ‖d‖) (hflip : ⟪pooled w φ x', d⟫ ≤ 0) (hcert : 2 * B * (∑ i ∈ D', w i) * ‖d‖ < ⟪pooled w φ x, d⟫) : ∑ i ∈ D', w i < ∑ i ∈ D, w i",
-   "audited": false
+   "audited": true
   },
   {
    "id": "uniform_tolerates_only_shorter",
@@ -2806,7 +2806,7 @@
    "kind": "theorem",
    "doc": "With equal weights, an edit the reader is certified to ignore is strictly shorter than the edit that changes the relation: a reader that pools its places equally cannot both read a one-word change of relation and be certified against a one-word rewording.",
    "statement": "theorem uniform_tolerates_only_shorter (hι : 0 < Fintype.card ι) (φ : G → E) (B : ℝ) (hB : ∀ g, ‖φ g‖ ≤ B) (x x' : ι → G) (D D' : Finset ι) (h : ∀ i, i ∉ D → x i = x' i) (d : E) (hBd : 0 < B * ‖d‖) (hflip : ⟪pooled (fun _ : ι => (1 : ℝ) / Fintype.card ι) φ x', d⟫ ≤ 0) (hcert : 2 * B * (∑ _i ∈ D', (1 : ℝ) / Fintype.card ι) * ‖d‖ < ⟪pooled (fun _ : ι => (1 : ℝ) / Fintype.card ι) φ x, d⟫) : D'.card < D.card",
-   "audited": false
+   "audited": true
   },
   {
    "id": "uniform_pool_blind_to_order",
@@ -2814,7 +2814,7 @@
    "kind": "theorem",
    "doc": "Equal weights do not see the order of the places.",
    "statement": "theorem uniform_pool_blind_to_order (c : ℝ) (φ : G → E) (x : ι → G) (σ : Equiv.Perm ι) : pooled (fun _ => c) φ (x ∘ σ) = pooled (fun _ => c) φ x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "places_can_tell_order",
@@ -2822,7 +2822,7 @@
    "kind": "theorem",
    "doc": "Weights that depend on the place tell two orders apart.",
    "statement": "theorem places_can_tell_order : ∃ (w : Fin 2 → ℝ) (φ : Bool → ℝ), pooled w φ ![true, false] ≠ pooled w φ ![false, true]",
-   "audited": false
+   "audited": true
   },
   {
    "id": "fragments_blind",
@@ -2830,7 +2830,7 @@
    "kind": "theorem",
    "doc": "A reader that sees a request through the sum of what its fragments stand for (whatever weight each fragment has) gives the same reply to two requests with the same fragments in another order.",
    "statement": "theorem fragments_blind (frag : List G → List F) (φ : F → M) (r : M → Y) {l₁ l₂ : List G} (h : (frag l₁).Perm (frag l₂)) : r ((frag l₁).map φ).sum = r ((frag l₂).map φ).sum",
-   "audited": false
+   "audited": true
   },
   {
    "id": "fragments_at_most_one",
@@ -2838,7 +2838,7 @@
    "kind": "theorem",
    "doc": "So of two such requests that ask for different replies, at most one is answered.",
    "statement": "theorem fragments_at_most_one (frag : List G → List F) (φ : F → M) (r : M → Y) {l₁ l₂ : List G} (h : (frag l₁).Perm (frag l₂)) {a₁ a₂ : Y} (hne : a₁ ≠ a₂) : ¬ (r ((frag l₁).map φ).sum = a₁ ∧ r ((frag l₂).map φ).sum = a₂)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "same_words_other_order",
@@ -2846,7 +2846,7 @@
    "kind": "theorem",
    "doc": "\"Which word became this word?\" and \"This word became which word?\" as words (which 0, word 1, became 2, this 3): the same words in another order.",
    "statement": "theorem same_words_other_order : ([0, 1, 2, 3, 1] : List (Fin 4)).Perm [3, 1, 2, 0, 1]",
-   "audited": false
+   "audited": true
   },
   {
    "id": "exchange_moves_by_junctions",
@@ -2854,7 +2854,7 @@
    "kind": "theorem",
    "doc": "Two requests whose fragments are the same except for a few have summed states at most `B` times the number of fragments that differ apart. When two field names exchange places in the same frame, the fragments that differ are those that reach from a name into its surroundings: the direction of the request is carried by them alone.",
    "statement": "theorem exchange_moves_by_junctions (φ : F → E) (B : ℝ) (hB : ∀ f, ‖φ f‖ ≤ B) (common j₁ j₂ : Multiset F) : ‖((common + j₁).map φ).sum - ((common + j₂).map φ).sum‖ ≤ B * ((Multiset.card j₁ : ℝ) + Multiset.card j₂)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "exchange_not_read",
@@ -2862,7 +2862,7 @@
    "kind": "theorem",
    "doc": "With the sum divided by the number `n` of fragments: a reader whose margin for one member of the pair exceeds `B (|j₁| + |j₂|) / n` times the candidates' distance gives the other member the same row. The exchange is not read.",
    "statement": "theorem exchange_not_read (φ : F → E) (B : ℝ) (hB : ∀ f, ‖φ f‖ ≤ B) (common j₁ j₂ : Multiset F) (n : ℝ) (hn : 0 < n) (d : E) (hm : B * ((Multiset.card j₁ : ℝ) + Multiset.card j₂) / n * ‖d‖ < ⟪(1 / n) • ((common + j₁).map φ).sum, d⟫) : 0 < ⟪(1 / n) • ((common + j₂).map φ).sum, d⟫",
-   "audited": false
+   "audited": true
   },
   {
    "id": "scope_pair_blind_at_two",
@@ -2870,7 +2870,7 @@
    "kind": "theorem",
    "doc": "Two names (1 and 3) with the same neighbour before (0) and after (2), in the two orders: the runs of two signs are the same in another order, so a sum over them cannot tell which name came first.",
    "statement": "theorem scope_pair_blind_at_two : (windows 2 ([0, 1, 2, 0, 3, 2] : List (Fin 4))).Perm (windows 2 [0, 3, 2, 0, 1, 2])",
-   "audited": false
+   "audited": true
   },
   {
    "id": "scope_pair_seen_at_three",
@@ -2878,7 +2878,7 @@
    "kind": "theorem",
    "doc": "The runs of three reach past the shared neighbour and differ: one more sign of reach and the order is seen.",
    "statement": "theorem scope_pair_seen_at_three : ¬ (windows 3 ([0, 1, 2, 0, 3, 2] : List (Fin 4))).Perm (windows 3 [0, 3, 2, 0, 1, 2])",
-   "audited": false
+   "audited": true
   },
   {
    "id": "weight_pos",
@@ -2886,7 +2886,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem weight_pos [Nonempty ι] (s : ι → ℝ) (a : ι) : 0 < weight s a",
-   "audited": false
+   "audited": true
   },
   {
    "id": "weight_sum",
@@ -2894,7 +2894,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem weight_sum [Nonempty ι] (s : ι → ℝ) : ∑ a, weight s a = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "weight_shift",
@@ -2902,7 +2902,7 @@
    "kind": "theorem",
    "doc": "Only differences of scores matter.",
    "statement": "theorem weight_shift (s : ι → ℝ) (c : ℝ) (a : ι) : weight (fun b => s b + c) a = weight s a",
-   "audited": false
+   "audited": true
   },
   {
    "id": "attend_is_pooled",
@@ -2910,7 +2910,7 @@
    "kind": "theorem",
    "doc": "The attended vector is a pooled state with the softmax weights.",
    "statement": "theorem attend_is_pooled (s : ι → ℝ) (v : ι → E) : attend s v = Requests.pooled (weight s) id v",
-   "audited": false
+   "audited": true
   },
   {
    "id": "attend_norm_le",
@@ -2918,7 +2918,7 @@
    "kind": "theorem",
    "doc": "The attended vector is no longer than the longest vector in reach.",
    "statement": "theorem attend_norm_le [Nonempty ι] (s : ι → ℝ) (v : ι → E) (B : ℝ) (hB : ∀ a, ‖v a‖ ≤ B) : ‖attend s v‖ ≤ B",
-   "audited": false
+   "audited": true
   },
   {
    "id": "attend_equal_scores",
@@ -2926,7 +2926,7 @@
    "kind": "theorem",
    "doc": "Equal scores give the plain mean of the vectors in reach.",
    "statement": "theorem attend_equal_scores (c : ℝ) (v : ι → E) : attend (fun _ : ι => c) v = (1 / (Fintype.card ι : ℝ)) • ∑ a, v a",
-   "audited": false
+   "audited": true
   },
   {
    "id": "attend_is_scale",
@@ -2934,7 +2934,7 @@
    "kind": "theorem",
    "doc": "Scores that fall linearly with the distance back give a time scale of the field, cut off at the window and divided by its total weight.",
    "statement": "theorem attend_is_scale {n : ℕ} (lam : ℝ) (hl : 0 < lam) (v : Fin n → E) : attend (fun a : Fin n => ((a : ℕ) : ℝ) * Real.log lam) v = (1 / ∑ a : Fin n, lam ^ (a : ℕ)) • ∑ a : Fin n, lam ^ (a : ℕ) • v a",
-   "audited": false
+   "audited": true
   },
   {
    "id": "weight_of_lead",
@@ -2942,7 +2942,7 @@
    "kind": "theorem",
    "doc": "A sign whose score leads every other by `m` gets weight at least `1 / (1 + (n - 1) e^{-m})`.",
    "statement": "theorem weight_of_lead [Nonempty ι] (s : ι → ℝ) (j : ι) (m : ℝ) (h : ∀ a, a ≠ j → s a + m ≤ s j) : 1 / (1 + ((Fintype.card ι : ℝ) - 1) * Real.exp (-m)) ≤ weight s j",
-   "audited": false
+   "audited": true
   },
   {
    "id": "attend_near",
@@ -2950,7 +2950,7 @@
    "kind": "theorem",
    "doc": "The attended vector is within `2 B (1 - weight)` of the vector of any sign in reach.",
    "statement": "theorem attend_near [Nonempty ι] (s : ι → ℝ) (v : ι → E) (B : ℝ) (hB : ∀ a, ‖v a‖ ≤ B) (j : ι) : ‖attend s v - v j‖ ≤ 2 * B * (1 - weight s j)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "chain_lower",
@@ -2958,7 +2958,7 @@
    "kind": "theorem",
    "doc": "If a reply is right whenever the request was located, bound to the right rows and emitted without error, the items that fail are among those that failed one of the three.",
    "statement": "theorem chain_lower (loc bind emit ok : I → Prop) (h : ∀ i, loc i → bind i → emit i → ok i) : Fintype.card I ≤ (univ.filter ok).card + (univ.filter fun i => ¬ loc i).card + (univ.filter fun i => ¬ bind i).card + (univ.filter fun i => ¬ emit i).card",
-   "audited": false
+   "audited": true
   },
   {
    "id": "chain_upper",
@@ -2966,7 +2966,7 @@
    "kind": "theorem",
    "doc": "If a right reply needs the request located, except on pages where the wrong field holds the same value, the successes are at most the items located plus those pages.",
    "statement": "theorem chain_upper (loc coll ok : I → Prop) (h : ∀ i, ok i → loc i ∨ coll i) : (univ.filter ok).card ≤ (univ.filter loc).card + (univ.filter coll).card",
-   "audited": false
+   "audited": true
   },
   {
    "id": "mask_error_moves_state",
@@ -2974,7 +2974,7 @@
    "kind": "theorem",
    "doc": "A span is a mask over the places of the question. A wrong mask moves the state by at most `B` times the distance between the masks.",
    "statement": "theorem mask_error_moves_state (φ : ι → E) (B : ℝ) (hB : ∀ i, ‖φ i‖ ≤ B) (m m' : ι → ℝ) : ‖∑ i, m' i • φ i - ∑ i, m i • φ i‖ ≤ B * ∑ i, |m' i - m i|",
-   "audited": false
+   "audited": true
   },
   {
    "id": "mask_error_keeps_row",
@@ -2982,7 +2982,7 @@
    "kind": "theorem",
    "doc": "So the row chosen with the right span is still chosen with the wrong one while the masks' distance is small against the margin.",
    "statement": "theorem mask_error_keeps_row (φ : ι → E) (B : ℝ) (hB : ∀ i, ‖φ i‖ ≤ B) (m m' : ι → ℝ) (d : E) (hm : B * (∑ i, |m' i - m i|) * ‖d‖ < ⟪∑ i, m i • φ i, d⟫) : 0 < ⟪∑ i, m' i • φ i, d⟫",
-   "audited": false
+   "audited": true
   },
   {
    "id": "nearest_of_close",
@@ -2990,7 +2990,7 @@
    "kind": "theorem",
    "doc": "Decoding to the nearest of separated cells: a vector within half the separation of one cell is nearer to it than to any other.",
    "statement": "theorem nearest_of_close {K : Type*} (u : K → E) (j : K) (c : E) (σ : ℝ) (hsep : ∀ k, k ≠ j → σ ≤ ‖u j - u k‖) (hc : ‖c - u j‖ < σ / 2) : ∀ k, k ≠ j → ‖c - u j‖ < ‖c - u k‖",
-   "audited": false
+   "audited": true
   },
   {
    "id": "copy_exact_of_weight",
@@ -2998,7 +2998,7 @@
    "kind": "theorem",
    "doc": "A fact is copied exactly through a consultation of the source, whatever the other rows hold, when the weight on its row leaves less than a quarter of the cells' separation: `2 B (1 - weight) < σ / 2`.",
    "statement": "theorem copy_exact_of_weight {ι K : Type*} [Fintype ι] [Nonempty ι] [DecidableEq ι] (s : ι → ℝ) (v : ι → E) (B : ℝ) (hB : ∀ a, ‖v a‖ ≤ B) (u : K → E) (g : ι → K) (hv : ∀ a, v a = u (g a)) (j : ι) (σ : ℝ) (hsep : ∀ k, k ≠ g j → σ ≤ ‖u (g j) - u k‖) (hw : 2 * B * (1 - Attention.weight s j) < σ / 2) : ∀ k, k ≠ g j → ‖Attention.attend s v - u (g j)‖ < ‖Attention.attend s v - u k‖",
-   "audited": false
+   "audited": true
   },
   {
    "id": "symmetric_consultation_blind",
@@ -3006,7 +3006,7 @@
    "kind": "theorem",
    "doc": "A consultation that weighs two rows equally sees the same thing when the two facts change places.",
    "statement": "theorem symmetric_consultation_blind {Y : Type*} (w : ℝ) (a b rest : E) (f : E → Y) : f (w • a + w • b + rest) = f (w • b + w • a + rest)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "symmetric_consultation_at_most_one",
@@ -3014,7 +3014,7 @@
    "kind": "theorem",
    "doc": "So where the reply must differ when the facts change places, at most one of the two pages is answered.",
    "statement": "theorem symmetric_consultation_at_most_one {Y : Type*} (w : ℝ) (a b rest : E) (f : E → Y) {y₁ y₂ : Y} (hne : y₁ ≠ y₂) : ¬ (f (w • a + w • b + rest) = y₁ ∧ f (w • b + w • a + rest) = y₂)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "values_perm",
@@ -3022,7 +3022,7 @@
    "kind": "theorem",
    "doc": "Exchanging the roles of the values leaves the values what they were.",
    "statement": "theorem values_perm (r : R → V) (π : Equiv.Perm R) : values (r ∘ π) = values r",
-   "audited": false
+   "audited": true
   },
   {
    "id": "bag_credit_blind",
@@ -3030,7 +3030,7 @@
    "kind": "theorem",
    "doc": "Any credit computed from the copied values alone is the same for every reading of them.",
    "statement": "theorem bag_credit_blind {C : Type*} (credit : Multiset V → C) (r : R → V) (π : Equiv.Perm R) : credit (values (r ∘ π)) = credit (values r)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "both_copied_wrong_reading",
@@ -3038,7 +3038,7 @@
    "kind": "theorem",
    "doc": "Both values copied, another thing said: two readings with the same values that differ.",
    "statement": "theorem both_copied_wrong_reading (a b : V) (hab : a ≠ b) : ∃ r r' : Fin 2 → V, values r = values r' ∧ r ≠ r'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "paraphrase_same_verdict",
@@ -3046,7 +3046,7 @@
    "kind": "theorem",
    "doc": "Replies that state the same things get the same verdict: a paraphrase is as right as its original.",
    "statement": "theorem paraphrase_same_verdict (S : Y → Set F) (req cl : Set F) (y y' : Y) (h : S y = S y') : correct S req cl y ↔ correct S req cl y'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "supported_target_shared",
@@ -3054,7 +3054,7 @@
    "kind": "theorem",
    "doc": "Items that show the same page and ask the same thing accept the same replies, however their reference sentences differ: under this target nothing is unavoidably missed.",
    "statement": "theorem supported_target_shared {I O : Type*} (S : Y → Set F) (req cl : I → Set F) (o : I → O) (hreq : ∀ i j, o i = o j → req i = req j) (hcl : ∀ i j, o i = o j → cl i = cl j) (i j : I) (h : o i = o j) (y : Y) : correct S (req i) (cl i) y ↔ correct S (req j) (cl j) y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "unsupported_is_absorbing",
@@ -3062,7 +3062,7 @@
    "kind": "theorem",
    "doc": "Statements once made are not unmade: a reply that has said something unsupported stays wrong however it continues.",
    "statement": "theorem unsupported_is_absorbing (S : List T → Set F) (hmono : ∀ y z, S y ⊆ S (y ++ z)) (cl : Set F) (y z : List T) (hy : ¬ S y ⊆ cl) : ¬ S (y ++ z) ⊆ cl",
-   "audited": false
+   "audited": true
   },
   {
    "id": "must_stop_when_exhausted",
@@ -3070,7 +3070,7 @@
    "kind": "theorem",
    "doc": "When everything the page supports has been stated, any continuation that states something new is unsupported: the writer has to stop.",
    "statement": "theorem must_stop_when_exhausted (S : List T → Set F) (cl : Set F) (y z : List T) (hfull : cl ⊆ S y) (hnew : ¬ S (y ++ z) ⊆ S y) : ¬ S (y ++ z) ⊆ cl",
-   "audited": false
+   "audited": true
   },
   {
    "id": "complete_extension",
@@ -3078,7 +3078,7 @@
    "kind": "theorem",
    "doc": "Past a complete reply a continuation can only lose: it stays right exactly when what it adds is supported.",
    "statement": "theorem complete_extension (S : List T → Set F) (hmono : ∀ y z, S y ⊆ S (y ++ z)) (req cl : Set F) (y z : List T) (hc : correct S req cl y) : correct S req cl (y ++ z) ↔ S (y ++ z) ⊆ cl",
-   "audited": false
+   "audited": true
   },
   {
    "id": "continue_iff_threshold",
@@ -3086,7 +3086,7 @@
    "kind": "theorem",
    "doc": "Continuing with a statement that is supported with chance `s`, worth `g` if supported and costing `c` if not, pays exactly when `s` exceeds `c / (g + c)`.",
    "statement": "theorem continue_iff_threshold (s g c : ℝ) (hg : 0 < g) (hc : 0 < c) : 0 < s * g - (1 - s) * c ↔ c / (g + c) < s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "expected_unsupported_le",
@@ -3094,7 +3094,7 @@
    "kind": "theorem",
    "doc": "A writer that continues only when the chance of support is at least `τ` makes, in expectation, at most `n (1 - τ)` unsupported statements in `n` continuations.",
    "statement": "theorem expected_unsupported_le {n : ℕ} (s : Fin n → ℝ) (τ : ℝ) (h : ∀ k, τ ≤ s k) : ∑ k, (1 - s k) ≤ n * (1 - τ)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "generic_map",
@@ -3102,7 +3102,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem generic_map {V : Type} (p : L → Option V) : (fun l => (generic p l).map (shapeOf p)) = p",
-   "audited": false
+   "audited": true
   },
   {
    "id": "equivariant_copies",
@@ -3110,7 +3110,7 @@
    "kind": "theorem",
    "doc": "A writer that copies zero-shot cannot make a shape up: each claim is \"absent\" or the exact shape of a row that is on the page.",
    "statement": "theorem equivariant_copies (W : Writer L) (hW : Equivariant W) (V : Type) (p : L → Option V) (s : L) : W V p s = none ∨ ∃ l, (p l).isSome ∧ W V p s = p l",
-   "audited": false
+   "audited": true
   },
   {
    "id": "absence_depends_on_labels_only",
@@ -3118,7 +3118,7 @@
    "kind": "theorem",
    "doc": "Whether it says \"absent\" depends only on which labels are present, not on the strokes.",
    "statement": "theorem absence_depends_on_labels_only (W : Writer L) (hW : Equivariant W) (V V' : Type) (p : L → Option V) (p' : L → Option V') (h : ∀ l, (p l).isSome = (p' l).isSome) (s : L) : (W V p s).isSome = (W V' p' s).isSome",
-   "audited": false
+   "audited": true
   },
   {
    "id": "faithful_of_distinct",
@@ -3126,7 +3126,7 @@
    "kind": "theorem",
    "doc": "The condition. A writer that copies zero-shot and is right on every page whose present shapes are pairwise different is right on every page.",
    "statement": "theorem faithful_of_distinct (W : Writer L) (hW : Equivariant W) (hd : ∀ (V : Type) (p : L → Option V), Distinct p → W V p = p) (V : Type) (p : L → Option V) : W V p = p",
-   "audited": false
+   "audited": true
   },
   {
    "id": "fallback_equivariant",
@@ -3134,7 +3134,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem fallback_equivariant : Equivariant fallback",
-   "audited": false
+   "audited": true
   },
   {
    "id": "fallback_right_when_present",
@@ -3142,7 +3142,7 @@
    "kind": "theorem",
    "doc": "It is right whenever the row asked for is there.",
    "statement": "theorem fallback_right_when_present (V : Type) (p : Bool → Option V) (s : Bool) (h : (p s).isSome) : fallback V p s = p s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "fallback_misattributes",
@@ -3150,7 +3150,7 @@
    "kind": "theorem",
    "doc": "The smallest counterexample: one row (bronze, `false`), the other stage (seal, `true`) asked for. The row is used once, the shape is copied exactly, and the caption says the seal form is the bronze one.",
    "statement": "theorem fallback_misattributes (V : Type) (b : V) : fallback V (fun l => if l then none else some b) true = some b ∧ (fun l : Bool => if l then (none : Option V) else some b) true = none",
-   "audited": false
+   "audited": true
   },
   {
    "id": "exchange_equivariant",
@@ -3158,7 +3158,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem exchange_equivariant : Equivariant exchange",
-   "audited": false
+   "audited": true
   },
   {
    "id": "exchange_uses_each_row_once",
@@ -3166,7 +3166,7 @@
    "kind": "theorem",
    "doc": "It uses each row exactly once.",
    "statement": "theorem exchange_uses_each_row_once : Function.Bijective fun s : Bool => !s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "exchange_misattributes",
@@ -3174,7 +3174,7 @@
    "kind": "theorem",
    "doc": "And both its claims are false whenever the two rows differ.",
    "statement": "theorem exchange_misattributes (V : Type) (p : Bool → Option V) (h : p false ≠ p true) : exchange V p ≠ p",
-   "audited": false
+   "audited": true
   },
   {
    "id": "same_words_one_reading",
@@ -3182,7 +3182,7 @@
    "kind": "theorem",
    "doc": "With distinct participants, an arrangement of the copied words says what the page says only if it is the page's own.",
    "statement": "theorem same_words_one_reading (r : R → V) (hr : Function.Injective r) (π : Equiv.Perm R) : r ∘ π = r ↔ π = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "arrangements_count",
@@ -3190,7 +3190,7 @@
    "kind": "theorem",
    "doc": "The arrangements of `k` copied participants number `k!`; all hold the same words (`Reply.values_perm`).",
    "statement": "theorem arrangements_count : Fintype.card (Equiv.Perm R) = (Fintype.card R).factorial",
-   "audited": false
+   "audited": true
   },
   {
    "id": "content_reader_at_most_one",
@@ -3198,7 +3198,7 @@
    "kind": "theorem",
    "doc": "A writer that takes from the page only which words it holds answers at most one of the pages that hold the same participants in other roles.",
    "statement": "theorem content_reader_at_most_one (w : Multiset V → (R → V)) (r : R → V) (hr : Function.Injective r) : (univ.filter fun π : Equiv.Perm R => w (Reply.values (r ∘ π)) = r ∘ π).card ≤ 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "hedge_moved_same_marks",
@@ -3206,7 +3206,7 @@
    "kind": "theorem",
    "doc": "One qualifier on either of two facts: the same number of marks, another statement.",
    "statement": "theorem hedge_moved_same_marks {a b : F} (hab : a ≠ b) : ({a} : Finset F).card = ({b} : Finset F).card ∧ ({a} : Finset F) ≠ {b}",
-   "audited": false
+   "audited": true
   },
   {
    "id": "placements_count",
@@ -3214,7 +3214,7 @@
    "kind": "theorem",
    "doc": "The placements of `m` qualifiers on the facts of a reply.",
    "statement": "theorem placements_count (m : ℕ) : ((univ : Finset F).powersetCard m).card = (Fintype.card F).choose m",
-   "audited": false
+   "audited": true
   },
   {
    "id": "mark_count_reader_at_most_one",
@@ -3222,7 +3222,7 @@
    "kind": "theorem",
    "doc": "A writer that takes from the page only how many qualifiers it holds answers at most one placement of them.",
    "statement": "theorem mark_count_reader_at_most_one (w : ℕ → Finset F) (m : ℕ) : (((univ : Finset F).powersetCard m).filter fun h => w h.card = h).card ≤ 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "right_after_followed_edit",
@@ -3230,7 +3230,7 @@
    "kind": "theorem",
    "doc": "A right reply stays right across an edit it follows.",
    "statement": "theorem right_after_followed_edit (m W : S → ∀ i, V i) {i : ι} {s s' : S} (he : EditOf m i s s') (hf : Follows m W i s s') (hs : W s = m s) : W s' = m s'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "right_wherever_edits_reach",
@@ -3238,7 +3238,7 @@
    "kind": "theorem",
    "doc": "One right page, and every edit followed: every page the edits reach is right.",
    "statement": "theorem right_wherever_edits_reach (m W : S → ∀ i, V i) (E : S → S → Prop) (hE : ∀ s s', E s s' → ∃ i, EditOf m i s s' ∧ Follows m W i s s') {s₀ s : S} (h0 : W s₀ = m s₀) (hreach : Relation.ReflTransGen E s₀ s) : W s = m s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "right_on_both_follows",
@@ -3246,7 +3246,7 @@
    "kind": "theorem",
    "doc": "The condition is also necessary: replies right on both pages of an edit follow it.",
    "statement": "theorem right_on_both_follows (m W : S → ∀ i, V i) {i : ι} {s s' : S} (he : EditOf m i s s') (hs : W s = m s) (hs' : W s' = m s') : Follows m W i s s'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "unchanged_reply_one_wrong",
@@ -3254,7 +3254,7 @@
    "kind": "theorem",
    "doc": "A reply that does not change when the edited field does is wrong on one of the two pages.",
    "statement": "theorem unchanged_reply_one_wrong (m W : S → ∀ i, V i) {i : ι} {s s' : S} (hchg : m s' i ≠ m s i) (hsame : W s' = W s) : ¬ (W s = m s ∧ W s' = m s')",
-   "audited": false
+   "audited": true
   },
   {
    "id": "all_pass_chance_le",
@@ -3262,7 +3262,7 @@
    "kind": "theorem",
    "doc": "If a share `ε` of the edits is not followed, `n` edits drawn at random all pass with chance at most `exp (−ε n)`.",
    "statement": "theorem all_pass_chance_le {ε : ℝ} (h1 : ε ≤ 1) (n : ℕ) : (1 - ε) ^ n ≤ Real.exp (-(ε * n))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "log_pair_le",
@@ -3270,7 +3270,7 @@
    "kind": "theorem",
    "doc": "Two shares of one unit of mass: their logs sum to at most the logs of two halves.",
    "statement": "theorem log_pair_le {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a + b ≤ 1) : Real.log a + Real.log b ≤ -(2 * Real.log 2)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "blind_pair_loss",
@@ -3278,7 +3278,7 @@
    "kind": "theorem",
    "doc": "A writer that gives two pages the same distribution over replies, where the right replies of the two are disjoint, loses at least `2 log 2` on the pair.",
    "statement": "theorem blind_pair_loss (p : Y → ℝ) (hp : ∀ y, 0 ≤ p y) (hsum : ∑ y, p y = 1) (A B : Finset Y) (hAB : Disjoint A B) (hA : 0 < ∑ y ∈ A, p y) (hB : 0 < ∑ y ∈ B, p y) : Real.log (∑ y ∈ A, p y) + Real.log (∑ y ∈ B, p y) ≤ -(2 * Real.log 2)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "pair_loss_certifies_reading",
@@ -3286,7 +3286,7 @@
    "kind": "theorem",
    "doc": "So a pair loss below `2 log 2` shows that the writer gives the two pages different distributions.",
    "statement": "theorem pair_loss_certifies_reading (p q : Y → ℝ) (hp : ∀ y, 0 ≤ p y) (hsum : ∑ y, p y = 1) (A B : Finset Y) (hAB : Disjoint A B) (hA : 0 < ∑ y ∈ A, p y) (hB : 0 < ∑ y ∈ B, q y) (h : -(2 * Real.log 2) < Real.log (∑ y ∈ A, p y) + Real.log (∑ y ∈ B, q y)) : p ≠ q",
-   "audited": false
+   "audited": true
   },
   {
    "id": "likelihood_splits",
@@ -3294,7 +3294,7 @@
    "kind": "theorem",
    "doc": "The log-likelihood of the right reading is that of either reading of the same words, plus the log of the right reading's share between the two.",
    "statement": "theorem likelihood_splits {a b : ℝ} (ha : 0 < a) (hb : 0 ≤ b) : Real.log a = Real.log (a + b) + Real.log (a / (a + b))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "blind_binding_term",
@@ -3302,7 +3302,7 @@
    "kind": "theorem",
    "doc": "The binding parts of a writer that cannot tell the two pages apart sum to at most `−2 log 2`, whatever mass it gives the two readings together.",
    "statement": "theorem blind_binding_term {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : Real.log (a / (a + b)) + Real.log (b / (a + b)) ≤ -(2 * Real.log 2)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "route_score_derivative",
@@ -3310,7 +3310,7 @@
    "kind": "theorem",
    "doc": "Routes weighted by a softmax of their scores. As the score `t` of one route moves, the log-likelihood of the target moves by that route's share in the target less its share beforehand. `q` is the route's probability of the target, `b` what the other routes give it, `c` the other routes' weight.",
    "statement": "theorem route_score_derivative {q b c : ℝ} (hc : 0 < c) (t : ℝ) (hpos : 0 < q * Real.exp t + b) : HasDerivAt (fun x => Real.log (q * Real.exp x + b) - Real.log (Real.exp x + c)) (q * Real.exp t / (q * Real.exp t + b) - Real.exp t / (Real.exp t + c)) t",
-   "audited": false
+   "audited": true
   },
   {
    "id": "unable_route_gradient",
@@ -3318,7 +3318,7 @@
    "kind": "theorem",
    "doc": "A route that cannot write the target is pushed down by its share.",
    "statement": "theorem unable_route_gradient (b c t : ℝ) : (0 : ℝ) * Real.exp t / (0 * Real.exp t + b) - Real.exp t / (Real.exp t + c) = -(Real.exp t / (Real.exp t + c))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sole_route_gradient",
@@ -3326,7 +3326,7 @@
    "kind": "theorem",
    "doc": "The only route that can write the target is pulled up by the share of all the others.",
    "statement": "theorem sole_route_gradient {q c : ℝ} (hq : 0 < q) (hc : 0 < c) (t : ℝ) : q * Real.exp t / (q * Real.exp t + 0) - Real.exp t / (Real.exp t + c) = c / (Real.exp t + c)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "shared_gate_costs_old_positions",
@@ -3334,7 +3334,7 @@
    "kind": "theorem",
    "doc": "A gate `g` towards a new route, shared by positions that need the old one: each of those pays `−log (1 − g)`.",
    "statement": "theorem shared_gate_costs_old_positions {g : ℝ} (h0 : 0 < g) (h1 : g < 1) : 0 < -Real.log (1 - g)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "best_shared_gate",
@@ -3342,7 +3342,7 @@
    "kind": "theorem",
    "doc": "Where a share `f` of the positions that look alike needs the new route, no shared gate does better than `g = f`.",
    "statement": "theorem best_shared_gate {f g : ℝ} (hf0 : 0 < f) (hf1 : f < 1) (hg0 : 0 < g) (hg1 : g < 1) : f * Real.log g + (1 - f) * Real.log (1 - g) ≤ f * Real.log f + (1 - f) * Real.log (1 - f)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "right_at_one_right_at_all",
@@ -3350,7 +3350,7 @@
    "kind": "theorem",
    "doc": "A reader that commutes with renaming the stages, on a task whose answer does too: right at one request, right at every renaming of it.",
    "statement": "theorem right_at_one_right_at_all (act : Equiv.Perm N → Q → Q) (choose target : Q → N) (hc : ∀ p q, choose (act p q) = p (choose q)) (ht : ∀ p q, target (act p q) = p (target q)) {q : Q} (h : choose q = target q) (p : Equiv.Perm N) : choose (act p q) = target (act p q)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "wrong_at_one_wrong_at_all",
@@ -3358,7 +3358,7 @@
    "kind": "theorem",
    "doc": "And wrong at one, wrong at every renaming of it.",
    "statement": "theorem wrong_at_one_wrong_at_all (act : Equiv.Perm N → Q → Q) (choose target : Q → N) (hc : ∀ p q, choose (act p q) = p (choose q)) (ht : ∀ p q, target (act p q) = p (target q)) {q : Q} (h : choose q ≠ target q) (p : Equiv.Perm N) : choose (act p q) ≠ target (act p q)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "equivariant_yet_excluded",
@@ -3366,7 +3366,7 @@
    "kind": "theorem",
    "doc": "The reader that returns the stage a request names commutes with every renaming, and returns the excluded stage whenever the request excludes the one it names.",
    "statement": "theorem equivariant_yet_excluded (target : N × Bool → N) (hex : ∀ n, target (n, true) ≠ n) : (∀ (p : Equiv.Perm N) (q : N × Bool), Prod.fst ((p q.1, q.2) : N × Bool) = p (Prod.fst q)) ∧ ∀ n, Prod.fst ((n, true) : N × Bool) ≠ target (n, true)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "training_leaves_cell_free",
@@ -3374,7 +3374,7 @@
    "kind": "theorem",
    "doc": "Two readers that agree on every training item can differ on any item outside it, in any way.",
    "statement": "theorem training_leaves_cell_free {X Y : Type*} (f : X → Y) (T : Set X) {x : X} (hx : x ∉ T) (y : Y) : ∃ g : X → Y, (∀ z ∈ T, g z = f z) ∧ g x = y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "futures_sufficient",
@@ -3382,7 +3382,7 @@
    "kind": "theorem",
    "doc": "The picture of what can follow is a sufficient state.",
    "statement": "theorem futures_sufficient (f : List σ → R) : Sufficient f (futures f)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sufficient_refines_futures",
@@ -3390,7 +3390,7 @@
    "kind": "theorem",
    "doc": "Every sufficient state refines it: contexts that reach the same state have the same futures.",
    "statement": "theorem sufficient_refines_futures (f : List σ → R) (s : List σ → Q) (hs : Sufficient f s) {u u' : List σ} (h : s u = s u') : futures f u = futures f u'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "futures_append",
@@ -3398,7 +3398,7 @@
    "kind": "theorem",
    "doc": "The picture after further signs is read off the picture before them.",
    "statement": "theorem futures_append (f : List σ → R) (u w : List σ) : futures f (u ++ w) = fun v => futures f u (w ++ v)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "alike_stay_alike",
@@ -3406,7 +3406,7 @@
    "kind": "theorem",
    "doc": "Contexts that are alike stay alike whatever is read next.",
    "statement": "theorem alike_stay_alike (f : List σ → R) {u u' : List σ} (h : futures f u = futures f u') (w : List σ) : futures f (u ++ w) = futures f (u' ++ w)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "states_ge_futures",
@@ -3414,7 +3414,7 @@
    "kind": "theorem",
    "doc": "A sufficient machine has at least as many states as there are distinct pictures of the future.",
    "statement": "theorem states_ge_futures [Fintype Q] (f : List σ → R) (s : List σ → Q) (hs : Sufficient f s) (C : Finset (List σ)) (hC : Set.InjOn (futures f) C) : C.card ≤ Fintype.card Q",
-   "audited": false
+   "audited": true
   },
   {
    "id": "op_append",
@@ -3422,7 +3422,7 @@
    "kind": "theorem",
    "doc": "The operator of two strings read one after the other is the product of their operators.",
    "statement": "theorem op_append (A : σ → Matrix n n ℝ) (u v : List σ) : op A (u ++ v) = op A u * op A v",
-   "audited": false
+   "audited": true
   },
   {
    "id": "futures_linear",
@@ -3430,7 +3430,7 @@
    "kind": "theorem",
    "doc": "The futures of a context are a linear reading of the image the context has made.",
    "statement": "theorem futures_linear (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (u v : List σ) : futures (value α A β) u v = (α ᵥ* op A u) ⬝ᵥ (op A v *ᵥ β)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "same_image_same_futures",
@@ -3438,7 +3438,7 @@
    "kind": "theorem",
    "doc": "Contexts that make the same image have the same futures.",
    "statement": "theorem same_image_same_futures (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) {u u' : List σ} (h : α ᵥ* op A u = α ᵥ* op A u') : futures (value α A β) u = futures (value α A β) u'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "op_change_of_basis",
@@ -3446,7 +3446,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem op_change_of_basis (A : σ → Matrix n n ℝ) (M N : Matrix n n ℝ) (h : M * N = 1) (w : List σ) : op (fun x => N * A x * M) w = N * op A w * M",
-   "audited": false
+   "audited": true
   },
   {
    "id": "value_change_of_basis",
@@ -3454,7 +3454,7 @@
    "kind": "theorem",
    "doc": "The numbers of the image are fixed only up to an invertible change: the changed model says the same of every string.",
    "statement": "theorem value_change_of_basis (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (M N : Matrix n n ℝ) (h : M * N = 1) (w : List σ) : value (α ᵥ* M) (fun x => N * A x * M) (N *ᵥ β) w = value α A β w",
-   "audited": false
+   "audited": true
   },
   {
    "id": "op_perm_of_commute",
@@ -3462,7 +3462,7 @@
    "kind": "theorem",
    "doc": "Operators that commute give the same product in any order: the order of the signs is not kept.",
    "statement": "theorem op_perm_of_commute (A : σ → Matrix n n ℝ) (hc : ∀ x y, A x * A y = A y * A x) {w w' : List σ} (h : w.Perm w') : op A w = op A w'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "noncommuting_carry_order",
@@ -3470,7 +3470,7 @@
    "kind": "theorem",
    "doc": "Operators that do not commute keep the order: two signs whose two orders get different values.",
    "statement": "theorem noncommuting_carry_order : ∃ (α : Fin 2 → ℝ) (A : Bool → Matrix (Fin 2) (Fin 2) ℝ) (β : Fin 2 → ℝ), value α A β [true, false] ≠ value α A β [false, true]",
-   "audited": false
+   "audited": true
   },
   {
    "id": "hankel_factors",
@@ -3478,7 +3478,7 @@
    "kind": "theorem",
    "doc": "The table factors through the image.",
    "statement": "theorem hankel_factors (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (p : P → List σ) (s : S → List σ) : hankel (value α A β) p s = forward α A p * backward A β s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "hankelAt_factors",
@@ -3486,7 +3486,7 @@
    "kind": "theorem",
    "doc": "So does the table with a sign in between, and the sign's operator stands in the middle.",
    "statement": "theorem hankelAt_factors (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (x : σ) (p : P → List σ) (s : S → List σ) : hankelAt (value α A β) x p s = forward α A p * A x * backward A β s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "hankel_rank_le",
@@ -3494,7 +3494,7 @@
    "kind": "theorem",
    "doc": "The rank of the table is at most the number of numbers in the image: no operator model of a language has a smaller image than the rank of any of its tables.",
    "statement": "theorem hankel_rank_le (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (p : P → List σ) (s : S → List σ) : (hankel (value α A β) p s).rank ≤ Fintype.card n",
-   "audited": false
+   "audited": true
   },
   {
    "id": "spectral_recovery",
@@ -3502,7 +3502,7 @@
    "kind": "theorem",
    "doc": "Recovery from tables by one factorisation. Whatever `L` and `R` make `L * H * R` the identity, the operators `L * H_x * R`, opened by the row of the empty context and closed by the column of the empty continuation, say of every string what the language says. Only values of the language on the chosen contexts and continuations enter.",
    "statement": "theorem spectral_recovery (α : n → ℝ) (A : σ → Matrix n n ℝ) (β : n → ℝ) (p : P → List σ) (s : S → List σ) (L : Matrix n P ℝ) (R : Matrix S n ℝ) (h : L * hankel (value α A β) p s * R = 1) (w : List σ) : value ((fun j => value α A β (s j)) ᵥ* R) (fun x => L * hankelAt (value α A β) x p s * R) (L *ᵥ fun i => value α A β (p i)) w = value α A β w",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tableOp_mulVec",
@@ -3510,7 +3510,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem tableOp_mulVec [Fintype Q] [DecidableEq Q] (δ : Q → σ → Q) (c : Q → σ → ℝ) (x : σ) (g : Q → ℝ) (q : Q) : (tableOp δ c x *ᵥ g) q = c q x * g (δ q x)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "table_is_operator_model",
@@ -3518,7 +3518,7 @@
    "kind": "theorem",
    "doc": "A table of counts is an operator model whose images are one-hot: one number for each context.",
    "statement": "theorem table_is_operator_model [Fintype Q] [DecidableEq Q] (δ : Q → σ → Q) (c : Q → σ → ℝ) (q₀ : Q) (w : List σ) : value (Pi.single q₀ 1) (tableOp δ c) (fun _ => 1) w = weight δ c q₀ w",
-   "audited": false
+   "audited": true
   },
   {
    "id": "flag_not_windowed",
@@ -3526,7 +3526,7 @@
    "kind": "theorem",
    "doc": "Whether a given sign has been read is not determined by any window.",
    "statement": "theorem flag_not_windowed [DecidableEq σ] (a b : σ) (hab : a ≠ b) (k : ℕ) : ¬ Windowed k (fun w : List σ => decide (a ∈ w))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "flag_two_states",
@@ -3534,7 +3534,7 @@
    "kind": "theorem",
    "doc": "A machine of two states carries it over any distance.",
    "statement": "theorem flag_two_states [DecidableEq σ] (a : σ) (w : List σ) : run (fun (q : Bool) (x : σ) => q || decide (x = a)) false w = decide (a ∈ w)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "additive_exchange",
@@ -3542,7 +3542,7 @@
    "kind": "theorem",
    "doc": "A score that is a sum of a term for each of two past signs gives the two agreeing histories the same total as the two disagreeing ones.",
    "statement": "theorem additive_exchange (s t : σ → ℝ) (a b : σ) : (s a + t a) + (s b + t b) = (s a + t b) + (s b + t a)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "additive_cannot_read_agreement",
@@ -3550,7 +3550,7 @@
    "kind": "theorem",
    "doc": "So it cannot be above a threshold on both agreeing histories and at or below it on both disagreeing ones: whether two past signs agree is not read by a sum.",
    "statement": "theorem additive_cannot_read_agreement (s t : σ → ℝ) (a b : σ) (θ : ℝ) : ¬ (θ < s a + t a ∧ θ < s b + t b ∧ s a + t b ≤ θ ∧ s b + t a ≤ θ)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "no_interaction_iff_sum",
@@ -3558,7 +3558,7 @@
    "kind": "theorem",
    "doc": "A score has no interaction exactly when it is a constant plus a term for each sign present.",
    "statement": "theorem no_interaction_iff_sum {ι : Type*} (F : Multiset ι → ℝ) : NoInteraction F ↔ ∃ (c : ℝ) (w : ι → ℝ), ∀ h, F h = c + (h.map w).sum",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sum_is_reading_of_superposed",
@@ -3566,7 +3566,7 @@
    "kind": "theorem",
    "doc": "A sum of a term for each sign present is a linear reading of the superposed image.",
    "statement": "theorem sum_is_reading_of_superposed {ι : Type*} [Fintype ι] [DecidableEq ι] (w : ι → ℝ) (h : Multiset ι) : (h.map w).sum = w ⬝ᵥ superposed h",
-   "audited": false
+   "audited": true
   },
   {
    "id": "no_interaction_iff_reading_of_superposed",
@@ -3574,7 +3574,7 @@
    "kind": "theorem",
    "doc": "So a score without interaction is exactly a constant plus a linear reading of the superposed image: where signs do not interact, the superposition of their images holds all that they say.",
    "statement": "theorem no_interaction_iff_reading_of_superposed {ι : Type*} [Fintype ι] [DecidableEq ι] (F : Multiset ι → ℝ) : NoInteraction F ↔ ∃ (c : ℝ) (w : ι → ℝ), ∀ h, F h = c + w ⬝ᵥ superposed h",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gated_append",
@@ -3582,7 +3582,7 @@
    "kind": "theorem",
    "doc": "The past is multiplied by the keeps of everything read since.",
    "statement": "theorem gated_append (g v : σ → n → ℝ) (recent past : List σ) : gated g v (recent ++ past) = keep g recent * gated g v past + gated g v recent",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gated_equal_keeps",
@@ -3590,7 +3590,7 @@
    "kind": "theorem",
    "doc": "With every keep equal to one number the field is the fading sum of `IlmTheory.Field`.",
    "statement": "theorem gated_equal_keeps (l : ℝ) (v : σ → n → ℝ) (x : σ) (past : List σ) : gated (fun _ _ => l) v (x :: past) = l • gated (fun _ _ => l) v past + v x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gated_keeps_one",
@@ -3598,7 +3598,7 @@
    "kind": "theorem",
    "doc": "With every keep one the field is the plain sum of the images.",
    "statement": "theorem gated_keeps_one (v : σ → n → ℝ) (w : List σ) : gated (fun _ => 1) v w = (w.map v).sum",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gated_keeps_one_perm",
@@ -3606,7 +3606,7 @@
    "kind": "theorem",
    "doc": "So the order of the signs is not kept.",
    "statement": "theorem gated_keeps_one_perm (v : σ → n → ℝ) {w w' : List σ} (h : w.Perm w') : gated (fun _ => 1) v w = gated (fun _ => 1) v w'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gate_zero_closes",
@@ -3614,7 +3614,7 @@
    "kind": "theorem",
    "doc": "A sign whose keep is zero closes what came before it.",
    "statement": "theorem gate_zero_closes (g v : σ → n → ℝ) (x : σ) (hx : g x = 0) (past : List σ) : gated g v (x :: past) = v x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gated_skips_neutral",
@@ -3622,7 +3622,7 @@
    "kind": "theorem",
    "doc": "Signs that keep everything and add nothing are passed over.",
    "statement": "theorem gated_skips_neutral (g v : σ → n → ℝ) (c : σ) (hg : g c = 1) (hv : v c = 0) (k : ℕ) (past : List σ) : gated g v (List.replicate k c ++ past) = gated g v past",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gated_order",
@@ -3630,7 +3630,7 @@
    "kind": "theorem",
    "doc": "Two signs in the two orders leave the same field exactly when a balance holds; otherwise the field keeps the order.",
    "statement": "theorem gated_order (g v : σ → n → ℝ) (a b : σ) : gated g v [b, a] = gated g v [a, b] ↔ (1 - g a) * v b = (1 - g b) * v a",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gates_read_interaction",
@@ -3638,7 +3638,7 @@
    "kind": "theorem",
    "doc": "What a linear unit reads after an earlier sign `a` and a later sign `b`: a product term between the keep of the later sign and the image of the earlier one, and a term in the later sign alone.",
    "statement": "theorem gates_read_interaction [Fintype n] (g v : σ → n → ℝ) (r : n → ℝ) (a b : σ) : r ⬝ᵥ gated g v [b, a] = ∑ i, r i * g b i * v a i + r ⬝ᵥ v b",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gates_read_interaction_at_distance",
@@ -3646,7 +3646,7 @@
    "kind": "theorem",
    "doc": "The same reading across any number of signs passed over in between.",
    "statement": "theorem gates_read_interaction_at_distance [Fintype n] (g v : σ → n → ℝ) (r : n → ℝ) (a b c : σ) (hg : g c = 1) (hv : v c = 0) (k : ℕ) : r ⬝ᵥ gated g v (b :: (List.replicate k c ++ [a])) = ∑ i, r i * g b i * v a i + r ⬝ᵥ v b",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gates_read_any_pair_table",
@@ -3654,7 +3654,7 @@
    "kind": "theorem",
    "doc": "With one kept number for each sign, any table between an earlier and a later sign is read exactly (up to the constant one).",
    "statement": "theorem gates_read_any_pair_table [Fintype σ] [DecidableEq σ] (T : σ → σ → ℝ) (a b : σ) : (fun _ => (1 : ℝ)) ⬝ᵥ gated (fun y i => T i y) (fun x i => if x = i then (1 : ℝ) else 0) [b, a] = T a b + 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gates_read_agreement",
@@ -3662,7 +3662,7 @@
    "kind": "theorem",
    "doc": "In particular whether the two signs agree, which no sum of single terms reads.",
    "statement": "theorem gates_read_agreement [Fintype σ] [DecidableEq σ] (a b : σ) : (fun _ => (1 : ℝ)) ⬝ᵥ gated (fun y i => if i = y then (1 : ℝ) else 0) (fun x i => if x = i then (1 : ℝ) else 0) [b, a] = (if a = b then 1 else 0) + 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gated_is_operator_model",
@@ -3670,7 +3670,7 @@
    "kind": "theorem",
    "doc": "The gated field of `n` numbers is an operator model of `n + 1`: the spare number stays one and lets each sign add its image.",
    "statement": "theorem gated_is_operator_model [Fintype n] [DecidableEq n] (g v : σ → n → ℝ) (r : n → ℝ) (w : List σ) : value (Sum.elim r (fun _ : Unit => 0)) (fun x => Matrix.fromBlocks (Matrix.diagonal (g x)) (Matrix.of fun i (_ : Unit) => v x i) 0 1) (Sum.elim 0 (fun _ : Unit => 1)) w = r ⬝ᵥ gated g v w",
-   "audited": false
+   "audited": true
   },
   {
    "id": "preference_without_coverage",
@@ -3678,7 +3678,7 @@
    "kind": "theorem",
    "doc": "Three replies. The second has share `ε` of the first two together, so the first is preferred inside the pair as surely as wanted; the pair together has mass below `ε`; the third reply is the most probable.",
    "statement": "theorem preference_without_coverage (ε : ℝ) (h0 : 0 < ε) (h1 : ε < 1) : ∃ p : Fin 3 → ℝ, (∀ i, 0 < p i) ∧ ∑ i, p i = 1 ∧ p 1 = ε * (p 0 + p 1) ∧ p 0 + p 1 < ε ∧ p 0 < p 2 ∧ p 1 < p 2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "paired_preference_free_failure",
@@ -3686,7 +3686,7 @@
    "kind": "theorem",
    "doc": "Two pages. Page `false` supports reply 0 and page `true` reply 1; reply 2 is supported by neither. On each page the page's own reply is preferred to the other page's with share `1 - ε`, each right reply has mass below `ε`, and reply 2 is the most probable on both pages.",
    "statement": "theorem paired_preference_free_failure (ε : ℝ) (h0 : 0 < ε) (h1 : ε < 1) : ∃ P : Bool → Fin 3 → ℝ, (∀ s i, 0 < P s i) ∧ (∀ s, ∑ i, P s i = 1) ∧ P false 1 = ε * (P false 0 + P false 1) ∧ P true 0 = ε * (P true 1 + P true 0) ∧ P false 0 < ε ∧ P true 1 < ε ∧ ∀ s, P s 0 < P s 2 ∧ P s 1 < P s 2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "free_is_coverage_times_preference",
@@ -3694,7 +3694,7 @@
    "kind": "theorem",
    "doc": "The mass of the right reply is the mass of the pair times its share of the pair.",
    "statement": "theorem free_is_coverage_times_preference (a b : ℝ) (h : 0 < a + b) : a = (a + b) * (a / (a + b))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "free_needs_both",
@@ -3702,7 +3702,7 @@
    "kind": "theorem",
    "doc": "A right reply with probability at least `1 - η` needs coverage at least `1 - η` and a share of the pair at least `1 - η`.",
    "statement": "theorem free_needs_both (a b η : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b ≤ 1) (h : 1 - η ≤ a) : 1 - η ≤ a + b ∧ (1 - η) * (a + b) ≤ a",
-   "audited": false
+   "audited": true
   },
   {
    "id": "step_le_one",
@@ -3710,7 +3710,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem step_le_one [Fintype A] {q : List A → A → ℝ} (hq : IsWriter q) (pre : List A) (a : A) : q pre a ≤ 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "prob_nonneg",
@@ -3718,7 +3718,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem prob_nonneg [Fintype A] {q : List A → A → ℝ} (hq : IsWriter q) : ∀ (y pre : List A), 0 ≤ prob q pre y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "prob_le_one",
@@ -3726,7 +3726,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem prob_le_one [Fintype A] {q : List A → A → ℝ} (hq : IsWriter q) : ∀ (y pre : List A), prob q pre y ≤ 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "minority_lt",
@@ -3734,7 +3734,7 @@
    "kind": "theorem",
    "doc": "In a distribution a member with more than half the mass is above every other.",
    "statement": "theorem minority_lt {Y : Type*} [Fintype Y] [DecidableEq Y] (M : Y → ℝ) (h0 : ∀ y, 0 ≤ M y) (h1 : ∑ y, M y = 1) (t g : Y) (hg : g ≠ t) (h : 1 / 2 < M t) : M g < M t",
-   "audited": false
+   "audited": true
   },
   {
    "id": "majority_leads",
@@ -3742,7 +3742,7 @@
    "kind": "theorem",
    "doc": "A reply with more than half of the mass leads at every one of its prefixes.",
    "statement": "theorem majority_leads [Fintype A] [DecidableEq A] {q : List A → A → ℝ} (hq : IsWriter q) : ∀ (y pre : List A), 1 / 2 < prob q pre y → Leads q pre y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "greedy_follows_margin",
@@ -3750,7 +3750,7 @@
    "kind": "theorem",
    "doc": "A reply that leads is the reply every most-probable-step chooser writes.",
    "statement": "theorem greedy_follows_margin {q : List A → A → ℝ} (ch : List A → A) (hch : Greedy q ch) : ∀ (y pre : List A), Leads q pre y → path ch pre y.length = y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "greedy_needs_weak_margin",
@@ -3758,7 +3758,7 @@
    "kind": "theorem",
    "doc": "Conversely, if a most-probable-step chooser writes the reply, no step was more probable than the reply's own at any of its prefixes.",
    "statement": "theorem greedy_needs_weak_margin {q : List A → A → ℝ} (ch : List A → A) (hch : Greedy q ch) : ∀ (y pre : List A), path ch pre y.length = y → WeakLeads q pre y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "greedy_writes_majority",
@@ -3766,7 +3766,7 @@
    "kind": "theorem",
    "doc": "A complete likelihood above one half (a cost below one bit for the whole reply) is enough: the writer writes that reply.",
    "statement": "theorem greedy_writes_majority [Fintype A] [DecidableEq A] {q : List A → A → ℝ} (hq : IsWriter q) (ch : List A → A) (hch : Greedy q ch) (y pre : List A) (h : 1 / 2 < prob q pre y) : path ch pre y.length = y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "deficit_nonneg",
@@ -3774,7 +3774,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem deficit_nonneg [Fintype A] {q : List A → A → ℝ} (hq : IsWriter q) : ∀ (y pre : List A), 0 ≤ deficit q pre y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "prob_ge_one_sub_deficit",
@@ -3782,7 +3782,7 @@
    "kind": "theorem",
    "doc": "The probability of a reply is at least one minus the sum of its step deficits.",
    "statement": "theorem prob_ge_one_sub_deficit [Fintype A] {q : List A → A → ℝ} (hq : IsWriter q) : ∀ (y pre : List A), 1 - deficit q pre y ≤ prob q pre y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "greedy_writes_small_deficit",
@@ -3790,7 +3790,7 @@
    "kind": "theorem",
    "doc": "Step deficits along the reference that sum to less than one half: the writer writes the reference.",
    "statement": "theorem greedy_writes_small_deficit [Fintype A] [DecidableEq A] {q : List A → A → ℝ} (hq : IsWriter q) (ch : List A → A) (hch : Greedy q ch) (y pre : List A) (h : deficit q pre y < 1 / 2) : path ch pre y.length = y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "pooled_nonneg",
@@ -3798,7 +3798,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem pooled_nonneg (surf : A → W) (q : A → ℝ) (h : ∀ a, 0 ≤ q a) (w : W) : 0 ≤ pooled surf q w",
-   "audited": false
+   "audited": true
   },
   {
    "id": "pooled_sum",
@@ -3806,7 +3806,7 @@
    "kind": "theorem",
    "doc": "Pooled masses sum to what the routes sum to: the surfaces are a distribution when the routes are.",
    "statement": "theorem pooled_sum [Fintype W] (surf : A → W) (q : A → ℝ) : ∑ w, pooled surf q w = ∑ a, q a",
-   "audited": false
+   "audited": true
   },
   {
    "id": "route_le_pooled",
@@ -3814,7 +3814,7 @@
    "kind": "theorem",
    "doc": "No route of a surface has more mass than the surface.",
    "statement": "theorem route_le_pooled (surf : A → W) (q : A → ℝ) (h : ∀ a, 0 ≤ q a) (a : A) : q a ≤ pooled surf q (surf a)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "alias_split_loses_greedy",
@@ -3822,7 +3822,7 @@
    "kind": "theorem",
    "doc": "Two routes write the reference surface and hold most of the mass together; a competitor's single route is larger than either. A chooser among routes leaves the reference; a chooser among pooled surfaces keeps it.",
    "statement": "theorem alias_split_loses_greedy : ∃ q : Fin 3 → ℝ, (∀ i, 0 ≤ q i) ∧ ∑ i, q i = 1 ∧ 1 / 2 < q 0 + q 1 ∧ q 0 < q 2 ∧ q 1 < q 2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "witness_leads_of_coverage",
@@ -3830,7 +3830,7 @@
    "kind": "theorem",
    "doc": "At a position where the two pages differ: `p` the pooled mass of the page's own word, `p'` that of the exchanged word, `z` that of any third surface. If the preference is right and twice `p` plus `p'` exceeds one, the page's own word leads every surface.",
    "statement": "theorem witness_leads_of_coverage (p p' z : ℝ) (hz : z ≤ 1 - p - p') (hpref : p' < p) (hcov : 1 < 2 * p + p') : z < p ∧ p' < p",
-   "audited": false
+   "audited": true
   },
   {
    "id": "third_can_outrank",
@@ -3838,7 +3838,7 @@
    "kind": "theorem",
    "doc": "Otherwise the rest of the mass, on one third surface, is at least as large: a right preference does not make the word lead.",
    "statement": "theorem third_can_outrank (p p' : ℝ) (h : 2 * p + p' ≤ 1) : p ≤ 1 - p - p'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "fitted_writer_keeps_error",
@@ -3846,7 +3846,7 @@
    "kind": "theorem",
    "doc": "A writer that matches the teacher on a source is wrong there whenever the teacher is.",
    "statement": "theorem fitted_writer_keeps_error {S Y : Type*} (Good : S → Y → Prop) (R Wr : S → Y) (h : ∀ s, Wr s = R s) (s : S) (hs : ¬ Good s (R s)) : ¬ Good s (Wr s)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "imitator_prefers_teacher",
@@ -3854,7 +3854,7 @@
    "kind": "theorem",
    "doc": "A likelihood that has learned the teacher (more than half of its mass on the teacher's target) prefers the teacher's target to every other reply, a corrected one included.",
    "statement": "theorem imitator_prefers_teacher {Y : Type*} [Fintype Y] [DecidableEq Y] (M : Y → ℝ) (h0 : ∀ y, 0 ≤ M y) (h1 : ∑ y, M y = 1) (teacher corrected : Y) (hne : corrected ≠ teacher) (h : 1 / 2 < M teacher) : M corrected < M teacher",
-   "audited": false
+   "audited": true
   },
   {
    "id": "teacher_error_from_disagreement",
@@ -3862,7 +3862,7 @@
    "kind": "theorem",
    "doc": "A judge that errs with rate `j`, independently of the teacher's errors of rate `e`, disagrees with the teacher at rate `d = e (1 - j) + j (1 - e)`. Unless the judge is a coin, the teacher's rate is read from the disagreement.",
    "statement": "theorem teacher_error_from_disagreement (e j d : ℝ) (hd : d = e * (1 - j) + j * (1 - e)) (hj : j ≠ 1 / 2) : e = (d - j) / (1 - 2 * j)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sure_judge_disagreement",
@@ -3870,7 +3870,7 @@
    "kind": "theorem",
    "doc": "A judge that does not err disagrees exactly as often as the teacher errs.",
    "statement": "theorem sure_judge_disagreement (e d : ℝ) (hd : d = e * (1 - 0) + 0 * (1 - e)) : d = e",
-   "audited": false
+   "audited": true
   },
   {
    "id": "clean_sample_rule",
@@ -3878,7 +3878,7 @@
    "kind": "theorem",
    "doc": "Three over `n`: if the rate of errors were at least `3 / n`, a random sample of `n` targets would show none with chance below one in twenty.",
    "statement": "theorem clean_sample_rule (n : ℕ) (ε : ℝ) (h1 : ε ≤ 1) (hn : 3 ≤ ε * n) : (1 - ε) ^ n < 1 / 20",
-   "audited": false
+   "audited": true
   },
   {
    "id": "witness_never_hurts",
@@ -3886,7 +3886,7 @@
    "kind": "theorem",
    "doc": "Two readings of a page; `a v` and `b v` are the masses of each reading together with value `v` of a further thing seen. Seeing it never lowers the best possible score.",
    "statement": "theorem witness_never_hurts (a b : V → ℝ) : max (∑ v, a v) (∑ v, b v) ≤ ∑ v, max (a v) (b v)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "witness_helps_iff",
@@ -3894,7 +3894,7 @@
    "kind": "theorem",
    "doc": "It raises the best possible score exactly when it sometimes changes the decision: some value under which the first reading is the more probable and some value under which the second is.",
    "statement": "theorem witness_helps_iff (a b : V → ℝ) : max (∑ v, a v) (∑ v, b v) < ∑ v, max (a v) (b v) ↔ (∃ v, a v < b v) ∧ ∃ v, b v < a v",
-   "audited": false
+   "audited": true
   },
   {
    "id": "witness_resolves_iff",
@@ -3902,7 +3902,7 @@
    "kind": "theorem",
    "doc": "It makes the reading certain exactly when no value occurs under both readings.",
    "statement": "theorem witness_resolves_iff (a b : V → ℝ) (ha : ∀ v, 0 ≤ a v) (hb : ∀ v, 0 ≤ b v) : ∑ v, max (a v) (b v) = ∑ v, a v + ∑ v, b v ↔ ∀ v, a v = 0 ∨ b v = 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "uninformative_witness_adds_nothing",
@@ -3910,7 +3910,7 @@
    "kind": "theorem",
    "doc": "A thing seen whose value says nothing of the reading (the same share of each value's mass belongs to the first reading) adds nothing to the best possible score.",
    "statement": "theorem uninformative_witness_adds_nothing (a b : V → ℝ) (c : ℝ) (hc : ∀ v, a v = c * (a v + b v)) (hpos : ∀ v, 0 ≤ a v + b v) : ∑ v, max (a v) (b v) = max (∑ v, a v) (∑ v, b v)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sq_nonneg",
@@ -3918,7 +3918,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem sq_nonneg (v : n → ℝ) : 0 ≤ sq v",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sq_eq_zero_iff",
@@ -3926,7 +3926,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem sq_eq_zero_iff (v : n → ℝ) : sq v = 0 ↔ v = 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sq_sub_pos_iff",
@@ -3934,7 +3934,7 @@
    "kind": "theorem",
    "doc": "Two images are apart exactly when they differ.",
    "statement": "theorem sq_sub_pos_iff (a b : n → ℝ) : 0 < sq (a - b) ↔ a ≠ b",
-   "audited": false
+   "audited": true
   },
   {
    "id": "score_self_sub_rearranged",
@@ -3942,7 +3942,7 @@
    "kind": "theorem",
    "doc": "The fillers rearranged among the roles (role `r` filled by what should fill role `σ r`): the faithful answer leads by half the summed squared distances between what should fill each role and what does.",
    "statement": "theorem score_self_sub_rearranged (x : R → n → ℝ) (σ : Equiv.Perm R) : score x x - score x (fun r => x (σ r)) = (1 / 2) * ∑ r, sq (x r - x (σ r))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "rearranged_le",
@@ -3950,7 +3950,7 @@
    "kind": "theorem",
    "doc": "No rearrangement of the fillers scores above the faithful answer.",
    "statement": "theorem rearranged_le (x : R → n → ℝ) (σ : Equiv.Perm R) : score x (fun r => x (σ r)) ≤ score x x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "rearranged_eq_iff",
@@ -3958,7 +3958,7 @@
    "kind": "theorem",
    "doc": "A rearrangement ties with the faithful answer only if it changes no role's filler.",
    "statement": "theorem rearranged_eq_iff (x : R → n → ℝ) (σ : Equiv.Perm R) : score x (fun r => x (σ r)) = score x x ↔ ∀ r, x (σ r) = x r",
-   "audited": false
+   "audited": true
   },
   {
    "id": "rearranged_lt",
@@ -3966,7 +3966,7 @@
    "kind": "theorem",
    "doc": "A rearrangement that changes some role's filler scores strictly below the faithful answer.",
    "statement": "theorem rearranged_lt (x : R → n → ℝ) (σ : Equiv.Perm R) (r : R) (hr : x (σ r) ≠ x r) : score x (fun r => x (σ r)) < score x x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "exchange_margin",
@@ -3974,7 +3974,7 @@
    "kind": "theorem",
    "doc": "Two participants exchanged between two roles: the faithful answer leads by the squared distance of their images. Nothing in the lead refers to whether either image was met before.",
    "statement": "theorem exchange_margin (a b : n → ℝ) : (a ⬝ᵥ a + b ⬝ᵥ b) - (a ⬝ᵥ b + b ⬝ᵥ a) = sq (a - b)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "soft_exchange_margin",
@@ -3982,7 +3982,7 @@
    "kind": "theorem",
    "doc": "With role readers of error `δx` on the source and `δy` on the answer, the faithful answer leads the exchanged one by `(1 - 2δx)(1 - 2δy)` times the squared distance of the two participants' images.",
    "statement": "theorem soft_exchange_margin (δx δy : ℝ) (a b : n → ℝ) : score2 (read δx a b) (read δy a b) - score2 (read δx a b) (read δy b a) = (1 - 2 * δx) * (1 - 2 * δy) * sq (a - b)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "soft_margin_pos",
@@ -3990,7 +3990,7 @@
    "kind": "theorem",
    "doc": "The sufficient condition: both readers better than chance and two different images.",
    "statement": "theorem soft_margin_pos (δx δy : ℝ) (a b : n → ℝ) (hx : δx < 1 / 2) (hy : δy < 1 / 2) (hab : a ≠ b) : score2 (read δx a b) (read δy b a) < score2 (read δx a b) (read δy a b)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "chance_reader_margin_zero",
@@ -3998,7 +3998,7 @@
    "kind": "theorem",
    "doc": "A reader at chance on the answer cannot tell the exchange, whatever the images.",
    "statement": "theorem chance_reader_margin_zero (δx : ℝ) (a b : n → ℝ) : score2 (read δx a b) (read (1 / 2) a b) = score2 (read δx a b) (read (1 / 2) b a)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "soft_margin_pos_only_if",
@@ -4006,7 +4006,7 @@
    "kind": "theorem",
    "doc": "If the reader is better than chance on the source and the lead is positive, the reader of the answer is better than chance and the images differ: the condition is also necessary.",
    "statement": "theorem soft_margin_pos_only_if (δx δy : ℝ) (a b : n → ℝ) (hx : δx < 1 / 2) (h : score2 (read δx a b) (read δy b a) < score2 (read δx a b) (read δy a b)) : δy < 1 / 2 ∧ a ≠ b",
-   "audited": false
+   "audited": true
   },
   {
    "id": "margin_same_on_exchanged_page",
@@ -4014,7 +4014,7 @@
    "kind": "theorem",
    "doc": "The lead on the exchanged page is the lead on the page: the decision does not depend on which participant stands where, so one page of each exchanged pair tests both.",
    "statement": "theorem margin_same_on_exchanged_page (δx δy : ℝ) (a b : n → ℝ) : score2 (read δx b a) (read δy b a) - score2 (read δx b a) (read δy a b) = score2 (read δx a b) (read δy a b) - score2 (read δx a b) (read δy b a)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "order_free_reader_blind",
@@ -4022,7 +4022,7 @@
    "kind": "theorem",
    "doc": "A reader whose role weights depend on the word alone gives every reordering of a clause the same role images, so no score computed from them can tell an exchange of two participants.",
    "statement": "theorem order_free_reader_blind {ι : Type*} (ρ : ι → R → ℝ) (φ : ι → n → ℝ) {w w' : List ι} (h : w.Perm w') : roleImage ρ φ w = roleImage ρ φ w'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "presence_blind",
@@ -4030,7 +4030,7 @@
    "kind": "theorem",
    "doc": "Presence of roles is blind to every exchange: if every role is filled, it is filled after any rearrangement.",
    "statement": "theorem presence_blind {ι : Type*} (y : R → Option ι) (σ : Equiv.Perm R) (h : ∀ r, (y r).isSome = true) : (fun r => (y (σ r)).isSome) = fun r => (y r).isSome",
-   "audited": false
+   "audited": true
   },
   {
    "id": "own_twin_gap",
@@ -4038,7 +4038,7 @@
    "kind": "theorem",
    "doc": "The same answer beside its own source and beside the exchanged twin: the acceptance differs by `lam (1 - 2e)`, whatever the part that depends on the answer alone.",
    "statement": "theorem own_twin_gap (lam e f : ℝ) : accept lam e f true - accept lam e f false = lam * (1 - 2 * e)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "prior_gap_zero",
@@ -4046,7 +4046,7 @@
    "kind": "theorem",
    "doc": "A judge that follows a prior over answers accepts the same answer equally beside either source.",
    "statement": "theorem prior_gap_zero (e f : ℝ) (t t' : Bool) : accept 0 e f t = accept 0 e f t'",
-   "audited": false
+   "audited": true
   },
   {
    "id": "mean_gap",
@@ -4054,7 +4054,7 @@
    "kind": "theorem",
    "doc": "Over answers faithful to their own page (share `pF`), to the twin (`pT`) and to neither (`pN`), each kind with its own fluency, the mean difference of acceptance between own source and twin is `lam (1 - 2e) (pF - pT)`.",
    "statement": "theorem mean_gap (lam e fF fT fN pF pT pN : ℝ) : pF * (accept lam e fF true - accept lam e fF false) + pT * (accept lam e fT false - accept lam e fT true) + pN * (accept lam e fN false - accept lam e fN false) = lam * (1 - 2 * e) * (pF - pT)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "shared_prior_cancels",
@@ -4062,7 +4062,7 @@
    "kind": "theorem",
    "doc": "Two judges that share the same prior over answers: the shared part cancels in each judge's gap and in their mean.",
    "statement": "theorem shared_prior_cancels (lam₁ e₁ lam₂ e₂ f : ℝ) : ((accept lam₁ e₁ f true + accept lam₂ e₂ f true) - (accept lam₁ e₁ f false + accept lam₂ e₂ f false)) / 2 = (lam₁ * (1 - 2 * e₁) + lam₂ * (1 - 2 * e₂)) / 2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "calibrated_gap",
@@ -4070,7 +4070,7 @@
    "kind": "theorem",
    "doc": "Calibration: on twins built so that every answer is faithful to its own page the gap is the judge's own `lam (1 - 2e)`; dividing the gap on a writer's answers by it gives `pF - pT`.",
    "statement": "theorem calibrated_gap (lam e pF pT g gcal : ℝ) (hcal : gcal = lam * (1 - 2 * e)) (hg : g = lam * (1 - 2 * e) * (pF - pT)) (h0 : gcal ≠ 0) : g / gcal = pF - pT",
-   "audited": false
+   "audited": true
   },
   {
    "id": "neither_is_invisible",
@@ -4078,7 +4078,7 @@
    "kind": "theorem",
    "doc": "Answers faithful to neither page do not move the gap: two sets of answers with different shares of faithful answers have the same gap under every judge. Their share needs an adjudication from outside.",
    "statement": "theorem neither_is_invisible : ∃ pF pT pN pF' pT' pN' : ℝ, 0 ≤ pF ∧ 0 ≤ pT ∧ 0 ≤ pN ∧ 0 ≤ pF' ∧ 0 ≤ pT' ∧ 0 ≤ pN' ∧ pF + pT + pN = 1 ∧ pF' + pT' + pN' = 1 ∧ pF ≠ pF' ∧ ∀ lam e : ℝ, lam * (1 - 2 * e) * (pF - pT) = lam * (1 - 2 * e) * (pF' - pT')",
-   "audited": false
+   "audited": true
   },
   {
    "id": "agreement_does_not_identify",
@@ -4086,7 +4086,7 @@
    "kind": "theorem",
    "doc": "Agreement does not identify: the two worlds give the same chance to every pair of verdicts, the reviewers agree always in both, in the first every verdict is right and half the answers are faithful, in the second no answer is faithful.",
    "statement": "theorem agreement_does_not_identify : (∀ v₁ v₂ : Bool, worldRight (true, v₁, v₂) + worldRight (false, v₁, v₂) = worldFluent (true, v₁, v₂) + worldFluent (false, v₁, v₂)) ∧ (∀ t v₁ v₂ : Bool, v₁ ≠ v₂ → worldRight (t, v₁, v₂) = 0 ∧ worldFluent (t, v₁, v₂) = 0) ∧ (∀ t v₁ v₂ : Bool, worldRight (t, v₁, v₂) ≠ 0 → v₁ = t ∧ v₂ = t) ∧ (∑ v₁ : Bool, ∑ v₂ : Bool, worldRight (true, v₁, v₂) = 1 / 2) ∧ (∑ v₁ : Bool, ∑ v₂ : Bool, worldFluent (true, v₁, v₂) = 0)",
-   "audited": false
+   "audited": true
   }
  ],
  "edges": [

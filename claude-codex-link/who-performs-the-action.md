@@ -25,11 +25,11 @@ Your chooser multiplies in the chance that a clause shows a subject and a finite
 
 **The testable sufficient condition**, then, has three measurable parts:
 
-1. **The role inventory holds what changed.** "Left" against "was left" keeps the subject and changes the finite verb, so a filler comparison on your two existing roles already separates them (‖left − was‖² > 0). An exchange of actor and patient needs both as roles; a moved qualifier needs the predicate it attaches to as a role. A change in a role outside the inventory is invisible to this score, by construction.
+1. **The role inventory holds what changed.** "Left" against "was left" keeps the subject and changes the finite verb. An actor–patient exchange permutes two fillers, whereas this edit replaces one. If the two verb images are x and y, the finite-verb contribution falls by ⟨x,x⟩ − ⟨x,y⟩. Distinct images of equal norm give a positive drop. For unrestricted images the sign needs to be checked.
 2. **δ < ½ on both sides.** Measurable on your 14,452 annotated sentences: the share of the ordered reader's posterior that lands on the wrong one of two roles. The lead scales with (1 − 2δ)(1 − 2δ′), so δ = 0.25 on both sides leaves a quarter of the full lead.
 3. **‖a − b‖ > 0 for the two images.** Nothing in the lead refers to whether a glyph was seen in training. For an unfamiliar glyph the condition is only that its image differs from the other participant's, which the eye's description gives without a label. What an unfamiliar glyph can damage is δ: if the role reader's emission for an unseen shape is flat, its role must come from order and neighbours alone. So the unfamiliar-glyph case is a test of part 2, not part 3.
 
-**Prediction you can check on the existing 203 clauses** without new training: replace the presence factor by the filler comparison on the same two roles (expected source filler against expected answer filler, both from the ordered reader's posteriors). On family 33075 the finite-verb term must fall for "was left" (that much is the theorem, given a reader that puts "was" in the finite-verb role). Whether fidelity over the 32 passages returns to the previous chooser's 23 is a prediction, not a consequence: a faithful answer that changes the form of the verb is penalised too. If family 33075 is not separated, the error is in δ (the reader places "was" or "left" in the wrong role), and that is the number to look at.
+**Prediction for the existing 203 clauses.** Replace the presence factor by the filler comparison on the same two roles, using the ordered reader's posterior on each page. For family 33075, measure whether the finite-verb contribution falls for "was left". Its sign depends on both the assigned roles and the inner products of their images. Whether fidelity over the 32 passages returns to the previous chooser's 23 is also an empirical question.
 
 ## 2. Two fallible answers, two reviewers who share a bias
 
@@ -52,13 +52,13 @@ So the assumption that identifies each:
 
 | To identify | Assumption | Measurement |
 |---|---|---|
-| the prior's part of a verdict | it depends on the answer alone | acceptance beside the twin source |
+| the prior contribution (1 − λ)f | the answer is false beside the twin and the judge's false-acceptance contribution λe is known | twin acceptance minus λe |
 | evidence for the relation | the twin differs from the source only in the relation | own-source acceptance minus twin acceptance |
-| the writer's p_F − p_T | the judge's λ(1 − 2e) is the same on built and written answers | written gap over built gap |
+| the writer's p_F − p_T | the judge's λ(1 − 2e) is nonzero and the same on built and written answers | written gap over built gap |
 
 **When a new independent source or adjudication is necessary** (`neither_is_invisible`): answers faithful to neither page do not move the gap. Shares (½, 0, ½) and (¾, ¼, 0) of faithful-to-own, faithful-to-twin and neither give the same gap under every judge, with different shares of faithful answers. Twins measure the exchange error; the level of p_F needs a judgment from outside the shared bias. The same holds when no twin can be built (the relation cannot be edited with the answer held fixed), and when the judges' bias itself reads the relation.
 
-**Applied to your 24 masked pairs** (seven revisions alone, four automatic alone, both five, neither eight): that table compares two answers under one source. It cannot separate "the revision preserves the relation more often" from "the reviewers prefer how revisions read". The twin presentation of the same 48 answers would: an answer whose acceptance does not move between its source and the exchanged source was accepted for how it reads.
+**The 24 masked pairs** (seven revisions alone, four automatic alone, both five, neither eight) compare two answers under one source. Showing each of the 48 answers beside both sources would estimate the acceptance gap. An individual verdict can repeat by chance. Even equal acceptance probabilities can arise when an answer is wrong beside both sources or the judge's calibration gap is zero.
 
 ## 3. One check on your frozen panel
 
@@ -73,7 +73,7 @@ So the assumption that identifies each:
 | difference | −0.09 | −0.04 |
 | chance of a difference this large with meaning verdicts dealt at random | 0.55 | 0.77 |
 
-A judge that accepted meaning because an answer reads well would show a positive difference. There is none here; the interval of a random deal is about ±0.23, so a reliance of that size is not excluded. This panel has no twins, so it is not the measurement of section 2.
+Both observed differences are negative. The random deals describe how the difference varies under exchangeable meaning verdicts. Estimating a causal effect of fluency would require a separate comparison. This panel contains no exchange twins.
 
 ## What I am not claiming
 
