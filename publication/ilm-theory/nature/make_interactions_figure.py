@@ -144,6 +144,77 @@ def registered(num=None):
 
 E83 = HERE.parents[2] / "references/evidence/e83_order_of_far_signs"
 E82 = HERE.parents[2] / "references/evidence/e82_far_window_readings"
+E85 = HERE.parents[2] / "references/evidence/e85_shuffled_far_context"
+BYTARGET = HERE.parents[2] / "references/evidence/learner_against_network_by_target/e85_targets_e74_learner.json"
+
+
+def shuffle_panel(num=None):
+    """What a released network keeps of what far context is worth to it when the far context is reordered (E85):
+    bars for its own text and for text it never read. Returns the axis, or None when the test has no result."""
+    if not (E85 / "result.json").exists():
+        return None
+    R = json.loads((E85 / "result.json").read_text())
+    own, wiki = R["texts"]["own"], R["texts"]["wikipedia"]
+    rows = [("P16 four orders averaged", "pieces of eight, random order"), ("S16 four orders averaged", "single tokens, random order"),
+            ("S64 one order", "tokens beyond 64 in random order"), ("N64", "no tokens beyond 64"), ("R16", "far part of another passage")]
+    bars = lambda t: " ".join("(%.1f,%d)" % (100 * t["share_kept"][k]["share"], i) for i, (k, _) in enumerate(rows))
+    axis = r"""\begin{axis}[name=shuffle, at={(order.outer north east)}, anchor=outer north west, xshift=3mm, width=0.50\linewidth, height=50mm, xbar, bar width=3.3pt,
+  xmin=-45, xmax=122, xtick={0,25,50,75,100}, xticklabels={0,25,50,75,100}, ytick={0,1,2,3,4}, yticklabels={%s}, y dir=reverse, enlarge y limits=0.16,
+  xlabel={share kept of what far context is worth to the network (\%%)}, title={e A network's far context, reordered},
+  tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt},
+  axis x line*=bottom, axis y line*=left, xmajorgrids, grid style={ilmgrey!25}, y tick style={draw=none},
+  nodes near coords={\pgfmathprintnumber[fixed, precision=0, assume math mode=true]{\pgfplotspointmeta}}, nodes near coords style={font=\sffamily\tiny, text=black, inner sep=1.2pt},
+  legend style={font=\sffamily\tiny, draw=none, fill=none, at={(1.0,0.02)}, anchor=south east, legend cell align=left}, area legend, reverse legend,
+  legend image code/.code={\draw[#1, draw=none] (0cm,-0.07cm) rectangle (0.28cm,0.07cm);}]
+\draw[ilmgrey!150, line width=0.5pt] (axis cs:0,-0.6) -- (axis cs:0,4.6);
+\addplot[fill=ilmgrey!75, draw=none] coordinates {%s}; \addlegendentry{text new to it}
+\addplot[fill=vizblue, draw=none] coordinates {%s}; \addlegendentry{its own text}
+\end{axis}""" % (",".join("{%s}" % lab for _, lab in rows), bars(wiki), bars(own))
+    if num:
+        pc = lambda v: 100 * v
+        num("ShufCases", own["cases"], "{:d}")
+        num("ShufCasesWiki", wiki["cases"], "{:d}")
+        num("ShufWorth", own["above_A"]["N16"]["mean"], "{:.2f}")
+        num("ShufWorthLo", own["above_A"]["N16"]["low"], "{:.2f}")
+        num("ShufWorthHi", own["above_A"]["N16"]["high"], "{:.2f}")
+        num("ShufWorthWiki", wiki["above_A"]["N16"]["mean"], "{:.2f}")
+        for tag, key in (("Pieces", "P16 four orders averaged"), ("PiecesOne", "P16 one order"), ("Tokens", "S16 four orders averaged"), ("TokensOne", "S16 one order"), ("Sixty", "N64"), ("BeyondSixty", "S64 one order")):
+            for t, suffix in ((own, ""), (wiki, "Wiki")):
+                num(f"Shuf{tag}{suffix}", pc(t["share_kept"][key]["share"]), "{:.0f}")
+                num(f"Shuf{tag}{suffix}Lo", pc(t["share_kept"][key]["low"]), "{:.0f}")
+                num(f"Shuf{tag}{suffix}Hi", pc(t["share_kept"][key]["high"]), "{:.0f}")
+        num("ShufBeyondBits", own["above_A"]["S64 one order"]["mean"], "{:.2f}")
+        num("ShufNoBeyondBits", own["above_A"]["N64"]["mean"], "{:.2f}")
+        num("ShufOtherCosts", own["bits_per_token"]["R16"]["mean"] - own["bits_per_token"]["N16"]["mean"], "{:.2f}")
+        num("ShufOtherWiki", pc(wiki["share_kept"]["R16"]["share"]), "{:.0f}")
+        base = wiki["bits_per_token"]["R16"]["mean"] - wiki["bits_per_token"]["A"]["mean"]  # on text new to the network, measured from the control
+        num("ShufPiecesWikiControl", pc((wiki["bits_per_token"]["R16"]["mean"] - wiki["bits_per_token"]["P16 four orders averaged"]["mean"]) / base), "{:.0f}")
+        num("ShufTokensWikiControl", pc((wiki["bits_per_token"]["R16"]["mean"] - wiki["bits_per_token"]["S16 four orders averaged"]["mean"]) / base), "{:.0f}")
+        num("ShufPieceBelowToken", own["piece_below_token"]["mean"], "{:.2f}")
+        num("ShufNearBits", own["first_target"]["X_above_A"]["mean"], "{:.1f}")
+        num("ShufFarBits", own["first_target"]["S16_above_A"]["mean"], "{:.1f}")
+        num("ShufNearRatio", own["first_target"]["X_over_S16"]["ratio"], "{:.1f}")
+        num("ShufA", own["bits_per_token"]["A"]["mean"], "{:.2f}")
+        num("ShufNSixteen", own["bits_per_token"]["N16"]["mean"], "{:.2f}")
+        num("ShufPiecesBitsAvg", own["bits_per_token"]["P16 four orders averaged"]["mean"], "{:.2f}")
+        num("ShufTokensBitsAvg", own["bits_per_token"]["S16 four orders averaged"]["mean"], "{:.2f}")
+        num("ShufHeld", R["predictions_held"], "{:d}")
+        num("ShufPredictions", len(R["predictions"]), "{:d}")
+        if BYTARGET.exists():  # development beside the test: the counting learner on the same targets
+            B = json.loads(BYTARGET.read_text())
+            num("ShufLearner", B["all"]["learner"], "{:.2f}")
+            num("ShufLearnerShare", pc(B["share_of_far_context_worth_the_learner_recovers"]), "{:.0f}")
+            c = B["classes"]
+            num("ShufGapNoPair", pc(c[0]["share_of_the_gap"] + c[1]["share_of_the_gap"]), "{:.0f}")
+            num("ShufNoPairTargets", pc(c[0]["share_of_targets"] + c[1]["share_of_targets"]), "{:.0f}")
+            for tag, r in (("New", c[0]), ("Seen", c[1]), ("Pair", c[2]), ("Triple", c[3])):
+                num(f"ShufLearner{tag}", r["bits"]["learner"], "{:.2f}")
+                num(f"ShufNet{tag}", r["bits"]["A"], "{:.2f}")
+                num(f"ShufNetNear{tag}", r["bits"]["N16"], "{:.2f}")
+                num(f"ShufNetPieces{tag}", r["bits"]["P16_four"], "{:.2f}")
+                num(f"ShufNetTokens{tag}", r["bits"]["S16_four"], "{:.2f}")
+                num(f"ShufShare{tag}", pc(r["share_of_targets"]), "{:.0f}")
+    return axis
 
 
 def far_row(num=None):
@@ -166,6 +237,9 @@ def far_row(num=None):
 \draw[ilmgrey!150, line width=0.5pt] (axis cs:0.8,0) -- (axis cs:64,0);
 %s
 \end{axis}""" % plots]
+    shuffled = shuffle_panel(num)
+    if shuffled:
+        panels.append(shuffled)
     (HERE / "figures/fig_interactions_far.tex").write_text(
         "\\definecolor{vizblue}{HTML}{257DE0}\\definecolor{vizorange}{HTML}{F47230}\\definecolor{vizaqua}{HTML}{00B894}\n\\begin{tikzpicture}\n"
         + "\n".join(panels) + "\n\\end{tikzpicture}\n")
