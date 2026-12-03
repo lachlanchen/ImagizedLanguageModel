@@ -11,6 +11,111 @@
    "by_block": null
   },
   {
+   "arm": "big",
+   "tokens": 8388608,
+   "views": 31,
+   "bits_all": 5.6126,
+   "bits_second_half": 5.3097,
+   "cpu_seconds": 248,
+   "minus_base_second_half": -0.115,
+   "se": 0.0007,
+   "largest": 16.14536,
+   "by_block": [
+    -0.0251,
+    -0.0554,
+    -0.0738,
+    -0.0878,
+    -0.1016,
+    -0.1113,
+    -0.1202,
+    -0.1271
+   ]
+  },
+  {
+   "arm": "bigc",
+   "tokens": 8388608,
+   "views": 47,
+   "bits_all": 5.5894,
+   "bits_second_half": 5.2755,
+   "cpu_seconds": 517,
+   "minus_base_second_half": -0.1492,
+   "se": 0.0011,
+   "largest": 16.45753,
+   "by_block": [
+    -0.0401,
+    -0.0589,
+    -0.0851,
+    -0.107,
+    -0.1276,
+    -0.1431,
+    -0.157,
+    -0.1694
+   ]
+  },
+  {
+   "arm": "bigk",
+   "tokens": 8388608,
+   "views": 47,
+   "bits_all": 5.5462,
+   "bits_second_half": 5.2301,
+   "cpu_seconds": 405,
+   "minus_base_second_half": -0.1947,
+   "se": 0.0012,
+   "largest": 16.39823,
+   "by_block": [
+    -0.0717,
+    -0.102,
+    -0.1296,
+    -0.1515,
+    -0.1727,
+    -0.1882,
+    -0.2025,
+    -0.2153
+   ]
+  },
+  {
+   "arm": "bigr",
+   "tokens": 8388608,
+   "views": 47,
+   "bits_all": 5.5542,
+   "bits_second_half": 5.2385,
+   "cpu_seconds": 480,
+   "minus_base_second_half": -0.1863,
+   "se": 0.0012,
+   "largest": 16.30691,
+   "by_block": [
+    -0.0646,
+    -0.0948,
+    -0.1217,
+    -0.1431,
+    -0.1643,
+    -0.1795,
+    -0.1941,
+    -0.207
+   ]
+  },
+  {
+   "arm": "bigx",
+   "tokens": 8388608,
+   "views": 47,
+   "bits_all": 5.5925,
+   "bits_second_half": 5.2764,
+   "cpu_seconds": 465,
+   "minus_base_second_half": -0.1484,
+   "se": 0.0012,
+   "largest": 16.36195,
+   "by_block": [
+    -0.0277,
+    -0.0566,
+    -0.0816,
+    -0.1034,
+    -0.1252,
+    -0.1417,
+    -0.1566,
+    -0.17
+   ]
+  },
+  {
    "arm": "f_base",
    "tokens": 1048576,
    "views": 31,
@@ -712,7 +817,7 @@
    ]
   }
  ],
- "controls": "kexact: the sixteen views with every code the sign itself (sixteen more tables of the two exact contexts, each hashed its own way); krandom, krandom1: codes cut from vectors drawn at random (random partitions of the signs); kconst: every sign the same code (sixteen more tables of the two shorter contexts); kwide, ktwo: codes from wider company vectors and from company two places each side; klearned: codes from the vectors E74 learned over the whole stream (looks ahead: a bound).",
+ "controls": "kexact: the sixteen views with every code the sign itself (sixteen more tables of the two exact contexts, each hashed its own way); krandom, krandom1: codes cut from vectors drawn at random (random partitions of the signs); kconst: every sign the same code (sixteen more tables of the two shorter contexts); kwide, ktwo: codes from wider company vectors and from company two places each side; klearned: codes from the vectors E74 learned over the whole stream (looks ahead: a bound); big: no new view, every table twice the size (the sixteen views add half as many cells again); big3: twice the size for the tables of the last two and of the last three signs only; bigk: every table twice the size and the sixteen views of k23mix.",
  "chinese_characters": {
   "what": "scripts/dev_like_shape.py: Chinese Wikipedia as in E64 (2^23 training characters, the learner of counted views, tables of 2^22 cells), bits per character on the validation split (data/zh_glyph/dev.npy) while learning, after one pass over the training text; minus_base is arm minus base with its 95% interval. The test split is not read.",
   "arms": [

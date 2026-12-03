@@ -108,6 +108,10 @@ ARMS = dict(
     base=dict(),
     big=dict(table_bits=23),  # no new view: every table twice the size (what more cells alone give; the sixteen views add half as many cells again)
     big3=dict(table_bits=23, only=(2, 3)),  # twice the size for the tables of the last two and of the last three signs only
+    bigk=dict(table_bits=23, like=dict(codes=8, bits=[3, 4, 5, 6, 3, 4, 5, 6], views=[(3, (1, 2)), (2, (1,))])),  # both: every table twice the size, and the sixteen blurred views of k23mix (are the two gains one?)
+    bigc=dict(table_bits=23, like=dict(raw([], []), vec="const")),  # the controls of the sixteen views beside tables twice the size: the far sign dropped,
+    bigx=dict(table_bits=23, like=dict(raw([], []), vec="exact")),  # kept,
+    bigr=dict(table_bits=23, like=dict(raw([], []), vec="random")),  # blurred at random
     s3=dict(aux=soft(3, (1, 2))),
     s2=dict(aux=soft(2, (1,))),
     s23=dict(aux=soft(3, (1, 2)) + soft(2, (1,))),

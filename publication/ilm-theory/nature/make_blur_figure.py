@@ -99,6 +99,22 @@ def write(num=None):
             num("BlurDevBlurringMost", max(more), "{:.3f}")
             num("BlurDevConstFirst", -arms["kconst"]["by_block"][0], "{:.3f}")
             num("BlurDevConstLast", -arms["kconst"]["by_block"][-1], "{:.3f}")
+        if all(k in arms for k in ("big", "bigk")):  # no new view and every table twice the size; and that with the sixteen blurred views
+            num("BlurDevBig", gain("big"), "{:.3f}")
+            num("BlurDevBigBoth", gain("bigk"), "{:.3f}")
+            num("BlurDevOverBig", round(gain("bigk"), 3) - round(gain("big"), 3), "{:.3f}")
+            num("BlurDevBigFirst", -arms["big"]["by_block"][0], "{:.3f}")
+            num("BlurDevBigLast", -arms["big"]["by_block"][-1], "{:.3f}")
+        if all(k in arms for k in ("big", "bigk", "bigc", "bigx", "bigr")):  # the same three parts beside tables twice the size
+            over = lambda k: round(gain(k), 3) - round(gain("big"), 3)
+            end = "bigx" if gain("bigx") >= gain("bigc") else "bigc"
+            num("BlurDevBigExact", over("bigx"), "{:.3f}")
+            num("BlurDevBigConst", over("bigc"), "{:.3f}")
+            num("BlurDevBigRandom", over("bigr"), "{:.3f}")
+            num("BlurDevBigEnds", over(end), "{:.3f}")
+            num("BlurDevBigBlurring", round(gain("bigr"), 3) - round(gain(end), 3), "{:.3f}")
+            num("BlurDevBigLikeness", round(gain("bigk"), 3) - round(gain("bigr"), 3), "{:.3f}")
+            num("BlurDevBigEndsShare", 100 * over(end) / over("bigk"), "{:.0f}")
         for tag, k in (("RandomOne", "krandom1"), ("Learned", "klearned"), ("Const", "kconst"), ("FieldExact", "f_kexact"), ("FieldRandom", "f_krandom"), ("FieldConst", "f_kconst")):
             if k in arms:
                 num("BlurDev" + tag, gain(k), "{:.3f}")
