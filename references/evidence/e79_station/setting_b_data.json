@@ -1,0 +1,145 @@
+{
+  "A_training_prefix": {
+    "audit_sha256": "0c09d53e15080567f27f3320b6eed8a2e4c745974ebea8303ded4bb5500513b9",
+    "raw_token_sha256": "b16b4c8b377bf65a5a5bb1639cdb635614e1f24c01d605d5e44dc89d9cf2861b",
+    "tokens": 50000000,
+    "verified_equal": true
+  },
+  "boundary_documents": [
+    {
+      "dev": 802,
+      "first_token": 64734,
+      "line": 638247,
+      "rank": 263,
+      "sha256": "053b3454c0ae62fba8bc99ff52bd481d5c29cb2181a393357485ceac3c720e42",
+      "test": 1410,
+      "tokens": 2212,
+      "unscored_tail": 0
+    },
+    {
+      "dev": 0,
+      "first_token": 131009,
+      "line": 10206,
+      "rank": 522,
+      "sha256": "0abcb07444c4b6b090bf807dfd71928b70fc66be16c05c39266f043e947b3573",
+      "test": 63,
+      "tokens": 389,
+      "unscored_tail": 326
+    }
+  ],
+  "data_path": "artifacts/e66b_like_text/B",
+  "dev_test_shared_texts": [
+    "053b3454c0ae62fba8bc99ff52bd481d5c29cb2181a393357485ceac3c720e42"
+  ],
+  "duplicates": {
+    "exposed": {
+      "excess_duplicate_lines": 0,
+      "lines": 523,
+      "repeated_texts": 0,
+      "unique_texts": 523
+    },
+    "exposed_lines_of_shared_text": 0,
+    "shared_texts": [],
+    "untouched": {
+      "excess_duplicate_lines": 1,
+      "lines": 12217,
+      "repeated_texts": 1,
+      "unique_texts": 12216
+    },
+    "untouched_lines_of_shared_text": 0
+  },
+  "files_sha256": {
+    "dev_tokens.npy": "ffccc8d26bec44f363fd4454c646b400c3bf2ea3955b35d34e57b3a44db0ebbf",
+    "manifest.json": "29e0900d724a21dbc1bdb0c35e18ef4a02448ae25c49c376b334ed0460e27244",
+    "roster.json": "e238aa251dd574b2aea84016953a56b536d2beab5b602cd499536eadff05a227",
+    "roster.jsonl": "d31cc46673614e800b91729951d3299680a2a4c06571522ddd2dbb754090e28e",
+    "test_tokens.npy": "bd53b58ac07ea10e6d7dff73ef4bfed2bc3535943159f7c23e2cc6067d4ed9ab",
+    "train_tokens.npy": "b97e741fa3281ce2ab5baee7911ae23b5ad036fe09e79b84607640321f007a49"
+  },
+  "held_lines_by_role": {
+    "development": {
+      "lines": 263,
+      "tokens": 64734
+    },
+    "development and test": {
+      "lines": 1,
+      "tokens": 2212
+    },
+    "test": {
+      "lines": 258,
+      "tokens": 64063
+    },
+    "test in part": {
+      "lines": 1,
+      "tokens": 389
+    },
+    "untouched": {
+      "lines": 12217,
+      "tokens": 3282638
+    }
+  },
+  "held_out_tokens": 3414036,
+  "implementation_sha256": {
+    "learner_over_like_text_protocol.md": "d2ebb42c153ba4afb9feb1d22fca02d87bfc61cb427502b32088d2d7fcf7b001",
+    "prepare_b.sh": "4408e5367d027ed896894426f5bbbd1d9491a201ec63df6ab8d50beb2df232b5",
+    "verify_b.py": "1d0c2df94324e6b2cf39bcbe8ce50143bd29507e5855a35c29264902b6572126"
+  },
+  "independently_verified_full_source_roster": true,
+  "manifest": {
+    "boundary_line": null,
+    "characters": "the length of the decoded interval of tokens",
+    "dev_characters": 96060,
+    "dev_tokens": 65536,
+    "file_sha256": "6dd6716c84ab36897bdbfc7f88e04f4441c48c1ab7ecee88ce0b0e7d4685560c",
+    "held_out_lines": 12740,
+    "held_out_lines_used": 523,
+    "lines_read": 1270238,
+    "protocol": "references/training_beside_the_mixer_like_text_protocol.md",
+    "rule": "held out when int(sha256(text)[:8], 16) % 100 == 0; held-out lines in the order of their full sha256",
+    "setting": "B",
+    "sha256": {
+      "dev_tokens": "1a40c6e87c8cf64f6643ecd86039a7ea8cf064cc77aad1b8afefad3a15b38ed8",
+      "test_tokens": "024521969d779bc132323d0ec8472ac9546494d0206c903ee00d59f732c54ed6",
+      "train_tokens": "b1564a4d469044c2b7b7359f7f52ccac1a38d5561963fd88db420ca0fee24e16"
+    },
+    "smoke_test": false,
+    "test_characters": 90855,
+    "test_tokens": 65536,
+    "tokenizer_sha256": "d98595c6aef70d95f72748582fb9b4f53d76dd58c1ae1dd702ad7c84e1caf5e4",
+    "train_tokens": 339389076,
+    "training_lines": 1257498
+  },
+  "original_E66": {
+    "B_train_tokens": 339389076,
+    "heldout_characters": 2000000,
+    "receipt_sha256": "34a31f9634f7b779847002727dde9fd8d882d62ec5c182b66e53a649c1afbc00",
+    "same_source_file": true,
+    "split": "original contiguous tail vs B text-hash partition",
+    "train_tokens": 342118730
+  },
+  "previous_A_intersection": {
+    "A_exposed": {
+      "excess_duplicate_lines": 0,
+      "lines": 904,
+      "repeated_texts": 0,
+      "unique_texts": 904
+    },
+    "B_untouched_lines_already_exposed_in_A": 729,
+    "B_untouched_lines_with_text_in_either_scoring_pool": 729,
+    "B_untouched_texts_already_exposed_in_A": 729,
+    "B_untouched_unique_texts_outside_both_scoring_pools": 11487
+  },
+  "registered_dev_test_reencoding_exact": true,
+  "registered_scripts_sha256": {
+    "scripts/gpu/held_out_roster.py": "154d5af8ffee31c5b60fa010bda472ef7183bc2ce4d08adb9ea25dd3fc0b22d1",
+    "scripts/gpu/prepare_like_text.py": "ae0ebc0efd445dda3238d9545191bf9016b39eab59effd4ba7e4cded6090812e"
+  },
+  "registration_commit": "de5824bce41d8ede31d99d3627cc5403e279c8f2",
+  "shared_text_tokens": {
+    "dev": 802,
+    "test": 1410
+  },
+  "source_sha256_checked": true,
+  "status": "pass",
+  "token_payload_sha256_checked": true
+}
