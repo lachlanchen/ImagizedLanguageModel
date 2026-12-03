@@ -5,9 +5,13 @@ The \emph{Kangxi zidian} often gives several senses for one headword. We trained
 \begin{multicols}{2}
 \section*{Quotation and relevance}
 Both reviewers found a claim printed on the source page in 15 learned replies. Only six explained the requested sense as a complete, supported thought. BM25 and bare quotation earned credit on exactly the same six. BM25 and the learned selector chose different lines on 14 of 128 pages, including two in the panel. The learned selector gained six and lost none against page exchange and the prior writer. It failed the registered improvement criterion against the two original-page controls. All 74 nonempty replies were absent as whole training notes and present on the supplied page.
-\columnbreak
-\section*{Which evidence was available?}
-On the first missed family, the clause described the sound of building a wall. The page had no usable line and the reply was blank. The two model reviewers agreed on whole support for all 70 distinct cards covering 120 arm instances. One had prepared the historical sources and reviewed earlier Duan replies. The other had assessed English writing. The reserved families were disjoint from earlier retained headwords, although 13 clause images recurred from training. \repo{references/classical_evidence_assessment_result.md}{Judgments and paired counts}.
 
-In a separate \emph{yan} demonstration, font fallback restored five omitted lines and preserved the other 23. Both clauses then drew the same 228-glyph line. It distinguished the two terms for speech. The second clause asked about character structure, addressed by a different available line. \repo{models/duan_historical_passage/examples/yan/README.md}{Both replies and source addresses}.
+The two model reviewers agreed on whole support for all 70 distinct cards covering 120 arm instances. One had prepared the historical sources and reviewed earlier Duan replies. The other had assessed English writing. \repo{references/classical_evidence_assessment_result.md}{Judgments and paired counts}.
+\columnbreak
+\section*{Distinguishing senses on one page}
+On the first missed family, the clause described the sound of building a wall. The page had no usable line and the reply was blank. The reserved headwords were new to the retained cohorts, although 13 clause images recurred from training.
+
+On the separate \emph{yan} page, a fallback font restored five lines and preserved the other 23. BM25 selected the intended line for each clause. The learned selector returned the same 228-glyph speech distinction twice and ranked the line on character structure 15th of 28 for the second clause. \repo{models/duan_historical_passage/examples/yan/README.md}{Replies and line rankings}.
+
+A training-only audit sought two clauses that required different lines from one page. One unblinded model reviewer who had implemented the selector confirmed 11 of 59 sampled headwords for which exchanging the lines lost the explanation for both clauses. Six cases were indeterminate. The audit fell short of the 24 confirmed headwords required to pursue a larger training set. \repo{references/evidence/duan_paired_questions/result.json}{Training audit}.
 \end{multicols}

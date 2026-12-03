@@ -7,3 +7,7 @@ Place the source pointer immediately after the spatial probability comparison. P
 After the spelling program and the Kangxi training-source qualification, report the independent historical-passage assessment on the reserved 128 clauses once joined. Give the actual reviewed denominator, agreement rule and assessor limitations. Distinguish faithful quotation and source attribution from a relevant, supported explanation of the specific clause. Select the first paired gain and failure using the registered endpoint and published ordering, and trace every displayed original image to its member and archived sidecar. Disclose absent transitions and the limits of novelty. Keep any reserved Yan coverage evidence outside the held comparison.
 
 Verify native editable tables, lossless figure PDFs, printed crops and complete original PNGs, both manuscript aliases and page layout. Make one release and copy only the latest PDF to the local Nutstore alias.
+
+## Page 42 clarification
+
+Preserve the 43-page edition at 41943f0f and rebuild its archived sources. On page 42 give the lexical and learned choices on the two reserved Yan clauses, then report how often the training-only audit confirmed two distinct senses with usable evidence. Verify the sealed counts and every original figure, compare all 43 page renders against the preserved PDF, and replace the single latest local copy after layout review.
