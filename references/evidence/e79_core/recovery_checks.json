@@ -1,0 +1,113 @@
+{
+  "scope": "Core admission and recovery on generated integer symbols. Two training checkpoints at 16 and 32 positions. Independent production-dimension comparison uses existing station shape measurements.",
+  "source_sha256": {
+    "scripts/e79_learner_over_like_text.py": "52c9d26a21d106cab1ba52bce6745eec4fa8c2f81a9705937e3554070753fbf6",
+    "ilm/mixer.py": "e2550fd49776e32faee1ec08d9325f15bb9feef3ba1ede2025bb2f99ce8be63a",
+    "scripts/e79_network_comparison.py": "852e40519014bd32df4f39d7658208310d92f425788a4984f97926b924ae2070",
+    "tests/test_e79_recovery.py": "76d23b8a900fed99c38d00ada6920b3506c485a46f3bea62a66c163259af00a1",
+    "tests/test_e79_network_comparison.py": "ec8e4588042f4daebf94bd836a2d4068dee83c7fc1eecdae1ad41c7338ef8e52"
+  },
+  "python": "3.10.13",
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 2 python3 -m pytest -q tests/test_e79_recovery.py tests/test_e79_network_comparison.py",
+  "tests": [
+    "test_changed_array_rejected[train]",
+    "test_changed_array_rejected[dev]",
+    "test_changed_array_rejected[test]",
+    "test_also_authenticated",
+    "test_out_of_range_despite_consistent_hash",
+    "test_admission_before_construction",
+    "test_calculated_matches_live_arrays[e76]",
+    "test_calculated_matches_live_arrays[e77]",
+    "test_calculated_matches_live_arrays[e78r]",
+    "test_calculated_matches_live_arrays[e76sr]",
+    "test_interrupt_repair_and_replay",
+    "test_cli_signal_resume_from_rolling_state",
+    "test_budget_is_distinct_from_numerical_factor",
+    "test_bracketed_crossing[1-2-False]",
+    "test_bracketed_crossing[49-53-None]",
+    "test_bracketed_crossing[50-55-True]",
+    "test_bound_arrays_and_recomputed_curve"
+  ],
+  "passed": 17,
+  "failed": 0,
+  "shape_reference": {
+    "path": "references/evidence/e79_station/shape_plan.json",
+    "sha256": "e1d93db9098ec2da4d320601d157ac63cb83f6ac5647c538bf45f6c8e28ce610",
+    "planning_train_tokens": 342118730,
+    "matching_dimensions": [
+      {
+        "recipe": "e76",
+        "bits": 24,
+        "state_bytes": 5995546576,
+        "registered_admitted_bytes": 9303987072,
+        "launch_estimate_bytes": 13012111504
+      },
+      {
+        "recipe": "e76",
+        "bits": 25,
+        "state_bytes": 11632691152,
+        "registered_admitted_bytes": 14941131648,
+        "launch_estimate_bytes": 18649256080
+      },
+      {
+        "recipe": "e77",
+        "bits": 24,
+        "state_bytes": 7069288392,
+        "registered_admitted_bytes": 10377728888,
+        "launch_estimate_bytes": 14085853320
+      },
+      {
+        "recipe": "e77",
+        "bits": 25,
+        "state_bytes": 12706432968,
+        "registered_admitted_bytes": 16014873464,
+        "launch_estimate_bytes": 19722997896
+      },
+      {
+        "recipe": "e76s",
+        "bits": 24,
+        "state_bytes": 6100404168,
+        "registered_admitted_bytes": 9408844664,
+        "launch_estimate_bytes": 13116969096
+      },
+      {
+        "recipe": "e76s",
+        "bits": 25,
+        "state_bytes": 11737548744,
+        "registered_admitted_bytes": 15045989240,
+        "launch_estimate_bytes": 18754113672
+      },
+      {
+        "recipe": "e78",
+        "bits": 24,
+        "state_bytes": 7174145984,
+        "registered_admitted_bytes": 10482586480,
+        "launch_estimate_bytes": 14190710912
+      },
+      {
+        "recipe": "e78",
+        "bits": 25,
+        "state_bytes": 12811290560,
+        "registered_admitted_bytes": 16119731056,
+        "launch_estimate_bytes": 19827855488
+      }
+    ]
+  },
+  "recovery_checks": [
+    "SIGTERM immediately after a rolling checkpoint, public CLI restart under a 3 GiB address-space limit, then frozen replay.",
+    "Interrupted kept checkpoint compared with uninterrupted learning. Training loss bytes, state digests and all held arrays agree, including the optional A interval and final adaptive secondary scores.",
+    "A torn measurement line, damaged earlier evaluation archive, malformed completion marker, corrupt static code tree and altered training loss each exercise recovery.",
+    "Cold/restore invocation accounting, checksums of all three actual token arrays, negative token rejection, and refusal on omitted A or changed retention."
+  ],
+  "accounting": {
+    "initialization_prefix_positions": 6477372,
+    "early_online_points_with_prefix_lookahead": [
+      1048576,
+      2097152,
+      4194304
+    ],
+    "recorded": "Each invocation identifies cold initialization or restore. Completed preprocessing has its own CPU and elapsed seconds. Losses and online operation estimates start after this preprocessing.",
+    "limits": "The initialization operation count is unmeasured. An abruptly terminated invocation contributes costs through its last durable accounting update. Replaying from an older checkpoint can repeat work."
+  },
+  "scope_limits": "Production peak RSS, disk use, full-corpus outcomes and split provenance require station evidence. The shape comparison uses the station planning length. Cross-setting content overlap belongs to the separate station roster audit."
+}

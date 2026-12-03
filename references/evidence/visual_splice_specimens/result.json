@@ -1,0 +1,1743 @@
+{
+  "archive": "native_pages.zip",
+  "archive_distinct_pngs": 6,
+  "archive_sha256": "92c734fcf1ca7d9c2251a1d8bca07921c86ca92658aec8d149b6f3f138641ee9",
+  "cases": [],
+  "code_sha256": {
+    "ilm/visual_lm/clause_splice.py": "e52c1175c8212d34f17687cd39d3e49ad1204a4711a4227418f74061d28a7063",
+    "ilm/visual_lm/event_arguments.py": "4a51aa88b6d30c28eabece41ea3ddb4dcd97e06e5298f69916b38275e90f275d",
+    "ilm/visual_lm/grounded_ink.py": "b5768c2aa654c5a888e247c0bcb0878fce1cc98f98237262ad613c3655cff665",
+    "ilm/visual_lm/natural_reason.py": "7c945a582aa0316b746b50faf27a37cbc1849d17c962cf8b98676972b137849a",
+    "ilm/visual_lm/subject_route.py": "df021d102ac2565c5c90e480f8d7a92e8b11cbe397f333f6f2c66f943ef6c054",
+    "scripts/eval_visual_splice_specimens.py": "951950e39fabd05d9652fd91da5f915af98f62593afec43313a2fb9471bf955f",
+    "scripts/evaluate_event_specimens.py": "724e841a0167a62a5fff09763610c50fa0cd1ef466183b25e355676a67a9741e",
+    "scripts/evaluate_span_specimens.py": "ad829f7921dc8b955d3aceae04c98143be68befdf3498bf902c0baf21bf6137f",
+    "scripts/fit_visual_spans.py": "d283b65dac44ad098e39a236bed6a7411c7ecc1d752e8bcd3c76b093c9e50ec8",
+    "scripts/read_event_arguments.py": "329361121243c696b20bb3466c44277c3111cead6d1d7b60a2b066239e2195db"
+  },
+  "cpu_affinity": [
+    0
+  ],
+  "credit": "Source: Wikipedia contributors via WikiSplit, compiled by Jan A. Botha, Manaal Faruqui, John Alex, Jason Baldridge and Dipanjan Das. https://github.com/google-research-datasets/wiki-split CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Modifications: native word-image rendering and machine-generated clause revisions. Historical substitutions: Guan et al., EVOBC, CC BY-NC-SA 4.0; 64-to-32 pixel BOX resampling.",
+  "examined": 256,
+  "exclusion_counts": {
+    "no_qualifying_word_in_opening": 4,
+    "unreachable": 252
+  },
+  "exclusions": [
+    {
+      "id": "wikisplit/test/1",
+      "panel_ordinal": 1,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/2",
+      "panel_ordinal": 2,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/3",
+      "panel_ordinal": 3,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/4",
+      "panel_ordinal": 4,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/5",
+      "panel_ordinal": 5,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/6",
+      "panel_ordinal": 6,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/7",
+      "panel_ordinal": 7,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/8",
+      "panel_ordinal": 8,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/9",
+      "panel_ordinal": 9,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/10",
+      "panel_ordinal": 10,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/11",
+      "panel_ordinal": 11,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/12",
+      "panel_ordinal": 12,
+      "reason": "no_qualifying_word_in_opening",
+      "reference_plan": [
+        32,
+        34,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "wikisplit/test/13",
+      "panel_ordinal": 13,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/14",
+      "panel_ordinal": 14,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/15",
+      "panel_ordinal": 15,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/16",
+      "panel_ordinal": 16,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/17",
+      "panel_ordinal": 17,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/18",
+      "panel_ordinal": 18,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/19",
+      "panel_ordinal": 19,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/20",
+      "panel_ordinal": 20,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/21",
+      "panel_ordinal": 21,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/22",
+      "panel_ordinal": 22,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/23",
+      "panel_ordinal": 23,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/24",
+      "panel_ordinal": 24,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/25",
+      "panel_ordinal": 25,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/26",
+      "panel_ordinal": 26,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/27",
+      "panel_ordinal": 27,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/28",
+      "panel_ordinal": 28,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/29",
+      "panel_ordinal": 29,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/30",
+      "panel_ordinal": 30,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/31",
+      "panel_ordinal": 31,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/32",
+      "panel_ordinal": 32,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/33",
+      "panel_ordinal": 33,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/34",
+      "panel_ordinal": 34,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/35",
+      "panel_ordinal": 35,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/36",
+      "panel_ordinal": 36,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/37",
+      "panel_ordinal": 37,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/38",
+      "panel_ordinal": 38,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/39",
+      "panel_ordinal": 39,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/40",
+      "panel_ordinal": 40,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/41",
+      "panel_ordinal": 41,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/42",
+      "panel_ordinal": 42,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/43",
+      "panel_ordinal": 43,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/44",
+      "panel_ordinal": 44,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/45",
+      "panel_ordinal": 45,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/46",
+      "panel_ordinal": 46,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/47",
+      "panel_ordinal": 47,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/48",
+      "panel_ordinal": 48,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/49",
+      "panel_ordinal": 49,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/50",
+      "panel_ordinal": 50,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/51",
+      "panel_ordinal": 51,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/52",
+      "panel_ordinal": 52,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/53",
+      "panel_ordinal": 53,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/54",
+      "panel_ordinal": 54,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/55",
+      "panel_ordinal": 55,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/56",
+      "panel_ordinal": 56,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/57",
+      "panel_ordinal": 57,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/58",
+      "panel_ordinal": 58,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/59",
+      "panel_ordinal": 59,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/60",
+      "panel_ordinal": 60,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/61",
+      "panel_ordinal": 61,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/62",
+      "panel_ordinal": 62,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/63",
+      "panel_ordinal": 63,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/64",
+      "panel_ordinal": 64,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/65",
+      "panel_ordinal": 65,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/66",
+      "panel_ordinal": 66,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/67",
+      "panel_ordinal": 67,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/68",
+      "panel_ordinal": 68,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/69",
+      "panel_ordinal": 69,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/70",
+      "panel_ordinal": 70,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/71",
+      "panel_ordinal": 71,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/72",
+      "panel_ordinal": 72,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/73",
+      "panel_ordinal": 73,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/74",
+      "panel_ordinal": 74,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/75",
+      "panel_ordinal": 75,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/76",
+      "panel_ordinal": 76,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/77",
+      "panel_ordinal": 77,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/78",
+      "panel_ordinal": 78,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/79",
+      "panel_ordinal": 79,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/80",
+      "panel_ordinal": 80,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/81",
+      "panel_ordinal": 81,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/82",
+      "panel_ordinal": 82,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/83",
+      "panel_ordinal": 83,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/84",
+      "panel_ordinal": 84,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/85",
+      "panel_ordinal": 85,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/86",
+      "panel_ordinal": 86,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/87",
+      "panel_ordinal": 87,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/88",
+      "panel_ordinal": 88,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/89",
+      "panel_ordinal": 89,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/90",
+      "panel_ordinal": 90,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/91",
+      "panel_ordinal": 91,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/92",
+      "panel_ordinal": 92,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/93",
+      "panel_ordinal": 93,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/94",
+      "panel_ordinal": 94,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/95",
+      "panel_ordinal": 95,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/96",
+      "panel_ordinal": 96,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/97",
+      "panel_ordinal": 97,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/98",
+      "panel_ordinal": 98,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/99",
+      "panel_ordinal": 99,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/100",
+      "panel_ordinal": 100,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/101",
+      "panel_ordinal": 101,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/102",
+      "panel_ordinal": 102,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/103",
+      "panel_ordinal": 103,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/104",
+      "panel_ordinal": 104,
+      "reason": "no_qualifying_word_in_opening",
+      "reference_plan": [
+        8,
+        10,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "wikisplit/test/105",
+      "panel_ordinal": 105,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/106",
+      "panel_ordinal": 106,
+      "reason": "no_qualifying_word_in_opening",
+      "reference_plan": [
+        14,
+        17,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "wikisplit/test/107",
+      "panel_ordinal": 107,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/108",
+      "panel_ordinal": 108,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/109",
+      "panel_ordinal": 109,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/110",
+      "panel_ordinal": 110,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/111",
+      "panel_ordinal": 111,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/112",
+      "panel_ordinal": 112,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/113",
+      "panel_ordinal": 113,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/114",
+      "panel_ordinal": 114,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/115",
+      "panel_ordinal": 115,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/116",
+      "panel_ordinal": 116,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/117",
+      "panel_ordinal": 117,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/118",
+      "panel_ordinal": 118,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/119",
+      "panel_ordinal": 119,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/120",
+      "panel_ordinal": 120,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/121",
+      "panel_ordinal": 121,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/122",
+      "panel_ordinal": 122,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/123",
+      "panel_ordinal": 123,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/124",
+      "panel_ordinal": 124,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/125",
+      "panel_ordinal": 125,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/126",
+      "panel_ordinal": 126,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/127",
+      "panel_ordinal": 127,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/128",
+      "panel_ordinal": 128,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/129",
+      "panel_ordinal": 129,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/130",
+      "panel_ordinal": 130,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/131",
+      "panel_ordinal": 131,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/132",
+      "panel_ordinal": 132,
+      "reason": "no_qualifying_word_in_opening",
+      "reference_plan": [
+        13,
+        15,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "wikisplit/test/133",
+      "panel_ordinal": 133,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/134",
+      "panel_ordinal": 134,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/135",
+      "panel_ordinal": 135,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/136",
+      "panel_ordinal": 136,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/137",
+      "panel_ordinal": 137,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/138",
+      "panel_ordinal": 138,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/139",
+      "panel_ordinal": 139,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/140",
+      "panel_ordinal": 140,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/141",
+      "panel_ordinal": 141,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/142",
+      "panel_ordinal": 142,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/143",
+      "panel_ordinal": 143,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/144",
+      "panel_ordinal": 144,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/145",
+      "panel_ordinal": 145,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/146",
+      "panel_ordinal": 146,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/147",
+      "panel_ordinal": 147,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/148",
+      "panel_ordinal": 148,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/149",
+      "panel_ordinal": 149,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/150",
+      "panel_ordinal": 150,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/151",
+      "panel_ordinal": 151,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/152",
+      "panel_ordinal": 152,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/153",
+      "panel_ordinal": 153,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/154",
+      "panel_ordinal": 154,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/155",
+      "panel_ordinal": 155,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/156",
+      "panel_ordinal": 156,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/157",
+      "panel_ordinal": 157,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/158",
+      "panel_ordinal": 158,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/159",
+      "panel_ordinal": 159,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/160",
+      "panel_ordinal": 160,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/161",
+      "panel_ordinal": 161,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/162",
+      "panel_ordinal": 162,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/163",
+      "panel_ordinal": 163,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/164",
+      "panel_ordinal": 164,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/165",
+      "panel_ordinal": 165,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/166",
+      "panel_ordinal": 166,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/167",
+      "panel_ordinal": 167,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/168",
+      "panel_ordinal": 168,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/169",
+      "panel_ordinal": 169,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/170",
+      "panel_ordinal": 170,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/171",
+      "panel_ordinal": 171,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/172",
+      "panel_ordinal": 172,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/173",
+      "panel_ordinal": 173,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/174",
+      "panel_ordinal": 174,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/175",
+      "panel_ordinal": 175,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/176",
+      "panel_ordinal": 176,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/177",
+      "panel_ordinal": 177,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/178",
+      "panel_ordinal": 178,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/179",
+      "panel_ordinal": 179,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/180",
+      "panel_ordinal": 180,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/181",
+      "panel_ordinal": 181,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/182",
+      "panel_ordinal": 182,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/183",
+      "panel_ordinal": 183,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/184",
+      "panel_ordinal": 184,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/185",
+      "panel_ordinal": 185,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/186",
+      "panel_ordinal": 186,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/187",
+      "panel_ordinal": 187,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/188",
+      "panel_ordinal": 188,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/189",
+      "panel_ordinal": 189,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/190",
+      "panel_ordinal": 190,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/191",
+      "panel_ordinal": 191,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/192",
+      "panel_ordinal": 192,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/193",
+      "panel_ordinal": 193,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/194",
+      "panel_ordinal": 194,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/195",
+      "panel_ordinal": 195,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/196",
+      "panel_ordinal": 196,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/197",
+      "panel_ordinal": 197,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/198",
+      "panel_ordinal": 198,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/199",
+      "panel_ordinal": 199,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/200",
+      "panel_ordinal": 200,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/201",
+      "panel_ordinal": 201,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/202",
+      "panel_ordinal": 202,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/203",
+      "panel_ordinal": 203,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/204",
+      "panel_ordinal": 204,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/205",
+      "panel_ordinal": 205,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/206",
+      "panel_ordinal": 206,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/207",
+      "panel_ordinal": 207,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/208",
+      "panel_ordinal": 208,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/209",
+      "panel_ordinal": 209,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/210",
+      "panel_ordinal": 210,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/211",
+      "panel_ordinal": 211,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/212",
+      "panel_ordinal": 212,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/213",
+      "panel_ordinal": 213,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/214",
+      "panel_ordinal": 214,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/215",
+      "panel_ordinal": 215,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/216",
+      "panel_ordinal": 216,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/217",
+      "panel_ordinal": 217,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/218",
+      "panel_ordinal": 218,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/219",
+      "panel_ordinal": 219,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/220",
+      "panel_ordinal": 220,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/221",
+      "panel_ordinal": 221,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/222",
+      "panel_ordinal": 222,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/223",
+      "panel_ordinal": 223,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/224",
+      "panel_ordinal": 224,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/225",
+      "panel_ordinal": 225,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/226",
+      "panel_ordinal": 226,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/227",
+      "panel_ordinal": 227,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/228",
+      "panel_ordinal": 228,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/229",
+      "panel_ordinal": 229,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/230",
+      "panel_ordinal": 230,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/231",
+      "panel_ordinal": 231,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/232",
+      "panel_ordinal": 232,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/233",
+      "panel_ordinal": 233,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/234",
+      "panel_ordinal": 234,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/235",
+      "panel_ordinal": 235,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/236",
+      "panel_ordinal": 236,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/237",
+      "panel_ordinal": 237,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/238",
+      "panel_ordinal": 238,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/239",
+      "panel_ordinal": 239,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/240",
+      "panel_ordinal": 240,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/241",
+      "panel_ordinal": 241,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/242",
+      "panel_ordinal": 242,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/243",
+      "panel_ordinal": 243,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/244",
+      "panel_ordinal": 244,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/245",
+      "panel_ordinal": 245,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/246",
+      "panel_ordinal": 246,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/247",
+      "panel_ordinal": 247,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/248",
+      "panel_ordinal": 248,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/249",
+      "panel_ordinal": 249,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/250",
+      "panel_ordinal": 250,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/251",
+      "panel_ordinal": 251,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/252",
+      "panel_ordinal": 252,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/253",
+      "panel_ordinal": 253,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/254",
+      "panel_ordinal": 254,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/255",
+      "panel_ordinal": 255,
+      "reason": "unreachable",
+      "reference_plan": null
+    },
+    {
+      "id": "wikisplit/test/256",
+      "panel_ordinal": 256,
+      "reason": "unreachable",
+      "reference_plan": null
+    }
+  ],
+  "first_examples": {
+    "failure": null,
+    "gain_from_english": null,
+    "loss_from_english": null,
+    "success": null
+  },
+  "input_sha256": {
+    "artifacts/clause_splice/data/test.sources.zip": "f85ced0545d485dd1cfa25c694f8f49450eb170766c7423fc29baf45479e1ec1",
+    "artifacts/clause_splice/data/test.targets.zip": "4a2bac062c994a5083071fa4c3571607e16632718ae121c5e44ef42421ab39d5",
+    "ilm/visual_lm/clause_splice.py": "e52c1175c8212d34f17687cd39d3e49ad1204a4711a4227418f74061d28a7063",
+    "models/visual_clause_splice/model.pkl": "dcc79560951e0515d6bd7b61b18359cecb9ed1108996cd734951094c3bc634c0",
+    "references/evidence/clause_splice/emissions.json": "9fd9232750e1e37dd6bcc6f621d4d153726b6aae6d7d43e999f641b7ccfc2acd",
+    "references/evidence/clause_splice/fit.json": "3f19ab8b0bc990202a66fcc618c99b4d9238d0647fe4e864c0ead53b7c127fda",
+    "references/evidence/clause_splice/preparation.json": "e897bd0443c485ca7a3fa7558caa67045599281bc45f9bf6a84804749193e866",
+    "references/evidence/clause_splice/test.locators.jsonl.gz": "a7481f3a1487f76e144328ee07509b3e0b72c58ac055a68e5e1c035da53ee01b",
+    "references/visual_splice_specimens_protocol.md": "65b7e35dd61bc55a6536be2988d5b472f61d39d671aec43cebe2a82660499eb9",
+    "scripts/etym/prepare_clause_splice.py": "d3a91398454ad8a715a156b673bfbb652c8f3caee67b401a495a064a0220bd84",
+    "scripts/evaluate_visual_clause_split.py": "53528a37636ad5dcb05bf5daf0157d966468f38315942e7ea7d052f24c377dea",
+    "scripts/write_visual_clause_splice.py": "1b2a678037984b6b859b4bf01214fbcb5fd798fcc667530d5f5fa9200d6ef21b"
+  },
+  "parquet": "datasets/ilm_etym/glyphs/evobc_oracle.parquet",
+  "parquet_sha256": "c488e915105aa18da80d9425d058f860c01952df56c4c441c367b2882fd1644a",
+  "peak_rss_bytes": 935804928,
+  "plan_order": [
+    "cut",
+    "resume",
+    "start",
+    "end"
+  ],
+  "protocol_commit": "a58047ef",
+  "seconds": 1.5695762820541859,
+  "selected": 0,
+  "source_specimen_record": "references/evidence/visual_span_specimen/result.json",
+  "source_specimen_record_sha256": "f66c041f654724591e5a63d38c08000d6e1ed60ed67d2d98cf3f65acbff34656",
+  "specimens": [
+    {
+      "char": "言",
+      "foreground_pixels_64": 981,
+      "glyph_id": "evobc:08121_Book_OBC_L_6087.jpg",
+      "historical_in_literals": false,
+      "historical_ink_sha256": "6df2acb180add09c2946c4183adf48502430119e8126b00c1e91eadae90911a9",
+      "historical_png": "d5bd77bbd643487bbc08576139da5db040d49f98dca5b70a26dc24f40ece0f25",
+      "modern_in_literals": false,
+      "modern_ink_sha256": "ec0c9f19caffda46daf4ea60b5744400fff3df8261d23bdaa314ec2972e59720",
+      "modern_png": "16bf6993088afbd0e83171de24b850b205f93e2405f988435ff1c57e06bca83e",
+      "original_64_png": "2fdea68d895e9b6f90e68bbaa95c0ecc9b957b4f7a274c730029680e56db4a00",
+      "packed_bits_sha256": "70c873789bcae35f4ead1a53133864f08168fe4d6d1c9d85a3450ed8bb4c0079",
+      "parquet_row_zero_based": 61020,
+      "source": "EVOBC source 7",
+      "stage": "oracle"
+    },
+    {
+      "char": "中",
+      "foreground_pixels_64": 579,
+      "glyph_id": "evobc:00635_Book_OBC_L_1440.jpg",
+      "historical_in_literals": false,
+      "historical_ink_sha256": "9fdfdf0562808945bf2dc6439f9811e77390492b001c6c0f600fb52e9b5a4c57",
+      "historical_png": "5e810d6bde9ab3b992762ae4e8842e8869b50519eca92602db6e29f72513f382",
+      "modern_in_literals": false,
+      "modern_ink_sha256": "a629006d229a305514b1cf5a346af0aacd52fcdff9070deaef0c82dbbb16a0c6",
+      "modern_png": "eacb67935f27035a22a9b9100aa91c7da40fb4112d941169c4d2f4794eb6a8bb",
+      "original_64_png": "9f6d18db1178bccfaddba137ecf0f99e7480e41f210d42d0607bb17e5f9562d3",
+      "packed_bits_sha256": "144535d89fbf009c0cee1bec6990a464d554062e984db73885201385092f7c45",
+      "parquet_row_zero_based": 3062,
+      "source": "EVOBC source 7",
+      "stage": "oracle"
+    }
+  ],
+  "summary": {
+    "copy": {
+      "both_substitutions": {
+        "equals_substituted_english": 0,
+        "exact_reference": 0,
+        "once_in_each": 0
+      },
+      "by_view": {
+        "english": {
+          "equals_substituted_english": 0,
+          "exact_reference": 0,
+          "once_in_each": 0
+        },
+        "yan": {
+          "equals_substituted_english": 0,
+          "exact_reference": 0,
+          "once_in_each": 0
+        },
+        "zhong": {
+          "equals_substituted_english": 0,
+          "exact_reference": 0,
+          "once_in_each": 0
+        }
+      },
+      "english_vs_both": {
+        "both": 0,
+        "english_only": 0,
+        "historical_only": 0,
+        "neither": 0
+      }
+    },
+    "no_copy": {
+      "both_substitutions": {
+        "equals_substituted_english": 0,
+        "exact_reference": 0,
+        "once_in_each": 0
+      },
+      "by_view": {
+        "english": {
+          "equals_substituted_english": 0,
+          "exact_reference": 0,
+          "once_in_each": 0
+        },
+        "yan": {
+          "equals_substituted_english": 0,
+          "exact_reference": 0,
+          "once_in_each": 0
+        },
+        "zhong": {
+          "equals_substituted_english": 0,
+          "exact_reference": 0,
+          "once_in_each": 0
+        }
+      },
+      "english_vs_both": {
+        "both": 0,
+        "english_only": 0,
+        "historical_only": 0,
+        "neither": 0
+      }
+    },
+    "paired_both_substitutions": {
+      "both": 0,
+      "copy_only": 0,
+      "neither": 0,
+      "no_copy_only": 0
+    },
+    "plan_stability": {
+      "both_all_four": 0,
+      "yan": {
+        "all_four": 0,
+        "cut": 0,
+        "end": 0,
+        "resume": 0,
+        "start": 0
+      },
+      "zhong": {
+        "all_four": 0,
+        "cut": 0,
+        "end": 0,
+        "resume": 0,
+        "start": 0
+      }
+    }
+  },
+  "view_order": [
+    "english",
+    "yan",
+    "zhong"
+  ]
+}

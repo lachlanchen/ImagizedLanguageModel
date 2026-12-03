@@ -1,0 +1,382 @@
+{
+  "file": "Writing_a_second_clause_from_pictured_spans",
+  "language": "21af6929c59538733ac1374e939f2db09a0c5181bd04a15220166b3e58507053",
+  "fit": "3f19ab8b0bc990202a66fcc618c99b4d9238d0647fe4e864c0ead53b7c127fda",
+  "archive": "a1252fed6126acf5e869a6bea882a09a82bce23eee83b732233af10cbe9f3826",
+  "frozen": "0fa46ea1c4b1097d3a0873bb9dfee2570937d74778744adc79c136d4b0399789",
+  "support": "2b4d51720fdfe6d92d0defa8d954ac9ed7caa4455dd84f1dd918f71f47dd1686",
+  "history": "8a92f7c03e71928bad7d15f97656552001dbcdda47c4456b84fd8722480a53c7",
+  "training_coverage": {
+    "sha256": "c0f882fe871de5504d131529bb7fdd96d4c651a9735d79438c9f291b193f6a98",
+    "bank_pages": 32768,
+    "comparison_pages": 32768,
+    "source_copy": 338,
+    "union": 6144,
+    "both_fold_copy": 5324,
+    "strong_upper": 12803
+  },
+  "first": {
+    "no_copy": {
+      "gain": {
+        "case": "wikisplit/test/12",
+        "source": "21afbc1c212178ac615874826b0297e4c27bb635529c9dabe2975026b85ed80d",
+        "candidate": "9237c04c08109fd25f48731c0ea5cd802dca7d9625746faa88f38eaecf8fa82d",
+        "control": "f1f145e1591d1ecd0f1419344fc32a820695fb6a32c31d2dc09b82aadbb2ae04"
+      }
+    },
+    "ordered": {
+      "loss": {
+        "case": "wikisplit/test/19",
+        "source": "56a301e93ea1a6d9f4c723a5ee4346762507b200571ee0f973f4d15c9cd374c1",
+        "candidate": "98bbec22efb1b223bd53e1ae2a20e7eb15ac5118a418fb736c85ead2d9237529",
+        "control": "cf081f8ad764593784a06f06892a265b365038fab34a59f0c2323b9914c75d0c"
+      }
+    },
+    "boundary": {
+      "loss": {
+        "case": "wikisplit/test/2",
+        "source": "54065d9d570ce7cc7153de444182fe32f32a84497a9ceee10718f55ed13ffa5a",
+        "candidate": "58dddc1d799c4a59c237a7a68c6a16d3da33fb16f69e740cef64da31b16bd83f",
+        "control": "533a89a0ba8bc41a2b234c9857e9b29c1a834f274abfc9f22a8a1872c1368d41"
+      }
+    }
+  },
+  "agreement": {
+    "grammar": 122,
+    "meaning": 121
+  },
+  "conditions": {
+    "more_than_no_copy": false,
+    "more_than_ordered": false,
+    "fidelity": false,
+    "band_active": false
+  },
+  "table": [
+    [
+      "Writer",
+      "First",
+      "Second",
+      "Both",
+      "Grammar",
+      "Faithful",
+      "Both"
+    ],
+    [
+      "Copied opening",
+      "75",
+      "5",
+      "4",
+      "9",
+      "5",
+      "1"
+    ],
+    [
+      "Opening disabled",
+      "75",
+      "0",
+      "0",
+      "0",
+      "23",
+      "0"
+    ],
+    [
+      "Older ordered",
+      "20",
+      "3",
+      "1",
+      "6",
+      "24",
+      "4"
+    ],
+    [
+      "WikiSplit boundary",
+      "79",
+      "48",
+      "31",
+      "13",
+      "26",
+      "11"
+    ]
+  ],
+  "details": [
+    {
+      "original": "58916889dd656367d656f933942cd465b5946cb0db906abe7e3941501f189c83",
+      "member": "58916889dd656367d656f933942cd465b5946cb0db906abe7e3941501f189c83.png",
+      "case": "band",
+      "label": "Copied opening",
+      "crop": [
+        0,
+        64,
+        2048,
+        96
+      ],
+      "word_boxes_in_crop": [
+        [
+          0,
+          0,
+          96,
+          32
+        ],
+        [
+          128,
+          0,
+          256,
+          32
+        ]
+      ],
+      "display_sha256": "de0100048fc7d68f7f3d5e52fbc414baa1e86c52c72fea51c86d8f940861a931",
+      "box_css": [
+        14,
+        222.2,
+        60.300000000000004,
+        12.6
+      ]
+    },
+    {
+      "original": "c1a5dde0b772d94ea97c0a90d4bf920d9a6e1a31a25d7c7d79a987af9f7e2582",
+      "member": "c1a5dde0b772d94ea97c0a90d4bf920d9a6e1a31a25d7c7d79a987af9f7e2582.png",
+      "case": "band",
+      "label": "Opening disabled",
+      "crop": [
+        0,
+        64,
+        1920,
+        96
+      ],
+      "word_boxes_in_crop": [
+        [
+          0,
+          0,
+          128,
+          32
+        ]
+      ],
+      "display_sha256": "976e634cebb6281f227ec5a28d48313610d561d9dd61d08abd3592341877737e",
+      "box_css": [
+        174,
+        222.2,
+        27.0,
+        12.6
+      ]
+    },
+    {
+      "original": "fe0cf24ff009507b15147a8e61c7606aa43aa749efb818f5bdf4df51716dcb55",
+      "member": "fe0cf24ff009507b15147a8e61c7606aa43aa749efb818f5bdf4df51716dcb55.png",
+      "case": "band",
+      "label": "Older ordered",
+      "crop": [
+        0,
+        64,
+        2336,
+        96
+      ],
+      "word_boxes_in_crop": [
+        [
+          0,
+          0,
+          96,
+          32
+        ],
+        [
+          128,
+          0,
+          256,
+          32
+        ],
+        [
+          288,
+          0,
+          384,
+          32
+        ],
+        [
+          416,
+          0,
+          544,
+          32
+        ]
+      ],
+      "display_sha256": "cfcd590854b235baacd13d926b7247f48ccb818d419953a856e9f5235e41160d",
+      "box_css": [
+        334,
+        222.2,
+        134.1,
+        12.6
+      ]
+    },
+    {
+      "original": "f46088ea9cea915ed01181139b38e62e49973449fb680f2bae6bc82004fd1cfc",
+      "member": "f46088ea9cea915ed01181139b38e62e49973449fb680f2bae6bc82004fd1cfc.png",
+      "case": "band",
+      "label": "WikiSplit boundary",
+      "crop": [
+        0,
+        64,
+        2016,
+        96
+      ],
+      "word_boxes_in_crop": [
+        [
+          0,
+          0,
+          64,
+          32
+        ],
+        [
+          96,
+          0,
+          224,
+          32
+        ]
+      ],
+      "display_sha256": "e3ab0473f938b290a3702ef90a35b1445e66b7381bfd92c74dc534b57fd8c5f8",
+      "box_css": [
+        494,
+        222.2,
+        51.300000000000004,
+        12.6
+      ]
+    },
+    {
+      "original": "21afbc1c212178ac615874826b0297e4c27bb635529c9dabe2975026b85ed80d",
+      "member": "21afbc1c212178ac615874826b0297e4c27bb635529c9dabe2975026b85ed80d.png",
+      "case": "no_copy/first_gain",
+      "label": "Source",
+      "crop": [
+        0,
+        0,
+        2560,
+        96
+      ],
+      "word_boxes_in_crop": [],
+      "display_sha256": "0472bb30aac328f6f124bcab7f1f6e77f0a3ef4aac71836476680285fc9d446e",
+      "box_css": [
+        127,
+        268.0,
+        403.2372881355932,
+        37.0
+      ]
+    },
+    {
+      "original": "f1f145e1591d1ecd0f1419344fc32a820695fb6a32c31d2dc09b82aadbb2ae04",
+      "member": "f1f145e1591d1ecd0f1419344fc32a820695fb6a32c31d2dc09b82aadbb2ae04.png",
+      "case": "no_copy/first_gain",
+      "label": "Opening disabled",
+      "crop": [
+        0,
+        96,
+        2464,
+        128
+      ],
+      "word_boxes_in_crop": [],
+      "display_sha256": "b527af01273b68b18c4f6f629b2ba6819b03a45f390b65524c70fb05f4162efc",
+      "box_css": [
+        127,
+        309.66863406408095,
+        516.0,
+        15.66273187183811
+      ]
+    },
+    {
+      "original": "9237c04c08109fd25f48731c0ea5cd802dca7d9625746faa88f38eaecf8fa82d",
+      "member": "9237c04c08109fd25f48731c0ea5cd802dca7d9625746faa88f38eaecf8fa82d.png",
+      "case": "no_copy/first_gain",
+      "label": "Copied opening",
+      "crop": [
+        0,
+        96,
+        2464,
+        128
+      ],
+      "word_boxes_in_crop": [],
+      "display_sha256": "bfc48c9d359e716ebb3880e88116f1fc7dc355f5aac5ea38c72fe56ab70f961f",
+      "box_css": [
+        127,
+        332.89934533551553,
+        516.0,
+        15.201309328968904
+      ]
+    },
+    {
+      "original": "56a301e93ea1a6d9f4c723a5ee4346762507b200571ee0f973f4d15c9cd374c1",
+      "member": "56a301e93ea1a6d9f4c723a5ee4346762507b200571ee0f973f4d15c9cd374c1.png",
+      "case": "ordered/first_loss",
+      "label": "Source",
+      "crop": [
+        0,
+        0,
+        2528,
+        96
+      ],
+      "word_boxes_in_crop": [],
+      "display_sha256": "caeab8f579a8299414d831ba43708c9e1b0f700f299b65debfcdb4563aa22925",
+      "box_css": [
+        127,
+        383.0,
+        405.76271186440675,
+        38.0
+      ]
+    },
+    {
+      "original": "cf081f8ad764593784a06f06892a265b365038fab34a59f0c2323b9914c75d0c",
+      "member": "cf081f8ad764593784a06f06892a265b365038fab34a59f0c2323b9914c75d0c.png",
+      "case": "ordered/first_loss",
+      "label": "Older ordered",
+      "crop": [
+        0,
+        0,
+        2560,
+        160
+      ],
+      "word_boxes_in_crop": [],
+      "display_sha256": "ef810e1a2ba7fef9ab2b23dbcbd422e948c7620ed0adeea33b3df7ef7b4b7ae9",
+      "box_css": [
+        127,
+        425.0,
+        370.9565217391305,
+        54.00000000000001
+      ]
+    },
+    {
+      "original": "98bbec22efb1b223bd53e1ae2a20e7eb15ac5118a418fb736c85ead2d9237529",
+      "member": "98bbec22efb1b223bd53e1ae2a20e7eb15ac5118a418fb736c85ead2d9237529.png",
+      "case": "ordered/first_loss",
+      "label": "Copied opening",
+      "crop": [
+        0,
+        0,
+        2528,
+        160
+      ],
+      "word_boxes_in_crop": [],
+      "display_sha256": "0d30e69482ee40a5a3a7d03917f55715af415c5aa67ab1b62e61a34304f37ace",
+      "box_css": [
+        127,
+        483.0,
+        388.0879120879121,
+        54.0
+      ]
+    }
+  ],
+  "linked": {
+    "no_copy/first_gain/source.png": "21afbc1c212178ac615874826b0297e4c27bb635529c9dabe2975026b85ed80d",
+    "no_copy/first_gain/copy.png": "9237c04c08109fd25f48731c0ea5cd802dca7d9625746faa88f38eaecf8fa82d",
+    "no_copy/first_gain/no_copy.png": "f1f145e1591d1ecd0f1419344fc32a820695fb6a32c31d2dc09b82aadbb2ae04",
+    "ordered/first_loss/source.png": "56a301e93ea1a6d9f4c723a5ee4346762507b200571ee0f973f4d15c9cd374c1",
+    "ordered/first_loss/copy.png": "98bbec22efb1b223bd53e1ae2a20e7eb15ac5118a418fb736c85ead2d9237529",
+    "ordered/first_loss/ordered.png": "cf081f8ad764593784a06f06892a265b365038fab34a59f0c2323b9914c75d0c",
+    "boundary/first_loss/source.png": "54065d9d570ce7cc7153de444182fe32f32a84497a9ceee10718f55ed13ffa5a",
+    "boundary/first_loss/copy.png": "58dddc1d799c4a59c237a7a68c6a16d3da33fb16f69e740cef64da31b16bd83f",
+    "boundary/first_loss/boundary.png": "533a89a0ba8bc41a2b234c9857e9b29c1a834f274abfc9f22a8a1872c1368d41",
+    "band/source.png": "52c9024a01b68211186d627fe41419754392d2c6e830ce1298a7cba853e7fb62",
+    "band/copy.png": "58916889dd656367d656f933942cd465b5946cb0db906abe7e3941501f189c83",
+    "band/no_copy.png": "c1a5dde0b772d94ea97c0a90d4bf920d9a6e1a31a25d7c7d79a987af9f7e2582",
+    "band/ordered.png": "fe0cf24ff009507b15147a8e61c7606aa43aa749efb818f5bdf4df51716dcb55",
+    "band/boundary.png": "f46088ea9cea915ed01181139b38e62e49973449fb680f2bae6bc82004fd1cfc"
+  },
+  "outputs": {
+    ".pptx": "ad4e8628b8203b9d5bf56c42d7d5a485a89767e0c4666aa3a073a23b2b580a2c",
+    ".pdf": "b472cdcdbe0aa8ee7d49e6dba3b07a7416db44841888275dfa0fc393cfd5c03e",
+    ".png": "e9f29a68a91538f0a5ab4add5967b5901c36bdb503a7be5742c70a0a8e2cc7af"
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "a_audit_sha256": "0c09d53e15080567f27f3320b6eed8a2e4c745974ebea8303ded4bb5500513b9",
+  "attestation_sha256": "20732c237032e3dde039e40ca503e1d80d2773272d597ebcf1786ed5f8a62463",
+  "b_train_tokens": 339389076,
+  "command": "python scripts/e79_learner_over_like_text.py admit --data artifacts/e66b_like_text/B --also artifacts/e66b_like_text/A --keep-states all --bits BITS --recipe RECIPE",
+  "core_sha256": {
+    "ilm/__init__.py": "f030efab43de6fffe519572eae197852f8ab29b3a583095ea198ade243a961de",
+    "ilm/mixer.py": "e2550fd49776e32faee1ec08d9325f15bb9feef3ba1ede2025bb2f99ce8be63a",
+    "scripts/e79_learner_over_like_text.py": "52c9d26a21d106cab1ba52bce6745eec4fa8c2f81a9705937e3554070753fbf6"
+  },
+  "data_receipt_sha256": "bd2136e21adfda87432457ebf72033efcd0dc4193bc86d224c8e7c7d66969e4a",
+  "recipes": {
+    "e76": {
+      "24": {
+        "native": {
+          "admitted_bytes": 9282149840,
+          "admitted_gib": 8.645,
+          "disk_bytes_for_all_states": 77997989264,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 5637144576,
+            "fgh": 52428800,
+            "fvec": 26214400,
+            "fw": 52420608,
+            "fwm": 52420608,
+            "mtab": 33554432
+          },
+          "resource_plan_bytes": 12968437040,
+          "state_bytes": 5995546576,
+          "state_disk_bytes": 5999845328,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 80865495008,
+          "ram": 15032385536
+        }
+      },
+      "25": {
+        "native": {
+          "admitted_bytes": 14919294416,
+          "admitted_gib": 13.895,
+          "disk_bytes_for_all_states": 151280868752,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 11274289152,
+            "fgh": 52428800,
+            "fvec": 26214400,
+            "fw": 52420608,
+            "fwm": 52420608,
+            "mtab": 33554432
+          },
+          "resource_plan_bytes": 18605581616,
+          "state_bytes": 11632691152,
+          "state_disk_bytes": 11636989904,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 154148374496,
+          "ram": 20401094656
+        }
+      }
+    },
+    "e76s": {
+      "24": {
+        "native": {
+          "admitted_bytes": 9387007432,
+          "admitted_gib": 8.742,
+          "disk_bytes_for_all_states": 79361137960,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 5637144576,
+            "fgh": 52428800,
+            "fvs": 104857600,
+            "fw": 52420608,
+            "fwm": 52420608,
+            "mtab": 33554432
+          },
+          "resource_plan_bytes": 13073294632,
+          "state_bytes": 6100404168,
+          "state_disk_bytes": 6104702920,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 82228643704,
+          "ram": 15032385536
+        }
+      },
+      "25": {
+        "native": {
+          "admitted_bytes": 15024152008,
+          "admitted_gib": 13.992,
+          "disk_bytes_for_all_states": 152644017448,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 11274289152,
+            "fgh": 52428800,
+            "fvs": 104857600,
+            "fw": 52420608,
+            "fwm": 52420608,
+            "mtab": 33554432
+          },
+          "resource_plan_bytes": 18710439208,
+          "state_bytes": 11737548744,
+          "state_disk_bytes": 11741847496,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 155511523192,
+          "ram": 20401094656
+        }
+      }
+    },
+    "e76sr": {
+      "24": {
+        "native": {
+          "admitted_bytes": 9387007432,
+          "admitted_gib": 8.742,
+          "disk_bytes_for_all_states": 79361137960,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 5637144576,
+            "fgh": 52428800,
+            "fvs": 104857600,
+            "fw": 52420608,
+            "fwm": 52420608,
+            "mtab": 33554432
+          },
+          "resource_plan_bytes": 13073294632,
+          "state_bytes": 6100404168,
+          "state_disk_bytes": 6104702920,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 82228643704,
+          "ram": 15032385536
+        }
+      },
+      "25": {
+        "native": {
+          "admitted_bytes": 15024152008,
+          "admitted_gib": 13.992,
+          "disk_bytes_for_all_states": 152644017448,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 11274289152,
+            "fgh": 52428800,
+            "fvs": 104857600,
+            "fw": 52420608,
+            "fwm": 52420608,
+            "mtab": 33554432
+          },
+          "resource_plan_bytes": 18710439208,
+          "state_bytes": 11737548744,
+          "state_disk_bytes": 11741847496,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 155511523192,
+          "ram": 20401094656
+        }
+      }
+    },
+    "e77": {
+      "24": {
+        "native": {
+          "admitted_bytes": 10355891656,
+          "admitted_gib": 9.645,
+          "disk_bytes_for_all_states": 91956632872,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 5637144576,
+            "fgh": 52428800,
+            "fpv": 1073741824,
+            "fw": 52420608,
+            "fwm": 52420608,
+            "mtab": 33554432
+          },
+          "resource_plan_bytes": 14042178856,
+          "state_bytes": 7069288392,
+          "state_disk_bytes": 7073587144,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 94824138616,
+          "ram": 16106127360
+        }
+      },
+      "25": {
+        "native": {
+          "admitted_bytes": 15993036232,
+          "admitted_gib": 14.895,
+          "disk_bytes_for_all_states": 165239512360,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 11274289152,
+            "fgh": 52428800,
+            "fpv": 1073741824,
+            "fw": 52420608,
+            "fwm": 52420608,
+            "mtab": 33554432
+          },
+          "resource_plan_bytes": 19679323432,
+          "state_bytes": 12706432968,
+          "state_disk_bytes": 12710731720,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 168107018104,
+          "ram": 21474836480
+        }
+      }
+    },
+    "e78": {
+      "24": {
+        "native": {
+          "admitted_bytes": 10460749248,
+          "admitted_gib": 9.742,
+          "disk_bytes_for_all_states": 93319781568,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 5637144576,
+            "fgh": 52428800,
+            "fpv": 1073741824,
+            "fvs": 104857600,
+            "fw": 52420608,
+            "fwm": 52420608
+          },
+          "resource_plan_bytes": 14147036448,
+          "state_bytes": 7174145984,
+          "state_disk_bytes": 7178444736,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 96187287312,
+          "ram": 16106127360
+        }
+      },
+      "25": {
+        "native": {
+          "admitted_bytes": 16097893824,
+          "admitted_gib": 14.992,
+          "disk_bytes_for_all_states": 166602661056,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 11274289152,
+            "fgh": 52428800,
+            "fpv": 1073741824,
+            "fvs": 104857600,
+            "fw": 52420608,
+            "fwm": 52420608
+          },
+          "resource_plan_bytes": 19784181024,
+          "state_bytes": 12811290560,
+          "state_disk_bytes": 12815589312,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 169470166800,
+          "ram": 21474836480
+        }
+      }
+    },
+    "e78r": {
+      "24": {
+        "native": {
+          "admitted_bytes": 10460749248,
+          "admitted_gib": 9.742,
+          "disk_bytes_for_all_states": 93319781568,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 5637144576,
+            "fgh": 52428800,
+            "fpv": 1073741824,
+            "fvs": 104857600,
+            "fw": 52420608,
+            "fwm": 52420608
+          },
+          "resource_plan_bytes": 14147036448,
+          "state_bytes": 7174145984,
+          "state_disk_bytes": 7178444736,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 96187287312,
+          "ram": 16106127360
+        }
+      },
+      "25": {
+        "native": {
+          "admitted_bytes": 16097893824,
+          "admitted_gib": 14.992,
+          "disk_bytes_for_all_states": 166602661056,
+          "largest_arrays": {
+            "Rb": 69206016,
+            "bcell": 67108864,
+            "cell": 11274289152,
+            "fgh": 52428800,
+            "fpv": 1073741824,
+            "fvs": 104857600,
+            "fw": 52420608,
+            "fwm": 52420608
+          },
+          "resource_plan_bytes": 19784181024,
+          "state_bytes": 12811290560,
+          "state_disk_bytes": 12815589312,
+          "states_to_keep": 11,
+          "stream_bytes": 2716161184
+        },
+        "station": {
+          "disk": 169470166800,
+          "ram": 21474836480
+        }
+      }
+    }
+  },
+  "scope": "Native allocation-only CLI on actual sealed B and A. Numerical E77/E78 certificates alone choose the recipe. Recheck the selected arms and actual available resources at activation."
+}

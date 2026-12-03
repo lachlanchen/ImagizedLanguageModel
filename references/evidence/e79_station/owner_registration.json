@@ -1,0 +1,118 @@
+{
+  "activation": "artifacts/e79_station/activation.json",
+  "allocation_only_core_commit": "1de5cef8",
+  "core_attestation": "artifacts/e79_station/core_attestation.json",
+  "earlier_cpu_cost": {
+    "cpu_seconds": 28725.250371030997,
+    "scope": "E74 field at scale, historical machine and layout. E79 wall time is unmeasured.",
+    "sha256": "0ca9b80952df83269bae3eac6c0aa492fe954563edb09c1dafef1437b7d4151f",
+    "source": "references/evidence/e74_field_at_scale/result.json",
+    "tokens": 298838002
+  },
+  "initial_probe_core_commit": "de5824bc",
+  "original_core_commit": "de5824bce41d8ede31d99d3627cc5403e279c8f2",
+  "protocol_commit": "25060e21",
+  "resources": {
+    "also": "A",
+    "bits_serial": [
+      24,
+      25
+    ],
+    "keep_states": "all",
+    "post_visual_reserve_GiB": 8,
+    "threads": 1,
+    "visual_ram_and_disk_reserve_GiB": 48
+  },
+  "shape_budget_at_verified_B": {
+    "e76": {
+      "24": {
+        "checkpoint_and_trace_bytes": 79299661792,
+        "p5_bytes": 9282149840,
+        "state_bytes": 5995546576
+      },
+      "25": {
+        "checkpoint_and_trace_bytes": 152582541280,
+        "p5_bytes": 14919294416,
+        "state_bytes": 11632691152
+      }
+    },
+    "e76s": {
+      "24": {
+        "checkpoint_and_trace_bytes": 80662810488,
+        "p5_bytes": 9387007432,
+        "state_bytes": 6100404168
+      },
+      "25": {
+        "checkpoint_and_trace_bytes": 153945689976,
+        "p5_bytes": 15024152008,
+        "state_bytes": 11737548744
+      }
+    },
+    "e77": {
+      "24": {
+        "checkpoint_and_trace_bytes": 93258305400,
+        "p5_bytes": 10355891656,
+        "state_bytes": 7069288392
+      },
+      "25": {
+        "checkpoint_and_trace_bytes": 166541184888,
+        "p5_bytes": 15993036232,
+        "state_bytes": 12706432968
+      }
+    },
+    "e78": {
+      "24": {
+        "checkpoint_and_trace_bytes": 94621454096,
+        "p5_bytes": 10460749248,
+        "state_bytes": 7174145984
+      },
+      "25": {
+        "checkpoint_and_trace_bytes": 167904333584,
+        "p5_bytes": 16097893824,
+        "state_bytes": 12811290560
+      }
+    }
+  },
+  "shape_measurement_core_commit": "a984c7fd",
+  "sizing": "Allocated layout from shape_plan.json, updated for the verified B length. Reset does not change array size. Runtime admission uses the attested core on B plus A and includes extra disk and memory. Each arm retains eleven evaluations.",
+  "source_sha256": {
+    "references/evidence/e66b_like_text/split_a.json": "0c09d53e15080567f27f3320b6eed8a2e4c745974ebea8303ded4bb5500513b9",
+    "references/evidence/e79_station/allocation_only.json": "7423e232bf2d5b7d72de322212d605dbfc664908d1a7d9e0ef380310b75c95ab",
+    "references/evidence/e79_station/attested_core_probe.json": "d9d17ab8868d7dd6e7497caefa592fc1676a58f582a8dd83852447b41266c9f7",
+    "references/evidence/e79_station/initial_core_probe.json": "8f6fc0245daca803425dbbfea1ae03b7277e937dac1ca593f0f04e4ac957854a",
+    "references/evidence/e79_station/prepare_b.sh": "4408e5367d027ed896894426f5bbbd1d9491a201ec63df6ab8d50beb2df232b5",
+    "references/evidence/e79_station/setting_b_data.json": "bd2136e21adfda87432457ebf72033efcd0dc4193bc86d224c8e7c7d66969e4a",
+    "references/evidence/e79_station/shape_plan.json": "e1d93db9098ec2da4d320601d157ac63cb83f6ac5647c538bf45f6c8e28ce610",
+    "references/evidence/e79_station/verify_b.py": "1d0c2df94324e6b2cf39bcbe8ce50143bd29507e5855a35c29264902b6572126",
+    "references/learner_over_like_text_protocol.md": "d2ebb42c153ba4afb9feb1d22fca02d87bfc61cb427502b32088d2d7fcf7b001",
+    "references/pair_vectors_protocol.md": "d9dae960e4320557c22c9236727ba381e5cefa67991c6b60531067b9dc66796d",
+    "references/scale_vectors_protocol.md": "cb3bce9faee45ebae947dfe876e6c97057a941e01a349c2ccde980fd56e220ba",
+    "references/training_beside_the_mixer_like_text_protocol.md": "85b5ee4481da4602fb2645a59c6a1d1f42921c64834cc920f6dd0badfab6e20f",
+    "scripts/e64_view_mixer.py": "c45db061e9ffc0016fcf2aad1f8c7c40ed465b145b87426cb57fe8de899cbb96",
+    "scripts/e77_pair_vectors.py": "fbb97f2185cdafe24ee61c9e7dd927f260eea4da2f48d0b5db14556a67c8620f",
+    "scripts/e78_scale_vectors.py": "0b2a82b65e17ccb9e29e1d348660c254d6f29eb4eee0097d1673702311798b46",
+    "scripts/e79_station_certs.py": "fac911ae08bcd5b12cd1a78db0a8251ef909592d88829bc2a9e61989ddaca9ac",
+    "scripts/e79_station_owner.py": "0acf547837dffd53127f12d94992d97aceeecdd8cb7cdaa9ba2eeb40d5ad1367",
+    "scripts/e79_station_probe.py": "b8a9d200c87e800aa5c1609e1d7052d39a0ba735839600ffc952832ce950f609",
+    "scripts/e79_station_sizes.py": "fb9bf003bca1ed5109ac8a20947cfec520c8fb2fb25b47a06701104c146f6363",
+    "scripts/gpu/held_out_roster.py": "154d5af8ffee31c5b60fa010bda472ef7183bc2ce4d08adb9ea25dd3fc0b22d1",
+    "scripts/gpu/prepare_like_text.py": "ae0ebc0efd445dda3238d9545191bf9016b39eab59effd4ba7e4cded6090812e",
+    "scripts/start_e79_station.sh": "e8d121ea508a01b2e6d7ec41bc30d3583bc294b416fbffc55f469f8350dfc11b",
+    "tests/test_e79_station_owner.py": "1da62bfe133e119d01ed1124ccec0cf0ee26401ddd81eab718680e6179c68037"
+  },
+  "tmux": "ilm-e79-cpu",
+  "train_tokens": 339389076,
+  "upstream": {
+    "branches": [
+      "claude/repo-review-o8tuzn",
+      "main"
+    ],
+    "interval_seconds": 900,
+    "origin_fetch_url_sha256": "445d8d4148f98774e99e21b7bf5ad12b75f8c813efba61216dd3c961c5ca90a7",
+    "registered_result_paths": [
+      "references/evidence/e77_pair_vectors/result.json",
+      "references/evidence/e78_scale_vectors/result.json"
+    ],
+    "remote": "origin"
+  }
+}
