@@ -266,7 +266,7 @@ def _count(cell, i, ck, y, L, fold):
 
 @njit(cache=True)
 def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, nodes, child, root, offs, pref, wordk, chain, auxc, vbits, start, anchor, letter, content,
-         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, bcell, wb_prev, wb_own, curp, bfam, fcell, wf_prev, wf_own, wcell, ww_prev, ww_own, mvecs, mplanes, mvec, mstate, fvec, fdec, fstate, fw, fkind, fgw, fwm, fgh, fpv, ftv, fwv, fgh2, fvs, aq, ak, ab, tg, tb, ta, hw, hb, hv, learn):
+         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, bcell, wb_prev, wb_own, curp, bfam, fcell, wf_prev, wf_own, wcell, ww_prev, ww_own, mvecs, mplanes, mvec, mstate, fvec, fdec, fstate, fw, fkind, fgw, fwm, fgh, fpv, ftv, fwv, fgh2, fvs, aq, ak, ab, tg, tb, ta, hidw, hidb, hidv, learn):
     V = offs.shape[0]
     L, fold, match_min, refine, gap, word_min = par[0], par[1], par[2], par[3], par[4], par[5]
     lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
@@ -311,7 +311,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
     TK = tg.shape[0] if (FLD == 1 and tg.shape[1] > 1) else 0  # topics: shares that are a softmax of linear readings of the field; each topic has a term of its own for every question
     TOP = 1 if TK > 0 else 0
     tlr, tglr, TGX = par[27] * 1e-6, par[28] * 1e-6, par[29]
-    HH = hw.shape[0] if (FLD == 1 and hw.shape[1] > 1) else 0  # hidden units between the field and the questions
+    HH = hidw.shape[0] if (FLD == 1 and hidw.shape[1] > 1) else 0  # hidden units between the field and the questions
     hlr, hwlr = par[30] * 1e-6, par[31] * 1e-6
     hh, hgr = np.zeros(max(HH, 1)), np.zeros(max(HH, 1))
     tw, tw0 = np.zeros(max(TK, 1)), np.zeros(max(TK, 1))
@@ -532,9 +532,9 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                         fx[o + i] = aat[h, i] * nn
         if HH > 0:  # the hidden units' values for this sign
             for k in range(HH):
-                z = hb[k]
+                z = hidb[k]
                 for i in range(FX):
-                    z += hw[k, i] * fx[i]
+                    z += hidw[k, i] * fx[i]
                 hh[k] = np.tanh(z)
                 hgr[k] = 0.0
         if TOP == 1:  # the shares of the topics before this sign: a softmax of linear readings of the field
@@ -770,7 +770,7 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                         zf += fwm[j, i] * fgh[lsg, i] * fx[i]
                 if HH > 0:  # and what the hidden units say
                     for k in range(HH):
-                        zf += hv[j, k] * hh[k]
+                        zf += hidv[j, k] * hh[k]
                 x[NI - 1 - TOP] = _clip(s0 + zf, 14.0)
                 if TOP == 1:  # each topic's own estimate, mixed by the shares as they stand after the questions answered so far
                     pm = 0.0
@@ -994,8 +994,8 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     if HH > 0:  # the question's reading of the hidden units steps, and says what it wanted of them
                         eh = ef / flr
                         for k in range(HH):
-                            hgr[k] += eh * hv[j, k]
-                            hv[j, k] += hlr * eh * hh[k]
+                            hgr[k] += eh * hidv[j, k]
+                            hidv[j, k] += hlr * eh * hh[k]
                     for i in range(FX):
                         fw[j, i] += ef * fx[i]
                     if FG == 1:
@@ -1132,11 +1132,11 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                 dk = hgr[k] * (1.0 - hh[k] * hh[k])
                 if FL > 0:
                     for i in range(FX):
-                        gx[i] += dk * hw[k, i]
+                        gx[i] += dk * hidw[k, i]
                 dk *= hwlr
-                hb[k] += dk
+                hidb[k] += dk
                 for i in range(FX):
-                    hw[k, i] += dk * fx[i]
+                    hidw[k, i] += dk * fx[i]
         if FL > 0 and learn:  # the vectors of the last FL signs take a step along what the readouts wanted of the field, each by its weight in it
             for sc in range(FS):
                 dt = 0.0
