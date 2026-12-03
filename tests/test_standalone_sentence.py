@@ -75,3 +75,13 @@ def test_wider_title_path_can_be_learned_from_distinct_given_names():
     assert key not in writers[0].rules
     assert dict(writers[1].rules[key][1])[full] == 2
     assert writers[1].wider_title_items == 2
+
+
+def test_select_span_requires_explicit_choice_for_a_repeated_sentence():
+    from scripts.prepare_standalone_page import select_span
+
+    paragraph = "Same. Same."
+    with pytest.raises(ValueError, match="more than once"):
+        select_span(paragraph, "Same.", None)
+    assert select_span(paragraph, None, (6, 11)) == (6, 11)
+    assert select_span("甲。乙。", "乙。", None) == (2, 4)
