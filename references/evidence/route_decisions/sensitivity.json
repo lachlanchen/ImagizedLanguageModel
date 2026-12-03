@@ -1,0 +1,63 @@
+{
+ "source": "references/evidence/subject_route/ink_events.jsonl.gz",
+ "predicates": 4868,
+ "shared_subject": 176,
+ "missed_links": 94,
+ "missed_with_the_right_donor_as_best_link": 82,
+ "gap_direct_minus_right_link": {
+  "quantiles": {
+   "0.1": 0.05369043411521099,
+   "0.25": 0.15513447948369802,
+   "0.5": 0.6193827731217871,
+   "0.75": 0.8424606524840128,
+   "0.9": 0.9630445237836351
+  },
+  "below_0_05": 8,
+  "below_0_15": 20,
+  "above_0_5": 45
+ },
+ "direct_predicates_right_through_the_direct_route": 3361,
+ "by_kept_share": [
+  {
+   "kept_share": 1.0,
+   "reach": 0,
+   "risk_upper": 7
+  },
+  {
+   "kept_share": 0.95,
+   "reach": 8,
+   "risk_upper": 10
+  },
+  {
+   "kept_share": 0.9,
+   "reach": 12,
+   "risk_upper": 14
+  },
+  {
+   "kept_share": 0.85,
+   "reach": 20,
+   "risk_upper": 16
+  },
+  {
+   "kept_share": 0.8,
+   "reach": 22,
+   "risk_upper": 18
+  },
+  {
+   "kept_share": 0.7,
+   "reach": 27,
+   "risk_upper": 23
+  },
+  {
+   "kept_share": 0.6,
+   "reach": 32,
+   "risk_upper": 27
+  },
+  {
+   "kept_share": 0.5,
+   "reach": 37,
+   "risk_upper": 39
+  }
+ ],
+ "note": "a sensitivity reading of held outputs; the kept share has to be fixed on training or development predicates before any held predicate is scored with it"
+}
