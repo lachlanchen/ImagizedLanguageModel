@@ -1,0 +1,181 @@
+{
+  "split": "train",
+  "counts": {
+    "retained_notes": 9710,
+    "no_spelling": 5794,
+    "multiple_spellings": 311
+  },
+  "eligible_notes": 3605,
+  "eligible_heads": 3498,
+  "spelling_and_division_only": 1786,
+  "fields_disagree_on_present_sets": 1881,
+  "summary": {
+    "lemma": {
+      "missing": {
+        "notes": 3605,
+        "heads": 3498
+      },
+      "unique": {
+        "notes": 0,
+        "heads": 0
+      },
+      "ambiguous": {
+        "notes": 0,
+        "heads": 0
+      },
+      "matched": {
+        "notes": 0,
+        "heads": 0
+      },
+      "uniquely_matched": {
+        "notes": 0,
+        "heads": 0
+      }
+    },
+    "shuowen": {
+      "missing": {
+        "notes": 3,
+        "heads": 3
+      },
+      "unique": {
+        "notes": 3598,
+        "heads": 3492
+      },
+      "ambiguous": {
+        "notes": 4,
+        "heads": 3
+      },
+      "matched": {
+        "notes": 3011,
+        "heads": 3002
+      },
+      "uniquely_matched": {
+        "notes": 3007,
+        "heads": 2999
+      }
+    },
+    "exchanged_shuowen": {
+      "missing": {
+        "notes": 4,
+        "heads": 4
+      },
+      "unique": {
+        "notes": 3598,
+        "heads": 3491
+      },
+      "ambiguous": {
+        "notes": 3,
+        "heads": 3
+      },
+      "matched": {
+        "notes": 9,
+        "heads": 9
+      },
+      "uniquely_matched": {
+        "notes": 9,
+        "heads": 9
+      }
+    },
+    "unihan": {
+      "missing": {
+        "notes": 225,
+        "heads": 215
+      },
+      "unique": {
+        "notes": 2230,
+        "heads": 2184
+      },
+      "ambiguous": {
+        "notes": 1150,
+        "heads": 1099
+      },
+      "matched": {
+        "notes": 2113,
+        "heads": 2105
+      },
+      "uniquely_matched": {
+        "notes": 1406,
+        "heads": 1404
+      }
+    },
+    "exchanged_unihan": {
+      "missing": {
+        "notes": 236,
+        "heads": 224
+      },
+      "unique": {
+        "notes": 2203,
+        "heads": 2133
+      },
+      "ambiguous": {
+        "notes": 1166,
+        "heads": 1141
+      },
+      "matched": {
+        "notes": 12,
+        "heads": 12
+      },
+      "uniquely_matched": {
+        "notes": 6,
+        "heads": 6
+      }
+    },
+    "union": {
+      "missing": {
+        "notes": 0,
+        "heads": 0
+      },
+      "unique": {
+        "notes": 1722,
+        "heads": 1688
+      },
+      "ambiguous": {
+        "notes": 1883,
+        "heads": 1810
+      },
+      "matched": {
+        "notes": 3131,
+        "heads": 3114
+      },
+      "uniquely_matched": {
+        "notes": 1522,
+        "heads": 1518
+      }
+    },
+    "exchanged_union": {
+      "missing": {
+        "notes": 1,
+        "heads": 1
+      },
+      "unique": {
+        "notes": 1703,
+        "heads": 1647
+      },
+      "ambiguous": {
+        "notes": 1901,
+        "heads": 1850
+      },
+      "matched": {
+        "notes": 16,
+        "heads": 16
+      },
+      "uniquely_matched": {
+        "notes": 6,
+        "heads": 6
+      }
+    }
+  },
+  "passes": {
+    "shuowen": true,
+    "unihan": false
+  },
+  "sha256": {
+    "datasets/ilm_etym/zh/shuowen.jsonl.gz": "862a8878b3af0247e29403c21030c121582e738d875b759048ed5c8bfd2ba944",
+    "datasets/ilm_etym/zh/unihan.jsonl.gz": "526af50a543bae54958a2dbf962c1e514e9a96e9bd8d23524319706bd82945eb",
+    "references/evidence/duan_commentary/train.sources.jsonl.gz": "f9a3de60a5f9baf934a0dc1de927ddc47a753ac253de2f91e8e42445899d7ac6",
+    "references/duan_pronunciation_sources_protocol.md": "7322298bbe92c4e132df1535ede98d4b4c2bdfc759800748de38cb92e23ba125",
+    "datasets/ilm_etym/zh/shuowen_duan_notes.jsonl.gz": "6588a4c0d914e84cade347733cbe41e6ed737c76208ea03f5e594359b679e3f7",
+    "scripts/etym/duan_pronunciation_sources.py": "8df2d2ca5a6de8924c6ded3c8f8cb1a731541446c6480d412cb194c34175e07f"
+  },
+  "ledger_sha256": "5c85113d9dab76f4950113ac333934d2d2a370c9783b3d9c0c40049fb1a3ffe5"
+}
