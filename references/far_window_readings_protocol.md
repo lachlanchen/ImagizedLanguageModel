@@ -48,3 +48,8 @@ Kinds, not tokens; kinds of the next sign by topic, which is what far signs spea
 ## Resources
 
 One thread at the lowest priority beside E71 and E80b. A stream of 285 million kinds (0.6 GB), under 3 GB in all; about 5 × 10^12 multiply-adds for a quadratic fit of one window; under four hours of wall clock.
+
+## Recorded change before any real position was read (3 December 2026)
+
+The check of the estimator was run as registered (256 blocks, 4,096 steps, step 0.002) and did not pass: on the synthetic stream the fitted quadratic reading recovered 75.0% of the planted difference (0.0662 of 0.0883 bits; the bar is 80%), while the fitted linear reading was 0.0006 bits above the linear reading with eight times the steps (the bar is 0.002). Its record is kept as `references/evidence/e82_far_window_readings/check_first.json`. An exploration on the synthetic stream alone (a quarter of the blocks) showed that a larger step or smaller minibatches make the quadratic fit worse, so the number of steps was doubled with everything about a step unchanged: 512 blocks of 2^16 positions drawn from the same fitting stretch with the same seed, read once, 8,192 steps of 4,096 positions, the step still falling linearly from 0.002 to zero. This is the one change the protocol allows. The check is repeated with it; the measurement uses whatever setting passes, for every window and reading alike.
+

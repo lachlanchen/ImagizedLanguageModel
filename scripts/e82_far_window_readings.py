@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 EVID = ROOT / "references/evidence/e82_far_window_readings"
 TURNS = 6
 FIT_END = 1 << 28
-BLOCK, BLOCKS, BATCH, STEPS = 1 << 16, 256, 4096, 4096
+BLOCK, BLOCKS, BATCH, STEPS = 1 << 16, 512, 4096, 8192  # the first check (256 blocks, 4,096 steps) recovered 75% of the planted difference; the number of steps was doubled as the protocol allows (check_first.json)
 SCORE = (281018368, 285212672)
 REACH = 64
 WINDOWS = {"2": [16, 24], "4": list(range(16, 20)), "8": list(range(16, 24)), "16": list(range(16, 32)), "32": list(range(16, 48)), "49": list(range(16, 65))}
