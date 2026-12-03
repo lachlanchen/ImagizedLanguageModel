@@ -85,107 +85,6 @@ Language models learn from the identities of symbols, by gradient descent over m
 \par}
 
 
-\begin{table*}[t]
-\centering
-\sffamily\fontsize{7.2}{8.8}\selectfont
-\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Test} & \textbf{Question registered before the test} & \textbf{Outcome} \\
-\midrule
-E3 & Does a transformer given 16 times the count reader's training budget match it on English? & No: 17.1\% of next words against 22.3\% \\
-E4 & Does a pixel lexicon beat a table for Chinese? & No overall ($+$1.32 bits); yes on unseen characters ($-$19.8 bits) \\
-E5 & Is the pixel advantage in English on inflected forms? & No: $-$0.001 nats ($-$0.060 to 0.049); the gain is on words seen 10 to 999 times \\
-E6 & Can the count memory be pruned at matched quality? & Yes: 7.3 times smaller; loss $-$0.0002 nats ($-$0.0039 to $+$0.0035) \\
-E7 & Does a copy gate that sees page statistics help? & No: no score moved beyond its interval \\
-E11 & Does a pixel model add more to counts than a table model does? & No overall ($+$0.062 bits; 0.044 to 0.083); yes on unseen characters ($-$6.7 bits) \\
-E11b & Does a two-million-parameter transformer given ten scheduled passes reach the count memory on Chinese Wikipedia? & It ends level with it and not below: \nTLastBits{} against \nKNBits{} after \nTLastCPU{} CPU-seconds of training (difference $\nTMinusKN$; $\nTMinusKNLo$ to $\nTMinusKNHi$). By the protocol's accounting in wall-clock time the ratio is reported as more than 950; in CPU-seconds it is more than \nFrontZhLower{} \\
-E12a & Does the pixel reader survive a change of typeface? & No: $+$4.8 bits in a serif face \\
-E12b & Does training on text discover radicals? & No: nearest-neighbour radical accuracy is 77\% for raw pixels, 75\% untrained, 66\% trained \\
-E12c & Does a reader of two characters per position stay within 0.2 bits of the one-character reader? & Yes: \nChunkGain{} bits better with half the body positions per character \\
-E12d & Does training the pixel lexicon on several faces make it independent of the face? & No: \nMultiGap{} bits lost in an unseen serif face (one training face: \nMultiGapOne; bar 0.5) after \nMultiHours{} hours of training \\
-E12e & Is nearest-shape recognition enough for a two-part reader? & No: $+$1.41 bits against a bar of 0.5 \\
-E13 & Does a lexicon that reads glyphs beat a table on unseen and rare cuneiform signs, and find sign families? & Yes: $-$\nCunGlyphUnseen{} and $-$\nCunGlyphRare{} bits per sign (6 and 48 targets); families at \nCunFamily\% against a base rate of \nCunFamilyBase\%; worse by \nCunGlyphMid{} bits on signs seen 100 to 999 times \\
-E14 & Do a page cache and exact-match copying pay at the level of the sign? & Yes: $-$0.218 bits in Chinese, $-$0.090 in cuneiform \\
-E14d & Does longest-match copying add more? & No: $-$0.000 bits; not adopted \\
-E15 & Does a learned correction add to the count system? & Table: no (\nTiltTable{} bits against \nTiltBase). Pixels: yes by the rule, by \nTiltPixelGain{} bits (\nTiltPixelGainLo--\nTiltPixelGainHi) for \nTiltCPU{} CPU-seconds; inside the hybrid pixels beat the table by \nTiltUnseen{} bits on unseen characters and \nTiltRare{} on rare ones \\
-E17 & Is the change of form learnable for unseen characters? & Yes: 25.6 times raw pixels for seal, 5.6 for clerical \\
-E17 & Does the modern memory read a seal page within 1 bit? & No: $+$3.45 bits \\
-E18 & Can word boundaries be found from counts of letters alone? & Yes: boundary F1 0.78 against 0.39 for the best baseline \\
-E19 & Does context read what shape alone cannot, on both pages? & \nReadDecisionContext: seal \nReadSealBoth\% against \nReadSealShape\% and \nReadSealContext\%; clerical \nReadClericalBoth\% against \nReadClericalShape\% and \nReadClericalContext\% \\
-E19 & Is the seal page then read within 1 bit? & \nReadDecisionSeal: $+$\nReadSealAbove{} bits \\
-E20 & Does the phonetic part of a character carry its sound? & Yes: \nSoundMandarinBits{} bits of the Mandarin syllable \\
-E20 & Is the hint sharper for older stages of the language? & No: the share of uncertainty removed is \nSoundOldMinusMandarin{} points lower for Old Chinese than for Mandarin \\
-E21 & Can the order of seven stages be recovered from shape? & Partly: exact for the six historical stages; rank \nChronoSevenRank{} of \nChronoSevenOrders{} with print added \\
-E22 & Does a power law fixed in advance predict larger count memories? & Within 0.06 bits at three sizes; the fourth exceeded the memory ceiling \\
-E23 & Do radical classes help a learner that only counts? & Yes by the rule, by 0.003 bits ($-$0.005 to $-$0.002): too small to matter \\
-E24 & Does pooling a sign's occurrences by hard votes help reading? & No: the seal page falls to \nHardSeal\% and the clerical page to \nHardClerical\% \\
-E25 & Do meaning images built by counting agree with the meaning part of a shape? & No by the registered measure (\nMeaningBits{} bits); neighbours name the part for \nMeaningVote\% against \nMeaningMajority\% by chance \\
-E26 & Do classes of similar meaning help a learner that only counts? & Yes, by \nClassGain{} bits (\nClassGainSmall{} with $2^{18}$ characters): too small, and shrinking with data \\
-E27 & Does decipherment by expectation--maximization with a shape prior help? & \nDecipherDecision: seal \nDecipherSeal\% and clerical \nDecipherClerical\% read; seal page within 1 bit: \nDecipherSealBar{} ($+$\nDecipherSealAbove) \\
-E28 & Does reading contexts by meaning class raise the learning exponent? & \nSoftExponent: a gain of \nSoftGain{} bits at full data \\
-E29 & Does copying from the whole training text at any length raise the exponent? & \nCorpusExponent: a gain of \nCorpusGain{} bits at $2^{23}$ characters against \nCorpusGainSmall{} at $2^{18}$; exponent \nCorpusGamma{} against \nCorpusGammaBase \\
-E30 & Does a layer trained on seven faces read unseen faces? & Print with context, yes (99.1\% of tokens); by the registered bars no; cursive faces no \\
-E31 & Does copying at every length keep its lead as the text grows to $2^{26}$ characters? & \nSuffixDecision: gains of \nSuffixGainA, \nSuffixGainB, \nSuffixGainC{} and \nSuffixGainD{} bits; \nSuffixBits{} against \nSuffixBase{} bits per character \\
-E32 & Is feeling readable from meaning images built by counting? & Yes at this size: area under the curve \nValenceAUC{} (\nValenceLo--\nValenceHi) on \nValenceHeld{} held-out characters; \nValenceShuffled{} with the images shuffled \\
-E33 & Does one trained layer read print, handwriting and old scripts? & No: handwriting \nNetHandContextTokens\% of tokens with context (bar missed); one of six historic stages \\
-E34 & Does tilting the count memory by an image of the page help? & \nPageDecision: \nPageGain{} bits at $2^{23}$ characters (\nPageGainSmall{} at $2^{19}$, \nPageGainMid{} at $2^{21}$); shuffled images $-$\nPageShuffled; as an added expert \nPageMixture \\
-E36 & Does the lead still grow with the copy memory over $2^{27}$ characters? & Yes: \nSuffixTwiceBits{} bits per character (predicted at most 5.04), \nSuffixTwiceGain{} below the count system and \nSuffixTwiceOverHalf{} below E31 \\
-E38 & Does the sum of two characters' meaning images predict the word's? & Yes: first of \nComposeWords{} for \nComposeSum\% of words against \nComposeSingle\% (difference \nComposeGainLo--\nComposeGainHi{} points); predicted sizes not reached; the product gives \nComposeProduct\% \\
-E39 & Does an eye with no trained weight replace it? & By the bars no (serif \nEyeSerifContextAbove{} bits; bar 0.10). From stored means it names \nEyeHandExamplesImages\% of handwritten and \nEyeOracleExamplesImages\% of oracle-bone characters (the trained network \nNetHandAloneImages\% and \nNetOracleAloneImages\%) \\
-E40 & Does keeping where the ink sits help, on \nFreshFaces{} faces never scored? & Yes on \nFreshBetter; median \nFreshContext\% of tokens with context; predictions of 97\% and of 35 faces within 0.2 bits failed (\nFreshWithin) \\
-E41 & Does adding up in-context probabilities over a page help? & No: the two best faces fall from 98\% to 94\%; the base rate is counted at every occurrence \\
-E42 & Does adding up ratios to the base rate help? & Median \nPoolMedianBefore\% to \nPoolMedian\%, \nPoolBetter{} faces better; \nPoolWorse{} worse, three collapse; two of three predictions failed \\
-E45 & Is the right base rate the reader's own average on the page? & \nRateDecision: \nRateBetter{} of \nRateFaces{} faces read better, \nRateWorse{} worse; median \nRateMedianBefore\% to \nRateMedian\%; fresh faces \nRateFreshBefore\% to \nRateFresh\% \\
-E46 & Does the reader get used to one person's handwriting? & Yes: \nHandFirst\% to \nHandSettled\% of handwritten tokens (median of \nHandPages{} pages), every page gaining; all within 0.50 bits \\
-E47 & Does the unchanged model learn and read English? & By the bars no: copy memory $-$\nEnCopyGain{} bits but the page image only $-$\nEnPageGain; median upright face \nEnUpright\% against 98\%. Italics read worse, as predicted \\
-E48 & Does removing the slant measured from the page read italics? & No: every italic better, median \nSlantItalicBefore\% to \nSlantItalicAfter\% against 95\%; re-centring harmed Chinese punctuation (\nSlantChineseBefore\% to \nSlantChineseAfter\%) \\
-E49 & Does letting the page decide read faces never seen? & Yes: upright \nDecUprightFirst\% at first reading (\nDecUprightBefore\% by the earlier rule of E45) to \nDecUpright\%; italic \nDecItalicFirst\% (\nDecItalicBefore\%) to \nDecItalic\%; script and display \nDecScriptFirst\% (\nDecScriptBefore\%) to \nDecScript\%; Chinese \nDecChineseFirst\% (\nDecChineseBefore\%) to \nDecChinese\%. Failed: slant alone (\nDecItalicSlantBetter{} of \nDecItalicFaces{} italics), one face \nDecWorstFall{} points below its first reading, and the predicted failure on blackletter (\nDecBlack\%) \\
-\bottomrule
-\end{tabularx}
-\caption*{\textbf{Extended Data Table 1 $|$ Registered tests and their outcomes.} Every test was written down with its decision rule before its code. Rows are in the order of the tests' numbers, which is roughly the order in which they were run; numbers that are missing belong to tests withdrawn before they were run or to development work. Intervals are 95\%. Protocols and frozen results are in the repository under \texttt{references/}.}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\sffamily\fontsize{7.2}{8.8}\selectfont
-\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Test} & \textbf{Question registered before the test} & \textbf{Outcome} \\
-\midrule
-E50 & How much page does the reader need, and does the slant belong in the rule? & One line: text faces \nLenLine\% (mean), \nLenLineShare\% of pages at 98\% or better; italics at four lines \nLenItalicWithout\% without the slant, \nLenItalicWith\% with. All five predictions held \\
-E51 & Does the page deciding read handwriting from print alone? & Yes: \nPrintFirst\% at first reading, \nPrintDecides\% after (median of \nPrintPages{} pages; lowest \nPrintLowest\%). Failed: from stored examples \nStoredDecides\% against 97\%; the earlier rule passed 50\% on three pages \\
-E52 & Are old scripts read from modern print by working the page out from what is certain? & By the bars no: median of six stages \nOldBefore\% to \nOldPrint\% (predicted 85\%); the stages filling half the page \nOldHardBeforeLow--\nOldHardBeforeHigh\% to \nOldHardLow--\nOldHardHigh\%; one stage \nOldWorstLoss{} points lower; stored examples \nOldStored\% (predicted 95\%) \\
-E53 & Are lines read when they are not cut into cells? & By the bar no: upright faces \nLineUpright\% (median; first reading \nLineUprightFirst\%; predicted 98\%), \nLineUprightShare\% of pages at 95\% or better (predicted 90\%); italics \nLineItalic\% (predicted 93\%) \\
-E54 & With more places to cut and word gaps from a mixture? & Yes: upright \nCutUpright\% (median), \nCutUprightShare\% of pages at 95\% or better; italic \nCutItalic\%. Failed: the gain over E53's reader on upright faces, \nCutGainUpright{} points against 2 \\
-E55 & Is a whole page image read at any size, the reader finding lines and letter size? & Yes: medians of \nPageSmall\%, \nPageA\%, \nPageB\% and \nPageC\% at 18, 28, 36 and 48 pixels on \nPageFaces{} faces never seen; all three predictions held \\
-E56 & Is a page read as a camera gives it: turned, blurred, shaded, grainy? & Yes: medians of \nCamClean\%, \nCamMild\%, \nCamMedium\% and \nCamHeavy\% at four levels of damage on \nCamFaces{} faces never seen; \nCamHeld{} of \nCamPredictions{} predictions held; the camera is a program \\
-E57 & Does the same count system over words, joined with the letter system, read English better? & Yes: \nLayJoined{} bits per character against \nLayLetters{} ($-$\nLayGain); with meaning images over the page's words \nLayImage; five of five predictions held \\
-E58 & Does a layer above the character help in Chinese as the word layer does in English? & No, as predicted: $-$\nSignGain{} bits per character (\nSignChars{} to \nSignJoined); \nSignHeld{} of four predictions held (signs cover \nSignInside\% of the text, 60\% predicted) \\
-E59 & Is the language learned from page images alone, with no character codes? & \nPixDecision{} by the registered rule: own reading \nPixSerifJoined{} (serif) and \nPixSansJoined{} (sans) bits per character against \nPixSerifText{} and \nPixSansText{} for the learner given the text; \nPixHeld{} of \nPixPredictions{} predictions held \\
-E60 & Do a released network and a one-pass memory, joined, read text new to both at least 0.8 bits below the network? & No by its bar: \nPairGain{} below (\nPairNetwork{} to \nPairJoined); below both parts; \nPairHeld{} of four predictions held \\
-E61 & Does a network trained beside the memory reach a given quality with less computation than the same network alone? & Registered; not run: it needs a graphics card \\
-E62 & Does one unit that learns while it reads join network and memory better than a fixed share? & Yes: \nUnitUnit{} against \nUnitShare{} bits per character; four of four predictions held \\
-E63 & Does a reader of four characters per position stay within 0.3 bits of the one-character reader, at a quarter of the body positions? & Yes: \nFourBits{} bits per character, $+$\nFourMinusOne{} (\nFourMinusOneLo--\nFourMinusOneHi); $+$\nFourMinusTwo{} against two characters per position, as predicted; the predicted saving in seconds per update did not show on a crowded machine \\
-E64 & Do many counted views, mixed by units that learn while they read, replace the count system? & \nMixDecision{} by the registered rule: \nMixEn, \nMixZh{} and \nMixMm{} bits per character (English, Chinese Wikipedia, MiniMind's text) against \nMixEnCounts, \nMixZhCounts{} and \nMixMmCounts; better than the count system on all three but by less than the registered 0.15 on Chinese Wikipedia; \nMixAbove{} above MiniMind on its own text, and \nMixJoinGain{} below it when joined (0.10 was predicted); \nMixHeld{} of \nMixPredictions{} predictions held. Carried forward all the same \\
-E65 & Does one pass over all of the baseline's text keep paying, and does the join with the network grow? & In part: the slice \nScaleSlice{} bits per character (\nScaleSliceSmall{} after 2\%), the steady fall failed; the join \nScaleJoinGain{} below MiniMind (0.057 before) \\
-E66 & Does a network trained beside an online memory reach a given quality sooner? & Withdrawn. The four predictions that could be tested held and the fifth could not be tested, but training was predominantly Chinese and evaluation was in English, so nothing follows about efficiency on text like the training text. With the same memory, the joint and plain endpoints scored \nGPUJoined{} and \nGPUPostJoin. E66b repeats the comparison on held-out lines drawn from the training distribution \\
-E67 & Can the learner find for itself the signs that structure a sentence, and count on them? & \nStrDecision: its marks help in all three tests ($-$\nStrZhGain, $-$\nStrTokGain, $-$\nStrMmGain{} bits per character) and are punctuation in each, but with characters on MiniMind's text the gain and its share of the hand-made gain (\nStrMmShare\%) are below the registered bars; \nStrHeld{} of \nStrPredictions{} predictions held \\
-E68 & Does keeping a context's unbranched tail in one cell use the same memory better at the baseline's scale? & Half the memory as good as all of it; with all, \nUseFullStretch{} bits per token better (0.15 predicted); \nUseHeld{} of \nUsePredictions{} predictions held, so not adopted by its rule; carried forward in E70 \\
-E69 & Does superposing what the passage's signs say lower the loss? & Yes, less than predicted: \nBagTok{} bits per token, \nBagChr{} per character (0.10 and 0.03 predicted); \nBagHeld{} of \nBagPredictions{} predictions held, so not adopted by its rule; carried forward in E70 \\
-E70 & Do the memory used better and the passage superposed, together over all of the baseline's text, bring the slice under 2.90? & No: \nBuiltSlice{} bits per character (\nBuiltSliceBase{} before), the first counting learner under 3; joined with the network \nBuiltJoinGain{} below it \\
-E72 & Does a field of the signs' vectors, decaying at several time scales and read by learned units, lower the loss at the scale of its test? & Yes: \nFieldGain{} bits per token (0.10 predicted), \nFieldOnBag{} on top of the passage superposed, growing; memory over its bound \\
-E73 & Does learning the field's vectors while reading add to the field at the scale of its test? & Yes: \nLearnGain{} bits per token against fixed vectors (0.06 predicted), \nLearnPlain{} against the plain learner; all four predictions held \\
-E74 & Does the learned field keep its gain over all of the baseline's text? & Yes: the slice at \nFullSlice{} bits per character (\nBuiltSlice{} before; MiniMind \nMiniOwn), \nFullStretch{} bits per token on the last stretch, not fading; \nFullHeld{} of \nFullPredictions{} predictions held, the cost prediction failed (\nFullCpuRatio{} times E70's CPU) \\
-E75 & Do wider vectors help the learned field at the scale of its test? & Yes: \nWideGain{} bits per token (0.02 predicted), growing; all three predictions held \\
-E76 & Can each sign's gains replace the units by kind, and the memory saved buy width? & Yes: \nGainVsWide{} bits per token better in less than half the memory; all four predictions held \\
-E77 & Do learned vectors for pairs of neighbouring signs, a second layer of signs in the field, add to it? & Yes: \nSignPairGain{} bits per token (0.04 predicted), not fading (\nSignPairThird{} then \nSignPairLast{} by quarters), for \nSignPairMoreGb{} GB more and no more time; all three predictions held \\
-E78 & Does a vector for each sign at each time scale help, and clearing the field where a passage ends? & Yes: \nSvecGain{} bits per token (0.02 predicted) and a further \nResetGain{} (0.008 predicted); the field is \nResetPlain{} below the plain learner; all four predictions held \\
-E79 & At equal quality on held-out lines, how much arithmetic does a network of the baseline's shape need against the learner with every adopted step, frozen? & Registered; running on one processor core of a workstation; not yet read \\
-\bottomrule
-\end{tabularx}
-\caption*{\textbf{Extended Data Table 1 (continued)}}
-\end{table*}
-
 
 \head{Data and code availability}
 {\small Code, protocols, frozen results, proofs, trained weights and the open part of the dataset are in the project repository, pinned at commit \texttt{\nCommit}: \repo{datasets/ilm_etym}{datasets/ilm\_etym}, \repo{references}{references} and \repo{formal/ilm_theory}{formal/ilm\_theory}. The numbers and figures of this article are generated from the frozen result files by \repo{publication/ilm-theory/nature/make_figures.py}{make\_figures.py}. MiniMind's weights, tokenizer and training text are its authors' release\cite{minimind}; the typefaces are from the Google Fonts repository; WikiText-2, the LAMBADA novels, SumTablets, EVOBC, OBIMD and the handwriting set are public under their own licences. Text parsed from three copyrighted dictionaries is not distributed.\par}
@@ -244,6 +143,110 @@ E79 & At equal quality on held-out lines, how much arithmetic does a network of 
 \bibitem{zz} Zhengzhang, S. \textit{Shanggu yinxi} (Shanghai Jiaoyu, 2003).
 \bibitem{wiktextract} Ylonen, T. Wiktextract: Wiktionary as machine-readable structured data. In \textit{Proc. LREC} 1317--1325 (2022).
 \end{thebibliography}}
+
+\clearpage
+\begin{table*}[p]
+\centering
+\sffamily\fontsize{7.2}{8.8}\selectfont
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Test} & \textbf{Question registered before the test} & \textbf{Outcome} \\
+\midrule
+E3 & Does a transformer given 16 times the count reader's training budget match it on English? & No: 17.1\% of next words against 22.3\% \\
+E4 & Does a pixel lexicon beat a table for Chinese? & No overall ($+$1.32 bits); yes on unseen characters ($-$19.8 bits) \\
+E5 & Is the pixel advantage in English on inflected forms? & No: $-$0.001 nats ($-$0.060 to 0.049); the gain is on words seen 10 to 999 times \\
+E6 & Can the count memory be pruned at matched quality? & Yes: 7.3 times smaller; loss $-$0.0002 nats ($-$0.0039 to $+$0.0035) \\
+E7 & Does a copy gate that sees page statistics help? & No: no score moved beyond its interval \\
+E11 & Does a pixel model add more to counts than a table model does? & No overall ($+$0.062 bits; 0.044 to 0.083); yes on unseen characters ($-$6.7 bits) \\
+E11b & Does a two-million-parameter transformer given ten scheduled passes reach the count memory on Chinese Wikipedia? & It ends level with it and not below: \nTLastBits{} against \nKNBits{} after \nTLastCPU{} CPU-seconds of training (difference $\nTMinusKN$; $\nTMinusKNLo$ to $\nTMinusKNHi$). By the protocol's accounting in wall-clock time the ratio is reported as more than 950; in CPU-seconds it is more than \nFrontZhLower{} \\
+E12a & Does the pixel reader survive a change of typeface? & No: $+$4.8 bits in a serif face \\
+E12b & Does training on text discover radicals? & No: nearest-neighbour radical accuracy is 77\% for raw pixels, 75\% untrained, 66\% trained \\
+E12c & Does a reader of two characters per position stay within 0.2 bits of the one-character reader? & Yes: \nChunkGain{} bits better with half the body positions per character \\
+E12d & Does training the pixel lexicon on several faces make it independent of the face? & No: \nMultiGap{} bits lost in an unseen serif face (one training face: \nMultiGapOne; bar 0.5) after \nMultiHours{} hours of training \\
+E12e & Is nearest-shape recognition enough for a two-part reader? & No: $+$1.41 bits against a bar of 0.5 \\
+E13 & Does a lexicon that reads glyphs beat a table on unseen and rare cuneiform signs, and find sign families? & Yes: $-$\nCunGlyphUnseen{} and $-$\nCunGlyphRare{} bits per sign (6 and 48 targets); families at \nCunFamily\% against a base rate of \nCunFamilyBase\%; worse by \nCunGlyphMid{} bits on signs seen 100 to 999 times \\
+E14 & Do a page cache and exact-match copying pay at the level of the sign? & Yes: $-$0.218 bits in Chinese, $-$0.090 in cuneiform \\
+E14d & Does longest-match copying add more? & No: $-$0.000 bits; not adopted \\
+E15 & Does a learned correction add to the count system? & Table: no (\nTiltTable{} bits against \nTiltBase). Pixels: yes by the rule, by \nTiltPixelGain{} bits (\nTiltPixelGainLo--\nTiltPixelGainHi) for \nTiltCPU{} CPU-seconds; inside the hybrid pixels beat the table by \nTiltUnseen{} bits on unseen characters and \nTiltRare{} on rare ones \\
+E17 & Is the change of form learnable for unseen characters? & Yes: 25.6 times raw pixels for seal, 5.6 for clerical \\
+E17 & Does the modern memory read a seal page within 1 bit? & No: $+$3.45 bits \\
+E18 & Can word boundaries be found from counts of letters alone? & Yes: boundary F1 0.78 against 0.39 for the best baseline \\
+E19 & Does context read what shape alone cannot, on both pages? & \nReadDecisionContext: seal \nReadSealBoth\% against \nReadSealShape\% and \nReadSealContext\%; clerical \nReadClericalBoth\% against \nReadClericalShape\% and \nReadClericalContext\% \\
+E19 & Is the seal page then read within 1 bit? & \nReadDecisionSeal: $+$\nReadSealAbove{} bits \\
+E20 & Does the phonetic part of a character carry its sound? & Yes: \nSoundMandarinBits{} bits of the Mandarin syllable \\
+E20 & Is the hint sharper for older stages of the language? & No: the share of uncertainty removed is \nSoundOldMinusMandarin{} points lower for Old Chinese than for Mandarin \\
+E21 & Can the order of seven stages be recovered from shape? & Partly: exact for the six historical stages; rank \nChronoSevenRank{} of \nChronoSevenOrders{} with print added \\
+E22 & Does a power law fixed in advance predict larger count memories? & Within 0.06 bits at three sizes; the fourth exceeded the memory ceiling \\
+E23 & Do radical classes help a learner that only counts? & Yes by the rule, by 0.003 bits ($-$0.005 to $-$0.002): too small to matter \\
+E24 & Does pooling a sign's occurrences by hard votes help reading? & No: the seal page falls to \nHardSeal\% and the clerical page to \nHardClerical\% \\
+E25 & Do meaning images built by counting agree with the meaning part of a shape? & No by the registered measure (\nMeaningBits{} bits); neighbours name the part for \nMeaningVote\% against \nMeaningMajority\% by chance \\
+E26 & Do classes of similar meaning help a learner that only counts? & Yes, by \nClassGain{} bits (\nClassGainSmall{} with $2^{18}$ characters): too small, and shrinking with data \\
+E27 & Does decipherment by expectation--maximization with a shape prior help? & \nDecipherDecision: seal \nDecipherSeal\% and clerical \nDecipherClerical\% read; seal page within 1 bit: \nDecipherSealBar{} ($+$\nDecipherSealAbove) \\
+E28 & Does reading contexts by meaning class raise the learning exponent? & \nSoftExponent: a gain of \nSoftGain{} bits at full data \\
+E29 & Does copying from the whole training text at any length raise the exponent? & \nCorpusExponent: a gain of \nCorpusGain{} bits at $2^{23}$ characters against \nCorpusGainSmall{} at $2^{18}$; exponent \nCorpusGamma{} against \nCorpusGammaBase \\
+E30 & Does a layer trained on seven faces read unseen faces? & Print with context, yes (99.1\% of tokens); by the registered bars no; cursive faces no \\
+E31 & Does copying at every length keep its lead as the text grows to $2^{26}$ characters? & \nSuffixDecision: gains of \nSuffixGainA, \nSuffixGainB, \nSuffixGainC{} and \nSuffixGainD{} bits; \nSuffixBits{} against \nSuffixBase{} bits per character \\
+E32 & Is feeling readable from meaning images built by counting? & Yes at this size: area under the curve \nValenceAUC{} (\nValenceLo--\nValenceHi) on \nValenceHeld{} held-out characters; \nValenceShuffled{} with the images shuffled \\
+E33 & Does one trained layer read print, handwriting and old scripts? & No: handwriting \nNetHandContextTokens\% of tokens with context (bar missed); one of six historic stages \\
+E34 & Does tilting the count memory by an image of the page help? & \nPageDecision: \nPageGain{} bits at $2^{23}$ characters (\nPageGainSmall{} at $2^{19}$, \nPageGainMid{} at $2^{21}$); shuffled images $-$\nPageShuffled; as an added expert \nPageMixture \\
+E36 & Does the lead still grow with the copy memory over $2^{27}$ characters? & Yes: \nSuffixTwiceBits{} bits per character (predicted at most 5.04), \nSuffixTwiceGain{} below the count system and \nSuffixTwiceOverHalf{} below E31 \\
+E38 & Does the sum of two characters' meaning images predict the word's? & Yes: first of \nComposeWords{} for \nComposeSum\% of words against \nComposeSingle\% (difference \nComposeGainLo--\nComposeGainHi{} points); predicted sizes not reached; the product gives \nComposeProduct\% \\
+E39 & Does an eye with no trained weight replace it? & By the bars no (serif \nEyeSerifContextAbove{} bits; bar 0.10). From stored means it names \nEyeHandExamplesImages\% of handwritten and \nEyeOracleExamplesImages\% of oracle-bone characters (the trained network \nNetHandAloneImages\% and \nNetOracleAloneImages\%) \\
+E40 & Does keeping where the ink sits help, on \nFreshFaces{} faces never scored? & Yes on \nFreshBetter; median \nFreshContext\% of tokens with context; predictions of 97\% and of 35 faces within 0.2 bits failed (\nFreshWithin) \\
+E41 & Does adding up in-context probabilities over a page help? & No: the two best faces fall from 98\% to 94\%; the base rate is counted at every occurrence \\
+E42 & Does adding up ratios to the base rate help? & Median \nPoolMedianBefore\% to \nPoolMedian\%, \nPoolBetter{} faces better; \nPoolWorse{} worse, three collapse; two of three predictions failed \\
+E45 & Is the right base rate the reader's own average on the page? & \nRateDecision: \nRateBetter{} of \nRateFaces{} faces read better, \nRateWorse{} worse; median \nRateMedianBefore\% to \nRateMedian\%; fresh faces \nRateFreshBefore\% to \nRateFresh\% \\
+E46 & Does the reader get used to one person's handwriting? & Yes: \nHandFirst\% to \nHandSettled\% of handwritten tokens (median of \nHandPages{} pages), every page gaining; all within 0.50 bits \\
+E47 & Does the unchanged model learn and read English? & By the bars no: copy memory $-$\nEnCopyGain{} bits but the page image only $-$\nEnPageGain; median upright face \nEnUpright\% against 98\%. Italics read worse, as predicted \\
+\bottomrule
+\end{tabularx}
+\caption*{\textbf{Extended Data Table 1 $|$ Registered tests and their outcomes.} Every test was written down with its decision rule before its code. Rows are in the order of the tests' numbers, which is roughly the order in which they were run; numbers that are missing belong to tests withdrawn before they were run or to development work. Intervals are 95\%. Protocols and frozen results are in the repository under \texttt{references/}.}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\sffamily\fontsize{7.2}{8.8}\selectfont
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Test} & \textbf{Question registered before the test} & \textbf{Outcome} \\
+\midrule
+E48 & Does removing the slant measured from the page read italics? & No: every italic better, median \nSlantItalicBefore\% to \nSlantItalicAfter\% against 95\%; re-centring harmed Chinese punctuation (\nSlantChineseBefore\% to \nSlantChineseAfter\%) \\
+E49 & Does letting the page decide read faces never seen? & Yes: upright \nDecUprightFirst\% at first reading (\nDecUprightBefore\% by the earlier rule of E45) to \nDecUpright\%; italic \nDecItalicFirst\% (\nDecItalicBefore\%) to \nDecItalic\%; script and display \nDecScriptFirst\% (\nDecScriptBefore\%) to \nDecScript\%; Chinese \nDecChineseFirst\% (\nDecChineseBefore\%) to \nDecChinese\%. Failed: slant alone (\nDecItalicSlantBetter{} of \nDecItalicFaces{} italics), one face \nDecWorstFall{} points below its first reading, and the predicted failure on blackletter (\nDecBlack\%) \\
+E50 & How much page does the reader need, and does the slant belong in the rule? & One line: text faces \nLenLine\% (mean), \nLenLineShare\% of pages at 98\% or better; italics at four lines \nLenItalicWithout\% without the slant, \nLenItalicWith\% with. All five predictions held \\
+E51 & Does the page deciding read handwriting from print alone? & Yes: \nPrintFirst\% at first reading, \nPrintDecides\% after (median of \nPrintPages{} pages; lowest \nPrintLowest\%). Failed: from stored examples \nStoredDecides\% against 97\%; the earlier rule passed 50\% on three pages \\
+E52 & Are old scripts read from modern print by working the page out from what is certain? & By the bars no: median of six stages \nOldBefore\% to \nOldPrint\% (predicted 85\%); the stages filling half the page \nOldHardBeforeLow--\nOldHardBeforeHigh\% to \nOldHardLow--\nOldHardHigh\%; one stage \nOldWorstLoss{} points lower; stored examples \nOldStored\% (predicted 95\%) \\
+E53 & Are lines read when they are not cut into cells? & By the bar no: upright faces \nLineUpright\% (median; first reading \nLineUprightFirst\%; predicted 98\%), \nLineUprightShare\% of pages at 95\% or better (predicted 90\%); italics \nLineItalic\% (predicted 93\%) \\
+E54 & With more places to cut and word gaps from a mixture? & Yes: upright \nCutUpright\% (median), \nCutUprightShare\% of pages at 95\% or better; italic \nCutItalic\%. Failed: the gain over E53's reader on upright faces, \nCutGainUpright{} points against 2 \\
+E55 & Is a whole page image read at any size, the reader finding lines and letter size? & Yes: medians of \nPageSmall\%, \nPageA\%, \nPageB\% and \nPageC\% at 18, 28, 36 and 48 pixels on \nPageFaces{} faces never seen; all three predictions held \\
+E56 & Is a page read as a camera gives it: turned, blurred, shaded, grainy? & Yes: medians of \nCamClean\%, \nCamMild\%, \nCamMedium\% and \nCamHeavy\% at four levels of damage on \nCamFaces{} faces never seen; \nCamHeld{} of \nCamPredictions{} predictions held; the camera is a program \\
+E57 & Does the same count system over words, joined with the letter system, read English better? & Yes: \nLayJoined{} bits per character against \nLayLetters{} ($-$\nLayGain); with meaning images over the page's words \nLayImage; five of five predictions held \\
+E58 & Does a layer above the character help in Chinese as the word layer does in English? & No, as predicted: $-$\nSignGain{} bits per character (\nSignChars{} to \nSignJoined); \nSignHeld{} of four predictions held (signs cover \nSignInside\% of the text, 60\% predicted) \\
+E59 & Is the language learned from page images alone, with no character codes? & \nPixDecision{} by the registered rule: own reading \nPixSerifJoined{} (serif) and \nPixSansJoined{} (sans) bits per character against \nPixSerifText{} and \nPixSansText{} for the learner given the text; \nPixHeld{} of \nPixPredictions{} predictions held \\
+E60 & Do a released network and a one-pass memory, joined, read text new to both at least 0.8 bits below the network? & No by its bar: \nPairGain{} below (\nPairNetwork{} to \nPairJoined); below both parts; \nPairHeld{} of four predictions held \\
+E61 & Does a network trained beside the memory reach a given quality with less computation than the same network alone? & Registered; not run: it needs a graphics card \\
+E62 & Does one unit that learns while it reads join network and memory better than a fixed share? & Yes: \nUnitUnit{} against \nUnitShare{} bits per character; four of four predictions held \\
+E63 & Does a reader of four characters per position stay within 0.3 bits of the one-character reader, at a quarter of the body positions? & Yes: \nFourBits{} bits per character, $+$\nFourMinusOne{} (\nFourMinusOneLo--\nFourMinusOneHi); $+$\nFourMinusTwo{} against two characters per position, as predicted; the predicted saving in seconds per update did not show on a crowded machine \\
+E64 & Do many counted views, mixed by units that learn while they read, replace the count system? & \nMixDecision{} by the registered rule: \nMixEn, \nMixZh{} and \nMixMm{} bits per character (English, Chinese Wikipedia, MiniMind's text) against \nMixEnCounts, \nMixZhCounts{} and \nMixMmCounts; better than the count system on all three but by less than the registered 0.15 on Chinese Wikipedia; \nMixAbove{} above MiniMind on its own text, and \nMixJoinGain{} below it when joined (0.10 was predicted); \nMixHeld{} of \nMixPredictions{} predictions held. Carried forward all the same \\
+E65 & Does one pass over all of the baseline's text keep paying, and does the join with the network grow? & In part: the slice \nScaleSlice{} bits per character (\nScaleSliceSmall{} after 2\%), the steady fall failed; the join \nScaleJoinGain{} below MiniMind (0.057 before) \\
+E66 & Does a network trained beside an online memory reach a given quality sooner? & Withdrawn. The four predictions that could be tested held and the fifth could not be tested, but training was predominantly Chinese and evaluation was in English, so nothing follows about efficiency on text like the training text. With the same memory, the joint and plain endpoints scored \nGPUJoined{} and \nGPUPostJoin. E66b repeats the comparison on held-out lines drawn from the training distribution \\
+E67 & Can the learner find for itself the signs that structure a sentence, and count on them? & \nStrDecision: its marks help in all three tests ($-$\nStrZhGain, $-$\nStrTokGain, $-$\nStrMmGain{} bits per character) and are punctuation in each, but with characters on MiniMind's text the gain and its share of the hand-made gain (\nStrMmShare\%) are below the registered bars; \nStrHeld{} of \nStrPredictions{} predictions held \\
+E68 & Does keeping a context's unbranched tail in one cell use the same memory better at the baseline's scale? & Half the memory as good as all of it; with all, \nUseFullStretch{} bits per token better (0.15 predicted); \nUseHeld{} of \nUsePredictions{} predictions held, so not adopted by its rule; carried forward in E70 \\
+E69 & Does superposing what the passage's signs say lower the loss? & Yes, less than predicted: \nBagTok{} bits per token, \nBagChr{} per character (0.10 and 0.03 predicted); \nBagHeld{} of \nBagPredictions{} predictions held, so not adopted by its rule; carried forward in E70 \\
+E70 & Do the memory used better and the passage superposed, together over all of the baseline's text, bring the slice under 2.90? & No: \nBuiltSlice{} bits per character (\nBuiltSliceBase{} before), the first counting learner under 3; joined with the network \nBuiltJoinGain{} below it \\
+E72 & Does a field of the signs' vectors, decaying at several time scales and read by learned units, lower the loss at the scale of its test? & Yes: \nFieldGain{} bits per token (0.10 predicted), \nFieldOnBag{} on top of the passage superposed, growing; memory over its bound \\
+E73 & Does learning the field's vectors while reading add to the field at the scale of its test? & Yes: \nLearnGain{} bits per token against fixed vectors (0.06 predicted), \nLearnPlain{} against the plain learner; all four predictions held \\
+E74 & Does the learned field keep its gain over all of the baseline's text? & Yes: the slice at \nFullSlice{} bits per character (\nBuiltSlice{} before; MiniMind \nMiniOwn), \nFullStretch{} bits per token on the last stretch, not fading; \nFullHeld{} of \nFullPredictions{} predictions held, the cost prediction failed (\nFullCpuRatio{} times E70's CPU) \\
+E75 & Do wider vectors help the learned field at the scale of its test? & Yes: \nWideGain{} bits per token (0.02 predicted), growing; all three predictions held \\
+E76 & Can each sign's gains replace the units by kind, and the memory saved buy width? & Yes: \nGainVsWide{} bits per token better in less than half the memory; all four predictions held \\
+E77 & Do learned vectors for pairs of neighbouring signs, a second layer of signs in the field, add to it? & Yes: \nSignPairGain{} bits per token (0.04 predicted), not fading (\nSignPairThird{} then \nSignPairLast{} by quarters), for \nSignPairMoreGb{} GB more and no more time; all three predictions held \\
+E78 & Does a vector for each sign at each time scale help, and clearing the field where a passage ends? & Yes: \nSvecGain{} bits per token (0.02 predicted) and a further \nResetGain{} (0.008 predicted); the field is \nResetPlain{} below the plain learner; all four predictions held \\
+E79 & At equal quality on held-out lines, how much arithmetic does a network of the baseline's shape need against the learner with every adopted step, frozen? & Registered; running on one processor core of a workstation; not yet read \\
+\bottomrule
+\end{tabularx}
+\caption*{\textbf{Extended Data Table 1 (continued)}}
+\end{table*}
+\clearpage
+
 
 \input{supplement.tex}
 \end{document}

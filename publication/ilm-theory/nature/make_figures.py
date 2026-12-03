@@ -970,7 +970,7 @@ def main():
                 ("view mixer, frozen", [T[k]["arms"]["frozen"]["bits_per_character"] + add[k] for k in ("en", "zh", "mm")], PURPLE), ("view mixer", [T[k]["arms"]["main"]["bits_per_character"] + add[k] for k in ("en", "zh", "mm")], BLUE)]
         plots = "\n".join("\\addplot[fill=%s!70, draw=%s] coordinates {%s};" % (c, c, coords(zip(("English", "Wikipedia", "MiniMind"), [round(x, 3) for x in v]))) for _, v, c in bars)
         xs = ["0--15", "16--63", "64--255", "256+"]
-        where = r"""\begin{axis}[at={(0.56\linewidth,0)}, width=0.47\linewidth, height=42mm, symbolic x coords={%s}, xtick=data, ymin=0, ymax=6.6, xlabel={characters into the passage}, ylabel={bits per token},
+        where = r"""\begin{axis}[at={(0.56\linewidth,0)}, width=0.47\linewidth, height=42mm, clip=false, symbolic x coords={%s}, xtick=data, ymin=0, ymax=6.6, xlabel={characters into the passage}, ylabel={bits per token},
   legend style={at={(0.03,0.03)}, anchor=south west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
 \addplot[mark=*, mark size=1.3pt, thick, color=%s] coordinates {%s};
 \addplot[mark=square*, mark size=1.3pt, thick, color=%s] coordinates {%s};
@@ -978,7 +978,7 @@ def main():
 \node[font=\sffamily\scriptsize\bfseries, anchor=north west] at (rel axis cs:-0.22,1.12) {b};
 \end{axis}""" % (",".join(xs), BLUE, coords(zip(xs, [round(r["mixer_bits_per_token"], 3) for r in place])), RED, coords(zip(xs, [round(r["network_bits_per_token"], 3) for r in place])))
         (FIG / "fig_mixer.tex").write_text((r"""\begin{tikzpicture}
-\begin{axis}[width=0.52\linewidth, height=42mm, ybar, bar width=4.2pt, symbolic x coords={English,Wikipedia,MiniMind}, xtick=data, enlarge x limits=0.25, ymin=0, ymax=7.4, ylabel={bits per character},
+\begin{axis}[width=0.52\linewidth, height=42mm, clip=false, ybar, area legend, bar width=4.2pt, symbolic x coords={English,Wikipedia,MiniMind}, xtick=data, enlarge x limits=0.25, ymin=0, ymax=7.4, ylabel={bits per character},
   legend style={at={(0.02,0.98)}, anchor=north west, draw=none, fill=none, font=\sffamily\tiny}, legend cell align=left, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
 %s
 \legend{%s}

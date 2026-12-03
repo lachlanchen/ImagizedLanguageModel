@@ -91,7 +91,7 @@ def main():
         cleaned = lines.level(lines.clean_page(gray, floor=seen["floor"], quiet=0.04, ramp=0.3), seen["tilt"])
         y = 2 + b * block
         d.text((8, y + 4), f"{level}", font=bold, fill=(0, 0, 0))
-        d.text((left, y + 4), f"{WORDS[level]}: {100 * got:.1f}% of the page's {total:,} characters read right" if found else f"{WORDS[level]}: {len(images)} lines found where there are {len(truth)}; scored zero by the registered rule", font=label, fill=(0, 0, 0))
+        d.text((left, y + 4), f"{WORDS[level]}: {100 * got:.1f}% of the page's {total:,} characters read right" if found else f"{WORDS[level]}: {len(images)} lines found where there are {len(truth)}; scored zero", font=label, fill=(0, 0, 0))
         y += head
         for tag, im in ((("as given", "to the reader"), gray), (("as the reader", "sees it"), 255 - cleaned)):
             crop = np.full((CROP_H, CROP_W), 255, np.uint8)
