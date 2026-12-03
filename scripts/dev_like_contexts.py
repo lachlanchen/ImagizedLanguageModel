@@ -106,6 +106,8 @@ def code_vectors(kind, first, n, vectors):
 
 ARMS = dict(
     base=dict(),
+    big=dict(table_bits=23),  # no new view: every table twice the size (what more cells alone give; the sixteen views add half as many cells again)
+    big3=dict(table_bits=23, only=(2, 3)),  # twice the size for the tables of the last two and of the last three signs only
     s3=dict(aux=soft(3, (1, 2))),
     s2=dict(aux=soft(2, (1,))),
     s23=dict(aux=soft(3, (1, 2)) + soft(2, (1,))),
@@ -180,7 +182,12 @@ def main(name, log2):
             extra["like"] = np.tile(np.arange(n, dtype=np.int32), (len(extra["like"]), 1))
         if K.get("vec") == "const":  # the other end: every sign has the same code, so the views are sixteen more copies of the two shorter contexts
             extra["like"] = np.zeros_like(extra["like"])
-    m = mixer.Mixer(mixer.tree_by_likeness(counts, vectors), table, content=mixer.content_signs(counts), page_sign=line_end, **dict(S["model"], bits=e78.BITS if field else BITS), **extra)
+    more = {}
+    if "table_bits" in A:  # larger tables, for all views or for the views of the given orders alone
+        orders = list(S["views"].get("orders", (1, 2, 3, 4, 5)))
+        grow = [A["table_bits"] - BITS if ("only" not in A or (v < len(orders) and orders[v] in A["only"])) else 0 for v in range(int(table["offs"].shape[0]))]
+        more = dict(more_bits=grow)
+    m = mixer.Mixer(mixer.tree_by_likeness(counts, vectors), table, content=mixer.content_signs(counts), page_sign=line_end, **dict(S["model"], bits=e78.BITS if field else BITS), **extra, **more)
     got = np.zeros(n_tok, np.float32)
     step = min(1 << 20, n_tok)
     t0 = time.process_time()
