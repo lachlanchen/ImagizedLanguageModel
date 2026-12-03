@@ -9,7 +9,7 @@ E87 found that the released network keeps 0.48, 0.68, 0.81 of what far context i
 * **neighbours of any kind**: the network needs a far token together with whatever stood next to it, and a longer run keeps more neighbours;
 * **words**: the network needs the words of the far part, and a longer run keeps more of them whole. The network's tokens are pieces of one to a few characters and a Chinese word is mostly two or more characters, so a cut at a fixed place often falls inside a word.
 
-They differ in what the far record of a learner should hold: images of runs of a fixed length, or images of words (which the count system can find without being given gaps, [E58](../references/layer_above_the_character_result.md)).
+They differ in what the far record of a learner should hold: images of runs of a fixed length, or images of words (which the count system can find without being given gaps, [E58](signs_above_the_character_result.md)).
 
 ## The one change
 
