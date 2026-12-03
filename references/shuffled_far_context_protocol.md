@@ -29,7 +29,7 @@ One network, unchanged; the same targets; what differs is the order of the token
   * **S16:** the far part in a uniformly random order, then the near window. Four independent orders.
   * **P16:** the far part cut into pieces of eight tokens counted back from the near window (the piece at the start of the passage may be shorter), the pieces in a uniformly random order, each piece intact. Four independent orders.
   * **S64:** every token more than 64 before the first target in a random order, the 64 nearest in place. Two orders.
-  * **R16 (control):** the far part replaced by the far part of the next case of the same text (its last tokens, as many as the true far part has, or all of them if it is shorter).
+  * **R16 (control):** the far part replaced by the far part of the next case of the same text that comes from another passage (its last tokens, as many as the true far part has, or all of them if it is shorter). *Clarified on 3 December before anything was run: the drawn cases are listed in the order of their passages, so the literal next case would often be the same passage and would hold the targets.*
   * **X (control):** the far part in place and the sixteen tokens of the near window in a random order; scored on the first target only.
 * **Scores:** bits per token on the eight targets of every case. For S16 and P16 two numbers: the mean loss over the four orders (*one order*), and the loss of the mean of the four predictions (*four orders averaged*, which is a reading of the bag by the theorem). 95% intervals for every difference by resampling cases (1,000 resamples). Reported for each text; the own text decides.
 * **What far context is worth** to the network is N16 − A. **The share kept** by a condition is (N16 − condition) / (N16 − A).
