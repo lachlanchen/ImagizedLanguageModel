@@ -93,7 +93,8 @@ def bytes : (n : ℕ) → Raster n → List Byte
   | 0, _ => []
   | n+1, (b,r) => b :: bytes n r
 
-@[simp] theorem bytes_length (n : ℕ) (r : Raster n) : (bytes n r).length = n := by
+@[simp]
+theorem bytes_length (n : ℕ) (r : Raster n) : (bytes n r).length = n := by
   induction n with
   | zero => rfl
   | succ n ih => obtain ⟨_,t⟩ := r; simp [bytes,ih]

@@ -873,3 +873,18 @@ open IlmTheory
 #print axioms IlmTheory.EditUtility.nonpositive_keep_zero_regret
 #print axioms IlmTheory.EditUtility.expected_policy_regret
 #print axioms IlmTheory.EditUtility.reference_shift_reverses_edit
+
+#print axioms IlmTheory.RasterEscape.byte_le_one
+#print axioms IlmTheory.RasterEscape.mass_le_one
+#print axioms IlmTheory.RasterEscape.mass_append
+#print axioms IlmTheory.RasterEscape.path_le_prefix
+#print axioms IlmTheory.RasterEscape.nonblank_mass_le_bound
+#print axioms IlmTheory.RasterEscape.bytes_length
+#print axioms IlmTheory.RasterEscape.raster_total
+#print axioms IlmTheory.RasterEscape.normalizer_eq
+#print axioms IlmTheory.RasterEscape.escape_total
+#print axioms IlmTheory.RasterEscape.allowed_le_bound
+#print axioms IlmTheory.RasterEscape.mixture_total
+#print axioms IlmTheory.RasterEscape.max_allowed_mass_le_bound
+#print axioms IlmTheory.RasterEscape.greedy_certificate
+#print axioms IlmTheory.RasterEscape.seen_eos_greedy

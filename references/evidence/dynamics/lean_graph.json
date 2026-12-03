@@ -6863,6 +6863,118 @@
    "doc": "Calibration is exact and selects the edit at +1/2. With the same evidence, candidate and reference labels, changed frequencies yield -1/2 for that action and make keeping optimal.",
    "statement": "theorem reference_shift_reverses_edit : let cal",
    "audited": true
+  },
+  {
+   "id": "byte_le_one",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem byte_le_one (q : ByteLaw) (p : List Byte) (b : Byte) : q.next p b ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "mass_le_one",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mass_le_one (q : ByteLaw) (p s : List Byte) : mass q p s ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "mass_append",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mass_append (q : ByteLaw) (p u v : List Byte) : mass q p (u ++ v) = mass q p u * mass q (p ++ u) v",
+   "audited": true
+  },
+  {
+   "id": "path_le_prefix",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem path_le_prefix (q : ByteLaw) (p u v : List Byte) : mass q p (u ++ v) ≤ mass q p u",
+   "audited": true
+  },
+  {
+   "id": "nonblank_mass_le_bound",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem nonblank_mass_le_bound (q : ByteLaw) (s : List Byte) (hs : s ≠ List.replicate s.length 0) : mass q [] s ≤ firstBound q s.length",
+   "audited": true
+  },
+  {
+   "id": "bytes_length",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem bytes_length (n : ℕ) (r : Raster n) : (bytes n r).length = n",
+   "audited": true
+  },
+  {
+   "id": "raster_total",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem raster_total (q : ByteLaw) (n : ℕ) (p : List Byte) : ∑ r : Raster n, mass q p (bytes n r) = 1",
+   "audited": true
+  },
+  {
+   "id": "normalizer_eq",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem normalizer_eq (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) : normalizer q trained = 1 - ∑ r ∈ forbidden trained, mass q [] (bytes n r)",
+   "audited": true
+  },
+  {
+   "id": "escape_total",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem escape_total (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) (hz : normalizer q trained ≠ 0) : ∑ r ∈ (forbidden trained)ᶜ, mass q [] (bytes n r) / normalizer q trained = 1",
+   "audited": true
+  },
+  {
+   "id": "allowed_le_bound",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem allowed_le_bound (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) (r : Raster n) (hr : r ∉ forbidden trained) : mass q [] (bytes n r) ≤ firstBound q n",
+   "audited": true
+  },
+  {
+   "id": "mixture_total",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mixture_total {D : Type*} [Fintype D] (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) (ε : ℝ≥0) (hε : ε ≤ 1) (hz : normalizer q trained ≠ 0) (π : D → ℝ≥0) (hπ : ∑ d, π d = 1) : (∑ d, (1-ε) * π d) + ∑ r ∈ (forbidden trained)ᶜ, ε * (mass q [] (bytes n r) / normalizer q trained) = 1",
+   "audited": true
+  },
+  {
+   "id": "max_allowed_mass_le_bound",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem max_allowed_mass_le_bound (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) : ((forbidden trained)ᶜ : Finset (Raster n)).sup (fun r => mass q [] (bytes n r)) ≤ firstBound q n",
+   "audited": true
+  },
+  {
+   "id": "greedy_certificate",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "D contains one symbol per trained tile and one for EOS. π is its conditional law at any fixed language history; best may be any member of its original argmax set.",
+   "statement": "theorem greedy_certificate {D : Type*} [Fintype D] (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) (ε : ℝ≥0) (hε : ε < 1) (hz : 0 < normalizer q trained) (π : D → ℝ≥0) (hπ : ∑ d, π d = 1) (best : D) (hbest : ∀ d, π d ≤ π best) (hcert : ε * firstBound q n / normalizer q trained < (1-ε) / Fintype.card D) : (∀ r : Raster n, r ∉ forbidden trained → ε * (mass q [] (bytes n r) / normalizer q trained) < (1-ε) * π best) ∧ (∀ d, (1-ε) * π d = (1-ε) * π best ↔ π d = π best) ∧ (∀ d, (1-ε) * π d ≤ (1-ε) * π best)",
+   "audited": true
+  },
+  {
+   "id": "seen_eos_greedy",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "The discrete prior has exactly one label per trained tile, plus EOS (`none`). All unseen rasters are strictly below each discrete maximizer; scaling preserves ties.",
+   "statement": "theorem seen_eos_greedy {n : ℕ} (trained : Finset (Raster n)) (q : ByteLaw) (ε : ℝ≥0) (hε : ε < 1) (hz : 0 < normalizer q trained) (π : Option (↥trained) → ℝ≥0) (hπ : ∑ d, π d = 1) (best : Option (↥trained)) (hbest : ∀ d, π d ≤ π best) (hcert : ε * firstBound q n / normalizer q trained < (1-ε) / (trained.card + 1)) : (∀ r : Raster n, r ∉ forbidden trained → ε * (mass q [] (bytes n r) / normalizer q trained) < (1-ε) * π best) ∧ (∀ d, (1-ε) * π d = (1-ε) * π best ↔ π d = π best) ∧ (∀ d, (1-ε) * π d ≤ (1-ε) * π best)",
+   "audited": true
   }
  ],
  "edges": [
@@ -8793,9 +8905,53 @@
   {
    "source": "value_eq_conditional_gain",
    "target": "expected_policy_regret"
+  },
+  {
+   "source": "byte_le_one",
+   "target": "mass_le_one"
+  },
+  {
+   "source": "mass_append",
+   "target": "path_le_prefix"
+  },
+  {
+   "source": "mass_le_one",
+   "target": "path_le_prefix"
+  },
+  {
+   "source": "mass_append",
+   "target": "nonblank_mass_le_bound"
+  },
+  {
+   "source": "path_le_prefix",
+   "target": "nonblank_mass_le_bound"
+  },
+  {
+   "source": "raster_total",
+   "target": "normalizer_eq"
+  },
+  {
+   "source": "nonblank_mass_le_bound",
+   "target": "allowed_le_bound"
+  },
+  {
+   "source": "escape_total",
+   "target": "mixture_total"
+  },
+  {
+   "source": "allowed_le_bound",
+   "target": "max_allowed_mass_le_bound"
+  },
+  {
+   "source": "allowed_le_bound",
+   "target": "greedy_certificate"
+  },
+  {
+   "source": "greedy_certificate",
+   "target": "seen_eos_greedy"
   }
  ],
- "audited": 858,
+ "audited": 872,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -8858,6 +9014,7 @@
   "Parent",
   "FirstMet",
   "Overlap",
-  "EditUtility"
+  "EditUtility",
+  "RasterEscape"
  ]
 }
