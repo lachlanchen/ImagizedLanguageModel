@@ -1,0 +1,509 @@
+{
+ "what": "development measurement on WikiSplit training rows; no validation, tune or test row read; not a registered test",
+ "settings": {
+  "top_words": 2000,
+  "alpha": 2.0,
+  "longest": 6,
+  "hash_rule": "first eight hex digits of the row's SHA-256 divisible by 14; halves by the ninth digit"
+ },
+ "samples": {
+  "first rows": {
+   "agreement_with_codex_flags": {
+    "pages_flagged": 32768,
+    "strong_upper_theirs": 12803,
+    "strong_upper_mine": 12803,
+    "strong_upper_agree": 32768,
+    "strong_source_copy_theirs": 338,
+    "strong_source_copy_mine": 338,
+    "strong_source_copy_agree": 32768
+   },
+   "lengths": {
+    "rows_read": 65536,
+    "first_word_of_source": {
+     "A": 18949,
+     "After": 16147,
+     "''": 7835,
+     "Although": 3334,
+     "According": 2640,
+     "All": 1861,
+     "Also": 1336,
+     "Along": 430
+    },
+    "sources_beginning_The": 0,
+    "second_sentence_begins_with_a_source_word": 5485,
+    "second_sentence_begins_with_two_words_that_stand_together_in_the_source": 0,
+    "pages": 25478,
+    "copied": 743,
+    "lengths_all": [
+     0,
+     11893,
+     3814,
+     2155,
+     1585,
+     1313,
+     4718
+    ],
+    "lengths_copied": [
+     0,
+     743,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share_copied_by_length": [
+     null,
+     0.0625,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_length_all": 2.638,
+    "mean_length_copied": 1.0,
+    "longest_bucket": "6 or more",
+    "stopping_rate_all": [
+     0.0,
+     0.4668,
+     0.2808,
+     0.2206,
+     0.2081,
+     0.2177
+    ],
+    "stopping_rate_copied_only": [
+     0.0,
+     1.0,
+     null,
+     null,
+     null,
+     null
+    ],
+    "stopping_rate_from_ink": [
+     {
+      "stops": 0,
+      "went_on": 1889,
+      "unknown": 23589,
+      "rate": 0.0,
+      "lowest": 0.0,
+      "highest": 0.9259
+     },
+     {
+      "stops": 743,
+      "went_on": 0,
+      "unknown": 1146,
+      "rate": 1.0,
+      "lowest": 0.3933,
+      "highest": 1.0
+     },
+     {
+      "stops": 0,
+      "went_on": 0,
+      "unknown": 0,
+      "rate": null,
+      "lowest": null,
+      "highest": null
+     },
+     {
+      "stops": 0,
+      "went_on": 0,
+      "unknown": 0,
+      "rate": null,
+      "lowest": null,
+      "highest": null
+     },
+     {
+      "stops": 0,
+      "went_on": 0,
+      "unknown": 0,
+      "rate": null,
+      "lowest": null,
+      "highest": null
+     },
+     {
+      "stops": 0,
+      "went_on": 0,
+      "unknown": 0,
+      "rate": null,
+      "lowest": null,
+      "highest": null
+     }
+    ]
+   },
+   "stopping_rule": [
+    {
+     "fitted_on": "half 0",
+     "asked_on": "half 1",
+     "arms": {
+      "copied_only": {
+       "fitted_on_openings": 405,
+       "asked": {
+        "pages": 338,
+        "right": 338,
+        "short": 0,
+        "long": 0
+       },
+       "by_length": {
+        "1": {
+         "pages": 338,
+         "right": 338,
+         "short": 0,
+         "long": 0
+        }
+       },
+       "band": {
+        "ends_after": 1,
+        "right": 2,
+        "stopping_rate_after": [
+         0.0,
+         0.9999,
+         0.5,
+         0.5
+        ]
+       }
+      },
+      "every_opening": {
+       "fitted_on_openings": 12675,
+       "asked": {
+        "pages": 338,
+        "right": 280,
+        "short": 0,
+        "long": 58
+       },
+       "by_length": {
+        "1": {
+         "pages": 338,
+         "right": 280,
+         "short": 0,
+         "long": 58
+        }
+       },
+       "band": {
+        "ends_after": 1,
+        "right": 2,
+        "stopping_rate_after": [
+         0.0,
+         0.4344,
+         0.1917,
+         0.4355
+        ]
+       }
+      }
+     },
+     "pages": 338,
+     "every_opening_right_where_copied_only_wrong": 0,
+     "copied_only_right_where_every_opening_wrong": 58
+    },
+    {
+     "fitted_on": "half 1",
+     "asked_on": "half 0",
+     "arms": {
+      "copied_only": {
+       "fitted_on_openings": 338,
+       "asked": {
+        "pages": 405,
+        "right": 405,
+        "short": 0,
+        "long": 0
+       },
+       "by_length": {
+        "1": {
+         "pages": 405,
+         "right": 405,
+         "short": 0,
+         "long": 0
+        }
+       },
+       "band": {
+        "ends_after": 1,
+        "right": 2,
+        "stopping_rate_after": [
+         0.0,
+         0.9995,
+         0.5,
+         0.5
+        ]
+       }
+      },
+      "every_opening": {
+       "fitted_on_openings": 12803,
+       "asked": {
+        "pages": 405,
+        "right": 373,
+        "short": 0,
+        "long": 32
+       },
+       "by_length": {
+        "1": {
+         "pages": 405,
+         "right": 373,
+         "short": 0,
+         "long": 32
+        }
+       },
+       "band": {
+        "ends_after": 1,
+        "right": 2,
+        "stopping_rate_after": [
+         0.0,
+         0.8281,
+         0.2454,
+         0.3417
+        ]
+       }
+      }
+     },
+     "pages": 405,
+     "every_opening_right_where_copied_only_wrong": 0,
+     "copied_only_right_where_every_opening_wrong": 32
+    }
+   ]
+  },
+  "by hash": {
+   "agreement_with_codex_flags": null,
+   "lengths": {
+    "rows_read": 66372,
+    "first_word_of_source": {
+     "The": 13007,
+     "In": 5114,
+     "He": 4113,
+     "It": 2288,
+     "She": 1229,
+     "On": 1180,
+     "This": 1125,
+     "His": 700
+    },
+    "sources_beginning_The": 13007,
+    "second_sentence_begins_with_a_source_word": 11036,
+    "second_sentence_begins_with_two_words_that_stand_together_in_the_source": 0,
+    "pages": 27455,
+    "copied": 2043,
+    "lengths_all": [
+     0,
+     13026,
+     4070,
+     2452,
+     1737,
+     1370,
+     4800
+    ],
+    "lengths_copied": [
+     0,
+     2043,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share_copied_by_length": [
+     null,
+     0.1568,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_length_all": 2.59,
+    "mean_length_copied": 1.0,
+    "longest_bucket": "6 or more",
+    "stopping_rate_all": [
+     0.0,
+     0.4744,
+     0.2821,
+     0.2367,
+     0.2197,
+     0.222
+    ],
+    "stopping_rate_copied_only": [
+     0.0,
+     1.0,
+     null,
+     null,
+     null,
+     null
+    ],
+    "stopping_rate_from_ink": [
+     {
+      "stops": 0,
+      "went_on": 4491,
+      "unknown": 22964,
+      "rate": 0.0,
+      "lowest": 0.0,
+      "highest": 0.8364
+     },
+     {
+      "stops": 2043,
+      "went_on": 0,
+      "unknown": 2448,
+      "rate": 1.0,
+      "lowest": 0.4549,
+      "highest": 1.0
+     },
+     {
+      "stops": 0,
+      "went_on": 0,
+      "unknown": 0,
+      "rate": null,
+      "lowest": null,
+      "highest": null
+     },
+     {
+      "stops": 0,
+      "went_on": 0,
+      "unknown": 0,
+      "rate": null,
+      "lowest": null,
+      "highest": null
+     },
+     {
+      "stops": 0,
+      "went_on": 0,
+      "unknown": 0,
+      "rate": null,
+      "lowest": null,
+      "highest": null
+     },
+     {
+      "stops": 0,
+      "went_on": 0,
+      "unknown": 0,
+      "rate": null,
+      "lowest": null,
+      "highest": null
+     }
+    ]
+   },
+   "stopping_rule": [
+    {
+     "fitted_on": "half 0",
+     "asked_on": "half 1",
+     "arms": {
+      "copied_only": {
+       "fitted_on_openings": 1000,
+       "asked": {
+        "pages": 1043,
+        "right": 1043,
+        "short": 0,
+        "long": 0
+       },
+       "by_length": {
+        "1": {
+         "pages": 1043,
+         "right": 1043,
+         "short": 0,
+         "long": 0
+        }
+       },
+       "band": {
+        "ends_after": 1,
+        "right": 2,
+        "stopping_rate_after": [
+         0.0,
+         1.0,
+         0.5,
+         0.5
+        ]
+       }
+      },
+      "every_opening": {
+       "fitted_on_openings": 13681,
+       "asked": {
+        "pages": 1043,
+        "right": 975,
+        "short": 0,
+        "long": 68
+       },
+       "by_length": {
+        "1": {
+         "pages": 1043,
+         "right": 975,
+         "short": 0,
+         "long": 68
+        }
+       },
+       "band": {
+        "ends_after": 1,
+        "right": 2,
+        "stopping_rate_after": [
+         0.0,
+         0.5893,
+         0.2135,
+         0.3857
+        ]
+       }
+      }
+     },
+     "pages": 1043,
+     "every_opening_right_where_copied_only_wrong": 0,
+     "copied_only_right_where_every_opening_wrong": 68
+    },
+    {
+     "fitted_on": "half 1",
+     "asked_on": "half 0",
+     "arms": {
+      "copied_only": {
+       "fitted_on_openings": 1043,
+       "asked": {
+        "pages": 1000,
+        "right": 1000,
+        "short": 0,
+        "long": 0
+       },
+       "by_length": {
+        "1": {
+         "pages": 1000,
+         "right": 1000,
+         "short": 0,
+         "long": 0
+        }
+       },
+       "band": {
+        "ends_after": 1,
+        "right": 2,
+        "stopping_rate_after": [
+         0.0,
+         1.0,
+         0.5,
+         0.5
+        ]
+       }
+      },
+      "every_opening": {
+       "fitted_on_openings": 13774,
+       "asked": {
+        "pages": 1000,
+        "right": 923,
+        "short": 0,
+        "long": 77
+       },
+       "by_length": {
+        "1": {
+         "pages": 1000,
+         "right": 923,
+         "short": 0,
+         "long": 77
+        }
+       },
+       "band": {
+        "ends_after": 1,
+        "right": 2,
+        "stopping_rate_after": [
+         0.0,
+         0.7853,
+         0.2132,
+         0.3942
+        ]
+       }
+      }
+     },
+     "pages": 1000,
+     "every_opening_right_where_copied_only_wrong": 0,
+     "copied_only_right_where_every_opening_wrong": 77
+    }
+   ]
+  }
+ }
+}
