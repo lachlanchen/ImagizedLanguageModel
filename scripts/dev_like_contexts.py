@@ -76,6 +76,32 @@ def raw(widths, extra):
     return dict(bits=MIX + [w for w in widths for _ in range(8)], raw=views)
 
 
+def company(ids, n, dim=64, reach=2, seed=0):
+    """Company vectors that also hold what stood two places before and after (a block of numbers for each place)."""
+    from scipy import sparse
+
+    ids = np.asarray(ids)
+    uni = np.bincount(ids, minlength=n).astype(np.float64)
+    parts = []
+    for d in range(1, reach + 1):
+        R = np.random.default_rng([seed, d]).standard_normal((n, dim)) / np.sqrt(dim) / np.sqrt(uni + 1.0)[:, None]
+        pairs = sparse.coo_matrix((np.ones(len(ids) - d), (ids[d:], ids[:-d])), shape=(n, n)).tocsr()
+        parts += [pairs @ R, pairs.T.tocsr() @ R]
+    out = np.concatenate(parts, axis=1)
+    return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+
+
+def code_vectors(kind, first, n, vectors):
+    """The vectors the codes of likeness are cut from. `learned` looks ahead (E74 read the whole stream): a bound only."""
+    if kind == "wide":
+        return mixer.neighbour_vectors(first, n, dim=256)
+    if kind == "two":
+        return company(first, n)
+    if kind == "learned":
+        return np.load(ROOT / "data/e74/state/shape.npz")["fvec"]
+    return vectors
+
+
 ARMS = dict(
     base=dict(),
     s3=dict(aux=soft(3, (1, 2))),
@@ -110,6 +136,9 @@ ARMS = dict(
     kB=dict(like=raw([5, 3], [((0, 1), (1, 2), ())])),  # nothing sharp: the last sign at five bits, the second back at three
     kC=dict(like=raw([4, 2], [((0, 3), (1, 4), (1, 2))])),  # two sharp, then four bits, then two
     kD=dict(like=raw([4, 2], [((0, 2), (1, 3), (1,)), ((0, 3), (1, 4), (1, 2))])),
+    kwide=dict(like=dict(raw([], []), vec="wide")),  # k23mix with codes cut from other vectors
+    ktwo=dict(like=dict(raw([], []), vec="two")),
+    klearned=dict(like=dict(raw([], []), vec="learned")),
     k234m=dict(like=dict(codes=8, bits=6, views=[(3, (1, 2)), (2, (1,)), (4, (1, 2, 3))])),
     k23s=dict(like=dict(codes=8, bits=6, views=[(3, (1, 2)), (2, (1,)), (3, (1,)), (2, ())])),  # and with fewer exact signs
     s1=dict(aux=soft(1, ())),  # the last sign itself known only by its bits
@@ -139,7 +168,8 @@ def main(name, log2):
     table = mixer.views(**dict(S["views"], classes=A.get("classes", ()), aux=[((c,), 0, s["back"]) for c, s in enumerate(spec)], like=like))
     extra = dict(e78.FIELDS["tok_svec_reset"], field_vectors=mixer.neighbour_vectors(first, n, dim=e78.DIM)) if field else {}
     if K:
-        extra["like"] = mixer.like_codes(vectors, len(K["bits"]), K["bits"]) if "raw" in K else mixer.like_codes(vectors, K["codes"], K["bits"])
+        cv = code_vectors(K.get("vec"), first, n, vectors)
+        extra["like"] = mixer.like_codes(cv, len(K["bits"]), K["bits"]) if "raw" in K else mixer.like_codes(cv, K["codes"], K["bits"])
     m = mixer.Mixer(mixer.tree_by_likeness(counts, vectors), table, content=mixer.content_signs(counts), page_sign=line_end, **dict(S["model"], bits=e78.BITS if field else BITS), **extra)
     got = np.zeros(n_tok, np.float32)
     step = min(1 << 20, n_tok)
