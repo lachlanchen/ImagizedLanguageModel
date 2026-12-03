@@ -274,7 +274,7 @@ def summarize(rows):
     metrics = {}
     for metric in ("joint", "first", "second"):
         overlap = Counter(dict(both=0, choice_only=0, boundary_only=0, neither=0))
-        correct = Counter.fromkeys((*ARMS, "rule"), 0)
+        correct = Counter(dict.fromkeys((*ARMS, "rule"), 0))
         rule_gain = rule_loss = 0
         for r in valid:
             c, b = (r[a][metric] for a in ARMS)
@@ -334,7 +334,18 @@ def score():
         committed == freeze_file.read_bytes(), "Freeze differs from committed bytes"
     )
     frozen = read(freeze_file)
-    require(bindings() == frozen["bindings"], "Changed frozen bindings")
+    current = bindings()
+    score_code_sha256 = current.pop("script_sha256")
+    generation = frozen["bindings"].copy()
+    frozen_script = generation.pop("script_sha256")
+    script_path = Path(__file__).resolve().relative_to(ROOT)
+    original_script = subprocess.check_output(
+        ["git", "show", f"{rev}:{script_path}"], cwd=ROOT
+    )
+    require(
+        sha256(original_script).hexdigest() == frozen_script, "Changed generation code"
+    )
+    require(current == generation, "Changed frozen inputs")
     for name, h in frozen["files"].items():
         require(sha(OUT / name) == h, "Changed source-only artifact")
     require(
@@ -408,6 +419,7 @@ def score():
             qualifies=positive
             and panels["all"]["metrics"]["joint"]["paired_p"] <= 0.05,
             frozen_commit=rev,
+            score_code_sha256=score_code_sha256,
             freeze_sha256=sha(freeze_file),
             scores_sha256=sha(file),
             excluded=Counter(r["excluded"] for r in records if not r["valid"]),
