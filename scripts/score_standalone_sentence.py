@@ -259,6 +259,7 @@ def score_case(case, source, refs):
         output_sha256={a: v["sha256"] for a, v in arms.items()},
         sequence_sha256={a: sequence_digest(seq) for a, seq in outputs.items()},
         candidate_count=len(reachable),
+        candidate_set_sha256=sequence_digest(sorted(reachable)) if ok else None,
         annotations=votes,
         targets=records,
         feasible=bool(records),
@@ -327,9 +328,12 @@ def summarize(rows):
             r["reachable"] and r["all_feasible_change"] for r in rows
         ),
         stages=dict(stages),
+        stages_on_change_required=dict(
+            Counter(r["stage"] for r in rows if r["all_feasible_change"])
+        ),
         transitions=pairs,
-        gate=gate,
-        qualifies=all(gate.values()),
+        primary_editor_criteria=gate,
+        meets_primary_editor_criteria=all(gate.values()),
     )
 
 
