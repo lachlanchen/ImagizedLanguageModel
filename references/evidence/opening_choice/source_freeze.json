@@ -1,0 +1,69 @@
+{
+  "arms": [
+    "choice",
+    "no_bank",
+    "splice",
+    "boundary"
+  ],
+  "band": 1,
+  "bindings": {
+    "commits": {
+      "data": "cd1b9ceb56e803c0ef256632adf31263ba837267",
+      "estimator": "24c0d1dba02207ad21d8e4ac0dbf1636f71d4639"
+    },
+    "sha256": {
+      "artifacts/clause_splice/data/train.sources.zip": "365d355518ce73803f8ea27b854a86767e02917d17f9c2596e3356cce170725e",
+      "artifacts/clause_splice/data/train.targets.zip": "57ab364c974b6338226ecfc3a732178427328e020f4613615bcb0a4f52e4942b",
+      "artifacts/opening_choice/data/test.source_pngs.zip": "0c026ed4052dfecb6c9d04a3fc6e4846bcbf5fd222e07dbdc175ea9fde387cd8",
+      "artifacts/opening_choice/data/test.source_text.jsonl.gz": "1f6488190094a314c7a9ad25114ce8320b4c972f1e7f75141df32537f3637807",
+      "artifacts/opening_choice/data/test.sources.zip": "9ec5fcd387a236d2e6d7c0ff0286d40c67cd87cae759263596e2b6bbf5189fc0",
+      "ilm/visual_lm/clause_boundary.py": "63e61ff853d321c91e28a4aaac5a33b1ceda461bfd688e39cf86b74ce10c6d0c",
+      "ilm/visual_lm/clause_splice.py": "e52c1175c8212d34f17687cd39d3e49ad1204a4711a4227418f74061d28a7063",
+      "ilm/visual_lm/clause_split.py": "9af473d882484337a5e6400a54f0ca75c952a1ba8b32f1a9c7f6379340007d74",
+      "ilm/visual_lm/event_arguments.py": "4a51aa88b6d30c28eabece41ea3ddb4dcd97e06e5298f69916b38275e90f275d",
+      "ilm/visual_lm/grounded_ink.py": "b5768c2aa654c5a888e247c0bcb0878fce1cc98f98237262ad613c3655cff665",
+      "ilm/visual_lm/natural_reason.py": "7c945a582aa0316b746b50faf27a37cbc1849d17c962cf8b98676972b137849a",
+      "ilm/visual_lm/opening_choice.py": "73a2356a959a53f2c4349f7b25fb3389cc3d7345c985493705e139df67228584",
+      "ilm/visual_lm/subject_route.py": "df021d102ac2565c5c90e480f8d7a92e8b11cbe397f333f6f2c66f943ef6c054",
+      "models/optical_event_arguments/examples/band_source.png": "52c9024a01b68211186d627fe41419754392d2c6e830ce1298a7cba853e7fb62",
+      "models/visual_clause_boundary/boundary.safetensors": "f0f959f32d728d4107dd39c120fcba0a2f2ba9a16758dff49ed18b7af8a2a079",
+      "models/visual_clause_boundary/config.json": "9aee15d536583073dd1a5a03f04107de673a180deaaf4c97c41355020a970d07",
+      "models/visual_clause_boundary/operations.zip": "6faaf7d9e60dd72cff07179b9e667ee1685ed80f1c156e85dc50432da5b92cad",
+      "models/visual_clause_splice/model.pkl": "dcc79560951e0515d6bd7b61b18359cecb9ed1108996cd734951094c3bc634c0",
+      "references/evidence/clause_opening_availability/bank.json": "5ce903cd1c6d0a1a71bbd95be67a598405c50aede4380521d2626d37565340bf",
+      "references/evidence/clause_opening_availability/result.json": "c0f882fe871de5504d131529bb7fdd96d4c651a9735d79438c9f291b193f6a98",
+      "references/evidence/clause_splice/fit.json": "3f19ab8b0bc990202a66fcc618c99b4d9238d0647fe4e864c0ead53b7c127fda",
+      "references/evidence/opening_choice/data/preparation.json": "b9d18f07af1b18d29e457a4541546f0555840aee098c399f532b0e89a6e1bbe0",
+      "references/evidence/opening_choice/data/test.locators.jsonl.gz": "82d703fbfd4e2ad9cff629d8b4f00ef38d729ce4471b34fdcf59b5e2507c6453",
+      "references/evidence/visual_clause_boundary/fit.json": "9240697c062c4a9576e6c2126e68997610e1027a1e004f86396c7bc530b3734e",
+      "references/visual_opening_choice_estimator.md": "f6057057c25d459124b6d3b0fc30e144a7c59ff003d11881159ea36dbe2a08b3",
+      "references/visual_opening_choice_protocol.md": "03a77e8e861bd5a48dab7d8d41ff4b3d33e3869df8eddbd2aabe65f5aaa85264",
+      "scripts/etym/dictionary_parts.py": "9a90ffa2118a82fb795487dee880e4f351e6027e138dd09410196a34a79e70c1",
+      "scripts/etym/dictionary_stream.py": "ca250c26ffa2cf23a3975708b59ce686f5ed147e46f51aff0d23549af2c4010f",
+      "scripts/etym/prepare_clause_splice.py": "d3a91398454ad8a715a156b673bfbb652c8f3caee67b401a495a064a0220bd84",
+      "scripts/etym/prepare_event_arguments.py": "77ba3d79d09ec464490fac9181bf73f81f49adc1a39cb55de98e84cfb3a6fd9f",
+      "scripts/etym/prepare_opening_choice.py": "d0178630f4a5d255f3815e668482be2370f344a968eb2c04c13fc186b15c534f",
+      "scripts/evaluate_visual_clause_split.py": "53528a37636ad5dcb05bf5daf0157d966468f38315942e7ea7d052f24c377dea",
+      "scripts/fit_visual_spans.py": "d283b65dac44ad098e39a236bed6a7411c7ecc1d752e8bcd3c76b093c9e50ec8",
+      "scripts/natural_reason_data.py": "8799083f78428125fffde4af1867043cfbe94bc0e9e63996cef91a20df458efc",
+      "scripts/train_visual_clause_splice.py": "f624abb211db4d4ecb3378a689a90cae22d2c2699d916b4c732cfa6c0b6cea46",
+      "scripts/train_visual_opening_choice.py": "5da30f865e3fcadb72827bc7799df7aa0a6d6da9dfff1dd8376096c4bf61783f",
+      "scripts/write_visual_clause_splice.py": "1b2a678037984b6b859b4bf01214fbcb5fd798fcc667530d5f5fa9200d6ef21b",
+      "scripts/write_visual_opening_choice.py": "a92d269092fb261663b7e92e2630ec81f40df70d5d20840ba881ac123c8f5e4e"
+    }
+  },
+  "calls": 1028,
+  "files": {
+    "answers.zip": "6b4a67818510b9c989910a8eb95e03c51f26a1c4053f0a9d8c4100700e5743d3",
+    "panel.json": "0d3730f13ccb11f2bcede98b1f94d1413be8c155536cb9878faa1c5f65761ebb",
+    "panel_images.zip": "dc5aed319f83a3a6683e7482a78c9fd69d01e2fc55af37c7d8d621d8b0a8d975",
+    "predictions.json": "b03e37d42728af5c20e291cdf77ccdd75775c29dbbc3ad30d418660841f5d5c2"
+  },
+  "frozen_ns": 1796260809834633990,
+  "held": 256,
+  "inference_and_freeze_seconds": 24.277292917482555,
+  "masked_distinct": 101,
+  "masked_sources": 32,
+  "stage": "source-only emissions",
+  "weights": "d04f1d476d16769482422b972d954f8a8b25c840490baaf329299e65006718de"
+}
