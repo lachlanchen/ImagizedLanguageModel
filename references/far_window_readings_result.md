@@ -69,13 +69,30 @@ So the registered measurement does not show that the image of the far window hol
 * The quadratic reading adds less than 3% at 49 signs. **Pair terms do not accumulate into a part worth a second reading at this grain; the reading is not built**, and the article says so.
 * Prediction 5 failed. **The far part is to be designed for what the network finds and the quadratic does not**, and the article does not say that a quadratic reading holds what the far image holds beyond a sum. The theorem stands as a theorem (`IlmTheory.Pairs.pairsOnly_iff_quadratic_reading`: a score with no term of three signs is a constant, a linear and a quadratic reading of the image); what is withdrawn is the inference from it to a design.
 
-The protocol asks what the split between squares and products and the comparison at two signs say about saturation. They do not settle it. Squares subtract at every window, which a good fit of a saturating count would not do (a square term with a negative weight bends a count downward and could only help); the network adds nothing at two signs, where no count exceeds two, and adds at 49, where counts are large. Both are what saturation would give and both are also what the estimator's noise gives. A development measurement with readings that are linear in a saturated image follows this result ([`scripts/dev_far_window_saturation.py`](../scripts/dev_far_window_saturation.py)).
+The protocol asks what the split between squares and products and the comparison at two signs say about saturation. They do not settle it. Squares subtract at every window, which a good fit of a saturating count would not do (a square term with a negative weight bends a count downward and could only help); the network adds nothing at two signs, where no count exceeds two, and adds at 49, where counts are large. Both are what saturation would give and both are also what the estimator's noise gives. A development measurement with readings that are linear in a saturated image was made after this result (below).
+
+## Development after the result: three quarters of what the network finds is saturation
+
+Not registered; the positions scored are this test's score stretch, which the test had read ([`scripts/dev_far_window_saturation.py`](../scripts/dev_far_window_saturation.py), [`evidence/far_pair_structure/far_window_saturation.json`](evidence/far_pair_structure/far_window_saturation.json)). The same stream, kinds, fitting blocks, steps and estimator; the window of 49 signs; readings that are all *linear* in a fixed transform of the counts.
+
+| reading of the image of 49 far signs | adds to the linear reading of the counts (bits) | as a share |
+|---|---|---|
+| the network of the test, fitted again | +0.0181 ± 0.0002 | 4.5% |
+| linear in the counts and in log(1 + count) | +0.0135 ± 0.0002 | 3.4% |
+| linear in the counts and in whether a kind is present | +0.0069 ± 0.0002 | 1.7% |
+| linear in log(1 + count) alone | +0.0032 ± 0.0002 | 0.8% |
+| linear in presence alone | −0.0971 ± 0.0007 | −24.4% |
+| the network given counts and log(1 + count) | +0.0220 ± 0.0003 | 5.5% |
+
+A linear reading that is also given the logarithm of each count finds three quarters of what the hidden layer finds (0.0135 of 0.0181 bits), and is better than the linear reading in every block. The logarithm alone is a slightly better image than the count. Presence alone is far worse: how many signs of a kind stood in the window matters, but the tenth sign of a kind tells much less than the first. This is the reading the fourth prediction had in mind (*many signs of one topic are not as many witnesses*) in a form that a one-pass fit can use: not a square, which is unbounded, but a concave function of the count, read linearly. On top of it the network still adds 0.0085 bits.
+
+For the learner this is a cheap candidate: a count of kinds over the far window passed through a logarithm, read by the linear units that already read the field. Its size at this grain is 0.0135 bits per sign, a thirtieth of what the linear reading tells.
 
 ## What it means for the learner
 
 * No quadratic reading of the field. Development had already tried hidden units between the field and the questions, squared (`field_hidden`), and found them worse in one pass; this result agrees from the side of the text.
 * What a network finds beyond a sum in 49 far signs is 0.019 bits per sign at this grain. Set beside what the linear reading tells (0.398) it is small, and beside the learner's gap to a trained network it is very small. The far part's larger loss is elsewhere: in the unit of the record ([E87](grain_of_order_result.md): single tokens in random order keep 0.27 of what far context is worth to a network, whole runs of four 0.68).
-* Shares of topics read from the field (`field_topics` in the development kernel, a softmax of linear readings: `IlmTheory/Topics.lean`, `IlmTheory/Bag.lean`) are a reading that is neither linear nor quadratic and is bounded. They stay in development as the candidate for the 4.8%.
+* Shares of topics read from the field (`field_topics` in the development kernel, a softmax of linear readings: `IlmTheory/Topics.lean`, `IlmTheory/Bag.lean`) are a reading that is neither linear nor quadratic and is bounded; a saturated count read linearly is another, and cheaper. Both stay in development as candidates for the 4.8%.
 
 ## Limits
 
