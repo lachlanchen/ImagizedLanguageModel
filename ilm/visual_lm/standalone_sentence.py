@@ -33,6 +33,19 @@ class Page:
         )
 
 
+def title_starts(source, answer, title):
+    """For a fixed inserted title, its two surrounding target spans determine the cut."""
+    starts = []
+    for left in range(len(answer) - len(title) + 1):
+        if answer[left : left + len(title)] != title:
+            continue
+        after = answer[left + len(title) :]
+        right = len(source) - len(after)
+        if left <= right and source[:left] == answer[:left] and source[right:] == after:
+            starts.append((left, right))
+    return starts
+
+
 def difference(source, answer):
     """The smallest single replacement after preserving both equal edges."""
     lo = 0
@@ -137,7 +150,9 @@ class Edit:
 
 
 class VisualEditor:
-    def __init__(self):
+    def __init__(self, *, full_title=False):
+        self.full_title = full_title
+        self.wider_title_items = 0
         self.rules = defaultdict(Counter)
         self.ranker = None
 
@@ -153,6 +168,18 @@ class VisualEditor:
             for rule in describe(page, new):
                 for key in keys_at(page.sentence, lo, hi):
                     events.add((key, rule))
+        if self.full_title and page.title:
+            whole = Replacement((), Span("title", "trim", 0, 0), ())
+            title_events = {
+                (key, whole)
+                for answer in set(answers)
+                if answer != page.sentence
+                for lo, hi in title_starts(page.sentence, answer, page.title)
+                if hi - lo <= MAX_OLD
+                for key in keys_at(page.sentence, lo, hi)
+            }
+            self.wider_title_items += bool(title_events - events)
+            events.update(title_events)
         for key, rule in events:
             self.rules[key][rule] += 1
 

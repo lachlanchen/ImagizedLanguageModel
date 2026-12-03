@@ -56,3 +56,22 @@ def test_wrapping_and_unseen_bitmap_are_lossless():
     assert [w for line in read_runs(answer) for w in line] == words
     with pytest.raises(ValueError, match="dividers"):
         unpack(answer)
+
+
+def test_wider_title_path_can_be_learned_from_distinct_given_names():
+    from ilm.visual_lm.standalone_sentence import Span, Replacement
+
+    pages = [
+        Page((given, "family"), (), (), ("family", "left"), ())
+        for given in ("one", "two")
+    ]
+    writers = [VisualEditor(), VisualEditor(full_title=True)]
+    for writer in writers:
+        for page in pages:
+            writer.observe(page, [page.title + ("left",)])
+        writer.freeze()
+    key = ("replace", ("family",))
+    full = Replacement((), Span("title", "trim", 0, 0), ())
+    assert key not in writers[0].rules
+    assert dict(writers[1].rules[key][1])[full] == 2
+    assert writers[1].wider_title_items == 2

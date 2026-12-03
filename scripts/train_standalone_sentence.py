@@ -107,8 +107,8 @@ def save(path, obj):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
-def fit(source, destination, verified):
-    editor = VisualEditor()
+def fit(source, destination, verified, *, full_title=False):
+    editor = VisualEditor(full_title=full_title)
     ink = TrainingInk()
     counts, skipped, unusable = {}, {}, {}
     for side in ("induction", "ranking"):
@@ -160,6 +160,7 @@ def fit(source, destination, verified):
     joblib.dump(package, destination, compress=3)
     return dict(
         training_counts=counts,
+        wider_title_items=editor.wider_title_items,
         render_errors=skipped,
         without_feasible_targets=unusable,
         rule_keys=len(editor.rules),
@@ -235,9 +236,18 @@ def generate(source, model, directory):
     return rows_out
 
 
-def run():
+def run(*, full_title=False):
     from scripts.etym import prepare_decontext as source
     from scripts.etym import prepare_verified_decontext as training
+
+    if full_title:
+        if not (WORK / "emissions.json").is_file():
+            raise ValueError("First freeze emissions from the shortest-gap model")
+        work = ROOT / "artifacts/standalone_full_title"
+        model_path = ROOT / "models/standalone_full_title/editor.joblib"
+        protocol = ROOT / "references/standalone_full_title_training_protocol.md"
+    else:
+        work, model_path, protocol = WORK, DEFAULT_MODEL, REGISTRATION
 
     bank = ROOT / "references/evidence/verified_decontext/bank.jsonl"
     verified = {}
@@ -254,40 +264,42 @@ def run():
         training_builder_sha256=file_hash(Path(training.__file__)),
         reviewed_bank_sha256=file_hash(bank),
         data_preparation_sha256=file_hash(source.PUBLIC / "preparation.json"),
-        protocol_sha256=file_hash(REGISTRATION),
+        protocol_sha256=file_hash(protocol),
     )
 
     if len(os.sched_getaffinity(0)) != 1:
         raise ValueError("Launch on one assigned CPU core")
-    WORK.mkdir(parents=True, exist_ok=True)
-    with (WORK / "owner.lock").open("a") as lock, TemporaryDirectory(dir=WORK) as tmp:
+    work.mkdir(parents=True, exist_ok=True)
+    with (work / "owner.lock").open("a") as lock, TemporaryDirectory(dir=work) as tmp:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if (WORK / "emissions.json").exists():
+        if (work / "emissions.json").exists():
             raise FileExistsError("Emissions already frozen")
         stage = Path(tmp)
-        if DEFAULT_MODEL.exists() and not (WORK / "fit.json").exists():
+        if model_path.exists() and not (work / "fit.json").exists():
             raise ValueError("Existing model has no matching training receipt")
-        if not (WORK / "fit.json").exists():
+        if not (work / "fit.json").exists():
             start = monotonic()
-            receipt = fit(training, stage / "editor.joblib", verified)
+            receipt = fit(
+                training, stage / "editor.joblib", verified, full_title=full_title
+            )
             receipt.update(
                 seconds=monotonic() - start,
                 weights_sha256=file_hash(stage / "editor.joblib"),
                 **bindings,
             )
-            DEFAULT_MODEL.parent.mkdir(parents=True, exist_ok=True)
-            (stage / "editor.joblib").replace(DEFAULT_MODEL)
+            model_path.parent.mkdir(parents=True, exist_ok=True)
+            (stage / "editor.joblib").replace(model_path)
             save(stage / "fit.json", receipt)
-            (stage / "fit.json").replace(WORK / "fit.json")
-        receipt = json.loads((WORK / "fit.json").read_bytes())
-        if receipt["weights_sha256"] != file_hash(DEFAULT_MODEL) or any(
+            (stage / "fit.json").replace(work / "fit.json")
+        receipt = json.loads((work / "fit.json").read_bytes())
+        if receipt["weights_sha256"] != file_hash(model_path) or any(
             receipt.get(key) != value for key, value in bindings.items()
         ):
             raise ValueError(
                 "Training receipt and current model or corpus builder differ"
             )
         start = monotonic()
-        rows = generate(source, DEFAULT_MODEL, stage)
+        rows = generate(source, model_path, stage)
         result = dict(
             cases=rows,
             **receipt,
@@ -302,12 +314,17 @@ def run():
             raise ValueError("Registered resource ceiling exceeded")
         save(stage / "emissions.json", result)
         for name in ("pixels.zip", "emissions.json"):
-            (stage / name).replace(WORK / name)
+            (stage / name).replace(work / name)
         print(
             f"Sealed {len(rows)} development rows; {len([r for r in rows if r['status']=='ok'])} rendered"
         )
 
 
 if __name__ == "__main__":
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--full-title",
+        action="store_true",
+        help="Also induce exact whole-title copy paths",
+    )
+    run(full_title=parser.parse_args().full_title)
