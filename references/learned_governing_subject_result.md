@@ -1,0 +1,29 @@
+# Learning which pictured verb supplies a shared subject
+
+On 176 held English predicates with a shared subject, learning a link between pictured verbs raised the number of correct argument pairs from **41 to 70**. The link supplied 30 gains and one loss. On all 4,868 predicates, 23 more answers were correct. The reader still missed the actor in the complete band sentence that motivated the experiment. That outcome fails one of the four registered conditions for use in the writer. [Protocol](learned_governing_subject_protocol.md) · [Decision and paired counts](evidence/subject_route/result.json) · [Run the trained reader on a pictured page](../models/subject_route/README.md)
+
+| Test predicates | Predicates | Direct reader | Geometry route | Learned ink route | Gains / losses vs direct |
+|---|---:|---:|---:|---:|---:|
+| EWT, all | 2,488 | 1,800 | 1,800 | 1,814 | 18 / 4 |
+| GUM, all | 2,380 | 1,624 | 1,624 | 1,633 | 12 / 3 |
+| EWT, inherited subject | 83 | 21 | 21 | 38 | 18 / 1 |
+| GUM, inherited subject | 93 | 20 | 20 | 32 | 12 / 0 |
+| Both, inherited | 176 | 41 | 41 | 70 | 30 / 1 |
+| Both, other predicates | 4,692 | 3,383 | 3,383 | 3,377 | 0 / 6 |
+| Both, all predicates | 4,868 | 3,424 | 3,424 | 3,447 | 30 / 7 |
+
+Each reader received the original word bitmaps in order and the position of the target verb. It had to return the correct occurrence or absence for both arguments. The routing layer had to locate the donor and choose the source and destination roles itself. Both routing arms used the same frozen optical argument reader at both verbs. All arms read the same 2,190 held sentence images. The split excludes all 24,906 distinct renderable pages in the five earlier primary files and duplicate test ink. EWT and GUM test texts have appeared in earlier project studies. The target labels describe nominal subjects, objects and passive by-agents in basic dependencies. These operational labels can mark an understood participant absent. [Source audit and reconstruction](evidence/subject_route/preparation.json) · [Independent enhanced-dependency audit](controlled_event_subjects_result.md)
+
+## Where the extra answers came from
+
+The ink router attempted a link on 82 of 176 positives. It chose the correct verb 73 times and the correct verb and both role slots 70 times. The latter count happens to equal the total number of correct final argument pairs on all 176 cases. They measure different events. The true donor ranked among the first three choices on 170/176 predicates, counting direct as a competitor and allowing ties. The median rank was two. Of the remaining errors in choosing the link, 94 were missed links and nine went to the wrong verb. Three reached the correct verb but used a wrong role slot. Among 4,692 direct cases, 30 spurious links cost six formerly correct argument pairs. The geometry router chose direct on all 4,868 predicates. [Optical predictions and held errors](evidence/subject_route/ink.json) · [Geometry fit](evidence/subject_route/geometry.json)
+
+The first retained gain in GUM occurred at “win”. The direct reader returned two blanks and the learned route returned the printed word “he” as actor. The first loss in EWT occurred at “ask”. The earlier reader correctly returned two blanks under the annotation rule and the learned route supplied “soldiers” as actor. Every archived example retains the actual input and both readers' original emitted crops. Selection used release order within each treebank and outcome. [Native examples](evidence/subject_route/ink_examples.zip) · [Per-predicate results](evidence/subject_route/ink_events.jsonl.gz)
+
+In the motivating full source the band “left for their next destination”. The router assigned 0.5140 probability to reading “left” directly, 0.4128 to “allowed” as donor and 0.0343 to “perform”. It selected direct and returned a blank actor. On the short active clause it returned “band” as actor. On the writer's actual “The band was left” reply it returned “band” as undergoer. All three decisions used the registered rule. The earlier 178/262 figure came from supplying the annotated governing verb and the two voices on a different panel. [Complete band distribution](evidence/subject_route/band_choices.json) · [Earlier annotated-edge replay](evidence/optical_event_arguments/governing_subject_replay.json)
+
+## Training cost and use in the ILM
+
+The router learned from the original 37,762 training events, including 1,537 positive links. The new optical fit took 10.63 seconds on one CPU core. Fitting, restoring and evaluating it took 105.86 seconds and peaked at 1.02 GiB resident memory. The geometry fit took 2.02 seconds. Both restored routers reproduced all 4,868 held and three band choices with zero probability drift. These costs exclude preparing the pages and fitting the base reader. The base optical fit took 49.54 seconds. A constructed-page check exposed a difference between training and inference count smoothing before corpus fitting. The frozen estimator uses the same page-hash fold rule at both stages. [Estimator and implementation check](subject_route_estimator.md) · [Training and evaluation executable](../scripts/train_subject_routes.py)
+
+The independent gain establishes that shared grammatical arguments can sometimes be recovered from native word ink. The free writer still has its previous 14/32 complete replies on unseen sources. The band case, 94 missed links and six regressions on direct cases give a more specific target for further learning. One candidate objective is to learn from the correctness of the resulting participant distribution when choosing whether to follow a link. Testing it needs fresh pages and the original frozen reader as a control. A change in generated prose still requires a separate comparison of actual free replies. [Previous writer and raw replies](finite_subject_writer_result.md)
