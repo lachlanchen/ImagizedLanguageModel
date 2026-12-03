@@ -30,6 +30,12 @@ estimate given to the units is the topics' estimates mixed with the shares, and 
 shares are updated by the answers already given (the exact mixture). After the sign every topic's terms step by the
 share the topic had in the end, and the shares' reading steps toward those final shares (the gradient of the mixture's
 likelihood). IlmTheory.Bag.mixture_predictive_field: for a source that is a mixture of topics this form is exact.
+
+field_hidden=H: H units between the field and the questions. Before every sign each takes the tanh of a linear reading
+of the field; every question reads the H values linearly, on top of the field's own linear reading. After the sign the
+questions' readings have stepped by their errors, and each hidden unit's reading of the field steps by what the
+questions wanted of it (one step of the gradient through one layer; nothing is carried back through earlier signs,
+because the field itself is a fixed sum). With field_learn the signs' vectors learn from the hidden units too.
 """
 
 import heapq
@@ -260,7 +266,7 @@ def _count(cell, i, ck, y, L, fold):
 
 @njit(cache=True)
 def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, nodes, child, root, offs, pref, wordk, chain, auxc, vbits, start, anchor, letter, content,
-         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, bcell, wb_prev, wb_own, curp, bfam, fcell, wf_prev, wf_own, wcell, ww_prev, ww_own, mvecs, mplanes, mvec, mstate, fvec, fdec, fstate, fw, fkind, fgw, fwm, fgh, fpv, ftv, fwv, fgh2, fvs, aq, ak, ab, tg, tb, ta, learn):
+         par, cell, w_prev, w_own, base, base_n, match_worth, Wa, Wb, Wc, U, Ra, Rb, mtab, si, su, cur, curw, tracked, last_member, runs, rtab, rworth, trie, bcell, wb_prev, wb_own, curp, bfam, fcell, wf_prev, wf_own, wcell, ww_prev, ww_own, mvecs, mplanes, mvec, mstate, fvec, fdec, fstate, fw, fkind, fgw, fwm, fgh, fpv, ftv, fwv, fgh2, fvs, aq, ak, ab, tg, tb, ta, hw, hb, hv, learn):
     V = offs.shape[0]
     L, fold, match_min, refine, gap, word_min = par[0], par[1], par[2], par[3], par[4], par[5]
     lr_mix, lr_unit = par[6] * 1e-6, par[7] * 1e-6
@@ -305,6 +311,9 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
     TK = tg.shape[0] if (FLD == 1 and tg.shape[1] > 1) else 0  # topics: shares that are a softmax of linear readings of the field; each topic has a term of its own for every question
     TOP = 1 if TK > 0 else 0
     tlr, tglr, TGX = par[27] * 1e-6, par[28] * 1e-6, par[29]
+    HH = hw.shape[0] if (FLD == 1 and hw.shape[1] > 1) else 0  # hidden units between the field and the questions
+    hlr, hwlr = par[30] * 1e-6, par[31] * 1e-6
+    hh, hgr = np.zeros(max(HH, 1)), np.zeros(max(HH, 1))
     tw, tw0 = np.zeros(max(TK, 1)), np.zeros(max(TK, 1))
     tpn, tpy, tpp, tnp = np.zeros(bit.shape[1] + 1, np.int64), np.zeros(bit.shape[1] + 1), np.zeros((bit.shape[1] + 1, max(TK, 1))), 0
     NI = V + 3 + R + (4 if B > 0 else 0) + 4 * FAM + (4 if WB > 0 else 0) + FLD + TOP  # views, the bare question, the match, a constant, the memories of what followed, the passage's signs superposed
@@ -521,6 +530,13 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                     ainv[h] = nn
                     for i in range(FD):
                         fx[o + i] = aat[h, i] * nn
+        if HH > 0:  # the hidden units' values for this sign
+            for k in range(HH):
+                z = hb[k]
+                for i in range(FX):
+                    z += hw[k, i] * fx[i]
+                hh[k] = np.tanh(z)
+                hgr[k] = 0.0
         if TOP == 1:  # the shares of the topics before this sign: a softmax of linear readings of the field
             mx = -1e300
             for k in range(TK):
@@ -752,6 +768,9 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                 elif FM == 1:  # and what it says read through the last sign's own gains
                     for i in range(FX):
                         zf += fwm[j, i] * fgh[lsg, i] * fx[i]
+                if HH > 0:  # and what the hidden units say
+                    for k in range(HH):
+                        zf += hv[j, k] * hh[k]
                 x[NI - 1 - TOP] = _clip(s0 + zf, 14.0)
                 if TOP == 1:  # each topic's own estimate, mixed by the shares as they stand after the questions answered so far
                     pm = 0.0
@@ -972,6 +991,11 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                         elif FM == 1:
                             for i in range(FX):
                                 gx[i] += eg * fwm[j, i] * fgh[lsg, i]
+                    if HH > 0:  # the question's reading of the hidden units steps, and says what it wanted of them
+                        eh = ef / flr
+                        for k in range(HH):
+                            hgr[k] += eh * hv[j, k]
+                            hv[j, k] += hlr * eh * hh[k]
                     for i in range(FX):
                         fw[j, i] += ef * fx[i]
                     if FG == 1:
@@ -1103,6 +1127,16 @@ def _run(ids, begin, end, write_from, rnd, temperature, aux, node, bit, length, 
                 tb[k] += eg
                 for i in range(FX):
                     tg[k, i] += eg * fx[i]
+        if HH > 0 and learn:  # each hidden unit's reading of the field steps by what the questions wanted of the unit
+            for k in range(HH):
+                dk = hgr[k] * (1.0 - hh[k] * hh[k])
+                if FL > 0:
+                    for i in range(FX):
+                        gx[i] += dk * hw[k, i]
+                dk *= hwlr
+                hb[k] += dk
+                for i in range(FX):
+                    hw[k, i] += dk * fx[i]
         if FL > 0 and learn:  # the vectors of the last FL signs take a step along what the readouts wanted of the field, each by its weight in it
             for sc in range(FS):
                 dt = 0.0
@@ -1299,9 +1333,9 @@ class Mixer:
     queries start at zero) or "learned" (queries and keys both start small and random and both learn).
     field_attention_last: the sign just read is itself among the signs it weighs (by default only those before it)."""
 
-    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp", "bfam", "fcell", "wf_prev", "wf_own", "wcell", "ww_prev", "ww_own", "mvec", "mstate", "fstate", "fw", "fgw", "fwm", "fgh", "fpv", "ftv", "fwv", "fgh2", "fvs", "aq", "ak", "ab", "tg", "tb", "ta")
+    STATE = ("cell", "w_prev", "w_own", "base", "base_n", "match_worth", "Wa", "Wb", "Wc", "U", "Ra", "Rb", "mtab", "si", "su", "cur", "curw", "last_member", "rtab", "rworth", "bcell", "wb_prev", "wb_own", "curp", "bfam", "fcell", "wf_prev", "wf_own", "wcell", "ww_prev", "ww_own", "mvec", "mstate", "fstate", "fw", "fgw", "fwm", "fgh", "fpv", "ftv", "fwv", "fgh2", "fvs", "aq", "ak", "ab", "tg", "tb", "ta", "hw", "hb", "hv")
 
-    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, bag_last_depth=0, field_vectors=None, field_scales=(), field_rate=0.01, field_gate_depth=0, field_learn=0, field_vector_rate=0.01, field_reset=False, field_sign_gain=False, field_pairs=0, field_triples=0, field_words=0, field_scale_vectors=False, field_attention=0, field_attention_window=64, field_attention_dim=32, field_attention_rate=0.01, field_attention_keys="company", field_attention_last=False, field_topics=0, field_topic_rate=0.02, field_topic_gate_rate=0.01, field_topic_vectors=False, field_topic_seed=0, allocate=True):
+    def __init__(self, tree, table, letter=None, content=None, trackers=None, page_sign=-1, page_len=512, stretch_len=2048, gap=2, word_min=5, bits=22, high=0, anchor=2, limit=30, fold=1, lr_mix=0.002, lr_unit=0.004, match_min=6, refine=True, first=0.25, runs=(), run_bits=24, compact=False, more_bits=None, bag=0, bag_bits=24, bag_passage=True, bag_family=None, bag_words=0, meaning_vectors=None, meaning_bits=10, bag_last_depth=0, field_vectors=None, field_scales=(), field_rate=0.01, field_gate_depth=0, field_learn=0, field_vector_rate=0.01, field_reset=False, field_sign_gain=False, field_pairs=0, field_triples=0, field_words=0, field_scale_vectors=False, field_attention=0, field_attention_window=64, field_attention_dim=32, field_attention_rate=0.01, field_attention_keys="company", field_attention_last=False, field_topics=0, field_topic_rate=0.02, field_topic_gate_rate=0.01, field_topic_vectors=False, field_topic_seed=0, field_hidden=0, field_hidden_rate=None, field_hidden_in_rate=0.01, field_hidden_seed=0, allocate=True):
         self.tree, self.table = tree, table
         n, V = len(tree["length"]), len(table["chain"])
         self.n, self.V = n, V
@@ -1333,8 +1367,8 @@ class Mixer:
             raise ValueError("compact cells keep a sign below 65,536 and counts up to 127")
         if len(self.runs) and n > 65536:
             raise ValueError("the memories of what followed (runs=) hold signs below 65,536")
-        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage)), int(bag_family is not None), int(bag_words), int(meaning_bits) if meaning_vectors is not None else 0, int(bag_last_depth), 0, round(field_rate * 1e6), int(field_learn), round(field_vector_rate * 1e6), int(bool(field_reset)), round(field_attention_rate * 1e6), 0 if field_attention_last else 1, 1 if field_attention_keys == "learned" else 0, round(field_topic_rate * 1e6), round(field_topic_gate_rate * 1e6), int(bool(field_topic_vectors))], np.int64)
-        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words), meaning_bits=int(meaning_bits), bag_last_depth=int(bag_last_depth), field_scales=[float(x) for x in field_scales], field_rate=float(field_rate), field_gate_depth=int(field_gate_depth), field_learn=int(field_learn), field_vector_rate=float(field_vector_rate), field_reset=bool(field_reset), field_sign_gain=int(field_sign_gain), field_pairs=int(field_pairs), field_triples=int(field_triples), field_words=int(field_words), field_scale_vectors=bool(field_scale_vectors), field_attention=int(field_attention), field_attention_window=int(field_attention_window), field_attention_dim=int(field_attention_dim), field_attention_rate=float(field_attention_rate), field_attention_keys=str(field_attention_keys), field_attention_last=bool(field_attention_last), field_topics=int(field_topics), field_topic_rate=float(field_topic_rate), field_topic_gate_rate=float(field_topic_gate_rate), field_topic_vectors=bool(field_topic_vectors), field_topic_seed=int(field_topic_seed))
+        self.par = np.array([limit, int(fold), match_min, int(bool(refine)), gap, word_min, round(lr_mix * 1e6), round(lr_unit * 1e6), page_sign, page_len, stretch_len, run_bits, int(bag), bag_bits, int(bool(bag_passage)), int(bag_family is not None), int(bag_words), int(meaning_bits) if meaning_vectors is not None else 0, int(bag_last_depth), 0, round(field_rate * 1e6), int(field_learn), round(field_vector_rate * 1e6), int(bool(field_reset)), round(field_attention_rate * 1e6), 0 if field_attention_last else 1, 1 if field_attention_keys == "learned" else 0, round(field_topic_rate * 1e6), round(field_topic_gate_rate * 1e6), int(bool(field_topic_vectors)), 0, round(field_hidden_in_rate * 1e6)], np.int64)
+        self.config = dict(page_sign=page_sign, page_len=page_len, stretch_len=stretch_len, gap=gap, word_min=word_min, bits=bits, high=high, anchor=anchor, limit=limit, fold=int(fold), lr_mix=lr_mix, lr_unit=lr_unit, match_min=match_min, refine=bool(refine), first=first, runs=[int(k) for k in self.runs], run_bits=run_bits, compact=int(compact), more_bits=None if more_bits is None else [int(b) for b in more_bits], bag=int(bag), bag_bits=bag_bits, bag_passage=bool(bag_passage), bag_words=int(bag_words), meaning_bits=int(meaning_bits), bag_last_depth=int(bag_last_depth), field_scales=[float(x) for x in field_scales], field_rate=float(field_rate), field_gate_depth=int(field_gate_depth), field_learn=int(field_learn), field_vector_rate=float(field_vector_rate), field_reset=bool(field_reset), field_sign_gain=int(field_sign_gain), field_pairs=int(field_pairs), field_triples=int(field_triples), field_words=int(field_words), field_scale_vectors=bool(field_scale_vectors), field_attention=int(field_attention), field_attention_window=int(field_attention_window), field_attention_dim=int(field_attention_dim), field_attention_rate=float(field_attention_rate), field_attention_keys=str(field_attention_keys), field_attention_last=bool(field_attention_last), field_topics=int(field_topics), field_topic_rate=float(field_topic_rate), field_topic_gate_rate=float(field_topic_gate_rate), field_topic_vectors=bool(field_topic_vectors), field_topic_seed=int(field_topic_seed), field_hidden=int(field_hidden), field_hidden_rate=None if field_hidden_rate is None else float(field_hidden_rate), field_hidden_in_rate=float(field_hidden_in_rate), field_hidden_seed=int(field_hidden_seed))
         if field_gate_depth > 0 and len(field_scales) and field_vectors is not None:  # the kinds of sign: the branches of the code at that depth
             d = int(field_gate_depth)
             br = np.array([tree["node"][c, d] if tree["length"][c] > d else -1 - c for c in range(n)])
@@ -1378,6 +1412,12 @@ class Mixer:
         self.tg = np.random.default_rng(int(field_topic_seed)).standard_normal((TK, self.fw.shape[1])) * 0.5 if TK else np.zeros((1, 1))
         self.tb = np.zeros(max(TK, 1))
         self.ta = np.zeros((max(tree["nodes"], 1), TK) if TK else (1, 1))
+        HH = int(field_hidden) if len(self.fdec) else 0  # with field_hidden: the hidden units' readings of the field (random, of unit size over the field's blocks), their constants, and every question's reading of the units
+        blocks = self.fw.shape[1] // max(self.fvec.shape[1], 1)
+        self.hw = np.random.default_rng(int(field_hidden_seed)).standard_normal((HH, self.fw.shape[1])) / np.sqrt(max(blocks, 1)) if HH else np.zeros((1, 1))
+        self.hb = np.zeros(max(HH, 1))
+        self.hv = np.zeros((max(tree["nodes"], 1), HH) if HH else (1, 1), np.float32)
+        self.par[30] = round((field_rate * blocks / (0.5 * HH) if field_hidden_rate is None else field_hidden_rate) * 1e6) if HH else 0  # by default the questions' step on the hidden units is the field's, scaled by the sizes of the two inputs
         if meaning_vectors is None:
             self.mvecs, self.mplanes = np.zeros((1, 1)), np.zeros((1, 1))
         else:  # the signs' vectors, each of length one, and hyperplanes drawn once
@@ -1421,7 +1461,7 @@ class Mixer:
         aux = np.zeros((1, 1), np.int64) if aux is None else np.ascontiguousarray(aux, np.int64)
         return _run(ids, begin, end, write_from, rnd, temperature, aux, t["node"], t["bit"], t["length"], t["nodes"], t["child"], t["root"], tb["offs"], tb["pref"], tb["wordk"], tb["chain"], tb["auxc"],
                     self.vbits, self.start, self.anchor, self.letter, self.content, self.par, self.cell, self.w_prev, self.w_own, self.base, self.base_n, self.match_worth,
-                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, self.runs, self.rtab, self.rworth, self.trie, self.bcell, self.wb_prev, self.wb_own, self.curp, self.bfam, self.fcell, self.wf_prev, self.wf_own, self.wcell, self.ww_prev, self.ww_own, self.mvecs, self.mplanes, self.mvec, self.mstate, self.fvec, self.fdec, self.fstate, self.fw, self.fkind, self.fgw, self.fwm, self.fgh, self.fpv, self.ftv, self.fwv, self.fgh2, self.fvs, self.aq, self.ak, self.ab, self.tg, self.tb, self.ta, learn)
+                    self.Wa, self.Wb, self.Wc, self.U, self.Ra, self.Rb, self.mtab, self.si, self.su, self.cur, self.curw, self.tracked, self.last_member, self.runs, self.rtab, self.rworth, self.trie, self.bcell, self.wb_prev, self.wb_own, self.curp, self.bfam, self.fcell, self.wf_prev, self.wf_own, self.wcell, self.ww_prev, self.ww_own, self.mvecs, self.mplanes, self.mvec, self.mstate, self.fvec, self.fdec, self.fstate, self.fw, self.fkind, self.fgw, self.fwm, self.fgh, self.fpv, self.ftv, self.fwv, self.fgh2, self.fvs, self.aq, self.ak, self.ab, self.tg, self.tb, self.ta, self.hw, self.hb, self.hv, learn)
 
     def read(self, ids, begin=0, end=None, aux=None, learn=True):
         """Bits for the signs ids[begin:end], each predicted from what came before it; with `learn`, learned from afterwards.
