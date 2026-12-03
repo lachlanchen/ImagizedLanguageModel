@@ -64,3 +64,26 @@ def test_complete_checkpoint_replay_without_parent(tmp_path):
     restored = SpanWriter()
     load_model(restored, str(dest))
     assert restored.write(restored.prepare(page, ink)) == original
+
+
+def test_scoring_boundaries_address_same_physical_regions_as_motor():
+    from ilm.visual_lm.context_span_writer import FIELDS
+
+    page, palette = sample()
+    net = SpanWriter.from_parent()
+    prepared = net.prepare(page, palette)
+    offsets = {}
+    cursor = 0
+    for name in FIELDS:
+        offsets[name] = cursor
+        cursor += len(getattr(page, name)) + 1
+    left, right = prepared.removals
+    for i, (a, b) in enumerate(prepared.paths.removals):
+        assert (int(left[i]), int(right[i])) == (
+            offsets["sentence"] + a,
+            offsets["sentence"] + b,
+        )
+    left, right = prepared.insertions
+    assert prepared.paths.insertions[0] == (None, 0, 0)
+    for i, (f, a, b) in enumerate(prepared.paths.insertions[1:]):
+        assert (int(left[i]), int(right[i])) == (offsets[f] + a, offsets[f] + b)
