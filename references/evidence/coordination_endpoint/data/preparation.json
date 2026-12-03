@@ -1,0 +1,1661 @@
+{
+  "archive_sha256": "e8a5ec52cdd9820ce9b410b47c3a57a49a300470c976202cd7caab613658ebfe",
+  "bank_sha256": "c4bd9505cc6a5bb1ec431a38959610d5afe2191337a2427893940a98aa42b485",
+  "count": 512,
+  "cpu_affinity": [
+    4
+  ],
+  "first_row": 50001,
+  "inputs": "source fields 1 and 2 only",
+  "last_row": 50769,
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "member": "discofuse_v1/wikipedia/dev.tsv",
+  "operator_sha256": "3955658fcd5559e3106e23f0e57b993cfaea0d71286adc6ac3bb9b417c2e2fa7",
+  "peak_rss_bytes": 1508397056,
+  "previous_discofuse_manifest_sha256": "4af455aa29be725cda15a50f562933c2d23c96685b4ad4b527f9b763dba8c9bf",
+  "previous_opening_preparation_sha256": "b9d18f07af1b18d29e457a4541546f0555840aee098c399f532b0e89a6e1bbe0",
+  "previous_routing_freeze_sha256": "9f5574823eb68faba217ec76491dc358472f94f28fbac49c883d4a6379814b85",
+  "prior_sources": {
+    "artifacts/attested_openings/inputs/pages.json": {
+      "ink": 24,
+      "normalized": 24
+    },
+    "artifacts/grounded_ink_eval/inputs/pages.json": {
+      "ink": 24,
+      "normalized": 24
+    },
+    "artifacts/visual_boundary_origins/inputs.json": {
+      "ink": 48,
+      "normalized": 48
+    },
+    "artifacts/visual_boundary_origins/training_pairs.json": {
+      "ink": 24,
+      "normalized": 24
+    },
+    "boundary_comparator_100k": {
+      "ink": 99982,
+      "normalized": 99971
+    },
+    "consumed_wikisplit_prefix": {
+      "ink": 99982,
+      "normalized": 99971
+    },
+    "data/asset_valid/asset.valid.orig": {
+      "ink": 2000,
+      "normalized": 2000
+    },
+    "datasets/ilm_etym/origin_revisions/en_wikisplit.jsonl.gz": {
+      "ink": 4268,
+      "normalized": 4268
+    },
+    "development_band": {
+      "ink": 1,
+      "normalized": 1
+    },
+    "discofuse_100k_optical_census": {
+      "ink": 100000,
+      "normalized": 100000
+    },
+    "discofuse_dev_originals_and_twins": {
+      "ink": 2048,
+      "normalized": 2048
+    },
+    "discofuse_train_originals_and_twins": {
+      "ink": 1999998,
+      "normalized": 1999268
+    },
+    "prior_clause_splice_test": {
+      "ink": 256,
+      "normalized": 256
+    },
+    "prior_clause_splice_train": {
+      "ink": 65536,
+      "normalized": 65522
+    },
+    "references/evidence/optical_event_arguments/source_locators.jsonl.gz": {
+      "ink": 18937,
+      "normalized": 18931
+    },
+    "references/evidence/subject_route/locators.jsonl.gz": {
+      "ink": 17956,
+      "normalized": 17951
+    },
+    "released_opening_choice_test": {
+      "ink": 256,
+      "normalized": 256
+    },
+    "wikisplit_tune.tsv": {
+      "ink": 5000,
+      "normalized": 5000
+    },
+    "wikisplit_validation.tsv": {
+      "ink": 5000,
+      "normalized": 5000
+    },
+    "writer_routing_sources": {
+      "ink": 1024,
+      "normalized": 1024
+    }
+  },
+  "protocol_sha256": "e3ff4972bf8ee3e4a369bc98b51b7763688b8187f6cdcb54fbeb89419d198a3a",
+  "release": "https://storage.googleapis.com/gresearch/discofuse/discofuse_v1_wikipedia.zip",
+  "roster_sha256": "7fea42a578ef63de4d33199d98b79534bcf7e01050e661e0f25930aa9c00d4fa",
+  "seconds": 39.785302605479956,
+  "selection": {
+    "consumed_prefix": {
+      "eligible_renderable_ink": 27677,
+      "normalized": 27677,
+      "through": 50000
+    },
+    "counts": {
+      "admitted": 512,
+      "two_sources": 256,
+      "within_roster_duplicate": 1
+    },
+    "rejected": [
+      {
+        "length": 511,
+        "offset": 18581111,
+        "reason": "two_sources",
+        "row": 50003
+      },
+      {
+        "length": 494,
+        "offset": 18582088,
+        "reason": "two_sources",
+        "row": 50005
+      },
+      {
+        "length": 476,
+        "offset": 18585052,
+        "reason": "two_sources",
+        "row": 50013
+      },
+      {
+        "length": 412,
+        "offset": 18586874,
+        "reason": "two_sources",
+        "row": 50018
+      },
+      {
+        "length": 500,
+        "offset": 18587434,
+        "reason": "two_sources",
+        "row": 50020
+      },
+      {
+        "length": 479,
+        "offset": 18588254,
+        "reason": "two_sources",
+        "row": 50022
+      },
+      {
+        "length": 560,
+        "offset": 18590766,
+        "reason": "two_sources",
+        "row": 50030
+      },
+      {
+        "length": 567,
+        "offset": 18591326,
+        "reason": "two_sources",
+        "row": 50031
+      },
+      {
+        "length": 412,
+        "offset": 18591893,
+        "reason": "two_sources",
+        "row": 50032
+      },
+      {
+        "length": 534,
+        "offset": 18592614,
+        "reason": "two_sources",
+        "row": 50034
+      },
+      {
+        "length": 241,
+        "offset": 18594294,
+        "reason": "two_sources",
+        "row": 50038
+      },
+      {
+        "length": 481,
+        "offset": 18594929,
+        "reason": "two_sources",
+        "row": 50040
+      },
+      {
+        "length": 482,
+        "offset": 18596787,
+        "reason": "two_sources",
+        "row": 50045
+      },
+      {
+        "length": 458,
+        "offset": 18601831,
+        "reason": "two_sources",
+        "row": 50059
+      },
+      {
+        "length": 453,
+        "offset": 18602912,
+        "reason": "two_sources",
+        "row": 50062
+      },
+      {
+        "length": 248,
+        "offset": 18604473,
+        "reason": "two_sources",
+        "row": 50068
+      },
+      {
+        "length": 220,
+        "offset": 18604721,
+        "reason": "two_sources",
+        "row": 50069
+      },
+      {
+        "length": 262,
+        "offset": 18604941,
+        "reason": "two_sources",
+        "row": 50070
+      },
+      {
+        "length": 363,
+        "offset": 18605203,
+        "reason": "two_sources",
+        "row": 50071
+      },
+      {
+        "length": 447,
+        "offset": 18605804,
+        "reason": "two_sources",
+        "row": 50073
+      },
+      {
+        "length": 498,
+        "offset": 18606519,
+        "reason": "two_sources",
+        "row": 50075
+      },
+      {
+        "length": 505,
+        "offset": 18607017,
+        "reason": "two_sources",
+        "row": 50076
+      },
+      {
+        "length": 454,
+        "offset": 18607871,
+        "reason": "two_sources",
+        "row": 50078
+      },
+      {
+        "length": 432,
+        "offset": 18609558,
+        "reason": "two_sources",
+        "row": 50082
+      },
+      {
+        "length": 598,
+        "offset": 18609990,
+        "reason": "two_sources",
+        "row": 50083
+      },
+      {
+        "length": 550,
+        "offset": 18611255,
+        "reason": "two_sources",
+        "row": 50086
+      },
+      {
+        "length": 476,
+        "offset": 18611805,
+        "reason": "two_sources",
+        "row": 50087
+      },
+      {
+        "length": 594,
+        "offset": 18612467,
+        "reason": "two_sources",
+        "row": 50089
+      },
+      {
+        "length": 138,
+        "offset": 18613477,
+        "reason": "two_sources",
+        "row": 50091
+      },
+      {
+        "length": 479,
+        "offset": 18615317,
+        "reason": "two_sources",
+        "row": 50097
+      },
+      {
+        "length": 321,
+        "offset": 18616029,
+        "reason": "two_sources",
+        "row": 50099
+      },
+      {
+        "length": 493,
+        "offset": 18616350,
+        "reason": "two_sources",
+        "row": 50100
+      },
+      {
+        "length": 489,
+        "offset": 18616843,
+        "reason": "two_sources",
+        "row": 50101
+      },
+      {
+        "length": 518,
+        "offset": 18617841,
+        "reason": "two_sources",
+        "row": 50104
+      },
+      {
+        "length": 596,
+        "offset": 18618359,
+        "reason": "two_sources",
+        "row": 50105
+      },
+      {
+        "length": 495,
+        "offset": 18618955,
+        "reason": "two_sources",
+        "row": 50106
+      },
+      {
+        "length": 453,
+        "offset": 18621413,
+        "reason": "two_sources",
+        "row": 50113
+      },
+      {
+        "length": 251,
+        "offset": 18623888,
+        "reason": "two_sources",
+        "row": 50120
+      },
+      {
+        "length": 260,
+        "offset": 18624139,
+        "reason": "two_sources",
+        "row": 50121
+      },
+      {
+        "length": 362,
+        "offset": 18624399,
+        "reason": "two_sources",
+        "row": 50122
+      },
+      {
+        "length": 308,
+        "offset": 18624761,
+        "reason": "two_sources",
+        "row": 50123
+      },
+      {
+        "length": 297,
+        "offset": 18625069,
+        "reason": "two_sources",
+        "row": 50124
+      },
+      {
+        "length": 297,
+        "offset": 18625366,
+        "reason": "two_sources",
+        "row": 50125
+      },
+      {
+        "length": 335,
+        "offset": 18625663,
+        "reason": "two_sources",
+        "row": 50126
+      },
+      {
+        "length": 357,
+        "offset": 18625998,
+        "reason": "two_sources",
+        "row": 50127
+      },
+      {
+        "length": 256,
+        "offset": 18626355,
+        "reason": "two_sources",
+        "row": 50128
+      },
+      {
+        "length": 257,
+        "offset": 18626611,
+        "reason": "two_sources",
+        "row": 50129
+      },
+      {
+        "length": 314,
+        "offset": 18626868,
+        "reason": "two_sources",
+        "row": 50130
+      },
+      {
+        "length": 436,
+        "offset": 18627182,
+        "reason": "two_sources",
+        "row": 50131
+      },
+      {
+        "length": 313,
+        "offset": 18627618,
+        "reason": "two_sources",
+        "row": 50132
+      },
+      {
+        "length": 536,
+        "offset": 18627931,
+        "reason": "two_sources",
+        "row": 50133
+      },
+      {
+        "length": 341,
+        "offset": 18628467,
+        "reason": "two_sources",
+        "row": 50134
+      },
+      {
+        "length": 305,
+        "offset": 18628808,
+        "reason": "two_sources",
+        "row": 50135
+      },
+      {
+        "length": 361,
+        "offset": 18629113,
+        "reason": "two_sources",
+        "row": 50136
+      },
+      {
+        "length": 151,
+        "offset": 18629474,
+        "reason": "two_sources",
+        "row": 50137
+      },
+      {
+        "length": 347,
+        "offset": 18629625,
+        "reason": "two_sources",
+        "row": 50138
+      },
+      {
+        "length": 366,
+        "offset": 18630466,
+        "reason": "two_sources",
+        "row": 50141
+      },
+      {
+        "length": 291,
+        "offset": 18630832,
+        "reason": "two_sources",
+        "row": 50142
+      },
+      {
+        "length": 308,
+        "offset": 18631542,
+        "reason": "two_sources",
+        "row": 50145
+      },
+      {
+        "length": 300,
+        "offset": 18631850,
+        "reason": "two_sources",
+        "row": 50146
+      },
+      {
+        "length": 321,
+        "offset": 18632150,
+        "reason": "two_sources",
+        "row": 50147
+      },
+      {
+        "length": 275,
+        "offset": 18632471,
+        "reason": "two_sources",
+        "row": 50148
+      },
+      {
+        "length": 267,
+        "offset": 18632746,
+        "reason": "two_sources",
+        "row": 50149
+      },
+      {
+        "length": 208,
+        "offset": 18633013,
+        "reason": "two_sources",
+        "row": 50150
+      },
+      {
+        "length": 311,
+        "offset": 18633221,
+        "reason": "two_sources",
+        "row": 50151
+      },
+      {
+        "length": 252,
+        "offset": 18633532,
+        "reason": "two_sources",
+        "row": 50152
+      },
+      {
+        "length": 376,
+        "offset": 18633784,
+        "reason": "two_sources",
+        "row": 50153
+      },
+      {
+        "length": 396,
+        "offset": 18634160,
+        "reason": "two_sources",
+        "row": 50154
+      },
+      {
+        "length": 388,
+        "offset": 18634749,
+        "reason": "two_sources",
+        "row": 50156
+      },
+      {
+        "length": 319,
+        "offset": 18635339,
+        "reason": "two_sources",
+        "row": 50158
+      },
+      {
+        "length": 295,
+        "offset": 18635658,
+        "reason": "two_sources",
+        "row": 50159
+      },
+      {
+        "length": 346,
+        "offset": 18635953,
+        "reason": "two_sources",
+        "row": 50160
+      },
+      {
+        "length": 308,
+        "offset": 18636511,
+        "reason": "two_sources",
+        "row": 50162
+      },
+      {
+        "length": 436,
+        "offset": 18636819,
+        "reason": "two_sources",
+        "row": 50163
+      },
+      {
+        "length": 362,
+        "offset": 18637472,
+        "reason": "two_sources",
+        "row": 50165
+      },
+      {
+        "length": 239,
+        "offset": 18637834,
+        "reason": "two_sources",
+        "row": 50166
+      },
+      {
+        "length": 186,
+        "offset": 18638073,
+        "reason": "two_sources",
+        "row": 50167
+      },
+      {
+        "length": 394,
+        "offset": 18638259,
+        "reason": "two_sources",
+        "row": 50168
+      },
+      {
+        "length": 261,
+        "offset": 18638653,
+        "reason": "two_sources",
+        "row": 50169
+      },
+      {
+        "length": 382,
+        "offset": 18638914,
+        "reason": "two_sources",
+        "row": 50170
+      },
+      {
+        "length": 304,
+        "offset": 18640218,
+        "reason": "two_sources",
+        "row": 50175
+      },
+      {
+        "length": 361,
+        "offset": 18640522,
+        "reason": "two_sources",
+        "row": 50176
+      },
+      {
+        "length": 300,
+        "offset": 18640883,
+        "reason": "two_sources",
+        "row": 50177
+      },
+      {
+        "length": 313,
+        "offset": 18641488,
+        "reason": "two_sources",
+        "row": 50179
+      },
+      {
+        "length": 337,
+        "offset": 18641985,
+        "reason": "two_sources",
+        "row": 50181
+      },
+      {
+        "length": 332,
+        "offset": 18642470,
+        "reason": "two_sources",
+        "row": 50183
+      },
+      {
+        "length": 282,
+        "offset": 18642802,
+        "reason": "two_sources",
+        "row": 50184
+      },
+      {
+        "length": 301,
+        "offset": 18643084,
+        "reason": "two_sources",
+        "row": 50185
+      },
+      {
+        "length": 283,
+        "offset": 18643385,
+        "reason": "two_sources",
+        "row": 50186
+      },
+      {
+        "length": 370,
+        "offset": 18643668,
+        "reason": "two_sources",
+        "row": 50187
+      },
+      {
+        "length": 245,
+        "offset": 18644038,
+        "reason": "two_sources",
+        "row": 50188
+      },
+      {
+        "length": 275,
+        "offset": 18644283,
+        "reason": "two_sources",
+        "row": 50189
+      },
+      {
+        "length": 374,
+        "offset": 18644558,
+        "reason": "two_sources",
+        "row": 50190
+      },
+      {
+        "length": 305,
+        "offset": 18645108,
+        "reason": "two_sources",
+        "row": 50192
+      },
+      {
+        "length": 393,
+        "offset": 18645413,
+        "reason": "two_sources",
+        "row": 50193
+      },
+      {
+        "length": 258,
+        "offset": 18645806,
+        "reason": "two_sources",
+        "row": 50194
+      },
+      {
+        "length": 272,
+        "offset": 18646420,
+        "reason": "two_sources",
+        "row": 50197
+      },
+      {
+        "length": 285,
+        "offset": 18646692,
+        "reason": "two_sources",
+        "row": 50198
+      },
+      {
+        "length": 187,
+        "offset": 18647254,
+        "reason": "two_sources",
+        "row": 50200
+      },
+      {
+        "length": 359,
+        "offset": 18647441,
+        "reason": "two_sources",
+        "row": 50201
+      },
+      {
+        "length": 296,
+        "offset": 18648089,
+        "reason": "two_sources",
+        "row": 50203
+      },
+      {
+        "length": 406,
+        "offset": 18648638,
+        "reason": "two_sources",
+        "row": 50205
+      },
+      {
+        "length": 282,
+        "offset": 18649044,
+        "reason": "two_sources",
+        "row": 50206
+      },
+      {
+        "length": 463,
+        "offset": 18649661,
+        "reason": "two_sources",
+        "row": 50208
+      },
+      {
+        "length": 232,
+        "offset": 18650358,
+        "reason": "two_sources",
+        "row": 50210
+      },
+      {
+        "length": 268,
+        "offset": 18650590,
+        "reason": "two_sources",
+        "row": 50211
+      },
+      {
+        "length": 310,
+        "offset": 18652126,
+        "reason": "two_sources",
+        "row": 50216
+      },
+      {
+        "length": 409,
+        "offset": 18652699,
+        "reason": "two_sources",
+        "row": 50218
+      },
+      {
+        "length": 414,
+        "offset": 18653429,
+        "reason": "two_sources",
+        "row": 50220
+      },
+      {
+        "length": 580,
+        "offset": 18654368,
+        "reason": "two_sources",
+        "row": 50223
+      },
+      {
+        "length": 444,
+        "offset": 18654948,
+        "reason": "two_sources",
+        "row": 50224
+      },
+      {
+        "length": 427,
+        "offset": 18656231,
+        "reason": "two_sources",
+        "row": 50227
+      },
+      {
+        "length": 450,
+        "offset": 18656658,
+        "reason": "two_sources",
+        "row": 50228
+      },
+      {
+        "length": 320,
+        "offset": 18657920,
+        "reason": "two_sources",
+        "row": 50232
+      },
+      {
+        "length": 234,
+        "offset": 18658611,
+        "reason": "two_sources",
+        "row": 50234
+      },
+      {
+        "length": 558,
+        "offset": 18658845,
+        "reason": "two_sources",
+        "row": 50235
+      },
+      {
+        "length": 565,
+        "offset": 18660286,
+        "reason": "two_sources",
+        "row": 50239
+      },
+      {
+        "length": 252,
+        "offset": 18661178,
+        "reason": "two_sources",
+        "row": 50241
+      },
+      {
+        "length": 285,
+        "offset": 18661430,
+        "reason": "two_sources",
+        "row": 50242
+      },
+      {
+        "length": 417,
+        "offset": 18662968,
+        "reason": "two_sources",
+        "row": 50247
+      },
+      {
+        "length": 277,
+        "offset": 18664369,
+        "reason": "two_sources",
+        "row": 50252
+      },
+      {
+        "length": 491,
+        "offset": 18671997,
+        "reason": "two_sources",
+        "row": 50276
+      },
+      {
+        "length": 373,
+        "offset": 18673418,
+        "reason": "two_sources",
+        "row": 50281
+      },
+      {
+        "length": 495,
+        "offset": 18673791,
+        "reason": "two_sources",
+        "row": 50282
+      },
+      {
+        "length": 379,
+        "offset": 18674681,
+        "reason": "two_sources",
+        "row": 50285
+      },
+      {
+        "length": 380,
+        "offset": 18675060,
+        "reason": "two_sources",
+        "row": 50286
+      },
+      {
+        "length": 235,
+        "offset": 18675440,
+        "reason": "two_sources",
+        "row": 50287
+      },
+      {
+        "length": 398,
+        "offset": 18677913,
+        "reason": "two_sources",
+        "row": 50296
+      },
+      {
+        "length": 221,
+        "offset": 18678524,
+        "reason": "two_sources",
+        "row": 50298
+      },
+      {
+        "length": 218,
+        "offset": 18678921,
+        "reason": "two_sources",
+        "row": 50300
+      },
+      {
+        "length": 292,
+        "offset": 18679139,
+        "reason": "two_sources",
+        "row": 50301
+      },
+      {
+        "length": 366,
+        "offset": 18679599,
+        "reason": "two_sources",
+        "row": 50303
+      },
+      {
+        "length": 346,
+        "offset": 18680133,
+        "reason": "two_sources",
+        "row": 50305
+      },
+      {
+        "length": 301,
+        "offset": 18680479,
+        "reason": "two_sources",
+        "row": 50306
+      },
+      {
+        "length": 182,
+        "offset": 18680780,
+        "reason": "two_sources",
+        "row": 50307
+      },
+      {
+        "length": 300,
+        "offset": 18680962,
+        "reason": "two_sources",
+        "row": 50308
+      },
+      {
+        "length": 326,
+        "offset": 18681262,
+        "reason": "two_sources",
+        "row": 50309
+      },
+      {
+        "length": 287,
+        "offset": 18681955,
+        "reason": "two_sources",
+        "row": 50312
+      },
+      {
+        "length": 281,
+        "offset": 18682996,
+        "reason": "two_sources",
+        "row": 50317
+      },
+      {
+        "length": 218,
+        "offset": 18683277,
+        "reason": "two_sources",
+        "row": 50318
+      },
+      {
+        "length": 259,
+        "offset": 18684370,
+        "reason": "two_sources",
+        "row": 50323
+      },
+      {
+        "length": 254,
+        "offset": 18684629,
+        "reason": "two_sources",
+        "row": 50324
+      },
+      {
+        "length": 313,
+        "offset": 18685084,
+        "reason": "two_sources",
+        "row": 50326
+      },
+      {
+        "length": 276,
+        "offset": 18685605,
+        "reason": "two_sources",
+        "row": 50328
+      },
+      {
+        "length": 318,
+        "offset": 18686447,
+        "reason": "two_sources",
+        "row": 50332
+      },
+      {
+        "length": 358,
+        "offset": 18686935,
+        "reason": "two_sources",
+        "row": 50334
+      },
+      {
+        "length": 332,
+        "offset": 18687293,
+        "reason": "two_sources",
+        "row": 50335
+      },
+      {
+        "length": 252,
+        "offset": 18688181,
+        "reason": "two_sources",
+        "row": 50338
+      },
+      {
+        "length": 370,
+        "offset": 18688433,
+        "reason": "two_sources",
+        "row": 50339
+      },
+      {
+        "length": 417,
+        "offset": 18688803,
+        "reason": "two_sources",
+        "row": 50340
+      },
+      {
+        "length": 332,
+        "offset": 18689790,
+        "reason": "two_sources",
+        "row": 50344
+      },
+      {
+        "length": 354,
+        "offset": 18690380,
+        "reason": "two_sources",
+        "row": 50346
+      },
+      {
+        "length": 373,
+        "offset": 18691405,
+        "reason": "two_sources",
+        "row": 50350
+      },
+      {
+        "length": 360,
+        "offset": 18691960,
+        "reason": "two_sources",
+        "row": 50352
+      },
+      {
+        "length": 419,
+        "offset": 18693632,
+        "reason": "two_sources",
+        "row": 50358
+      },
+      {
+        "length": 351,
+        "offset": 18695740,
+        "reason": "two_sources",
+        "row": 50366
+      },
+      {
+        "length": 266,
+        "offset": 18698204,
+        "reason": "two_sources",
+        "row": 50376
+      },
+      {
+        "length": 344,
+        "offset": 18699701,
+        "reason": "two_sources",
+        "row": 50382
+      },
+      {
+        "length": 211,
+        "offset": 18704603,
+        "reason": "two_sources",
+        "row": 50403
+      },
+      {
+        "length": 333,
+        "offset": 18705302,
+        "reason": "two_sources",
+        "row": 50407
+      },
+      {
+        "length": 307,
+        "offset": 18707919,
+        "reason": "two_sources",
+        "row": 50417
+      },
+      {
+        "length": 324,
+        "offset": 18709021,
+        "reason": "two_sources",
+        "row": 50422
+      },
+      {
+        "length": 388,
+        "offset": 18709804,
+        "reason": "two_sources",
+        "row": 50425
+      },
+      {
+        "length": 283,
+        "offset": 18710192,
+        "reason": "two_sources",
+        "row": 50426
+      },
+      {
+        "length": 428,
+        "offset": 18710475,
+        "reason": "two_sources",
+        "row": 50427
+      },
+      {
+        "length": 343,
+        "offset": 18712074,
+        "reason": "two_sources",
+        "row": 50433
+      },
+      {
+        "length": 449,
+        "offset": 18713039,
+        "reason": "two_sources",
+        "row": 50437
+      },
+      {
+        "length": 242,
+        "offset": 18713684,
+        "reason": "two_sources",
+        "row": 50439
+      },
+      {
+        "length": 334,
+        "offset": 18714632,
+        "reason": "two_sources",
+        "row": 50444
+      },
+      {
+        "length": 360,
+        "offset": 18714966,
+        "reason": "two_sources",
+        "row": 50445
+      },
+      {
+        "length": 396,
+        "offset": 18717110,
+        "reason": "two_sources",
+        "row": 50455
+      },
+      {
+        "length": 304,
+        "offset": 18719002,
+        "reason": "two_sources",
+        "row": 50462
+      },
+      {
+        "length": 221,
+        "offset": 18721131,
+        "reason": "two_sources",
+        "row": 50472
+      },
+      {
+        "length": 201,
+        "offset": 18722057,
+        "reason": "two_sources",
+        "row": 50476
+      },
+      {
+        "length": 312,
+        "offset": 18722258,
+        "reason": "two_sources",
+        "row": 50477
+      },
+      {
+        "length": 204,
+        "offset": 18722890,
+        "reason": "two_sources",
+        "row": 50479
+      },
+      {
+        "length": 228,
+        "offset": 18723683,
+        "reason": "two_sources",
+        "row": 50482
+      },
+      {
+        "length": 390,
+        "offset": 18724459,
+        "reason": "two_sources",
+        "row": 50486
+      },
+      {
+        "length": 324,
+        "offset": 18725258,
+        "reason": "two_sources",
+        "row": 50489
+      },
+      {
+        "length": 316,
+        "offset": 18725582,
+        "reason": "two_sources",
+        "row": 50490
+      },
+      {
+        "length": 304,
+        "offset": 18726361,
+        "reason": "two_sources",
+        "row": 50493
+      },
+      {
+        "length": 260,
+        "offset": 18727398,
+        "reason": "two_sources",
+        "row": 50498
+      },
+      {
+        "length": 321,
+        "offset": 18727658,
+        "reason": "two_sources",
+        "row": 50499
+      },
+      {
+        "length": 357,
+        "offset": 18728407,
+        "reason": "two_sources",
+        "row": 50502
+      },
+      {
+        "length": 392,
+        "offset": 18730205,
+        "reason": "two_sources",
+        "row": 50510
+      },
+      {
+        "length": 296,
+        "offset": 18731563,
+        "reason": "two_sources",
+        "row": 50516
+      },
+      {
+        "length": 278,
+        "offset": 18731859,
+        "reason": "two_sources",
+        "row": 50517
+      },
+      {
+        "length": 380,
+        "offset": 18732388,
+        "reason": "two_sources",
+        "row": 50519
+      },
+      {
+        "length": 272,
+        "offset": 18733068,
+        "reason": "two_sources",
+        "row": 50521
+      },
+      {
+        "length": 268,
+        "offset": 18736530,
+        "reason": "two_sources",
+        "row": 50534
+      },
+      {
+        "length": 380,
+        "offset": 18737036,
+        "reason": "two_sources",
+        "row": 50536
+      },
+      {
+        "length": 481,
+        "offset": 18737846,
+        "reason": "two_sources",
+        "row": 50539
+      },
+      {
+        "length": 295,
+        "offset": 18738477,
+        "reason": "two_sources",
+        "row": 50541
+      },
+      {
+        "length": 168,
+        "offset": 18739994,
+        "reason": "two_sources",
+        "row": 50546
+      },
+      {
+        "length": 503,
+        "offset": 18740427,
+        "reason": "two_sources",
+        "row": 50548
+      },
+      {
+        "length": 558,
+        "offset": 18741443,
+        "reason": "two_sources",
+        "row": 50551
+      },
+      {
+        "length": 204,
+        "offset": 18742001,
+        "reason": "within_roster_duplicate",
+        "row": 50552
+      },
+      {
+        "length": 168,
+        "offset": 18742541,
+        "reason": "two_sources",
+        "row": 50554
+      },
+      {
+        "length": 507,
+        "offset": 18743432,
+        "reason": "two_sources",
+        "row": 50557
+      },
+      {
+        "length": 442,
+        "offset": 18743939,
+        "reason": "two_sources",
+        "row": 50558
+      },
+      {
+        "length": 486,
+        "offset": 18744381,
+        "reason": "two_sources",
+        "row": 50559
+      },
+      {
+        "length": 515,
+        "offset": 18745071,
+        "reason": "two_sources",
+        "row": 50561
+      },
+      {
+        "length": 384,
+        "offset": 18745586,
+        "reason": "two_sources",
+        "row": 50562
+      },
+      {
+        "length": 431,
+        "offset": 18746613,
+        "reason": "two_sources",
+        "row": 50565
+      },
+      {
+        "length": 504,
+        "offset": 18747487,
+        "reason": "two_sources",
+        "row": 50567
+      },
+      {
+        "length": 613,
+        "offset": 18747991,
+        "reason": "two_sources",
+        "row": 50568
+      },
+      {
+        "length": 319,
+        "offset": 18748604,
+        "reason": "two_sources",
+        "row": 50569
+      },
+      {
+        "length": 391,
+        "offset": 18748923,
+        "reason": "two_sources",
+        "row": 50570
+      },
+      {
+        "length": 482,
+        "offset": 18749928,
+        "reason": "two_sources",
+        "row": 50573
+      },
+      {
+        "length": 439,
+        "offset": 18750641,
+        "reason": "two_sources",
+        "row": 50575
+      },
+      {
+        "length": 260,
+        "offset": 18751080,
+        "reason": "two_sources",
+        "row": 50576
+      },
+      {
+        "length": 287,
+        "offset": 18751671,
+        "reason": "two_sources",
+        "row": 50578
+      },
+      {
+        "length": 488,
+        "offset": 18751958,
+        "reason": "two_sources",
+        "row": 50579
+      },
+      {
+        "length": 525,
+        "offset": 18752822,
+        "reason": "two_sources",
+        "row": 50581
+      },
+      {
+        "length": 578,
+        "offset": 18754098,
+        "reason": "two_sources",
+        "row": 50584
+      },
+      {
+        "length": 426,
+        "offset": 18757253,
+        "reason": "two_sources",
+        "row": 50592
+      },
+      {
+        "length": 614,
+        "offset": 18757955,
+        "reason": "two_sources",
+        "row": 50594
+      },
+      {
+        "length": 405,
+        "offset": 18758569,
+        "reason": "two_sources",
+        "row": 50595
+      },
+      {
+        "length": 401,
+        "offset": 18759680,
+        "reason": "two_sources",
+        "row": 50599
+      },
+      {
+        "length": 484,
+        "offset": 18760081,
+        "reason": "two_sources",
+        "row": 50600
+      },
+      {
+        "length": 245,
+        "offset": 18760565,
+        "reason": "two_sources",
+        "row": 50601
+      },
+      {
+        "length": 279,
+        "offset": 18760810,
+        "reason": "two_sources",
+        "row": 50602
+      },
+      {
+        "length": 281,
+        "offset": 18761089,
+        "reason": "two_sources",
+        "row": 50603
+      },
+      {
+        "length": 314,
+        "offset": 18762419,
+        "reason": "two_sources",
+        "row": 50607
+      },
+      {
+        "length": 358,
+        "offset": 18764651,
+        "reason": "two_sources",
+        "row": 50615
+      },
+      {
+        "length": 99,
+        "offset": 18769042,
+        "reason": "two_sources",
+        "row": 50631
+      },
+      {
+        "length": 143,
+        "offset": 18769141,
+        "reason": "two_sources",
+        "row": 50632
+      },
+      {
+        "length": 315,
+        "offset": 18772956,
+        "reason": "two_sources",
+        "row": 50648
+      },
+      {
+        "length": 306,
+        "offset": 18773271,
+        "reason": "two_sources",
+        "row": 50649
+      },
+      {
+        "length": 378,
+        "offset": 18773577,
+        "reason": "two_sources",
+        "row": 50650
+      },
+      {
+        "length": 417,
+        "offset": 18774899,
+        "reason": "two_sources",
+        "row": 50654
+      },
+      {
+        "length": 356,
+        "offset": 18775316,
+        "reason": "two_sources",
+        "row": 50655
+      },
+      {
+        "length": 524,
+        "offset": 18776298,
+        "reason": "two_sources",
+        "row": 50658
+      },
+      {
+        "length": 370,
+        "offset": 18776822,
+        "reason": "two_sources",
+        "row": 50659
+      },
+      {
+        "length": 393,
+        "offset": 18777192,
+        "reason": "two_sources",
+        "row": 50660
+      },
+      {
+        "length": 299,
+        "offset": 18777585,
+        "reason": "two_sources",
+        "row": 50661
+      },
+      {
+        "length": 437,
+        "offset": 18777884,
+        "reason": "two_sources",
+        "row": 50662
+      },
+      {
+        "length": 402,
+        "offset": 18778597,
+        "reason": "two_sources",
+        "row": 50664
+      },
+      {
+        "length": 469,
+        "offset": 18779251,
+        "reason": "two_sources",
+        "row": 50666
+      },
+      {
+        "length": 451,
+        "offset": 18779720,
+        "reason": "two_sources",
+        "row": 50667
+      },
+      {
+        "length": 453,
+        "offset": 18780171,
+        "reason": "two_sources",
+        "row": 50668
+      },
+      {
+        "length": 337,
+        "offset": 18780624,
+        "reason": "two_sources",
+        "row": 50669
+      },
+      {
+        "length": 540,
+        "offset": 18782106,
+        "reason": "two_sources",
+        "row": 50673
+      },
+      {
+        "length": 462,
+        "offset": 18782887,
+        "reason": "two_sources",
+        "row": 50675
+      },
+      {
+        "length": 346,
+        "offset": 18784212,
+        "reason": "two_sources",
+        "row": 50679
+      },
+      {
+        "length": 426,
+        "offset": 18786251,
+        "reason": "two_sources",
+        "row": 50685
+      },
+      {
+        "length": 336,
+        "offset": 18787273,
+        "reason": "two_sources",
+        "row": 50688
+      },
+      {
+        "length": 184,
+        "offset": 18787859,
+        "reason": "two_sources",
+        "row": 50690
+      },
+      {
+        "length": 312,
+        "offset": 18788043,
+        "reason": "two_sources",
+        "row": 50691
+      },
+      {
+        "length": 390,
+        "offset": 18788609,
+        "reason": "two_sources",
+        "row": 50693
+      },
+      {
+        "length": 403,
+        "offset": 18792063,
+        "reason": "two_sources",
+        "row": 50707
+      },
+      {
+        "length": 331,
+        "offset": 18793463,
+        "reason": "two_sources",
+        "row": 50712
+      },
+      {
+        "length": 406,
+        "offset": 18796223,
+        "reason": "two_sources",
+        "row": 50723
+      },
+      {
+        "length": 372,
+        "offset": 18796851,
+        "reason": "two_sources",
+        "row": 50725
+      },
+      {
+        "length": 322,
+        "offset": 18803006,
+        "reason": "two_sources",
+        "row": 50749
+      },
+      {
+        "length": 508,
+        "offset": 18803328,
+        "reason": "two_sources",
+        "row": 50750
+      },
+      {
+        "length": 472,
+        "offset": 18806208,
+        "reason": "two_sources",
+        "row": 50760
+      }
+    ]
+  }
+}
