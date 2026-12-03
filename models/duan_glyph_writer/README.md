@@ -8,6 +8,8 @@ Run this from the repository root with a black-on-white grayscale lemma PNG laid
 python3 -m scripts.write_duan_glyph --lemma lemma.png --output commentary.png
 ```
 
+For a runnable example, the reserved 言 entry has two pictured clauses. The writer supplied a pronunciation formula for the second clause, but its spelling and rhyme division both differed from Duan’s. The demonstration includes the source, original output, authentic note and byte-for-byte replay command. [Both 言 examples](examples/yan.md)
+
 The default state is the released Python pickle in this directory (SHA-256 `6bb9ffda786b6e4a22313d976f4d2b34b1b93b6fc30331262a92303f64006a7c`). Load a pickle only from a trusted source. Pass `--global-only` to run the corpus model alone. For the exchange control, pass another pictured lemma using the default conditional writer. In the evaluation this was the next distinct clause in cyclic order within the same entry.
 
 On 1,000 held note links, the conditional writer used 66.158 bits per event, the corpus writer used 65.414 and the exchanged-lemma writer used 66.763. Each writer reproduced zero complete authentic commentaries among 999 clauses with a retained reference. The outputs come from a historical transcription through one modern font. Commentary accuracy requires assessment against the individual lemma and note. [Evaluation and original PNGs](../../references/duan_glyph_writer_result.md) · [Dataset attribution and licence](../../datasets/ilm_etym/README.md)
