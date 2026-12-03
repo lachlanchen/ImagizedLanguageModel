@@ -1,5 +1,7 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+「尚」の条にある「向聲。」と反切の二字「時亮」を画像で与えると、ILM は **時亮切。十部。** と出力し、段玉裁の注文に完全に一致しました。開発用データで注文を照合できた891件のうち、全文が一致した42件はすべて発音に関するものでした。「元」では、語義を説明する箇所にも発音を出力しました。 [実際の出力と実行方法](../models/duan_spelling_program/examples/README.md)
+
 696,309 パラメータのモデルを英語の語源項目 28,469 件で学習させました。質問と資料を画像で読み、回答も画像で出力します。元の語形と出典言語を別々に入れ替えたところ、未学習の 240 語族中 237 語族で、4 通りすべてのページについて両方の情報を書いて自ら停止しました。最初の 12 件の回答のうち 9 件には資料にない説明が含まれました。CPU で実行できます。 [実行方法](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
 
 ![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)

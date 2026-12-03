@@ -1,5 +1,7 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+輸入「尚」條的字形圖像「向聲。」和反切用字「時亮」，ILM 寫出了 **時亮切。十部。**，與段玉裁的注文完全一致。開發集中有注文可核對的 891 條原文裡，模型完整寫對了 42 條，都是注音。遇到解釋字義的「元」條，它也給出了注音，答非所問。 [查看兩份原始輸出並執行模型](../models/duan_spelling_program/examples/README.md)
+
 這個含 696,309 個參數的模型以 28,469 條英文詞源記錄訓練，讀取圖片中的問題與資料，直接輸出答案圖像。分別替換前身詞與來源語言後，240 個未參與訓練的詞族中有 237 個在四種頁面上都寫出兩個值並自行停止。依預定順序檢視前 12 個回答，有 9 個加入了缺乏根據的細節。可在 CPU 上執行。 [執行模型](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
 
 ![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)

@@ -1,5 +1,7 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+Aus den Bildern der Klausel 向聲。 und der beiden Lautzeichen 時亮 zum Eintrag 尚 erzeugte ILM **時亮切。十部。** und traf damit Duan Yucais Anmerkung vollständig. Bei 891 Klauseln mit Referenz im Entwicklungsdatensatz stimmten 42 ganze Anmerkungen überein. Alle 42 betrafen die Aussprache. Bei 元 gab das Modell eine Aussprache an, obwohl die Klausel die Bedeutung erläuterte. [Beide Originalausgaben ansehen und das Modell ausführen](../models/duan_spelling_program/examples/README.md)
+
 Das Modell mit 696.309 Parametern wurde anhand von 28.469 englischen Herkunftsangaben trainiert. Es liest Frage und Belege als Bilder und schreibt ein Antwortbild. Bei unabhängig veränderter Vorform und Herkunftssprache gab es für 237 von 240 zurückgehaltenen Wortfamilien auf allen vier Seitenvarianten beide Werte wieder und beendete die Antwort selbst. Neun der ersten zwölf Antworten enthielten unbelegte Einzelheiten. Das Modell läuft auf der CPU. [Modell ausführen](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
 
 ![ILM](../publication/ilm-nature/figures/Writing_from_two_source_facts.png)
