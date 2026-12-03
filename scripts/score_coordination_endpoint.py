@@ -12,6 +12,7 @@ import subprocess
 from ilm.visual_lm.coordination_endpoint import supervision
 from ilm.visual_lm.grounded_ink import render_answer
 from scripts.etym import prepare_opening_choice as data
+from scripts.etym.prepare_coordination_endpoint import source_fields
 from scripts.etym.audit_discourse_coverage import (
     line,
     packed,
@@ -58,20 +59,43 @@ def decode(z, h):
     return tuple(map(tuple, groups_from_png(blob)))
 
 
+def held_fields(raw, loc):
+    text, other = source_fields(raw)
+    require(
+        not other.strip()
+        and sha256(text.encode()).hexdigest() == loc["source_text_sha256"],
+        "Changed source text at frozen address",
+    )
+    try:
+        fields = split(raw)
+    except UnicodeDecodeError:
+        fields = []
+    return fields if len(fields) == 8 else [text, other]
+
+
 def score_page(z, record, fields, band=False):
     source = tuple(map(data.old.render, fields[0].split()))
     orig = record["original"]
     require(
         decode(z, orig["source"]) == (source,), "Reference address and source differ"
     )
-    row = dict(id=record["id"], type=fields[4], activated=orig["plan"] is not None)
+    malformed = len(fields) != 8
+    row = dict(
+        id=record["id"],
+        type="malformed" if malformed else fields[4],
+        activated=orig["plan"] is not None,
+    )
     targets = ()
     try:
         targets = tuple(tuple(map(data.old.render, t.split())) for t in fields[2:4])
     except data.old.Unrenderable:
         pass
     if not targets or not all(targets):
-        row.update(valid=False, excluded="unrenderable_or_empty_target", label=None)
+        row.update(
+            valid=False,
+            excluded="malformed" if malformed else "unrenderable_or_empty_target",
+            label=None,
+        )
         for arm in ARMS:
             row[arm] = dict(joint=False, first=False, second=False)
         return row
@@ -128,14 +152,10 @@ def score_page(z, record, fields, band=False):
 
 def panel(rows):
     totals = {
-        a: dict(
-            Counter(
-                {
-                    k: sum(r[a].get(k, False) for r in rows)
-                    for k in sorted({k for r in rows for k in r[a]})
-                }
-            )
-        )
+        a: {
+            k: sum(r[a].get(k, False) for r in rows)
+            for k in sorted({k for r in rows for k in r[a]})
+        }
         for a in ARMS
     }
     return dict(
@@ -157,6 +177,13 @@ def main():
     )
     require(file.read_bytes() == original, "Changed committed freeze")
     frozen = read(file)
+    prep = OUT / "data/preparation.json"
+    roster = OUT / "data/source_roster.jsonl.gz"
+    require(
+        sha(prep) == frozen["preparation_sha256"]
+        and sha(roster) == read(prep)["roster_sha256"],
+        "Changed source-only roster",
+    )
     require(sha(OUT / "fit.json") == frozen["fit_sha256"], "Changed training receipt")
     for name, h in frozen["files"].items():
         require(sha(OUT / name) == h, "Changed frozen output " + name)
@@ -167,14 +194,19 @@ def main():
     scores = []
     with ZipFile(OUT / "answers.zip") as z, ZipFile(RAW) as raw:
         with raw.open("discofuse_v1/wikipedia/dev.tsv") as member:
-            for item in data.records(OUT / "emissions.jsonl.gz"):
-                member.seek(item["offset"])
-                fields = split(member.read(item["length"]))
+            for item, loc in zip(
+                data.records(OUT / "emissions.jsonl.gz"),
+                data.records(roster),
+                strict=True,
+            ):
                 require(
-                    len(fields) == 8 and not fields[1].strip(),
-                    "Held source type mismatch",
+                    all(item[k] == loc[k] for k in ("id", "row", "offset", "length")),
+                    "Unbound held address",
                 )
-                scores.append(score_page(z, item, fields))
+                member.seek(item["offset"])
+                raw_row = member.read(item["length"])
+                graded = score_page(z, item, held_fields(raw_row, loc))
+                scores.append(dict(graded, row_sha256=sha256(raw_row).hexdigest()))
         loc = next(
             r
             for r in data.records(census.DATA / "train.locators.jsonl.gz")
@@ -217,7 +249,12 @@ def main():
         return pair["gains"] > pair["losses"]
 
     qualifies = (
-        all(wins(p["joint"]) and wins(p["multi_participant"]) for p in pairs.values())
+        all(
+            wins(p["joint"])
+            and wins(p["multi_participant"])
+            and wins(p["paired_participant"])
+            for p in pairs.values()
+        )
         and pairs["one_word"]["joint"]["p"] <= 0.05
         and wins(pairs["one_word"]["paired_joint"])
     )
