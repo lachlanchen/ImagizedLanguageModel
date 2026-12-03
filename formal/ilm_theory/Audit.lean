@@ -498,3 +498,10 @@ open IlmTheory
 #print axioms IlmTheory.Routes.named_order_kept
 #print axioms IlmTheory.Routes.blank_inflated
 #print axioms IlmTheory.Routes.corrected_beats_blank
+#print axioms IlmTheory.OpeningChoice.copy_bank_surface
+#print axioms IlmTheory.OpeningChoice.softmax_surface
+#print axioms IlmTheory.OpeningChoice.statistic_identifiable_iff
+#print axioms IlmTheory.OpeningChoice.feasible_copy_count
+#print axioms IlmTheory.OpeningChoice.screened_copy_deficit
+#print axioms IlmTheory.OpeningChoice.attempt_scale_cancels
+#print axioms IlmTheory.OpeningChoice.missing_le_abstained_add_wrong

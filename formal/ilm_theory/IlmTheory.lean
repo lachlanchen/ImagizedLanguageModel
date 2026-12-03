@@ -40,3 +40,4 @@ import IlmTheory.Operators
 import IlmTheory.Free
 import IlmTheory.Exchange
 import IlmTheory.Routes
+import IlmTheory.OpeningChoice
