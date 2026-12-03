@@ -5007,6 +5007,134 @@
    "doc": "So a constant, a linear and a quadratic reading of the field has no term of three signs.",
    "statement": "theorem quadratic_reading_of_field_pairsOnly [Fintype n] (e : ι → n → ℝ) (c : ℝ) (w : n → ℝ) (M : Matrix n n ℝ) : PairsOnly fun h => c + w ⬝ᵥ field e h + field e h ⬝ᵥ (M *ᵥ field e h)",
    "audited": true
+  },
+  {
+   "id": "predictive_of_perm",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "For an exchangeable source a past and any reordering of it say the same of the next sign.",
+   "statement": "theorem predictive_of_perm (p : List ι → ℝ) (hp : Exchangeable p) {l l' : List ι} (h : l.Perm l') (y : ι) : predictive p l y = predictive p l' y",
+   "audited": true
+  },
+  {
+   "id": "predictive_of_same_bag",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "Two pasts with the same signs, each as often, say the same of the next sign.",
+   "statement": "theorem predictive_of_same_bag (p : List ι → ℝ) (hp : Exchangeable p) (l l' : List ι) (h : (l : Multiset ι) = l') (y : ι) : predictive p l y = predictive p l' y",
+   "audited": true
+  },
+  {
+   "id": "superposed_injective",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The superposed image determines which signs were read and how often.",
+   "statement": "theorem superposed_injective [DecidableEq ι] : Function.Injective (superposed : Multiset ι → ι → ℝ)",
+   "audited": true
+  },
+  {
+   "id": "exists_reading_of_image",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "For an exchangeable source, one reading of the superposed image gives what every past says of the next sign: the image is a sufficient record of the past.",
+   "statement": "theorem exists_reading_of_image [DecidableEq ι] (p : List ι → ℝ) (hp : Exchangeable p) : ∃ g : (ι → ℝ) → ι → ℝ, ∀ (l : List ι) (y : ι), predictive p l y = g (superposed (l : Multiset ι)) y",
+   "audited": true
+  },
+  {
+   "id": "alternating_order_matters",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "In it the same two past signs say opposite things of the next in their two orders.",
+   "statement": "theorem alternating_order_matters : predictive alternating [true, false] true = 1 ∧ predictive alternating [false, true] true = 0",
+   "audited": true
+  },
+  {
+   "id": "alternating_not_reading_of_image",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "So no reading of the superposed image gives its predictions: where order matters the image is not enough.",
+   "statement": "theorem alternating_not_reading_of_image : ¬ ∃ g : (Bool → ℝ) → Bool → ℝ, ∀ (l : List Bool) (y : Bool), predictive alternating l y = g (superposed (l : Multiset Bool)) y",
+   "audited": true
+  },
+  {
+   "id": "mixture_exchangeable",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The order of the signs does not matter to it.",
+   "statement": "theorem mixture_exchangeable (π : T → ℝ) (q : T → ι → ℝ) : Exchangeable (mixture π q)",
+   "audited": true
+  },
+  {
+   "id": "mixture_eq_sum_topicWeight",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mixture_eq_sum_topicWeight (π : T → ℝ) (q : T → ι → ℝ) (l : List ι) : mixture π q l = ∑ t, topicWeight π q l t",
+   "audited": true
+  },
+  {
+   "id": "mixture_append",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mixture_append (π : T → ℝ) (q : T → ι → ℝ) (l : List ι) (y : ι) : mixture π q (l ++ [y]) = ∑ t, topicWeight π q l t * q t y",
+   "audited": true
+  },
+  {
+   "id": "mixture_predictive",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "What the past says of the next sign is the topics' own predictions, mixed by the share of each topic in the weight of the past.",
+   "statement": "theorem mixture_predictive (π : T → ℝ) (q : T → ι → ℝ) (l : List ι) (y : ι) : predictive (mixture π q) l y = ∑ t, topicWeight π q l t / mixture π q l * q t y",
+   "audited": true
+  },
+  {
+   "id": "topic_shares_sum",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "Those shares add up to one.",
+   "statement": "theorem topic_shares_sum (π : T → ℝ) (q : T → ι → ℝ) (l : List ι) (h : mixture π q l ≠ 0) : ∑ t, topicWeight π q l t / mixture π q l = 1",
+   "audited": true
+  },
+  {
+   "id": "topicWeight_eq_exp",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The weight of a topic is the exponential of a linear reading of the superposed image of the past: evidence for a topic adds, one term for each sign.",
+   "statement": "theorem topicWeight_eq_exp [Fintype ι] [DecidableEq ι] (π : T → ℝ) (q : T → ι → ℝ) (hπ : ∀ t, 0 < π t) (hq : ∀ t a, 0 < q t a) (l : List ι) (t : T) : topicWeight π q l t = Real.exp (Real.log (π t) + (fun a => Real.log (q t a)) ⬝ᵥ superposed (l : Multiset ι))",
+   "audited": true
+  },
+  {
+   "id": "mixture_predictive_softmax",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "So the prediction of a mixture of topics is read from the superposed image in two steps: a linear reading for each topic, made into shares by exponential and normalisation, and then a mixture of the topics' own predictions.",
+   "statement": "theorem mixture_predictive_softmax [Fintype ι] [DecidableEq ι] (π : T → ℝ) (q : T → ι → ℝ) (hπ : ∀ t, 0 < π t) (hq : ∀ t a, 0 < q t a) (l : List ι) (y : ι) : predictive (mixture π q) l y = ∑ t, Real.exp (Real.log (π t) + (fun a => Real.log (q t a)) ⬝ᵥ superposed (l : Multiset ι)) / (∑ u, Real.exp (Real.log (π u) + (fun a => Real.log (q u a)) ⬝ᵥ superposed (l : Multiset ι))) * q t y",
+   "audited": true
+  },
+  {
+   "id": "twoTopics_saturates",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "A first sign of a topic raises the prediction of that sign from 1/2 to 41/50; a second raises it only to 73/82.",
+   "statement": "theorem twoTopics_saturates : predictive twoTopics [] true = 1 / 2 ∧ predictive twoTopics [true] true = 41 / 50 ∧ predictive twoTopics [true, true] true = 73 / 82",
+   "audited": true
+  },
+  {
+   "id": "twoTopics_second_witness_says_less",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "The second witness for a topic says less than the first did.",
+   "statement": "theorem twoTopics_second_witness_says_less : predictive twoTopics [true, true] true / predictive twoTopics [true] true < predictive twoTopics [true] true / predictive twoTopics [] true",
+   "audited": true
+  },
+  {
+   "id": "twoTopics_not_linear_reading",
+   "module": "Bag",
+   "kind": "theorem",
+   "doc": "So the logarithm of the prediction is not a sum of a term for each past sign: a mixture of topics is read from the superposed image, and not by a linear reading of it.",
+   "statement": "theorem twoTopics_not_linear_reading : ¬ ∃ F : Multiset Bool → ℝ, NoInteraction F ∧ ∀ l : List Bool, F (l : Multiset Bool) = Real.log (predictive twoTopics l true)",
+   "audited": true
   }
  ],
  "edges": [
@@ -6205,9 +6333,53 @@
   {
    "source": "quadratic_reading_of_field",
    "target": "quadratic_reading_of_field_pairsOnly"
+  },
+  {
+   "source": "predictive_of_perm",
+   "target": "predictive_of_same_bag"
+  },
+  {
+   "source": "predictive_of_same_bag",
+   "target": "exists_reading_of_image"
+  },
+  {
+   "source": "superposed_injective",
+   "target": "exists_reading_of_image"
+  },
+  {
+   "source": "mixture_append",
+   "target": "mixture_predictive"
+  },
+  {
+   "source": "mixture_eq_sum_topicWeight",
+   "target": "topic_shares_sum"
+  },
+  {
+   "source": "sum_is_reading_of_superposed",
+   "target": "topicWeight_eq_exp"
+  },
+  {
+   "source": "mixture_eq_sum_topicWeight",
+   "target": "mixture_predictive_softmax"
+  },
+  {
+   "source": "mixture_predictive",
+   "target": "mixture_predictive_softmax"
+  },
+  {
+   "source": "topicWeight_eq_exp",
+   "target": "mixture_predictive_softmax"
+  },
+  {
+   "source": "twoTopics_saturates",
+   "target": "twoTopics_second_witness_says_less"
+  },
+  {
+   "source": "twoTopics_saturates",
+   "target": "twoTopics_not_linear_reading"
   }
  ],
- "audited": 626,
+ "audited": 642,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -6256,6 +6428,7 @@
   "Selector",
   "ScopePairs",
   "SpanEnd",
-  "Pairs"
+  "Pairs",
+  "Bag"
  ]
 }
