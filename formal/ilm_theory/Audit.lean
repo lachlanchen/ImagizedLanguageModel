@@ -715,3 +715,17 @@ open IlmTheory
 #print axioms IlmTheory.Hidden.symmetric_is_squares
 #print axioms IlmTheory.Hidden.every_pair_table_of_a_field_by_squares
 #print axioms IlmTheory.Hidden.one_unit_reads_agreement_along
+#print axioms IlmTheory.Orbit.card_pos
+#print axioms IlmTheory.Orbit.averaged_smul
+#print axioms IlmTheory.Orbit.averaged_of_mem_orbit
+#print axioms IlmTheory.Orbit.averaged_sum
+#print axioms IlmTheory.Orbit.averaged_of_blind
+#print axioms IlmTheory.Orbit.loss_of_averaged_le
+#print axioms IlmTheory.Orbit.exists_blind_reader_within_mean_loss
+#print axioms IlmTheory.Orbit.blind_reader_expected_loss_le
+#print axioms IlmTheory.Orbit.blind_to_subgroup
+#print axioms IlmTheory.Orbit.bound_for_larger_group
+#print axioms IlmTheory.Orbit.sum_eval
+#print axioms IlmTheory.Orbit.card_draws
+#print axioms IlmTheory.Orbit.mean_of_sampled
+#print axioms IlmTheory.Orbit.loss_of_averaged_le_mean_sampled_loss

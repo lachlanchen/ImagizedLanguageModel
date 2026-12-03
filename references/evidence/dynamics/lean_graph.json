@@ -5607,6 +5607,118 @@
    "doc": "**One unit reads agreement along its direction.** Two images that the unit reads as `1` and `-1`: the unit gives the fields of two that agree the value `4` and the field of two that differ `0`, while every linear reading gives the mixed pair the mean of the two agreeing ones.",
    "statement": "theorem one_unit_reads_agreement_along (a p q : n → ℝ) (hp : a ⬝ᵥ p = 1) (hq : a ⬝ᵥ q = -1) : (a ⬝ᵥ (p + p)) ^ 2 = 4 ∧ (a ⬝ᵥ (q + q)) ^ 2 = 4 ∧ (a ⬝ᵥ (p + q)) ^ 2 = 0 ∧ ∀ w : n → ℝ, w ⬝ᵥ (p + q) = (w ⬝ᵥ (p + p) + w ⬝ᵥ (q + q)) / 2",
    "audited": true
+  },
+  {
+   "id": "card_pos",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem card_pos (G : Type*) [Group G] [Fintype G] : (0 : ℝ) < Fintype.card G",
+   "audited": true
+  },
+  {
+   "id": "averaged_smul",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**The averaged reader cannot see the rearrangements.**",
+   "statement": "theorem averaged_smul (r : X → Y → ℝ) (h : G) (x : X) (y : Y) : averaged G r (h • x) y = averaged G r x y",
+   "audited": true
+  },
+  {
+   "id": "averaged_of_mem_orbit",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "It reads only the orbit of the past: two pasts that the group carries into one another get the same prediction.",
+   "statement": "theorem averaged_of_mem_orbit (r : X → Y → ℝ) {x x' : X} (h : x' ∈ MulAction.orbit G x) (y : Y) : averaged G r x' y = averaged G r x y",
+   "audited": true
+  },
+  {
+   "id": "averaged_sum",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "The averaged reader gives a prediction: it sums to one.",
+   "statement": "theorem averaged_sum [Fintype Y] (r : X → Y → ℝ) (x : X) (hr : ∀ x, ∑ y, r x y = 1) : ∑ y, averaged G r x y = 1",
+   "audited": true
+  },
+  {
+   "id": "averaged_of_blind",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "A reader that could not see the rearrangements is its own average.",
+   "statement": "theorem averaged_of_blind (r : X → Y → ℝ) (hr : ∀ (g : G) x, r (g • x) = r x) (x : X) (y : Y) : averaged G r x y = r x y",
+   "audited": true
+  },
+  {
+   "id": "loss_of_averaged_le",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**The averaged reader loses no more than the reader does on a rearranged past**: its loss on an answer is at most the mean, over the group, of the reader's loss on the rearranged past.",
+   "statement": "theorem loss_of_averaged_le (r : X → Y → ℝ) (x : X) (y : Y) (hr : ∀ g : G, 0 < r (g • x) y) : -Real.log (averaged G r x y) ≤ (∑ g : G, -Real.log (r (g • x) y)) / Fintype.card G",
+   "audited": true
+  },
+  {
+   "id": "exists_blind_reader_within_mean_loss",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**What a rearranged past certifies.** For any reader there is a reader that cannot see the group's rearrangements, a prediction for every past, whose loss on every case is at most the first reader's mean loss over the rearrangements of the past.",
+   "statement": "theorem exists_blind_reader_within_mean_loss [Fintype Y] (r : X → Y → ℝ) (hsum : ∀ x, ∑ y, r x y = 1) (hpos : ∀ x y, 0 < r x y) : ∃ r' : X → Y → ℝ, (∀ (g : G) x, r' (g • x) = r' x) ∧ (∀ x, ∑ y, r' x y = 1) ∧ ∀ x y, -Real.log (r' x y) ≤ (∑ g : G, -Real.log (r (g • x) y)) / Fintype.card G",
+   "audited": true
+  },
+  {
+   "id": "blind_reader_expected_loss_le",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "The same over any weighted set of cases: the mean loss of that blind reader is at most the mean loss of the first reader with the pasts rearranged.",
+   "statement": "theorem blind_reader_expected_loss_le {K : Type*} [Fintype K] [Fintype Y] (r : X → Y → ℝ) (hsum : ∀ x, ∑ y, r x y = 1) (hpos : ∀ x y, 0 < r x y) : ∃ r' : X → Y → ℝ, (∀ (g : G) x, r' (g • x) = r' x) ∧ (∀ x, ∑ y, r' x y = 1) ∧ ∀ (ρ : K → ℝ) (past : K → X) (next : K → Y), (∀ k, 0 ≤ ρ k) → ∑ k, ρ k * -Real.log (r' (past k) (next k)) ≤ ∑ k, ρ k * ((∑ g : G, -Real.log (r (g • past k) (next k))) / Fintype.card G)",
+   "audited": true
+  },
+  {
+   "id": "blind_to_subgroup",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "A reader blind to a group of rearrangements is blind to every part of it.",
+   "statement": "theorem blind_to_subgroup (H : Subgroup G) (r : X → Y → ℝ) (hr : ∀ (g : G) x, r (g • x) = r x) : ∀ (h : H) x, r (h • x) = r x",
+   "audited": true
+  },
+  {
+   "id": "bound_for_larger_group",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**Fewer rearrangements, more left to read.** Whatever bounds from below a quantity of every reader blind to a part of the group bounds it for every reader blind to the whole group: the best reader of what the smaller group leaves loses no more than the best reader of what the larger leaves.",
+   "statement": "theorem bound_for_larger_group (H : Subgroup G) (L : (X → Y → ℝ) → ℝ) (b : ℝ) (hb : ∀ r, (∀ (h : H) x, r (h • x) = r x) → b ≤ L r) : ∀ r, (∀ (g : G) x, r (g • x) = r x) → b ≤ L r",
+   "audited": true
+  },
+  {
+   "id": "sum_eval",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "Summed over all ways of making the draws, what one draw contributes is the sum over the group, as many times as the other draws can be made.",
+   "statement": "theorem sum_eval (i : ι) (f : G → ℝ) : ∑ ω : ι → G, f (ω i) = (Fintype.card ({j // j ≠ i} → G) : ℝ) * ∑ g, f g",
+   "audited": true
+  },
+  {
+   "id": "card_draws",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem card_draws (i : ι) : (Fintype.card (ι → G) : ℝ) = Fintype.card G * Fintype.card ({j // j ≠ i} → G)",
+   "audited": true
+  },
+  {
+   "id": "mean_of_sampled",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**The mean of the sampled reader over the draws is the reader averaged over the whole group.**",
+   "statement": "theorem mean_of_sampled [Nonempty ι] (r : X → Y → ℝ) (x : X) (y : Y) : (∑ ω : ι → G, sampled r ω x y) / Fintype.card (ι → G) = averaged G r x y",
+   "audited": true
+  },
+  {
+   "id": "loss_of_averaged_le_mean_sampled_loss",
+   "module": "Orbit",
+   "kind": "theorem",
+   "doc": "**A few rearrangements averaged still give an upper bound, on average.** The loss of the reader averaged over the whole group is at most the mean, over the draws, of the loss of the reader averaged over the rearrangements drawn.",
+   "statement": "theorem loss_of_averaged_le_mean_sampled_loss [Nonempty ι] (r : X → Y → ℝ) (x : X) (y : Y) (hr : ∀ g : G, 0 < r (g • x) y) : -Real.log (averaged G r x y) ≤ (∑ ω : ι → G, -Real.log (sampled r ω x y)) / Fintype.card (ι → G)",
+   "audited": true
   }
  ],
  "edges": [
@@ -6103,6 +6215,10 @@
    "target": "pooled_right_by_majority"
   },
   {
+   "source": "card_pos",
+   "target": "page_rate_log_ratio_nonpos"
+  },
+  {
    "source": "no_reading_beats_table",
    "target": "table_is_best"
   },
@@ -6373,6 +6489,10 @@
   {
    "source": "weight_sum",
    "target": "attend_norm_le"
+  },
+  {
+   "source": "card_pos",
+   "target": "weight_of_lead"
   },
   {
    "source": "weight_pos",
@@ -6657,6 +6777,10 @@
   {
    "source": "marginal_point_endpoints",
    "target": "endpoint_mass_identified"
+  },
+  {
+   "source": "card_pos",
+   "target": "mean_score_le_kept_share"
   },
   {
    "source": "same_endpoint_mass_same_marginal",
@@ -7033,9 +7157,69 @@
   {
    "source": "symmetric_is_squares",
    "target": "every_pair_table_of_a_field_by_squares"
+  },
+  {
+   "source": "averaged_smul",
+   "target": "averaged_of_mem_orbit"
+  },
+  {
+   "source": "card_pos",
+   "target": "averaged_sum"
+  },
+  {
+   "source": "card_pos",
+   "target": "averaged_of_blind"
+  },
+  {
+   "source": "card_pos",
+   "target": "loss_of_averaged_le"
+  },
+  {
+   "source": "loss_of_mean_le_mean_loss",
+   "target": "loss_of_averaged_le"
+  },
+  {
+   "source": "averaged_smul",
+   "target": "exists_blind_reader_within_mean_loss"
+  },
+  {
+   "source": "averaged_sum",
+   "target": "exists_blind_reader_within_mean_loss"
+  },
+  {
+   "source": "loss_of_averaged_le",
+   "target": "exists_blind_reader_within_mean_loss"
+  },
+  {
+   "source": "exists_blind_reader_within_mean_loss",
+   "target": "blind_reader_expected_loss_le"
+  },
+  {
+   "source": "blind_to_subgroup",
+   "target": "bound_for_larger_group"
+  },
+  {
+   "source": "card_draws",
+   "target": "mean_of_sampled"
+  },
+  {
+   "source": "sum_eval",
+   "target": "mean_of_sampled"
+  },
+  {
+   "source": "card_pos",
+   "target": "loss_of_averaged_le_mean_sampled_loss"
+  },
+  {
+   "source": "loss_of_mean_le_mean_loss",
+   "target": "loss_of_averaged_le_mean_sampled_loss"
+  },
+  {
+   "source": "mean_of_sampled",
+   "target": "loss_of_averaged_le_mean_sampled_loss"
   }
  ],
- "audited": 701,
+ "audited": 715,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -7088,6 +7272,7 @@
   "Bag",
   "Topics",
   "Shuffle",
-  "Hidden"
+  "Hidden",
+  "Orbit"
  ]
 }
