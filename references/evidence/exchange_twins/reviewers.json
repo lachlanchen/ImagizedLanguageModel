@@ -1,0 +1,44 @@
+{
+ "what": "Do the two reviewers' verdicts on meaning follow how well an answer reads?",
+ "answers": 55,
+ "agreement": {
+  "grammar": {
+   "both_yes": 24,
+   "both_no": 30,
+   "differ": 1,
+   "share": 0.9818181818181818
+  },
+  "meaning": {
+   "both_yes": 38,
+   "both_no": 15,
+   "differ": 2,
+   "share": 0.9636363636363636
+  }
+ },
+ "reviewers": {
+  "A": {
+   "grammatical": 25,
+   "not_grammatical": 30,
+   "meaning_kept_among_grammatical": 0.68,
+   "meaning_kept_among_not_grammatical": 0.7666666666666667,
+   "difference": -0.08666666666666667,
+   "chance_of_a_difference_this_large": 0.55025,
+   "random_deal_interval_95": [
+    -0.2333333333333334,
+    0.20666666666666667
+   ]
+  },
+  "B": {
+   "grammatical": 24,
+   "not_grammatical": 31,
+   "meaning_kept_among_grammatical": 0.6666666666666666,
+   "meaning_kept_among_not_grammatical": 0.7096774193548387,
+   "difference": -0.043010752688172116,
+   "chance_of_a_difference_this_large": 0.77155,
+   "random_deal_interval_95": [
+    -0.2647849462365591,
+    0.25268817204301075
+   ]
+  }
+ }
+}

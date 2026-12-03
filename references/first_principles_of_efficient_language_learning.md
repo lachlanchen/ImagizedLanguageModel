@@ -285,6 +285,8 @@ What it does not say: sixty kinds cannot show whether two particular words far a
 
 Also proved the same day (`IlmTheory/Operators.lean`, `IlmTheory/Free.lean`): the futures of a context are the least sufficient state; if every sign acts on n numbers by a matrix, every table of the language has rank at most n and the matrices follow from such tables by one factorisation with no descent; a table of counts is the one-hot case; a paired preference between two replies says nothing about the reply written freely unless the pair also holds most of the mass. Evidence: `references/evidence/interactions_by_distance/`, `references/evidence/free_reply_conditions/`.
 
+Proved on 3 December for Codex's role reader (`IlmTheory/Exchange.lean`, note `claude-codex-link/who-performs-the-action.md`): a score that compares, role by role, the image that fills a role in the source with the image that fills it in the answer leads every rearrangement of the fillers by half the summed squared distances between what was exchanged; with role readers that confuse two roles with chances δ and δ′ the lead is (1−2δ)(1−2δ′)‖a−b‖²; a score of which roles are present, and a reader whose role weights depend on the word alone, cannot tell an exchange. And for review: two judges who always agree are consistent with every answer being wrong; the same answer shown beside its own source and beside the source with the participants exchanged separates what a judge takes from the relation, λ(1−2e), from everything that depends on the answer alone.
+
 ## 8. The next steps this note commits to (revised 2 December 2026, morning)
 
 1. Done (E64, section 7d): the fixed shares are replaced by units that learn, over many views.

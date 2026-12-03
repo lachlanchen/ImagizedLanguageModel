@@ -3911,6 +3911,182 @@
    "doc": "A thing seen whose value says nothing of the reading (the same share of each value's mass belongs to the first reading) adds nothing to the best possible score.",
    "statement": "theorem uninformative_witness_adds_nothing (a b : V → ℝ) (c : ℝ) (hc : ∀ v, a v = c * (a v + b v)) (hpos : ∀ v, 0 ≤ a v + b v) : ∑ v, max (a v) (b v) = max (∑ v, a v) (∑ v, b v)",
    "audited": false
+  },
+  {
+   "id": "sq_nonneg",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem sq_nonneg (v : n → ℝ) : 0 ≤ sq v",
+   "audited": false
+  },
+  {
+   "id": "sq_eq_zero_iff",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem sq_eq_zero_iff (v : n → ℝ) : sq v = 0 ↔ v = 0",
+   "audited": false
+  },
+  {
+   "id": "sq_sub_pos_iff",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "Two images are apart exactly when they differ.",
+   "statement": "theorem sq_sub_pos_iff (a b : n → ℝ) : 0 < sq (a - b) ↔ a ≠ b",
+   "audited": false
+  },
+  {
+   "id": "score_self_sub_rearranged",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "The fillers rearranged among the roles (role `r` filled by what should fill role `σ r`): the faithful answer leads by half the summed squared distances between what should fill each role and what does.",
+   "statement": "theorem score_self_sub_rearranged (x : R → n → ℝ) (σ : Equiv.Perm R) : score x x - score x (fun r => x (σ r)) = (1 / 2) * ∑ r, sq (x r - x (σ r))",
+   "audited": false
+  },
+  {
+   "id": "rearranged_le",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "No rearrangement of the fillers scores above the faithful answer.",
+   "statement": "theorem rearranged_le (x : R → n → ℝ) (σ : Equiv.Perm R) : score x (fun r => x (σ r)) ≤ score x x",
+   "audited": false
+  },
+  {
+   "id": "rearranged_eq_iff",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "A rearrangement ties with the faithful answer only if it changes no role's filler.",
+   "statement": "theorem rearranged_eq_iff (x : R → n → ℝ) (σ : Equiv.Perm R) : score x (fun r => x (σ r)) = score x x ↔ ∀ r, x (σ r) = x r",
+   "audited": false
+  },
+  {
+   "id": "rearranged_lt",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "A rearrangement that changes some role's filler scores strictly below the faithful answer.",
+   "statement": "theorem rearranged_lt (x : R → n → ℝ) (σ : Equiv.Perm R) (r : R) (hr : x (σ r) ≠ x r) : score x (fun r => x (σ r)) < score x x",
+   "audited": false
+  },
+  {
+   "id": "exchange_margin",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "Two participants exchanged between two roles: the faithful answer leads by the squared distance of their images. Nothing in the lead refers to whether either image was met before.",
+   "statement": "theorem exchange_margin (a b : n → ℝ) : (a ⬝ᵥ a + b ⬝ᵥ b) - (a ⬝ᵥ b + b ⬝ᵥ a) = sq (a - b)",
+   "audited": false
+  },
+  {
+   "id": "soft_exchange_margin",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "With role readers of error `δx` on the source and `δy` on the answer, the faithful answer leads the exchanged one by `(1 - 2δx)(1 - 2δy)` times the squared distance of the two participants' images.",
+   "statement": "theorem soft_exchange_margin (δx δy : ℝ) (a b : n → ℝ) : score2 (read δx a b) (read δy a b) - score2 (read δx a b) (read δy b a) = (1 - 2 * δx) * (1 - 2 * δy) * sq (a - b)",
+   "audited": false
+  },
+  {
+   "id": "soft_margin_pos",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "The sufficient condition: both readers better than chance and two different images.",
+   "statement": "theorem soft_margin_pos (δx δy : ℝ) (a b : n → ℝ) (hx : δx < 1 / 2) (hy : δy < 1 / 2) (hab : a ≠ b) : score2 (read δx a b) (read δy b a) < score2 (read δx a b) (read δy a b)",
+   "audited": false
+  },
+  {
+   "id": "chance_reader_margin_zero",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "A reader at chance on the answer cannot tell the exchange, whatever the images.",
+   "statement": "theorem chance_reader_margin_zero (δx : ℝ) (a b : n → ℝ) : score2 (read δx a b) (read (1 / 2) a b) = score2 (read δx a b) (read (1 / 2) b a)",
+   "audited": false
+  },
+  {
+   "id": "soft_margin_pos_only_if",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "If the reader is better than chance on the source and the lead is positive, the reader of the answer is better than chance and the images differ: the condition is also necessary.",
+   "statement": "theorem soft_margin_pos_only_if (δx δy : ℝ) (a b : n → ℝ) (hx : δx < 1 / 2) (h : score2 (read δx a b) (read δy b a) < score2 (read δx a b) (read δy a b)) : δy < 1 / 2 ∧ a ≠ b",
+   "audited": false
+  },
+  {
+   "id": "margin_same_on_exchanged_page",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "The lead on the exchanged page is the lead on the page: the decision does not depend on which participant stands where, so one page of each exchanged pair tests both.",
+   "statement": "theorem margin_same_on_exchanged_page (δx δy : ℝ) (a b : n → ℝ) : score2 (read δx b a) (read δy b a) - score2 (read δx b a) (read δy a b) = score2 (read δx a b) (read δy a b) - score2 (read δx a b) (read δy b a)",
+   "audited": false
+  },
+  {
+   "id": "order_free_reader_blind",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "A reader whose role weights depend on the word alone gives every reordering of a clause the same role images, so no score computed from them can tell an exchange of two participants.",
+   "statement": "theorem order_free_reader_blind {ι : Type*} (ρ : ι → R → ℝ) (φ : ι → n → ℝ) {w w' : List ι} (h : w.Perm w') : roleImage ρ φ w = roleImage ρ φ w'",
+   "audited": false
+  },
+  {
+   "id": "presence_blind",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "Presence of roles is blind to every exchange: if every role is filled, it is filled after any rearrangement.",
+   "statement": "theorem presence_blind {ι : Type*} (y : R → Option ι) (σ : Equiv.Perm R) (h : ∀ r, (y r).isSome = true) : (fun r => (y (σ r)).isSome) = fun r => (y r).isSome",
+   "audited": false
+  },
+  {
+   "id": "own_twin_gap",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "The same answer beside its own source and beside the exchanged twin: the acceptance differs by `lam (1 - 2e)`, whatever the part that depends on the answer alone.",
+   "statement": "theorem own_twin_gap (lam e f : ℝ) : accept lam e f true - accept lam e f false = lam * (1 - 2 * e)",
+   "audited": false
+  },
+  {
+   "id": "prior_gap_zero",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "A judge that follows a prior over answers accepts the same answer equally beside either source.",
+   "statement": "theorem prior_gap_zero (e f : ℝ) (t t' : Bool) : accept 0 e f t = accept 0 e f t'",
+   "audited": false
+  },
+  {
+   "id": "mean_gap",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "Over answers faithful to their own page (share `pF`), to the twin (`pT`) and to neither (`pN`), each kind with its own fluency, the mean difference of acceptance between own source and twin is `lam (1 - 2e) (pF - pT)`.",
+   "statement": "theorem mean_gap (lam e fF fT fN pF pT pN : ℝ) : pF * (accept lam e fF true - accept lam e fF false) + pT * (accept lam e fT false - accept lam e fT true) + pN * (accept lam e fN false - accept lam e fN false) = lam * (1 - 2 * e) * (pF - pT)",
+   "audited": false
+  },
+  {
+   "id": "shared_prior_cancels",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "Two judges that share the same prior over answers: the shared part cancels in each judge's gap and in their mean.",
+   "statement": "theorem shared_prior_cancels (lam₁ e₁ lam₂ e₂ f : ℝ) : ((accept lam₁ e₁ f true + accept lam₂ e₂ f true) - (accept lam₁ e₁ f false + accept lam₂ e₂ f false)) / 2 = (lam₁ * (1 - 2 * e₁) + lam₂ * (1 - 2 * e₂)) / 2",
+   "audited": false
+  },
+  {
+   "id": "calibrated_gap",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "Calibration: on twins built so that every answer is faithful to its own page the gap is the judge's own `lam (1 - 2e)`; dividing the gap on a writer's answers by it gives `pF - pT`.",
+   "statement": "theorem calibrated_gap (lam e pF pT g gcal : ℝ) (hcal : gcal = lam * (1 - 2 * e)) (hg : g = lam * (1 - 2 * e) * (pF - pT)) (h0 : gcal ≠ 0) : g / gcal = pF - pT",
+   "audited": false
+  },
+  {
+   "id": "neither_is_invisible",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "Answers faithful to neither page do not move the gap: two sets of answers with different shares of faithful answers have the same gap under every judge. Their share needs an adjudication from outside.",
+   "statement": "theorem neither_is_invisible : ∃ pF pT pN pF' pT' pN' : ℝ, 0 ≤ pF ∧ 0 ≤ pT ∧ 0 ≤ pN ∧ 0 ≤ pF' ∧ 0 ≤ pT' ∧ 0 ≤ pN' ∧ pF + pT + pN = 1 ∧ pF' + pT' + pN' = 1 ∧ pF ≠ pF' ∧ ∀ lam e : ℝ, lam * (1 - 2 * e) * (pF - pT) = lam * (1 - 2 * e) * (pF' - pT')",
+   "audited": false
+  },
+  {
+   "id": "agreement_does_not_identify",
+   "module": "Exchange",
+   "kind": "theorem",
+   "doc": "Agreement does not identify: the two worlds give the same chance to every pair of verdicts, the reviewers agree always in both, in the first every verdict is right and half the answers are faithful, in the second no answer is faithful.",
+   "statement": "theorem agreement_does_not_identify : (∀ v₁ v₂ : Bool, worldRight (true, v₁, v₂) + worldRight (false, v₁, v₂) = worldFluent (true, v₁, v₂) + worldFluent (false, v₁, v₂)) ∧ (∀ t v₁ v₂ : Bool, v₁ ≠ v₂ → worldRight (t, v₁, v₂) = 0 ∧ worldFluent (t, v₁, v₂) = 0) ∧ (∀ t v₁ v₂ : Bool, worldRight (t, v₁, v₂) ≠ 0 → v₁ = t ∧ v₂ = t) ∧ (∑ v₁ : Bool, ∑ v₂ : Bool, worldRight (true, v₁, v₂) = 1 / 2) ∧ (∑ v₁ : Bool, ∑ v₂ : Bool, worldFluent (true, v₁, v₂) = 0)",
+   "audited": false
   }
  ],
  "edges": [
@@ -4143,6 +4319,10 @@
    "target": "binary_superposition_not_injective"
   },
   {
+   "source": "sq_nonneg",
+   "target": "two_answer_logloss"
+  },
+  {
    "source": "map_refWords",
    "target": "exact_self_fed_iff"
   },
@@ -4199,6 +4379,10 @@
    "target": "tilt_descent"
   },
   {
+   "source": "sq_nonneg",
+   "target": "tilt_descent_rest"
+  },
+  {
    "source": "logZ_line_deriv",
    "target": "replicator"
   },
@@ -4213,6 +4397,10 @@
   {
    "source": "hasDerivAt_mix",
    "target": "gate_curvature"
+  },
+  {
+   "source": "sq_nonneg",
+   "target": "gate_curvature_nonneg"
   },
   {
    "source": "logit_line",
@@ -4253,6 +4441,10 @@
   {
    "source": "kl_channel_le",
    "target": "shape_information_bound"
+  },
+  {
+   "source": "sq_nonneg",
+   "target": "chunk_cost"
   },
   {
    "source": "count_merge",
@@ -4523,6 +4715,10 @@
    "target": "unit_within_best_fixed_weights"
   },
   {
+   "source": "sq_nonneg",
+   "target": "unit_within_best_fixed_weights"
+  },
+  {
    "source": "squash_lt_one",
    "target": "unit_within_best_fixed_weights"
   },
@@ -4711,6 +4907,10 @@
    "target": "right_wherever_edits_reach"
   },
   {
+   "source": "sq_nonneg",
+   "target": "log_pair_le"
+  },
+  {
    "source": "log_pair_le",
    "target": "blind_pair_loss"
   },
@@ -4865,9 +5065,73 @@
   {
    "source": "all_pass_chance_le",
    "target": "clean_sample_rule"
+  },
+  {
+   "source": "sq_eq_zero_iff",
+   "target": "sq_sub_pos_iff"
+  },
+  {
+   "source": "sq_nonneg",
+   "target": "sq_sub_pos_iff"
+  },
+  {
+   "source": "score_self_sub_rearranged",
+   "target": "rearranged_le"
+  },
+  {
+   "source": "sq_nonneg",
+   "target": "rearranged_le"
+  },
+  {
+   "source": "score_self_sub_rearranged",
+   "target": "rearranged_eq_iff"
+  },
+  {
+   "source": "sq_eq_zero_iff",
+   "target": "rearranged_eq_iff"
+  },
+  {
+   "source": "sq_nonneg",
+   "target": "rearranged_eq_iff"
+  },
+  {
+   "source": "rearranged_eq_iff",
+   "target": "rearranged_lt"
+  },
+  {
+   "source": "rearranged_le",
+   "target": "rearranged_lt"
+  },
+  {
+   "source": "soft_exchange_margin",
+   "target": "soft_margin_pos"
+  },
+  {
+   "source": "sq_sub_pos_iff",
+   "target": "soft_margin_pos"
+  },
+  {
+   "source": "soft_exchange_margin",
+   "target": "chance_reader_margin_zero"
+  },
+  {
+   "source": "soft_exchange_margin",
+   "target": "soft_margin_pos_only_if"
+  },
+  {
+   "source": "sq_eq_zero_iff",
+   "target": "soft_margin_pos_only_if"
+  },
+  {
+   "source": "sq_nonneg",
+   "target": "soft_margin_pos_only_if"
+  },
+  {
+   "source": "soft_exchange_margin",
+   "target": "margin_same_on_exchanged_page"
   }
  ],
- "audited": 450,
+ "audited": 472,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -4909,6 +5173,7 @@
   "Absence",
   "Binding",
   "Operators",
-  "Free"
+  "Free",
+  "Exchange"
  ]
 }
