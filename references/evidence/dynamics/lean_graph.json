@@ -7295,6 +7295,54 @@
    "doc": "**A second reading is silent.** A learner that has read every line of the text pays nothing on any of them in any order, and one on every line that is not in the text. What a second pass pays says nothing of a line not read: the lines must be predicted before they are learned from, or kept out.",
    "statement": "theorem second_pass_is_silent [DecidableEq X] (x : Fin N → X) : (∀ (σ : Equiv.Perm (Fin N)) (t : Fin N), held (univ.image x) (x (σ t)) = 0) ∧ (∀ z, z ∉ univ.image x → held (univ.image x) z = 1)",
    "audited": true
+  },
+  {
+   "id": "head_terms_cancel",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem head_terms_cancel (s : Scores) (a b : ℝ) : discrimination (adjusted s a b) = discrimination s",
+   "audited": true
+  },
+  {
+   "id": "discrimination_eq_mean_margins",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem discrimination_eq_mean_margins (s : Scores) : discrimination s = ((s.xA - s.xB) + (s.yB - s.yA)) / 2",
+   "audited": true
+  },
+  {
+   "id": "both_implies_positive",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem both_implies_positive (s : Scores) (aFirst : Bool) (h : bothCorrect s aFirst) : 0 < discrimination s",
+   "audited": true
+  },
+  {
+   "id": "calibrated_both_implies_raw_positive",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem calibrated_both_implies_raw_positive (s : Scores) (a b : ℝ) (order : Bool) (h : bothCorrect (adjusted s a b) order) : 0 < discrimination s",
+   "audited": true
+  },
+  {
+   "id": "head_only_contrast_zero",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem head_only_contrast_zero (a b : ℝ) : discrimination ⟨a, b, a, b⟩ = 0",
+   "audited": true
+  },
+  {
+   "id": "positive_is_insufficient",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "All four log scores are negative. Both independent choices favor A.",
+   "statement": "theorem positive_is_insufficient : ∃ s : Scores, discrimination s = 3 / 4 ∧ ∀ order, ¬ bothCorrect s order",
+   "audited": true
   }
  ],
  "edges": [
@@ -9381,9 +9429,17 @@
   {
    "source": "readsOnly_const",
    "target": "one_pass_within_of_best_fixed"
+  },
+  {
+   "source": "both_implies_positive",
+   "target": "calibrated_both_implies_raw_positive"
+  },
+  {
+   "source": "head_terms_cancel",
+   "target": "calibrated_both_implies_raw_positive"
   }
  ],
- "audited": 912,
+ "audited": 918,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9450,6 +9506,7 @@
   "Candidates",
   "Choice",
   "RasterEscape",
-  "InPlace"
+  "InPlace",
+  "UsageContrast"
  ]
 }

@@ -4,6 +4,9 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-04 | [e5d20144](https://github.com/lachlanchen/ImagizedLanguageModel/commit/e5d20144) | [Passage ranking and paired historical supervision, 43 pages](2026-12-04-e5d20144/reading.pdf) | [Typesetting source and figures](2026-12-04-e5d20144/source.zip) |
+| 2026-12-04 | [41943f0f](https://github.com/lachlanchen/ImagizedLanguageModel/commit/41943f0f) | [Source glyph copying and historical quotation, 43 pages](2026-12-04-41943f0f/reading.pdf) | [Typesetting source and figures](2026-12-04-41943f0f/source.zip) |
+| 2026-12-04 | [7a8e389c](https://github.com/lachlanchen/ImagizedLanguageModel/commit/7a8e389c) | [Spatial glyph prediction and historical source qualification, 41 pages](2026-12-04-7a8e389c/reading.pdf) | [Typesetting source and figures](2026-12-04-7a8e389c/source.zip) |
 | 2026-12-04 | [79769a50](https://github.com/lachlanchen/ImagizedLanguageModel/commit/79769a50) | [Completing a Duan pronunciation note, 41 pages](2026-12-04-79769a50/reading.pdf) | [Typesetting source and figures](2026-12-04-79769a50/source.zip) |
 | 2026-12-04 | [d3453e46](https://github.com/lachlanchen/ImagizedLanguageModel/commit/d3453e46) | [Quotation and autonomous commentary, 40 pages](2026-12-04-d3453e46/reading.pdf) | [Typesetting source and figures](2026-12-04-d3453e46/source.zip) |
 | 2026-12-04 | [ad40e37f](https://github.com/lachlanchen/ImagizedLanguageModel/commit/ad40e37f) | [Reading Duan’s linked clauses, 39 pages](2026-12-04-ad40e37f/reading.pdf) | [Typesetting source and figures](2026-12-04-ad40e37f/source.zip) |

@@ -152,19 +152,27 @@ The news panel excludes surface matches to the reviewed adaptation data, earlier
 \newpage
 \input{duan_writer_results}
 \newpage
+\input{duan_visible_results}
+\newpage
 \input{duan_program_results}
+\newpage
+\input{duan_passage_results}
+\newpage
+\input{visual_usage_free_results}
+\newpage
+\input{visual_usage_choice_results}
 \newpage
 \pageheading{Historical forms and the scope of visual writing}
 \begin{multicols}{2}
 \section*{When the original pixels matter}
 An image can carry a particular historical inscription without a character code for that specimen. In a separate Hanziyuan experiment each pictured entry supplied its gloss and its historical forms. An English or Chinese question specified two values and their order. A 94,866-parameter reader learned to select complete source regions. A matching signal identified occurrences of a pictured headword in the query.
 \columnbreak
-The match-aware reader returned all four answers for each of 152 held entries in 145 families. Rephrasing the requests reduced the count to 359/608 individual answers. The same source values remained available. This task demonstrates exact recovery of an attested specimen and its associated gloss under controlled instructions. A writer supplied with a spelling field reproduced complete pronunciation notes. It recovered none of the other 782 development notes (Fig.~\ref{fig:duanprogram}).
+The reader returned all four answers on each of 152 held entries (145 families). Rephrasing reduced accuracy to 359/608 answers. In the historical commentary studies, a pictured spelling yielded complete pronunciation notes (Fig.~\ref{fig:duanprogram}). A pictured dictionary supplied claims for 15 replies, but only six explained the requested sense (Fig.~\ref{fig:duanpassage}).
 \end{multicols}
 \displayfigure{Pictured_path_origins.pdf}{The specimen itself can appear in a reply}{First held dictionary request and first failure after rephrasing. The latter example shows the question, requested answer and actual model response. The earlier selector copied the chosen region of the supplied page. A copied historical form and an English word selected by the book predictor have different origins. Each image here is traced to its original output archive.}
 \begin{multicols}{2}
 \section*{Limits of the present system}
-Copying “The band was left” matched the reference and reversed agency. Paired training improved exact Wikipedia replies even with ungrammatical references. Neither neural writer stopped on native dictionary passages. A detached mark restored stopping on 24 fresh entries with zero complete explanations. On fresh Wikipedia pages a learned choice among edits lost 16 accepted copies and gained one revision.
+Copying “The band was left” matched the reference and reversed agency. Paired training improved exact Wikipedia replies even with ungrammatical references. Neither neural writer stopped on native dictionary passages. A detached mark restored stopping on 24 fresh entries with zero complete explanations. On 48 modern Chinese usages, a masked reviewer credited no complete free gloss (Fig.~\ref{fig:usagefree}).
 
 The independent bilingual writer consumes aligned cells and draws from a finite repertoire. On four held books it conveyed 5/192 whole meanings, compared with 45/192 for a writer retaining pretrained translation layers and 167/192 for quantized Qwen. These books and models differ from the news comparison.
 \columnbreak

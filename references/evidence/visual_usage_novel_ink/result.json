@@ -1,0 +1,123 @@
+{
+  "primary_sha256": "e25703cde260c864e5fd7e162758f3d99967d3bc755ea7ae65dc1849ac5ba7b7",
+  "secondary_sha256": "cce266b0cf96ffe2b4b358aa0c174aa95aef85071c36ef147afd62ccaf63fb73",
+  "code_sha256": "5b56ea0626343a08dafe0001f9c2334eab16594b1f5e34c83fcad61fea42aaa8",
+  "paired_sha256": "fd582f77b4c0b5df4b1d04f4651352ff05c33285ff0efa8054c0bb0c5373aae8",
+  "dev_references_sha256": "43a051ac9a7e71eea44f8c1901425bc8d9cbbc666ecefee8374f453683bd06cf",
+  "coverage": {
+    "heads": 204,
+    "queries": 408,
+    "eligible_queries": 48,
+    "unseen_example_shapes": 36,
+    "changed_shapes": 36,
+    "changed_positions": 53,
+    "changed_positions_also_in_head": 31,
+    "heads_by_eligible_queries": {
+      "0": 174,
+      "1": 12,
+      "2": 18
+    }
+  },
+  "attached_logp_all": {
+    "heads": 204,
+    "queries": 408,
+    "real_mean": -1.900924396208104,
+    "permuted_mean": -1.900818657130003,
+    "real_minus_permuted": -0.00010573907810098985,
+    "paired_ci95": [
+      -0.00035800500498975026,
+      0.00011964285490559596
+    ],
+    "real_higher": 23,
+    "equal": 360,
+    "permuted_higher": 25,
+    "calibrated_decision_changed": 4
+  },
+  "attached_logp_eligible": {
+    "heads": 30,
+    "queries": 48,
+    "real_mean": -1.7776238539566596,
+    "permuted_mean": -1.7767250717928011,
+    "real_minus_permuted": -0.0008987821638584137,
+    "paired_ci95": [
+      -0.0030210611172193707,
+      0.0010329649788002628
+    ],
+    "real_higher": 23,
+    "equal": 0,
+    "permuted_higher": 25,
+    "calibrated_decision_changed": 4
+  },
+  "all_heads": {
+    "heads": 204,
+    "real_both": 48,
+    "permuted_both": 46,
+    "transitions": {
+      "both": 46,
+      "real_only": 2,
+      "permuted_only": 0,
+      "neither": 156
+    },
+    "mean_D_real": 0.003927343689343508,
+    "mean_D_permuted": 0.0038995433087442434,
+    "mean_D_difference": 2.7800380599265006e-05,
+    "D_difference_ci95": [
+      -0.0001712463960489806,
+      0.00023501363272468247
+    ]
+  },
+  "any_eligible_heads": {
+    "heads": 30,
+    "real_both": 9,
+    "permuted_both": 7,
+    "transitions": {
+      "both": 7,
+      "real_only": 2,
+      "permuted_only": 0,
+      "neither": 21
+    },
+    "mean_D_real": 0.0020238215724627177,
+    "mean_D_permuted": 0.0018347789843877157,
+    "mean_D_difference": 0.00018904258807500202,
+    "D_difference_ci95": [
+      -0.0012060843780636787,
+      0.0016401634116967516
+    ]
+  },
+  "both_eligible_heads": {
+    "heads": 18,
+    "real_both": 5,
+    "permuted_both": 3,
+    "transitions": {
+      "both": 3,
+      "real_only": 2,
+      "permuted_only": 0,
+      "neither": 13
+    },
+    "mean_D_real": -0.005020821260081397,
+    "mean_D_permuted": -0.00554180062479443,
+    "mean_D_difference": 0.0005209793647130331,
+    "D_difference_ci95": [
+      -0.001167783099744055,
+      0.002245128320323096
+    ]
+  },
+  "unaffected_heads": {
+    "heads": 174,
+    "real_both": 39,
+    "permuted_both": 39,
+    "transitions": {
+      "both": 39,
+      "real_only": 0,
+      "permuted_only": 0,
+      "neither": 135
+    },
+    "mean_D_real": 0.004255537157771231,
+    "mean_D_permuted": 0.004255537157771231,
+    "mean_D_difference": 0.0,
+    "D_difference_ci95": [
+      0.0,
+      0.0
+    ]
+  }
+}

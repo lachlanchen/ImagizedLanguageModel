@@ -928,3 +928,9 @@ open IlmTheory
 #print axioms IlmTheory.InPlace.one_pass_within_of_best_fixed
 #print axioms IlmTheory.InPlace.fixed_order_can_differ
 #print axioms IlmTheory.InPlace.second_pass_is_silent
+#print axioms IlmTheory.UsageContrast.head_terms_cancel
+#print axioms IlmTheory.UsageContrast.discrimination_eq_mean_margins
+#print axioms IlmTheory.UsageContrast.both_implies_positive
+#print axioms IlmTheory.UsageContrast.calibrated_both_implies_raw_positive
+#print axioms IlmTheory.UsageContrast.head_only_contrast_zero
+#print axioms IlmTheory.UsageContrast.positive_is_insufficient

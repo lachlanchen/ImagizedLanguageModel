@@ -1,0 +1,74 @@
+{
+  "fit_sha256": "dfd2fb838a013b3a520aa0fc7c6e78e6ed95fbe2fd31ccc29fe705f889b03401",
+  "model_files_sha256": {
+    "ink.bin.gz": "c4929965e48433723df7a79997dd66132b5780e81a79e46946dd4951d49f9693",
+    "output.json": "d44989c23e0d2fcbf6f7a5b581b4e11a50d1ca3f9f52e764d9eb082fa0e0d774",
+    "training.jsonl.gz": "8725622356e301b0e8288f9d7be8212e5453e9c5b8792493dbecb4a1139be955",
+    "writer.safetensors": "98d9e6a09f338416f0dbf23a5e746963714c7b2808c72cb0b3d0022c6bd628fa",
+    "architecture.json": "7a41f0dc689e9c492c7f803810a295da1b7c9c5f0f900e9118712a0604356a47"
+  },
+  "preparation_sha256": "a11b077d573da40ebf6fd09eabcf87b5a4466a64c59fe074902b0233bd5d06b0",
+  "training_source_sha256": "17c6a5068707a04870137c09f3097a1762eaf7a026fc24add31d515239dae173",
+  "audit_source_sha256": "f769370167b3ef1df905cdd91640240b12cbcd6ca3fed06e5f0ae1f1b1940371",
+  "device": "CPU float32, highest matmul precision, single example per forward",
+  "torch_version": "2.11.0+cu130",
+  "parameters": 3842258,
+  "inventory": {
+    "rows": 36808,
+    "translations": 36081,
+    "pairable_heads": 1901,
+    "train_shapes": 5686,
+    "output_shapes": 145,
+    "heads": 9520,
+    "unique_head_gloss_pairs": 14344,
+    "input_shapes": 5573,
+    "head_contrast_examples": 18493,
+    "possible_unordered_gloss_contrasts": 15964
+  },
+  "ledger": {
+    "steps": {
+      "definition": 1200,
+      "translation": 600,
+      "pair": 600
+    },
+    "matched_row_exposures": {
+      "definition": 57600,
+      "translation": 28800,
+      "pair": 14400
+    },
+    "matched_events_including_end": {
+      "definition": 1907098,
+      "translation": 906069,
+      "pair": 440175
+    },
+    "total_events": 3253342,
+    "unique_rows_seen": {
+      "definition": 36808,
+      "translation": 28800,
+      "pair": 8865
+    },
+    "unique_unordered_head_gloss_contrasts_drawn": 3674,
+    "seeded_head_only_suppressions": 10800,
+    "every_step_task_event_count_rate_matches": true
+  },
+  "probe": {
+    "rows": 128,
+    "stride": 287,
+    "first_zero_based": 0,
+    "last_zero_based": 36449,
+    "source_target_png_decodes": 384,
+    "target_events": 4091,
+    "initial_mean_nats": 4.970991530513163,
+    "final_mean_nats": 1.8554687251606186,
+    "change_nats": -3.115522805352544,
+    "individual_rows_improved": 128,
+    "reported_initial": 4.971300840377808,
+    "reported_final": 1.8554743826389313,
+    "initial_cpu_minus_reported": -0.00030930986464472454,
+    "final_cpu_minus_reported": -5.657478312715014e-06,
+    "mean_tolerance_nats": 0.002,
+    "within_tolerance": true,
+    "per_example_sha256": "b141d903d2de00ecc1710116afee8c1b03a4838384796343be6b64ede9a03c3f"
+  },
+  "scope": "TRAIN only. Deterministic batch reconstruction checked against ledger event totals on every update. Initial weights regenerated from seed; final state restored. No optimizer steps replayed."
+}
