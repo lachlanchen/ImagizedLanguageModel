@@ -832,6 +832,40 @@ def main():
         num("CamHeld", sum(bool(v) for v in e56["predictions"].values()), "{:d}")
         num("CamPredictions", len(e56["predictions"]), "{:d}")
         num("CamDecision", "yes" if e56["decisions"]["reads_a_page_as_this_camera_gives_it"] else "no")
+    e80 = load("e80_trained_engine_same_pages/result.json")
+    if e80:  # the trained engine on the pages of E56: its better setting at each level, the page scored as one string
+        S = e80["summary"]
+        num("EngName", "Tesseract " + e80["engine"][0].split()[-1])
+        for tag, lv in (("Clean", "clean"), ("Mild", "mild"), ("Medium", "medium"), ("Heavy", "heavy")):
+            b = S[lv][S[lv]["better_setting"]]["as_page"]
+            num(f"Eng{tag}", 100 * b["median"], "{:.1f}")
+            num(f"Eng{tag}Share", 100 * b["at_95_or_more"], "{:.0f}")
+        num("EngEasyGap", max(abs(100 * S[lv]["reader_minus_engine"]["medians"]) for lv in ("clean", "mild", "medium")), "{:.1f}")
+        num("EngHeavyDefault", 100 * S["heavy"]["default"]["as_page"]["median"], "{:.1f}")
+        num("EngHeavyBest", 100 * max(f["pages"]["heavy"][t]["as_page"] for f in e80["faces"].values() for t in e80["settings"]), "{:.1f}")
+        num("EngHeavyLines", sum(f["pages"]["heavy"]["block"]["lines"] == 24 for f in e80["faces"].values()), "{:d}")
+        g = S["heavy"]["reader_minus_engine"]["as_page"]
+        num("EngHeavyGap", 100 * g["median"], "{:.0f}")
+        num("EngHeavyGapLo", 100 * g["lo"], "{:.0f}")
+        num("EngHeavyGapHi", 100 * g["hi"], "{:.0f}")
+        num("EngHeld", sum(bool(v) for v in e80["predictions"].values()), "{:d}")
+        num("EngPredictions", len(e80["predictions"]), "{:d}")
+    e80b = load("e80b_trained_engine_prepared_pages/result.json")
+    if e80b:  # the same engine given each page as the reader prepares it
+        S = e80b["summary"]
+        for tag, lv in (("Clean", "clean"), ("Mild", "mild"), ("Medium", "medium"), ("Heavy", "heavy")):
+            b = S[lv][S[lv]["better_setting"]]["as_page"]
+            num(f"Prep{tag}", 100 * b["median"], "{:.1f}")
+            num(f"Prep{tag}Share", 100 * b["at_95_or_more"], "{:.0f}")
+        num("PrepHeavyLowest", 100 * S["heavy"][S["heavy"]["better_setting"]]["as_page"]["lowest"], "{:.0f}")
+        num("PrepHeavyBelow", 100 * S["heavy"][S["heavy"]["better_setting"]]["as_page"]["below_90"], "{:.0f}")
+        g = S["heavy"]["reader_minus_engine"]["as_page"]
+        num("PrepHeavyGap", 100 * g["median"], "{:+.1f}")
+        num("PrepHeavyGapLo", 100 * g["lo"], "{:+.1f}")
+        num("PrepHeavyGapHi", 100 * g["hi"], "{:+.1f}")
+        num("PrepHeld", sum(bool(v) for v in e80b["predictions"].values()), "{:d}")
+        num("PrepPredictions", len(e80b["predictions"]), "{:d}")
+        num("PrepLead", e80b["decisions"]["the_readers_lead_at_the_heavy_level_is"])
     cj = HERE / "figures/camera.json"
     if cj.exists():
         J = json.loads(cj.read_text())

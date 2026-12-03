@@ -101,6 +101,16 @@ def write(num, N):
         links = "\n".join(r"\addplot[ilmgrey!70, line width=0.6pt, forget plot] coordinates {(%s,%d) (%s,%d)};" % (N[a], n - 1 - i, N[b], n - 1 - i)
                           for i, (_, a, b) in enumerate(rows))
         labels = "\n".join(r"\node[font=\sffamily\tiny, anchor=west] at (axis cs:101.5,%d) {%s};" % (n - 1 - i, N[b]) for i, (_, _, b) in enumerate(rows))
+        engine = ""  # the trained engine of E80 on the camera pages, and of E80b given the reader's preparation of them
+        level_of = {"CamMedium": "medium", "CamHeavy": "heavy"}
+        for file, mark, name in (("e80_trained_engine_same_pages", "diamond*", "a trained engine on the same pages"),
+                                 ("e80b_trained_engine_prepared_pages", "diamond", "the engine, page prepared by the reader")):
+            f = EV / file / "result.json"
+            if f.exists():
+                e = json.loads(f.read_text())["summary"]
+                pts = " ".join("(%.1f,%d)" % (100 * e[level_of[b]][e[level_of[b]]["better_setting"]]["as_page"]["median"], n - 1 - i)
+                               for i, (_, _, b) in enumerate(rows) if b in level_of)
+                engine += "\\addplot[only marks, mark=%s, mark size=2.1pt, black, line width=0.6pt] coordinates {%s}; \\addlegendentry{%s}\n" % (mark, pts, name)
         ticks = ",".join("{%s}" % lab for lab, _, _ in reversed(rows))
         (FIG / "fig_reading_summary.tex").write_text(r"""\begin{tikzpicture}
 \begin{axis}[width=0.66\linewidth, height=62mm, xmin=0, xmax=100, ymin=-0.6, ymax=%d.6, xtick={0,20,40,60,80,100}, ytick={0,...,%d}, yticklabels={%s},
@@ -111,10 +121,10 @@ def write(num, N):
 \addplot[only marks, mark=o, mark size=1.6pt, ilmorange, line width=0.8pt] coordinates {%s}; \addlegendentry{at first sight}
 \addplot[only marks, mark=*, mark size=1.7pt, ilmblue] coordinates {%s}; \addlegendentry{after the page has decided}
 \addlegendimage{ilmblue!28, line width=3.2pt, sharp plot} \addlegendentry{lowest to highest page}
-%s
+%s%s
 \end{axis}
 \end{tikzpicture}
-""" % (n - 1, n - 1, ticks, bands, links, first, last, labels))
+""" % (n - 1, n - 1, ticks, bands, links, first, last, engine, labels))
         for tag, (lo, hi, k) in sp.items():
             num(tag + "RangeLow", 100 * lo, "{:.1f}")
             num(tag + "RangeHigh", 100 * hi, "{:.1f}")

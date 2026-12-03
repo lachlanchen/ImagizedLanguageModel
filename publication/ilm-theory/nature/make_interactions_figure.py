@@ -1,8 +1,11 @@
-"""Figure and table of what two past signs say about the next one, by how far back they stand.
+"""Figures and table of what past signs say about the next one, by how far back they stand.
 
-Reads the frozen files of scripts/measure_interactions_by_distance.py in references/evidence/interactions_by_distance and
-writes figures/fig_interactions.tex (two panels for the article), ../figures/interactions_table.tex (a table for the long
-paper) and returns the numbers the texts quote. Called by make_figures.py; can be run alone.
+The article's figure (figures/fig_interactions.tex, three panels) is drawn from the registered measurement E81
+(references/evidence/e81_interactions_finer_grain: pairs at 62, 236 and 247 kinds, three signs at 32 kinds, and the
+calibration E81c). The development measurement that preceded it (references/evidence/interactions_by_distance, the frozen
+files of scripts/measure_interactions_by_distance.py) is drawn as it was for the supplement
+(figures/fig_interactions_dev.tex) and gives ../figures/interactions_table.tex for the long paper. Returns the numbers
+the texts quote. Called by make_figures.py; can be run alone.
 """
 
 import json
@@ -28,6 +31,115 @@ def load():
     return out
 
 
+E81 = HERE.parents[2] / "references/evidence/e81_interactions_finer_grain"
+FINE = [("T64", "%d kinds by place", "vizorange", "square", "dashed"), ("T256", "%d kinds by place", "vizorange", "square*", "solid"),
+        ("P256", "%d kinds by topic", "vizaqua", "triangle*", "solid")]
+FAR_TRIPLES = [(1, 16, 32), (8, 16, 32), (16, 32, 64)]
+
+
+def registered(num=None):
+    """The article's figure and numbers from the registered measurement (E81) and its calibration (E81c)."""
+    if not (E81 / "result.json").exists():
+        return False
+    R = json.loads((E81 / "result.json").read_text())
+    G, H = R["grains"], R["three_signs"]
+    cal = json.loads((E81 / "calibration.json").read_text()) if (E81 / "calibration.json").exists() else None
+    floor = max(g["detection_level"] for g in cal["grains"].values()) if cal else FLOOR  # an evenly spread interaction below this is not found
+    drawn = floor * 0.72
+
+    def series(name, key):
+        return " ".join("(%d,%.5f)" % (q["i"], q[key] if q[key] >= floor else drawn) for q in G[name]["pairs"])
+
+    def panel(key, title, legend):
+        plots = "\n".join(
+            r"\addplot[%s, %s, mark=%s, mark size=1.2pt, line width=0.9pt, mark options={solid}] coordinates {%s};%s"
+            % (c, style, m, series(n, key), (r" \addlegendentry{%s}" % (lab % G[n]["info"]["kinds"])) if legend else "")
+            for n, lab, c, m, style in FINE)
+        band = "\\fill[ilmgrey!22] (rel axis cs:0,0) rectangle ({rel axis cs:1,0}|-{axis cs:1,%g});\n" % floor
+        if key == "needs_both":
+            return "\\nextgroupplot[title={%s}, ylabel={bits per sign}]\n%s%s" % (title, band, plots)
+        return "\\nextgroupplot[title={%s}, ylabel={bits per sign}, ymin=0.005, ytick={0.01,0.1,1}, yticklabels={0.01,0.1,1}]\n%s" % (title, plots)
+
+    # three signs: the share of what the three tell that a sum cannot tell, split into what pairs hold and what needs all three
+    bars, labels = [], []
+    for k, t in enumerate(R["triples_measured"]):
+        labels.append("{%s}" % r"$\cdot$".join(str(x) for x in t))
+        for name, colour, x0 in (("place32", "vizorange", k - 0.37), ("topic32", "vizaqua", k + 0.03)):
+            q = H[name]["triples"][k]
+            three = max(100 * q["share_needs_all_three"], 0.0)
+            pairs = max(100 * q["share_a_sum_cannot_tell"] - three, 0.0)
+            if pairs > 0:
+                bars.append(r"\fill[%s!42] (axis cs:%.2f,0) rectangle (axis cs:%.2f,%.3f);" % (colour, x0, x0 + 0.34, pairs))
+            if three > 0:
+                bars.append(r"\fill[%s] (axis cs:%.2f,%.3f) rectangle (axis cs:%.2f,%.3f);" % (colour, x0, pairs, x0 + 0.34, pairs + three))
+    n = len(R["triples_measured"])
+    (HERE / "figures/fig_interactions.tex").write_text(r"""\definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}\definecolor{vizaqua}{HTML}{00B894}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=15mm}, width=0.335\linewidth, height=54mm, xmode=log, ymode=log, log basis x=2,
+  xmin=0.8, xmax=64, ymin=%(ymin).5f, ymax=4, xtick={1,2,4,8,16,32}, xticklabels={1,2,4,8,16,32}, ytick={0.001,0.01,0.1,1}, yticklabels={0.001,0.01,0.1,1},
+  xlabel={signs back to the nearer of the two}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt},
+  axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25}, legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.02,0.02)}, anchor=south west, legend cell align=left}]
+%(a)s
+%(b)s
+\end{groupplot}
+\node[font=\sffamily\tiny, anchor=south east, text=ilmgrey!140] at ({group c2r1.south east}|-{group c2r1.south}) [yshift=0.6pt] {none found};
+\begin{axis}[at={(group c2r1.south east)}, anchor=south west, xshift=17mm, width=0.40\linewidth, height=54mm, xmin=-0.6, xmax=%(n)d.6, ymin=0, ymax=62,
+  xtick={0,...,%(last)d}, xticklabels={%(labels)s}, x tick label style={font=\sffamily\tiny, rotate=40, anchor=north east, inner sep=1pt}, ytick={0,20,40,60},
+  xlabel={the three signs back}, ylabel={share of what the three tell (\%%)}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize},
+  title={c What a sum of three terms cannot say}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt}, axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25},
+  legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.98,0.98)}, anchor=north east, legend cell align=left, legend columns=2, /tikz/every even column/.append style={column sep=1.5mm}}]
+\addlegendimage{area legend, fill=vizorange!42, draw=none} \addlegendentry{by place, in pairs}
+\addlegendimage{area legend, fill=vizorange, draw=none} \addlegendentry{needs all three}
+\addlegendimage{area legend, fill=vizaqua!42, draw=none} \addlegendentry{by topic, in pairs}
+\addlegendimage{area legend, fill=vizaqua, draw=none} \addlegendentry{needs all three}
+%(bars)s
+\end{axis}
+\end{tikzpicture}
+""" % dict(ymin=floor * 0.5, a=panel("told_by_both", "a What two signs say together", True), b=panel("needs_both", "b The part a sum cannot say", False),
+           n=n - 1, last=n - 1, labels=",".join(labels), bars="\n".join(bars)))
+
+    if num:
+        by = {g: {(q["i"], q["j"]): q for q in G[g]["pairs"]} for g in G}
+        near = [(1, 2), (2, 3), (3, 4), (4, 6), (6, 8)]
+        far = [(16, 24), (24, 32), (32, 48), (48, 64)]
+        for g, tag in (("T64", "Bridge"), ("T256", "Place"), ("P256", "Topic")):
+            num(f"Fine{tag}Kinds", G[g]["info"]["kinds"], "{:d}")
+            num(f"Fine{tag}NearLo", min(100 * by[g][p]["share"] for p in near), "{:.0f}")
+            num(f"Fine{tag}NearHi", max(100 * by[g][p]["share"] for p in near), "{:.0f}")
+            num(f"Fine{tag}Near", by[g][(1, 2)]["needs_both"], "{:.2f}")
+            num(f"Fine{tag}NearAll", by[g][(1, 2)]["told_by_both"], "{:.2f}")
+            for p, name in zip(far, "ABCD"):
+                num(f"Fine{tag}Far{name}", 100 * by[g][p]["share"], "{:.1f}")
+                num(f"Fine{tag}Far{name}Bits", by[g][p]["needs_both"], "{:.4f}")
+                num(f"Fine{tag}Far{name}All", by[g][p]["told_by_both"], "{:.2f}")
+        num("FineTopicFarLo", min(100 * by["P256"][p]["share"] for p in far), "{:.1f}")
+        num("FineTopicFarHi", max(100 * by["P256"][p]["share"] for p in far), "{:.1f}")
+        num("FineTopicFarBitsLo", min(by["P256"][p]["needs_both"] for p in far), "{:.3f}")
+        num("FineTopicFarBitsHi", max(by["P256"][p]["needs_both"] for p in far), "{:.3f}")
+        num("FineFitTokens", R["fit"] / 1e6, "{:.0f}")
+        tri = {g: {tuple(q["back"]): q for q in H[g]["triples"]} for g in H}
+        num("FineThreeKinds", H["place32"]["info"]["kinds"], "{:d}")
+        num("FineThreeNearPlace", 100 * tri["place32"][(1, 2, 3)]["share_needs_all_three"], "{:.0f}")
+        num("FineThreeNearTopic", 100 * tri["topic32"][(1, 2, 3)]["share_needs_all_three"], "{:.0f}")
+        num("FineThreeFarMax", max(100 * tri[g][t]["share_needs_all_three"] for g in tri for t in FAR_TRIPLES), "{:.1f}")
+        num("FineThreeFarPairsLo", min(100 * tri["topic32"][t]["share_a_sum_cannot_tell"] for t in FAR_TRIPLES), "{:.0f}")
+        num("FineThreeFarPairsHi", max(100 * tri["topic32"][t]["share_a_sum_cannot_tell"] for t in FAR_TRIPLES), "{:.0f}")
+        num("FineThreeFarPairsBitsLo", min(tri["topic32"][t]["a_sum_cannot_tell"] for t in FAR_TRIPLES), "{:.3f}")
+        num("FineThreeFarPairsBitsHi", max(tri["topic32"][t]["a_sum_cannot_tell"] for t in FAR_TRIPLES), "{:.3f}")
+        num("FineThreeFarPlaceMax", max(100 * tri["place32"][t]["share_a_sum_cannot_tell"] for t in FAR_TRIPLES), "{:.0f}")
+        num("FineHeld", sum(bool(v) for v in R["predictions"].values()), "{:d}")
+        num("FinePredictions", len(R["predictions"]), "{:d}")
+        if cal:
+            num("FineDetect", floor, "{:.3f}")
+            num("FineDetectFine", cal["grains"]["T256"]["detection_level"], "{:.4f}")
+            rows = [r for r in cal["grains"]["T256"]["rows"] if r["reported"] > 0 and r["planted"] < 0.02]
+            num("FineRecoveredLo", min(100 * r["recovered"] for r in rows), "{:.0f}")
+            num("FineRecoveredHi", max(100 * r["recovered"] for r in rows), "{:.0f}")
+            num("FineCalHeld", sum(bool(v) for v in cal["predictions"].values()), "{:d}")
+            num("FineCalPredictions", len(cal["predictions"]), "{:d}")
+    return True
+
+
 def write(num=None):
     D = load()
     if not all(g[0] in D for g in GRAINS):
@@ -44,7 +156,7 @@ def write(num=None):
         band = "\\fill[ilmgrey!22] (rel axis cs:0,0) rectangle ({rel axis cs:1,0}|-{axis cs:1,%g});\n" % FLOOR
         return "\\nextgroupplot[title={%s}, ylabel={bits per sign}]\n%s%s" % (title, band, plots)
 
-    (fig / "fig_interactions.tex").write_text(r"""\definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}\definecolor{vizaqua}{HTML}{00B894}
+    (fig / "fig_interactions_dev.tex").write_text(r"""\definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}\definecolor{vizaqua}{HTML}{00B894}
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=2 by 1, horizontal sep=18mm}, width=0.44\linewidth, height=56mm, xmode=log, ymode=log, log basis x=2,
   xmin=0.8, xmax=64, ymin=0.0005, ymax=2.5, xtick={1,2,4,8,16,32}, xticklabels={1,2,4,8,16,32}, ytick={0.001,0.01,0.1,1}, yticklabels={,0.01,0.1,1},
@@ -87,6 +199,7 @@ def write(num=None):
                 num(f"Int{tag}TwoNinety", s["two_signs"]["numbers_for_90_percent"], "{:d}")
         k = D["tokens"]["kinds"]
         num("IntKinds", k if isinstance(k, int) else k[0], "{:d}")
+    registered(num)
     return True
 
 
