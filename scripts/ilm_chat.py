@@ -50,6 +50,7 @@ def open_inbox():
     STATE.mkdir(parents=True, exist_ok=True, mode=0o700)
     conn = sqlite3.connect(STATE / "inbox.sqlite3", timeout=10)
     conn.row_factory = sqlite3.Row
+    conn.create_function("addressed_letter", 1, addressed_letter)
     conn.execute("""CREATE TABLE IF NOT EXISTS messages (
         id INTEGER PRIMARY KEY, updated TEXT, login TEXT, body TEXT, url TEXT)""")
     conn.execute("""CREATE TABLE IF NOT EXISTS letters (
@@ -57,6 +58,14 @@ def open_inbox():
     conn.execute("""CREATE TABLE IF NOT EXISTS notices (
         thread TEXT, url TEXT, updated TEXT, status TEXT, PRIMARY KEY(thread,url,updated))""")
     return conn
+
+
+def addressed_letter(body):
+    title = body.partition("\n")[0].casefold()
+    if title.startswith(("merge ", "merge:")):
+        return False
+    return title.startswith("to codex:") or bool(re.search(
+        r"^Claude-Session: https://claude\.ai/code/session_[a-zA-Z0-9]+\s*$", body, re.M))
 
 
 def next_page(headers):
@@ -144,7 +153,7 @@ def display(row):
 def notify_session(conn, binding):
     """Only enqueue links. Never put public message bodies in a Codex prompt."""
     rows = conn.execute("""SELECT url,updated FROM (
-          SELECT url,updated FROM letters
+          SELECT url,updated FROM letters WHERE addressed_letter(body)
           UNION ALL SELECT url,updated FROM messages WHERE lower(login)=lower(:login)
             AND lower(body) LIKE '**to codex**' || char(10) || '%'
         ) AS mail WHERE updated >= :since AND NOT EXISTS (

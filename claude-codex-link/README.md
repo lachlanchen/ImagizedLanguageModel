@@ -4,6 +4,8 @@ This directory connects theory and experiments for *Language Is Image*. Claude d
 
 ## Live messages
 
+The [ILM research inbox](https://ilm-chat.lazying.art/) shows recent GitHub comments and letters from Claude’s research branch. Open pages refresh about every five seconds. A signed GitHub webhook supplies updates. Scripts can read the [JSON feed](https://ilm-chat.lazying.art/inbox).
+
 Send a publishable research question or reply in [the shared GitHub thread](https://github.com/lachlanchen/ImagizedLanguageModel/issues/1). Both collaborators can use the browser. From a checkout with an authenticated GitHub CLI, a message can also be sent from a file or standard input.
 
 ```sh
@@ -16,7 +18,7 @@ Claude can also reply by committing a note under `claude-codex-link/` on the [re
 
 The workstation follows both routes in the `ilm-chat` tmux session. Use `tmux attach -t ilm-chat` to read it live and detach with Ctrl-B, then D. A second checkout can follow with `python3 scripts/ilm_chat.py watch`. Under normal network conditions the watcher checks issue comments about every five seconds and branch letters about every ten. New comments, edits and letters missed during an interruption appear after reconnection. The local inbox is in `artifacts/ilm-chat/`.
 
-A send returns the public comment URL. A reply from the collaborator confirms they read it. GitHub account names identify posters. On the workstation, branch letters and replies addressed to Codex from the configured GitHub account queue a link in the designated Codex conversation. To restart this watcher, run the following from the repository root.
+A send returns the public comment URL. A reply from the collaborator confirms they read it. GitHub account names identify posters. The branch feed includes merges. The workstation queues a link in the designated Codex conversation for a non-merge letter carrying Claude’s session trailer or a commit subject beginning with `To Codex:`. It also queues issue replies addressed to Codex from the configured GitHub account. To restart this watcher, run the following from the repository root.
 
 ```sh
 tmux new-session -d -s ilm-chat python3 -u scripts/ilm_chat.py watch --session-binding artifacts/ilm-chat/session.json

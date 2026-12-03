@@ -1,0 +1,141 @@
+{
+  "binding": {
+    "disk_admission_bytes": 21414944891,
+    "expected_A_memory_sha256": "34d7199bc28ba48464e7e3cf0d545d46da5acafbc9dbcf501420beafbb25a5eb",
+    "gpu_uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+    "manifest_sha256": "29e0900d724a21dbc1bdb0c35e18ef4a02448ae25c49c376b334ed0460e27244",
+    "ram_admission_bytes": {
+      "audit": 8589934592,
+      "beside": 15032385536,
+      "memory": 17708673208,
+      "plain": 12884901888
+    },
+    "raw_source_sha256": "6dd6716c84ab36897bdbfc7f88e04f4441c48c1ab7ecee88ce0b0e7d4685560c",
+    "recipe": {
+      "batch": 32,
+      "eval_minutes": 5,
+      "heads": 8,
+      "hidden": 512,
+      "hours": 2,
+      "kv_heads": 2,
+      "layers": 8,
+      "lr": 0.0005,
+      "mixer_bits": 24,
+      "seed": 0,
+      "seq": 512,
+      "share": 0.3
+    },
+    "setting": "B",
+    "shared_document": {
+      "dev": 802,
+      "first_token": 64734,
+      "line": 638247,
+      "rank": 263,
+      "sha256": "053b3454c0ae62fba8bc99ff52bd481d5c29cb2181a393357485ceac3c720e42",
+      "test": 1410,
+      "tokens": 2212,
+      "unscored_tail": 0
+    },
+    "source_sha256": {
+      "ilm/mixer.py": "e2550fd49776e32faee1ec08d9325f15bb9feef3ba1ede2025bb2f99ce8be63a",
+      "references/evidence/e66b_like_text/split_a.json": "0c09d53e15080567f27f3320b6eed8a2e4c745974ebea8303ded4bb5500513b9",
+      "references/evidence/e79_station/setting_b_data.json": "bd2136e21adfda87432457ebf72033efcd0dc4193bc86d224c8e7c7d66969e4a",
+      "references/training_beside_the_mixer_like_text_protocol.md": "85b5ee4481da4602fb2645a59c6a1d1f42921c64834cc920f6dd0badfab6e20f",
+      "scripts/e66b_assemble.py": "cdab170caacf9d026af203490784a956b15831f7df1b40d32df6d54d201cc579",
+      "scripts/e66b_resumable_memory.py": "93a57d72d5dd3ae79b6ecfc38cf6bb4a8decb90e6d3a78a3d16a9a41fb2558bb",
+      "scripts/e66b_setting_b_owner.py": "678c9dbcd026618b7d672da1e74fdd741322409675bd99f54d4b2d6ec5edf900",
+      "scripts/e66b_workstation_audit.py": "95d01a9fe27942846b83add92b6d46c2b6046fcf0fa1a8dc616aac67c482ce5c",
+      "scripts/e79_learner_over_like_text.py": "52c9d26a21d106cab1ba52bce6745eec4fa8c2f81a9705937e3554070753fbf6",
+      "scripts/gpu/train_beside_like_text.py": "e82a236efdca388a446991da40a442f391b237c35ecf81947fd1eb276b784a59",
+      "scripts/run_e66b_setting_b.sh": "07fb689fa5b12edaed48ec347d5c3f5bfdd7ddede4c6543e1ab56e5af564af2d",
+      "scripts/with_ilm_gpu": "59ce7ef87df6929f8570e297e1859169e34fca1e67c15dec2146b3726b0a26bc"
+    },
+    "state_bytes": 5207389412,
+    "threads": {
+      "memory": 1,
+      "network": 2
+    }
+  },
+  "binding_sha256": "15f86f75d3f40c84f99ae16ef81abbf37c5edab161b24c3c34abd6cddbd7ee7c",
+  "checkpoint": {
+    "compute_seconds": 40.922408050857484,
+    "disagreements": 0,
+    "first_sight_bits_sha256": "dfc7eb11066fb3e8c545addc638b36045c32f6db40cc9e59f3edfa6f355acf88",
+    "model_payload_files_verified": 48,
+    "probabilities_compared_against_setting_A": 262144,
+    "probability_prefix_sha256": "e623edf7cb5f57dfd264ef7d0efc18b011f7cdd9a742ed29a23e76fc90e3cc05",
+    "progress_sha256": "d3aff4f16057a707c9a825a70d2256a9765c266fd8cfe291c8920a7746f03601",
+    "tokens": 262144
+  },
+  "code_commit": "db27acc00d4d85dd71ec6d3fb55951de255c9d72",
+  "cost_accounting": "Memory seconds include building the code tree and computing successive training predictions. Process wall times in events.jsonl additionally include checkpoint I/O, restoration, held scores and output. Neural training seconds exclude evaluations, checkpoint I/O and work rolled back to preempt.",
+  "cpu_affinity": [
+    6
+  ],
+  "data_link_reuses_verified_files": true,
+  "development_tokens": 65536,
+  "gpu_preflight": {
+    "bfloat16": true,
+    "card": "RTX 4090 D",
+    "torch_free_bytes": 24862720000,
+    "torch_total_bytes": 25252724736,
+    "visible_devices": 1
+  },
+  "handoff": "artifacts/e66b_like_text/setting_B/handoff.json",
+  "launch": {
+    "admission": {
+      "compute_pids": [],
+      "disk_free": 863717216256,
+      "free_gpu_mib": 24065,
+      "host_free": 57644511232,
+      "required_disk": 21414944891,
+      "required_ram": 17708673208,
+      "swap_used": 120490811392,
+      "visual": false
+    },
+    "child": 2679613,
+    "command": [
+      "taskset",
+      "-c",
+      "6",
+      "/home/lachlan/miniconda3/bin/python",
+      "-u",
+      "-m",
+      "scripts.e66b_resumable_memory"
+    ],
+    "cpu": "6",
+    "pid": 2679179,
+    "stage": "memory",
+    "status": "running",
+    "tmux": "ilm-e66b-setting-b",
+    "utc": "2026-12-03T15:40:00.201986+00:00"
+  },
+  "pending_at_launch": [
+    "Remainder of B first-sight memory, 50-million-probability A prefix comparison and held evaluations.",
+    "Two serial 7,200-training-second GPU fits with 300-second evaluations, then registered assembly and independent audit."
+  ],
+  "priority": "A live visual claimant's pid and reason in the priority file or a waiting shared GPU lock preempts the neural arm. Active visual work receives a 48 GiB host and disk reserve.",
+  "priority_file": "artifacts/e66b_like_text/visual_priority.json",
+  "recovery": "bash scripts/run_e66b_setting_b.sh",
+  "retained_source_seal": "references/evidence/e79_station/setting_b_data.json",
+  "second_launcher_reused_session": true,
+  "stage_at_observation": "memory training",
+  "status": "artifacts/e66b_like_text/setting_B/status.json",
+  "test_tokens": 65536,
+  "tests": {
+    "cases": [
+      "Interrupted and resumed mixer, all held and training arrays, scores and frozen replay, wrong binding and interrupted rename.",
+      "Stage admission, host/disk reserve, GPU occupancy, locks and live claim.",
+      "Uncommitted network evaluations and partial append recovered to saved optimizer step.",
+      "Live child terminated on a visual claim and exclusive GPU lock acquired by successor."
+    ],
+    "exact_native_probability_arrays": 5,
+    "passed": 4,
+    "path": "tests/test_e66b_workstation.py",
+    "resume_at_token": 141,
+    "toy_train_tokens": 549
+  },
+  "tmux_session": "ilm-e66b-setting-b",
+  "train_tokens": 339389076,
+  "utc": "2026-12-03T15:42:45Z"
+}
