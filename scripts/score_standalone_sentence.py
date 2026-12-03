@@ -392,24 +392,30 @@ def make_specimens(path, rows, cases, refs, archive):
     return receipt
 
 
-def run(expected):
+def run(expected, *, work=WORK, public=PUBLIC, model=MODEL, protocol=PROTOCOL):
     from scripts.etym import prepare_decontext as source
 
-    emission_bytes = (WORK / "emissions.json").read_bytes()
+    emission_bytes = (work / "emissions.json").read_bytes()
     require(digest(emission_bytes) == expected, "Frozen emissions hash mismatch")
     frozen = json.loads(emission_bytes)
     for field, path in (
-        ("pixels_sha256", WORK / "pixels.zip"),
-        ("weights_sha256", MODEL),
-        ("protocol_sha256", PROTOCOL),
+        ("pixels_sha256", work / "pixels.zip"),
+        ("weights_sha256", model),
+        ("protocol_sha256", protocol),
         ("source_builder_sha256", Path(source.__file__)),
     ):
         require(file_digest(path) == frozen[field], f"Freeze binding mismatch: {field}")
+    previous = public / "score.json"
+    if previous.exists():
+        require(
+            json.loads(previous.read_bytes())["emissions_sha256"] == expected,
+            "This result directory already contains a different scored freeze",
+        )
     cases = frozen["cases"]
     sources = list(islice(source.inputs("dev"), 256))
     require(bool(sources), "Empty development cohort")
-    PUBLIC.mkdir(parents=True, exist_ok=True)
-    with ZipFile(WORK / "pixels.zip") as archive, TemporaryDirectory(dir=PUBLIC) as tmp:
+    public.mkdir(parents=True, exist_ok=True)
+    with ZipFile(work / "pixels.zip") as archive, TemporaryDirectory(dir=public) as tmp:
         verify_pixels(cases, sources, archive)
         refs = list(islice(source.references("dev"), len(cases)))
         rows = [
@@ -433,8 +439,8 @@ def run(expected):
             result["specimens_sha256"] = file_digest(stage / "specimens.zip")
         (stage / "score.json").write_text(json.dumps(result, indent=2) + "\n")
         if specimens:
-            (stage / "specimens.zip").replace(PUBLIC / "specimens.zip")
-        (stage / "score.json").replace(PUBLIC / "score.json")
+            (stage / "specimens.zip").replace(public / "specimens.zip")
+        (stage / "score.json").replace(public / "score.json")
     print(json.dumps(result["summary"], indent=2))
 
 
@@ -443,4 +449,26 @@ if __name__ == "__main__":
     parser.add_argument(
         "--emissions-sha256", required=True, help="Digest supplied at output freeze"
     )
-    run(parser.parse_args().emissions_sha256)
+    parser.add_argument(
+        "--work", type=Path, default=WORK, help="Frozen emissions and pixel archive"
+    )
+    parser.add_argument(
+        "--model", type=Path, default=MODEL, help="Fitted weights bound by emissions"
+    )
+    parser.add_argument(
+        "--protocol", type=Path, default=PROTOCOL, help="Registered fit protocol"
+    )
+    parser.add_argument(
+        "--public",
+        type=Path,
+        default=PUBLIC,
+        help="Score and specimen directory for this fit",
+    )
+    args = parser.parse_args()
+    run(
+        args.emissions_sha256,
+        work=args.work,
+        model=args.model,
+        protocol=args.protocol,
+        public=args.public,
+    )
