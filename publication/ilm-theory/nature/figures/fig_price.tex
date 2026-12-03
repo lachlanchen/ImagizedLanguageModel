@@ -31,4 +31,30 @@
 \node[anchor=west, font=\sffamily\tiny, text=black] at (axis cs:7.446,1) {7.37};
 \node[anchor=west, font=\sffamily\tiny, text=black] at (axis cs:7.654,0) {7.57};
 \end{axis}
+\begin{axis}[name=chain, at={(loss.outer south west)}, anchor=outer north west, yshift=-9mm, width=0.47\linewidth, height=56mm, xmin=17.6, xmax=26.4, ymin=5.0, ymax=10.0, xtick={18,20,22,24,26}, xticklabels={$2^{18}$,$2^{20}$,$2^{22}$,$2^{24}$,$2^{26}$},
+  xlabel={tokens read}, ylabel={bits per token, as counted}, title={c\enspace Alone, and starting from the shorter view},
+  tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt, at={(0,1)}, anchor=south west}, axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25}, clip=false]
+\addplot[priceA, line width=0.7pt, densely dashed, mark=*, mark size=1.1pt, mark options={solid, fill=white}] coordinates {(18,8.4168) (20,7.8141) (22,7.3427) (24,7.0248) (26,7.0086)};
+\addplot[priceA, line width=0.9pt, mark=*, mark size=1.3pt] coordinates {(18,8.3441) (20,7.7602) (22,7.3084) (24,7.0060) (26,6.9983)};
+\node[anchor=west, font=\sffamily\tiny, text=black] at (axis cs:26.15,7.293) {one alone};
+\node[anchor=west, font=\sffamily\tiny, text=black] at (axis cs:26.15,6.998) {one, in a chain};
+\addplot[priceC, line width=0.7pt, densely dashed, mark=triangle*, mark size=1.1pt, mark options={solid, fill=white}] coordinates {(18,9.3010) (20,8.6562) (22,7.8521) (24,7.0018) (26,6.4618)};
+\addplot[priceC, line width=0.9pt, mark=triangle*, mark size=1.3pt] coordinates {(18,7.9484) (20,7.1767) (22,6.4914) (24,5.9211) (26,5.6782)};
+\node[anchor=west, font=\sffamily\tiny, text=black] at (axis cs:26.15,6.462) {two alone};
+\node[anchor=west, font=\sffamily\tiny, text=black] at (axis cs:26.15,5.701) {two, in a chain};
+\addplot[priceE, line width=0.7pt, densely dashed, mark=pentagon*, mark size=1.1pt, mark options={solid, fill=white}] coordinates {(18,9.9355) (20,9.6024) (22,9.0623) (24,8.3108) (26,7.5740)};
+\addplot[priceE, line width=0.9pt, mark=pentagon*, mark size=1.3pt] coordinates {(18,7.8856) (20,7.1007) (22,6.3869) (24,5.7598) (26,5.4061)};
+\node[anchor=west, font=\sffamily\tiny, text=black] at (axis cs:26.15,7.587) {three alone};
+\node[anchor=west, font=\sffamily\tiny, text=black] at (axis cs:26.15,5.406) {three, in a chain};
+\end{axis}
+\begin{axis}[name=strength, at={(chain.outer north east)}, anchor=outer north west, xshift=16mm, width=0.40\linewidth, height=56mm, xmode=log, log basis x=2, xmin=0.0961538, xmax=10.4, ymin=5.4, ymax=7.2,
+  xtick={0.125,0.25,0.5,1,2,4,8}, xticklabels={$\frac{1}{8}$,$\frac{1}{4}$,$\frac{1}{2}$,1,2,4,8}, xlabel={strength of the start, in answers}, ylabel={bits per token after $2^{26}$ tokens}, title={d\enspace How strongly a count starts},
+  tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt, at={(0,1)}, anchor=south west}, axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25}, clip=false]
+\addplot[priceA, line width=0.9pt, mark=*, mark size=1.3pt] coordinates {(0.125,7.0244) (0.25,6.9989) (0.5,6.9830) (1,6.9812) (2,6.9983) (4,7.0384) (8,7.1058)};
+\node[anchor=west, font=\sffamily\tiny, text=black] at (axis cs:9.20,7.106) {ending at one};
+\addplot[priceC, line width=0.9pt, mark=triangle*, mark size=1.3pt] coordinates {(0.125,6.0937) (0.25,5.9068) (0.5,5.7640) (1,5.6836) (2,5.6782) (4,5.7494) (8,5.8911)};
+\node[anchor=west, font=\sffamily\tiny, text=black] at (axis cs:9.20,5.891) {ending at two};
+\addplot[priceE, line width=0.9pt, mark=pentagon*, mark size=1.3pt] coordinates {(0.125,6.4151) (0.25,6.0201) (0.5,5.7005) (1,5.4891) (2,5.4061) (4,5.4489) (8,5.5968)};
+\node[anchor=west, font=\sffamily\tiny, text=black] at (axis cs:9.20,5.597) {ending at three};
+\end{axis}
 \end{tikzpicture}

@@ -1,0 +1,147 @@
+{
+ "what": "A chain of counted views (no context, the last sign, the last two, the last three) read once in order with exact cells, every question of the learner's tree answered by (a + s p)/(a + b + s). all: every view counts every answer. first: the last view counts every answer and a shorter view counts an answer only when the view after it had not counted that answer in its cell before. Bits per token over the first n tokens and over their second half, by strength. Development, not a registered test.",
+ "rows": [
+  {
+   "log2_tokens": 20,
+   "tokens": 1048573,
+   "strengths": [
+    4.0,
+    2.0,
+    1.0,
+    0.5
+   ],
+   "whole": {
+    "ending at the last two": {
+     "all": [
+      7.3749,
+      7.1767,
+      7.1587,
+      7.3347
+     ],
+     "first": [
+      7.4228,
+      7.1451,
+      7.0689,
+      7.2077
+     ]
+    },
+    "ending at the last three": {
+     "all": [
+      7.2594,
+      7.1007,
+      7.1673,
+      7.4718
+     ],
+     "first": [
+      7.3316,
+      7.0575,
+      7.0374,
+      7.286
+     ]
+    }
+   },
+   "second_half": {
+    "ending at the last two": {
+     "all": [
+      6.9817,
+      6.8016,
+      6.7889,
+      6.9508
+     ],
+     "first": [
+      7.029,
+      6.7679,
+      6.6991,
+      6.8262
+     ]
+    },
+    "ending at the last three": {
+     "all": [
+      6.8551,
+      6.719,
+      6.7995,
+      7.1035
+     ],
+     "first": [
+      6.9315,
+      6.672,
+      6.6634,
+      6.9115
+     ]
+    }
+   },
+   "cpu_seconds": 13.3
+  },
+  {
+   "log2_tokens": 22,
+   "tokens": 4194301,
+   "strengths": [
+    4.0,
+    2.0,
+    1.0,
+    0.5
+   ],
+   "whole": {
+    "ending at the last two": {
+     "all": [
+      6.6427,
+      6.4914,
+      6.4847,
+      6.6274
+     ],
+     "first": [
+      6.678,
+      6.4554,
+      6.4005,
+      6.5135
+     ]
+    },
+    "ending at the last three": {
+     "all": [
+      6.4936,
+      6.3869,
+      6.4756,
+      6.7658
+     ],
+     "first": [
+      6.5616,
+      6.3363,
+      6.3412,
+      6.5792
+     ]
+    }
+   },
+   "second_half": {
+    "ending at the last two": {
+     "all": [
+      6.2944,
+      6.1674,
+      6.1667,
+      6.2928
+     ],
+     "first": [
+      6.3214,
+      6.129,
+      6.0857,
+      6.1863
+     ]
+    },
+    "ending at the last three": {
+     "all": [
+      6.1268,
+      6.0465,
+      6.1454,
+      6.4271
+     ],
+     "first": [
+      6.1904,
+      5.9921,
+      6.0097,
+      6.2416
+     ]
+    }
+   },
+   "cpu_seconds": 64.3
+  }
+ ]
+}
