@@ -78,3 +78,78 @@ def test_full_rehearsal_and_paired_label_marginal():
     assert set(range(36808)) == {i for k, idx in steps if k == "rehearsal" for i in idx}
     assert set(range(2090)) == {i for k, idx in steps if k == "paired" for i in idx}
     assert fit.rate_scale(100) == 1 and fit.rate_scale(2048) == 0.1
+
+
+def test_interrupted_checkpoint_resumes_exactly_and_rejects_other_arm(
+    tmp_path, monkeypatch
+):
+    """Drive the production save/resume loop on a tiny CPU-only fixture with dropout."""
+    from contextlib import nullcontext
+    import gzip
+    import json
+    import shutil
+    import pytest
+
+    torch.set_num_threads(1)
+    _, net, inv, _ = fixture(tmp_path)
+    monkeypatch.setattr(fit, "BASE", tmp_path / "base")
+    monkeypatch.setattr(fit, "STEPS", 4)
+    monkeypatch.setattr(fit, "WARMUP", 2)
+    monkeypatch.setattr(torch.nn.Module, "cuda", lambda self: self)
+    monkeypatch.setattr(torch, "autocast", lambda *a, **k: nullcontext())
+    monkeypatch.setattr(torch.cuda, "get_rng_state", torch.get_rng_state)
+    monkeypatch.setattr(torch.cuda, "set_rng_state", torch.set_rng_state)
+    monkeypatch.setattr(torch.cuda, "reset_peak_memory_stats", lambda: None)
+    monkeypatch.setattr(torch.cuda, "max_memory_reserved", lambda: 0)
+    monkeypatch.setattr(torch.cuda, "max_memory_allocated", lambda: 0)
+    monkeypatch.setattr(torch.cuda, "get_device_name", lambda *_: "cpu fixture")
+    bank = object.__new__(fit.Bank)
+    bank.words = net.cue_words
+    bank.inputs = [old.source((8,), (7, 9)), old.source((8,), (9, 9))]
+    bank.outputs = [(7, 8, old.END), (9, old.END)]
+    bank.broad = [0, 1]
+    bank.sides = [(0, 0, 1), (1, 1, 0)] * 64
+    bank.schedule = [("rehearsal", [0, 1]), ("paired", [0])] * 2
+    bank.schedule_sha = "synthetic"
+
+    def place(name):
+        folder = tmp_path / name
+        folder.mkdir()
+        monkeypatch.setattr(fit, "MODEL", folder)
+        monkeypatch.setattr(fit, "WORK", folder)
+        return folder
+
+    control = place("control")
+    fit.train_arm("genuine", bank, inv, {}, 0, [])
+    saved = place("interrupted")
+    stop = []
+    original_loss = fit.loss
+    calls = []
+
+    def interrupt(*args):
+        calls.append(1)
+        if len(calls) == 2:
+            stop.append(15)
+        return original_loss(*args)
+
+    monkeypatch.setattr(fit, "loss", interrupt)
+    with pytest.raises(SystemExit, match="checkpointed"):
+        fit.train_arm("genuine", bank, inv, {}, 0, stop)
+    mid = torch.load(saved / "genuine.pt", weights_only=False)
+    assert mid["step"] == mid["next_schedule_index"] == len(mid["records"]) == 2
+    shutil.copyfile(saved / "genuine.pt", saved / "exchanged.pt")
+    with pytest.raises(ValueError, match="provenance"):
+        fit.train_arm("exchanged", bank, inv, {}, 0, [])
+    monkeypatch.setattr(fit, "loss", original_loss)
+    receipt = fit.train_arm("genuine", bank, inv, {}, 0, [])
+    assert receipt["resumed_from"] == 2
+
+    def result(path):
+        model, _ = CueWriter.load(path / "genuine")
+        with gzip.open(path / "genuine/training.jsonl.gz") as f:
+            records = [json.loads(line) for line in f]
+        for row in records:
+            row.pop("seconds")
+        return fit.state_hash(model), records
+
+    assert result(saved) == result(control)
