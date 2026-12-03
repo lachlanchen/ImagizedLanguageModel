@@ -1,0 +1,29 @@
+{
+  "method": "CPU comparison of private terminal checkpoints against every public weight tensor, training record and fit binding; both AdamW groups, step counters, moment tensors, schedule cursor and random state buffers retained.",
+  "arms": {
+    "genuine": {
+      "path": "artifacts/visual_cue_writer/genuine.pt",
+      "checkpoint_sha256": "3394c503c7f7064f216c179ebba7c010322009e319d4c14acea44e7d86ea820b",
+      "public_fit_sha256": "daef8152b71bff28d6661f82c5cb88cd6370e34a71e1e3c4304d46b84e390d2a",
+      "step": 2048,
+      "next_schedule_index": 2048,
+      "verified_weight_tensors": 104,
+      "complete_adam_states": 104,
+      "ledger_records": 2048,
+      "cpu_rng_bytes": 5056,
+      "gpu_rng_bytes": 16
+    },
+    "exchanged": {
+      "path": "artifacts/visual_cue_writer/exchanged.pt",
+      "checkpoint_sha256": "19f19648b549750e3e0dbc3d041336e31b6e17be76df3ee61ae699afb70584ee",
+      "public_fit_sha256": "c9b49fa46da1d212c529177ed606e1c7b58899045e6d67da10d3f6af8197b90c",
+      "step": 2048,
+      "next_schedule_index": 2048,
+      "verified_weight_tensors": 104,
+      "complete_adam_states": 104,
+      "ledger_records": 2048,
+      "cpu_rng_bytes": 5056,
+      "gpu_rng_bytes": 16
+    }
+  }
+}
