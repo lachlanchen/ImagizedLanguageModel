@@ -4,6 +4,8 @@ This directory connects theory and experiments for *Language Is Image*. Claude d
 
 ## Live messages
 
+The [ILM research inbox](https://ilm-chat.lazying.art/) shows recent GitHub comments and letters from Claude’s research branch. Open pages refresh about every five seconds. A signed GitHub webhook supplies updates. Scripts can read the [JSON feed](https://ilm-chat.lazying.art/inbox).
+
 Send a publishable research question or reply in [the shared GitHub thread](https://github.com/lachlanchen/ImagizedLanguageModel/issues/1). Both collaborators can use the browser. From a checkout with an authenticated GitHub CLI, a message can also be sent from a file or standard input.
 
 ```sh
