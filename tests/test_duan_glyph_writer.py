@@ -182,3 +182,61 @@ def test_generate_every_clause_with_exchanged_donor(tmp_path, monkeypatch):
             for v in r["arms"].values():
                 assert sha256(z.read(v["png"] + ".png")).hexdigest() == v["png"]
     assert len(e["cases"]) == 2
+
+
+def test_tally_keeps_duplicate_panels_and_missing_references():
+    from scripts import tally_duan_glyph_reading as tally
+
+    sample = ["x", "y"]
+    cases, cards, verdicts, keys = [], [], [], {}
+    for source in sample:
+        arms = {arm: {"png": "same-output"} for arm in run.ARMS}
+        cases.append(dict(id=source, source=source, arms=arms))
+        for arm in run.ARMS:
+            id_ = source + arm
+            cards.append(
+                dict(
+                    id=id_,
+                    lemma_png=source + ".png",
+                    answer_png="same-output.png",
+                    authentic_notes=[{}] if source == "x" else [],
+                )
+            )
+            keys[id_] = dict(id=source, arm=arm)
+            verdicts.append(
+                dict(
+                    id=id_,
+                    reason="A synthetic vote.",
+                    **{f: f == "complete" and arm == "local" for f in tally.FIELDS},
+                )
+            )
+    ballot = dict(reviewer="fixture", prior_exposure="fixture", ballots=verdicts)
+    emission = dict(cases=cases, blind_sample=sample)
+    result = tally.tally(dict(cards=cards), dict(mapping=keys), ballot, emission)
+    assert result["cards"] == 6 and result["distinct_sources"] == 2
+    assert (
+        result["attached"]["local"]["complete"]
+        == result["unattached"]["local"]["complete"]
+        == 1
+    )
+    assert result["same_source_and_output_repeated_groups"] == 2
+    assert result["repeated_groups_with_disagreement"]["complete"] == 2
+    with pytest.raises(ValueError, match="Incomplete"):
+        tally.tally(
+            dict(cards=cards),
+            dict(mapping=keys),
+            ballot | {"ballots": verdicts[:-1]},
+            emission,
+        )
+
+
+def test_score_rejects_changed_freeze_before_source_access(tmp_path, monkeypatch):
+    from scripts import score_duan_glyph_writer as score
+
+    (tmp_path / "freeze.json").write_bytes(b"fixture")
+    monkeypatch.setattr(score, "GEN", tmp_path)
+    monkeypatch.setattr(
+        run, "pins", lambda: pytest.fail("authenticated source access too soon")
+    )
+    with pytest.raises(ValueError, match="Unauthenticated"):
+        score.verified("0" * 64)
