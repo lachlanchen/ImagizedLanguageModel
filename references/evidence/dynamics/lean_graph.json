@@ -5935,6 +5935,726 @@
    "doc": "A surname is expanded to a full pictured name. The shortest difference inserts the forename; a motor allowed to copy only the whole title can still write the answer by replacing the surname. The two operations are observationally identical.",
    "statement": "theorem smallest_gap_can_miss_title_copy : let titleMotor",
    "audited": true
+  },
+  {
+   "id": "likeness_self",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem likeness_self (w : H → ℝ) (code : H → X → C) (hw : ∑ h, w h = 1) (x : X) : likeness w code x x = 1",
+   "audited": true
+  },
+  {
+   "id": "likeness_symm",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem likeness_symm (w : H → ℝ) (code : H → X → C) (x y : X) : likeness w code x y = likeness w code y x",
+   "audited": true
+  },
+  {
+   "id": "likeness_nonneg",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem likeness_nonneg (w : H → ℝ) (code : H → X → C) (hw0 : ∀ h, 0 ≤ w h) (x y : X) : 0 ≤ likeness w code x y",
+   "audited": true
+  },
+  {
+   "id": "likeness_le_one",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem likeness_le_one (w : H → ℝ) (code : H → X → C) (hw0 : ∀ h, 0 ≤ w h) (hw : ∑ h, w h = 1) (x y : X) : likeness w code x y ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "unlikeness_triangle",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "The chance of being told apart is a distance: it obeys the triangle inequality.",
+   "statement": "theorem unlikeness_triangle (w : H → ℝ) (code : H → X → C) (hw0 : ∀ h, 0 ≤ w h) (hw : ∑ h, w h = 1) (x y z : X) : 1 - likeness w code x z ≤ (1 - likeness w code x y) + (1 - likeness w code y z)",
+   "audited": true
+  },
+  {
+   "id": "cell_square",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "Under one code, the weights of two contexts multiplied where they share a cell and summed, are the sum over cells of the squared total of each cell.",
+   "statement": "theorem cell_square [Fintype C] (code : X → C) (a : X → ℝ) : ∑ x, ∑ y, a x * a y * (if code x = code y then (1 : ℝ) else 0) = ∑ c, (∑ x, if code x = c then a x else 0) ^ 2",
+   "audited": true
+  },
+  {
+   "id": "likeness_quadratic",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "The quadratic form of likeness is the mean over codes of the squared cell totals.",
+   "statement": "theorem likeness_quadratic [Fintype C] (w : H → ℝ) (code : H → X → C) (a : X → ℝ) : ∑ x, ∑ y, a x * a y * likeness w code x y = ∑ h, w h * ∑ c, (∑ x, if code h x = c then a x else 0) ^ 2",
+   "audited": true
+  },
+  {
+   "id": "likeness_posSemidef",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "Likeness is a positive semidefinite kernel.",
+   "statement": "theorem likeness_posSemidef [Fintype C] (w : H → ℝ) (code : H → X → C) (hw0 : ∀ h, 0 ≤ w h) (a : X → ℝ) : 0 ≤ ∑ x, ∑ y, a x * a y * likeness w code x y",
+   "audited": true
+  },
+  {
+   "id": "expected_cell_count",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "The count that a context finds in its cell is, on average over codes, the sum of all contexts' counts weighted by their likeness to it.",
+   "statement": "theorem expected_cell_count (w : H → ℝ) (code : H → X → C) (n : X → ℝ) (x : X) : ∑ h, w h * (∑ y, if code h x = code h y then n y else 0) = ∑ y, likeness w code x y * n y",
+   "audited": true
+  },
+  {
+   "id": "likeness_prod",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "Two codes drawn independently and used together: their likenesses multiply.",
+   "statement": "theorem likeness_prod {H₂ C₂ : Type*} [Fintype H₂] [DecidableEq C₂] (w₁ : H → ℝ) (w₂ : H₂ → ℝ) (c₁ : H → X → C) (c₂ : H₂ → X → C₂) (x y : X) : likeness (fun h : H × H₂ => w₁ h.1 * w₂ h.2) (fun h x => (c₁ h.1 x, c₂ h.2 x)) x y = likeness w₁ c₁ x y * likeness w₂ c₂ x y",
+   "audited": true
+  },
+  {
+   "id": "likeness_prod_le",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A finer code shares less.",
+   "statement": "theorem likeness_prod_le {H₂ C₂ : Type*} [Fintype H₂] [DecidableEq C₂] (w₁ : H → ℝ) (w₂ : H₂ → ℝ) (c₁ : H → X → C) (c₂ : H₂ → X → C₂) (h1 : ∀ h, 0 ≤ w₁ h) (h2 : ∀ h, 0 ≤ w₂ h) (s2 : ∑ h, w₂ h = 1) (x y : X) : likeness (fun h : H × H₂ => w₁ h.1 * w₂ h.2) (fun h x => (c₁ h.1 x, c₂ h.2 x)) x y ≤ likeness w₁ c₁ x y",
+   "audited": true
+  },
+  {
+   "id": "likeness_bit_sampling",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A code that reads one coordinate, chosen at random, of an image of `d` bits.",
+   "statement": "theorem likeness_bit_sampling {d : ℕ} (hd : 0 < d) (x y : Fin d → Bool) : likeness (fun _ : Fin d => (1 : ℝ) / d) (fun i (v : Fin d → Bool) => v i) x y = 1 - (hammingDist x y : ℝ) / d",
+   "audited": true
+  },
+  {
+   "id": "estimate_sub",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem estimate_sub (K : X → X → ℝ) (m p : X → ℝ) (x : X) (he : evidence K m x ≠ 0) : estimate K m p x - p x = (∑ y, K x y * m y * (p y - p x)) / evidence K m x",
+   "audited": true
+  },
+  {
+   "id": "estimate_error_le",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "The error of the estimate is at most the weighted mean of how far the rates of like contexts are from the rate of this one.",
+   "statement": "theorem estimate_error_le (K : X → X → ℝ) (m p : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (he : 0 < evidence K m x) : |estimate K m p x - p x| ≤ (∑ y, K x y * m y * |p y - p x|) / evidence K m x",
+   "audited": true
+  },
+  {
+   "id": "estimate_error_le_of_alike",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "If every context that shares evidence with `x` has a rate within `ε` of that of `x`, so has the estimate.",
+   "statement": "theorem estimate_error_le_of_alike (K : X → X → ℝ) (m p : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (he : 0 < evidence K m x) (ε : ℝ) (h : ∀ y, K x y * m y ≠ 0 → |p y - p x| ≤ ε) : |estimate K m p x - p x| ≤ ε",
+   "audited": true
+  },
+  {
+   "id": "estimate_exact_of_same",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "If the contexts that share evidence with `x` all have its rate, the estimate is exact.",
+   "statement": "theorem estimate_exact_of_same (K : X → X → ℝ) (m p : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (he : 0 < evidence K m x) (h : ∀ y, K x y * m y ≠ 0 → p y = p x) : estimate K m p x = p x",
+   "audited": true
+  },
+  {
+   "id": "estimate_mem_Icc",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "The estimate lies between the least and the greatest rate that contributes.",
+   "statement": "theorem estimate_mem_Icc (K : X → X → ℝ) (m p : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (he : 0 < evidence K m x) (lo hi : ℝ) (h : ∀ y, K x y * m y ≠ 0 → lo ≤ p y ∧ p y ≤ hi) : lo ≤ estimate K m p x ∧ estimate K m p x ≤ hi",
+   "audited": true
+  },
+  {
+   "id": "likeness_of_injective",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "Codes that tell every two contexts apart: likeness is identity.",
+   "statement": "theorem likeness_of_injective [DecidableEq X] (w : H → ℝ) (code : H → X → C) (hw : ∑ h, w h = 1) (inj : ∀ h, Function.Injective (code h)) (x y : X) : likeness w code x y = if x = y then 1 else 0",
+   "audited": true
+  },
+  {
+   "id": "evidence_exact",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "Counting on the exact context: the evidence at a context is how often it was itself met.",
+   "statement": "theorem evidence_exact [DecidableEq X] (m : X → ℝ) (x : X) : evidence (fun x y : X => if x = y then (1 : ℝ) else 0) m x = m x",
+   "audited": true
+  },
+  {
+   "id": "evidence_exact_unmet",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "So a context never met has no evidence there.",
+   "statement": "theorem evidence_exact_unmet [DecidableEq X] (m : X → ℝ) (x : X) (h : m x = 0) : evidence (fun x y : X => if x = y then (1 : ℝ) else 0) m x = 0",
+   "audited": true
+  },
+  {
+   "id": "evidence_pos_of_like",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "With a coarse code a context never met has evidence as soon as one context that was met is like it.",
+   "statement": "theorem evidence_pos_of_like (K : X → X → ℝ) (m : X → ℝ) (x y : X) (hK : ∀ z, 0 ≤ K x z) (hm : ∀ z, 0 ≤ m z) (hy : 0 < K x y) (my : 0 < m y) : 0 < evidence K m x",
+   "audited": true
+  },
+  {
+   "id": "evidence_ge_self",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A context is like itself: under any likeness the evidence is at least how often the context itself was met.",
+   "statement": "theorem evidence_ge_self (K : X → X → ℝ) (m : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (h1 : K x x = 1) : m x ≤ evidence K m x",
+   "audited": true
+  },
+  {
+   "id": "evidence_mono",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A coarser likeness gives more evidence.",
+   "statement": "theorem evidence_mono (K K' : X → X → ℝ) (m : X → ℝ) (x : X) (hm : ∀ y, 0 ≤ m y) (h : ∀ y, K x y ≤ K' x y) : evidence K m x ≤ evidence K' m x",
+   "audited": true
+  },
+  {
+   "id": "estimate_error_le_of_finer",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A finer likeness is held by the bound of the coarser one: if every context that the coarser likeness joins to `x` has a rate within `ε`, the estimate under the finer one is within `ε`.",
+   "statement": "theorem estimate_error_le_of_finer (K K' : X → X → ℝ) (m p : X → ℝ) (x : X) (hK : ∀ y, 0 ≤ K x y) (hm : ∀ y, 0 ≤ m y) (he : 0 < evidence K m x) (ε : ℝ) (finer : ∀ y, K x y ≠ 0 → K' x y ≠ 0) (h : ∀ y, K' x y * m y ≠ 0 → |p y - p x| ≤ ε) : |estimate K m p x - p x| ≤ ε",
+   "audited": true
+  },
+  {
+   "id": "blurred_between",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A context whose farthest sign is blurred stands between the context without that sign and the context with it: it has at least the evidence of the longer context and at most that of the shorter. `K₁` is the likeness of the shorter context, `K₂` that of the blurred sign.",
+   "statement": "theorem blurred_between (K₁ K₂ : X → X → ℝ) (m : X → ℝ) (x : X) (h1 : ∀ y, 0 ≤ K₁ x y) (h2 : ∀ y, 0 ≤ K₂ x y) (h2' : ∀ y, K₂ x y ≤ 1) (hm : ∀ y, 0 ≤ m y) (s1 : K₁ x x = 1) (s2 : K₂ x x = 1) : m x ≤ evidence (fun a b => K₁ a b * K₂ a b) m x ∧ evidence (fun a b => K₁ a b * K₂ a b) m x ≤ evidence K₁ m x",
+   "audited": true
+  },
+  {
+   "id": "likeness_single_zero_or_one",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "One fixed code, a class: likeness is all or nothing.",
+   "statement": "theorem likeness_single_zero_or_one (code : X → C) (x y : X) : likeness (fun _ : Unit => (1 : ℝ)) (fun _ => code) x y = 0 ∨ likeness (fun _ : Unit => (1 : ℝ)) (fun _ => code) x y = 1",
+   "audited": true
+  },
+  {
+   "id": "likeness_single_trans",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "And it is transitive: classes cannot say that `x` is like `y` and `y` like `z` but `x` not like `z`.",
+   "statement": "theorem likeness_single_trans (code : X → C) (x y z : X) (h1 : likeness (fun _ : Unit => (1 : ℝ)) (fun _ => code) x y = 1) (h2 : likeness (fun _ : Unit => (1 : ℝ)) (fun _ => code) y z = 1) : likeness (fun _ : Unit => (1 : ℝ)) (fun _ => code) x z = 1",
+   "audited": true
+  },
+  {
+   "id": "likeness_between",
+   "module": "Alike",
+   "kind": "theorem",
+   "doc": "A family of codes grades likeness: two contexts that some code of positive weight joins and some code of positive weight parts are neither wholly alike nor wholly unlike.",
+   "statement": "theorem likeness_between (w : H → ℝ) (code : H → X → C) (hw0 : ∀ h, 0 ≤ w h) (hw : ∑ h, w h = 1) (x y : X) (hj hp : H) (wj : 0 < w hj) (wp : 0 < w hp) (join : code hj x = code hj y) (part : code hp x ≠ code hp y) : 0 < likeness w code x y ∧ likeness w code x y < 1",
+   "audited": true
+  },
+  {
+   "id": "counted_closed",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The closed form, cleared of fractions.",
+   "statement": "theorem counted_closed (l : List Bool) : ∀ a b : ℕ, counted a b l * ((a.factorial : ℝ) * b.factorial * ((a + b + l.length + 1).factorial : ℝ)) = ((a + l.count true).factorial : ℝ) * ((b + l.count false).factorial : ℝ) * ((a + b + 1).factorial : ℝ)",
+   "audited": true
+  },
+  {
+   "id": "counted_eq",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "From nothing counted: `k! m! / (k + m + 1)!`.",
+   "statement": "theorem counted_eq (l : List Bool) : counted 0 0 l = ((l.count true).factorial : ℝ) * ((l.count false).factorial : ℝ) / ((l.length + 1).factorial : ℝ)",
+   "audited": true
+  },
+  {
+   "id": "count_true_add_count_false",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "A run of answers is yes or no at every place.",
+   "statement": "theorem count_true_add_count_false (l : List Bool) : l.count true + l.count false = l.length",
+   "audited": true
+  },
+  {
+   "id": "counted_perm",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The order of the answers does not matter to a count.",
+   "statement": "theorem counted_perm {l l' : List Bool} (h : l.Perm l') : counted 0 0 l = counted 0 0 l'",
+   "audited": true
+  },
+  {
+   "id": "counted_pos",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "A count gives every run a positive probability.",
+   "statement": "theorem counted_pos (l : List Bool) : 0 < counted 0 0 l",
+   "audited": true
+  },
+  {
+   "id": "choose_mul_rate_le_one",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "One term of the binomial expansion is at most the whole.",
+   "statement": "theorem choose_mul_rate_le_one (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1) (k m : ℕ) : ((k + m).choose k : ℝ) * (θ ^ k * (1 - θ) ^ m) ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "price_of_a_count",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**The price of a count.** Whatever fixed rate is named afterwards, the probability it gives a run of `n` answers is at most `n + 1` times the probability counting gave it.",
+   "statement": "theorem price_of_a_count (l : List Bool) (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1) : θ ^ l.count true * (1 - θ) ^ l.count false ≤ ((l.length : ℝ) + 1) * counted 0 0 l",
+   "audited": true
+  },
+  {
+   "id": "price_of_a_count_log",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "In logarithms: over any run of `n` answers a count loses at most `log (n + 1)` to any fixed rate that gives the run positive probability.",
+   "statement": "theorem price_of_a_count_log (l : List Bool) (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1) (hpos : 0 < θ ^ l.count true * (1 - θ) ^ l.count false) : -Real.log (counted 0 0 l) ≤ -Real.log (θ ^ l.count true * (1 - θ) ^ l.count false) + Real.log ((l.length : ℝ) + 1)",
+   "audited": true
+  },
+  {
+   "id": "first_answer_costs_a_bit",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The first answer at a context costs one bit, whatever it is.",
+   "statement": "theorem first_answer_costs_a_bit (x : Bool) : counted 0 0 [x] = 1 / 2",
+   "audited": true
+  },
+  {
+   "id": "all_new_costs_a_bit_each",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "A view whose contexts were each met at most once gives every answer one half: it has told nothing.",
+   "statement": "theorem all_new_costs_a_bit_each {ι : Type*} [Fintype ι] (ans : ι → List Bool) (h : ∀ c, (ans c).length = 1) : ∏ c, counted 0 0 (ans c) = (1 / 2 : ℝ) ^ Fintype.card ι",
+   "audited": true
+  },
+  {
+   "id": "term_step_up",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem term_step_up (k m j : ℕ) (hj : j < k) : term k m j ≤ term k m (j + 1)",
+   "audited": true
+  },
+  {
+   "id": "term_step_down",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem term_step_down (k m j : ℕ) (hk : k ≤ j) (hj : j < k + m) : term k m (j + 1) ≤ term k m j",
+   "audited": true
+  },
+  {
+   "id": "term_le_mode",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The term at `k` is the largest.",
+   "statement": "theorem term_le_mode (k m j : ℕ) (hj : j ≤ k + m) : term k m j ≤ term k m k",
+   "audited": true
+  },
+  {
+   "id": "pow_le_mode",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The largest term is at least the mean term.",
+   "statement": "theorem pow_le_mode (k m : ℕ) : (k + m) ^ (k + m) ≤ (k + m + 1) * term k m k",
+   "audited": true
+  },
+  {
+   "id": "counted_le_best_rate",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**A count never beats hindsight.** The probability counting gives a run is at most the probability given by the rate at which yes occurred in the run, the best fixed rate there is for it.",
+   "statement": "theorem counted_le_best_rate (l : List Bool) (hl : 0 < l.length) : counted 0 0 l ≤ ((l.count true : ℝ) / l.length) ^ l.count true * ((l.count false : ℝ) / l.length) ^ l.count false",
+   "audited": true
+  },
+  {
+   "id": "counted_le_some_rate",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "Every run has a rate that gives it at least the probability counting gave it.",
+   "statement": "theorem counted_le_some_rate (l : List Bool) : ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧ counted 0 0 l ≤ θ ^ l.count true * (1 - θ) ^ l.count false",
+   "audited": true
+  },
+  {
+   "id": "table_within_price",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**A table of counts is within its price of the best rates.** For every assignment of a rate to each context, the probability the rates give all the answers is at most the product of `n_c + 1` times the probability the counts gave them.",
+   "statement": "theorem table_within_price (ans : ι → List Bool) (θ : ι → ℝ) (h0 : ∀ c, 0 ≤ θ c) (h1 : ∀ c, θ c ≤ 1) : ∏ c, (θ c ^ (ans c).count true * (1 - θ c) ^ (ans c).count false) ≤ (∏ c, (((ans c).length : ℝ) + 1)) * ∏ c, counted 0 0 (ans c)",
+   "audited": true
+  },
+  {
+   "id": "price_le_of_cells",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The price of a table in logarithms is at most `C log (1 + n / C)` for `C` contexts that were asked `n` questions between them: it is paid by the context, and each context's share falls as it is met.",
+   "statement": "theorem price_le_of_cells [Nonempty ι] (n : ι → ℝ) (hn : ∀ c, 0 ≤ n c) : ∑ c, Real.log (n c + 1) ≤ (Fintype.card ι : ℝ) * Real.log (1 + (∑ c, n c) / (Fintype.card ι : ℝ))",
+   "audited": true
+  },
+  {
+   "id": "one_add_sum_le_prod",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "One and a sum of non-negative numbers are at most the product of one and each.",
+   "statement": "theorem one_add_sum_le_prod {ι : Type*} (s : Finset ι) (n : ι → ℝ) (hn : ∀ c, 0 ≤ n c) : 1 + ∑ c in s, n c ≤ ∏ c in s, (1 + n c)",
+   "audited": true
+  },
+  {
+   "id": "merged_price_le",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**Merging contexts does not raise the price.** For a code `g` of the contexts, the price of the table of merged contexts is at most the price of the table it was merged from.",
+   "statement": "theorem merged_price_le (g : ι → κ) (n : ι → ℝ) (hn : ∀ c, 0 ≤ n c) : ∏ j, (1 + ∑ c in Finset.univ.filter (fun c => g c = j), n c) ≤ ∏ c, (1 + n c)",
+   "audited": true
+  },
+  {
+   "id": "merged_rates_same",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "Rates that do not tell merged contexts apart give the answers the same probability whether the answers are kept by context or by merged context.",
+   "statement": "theorem merged_rates_same (g : ι → κ) (k m : ι → ℕ) (ρ : κ → ℝ) : ∏ c, (ρ (g c) ^ k c * (1 - ρ (g c)) ^ m c) = ∏ j, (ρ j ^ (∑ c in Finset.univ.filter (fun c => g c = j), k c) * (1 - ρ j) ^ (∑ c in Finset.univ.filter (fun c => g c = j), m c))",
+   "audited": true
+  },
+  {
+   "id": "blurred_within",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**A blurred table is within its own price of the rates it can express.** Let the answers be kept by merged context (`ans j` for the merged context `j`), as a view does that knows a sign only by its code. For every assignment of rates to merged contexts, the probability the rates give the answers is at most the merged table's price times the probability its counts gave them. With `merged_price_le` the price is at most that of the table that keeps the sign; with `merged_rates_same` the rates are exactly those of the fine table that do not use what the code forgets.",
+   "statement": "theorem blurred_within (ans : κ → List Bool) (ρ : κ → ℝ) (h0 : ∀ j, 0 ≤ ρ j) (h1 : ∀ j, ρ j ≤ 1) : ∏ j, (ρ j ^ (ans j).count true * (1 - ρ j) ^ (ans j).count false) ≤ (∏ j, (((ans j).length : ℝ) + 1)) * ∏ j, counted 0 0 (ans j)",
+   "audited": true
+  },
+  {
+   "id": "exact_within_price_of_blurred",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**The view that keeps the sign is within its own price of the view that blurs it.** Let the merged table hold, in each merged context, the answers of the contexts merged into it. Then the probability the merged counts gave the answers is at most the fine table's price times the probability the fine counts gave them: keeping the sign can cost at most `∑ log (n_c + 1)`, and it costs that when its contexts are new.",
+   "statement": "theorem exact_within_price_of_blurred (g : ι → κ) (ans : ι → List Bool) (mans : κ → List Bool) (ht : ∀ j, (mans j).count true = ∑ c in Finset.univ.filter (fun c => g c = j), (ans c).count true) (hf : ∀ j, (mans j).count false = ∑ c in Finset.univ.filter (fun c => g c = j), (ans c).count false) : ∏ j, counted 0 0 (mans j) ≤ (∏ c, (((ans c).length : ℝ) + 1)) * ∏ c, counted 0 0 (ans c)",
+   "audited": true
+  },
+  {
+   "id": "blurred_within_gap_and_price",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**The view that blurs the sign is within its own, smaller, price and what the forgotten bits tell.** There are rates `θ` for the fine contexts such that for every assignment `ρ` of rates to merged contexts: (probability by the fine counts) × (probability by `ρ`) ≤ (probability by `θ`) × (merged price) × (probability by the merged counts). In logarithms, the blurred view loses to the exact one at most the merged price plus how much better the fine rates fit the answers than rates that do not use what the code forgets.",
+   "statement": "theorem blurred_within_gap_and_price (g : ι → κ) (ans : ι → List Bool) (mans : κ → List Bool) (ht : ∀ j, (mans j).count true = ∑ c in Finset.univ.filter (fun c => g c = j), (ans c).count true) (hf : ∀ j, (mans j).count false = ∑ c in Finset.univ.filter (fun c => g c = j), (ans c).count false) : ∃ θ : ι → ℝ, (∀ c, 0 ≤ θ c) ∧ (∀ c, θ c ≤ 1) ∧ ∀ ρ : κ → ℝ, (∀ j, 0 ≤ ρ j) → (∀ j, ρ j ≤ 1) → (∏ c, counted 0 0 (ans c)) * ∏ c, (ρ (g c) ^ (ans c).count true * (1 - ρ (g c)) ^ (ans c).count false) ≤ (∏ c, (θ c ^ (ans c).count true * (1 - θ c) ^ (ans c).count false)) * ((∏ j, (((mans j).length : ℝ) + 1))",
+   "audited": true
+  },
+  {
+   "id": "sum_flat",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem sum_flat (q : ℝ) (a : X → ℝ) (x : X) : ∑ y, flat q x y * a y = a x + q * (∑ y, a y - a x)",
+   "audited": true
+  },
+  {
+   "id": "evidence_flat",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "A context met `n` times beside others met `R` times in all finds `n + q R` answers in its cell.",
+   "statement": "theorem evidence_flat (q : ℝ) (m : X → ℝ) (x : X) : evidence (flat q) m x = m x + q * (∑ y, m y - m x)",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem estimate_flat (q : ℝ) (m p : X → ℝ) (x : X) : estimate (flat q) m p x = (m x * p x + q * (∑ y, m y * p y - m x * p x)) / (m x + q * (∑ y, m y - m x))",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_shrinks",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "Under a blind code a context reads its own rate shrunk toward the rate of the rest.",
+   "statement": "theorem estimate_flat_shrinks (q : ℝ) (m p : X → ℝ) (x : X) (hq : 0 ≤ q) (hm : 0 < m x) (hR : 0 < ∑ y, m y - m x) : estimate (flat q) m p x = keep q (m x) (∑ y, m y - m x) * p x + (1 - keep q (m x) (∑ y, m y - m x)) * restRate m p x",
+   "audited": true
+  },
+  {
+   "id": "keep_mem_Icc",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem keep_mem_Icc (q n R : ℝ) (hq : 0 ≤ q) (hn : 0 < n) (hR : 0 ≤ R) : 0 ≤ keep q n R ∧ keep q n R ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "keep_mono_count",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The more often a context was met, the more of its own rate it keeps.",
+   "statement": "theorem keep_mono_count (q R : ℝ) (hq : 0 ≤ q) (hR : 0 ≤ R) {n n' : ℝ} (hn : 0 < n) (h : n ≤ n') : keep q n R ≤ keep q n' R",
+   "audited": true
+  },
+  {
+   "id": "keep_anti_blur",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The coarser the code, the less of its own rate a context keeps.",
+   "statement": "theorem keep_anti_blur (n R : ℝ) (hn : 0 < n) (hR : 0 ≤ R) {q q' : ℝ} (hq : 0 ≤ q) (h : q ≤ q') : keep q' n R ≤ keep q n R",
+   "audited": true
+  },
+  {
+   "id": "keep_eq_half_iff",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "A context keeps half of its own rate exactly when its count equals the blur times the count of the rest.",
+   "statement": "theorem keep_eq_half_iff (q n R : ℝ) (hq : 0 ≤ q) (hn : 0 < n) (hR : 0 ≤ R) : keep q n R = 1 / 2 ↔ n = q * R",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_error",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The error against the context's own rate is the share not kept times the distance to the rate of the rest.",
+   "statement": "theorem estimate_flat_error (q : ℝ) (m p : X → ℝ) (x : X) (hq : 0 ≤ q) (hm : 0 < m x) (hR : 0 < ∑ y, m y - m x) : estimate (flat q) m p x - p x = (1 - keep q (m x) (∑ y, m y - m x)) * (restRate m p x - p x)",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_error_le",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem estimate_flat_error_le (q : ℝ) (m p : X → ℝ) (x : X) (hq : 0 ≤ q) (hm : 0 < m x) (hR : 0 < ∑ y, m y - m x) : |estimate (flat q) m p x - p x| ≤ |restRate m p x - p x|",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_exact",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The sign kept: with no blur a context that was met reads its own rate.",
+   "statement": "theorem estimate_flat_exact (m p : X → ℝ) (x : X) (hm : m x ≠ 0) : estimate (flat 0) m p x = p x",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_dropped",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The sign dropped: with full blur every context reads the rate of all contexts together.",
+   "statement": "theorem estimate_flat_dropped (m p : X → ℝ) (x : X) : estimate (flat 1) m p x = (∑ y, m y * p y) / ∑ y, m y",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_unmet",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "A context never met reads the rate of the rest, whatever the blur: a blind code tells a new context nothing that the shorter context does not tell.",
+   "statement": "theorem estimate_flat_unmet (q : ℝ) (m p : X → ℝ) (x : X) (hq : q ≠ 0) (hm : m x = 0) (hR : ∑ y, m y - m x ≠ 0) : estimate (flat q) m p x = restRate m p x",
+   "audited": true
+  },
+  {
+   "id": "estimate_flat_between",
+   "module": "Blind",
+   "kind": "theorem",
+   "doc": "The reading lies between the context's own rate and the rate of the rest.",
+   "statement": "theorem estimate_flat_between (q : ℝ) (m p : X → ℝ) (x : X) (hq : 0 ≤ q) (hm : 0 < m x) (hR : 0 < ∑ y, m y - m x) : min (p x) (restRate m p x) ≤ estimate (flat q) m p x ∧ estimate (flat q) m p x ≤ max (p x) (restRate m p x)",
+   "audited": true
+  },
+  {
+   "id": "rule_first",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "The first answer at a new context is given the probability the parent gives it.",
+   "statement": "theorem rule_first (s π : ℝ) (hs : s ≠ 0) : rule s π 0 0 = π",
+   "audited": true
+  },
+  {
+   "id": "one_sub_rule",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "Exchanging yes and no exchanges the parent's probability with its complement.",
+   "statement": "theorem one_sub_rule (s π : ℝ) (a b : ℕ) (h : (a : ℝ) + b + s ≠ 0) : 1 - rule s π a b = rule s (1 - π) b a",
+   "audited": true
+  },
+  {
+   "id": "rule_laplace",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "Laplace's rule is the case of a parent that says one half with strength two.",
+   "statement": "theorem rule_laplace (a b : ℕ) : rule 2 (1 / 2) a b = ((a : ℝ) + 1) / ((a : ℝ) + b + 2)",
+   "audited": true
+  },
+  {
+   "id": "rule_nonneg",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem rule_nonneg (s π : ℝ) (a b : ℕ) (hs : 0 < s) (hπ : 0 ≤ π) : 0 ≤ rule s π a b",
+   "audited": true
+  },
+  {
+   "id": "rule_le_one",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem rule_le_one (s π : ℝ) (a b : ℕ) (hs : 0 < s) (hπ : π ≤ 1) : rule s π a b ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "rule_shrinks",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "After `n` answers the rule is the context's own rate shrunk toward the parent's, keeping the share `n / (n + s)` of its own.",
+   "statement": "theorem rule_shrinks (s π : ℝ) (a b : ℕ) (hs : 0 ≤ s) (hn : 0 < a + b) : rule s π a b = ((a : ℝ) + b) / ((a : ℝ) + b + s) * ((a : ℝ) / ((a : ℝ) + b)) + (1 - ((a : ℝ) + b) / ((a : ℝ) + b + s)) * π",
+   "audited": true
+  },
+  {
+   "id": "exception_prob",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "After `a` equal answers the other answer has probability `s (1 - π) / (a + s)`.",
+   "statement": "theorem exception_prob (s π : ℝ) (a : ℕ) (h : (a : ℝ) + s ≠ 0) : 1 - rule s π a 0 = s * (1 - π) / ((a : ℝ) + s)",
+   "audited": true
+  },
+  {
+   "id": "led_mem",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "The rule gives every run a probability between zero and one.",
+   "statement": "theorem led_mem (s π : ℝ) (hs : 0 < s) (h0 : 0 ≤ π) (h1 : π ≤ 1) (l : List Bool) : ∀ a b : ℕ, 0 ≤ led s π a b l ∧ led s π a b l ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "led_first_yes_le",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "A run that begins with yes is given at most what the parent gave that first answer.",
+   "statement": "theorem led_first_yes_le (s π : ℝ) (hs : 0 < s) (h0 : 0 ≤ π) (h1 : π ≤ 1) (l : List Bool) : led s π 0 0 (true :: l) ≤ π",
+   "audited": true
+  },
+  {
+   "id": "led_laplace",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "Laplace's rule, run by run, is the rule of a parent that says one half with strength two.",
+   "statement": "theorem led_laplace (l : List Bool) : ∀ a b : ℕ, led 2 (1 / 2) a b l = IlmTheory.Price.counted a b l",
+   "audited": true
+  },
+  {
+   "id": "laplace_all_yes",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "Under Laplace's rule a context that gives the same answer `n` times is given `1 / (n + 1)`.",
+   "statement": "theorem laplace_all_yes (n : ℕ) : IlmTheory.Price.counted 0 0 (List.replicate n true) = 1 / ((n : ℝ) + 1)",
+   "audited": true
+  },
+  {
+   "id": "exp_neg_le",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem exp_neg_le (a s : ℝ) (ha : 0 < a) (hs : 0 ≤ s) : Real.exp (-(s / a)) ≤ a / (a + s)",
+   "audited": true
+  },
+  {
+   "id": "led_all_yes_ge",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "A run of equal answers at a context that already holds `a ≥ 1` of them: each costs at most the strength times the parent's doubt, `s (1 - π)`, over the answers counted.",
+   "statement": "theorem led_all_yes_ge (s π : ℝ) (hs : 0 ≤ s) (h0 : 0 ≤ π) (h1 : π ≤ 1) (n : ℕ) : ∀ a : ℕ, 1 ≤ a → Real.exp (-(s * (1 - π) * ∑ i in range n, (1 : ℝ) / ((a : ℝ) + i))) ≤ led s π a 0 (List.replicate n true)",
+   "audited": true
+  },
+  {
+   "id": "led_swap",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "The rule does not care which answer is called yes.",
+   "statement": "theorem led_swap (s π : ℝ) (hs : 0 < s) (l : List Bool) : ∀ a b : ℕ, led s π a b l = led s (1 - π) b a (l.map fun x => !x)",
+   "audited": true
+  },
+  {
+   "id": "led_all_no_ge",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "The same for the other answer: each costs at most `s π` over the answers counted.",
+   "statement": "theorem led_all_no_ge (s π : ℝ) (hs : 0 < s) (h0 : 0 ≤ π) (h1 : π ≤ 1) (n b : ℕ) (hb : 1 ≤ b) : Real.exp (-(s * π * ∑ i in range n, (1 : ℝ) / ((b : ℝ) + i))) ≤ led s π 0 b (List.replicate n false)",
+   "audited": true
+  },
+  {
+   "id": "fact_written_once",
+   "module": "Parent",
+   "kind": "theorem",
+   "doc": "**A fact is paid for once.** A context that gives the same answer `n + 1` times is given, for all of them together, at least `π exp (-s (1 - π) H_n)` and at most `π`, where `π` is what the shorter context gave its first answer and `H_n = 1 + 1/2 + ... + 1/n`.",
+   "statement": "theorem fact_written_once (s π : ℝ) (hs : 0 < s) (h0 : 0 ≤ π) (h1 : π ≤ 1) (n : ℕ) : π * Real.exp (-(s * (1 - π) * ∑ i in range n, (1 : ℝ) / ((1 : ℝ) + i))) ≤ led s π 0 0 (List.replicate (n + 1) true) ∧ led s π 0 0 (List.replicate (n + 1) true) ≤ π",
+   "audited": true
+  },
+  {
+   "id": "first_rate_best",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "Among fixed rates, the rate of the answers at new contexts fits those answers best.",
+   "statement": "theorem first_rate_best (k l β : ℝ) (hk : 0 < k) (hl : 0 < l) (h0 : 0 < β) (h1 : β < 1) : fit k l β ≤ fit k l (k / (k + l))",
+   "audited": true
+  },
+  {
+   "id": "allRate_eq_first_iff",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "The rate of all answers is the rate of first occurrences exactly when returns come in the same proportion.",
+   "statement": "theorem allRate_eq_first_iff (k l K L : ℝ) (hk : 0 < k) (hl : 0 < l) (hK : 0 ≤ K) (hL : 0 ≤ L) : allRate k l K L = k / (k + l) ↔ K * l = L * k",
+   "audited": true
+  },
+  {
+   "id": "allRate_no_returns",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "With no returns the two rates are one.",
+   "statement": "theorem allRate_no_returns (k l : ℝ) : allRate k l 0 0 = k / (k + l)",
+   "audited": true
+  },
+  {
+   "id": "allRate_mem",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "The all-answers rate lies in the unit interval.",
+   "statement": "theorem allRate_mem (k l K L : ℝ) (hk : 0 ≤ k) (hl : 0 < l) (hK : 0 ≤ K) (hL : 0 ≤ L) : 0 ≤ allRate k l K L ∧ allRate k l K L < 1",
+   "audited": true
+  },
+  {
+   "id": "allRate_no_le",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "What the all-answers rate leaves for no: at most `(l + L) / K`. Yes returning at contexts already met drives it toward nothing.",
+   "statement": "theorem allRate_no_le (k l K L : ℝ) (hk : 0 ≤ k) (hl : 0 ≤ l) (hK : 0 < K) (hL : 0 ≤ L) : 1 - allRate k l K L ≤ (l + L) / K",
+   "audited": true
+  },
+  {
+   "id": "fit_allRate_le",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "The fit of the all-answers rate to the answers at new contexts is at most `l * log ((l + L) / K)`: it falls without bound as yes returns at contexts already met.",
+   "statement": "theorem fit_allRate_le (k l K L : ℝ) (hk : 0 ≤ k) (hl : 0 < l) (hK : 0 < K) (hL : 0 ≤ L) : fit k l (allRate k l K L) ≤ l * Real.log ((l + L) / K)",
+   "audited": true
+  },
+  {
+   "id": "fit_first_ge",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "The rate of first occurrences fits the answers at new contexts at least as well as one half does: never worse than one bit an answer, whatever returns elsewhere.",
+   "statement": "theorem fit_first_ge (k l : ℝ) (hk : 0 < k) (hl : 0 < l) : -((k + l) * Real.log 2) ≤ fit k l (k / (k + l))",
+   "audited": true
+  },
+  {
+   "id": "all_rate_arbitrarily_worse",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "The all-answers rate can be worse than the rate of first occurrences, on the answers at new contexts, by any amount `M`: enough returns of yes at contexts already met do it.",
+   "statement": "theorem all_rate_arbitrarily_worse (k l L M : ℝ) (hk : 0 < k) (hl : 0 < l) (hL : 0 ≤ L) : ∃ K₀ : ℝ, ∀ K : ℝ, K₀ ≤ K → 0 < K → fit k l (allRate k l K L) ≤ fit k l (k / (k + l)) - M",
+   "audited": true
   }
  ],
  "edges": [
@@ -7517,9 +8237,305 @@
   {
    "source": "urn_score_is_log_of_count",
    "target": "urn_score_difference"
+  },
+  {
+   "source": "cell_square",
+   "target": "likeness_quadratic"
+  },
+  {
+   "source": "likeness_quadratic",
+   "target": "likeness_posSemidef"
+  },
+  {
+   "source": "sq_nonneg",
+   "target": "likeness_posSemidef"
+  },
+  {
+   "source": "likeness_le_one",
+   "target": "likeness_prod_le"
+  },
+  {
+   "source": "likeness_nonneg",
+   "target": "likeness_prod_le"
+  },
+  {
+   "source": "likeness_prod",
+   "target": "likeness_prod_le"
+  },
+  {
+   "source": "estimate_sub",
+   "target": "estimate_error_le"
+  },
+  {
+   "source": "estimate_error_le",
+   "target": "estimate_error_le_of_alike"
+  },
+  {
+   "source": "estimate_error_le_of_alike",
+   "target": "estimate_exact_of_same"
+  },
+  {
+   "source": "likeness_self",
+   "target": "likeness_of_injective"
+  },
+  {
+   "source": "evidence_exact",
+   "target": "evidence_exact_unmet"
+  },
+  {
+   "source": "estimate_error_le_of_alike",
+   "target": "estimate_error_le_of_finer"
+  },
+  {
+   "source": "evidence_ge_self",
+   "target": "blurred_between"
+  },
+  {
+   "source": "evidence_mono",
+   "target": "blurred_between"
+  },
+  {
+   "source": "counted_closed",
+   "target": "counted_eq"
+  },
+  {
+   "source": "counted_eq",
+   "target": "counted_perm"
+  },
+  {
+   "source": "counted_eq",
+   "target": "counted_pos"
+  },
+  {
+   "source": "choose_mul_rate_le_one",
+   "target": "price_of_a_count"
+  },
+  {
+   "source": "count_true_add_count_false",
+   "target": "price_of_a_count"
+  },
+  {
+   "source": "counted_eq",
+   "target": "price_of_a_count"
+  },
+  {
+   "source": "counted_pos",
+   "target": "price_of_a_count_log"
+  },
+  {
+   "source": "price_of_a_count",
+   "target": "price_of_a_count_log"
+  },
+  {
+   "source": "first_answer_costs_a_bit",
+   "target": "all_new_costs_a_bit_each"
+  },
+  {
+   "source": "term_step_down",
+   "target": "term_le_mode"
+  },
+  {
+   "source": "term_step_up",
+   "target": "term_le_mode"
+  },
+  {
+   "source": "term_le_mode",
+   "target": "pow_le_mode"
+  },
+  {
+   "source": "count_true_add_count_false",
+   "target": "counted_le_best_rate"
+  },
+  {
+   "source": "counted_eq",
+   "target": "counted_le_best_rate"
+  },
+  {
+   "source": "pow_le_mode",
+   "target": "counted_le_best_rate"
+  },
+  {
+   "source": "count_true_add_count_false",
+   "target": "counted_le_some_rate"
+  },
+  {
+   "source": "counted_le_best_rate",
+   "target": "counted_le_some_rate"
+  },
+  {
+   "source": "price_of_a_count",
+   "target": "table_within_price"
+  },
+  {
+   "source": "card_pos",
+   "target": "price_le_of_cells"
+  },
+  {
+   "source": "one_add_sum_le_prod",
+   "target": "merged_price_le"
+  },
+  {
+   "source": "table_within_price",
+   "target": "blurred_within"
+  },
+  {
+   "source": "counted_le_some_rate",
+   "target": "exact_within_price_of_blurred"
+  },
+  {
+   "source": "counted_pos",
+   "target": "exact_within_price_of_blurred"
+  },
+  {
+   "source": "merged_rates_same",
+   "target": "exact_within_price_of_blurred"
+  },
+  {
+   "source": "table_within_price",
+   "target": "exact_within_price_of_blurred"
+  },
+  {
+   "source": "counted_le_some_rate",
+   "target": "blurred_within_gap_and_price"
+  },
+  {
+   "source": "counted_pos",
+   "target": "blurred_within_gap_and_price"
+  },
+  {
+   "source": "merged_rates_same",
+   "target": "blurred_within_gap_and_price"
+  },
+  {
+   "source": "table_within_price",
+   "target": "blurred_within_gap_and_price"
+  },
+  {
+   "source": "sum_flat",
+   "target": "evidence_flat"
+  },
+  {
+   "source": "evidence_flat",
+   "target": "estimate_flat"
+  },
+  {
+   "source": "sum_flat",
+   "target": "estimate_flat"
+  },
+  {
+   "source": "estimate_flat",
+   "target": "estimate_flat_shrinks"
+  },
+  {
+   "source": "estimate_flat_shrinks",
+   "target": "estimate_flat_error"
+  },
+  {
+   "source": "estimate_flat_error",
+   "target": "estimate_flat_error_le"
+  },
+  {
+   "source": "keep_mem_Icc",
+   "target": "estimate_flat_error_le"
+  },
+  {
+   "source": "estimate_flat",
+   "target": "estimate_flat_exact"
+  },
+  {
+   "source": "estimate_flat",
+   "target": "estimate_flat_dropped"
+  },
+  {
+   "source": "estimate_flat",
+   "target": "estimate_flat_unmet"
+  },
+  {
+   "source": "estimate_flat_shrinks",
+   "target": "estimate_flat_between"
+  },
+  {
+   "source": "keep_mem_Icc",
+   "target": "estimate_flat_between"
+  },
+  {
+   "source": "rule_le_one",
+   "target": "led_mem"
+  },
+  {
+   "source": "rule_nonneg",
+   "target": "led_mem"
+  },
+  {
+   "source": "led_mem",
+   "target": "led_first_yes_le"
+  },
+  {
+   "source": "rule_first",
+   "target": "led_first_yes_le"
+  },
+  {
+   "source": "rule_laplace",
+   "target": "led_laplace"
+  },
+  {
+   "source": "counted_eq",
+   "target": "laplace_all_yes"
+  },
+  {
+   "source": "exp_neg_le",
+   "target": "led_all_yes_ge"
+  },
+  {
+   "source": "one_sub_rule",
+   "target": "led_swap"
+  },
+  {
+   "source": "led_all_yes_ge",
+   "target": "led_all_no_ge"
+  },
+  {
+   "source": "led_swap",
+   "target": "led_all_no_ge"
+  },
+  {
+   "source": "led_all_yes_ge",
+   "target": "fact_written_once"
+  },
+  {
+   "source": "led_first_yes_le",
+   "target": "fact_written_once"
+  },
+  {
+   "source": "rule_first",
+   "target": "fact_written_once"
+  },
+  {
+   "source": "shown_rate_best",
+   "target": "first_rate_best"
+  },
+  {
+   "source": "allRate_mem",
+   "target": "fit_allRate_le"
+  },
+  {
+   "source": "allRate_no_le",
+   "target": "fit_allRate_le"
+  },
+  {
+   "source": "first_rate_best",
+   "target": "fit_first_ge"
+  },
+  {
+   "source": "fit_allRate_le",
+   "target": "all_rate_arbitrarily_worse"
+  },
+  {
+   "source": "fit_first_ge",
+   "target": "all_rate_arbitrarily_worse"
   }
  ],
- "audited": 742,
+ "audited": 832,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -7575,6 +8591,11 @@
   "Hidden",
   "Orbit",
   "Saturation",
-  "StandaloneEdit"
+  "StandaloneEdit",
+  "Alike",
+  "Price",
+  "Blind",
+  "Parent",
+  "FirstMet"
  ]
 }

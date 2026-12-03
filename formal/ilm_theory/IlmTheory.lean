@@ -53,3 +53,8 @@ import IlmTheory.Orbit
 import IlmTheory.Saturation
 
 import IlmTheory.StandaloneEdit
+import IlmTheory.Alike
+import IlmTheory.Price
+import IlmTheory.Blind
+import IlmTheory.Parent
+import IlmTheory.FirstMet
