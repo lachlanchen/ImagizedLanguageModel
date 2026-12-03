@@ -1,0 +1,382 @@
+{
+ "what": "Bits per token on held-out lines by place in the passage: a network of E66b and the frozen learner of E79 on the same tokens. A passage is a line. By place in the passage only targets whose passage began inside the network's window are counted (and not the first passage of a part). Intervals resample passages. Nothing is run again: both readings were kept by their runs.",
+ "data": "artifacts/e66b_like_text/B",
+ "network": "artifacts/e66b_like_text/setting_B/plain/evals/step_00108908.npz",
+ "learner": null,
+ "seq": 512,
+ "line_end": 201,
+ "parts": {
+  "dev": {
+   "tokens": 65535,
+   "passages": 782,
+   "counted_by_place_in_passage": 48103,
+   "all": {
+    "network": 2.9646
+   },
+   "where_counted": {
+    "network": 2.8959
+   },
+   "by_tokens_of_the_passage_before": [
+    {
+     "tokens_before": [
+      0,
+      0
+     ],
+     "tokens": 782,
+     "share": 0.0163,
+     "network": 4.3721
+    },
+    {
+     "tokens_before": [
+      1,
+      1
+     ],
+     "tokens": 673,
+     "share": 0.014,
+     "network": 2.5052
+    },
+    {
+     "tokens_before": [
+      2,
+      3
+     ],
+     "tokens": 1254,
+     "share": 0.0261,
+     "network": 3.1274
+    },
+    {
+     "tokens_before": [
+      4,
+      7
+     ],
+     "tokens": 2365,
+     "share": 0.0492,
+     "network": 2.9558
+    },
+    {
+     "tokens_before": [
+      8,
+      15
+     ],
+     "tokens": 4170,
+     "share": 0.0867,
+     "network": 2.8763
+    },
+    {
+     "tokens_before": [
+      16,
+      31
+     ],
+     "tokens": 6616,
+     "share": 0.1375,
+     "network": 2.851
+    },
+    {
+     "tokens_before": [
+      32,
+      63
+     ],
+     "tokens": 9279,
+     "share": 0.1929,
+     "network": 2.8993
+    },
+    {
+     "tokens_before": [
+      64,
+      127
+     ],
+     "tokens": 11408,
+     "share": 0.2372,
+     "network": 2.9404
+    },
+    {
+     "tokens_before": [
+      128,
+      255
+     ],
+     "tokens": 9514,
+     "share": 0.1978,
+     "network": 2.782
+    },
+    {
+     "tokens_before": [
+      256,
+      null
+     ],
+     "tokens": 2042,
+     "share": 0.0425,
+     "network": 2.7007
+    }
+   ],
+   "by_tokens_of_the_window_before": [
+    {
+     "tokens_before": [
+      1,
+      1
+     ],
+     "tokens": 128,
+     "share": 0.002,
+     "network": 7.5389
+    },
+    {
+     "tokens_before": [
+      2,
+      3
+     ],
+     "tokens": 256,
+     "share": 0.0039,
+     "network": 5.5313
+    },
+    {
+     "tokens_before": [
+      4,
+      7
+     ],
+     "tokens": 512,
+     "share": 0.0078,
+     "network": 4.1957
+    },
+    {
+     "tokens_before": [
+      8,
+      15
+     ],
+     "tokens": 1024,
+     "share": 0.0156,
+     "network": 3.7767
+    },
+    {
+     "tokens_before": [
+      16,
+      31
+     ],
+     "tokens": 2048,
+     "share": 0.0313,
+     "network": 3.3401
+    },
+    {
+     "tokens_before": [
+      32,
+      63
+     ],
+     "tokens": 4096,
+     "share": 0.0625,
+     "network": 3.2174
+    },
+    {
+     "tokens_before": [
+      64,
+      127
+     ],
+     "tokens": 8192,
+     "share": 0.125,
+     "network": 3.0095
+    },
+    {
+     "tokens_before": [
+      128,
+      255
+     ],
+     "tokens": 16384,
+     "share": 0.25,
+     "network": 2.8944
+    },
+    {
+     "tokens_before": [
+      256,
+      null
+     ],
+     "tokens": 32895,
+     "share": 0.5019,
+     "network": 2.8514
+    }
+   ]
+  },
+  "test": {
+   "tokens": 65535,
+   "passages": 605,
+   "counted_by_place_in_passage": 46080,
+   "all": {
+    "network": 2.7866
+   },
+   "where_counted": {
+    "network": 2.7633
+   },
+   "by_tokens_of_the_passage_before": [
+    {
+     "tokens_before": [
+      0,
+      0
+     ],
+     "tokens": 605,
+     "share": 0.0131,
+     "network": 5.2052
+    },
+    {
+     "tokens_before": [
+      1,
+      1
+     ],
+     "tokens": 575,
+     "share": 0.0125,
+     "network": 2.8861
+    },
+    {
+     "tokens_before": [
+      2,
+      3
+     ],
+     "tokens": 1109,
+     "share": 0.0241,
+     "network": 3.2319
+    },
+    {
+     "tokens_before": [
+      4,
+      7
+     ],
+     "tokens": 2146,
+     "share": 0.0466,
+     "network": 2.7801
+    },
+    {
+     "tokens_before": [
+      8,
+      15
+     ],
+     "tokens": 3908,
+     "share": 0.0848,
+     "network": 2.9323
+    },
+    {
+     "tokens_before": [
+      16,
+      31
+     ],
+     "tokens": 6258,
+     "share": 0.1358,
+     "network": 2.7849
+    },
+    {
+     "tokens_before": [
+      32,
+      63
+     ],
+     "tokens": 9066,
+     "share": 0.1967,
+     "network": 2.7714
+    },
+    {
+     "tokens_before": [
+      64,
+      127
+     ],
+     "tokens": 10710,
+     "share": 0.2324,
+     "network": 2.6288
+    },
+    {
+     "tokens_before": [
+      128,
+      255
+     ],
+     "tokens": 9033,
+     "share": 0.196,
+     "network": 2.6863
+    },
+    {
+     "tokens_before": [
+      256,
+      null
+     ],
+     "tokens": 2670,
+     "share": 0.0579,
+     "network": 2.4503
+    }
+   ],
+   "by_tokens_of_the_window_before": [
+    {
+     "tokens_before": [
+      1,
+      1
+     ],
+     "tokens": 128,
+     "share": 0.002,
+     "network": 7.6715
+    },
+    {
+     "tokens_before": [
+      2,
+      3
+     ],
+     "tokens": 256,
+     "share": 0.0039,
+     "network": 6.0698
+    },
+    {
+     "tokens_before": [
+      4,
+      7
+     ],
+     "tokens": 512,
+     "share": 0.0078,
+     "network": 4.6013
+    },
+    {
+     "tokens_before": [
+      8,
+      15
+     ],
+     "tokens": 1024,
+     "share": 0.0156,
+     "network": 3.6105
+    },
+    {
+     "tokens_before": [
+      16,
+      31
+     ],
+     "tokens": 2048,
+     "share": 0.0313,
+     "network": 3.2722
+    },
+    {
+     "tokens_before": [
+      32,
+      63
+     ],
+     "tokens": 4096,
+     "share": 0.0625,
+     "network": 3.0827
+    },
+    {
+     "tokens_before": [
+      64,
+      127
+     ],
+     "tokens": 8192,
+     "share": 0.125,
+     "network": 2.8292
+    },
+    {
+     "tokens_before": [
+      128,
+      255
+     ],
+     "tokens": 16384,
+     "share": 0.25,
+     "network": 2.6275
+    },
+    {
+     "tokens_before": [
+      256,
+      null
+     ],
+     "tokens": 32895,
+     "share": 0.5019,
+     "network": 2.6896
+    }
+   ]
+  }
+ }
+}
