@@ -1,0 +1,192 @@
+{
+  "comparison_sha256": "14120a6e664ac12dec05d5e2f8abc6ad9a46db571b5989b37a3e5a2fc8ef1dd1",
+  "fit_sha256": {
+    "genuine": "daef8152b71bff28d6661f82c5cb88cd6370e34a71e1e3c4304d46b84e390d2a",
+    "exchanged": "c9b49fa46da1d212c529177ed606e1c7b58899045e6d67da10d3f6af8197b90c"
+  },
+  "adapter_receipt_sha256": "9db695ccbdd406bdd056d7302ed8a220c2d72ffddc93ca76ef43829478e71828",
+  "training": {
+    "rows": 36808,
+    "broad_targets": 18425,
+    "pair_sides": 4180,
+    "cue_words": 4500,
+    "pictured_heads": 177,
+    "variant_families": 171,
+    "distinct_pair_links": 968,
+    "all_train_shapes": 5686,
+    "english_output_shapes": 145
+  },
+  "schedule": {
+    "totals": {
+      "steps": 2048,
+      "rehearsal_examples_per_arm": 49152,
+      "target_events_per_arm": 2579475,
+      "cue_events_per_arm": 57389,
+      "paired_examples_per_arm": 32768
+    },
+    "schedule_sha256": "64a3ed39b54ca258b660b3d871dec514e90ae61a4b2796df2653a30df708009e",
+    "ordered_exposures_sha256": "a6f50d3cbba272f9f5971d8c82ad009f1062ee830d57dc80f3cd3e449c8cca6d",
+    "unique_rehearsal_rows": 36808,
+    "unique_pairs_drawn": 2090,
+    "max_absolute_composite_loss_roundoff": 4.76837158203125e-07
+  },
+  "initial_sha256": "0e94c66b5aadcb9e088f3ea3c235ac3296aa385245c0a6904dbafeeb939f7134",
+  "initial_probe": {
+    "rows": 128,
+    "true_correct": 0,
+    "exchanged_correct": 0,
+    "mean_definition_nats": 1.914535552788571
+  },
+  "arms": {
+    "genuine": {
+      "terminal_probe": {
+        "rows": 128,
+        "true_correct": 126,
+        "exchanged_correct": 1,
+        "mean_definition_nats": 0.5145285416113557
+      },
+      "cpu_minus_producer_probe": {
+        "initial": {
+          "true_correct": 0,
+          "exchanged_correct": 0,
+          "mean_definition_nats": -3.7843696321093745e-06
+        },
+        "final": {
+          "true_correct": 0,
+          "exchanged_correct": 0,
+          "mean_definition_nats": -2.1874653327258464e-05
+        }
+      },
+      "changed_parameter_arrays": 104,
+      "optimizer": {
+        "private_checkpoint_available": true,
+        "tensors_with_both_terminal_adam_moments": 104,
+        "optimizer_steps_per_tensor": 2048,
+        "rng_state_bytes": {
+          "rng": 5056,
+          "gpu_rng": 16
+        },
+        "checkpoint_sha256": "3394c503c7f7064f216c179ebba7c010322009e319d4c14acea44e7d86ea820b"
+      },
+      "cli": [
+        {
+          "row_id": "807dbeef98acb9c11da62fa074fab2629edd43254d30eb153f361aa5a3652192",
+          "stop": "cap",
+          "length": 192,
+          "cue_index": 4387,
+          "native_png_sha256": "5d9beba3fb51021f8188b16d0ef83019c471a2ef167df11df57333079c8a4923",
+          "path": "pair0/0/genuine.png"
+        },
+        {
+          "row_id": "794667a83f059af60da5d49582f977540227ea1a38101a13ccd062707c44a2f9",
+          "stop": "eos",
+          "length": 73,
+          "cue_index": 1478,
+          "native_png_sha256": "4721c340b0be29461c13537bedc16b40728d4fe7515ddd16ffdc4072687cc2ab",
+          "path": "pair0/1/genuine.png"
+        }
+      ],
+      "terminal_weights_sha256": "929850a5ebff049ef7169eca086e15b17601036ddbe438ec01ccfc332fdac921"
+    },
+    "exchanged": {
+      "terminal_probe": {
+        "rows": 128,
+        "true_correct": 7,
+        "exchanged_correct": 96,
+        "mean_definition_nats": 0.6492279038030466
+      },
+      "cpu_minus_producer_probe": {
+        "initial": {
+          "true_correct": 0,
+          "exchanged_correct": 0,
+          "mean_definition_nats": -3.7843696321093745e-06
+        },
+        "final": {
+          "true_correct": 0,
+          "exchanged_correct": 0,
+          "mean_definition_nats": -3.1165581384495766e-06
+        }
+      },
+      "changed_parameter_arrays": 104,
+      "optimizer": {
+        "private_checkpoint_available": true,
+        "tensors_with_both_terminal_adam_moments": 104,
+        "optimizer_steps_per_tensor": 2048,
+        "rng_state_bytes": {
+          "rng": 5056,
+          "gpu_rng": 16
+        },
+        "checkpoint_sha256": "19f19648b549750e3e0dbc3d041336e31b6e17be76df3ee61ae699afb70584ee"
+      },
+      "cli": [
+        {
+          "row_id": "807dbeef98acb9c11da62fa074fab2629edd43254d30eb153f361aa5a3652192",
+          "stop": "eos",
+          "length": 8,
+          "cue_index": 1478,
+          "native_png_sha256": "deda663a83781c589dbe65309e708a34085f5460bbf93e058da39ef4292621f2",
+          "path": "pair0/0/exchanged.png"
+        },
+        {
+          "row_id": "794667a83f059af60da5d49582f977540227ea1a38101a13ccd062707c44a2f9",
+          "stop": "eos",
+          "length": 8,
+          "cue_index": 4387,
+          "native_png_sha256": "deda663a83781c589dbe65309e708a34085f5460bbf93e058da39ef4292621f2",
+          "path": "pair0/1/exchanged.png"
+        }
+      ],
+      "terminal_weights_sha256": "03b485a8f294943390a8a971ec4a393c46f85f723e057fe8bb7219359b01e5e4"
+    }
+  },
+  "resource_checks": {
+    "arms": {
+      "genuine": {
+        "seconds": 33.42012201715261,
+        "cpu_affinity": [
+          0,
+          1
+        ],
+        "cpu_threads": 2,
+        "peak_gpu_reserved_bytes": 620756992,
+        "peak_gpu_allocated_bytes": 465737216,
+        "host_peak_rss_kib": 1907924,
+        "gpu": "NVIDIA GeForce RTX 4090 D",
+        "cgroup": {
+          "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-visual-cue-writer.service",
+          "memory.peak": "1691283456",
+          "memory.max": "6442450944",
+          "cpu.max": "200000 100000"
+        }
+      },
+      "exchanged": {
+        "seconds": 34.16748511791229,
+        "cpu_affinity": [
+          0,
+          1
+        ],
+        "cpu_threads": 2,
+        "peak_gpu_reserved_bytes": 620756992,
+        "peak_gpu_allocated_bytes": 465498624,
+        "host_peak_rss_kib": 1928952,
+        "gpu": "NVIDIA GeForce RTX 4090 D",
+        "cgroup": {
+          "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-visual-cue-writer.service",
+          "memory.peak": "1831329792",
+          "memory.max": "6442450944",
+          "cpu.max": "200000 100000"
+        }
+      }
+    },
+    "active_seconds_total": 67.5876071350649,
+    "journal_checkpoints": 64,
+    "service_checkpoints_sha256": "170f33c6ae3a7a556c1c452c08c35f69613d3353a1b46f59c7cfb00f6097e0d7",
+    "live_owner_sha256": "3e55c4c704224e45f34ad5e4364dd8648ebbd509309b646a08771e4c44dbea2b"
+  },
+  "cli_sha256": "10da07bdef6403b0e45c709f5b160e93f87c582a29ce0909d87e518aa5e58902",
+  "cli_zip_sha256": "b3e30f4d0c802959e3b71ce67f11b880071b43c5c26426ae8fb992db1f3dd608",
+  "audit_sha256": "04aef8837873f113bef657e416729ddda55d22a8f8f6090c5626d22c8bebe561",
+  "probe_method": "CPU float32, one authentic TRAIN strip at a time, EOS and physical escape included, first 128 sealed pair sides.",
+  "scope": "The authenticated code and ledger replay establish the declared TRAIN schedule. The reservation was checked against its externally published digest only. Historical operating-system file-access logs were not available.",
+  "attribution": "Chinese example and definition strips are derived from English Wiktionary contributors via Kaikki.org, CC BY-SA 4.0. Original row IDs and the corresponding source edition are in the linked TRAIN releases."
+}
