@@ -38,3 +38,4 @@ import IlmTheory.Absence
 import IlmTheory.Binding
 import IlmTheory.Operators
 import IlmTheory.Free
+import IlmTheory.Exchange

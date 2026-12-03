@@ -1179,7 +1179,7 @@ def main():
         ys = " ".join(f"({v:.4f},{len(steps) - 1 - i})" for i, (_, v) in enumerate(steps))
         labels = ",".join("{" + n + "}" for n, _ in reversed(steps))
         (FIG / "fig_field.tex").write_text(r"""\begin{tikzpicture}
-\begin{axis}[width=\linewidth, height=44mm, xbar, xmin=4.3, xmax=4.9, xtick={4.3,4.4,4.5,4.6,4.7,4.8}, bar width=6pt, ytick={%s}, yticklabels={%s}, xlabel={bits per token on tokens $2^{25}$ to $2^{26}$ of MiniMind's text},
+\begin{axis}[width=0.74\linewidth, height=44mm, xbar, xmin=4.3, xmax=4.9, xtick={4.3,4.4,4.5,4.6,4.7,4.8}, bar width=6pt, ytick={%s}, yticklabels={%s}, xlabel={bits per token on tokens $2^{25}$ to $2^{26}$ of MiniMind's text},
   nodes near coords, nodes near coords style={font=\sffamily\tiny, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=3}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, enlarge y limits=0.15, axis x line*=bottom, axis y line*=left]
 \addplot[fill=%s, draw=none] coordinates {%s};
 \end{axis}
@@ -1195,6 +1195,8 @@ def main():
         num("PassMixerSurer", 100 * G["share_of_tokens_where_the_mixer_was_surer"], "{:.0f}")
     from e66_figure import write_e66
     write_e66(EV, FIG, num)
+    from make_interactions_figure import write as write_interactions
+    write_interactions(num)  # what two past signs say of the next one, by distance
     hc = EV / "e66_training_beside_the_mixer/heldout_composition.json"
     if hc.exists():  # what E66's held-out text is made of
         H = json.loads(hc.read_text())
