@@ -1,0 +1,3 @@
+# Free gloss writing with a selected word and frame
+
+Archive the verified 45-page edition at f83682ce and reproduce it from its source. Put the new comparison immediately after the neural usage writer and its supplied-definition controls. Give the same-panel scores for planning, retrieval, the earlier writer and exchanged usages. Show the first reviewed gain and loss against retrieval from their source images and whole native replies. Distinguish the fresh 24-head meaning panel from the previously evaluated full development population. Report grammaticality, complete meaning, reused training glosses, the exact wording ceiling and the separate two-use Yan demonstration. Verify all pages and figures, both public aliases and the one local latest copy.
