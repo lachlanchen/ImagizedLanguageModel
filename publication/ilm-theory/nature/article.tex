@@ -11,7 +11,8 @@
 \newcommand{\PaperTitle}{Language as image: reading by looking, learning by counting}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={Imagized Language Model Project}}
 \fancyhead[L]{\sffamily\footnotesize RESEARCH ARTICLE}\fancyhead[R]{\sffamily\footnotesize Language as image}
-\newcommand{\repo}[2]{\href{https://github.com/lachlanchen/ImagizedLanguageModel/blob/claude/repo-review-o8tuzn/#1}{\underline{#2}}}
+\providecommand{\nCommit}{main}
+\newcommand{\repo}[2]{\href{https://github.com/lachlanchen/ImagizedLanguageModel/blob/\nCommit/#1}{\underline{#2}}}
 \newcommand{\zh}[1]{\raisebox{-0.18em}{\includegraphics[height=1.0em]{figures/zh/#1.png}}}
 \newcommand{\head}[1]{\section*{#1}}
 \newcommand{\panel}[1]{{\sffamily\scriptsize\bfseries\raggedright #1\par}}
@@ -24,7 +25,7 @@
 \noindent{\sffamily\small Imagized Language Model Project\par}
 \vspace{8pt}
 \noindent{\bfseries\small
-Language models learn from the identities of symbols, by gradient descent over many passes, and discard the written form in which language reaches them. Here we treat language as image at every layer, with the meaning of a context as the superposition of the images of its signs, and build a learner that counts and propagates nothing backward. Its eye has no trained weight and, with the rule that a page decides what its own forms are, reads typefaces it has never seen at \nDecUpright\%, handwriting from print alone at \nPrintDecides\% and pages damaged as a camera damages them at \nCamHeavy--\nCamClean\%; it learns English from page images with no character code. Counting reaches the loss of a small transformer with thousands of times less computation. We prove that a superposed image holds all that past signs say about the next exactly when they do not interact, and measure that written text is of that kind beyond about sixteen signs. Built on that division, the learner reads 299 million tokens once, on one processor core in \nFullHours{} hours, to within \nFullAboveMini{} bits per character of a transformer trained on the same text, with about \nOpsRatioFull{} times less arithmetic on each token, and lowers that transformer's loss when joined to it. The mathematics, \nLeanResults{} results, is machine-checked.\par}
+Language models learn from the identities of symbols, by gradient descent over many passes, and discard the written form in which language reaches them. Here we treat language as image at every layer, with the meaning of a context as the superposition of vectors for its signs, and build a learner in which facts are counted and each unit learns from its own error on the sign just read, with nothing passed back through time or from unit to unit. Its eye has no trained weight. With the rule that a page decides what its own forms are, it reads rendered pages in typefaces it has never seen at \nDecUpright\% (median), handwritten characters set among print at \nPrintDecides\%, and pages degraded by a simulated camera at \nCamHeavy--\nCamClean\%; and it learns English from page images with no character code. We prove that a superposed image holds all that past signs say about the next exactly when they do not interact, and measure, for pairs of signs grouped into at most 64 kinds, that the interacting part is a fifth to a half of what two signs say within eight signs and under 3\% beyond sixteen. Built on that division, the learner reads the 299 million tokens of a released transformer's training text once, in \nFullHours{} hours on one processor core, and scores \nFullSlice{} bits per character on a slice of it where the transformer, trained on that slice, scores \nMiniOwn. It spends about \nOpsRatioFull{} times fewer arithmetic operations on a token than training the transformer does, and lowers the transformer's loss when joined to it. Half of the transformer's remaining lead is on tokens new to a passage and two fifths on tokens that return in a new place. The mathematics is machine-checked.\par}
 \vspace{10pt}
 }]
 
@@ -32,13 +33,13 @@ Language models learn from the identities of symbols, by gradient descent over m
 
 \head{Methods}
 {\small
-\textbf{Registration and statistics.} Each test has a protocol in the repository, committed before its code, that states the data, the single change, the endpoints, the decision rule and the resource ceiling. Outputs are frozen as files with hashes. Intervals are 95\% percentile intervals from 2,000 bootstrap resamples of the natural unit: test articles for Chinese text, tablets for Sumerian, books for English, characters or phonetic series for the character analyses. Runs interrupted by machine restarts were resumed from saved state without change of criteria; each case is recorded with its result.
+\textbf{Registration and statistics.} Each registered test has a protocol in the repository, committed before its code, that states the data, the single change, the endpoints, the decision rule and the resource ceiling. Outputs are frozen as files with hashes. Four results of the main text are measurements made in development and were not registered: what two past signs say together (Fig.~\ref{fig:interactions}), the network given a limited context (Fig.~\ref{fig:scale}c), the count of arithmetic operations (Fig.~\ref{fig:scale}d) and the trial of attention. The sorting of the network's lead by what a passage has shown is an analysis of frozen per-token losses made afterwards. Two parts that we carry forward did not meet the rule registered for their adoption (the learner of many views, E64; the better use of memory and the passage superposed, E68 to E70); each was the better learner on every text scored, and Extended Data Table~1 records the outcome of the rule. The steps of the field (E72, E73, E75 to E78) were all measured on tokens $2^{25}$ to $2^{26}$ of one text; the pass over the whole text (E74) is the test that does not share that stretch. Intervals are 95\% percentile intervals from 2,000 bootstrap resamples of the natural unit: test articles for Chinese text, tablets for Sumerian, books for English, characters or phonetic series for the character analyses, and blocks of 4,096 signs for differences of per-token losses. Reading tests report the median over faces or pages with the share of pages above a bar and the lowest page, because their failures are few and complete. Each network trained here was trained once, with one seed. Runs interrupted by machine restarts were resumed from saved state without change of criteria; each case is recorded with its result.
 
-\textbf{Text.} Chinese: a pinned shard of Chinese Wikipedia; $2^{23}$ training characters, $2^{18}$ test and $2^{18}$ development characters from disjoint articles; every model predicts over 22,298 characters with an exact softmax or an exact mixture. Sumerian: SumTablets\cite{sumtablets}. English: novels of the LAMBADA collection, split by book.
+\textbf{Text.} Chinese: a pinned shard of Chinese Wikipedia; $2^{23}$ training characters, $2^{18}$ test and $2^{18}$ development characters from disjoint articles; every model predicts over 22,298 characters with an exact softmax or an exact mixture. Sumerian: SumTablets\cite{sumtablets}. English: WikiText-2\cite{wikitext} for the reading tests, the layers of signs and the learner of many views; novels of the LAMBADA collection\cite{lambada}, split by book, for the two first tests of the count reader (E3 and E5).
 
 \textbf{Count system.} Modified Kneser--Ney counts of orders one to four over visual units; a recency-weighted cache of the window; exact-match induction on the longest earlier occurrence of the last one to three units; seven mixture weights by match length and a floor for unseen units, fitted by expectation--maximization on the development stream. Costs are processor seconds of the building and fitting processes.
 
-\textbf{Neural models.} A causal transformer of width 128 with four layers and a context of 64, with a lexicon that is a table, a convolutional reader of 32$\times$32 cells rendered from Noto Sans CJK, both, or summed embeddings of radical and component codes. One pass is 4,096 updates of 32 windows.
+\textbf{Neural models.} A causal transformer of width 128 with four layers and a context of 64, with a lexicon that is a table, a convolutional reader of 32$\times$32 cells rendered from Noto Sans CJK, both, or summed embeddings of radical and component codes. One pass is 4,096 updates of 32 windows. Training used AdamW (learning rate $10^{-3}$, $\beta=(0.9,0.98)$, weight decay 0.01) with 200 updates of warm-up and a cosine schedule over the run, one seed, three processor threads. The run of \nTPasses{} passes has one schedule over its 40,960 updates, so its first pass (\nTFirstBits) is not the run whose schedule is one pass (\nArmT). The Sumerian network is the same design and recipe on SumTablets (0.88 million parameters; 4,096 updates of 32 windows, two passes over $2^{22}$ signs).
 
 \textbf{Learning-curve law.} Least squares for $L(n)=h+A\,n^{-\gamma}$ on the six registered sizes. If two learners follow such curves with constants $A_1$, $A_2$ and a common exponent $\gamma$, the second needs $(A_2/A_1)^{1/\gamma}$ times the text of the first at every quality; with exponents $\gamma_1>\gamma_2$ the factor is $(A_2/A_1)^{1/\gamma_2}\,n^{\gamma_1/\gamma_2-1}$, which grows without bound. Both statements are proved, as is the fact that for a quality strictly between two floors the learner with the lower floor needs a finite amount of text and the other is above it at every amount.
 
@@ -56,7 +57,7 @@ Language models learn from the identities of symbols, by gradient descent over m
 \textbf{Lines.} A line image is 32 rows with the baseline at a fixed row. Atoms are runs of inked columns; a run wider than 13 columns is cut at each lowest point of its column profile below 0.45 of its mean. A piece is one to four neighbouring atoms, at most 40 columns, within a word (a word gap is a gap above the Otsu cut of the page's gap widths). Each piece is centred in a 32$\times$32 cell in the line's frame and described by the eye; prototypes are the reader's characters in the same frame. A beam over atoms (width 24, eight signs per piece) maximises $\sum_i[\beta\,\mathrm{sim}_i\,\mathrm{ink}_i/\overline{\mathrm{ink}}+\log q(c_i\mid c_{i-3..i-1})]$. Pieces matching at 0.97 or more are one form; the page rule runs with a sign allowed to several forms; the mean description of each sign's pieces is added as an example and the lines are read once more. A page whose measured slant is 0.05 or more is first sheared upright about the baseline. In the second test a wide run is cut at every lowest point below 0.8 of its mean and at least once, a piece is up to six atoms, and the word gap is where two normal distributions fitted to the page's gap widths by EM are equally likely.
 
 \ifdefined\nCamMedium
-\textbf{Photographed pages.} The ground $g_0$ is the grey page under a running maximum of 31 pixels and a Gaussian blur; ink is $(g_0-g)/g_0$ divided by its 99.5th percentile. Grain $\nu$ is the median absolute difference of horizontally neighbouring pixels over $0.6745\sqrt2$; where it exceeds 4\% of the darkness of the print the page is first blurred by a Gaussian of width $\nu/(2\sqrt\pi\cdot0.04)$ in those units. Tilt is the turn within $\pm5^\circ$ (steps of $0.25^\circ$, then $0.05^\circ$) that maximises the summed squared difference of neighbouring row sums. For each floor $f\in\{0.2,0.3,0.4,0.5\}$ ink becomes $\mathrm{clip}((x-f)/0.3,0,1)$; lines are runs of rows holding more than 4\% of the ink of the 95th-percentile row (runs nearer than a quarter of a typical run joined, runs shorter than two fifths dropped), each strip reaching halfway to its neighbours; and the first six lines are read once. The floor with the highest mean log-probability per sign is kept. In the search a run with less than 4\% of an average character's ink may be passed over at $\beta$ times its share of ink; word gaps come from the gaps between the other runs, capped at their 97th percentile. The test's camera is a program: paper at grey level 225 and print at 30, turned by $1^\circ$, $-2^\circ$ or $3.5^\circ$, blurred by a Gaussian of width 0.6, 1.0 or 1.5 pixels, darkened from one corner to the opposite one by up to 15\%, 30\% or 45\%, with independent normal grain of standard deviation 6, 12 or 20 grey levels.
+\textbf{Pages damaged as a camera damages them.} The ground $g_0$ is the grey page under a running maximum of 31 pixels and a Gaussian blur; ink is $(g_0-g)/g_0$ divided by its 99.5th percentile. Grain $\nu$ is the median absolute difference of horizontally neighbouring pixels over $0.6745\sqrt2$; where it exceeds 4\% of the darkness of the print the page is first blurred by a Gaussian of width $\nu/(2\sqrt\pi\cdot0.04)$ in those units. Tilt is the turn within $\pm5^\circ$ (steps of $0.25^\circ$, then $0.05^\circ$) that maximises the summed squared difference of neighbouring row sums. For each floor $f\in\{0.2,0.3,0.4,0.5\}$ ink becomes $\mathrm{clip}((x-f)/0.3,0,1)$; lines are runs of rows holding more than 4\% of the ink of the 95th-percentile row (runs nearer than a quarter of a typical run joined, runs shorter than two fifths dropped), each strip reaching halfway to its neighbours; and the first six lines are read once. The floor with the highest mean log-probability per sign is kept. In the search a run with less than 4\% of an average character's ink may be passed over at $\beta$ times its share of ink; word gaps come from the gaps between the other runs, capped at their 97th percentile. The test's camera is a program: paper at grey level 225 and print at 30, turned by $1^\circ$, $-2^\circ$ or $3.5^\circ$, blurred by a Gaussian of width 0.6, 1.0 or 1.5 pixels, darkened from one corner to the opposite one by up to 15\%, 30\% or 45\%, with independent normal grain of standard deviation 6, 12 or 20 grey levels.
 
 \fi
 \fi
@@ -65,7 +66,7 @@ Language models learn from the identities of symbols, by gradient descent over m
 
 \fi
 \ifdefined\nMixEn
-\textbf{View mixer.} Signs are characters. The tree: for each sign the counts of its left and right neighbours over the training text are folded to 64 numbers a side by a fixed random map (neighbours weighted by one over the root of their frequency); a group of signs is laid along its first principal direction, found by twelve multiplications, and cut where its mass halves. The code by shape uses each glyph's 32$\times$32 picture along the 64 principal directions of all pictures in place of the neighbour counts. A cell holds a check byte and two counts up to 30; after an answer its count rises by one and the other count, if above two, is halved and raised by one. A view's unit computes $w_s z+b_s$ from the estimate $z$ it refines, in log odds, with $w_s,b_s$ chosen by the cell's pair of counts $s$; the views of the last $k$ signs refine one another in order of $k$ and the rest refine the view of the last two. Three units add all views, each with weights chosen by a small context (the question; how many of the chain's views have met their context and how long the match is; a class of the last sign), a fourth adds the three, and two tables indexed by the question, and by the question and the last sign, map the result to a probability by interpolation; the output is half the units' probability plus shares of 0.2 and 0.3 of the tables'. Steps are 0.002 and 0.004 times the error times the input. Chinese: the last 1 to 5 signs; skips; the eight content signs last met (all but the 200 most frequent), alone and with the last sign; within the passage (to the last line end) and within the current 4,096 signs: what stands there, what followed the last sign, what followed the last two; a match from four signs. English: the last 1 to 8 characters; skips; the word so far alone and with one and two words before; passage views with the word so far in place of the last two characters; a match from eight. Tables have $2^{24}$ cells a view ($2^{26}$ for the larger Chinese views). In the frozen arm no cell or weight changes after the training text, so its passage views do not count either; the registered description said they would, and the arm is therefore harsher than registered. The reference is zpaq 7.15, method 5, as the difference between coding the training text with and without the test text after it. Characters of the test text that the training text never showed are one sign to the learner and are each charged a further $\log_2 1{,}114{,}112=20.09$ bits, the cost of naming them (\nMixUnknownEn{} English and \nMixUnknownMm{} of MiniMind's; not in the registered protocol). The join with MiniMind as registered gave each token the learner's bits for its characters. That is not a model: MiniMind's tokens are pieces of bytes, one token can begin another and a rare character is several tokens, so such numbers sum to more than one over the next tokens, and the learner is credited too much (the registered computation gave a gain of \nMixJoinInvalid). The join reported is between MiniMind and the same learner with MiniMind's 6,400 tokens as its signs, mixed with a share of 0.2 for the learner; both parts then give every next token a probability that sums to one.
+\textbf{View mixer (the learner of many views).} In the terms of data compression this is context mixing with indirect counts\cite{paq,knoll}, run over the signs of a script and not over bits. Signs are characters. The tree: for each sign the counts of its left and right neighbours over the training text are folded to 64 numbers a side by a fixed random map (neighbours weighted by one over the root of their frequency); a group of signs is laid along its first principal direction, found by twelve multiplications, and cut where its mass halves. The code by shape uses each glyph's 32$\times$32 picture along the 64 principal directions of all pictures in place of the neighbour counts. A cell holds a check byte and two counts up to 30; after an answer its count rises by one and the other count, if above two, is halved and raised by one. A view's unit computes $w_s z+b_s$ from the estimate $z$ it refines, in log odds, with $w_s,b_s$ chosen by the cell's pair of counts $s$; the views of the last $k$ signs refine one another in order of $k$ and the rest refine the view of the last two. Three units add all views, each with weights chosen by a small context (the question; how many of the chain's views have met their context and how long the match is; a class of the last sign), a fourth adds the three, and two tables indexed by the question, and by the question and the last sign, map the result to a probability by interpolation; the output is half the units' probability plus shares of 0.2 and 0.3 of the tables'. Steps are 0.002 and 0.004 times the error times the input. Chinese: the last 1 to 5 signs; skips; the eight content signs last met (all but the 200 most frequent), alone and with the last sign; within the passage (to the last line end) and within the current 4,096 signs: what stands there, what followed the last sign, what followed the last two; a match from four signs. English: the last 1 to 8 characters; skips; the word so far alone and with one and two words before; passage views with the word so far in place of the last two characters; a match from eight. Tables have $2^{24}$ cells a view ($2^{26}$ for the larger Chinese views). In the frozen arm no cell or weight changes after the training text, so its passage views do not count either; the registered description said they would, and the arm is therefore harsher than registered. The reference is zpaq 7.15, method 5, as the difference between coding the training text with and without the test text after it. Characters of the test text that the training text never showed are one sign to the learner and are each charged a further $\log_2 1{,}114{,}112=20.09$ bits, the cost of naming them (\nMixUnknownEn{} English and \nMixUnknownMm{} of MiniMind's; not in the registered protocol). The join with MiniMind as registered gave each token the learner's bits for its characters. That is not a model: MiniMind's tokens are pieces of bytes, one token can begin another and a rare character is several tokens, so such numbers sum to more than one over the next tokens, and the learner is credited too much (the registered computation gave a gain of \nMixJoinInvalid). The join reported is between MiniMind and the same learner with MiniMind's 6,400 tokens as its signs, mixed with a share of 0.2 for the learner; both parts then give every next token a probability that sums to one.
 \fi
 
 \textbf{The eye.} Along each axis of a glyph's cell a position is re-expressed as the share of the ink that lies before it. The gradient of the image in those coordinates is split by direction, and each direction is pooled locally. Each sign is known in one form, its printed cell. A cell is read as the sign whose description is nearest, and the sixteen nearest are the candidates among which context chooses. No weight is trained. The design was fixed on six development faces, and every registered test used faces fetched for it afterwards (Supplementary Note~\ref{sn:eye}).
@@ -74,13 +75,13 @@ Language models learn from the identities of symbols, by gradient descent over m
 
 \textbf{Field of meaning images.} Each sign has an image, a vector that starts as its company: the counts of its left and right neighbours folded by a fixed random map to 64, 128 or 256 numbers a side. After each sign the field at each of four time scales (about 2, 10, 50 and 200 signs) is multiplied by its decay and the image of the sign is added, so the field is the superposition of the past signs' images weighted by the decay raised to their age. At every question of the code a linear unit reads the field and adds its output, in log odds, to the evidence of the counted views; a second unit is chosen by the kind of the last sign or, in the last form tested, the field is first multiplied by gains that belong to the last sign. Each unit steps down its own loss after each answer. Where images are learned, the images of the last sixteen signs each take one step along the gradient of the readouts' loss, which is the sign's share in the field times what the readouts asked of the field; nothing is propagated through time or through another unit. The learner at the full scale uses 128 numbers a side with units by kind of last sign; gains set by the last sign, at 256 a side, were tested on the first $2^{26}$ tokens (Supplementary Note~\ref{sn:network}).
 
-\textbf{What two past signs say together.} This is a measurement of the text made in development, not a registered test. For two past positions $i<j$ signs back, three models of the kind of the next sign are fitted on one stretch of text and scored on another: one that sees neither sign; the best model whose score is a term for the sign at $i$ plus a term for the sign at $j$, with no term for the three together, fitted by iterative proportional fitting; and the table of the two signs together, backed off to the sum where the pair is rare. Fig.~\ref{fig:interactions}a is the loss of the first less the loss of the table, and Fig.~\ref{fig:interactions}b the loss of the sum less the loss of the table. A kind is the first six turns of a sign's path in the learner's tree, about one sixty-fourth of the text, with the tree built from near company (the signs beside a sign, which gives kinds of place) or from far company (the signs 8 to 64 places away, which gives kinds of topic); for English, the 63 commonest characters and one kind for the rest. The numbers that a description needs are the canonical correlations of the table of contexts against continuations, found on one stretch and measured on another. The theorem used is that a score over the past is a linear reading of the superposed image of the past signs if and only if it is a sum of one term for each sign.
+\textbf{What two past signs say together.} This is a measurement of the text made in development, not a registered test. For two past positions $i<j$ signs back, three models of the kind of the next sign are fitted on one stretch of text and scored on another: one that sees neither sign; the best model whose score is a term for the sign at $i$ plus a term for the sign at $j$, with no term for the three together, fitted by iterative proportional fitting; and the table of the two signs together, backed off to the sum where the pair is rare. Fig.~\ref{fig:interactions}a is the loss of the first less the loss of the table, and Fig.~\ref{fig:interactions}b the loss of the sum less the loss of the table. Standard errors are of the mean difference over the signs scored, taken as independent. A kind is the first six turns of a sign's path in the learner's tree, at most 64 kinds of about one sixty-fourth of the text each (62 occur among the tokens), with the tree built from near company (the signs beside a sign, which gives kinds of place) or from far company (the signs 8 to 64 places away, which gives kinds of topic); for English, the 63 commonest characters and one kind for the rest. The numbers that a description needs are the canonical correlations of the table of contexts against continuations, found on one stretch and measured on another. The theorem used is that a score over the past is a linear reading of the superposed image of the past signs if and only if it is a sum of one term for each sign.
 
-\textbf{Comparison with a trained network.} MiniMind's released weights and tokenizer were used unchanged. The slice is 262,144 characters of its training file, \nScaleBefore{} million characters in; the learner reads the file once in order and is scored on each sign of the slice before learning from it. The join is over the same events: both parts give every next token a probability, and the two are mixed with one share for the learner, chosen on development text before the slice. Arithmetic on a token counts a multiply-add, a comparison, a table read or a hash step as one operation; the network's count is of its matrix products for one forward pass (reading) and three times that for a step of training, without normalisation, the softmax or the optimizer. In the test of reach the network is given only the last $k$ tokens of the passage. A softmax attention over the last 64 signs, with its weights set by the last sign's query against each earlier sign's key and a learned score for each distance, was tried beside the field's time scales on the first $2^{24}$ tokens in development and not registered. Training a network beside the learner was run once on a workstation with a graphics processor: its held-out text turned out to be English where its training text was Chinese, and its decision was withdrawn; the repeat, with held-out lines chosen by a hash of their text, is registered and not yet run.
+\textbf{Comparison with a trained network.} MiniMind's released weights and tokenizer were used unchanged. The slice is 262,144 characters of its training file, \nScaleBefore{} million characters in; the learner reads the file once in order and is scored on each sign of the slice before learning from it. The join is over the same events: both parts give every next token a probability, and the two are mixed with one share for the learner, chosen on development text before the slice. To place the network's lead, each token of the slice is put in one class by what its passage (a line of the file) has shown before it: new to the passage; met before after the same token as now (the pair repeats), with the token before that the same as well or not; or met before but never after the token it follows now. The two frozen per-token losses are then averaged within each class; nothing is fitted. The pointer tried for the last class gives each token already in the passage a weight that falls with its age and rises with the count of the pair it would form with the last token, and is mixed with the learner by a share that depends on how much of the passage has been read; its shares were fitted on one stretch of the text and its gain read on another, in development. Arithmetic on a token counts a multiply-add, a comparison, a table read or a hash step as one operation; the network's count is of its matrix products for one forward pass (reading) and three times that for a step of training, without normalisation, the softmax or the optimizer. The count is made from the programs and is not a measurement of time or energy: the learner's pass over the text took \nFullHours{} hours on one processor core with \nFullPeak{} GB of memory, and the network's pretraining about 1.2 hours on one graphics processor by its authors' account. In the test of reach the network is given only the last $k$ tokens of the passage. A softmax attention over the last 64 signs, with its weights set by the last sign's query against each earlier sign's key and a learned score for each distance, was tried beside the field's time scales on the first $2^{24}$ tokens in development and not registered. Training a network beside the learner was run once on a workstation with a graphics processor: its held-out text turned out to be English where its training text was Chinese, and its decision was withdrawn; the repeat, with held-out lines chosen by a hash of their text, is registered and not yet run. On the same held-out lines the learner with every adopted step of the field, frozen after one pass over the training lines, is to be compared at equal quality with a network of MiniMind's shape trained on them (E79, registered; running on one processor core of that workstation and not read when this was written).
 
 \textbf{Dataset.} ILM-Etym is built by scripts in the repository from the Unihan database, the CJKV ideographic description sequences, Make Me a Hanzi, Wiktionary through Wiktextract\cite{wiktextract}, the Shuowen Jiezi data of shuowen.org, EVOBC, OBIMD, the Thesaurus Linguae Aegyptiae and SumTablets. Each source keeps its own file and licence. Three copyrighted dictionaries supplied by the project's owner were parsed into the same shapes and are kept out of the public repository. The collection of R.~Sears (hanziyuan.net) is not included, because the site asks not to be crawled.
 
-\textbf{Proofs.} Lean~4.12 with Mathlib; the axiom audit is committed with the proofs.
+\textbf{Proofs.} Lean~4.12 with Mathlib; the axiom audit is committed with the proofs. The library holds \nLeanResults{} results in \nLeanModules{} modules, all audited; the \nLeanUsed{} counted in the text are those of the modules this article uses, and the other \nLeanCompanion{} concern a writer that answers from a pictured page, which is companion work.
 \par}
 
 
@@ -92,87 +93,56 @@ Language models learn from the identities of symbols, by gradient descent over m
 \textbf{Test} & \textbf{Question registered before the test} & \textbf{Outcome} \\
 \midrule
 E3 & Does a transformer given 16 times the count reader's training budget match it on English? & No: 17.1\% of next words against 22.3\% \\
+E4 & Does a pixel lexicon beat a table for Chinese? & No overall ($+$1.32 bits); yes on unseen characters ($-$19.8 bits) \\
 E5 & Is the pixel advantage in English on inflected forms? & No: $-$0.001 nats ($-$0.060 to 0.049); the gain is on words seen 10 to 999 times \\
 E6 & Can the count memory be pruned at matched quality? & Yes: 7.3 times smaller; loss $-$0.0002 nats ($-$0.0039 to $+$0.0035) \\
 E7 & Does a copy gate that sees page statistics help? & No: no score moved beyond its interval \\
-E4 & Does a pixel lexicon beat a table for Chinese? & No overall ($+$1.32 bits); yes on unseen characters ($-$19.8 bits) \\
 E11 & Does a pixel model add more to counts than a table model does? & No overall ($+$0.062 bits; 0.044 to 0.083); yes on unseen characters ($-$6.7 bits) \\
-E11b & Does a two-million-parameter transformer given ten scheduled passes reach the count memory on Chinese Wikipedia? & No: \nTLastBits{} against \nKNBits{} after \nTLastCPU{} CPU-seconds of training; by the protocol, more than 950 times the memory's cost \\
+E11b & Does a two-million-parameter transformer given ten scheduled passes reach the count memory on Chinese Wikipedia? & It ends level with it and not below: \nTLastBits{} against \nKNBits{} after \nTLastCPU{} CPU-seconds of training (difference $\nTMinusKN$; $\nTMinusKNLo$ to $\nTMinusKNHi$). By the protocol's accounting in wall-clock time the ratio is reported as more than 950; in CPU-seconds it is more than \nFrontZhLower{} \\
 E12a & Does the pixel reader survive a change of typeface? & No: $+$4.8 bits in a serif face \\
 E12b & Does training on text discover radicals? & No: nearest-neighbour radical accuracy is 77\% for raw pixels, 75\% untrained, 66\% trained \\
+E12c & Does a reader of two characters per position stay within 0.2 bits of the one-character reader? & Yes: \nChunkGain{} bits better with half the body positions per character \\
+E12d & Does training the pixel lexicon on several faces make it independent of the face? & No: \nMultiGap{} bits lost in an unseen serif face (one training face: \nMultiGapOne; bar 0.5) after \nMultiHours{} hours of training \\
 E12e & Is nearest-shape recognition enough for a two-part reader? & No: $+$1.41 bits against a bar of 0.5 \\
+E13 & Does a lexicon that reads glyphs beat a table on unseen and rare cuneiform signs, and find sign families? & Yes: $-$\nCunGlyphUnseen{} and $-$\nCunGlyphRare{} bits per sign (6 and 48 targets); families at \nCunFamily\% against a base rate of \nCunFamilyBase\%; worse by \nCunGlyphMid{} bits on signs seen 100 to 999 times \\
 E14 & Do a page cache and exact-match copying pay at the level of the sign? & Yes: $-$0.218 bits in Chinese, $-$0.090 in cuneiform \\
 E14d & Does longest-match copying add more? & No: $-$0.000 bits; not adopted \\
+E15 & Does a learned correction add to the count system? & Table: no (\nTiltTable{} bits against \nTiltBase). Pixels: yes by the rule, by \nTiltPixelGain{} bits (\nTiltPixelGainLo--\nTiltPixelGainHi) for \nTiltCPU{} CPU-seconds; inside the hybrid pixels beat the table by \nTiltUnseen{} bits on unseen characters and \nTiltRare{} on rare ones \\
 E17 & Is the change of form learnable for unseen characters? & Yes: 25.6 times raw pixels for seal, 5.6 for clerical \\
 E17 & Does the modern memory read a seal page within 1 bit? & No: $+$3.45 bits \\
 E18 & Can word boundaries be found from counts of letters alone? & Yes: boundary F1 0.78 against 0.39 for the best baseline \\
-\ifhaveread
 E19 & Does context read what shape alone cannot, on both pages? & \nReadDecisionContext: seal \nReadSealBoth\% against \nReadSealShape\% and \nReadSealContext\%; clerical \nReadClericalBoth\% against \nReadClericalShape\% and \nReadClericalContext\% \\
 E19 & Is the seal page then read within 1 bit? & \nReadDecisionSeal: $+$\nReadSealAbove{} bits \\
-\fi
 E20 & Does the phonetic part of a character carry its sound? & Yes: \nSoundMandarinBits{} bits of the Mandarin syllable \\
 E20 & Is the hint sharper for older stages of the language? & No: the share of uncertainty removed is \nSoundOldMinusMandarin{} points lower for Old Chinese than for Mandarin \\
 E21 & Can the order of seven stages be recovered from shape? & Partly: exact for the six historical stages; rank \nChronoSevenRank{} of \nChronoSevenOrders{} with print added \\
 E22 & Does a power law fixed in advance predict larger count memories? & Within 0.06 bits at three sizes; the fourth exceeded the memory ceiling \\
-\ifdefined\nHardSeal
+E23 & Do radical classes help a learner that only counts? & Yes by the rule, by 0.003 bits ($-$0.005 to $-$0.002): too small to matter \\
 E24 & Does pooling a sign's occurrences by hard votes help reading? & No: the seal page falls to \nHardSeal\% and the clerical page to \nHardClerical\% \\
-\fi
-\ifdefined\nDecipherSeal
-E27 & Does decipherment by expectation--maximization with a shape prior help? & \nDecipherDecision: seal \nDecipherSeal\% and clerical \nDecipherClerical\% read; seal page within 1 bit: \nDecipherSealBar{} ($+$\nDecipherSealAbove) \\
-\fi
-\ifdefined\nMeaningVote
 E25 & Do meaning images built by counting agree with the meaning part of a shape? & No by the registered measure (\nMeaningBits{} bits); neighbours name the part for \nMeaningVote\% against \nMeaningMajority\% by chance \\
-\fi
-\ifdefined\nClassGain
 E26 & Do classes of similar meaning help a learner that only counts? & Yes, by \nClassGain{} bits (\nClassGainSmall{} with $2^{18}$ characters): too small, and shrinking with data \\
-\fi
-\ifdefined\nSoftGain
+E27 & Does decipherment by expectation--maximization with a shape prior help? & \nDecipherDecision: seal \nDecipherSeal\% and clerical \nDecipherClerical\% read; seal page within 1 bit: \nDecipherSealBar{} ($+$\nDecipherSealAbove) \\
 E28 & Does reading contexts by meaning class raise the learning exponent? & \nSoftExponent: a gain of \nSoftGain{} bits at full data \\
-\fi
-\ifdefined\nCorpusGain
 E29 & Does copying from the whole training text at any length raise the exponent? & \nCorpusExponent: a gain of \nCorpusGain{} bits at $2^{23}$ characters against \nCorpusGainSmall{} at $2^{18}$; exponent \nCorpusGamma{} against \nCorpusGammaBase \\
-\fi
-\ifdefined\nSuffixGainD
-E31 & Does copying at every length keep its lead as the text grows to $2^{26}$ characters? & \nSuffixDecision: gains of \nSuffixGainA, \nSuffixGainB, \nSuffixGainC{} and \nSuffixGainD{} bits; \nSuffixBits{} against \nSuffixBase{} bits per character \\
-\ifdefined\nSuffixTwiceBits
-E36 & Does the lead still grow with the copy memory over $2^{27}$ characters? & Yes: \nSuffixTwiceBits{} bits per character (predicted at most 5.04), \nSuffixTwiceGain{} below the count system and \nSuffixTwiceOverHalf{} below E31 \\
-\fi
-\fi
-\ifdefined\nEyeSerifContextTokens
-\ifdefined\nChunkGain
-E12c & Does a reader of two characters per position stay within 0.2 bits of the one-character reader? & Yes: \nChunkGain{} bits better with half the body positions per character \\
-\fi
-\ifdefined\nMultiGap
-E12d & Does training the pixel lexicon on several faces make it independent of the face? & No: \nMultiGap{} bits lost in an unseen serif face (one training face: \nMultiGapOne; bar 0.5) after \nMultiHours{} hours of training \\
-\fi
 E30 & Does a layer trained on seven faces read unseen faces? & Print with context, yes (99.1\% of tokens); by the registered bars no; cursive faces no \\
+E31 & Does copying at every length keep its lead as the text grows to $2^{26}$ characters? & \nSuffixDecision: gains of \nSuffixGainA, \nSuffixGainB, \nSuffixGainC{} and \nSuffixGainD{} bits; \nSuffixBits{} against \nSuffixBase{} bits per character \\
+E32 & Is feeling readable from meaning images built by counting? & Yes at this size: area under the curve \nValenceAUC{} (\nValenceLo--\nValenceHi) on \nValenceHeld{} held-out characters; \nValenceShuffled{} with the images shuffled \\
 E33 & Does one trained layer read print, handwriting and old scripts? & No: handwriting \nNetHandContextTokens\% of tokens with context (bar missed); one of six historic stages \\
+E34 & Does tilting the count memory by an image of the page help? & \nPageDecision: \nPageGain{} bits at $2^{23}$ characters (\nPageGainSmall{} at $2^{19}$, \nPageGainMid{} at $2^{21}$); shuffled images $-$\nPageShuffled; as an added expert \nPageMixture \\
+E36 & Does the lead still grow with the copy memory over $2^{27}$ characters? & Yes: \nSuffixTwiceBits{} bits per character (predicted at most 5.04), \nSuffixTwiceGain{} below the count system and \nSuffixTwiceOverHalf{} below E31 \\
+E38 & Does the sum of two characters' meaning images predict the word's? & Yes: first of \nComposeWords{} for \nComposeSum\% of words against \nComposeSingle\% (difference \nComposeGainLo--\nComposeGainHi{} points); predicted sizes not reached; the product gives \nComposeProduct\% \\
 E39 & Does an eye with no trained weight replace it? & By the bars no (serif \nEyeSerifContextAbove{} bits; bar 0.10). From stored means it names \nEyeHandExamplesImages\% of handwritten and \nEyeOracleExamplesImages\% of oracle-bone characters (the trained network \nNetHandAloneImages\% and \nNetOracleAloneImages\%) \\
-\fi
-\ifdefined\nFreshFaces
 E40 & Does keeping where the ink sits help, on \nFreshFaces{} faces never scored? & Yes on \nFreshBetter; median \nFreshContext\% of tokens with context; predictions of 97\% and of 35 faces within 0.2 bits failed (\nFreshWithin) \\
-\fi
-\ifdefined\nPoolMedian
 E41 & Does adding up in-context probabilities over a page help? & No: the two best faces fall from 98\% to 94\%; the base rate is counted at every occurrence \\
 E42 & Does adding up ratios to the base rate help? & Median \nPoolMedianBefore\% to \nPoolMedian\%, \nPoolBetter{} faces better; \nPoolWorse{} worse, three collapse; two of three predictions failed \\
-\ifdefined\nRateMedian
 E45 & Is the right base rate the reader's own average on the page? & \nRateDecision: \nRateBetter{} of \nRateFaces{} faces read better, \nRateWorse{} worse; median \nRateMedianBefore\% to \nRateMedian\%; fresh faces \nRateFreshBefore\% to \nRateFresh\% \\
-\fi
-\ifdefined\nHandSettled
 E46 & Does the reader get used to one person's handwriting? & Yes: \nHandFirst\% to \nHandSettled\% of handwritten tokens (median of \nHandPages{} pages), every page gaining; all within 0.50 bits \\
-\fi
-\ifdefined\nDecUpright
 E47 & Does the unchanged model learn and read English? & By the bars no: copy memory $-$\nEnCopyGain{} bits but the page image only $-$\nEnPageGain; median upright face \nEnUpright\% against 98\%. Italics read worse, as predicted \\
 E48 & Does removing the slant measured from the page read italics? & No: every italic better, median \nSlantItalicBefore\% to \nSlantItalicAfter\% against 95\%; re-centring harmed Chinese punctuation (\nSlantChineseBefore\% to \nSlantChineseAfter\%) \\
-E49 & Does letting the page decide read faces never seen? & Yes: upright \nDecUprightBefore\% to \nDecUpright\%, italic \nDecItalicBefore\% to \nDecItalic\%, script and display \nDecScriptBefore\% to \nDecScript\%, Chinese \nDecChineseBefore\% to \nDecChinese\%. Failed: slant alone (\nDecItalicSlantBetter{} of \nDecItalicFaces{} italics), one face \nDecWorstFall{} points below its first reading, and the predicted failure on blackletter (\nDecBlack\%) \\
-\ifdefined\nLenLine
-E50 & How much page does the reader need, and does the slant belong in the rule? & One line: text faces \nLenLine\% (mean), \nLenLineShare\% of pages at 98\% or better; italics at four lines \nLenItalicWithout\% without the slant, \nLenItalicWith\% with. All five predictions held \\
-\fi
-\fi
-\fi
+E49 & Does letting the page decide read faces never seen? & Yes: upright \nDecUprightFirst\% at first reading (\nDecUprightBefore\% by the earlier rule of E45) to \nDecUpright\%; italic \nDecItalicFirst\% (\nDecItalicBefore\%) to \nDecItalic\%; script and display \nDecScriptFirst\% (\nDecScriptBefore\%) to \nDecScript\%; Chinese \nDecChineseFirst\% (\nDecChineseBefore\%) to \nDecChinese\%. Failed: slant alone (\nDecItalicSlantBetter{} of \nDecItalicFaces{} italics), one face \nDecWorstFall{} points below its first reading, and the predicted failure on blackletter (\nDecBlack\%) \\
 \bottomrule
 \end{tabularx}
-\caption*{\textbf{Extended Data Table 1 $|$ Registered tests and their outcomes.} Every test was written down with its decision rule before its code. Intervals are 95\%. Protocols and frozen results are in the repository under \texttt{references/}.}
+\caption*{\textbf{Extended Data Table 1 $|$ Registered tests and their outcomes.} Every test was written down with its decision rule before its code. Rows are in the order of the tests' numbers, which is roughly the order in which they were run; numbers that are missing belong to tests withdrawn before they were run or to development work. Intervals are 95\%. Protocols and frozen results are in the repository under \texttt{references/}.}
 \end{table*}
 
 \begin{table*}[t]
@@ -182,104 +152,35 @@ E50 & How much page does the reader need, and does the slant belong in the rule?
 \toprule
 \textbf{Test} & \textbf{Question registered before the test} & \textbf{Outcome} \\
 \midrule
-\ifdefined\nPoolMedian
-\ifdefined\nDecUpright
-\ifdefined\nPrintDecides
+E50 & How much page does the reader need, and does the slant belong in the rule? & One line: text faces \nLenLine\% (mean), \nLenLineShare\% of pages at 98\% or better; italics at four lines \nLenItalicWithout\% without the slant, \nLenItalicWith\% with. All five predictions held \\
 E51 & Does the page deciding read handwriting from print alone? & Yes: \nPrintFirst\% at first reading, \nPrintDecides\% after (median of \nPrintPages{} pages; lowest \nPrintLowest\%). Failed: from stored examples \nStoredDecides\% against 97\%; the earlier rule passed 50\% on three pages \\
-\fi
-\ifdefined\nOldPrint
 E52 & Are old scripts read from modern print by working the page out from what is certain? & By the bars no: median of six stages \nOldBefore\% to \nOldPrint\% (predicted 85\%); the stages filling half the page \nOldHardBeforeLow--\nOldHardBeforeHigh\% to \nOldHardLow--\nOldHardHigh\%; one stage \nOldWorstLoss{} points lower; stored examples \nOldStored\% (predicted 95\%) \\
-\fi
-\ifdefined\nLineUpright
 E53 & Are lines read when they are not cut into cells? & By the bar no: upright faces \nLineUpright\% (median; first reading \nLineUprightFirst\%; predicted 98\%), \nLineUprightShare\% of pages at 95\% or better (predicted 90\%); italics \nLineItalic\% (predicted 93\%) \\
-\fi
-\ifdefined\nCutUpright
 E54 & With more places to cut and word gaps from a mixture? & Yes: upright \nCutUpright\% (median), \nCutUprightShare\% of pages at 95\% or better; italic \nCutItalic\%. Failed: the gain over E53's reader on upright faces, \nCutGainUpright{} points against 2 \\
-\fi
-\ifdefined\nPageA
 E55 & Is a whole page image read at any size, the reader finding lines and letter size? & Yes: medians of \nPageSmall\%, \nPageA\%, \nPageB\% and \nPageC\% at 18, 28, 36 and 48 pixels on \nPageFaces{} faces never seen; all three predictions held \\
-\fi
-\ifdefined\nCamMedium
 E56 & Is a page read as a camera gives it: turned, blurred, shaded, grainy? & Yes: medians of \nCamClean\%, \nCamMild\%, \nCamMedium\% and \nCamHeavy\% at four levels of damage on \nCamFaces{} faces never seen; \nCamHeld{} of \nCamPredictions{} predictions held; the camera is a program \\
-\fi
-\ifdefined\nLayJoined
 E57 & Does the same count system over words, joined with the letter system, read English better? & Yes: \nLayJoined{} bits per character against \nLayLetters{} ($-$\nLayGain); with meaning images over the page's words \nLayImage; five of five predictions held \\
-\fi
-\ifdefined\nSignGain
 E58 & Does a layer above the character help in Chinese as the word layer does in English? & No, as predicted: $-$\nSignGain{} bits per character (\nSignChars{} to \nSignJoined); \nSignHeld{} of four predictions held (signs cover \nSignInside\% of the text, 60\% predicted) \\
-\fi
-\ifdefined\nPixSansJoined
 E59 & Is the language learned from page images alone, with no character codes? & \nPixDecision{} by the registered rule: own reading \nPixSerifJoined{} (serif) and \nPixSansJoined{} (sans) bits per character against \nPixSerifText{} and \nPixSansText{} for the learner given the text; \nPixHeld{} of \nPixPredictions{} predictions held \\
-\fi
-\ifdefined\nStrTokGain
-E67 & Can the learner find for itself the signs that structure a sentence, and count on them? & \nStrDecision: its marks help in all three tests ($-$\nStrZhGain, $-$\nStrTokGain, $-$\nStrMmGain{} bits per character) and are punctuation in each, but with characters on MiniMind's text the gain and its share of the hand-made gain (\nStrMmShare\%) are below the registered bars; \nStrHeld{} of \nStrPredictions{} predictions held \\
-\fi
-\ifdefined\nFourBits
-E63 & Does a reader of four characters per position stay within 0.3 bits of the one-character reader, at a quarter of the body positions? & Yes: \nFourBits{} bits per character, $+$\nFourMinusOne{} (\nFourMinusOneLo--\nFourMinusOneHi); $+$\nFourMinusTwo{} against two characters per position, as predicted; the predicted saving in seconds per update did not show on a crowded machine \\
-\fi
-\ifdefined\nCunFamily
-E13 & Does a lexicon that reads glyphs beat a table on unseen and rare cuneiform signs, and find sign families? & Yes: $-$\nCunGlyphUnseen{} and $-$\nCunGlyphRare{} bits per sign (6 and 48 targets); families at \nCunFamily\% against a base rate of \nCunFamilyBase\%; worse by \nCunGlyphMid{} bits on signs seen 100 to 999 times \\
-\fi
-\ifdefined\nPairJoined
 E60 & Do a released network and a one-pass memory, joined, read text new to both at least 0.8 bits below the network? & No by its bar: \nPairGain{} below (\nPairNetwork{} to \nPairJoined); below both parts; \nPairHeld{} of four predictions held \\
 E61 & Does a network trained beside the memory reach a given quality with less computation than the same network alone? & Registered; not run: it needs a graphics card \\
-\fi
-\ifdefined\nUnitUnit
 E62 & Does one unit that learns while it reads join network and memory better than a fixed share? & Yes: \nUnitUnit{} against \nUnitShare{} bits per character; four of four predictions held \\
-\fi
-\ifdefined\nMixEn
-E64 & Do many counted views, mixed by units that learn while they read, replace the count system? & \nMixDecision: \nMixEn, \nMixZh{} and \nMixMm{} bits per character (English, Chinese Wikipedia, MiniMind's text) against \nMixEnCounts, \nMixZhCounts{} and \nMixMmCounts; better than the count system on all three but by less than the registered 0.15 on Chinese Wikipedia; \nMixAbove{} above MiniMind on its own text, and \nMixJoinGain{} below it when joined (0.10 was predicted); \nMixHeld{} of \nMixPredictions{} predictions held \\
+E63 & Does a reader of four characters per position stay within 0.3 bits of the one-character reader, at a quarter of the body positions? & Yes: \nFourBits{} bits per character, $+$\nFourMinusOne{} (\nFourMinusOneLo--\nFourMinusOneHi); $+$\nFourMinusTwo{} against two characters per position, as predicted; the predicted saving in seconds per update did not show on a crowded machine \\
+E64 & Do many counted views, mixed by units that learn while they read, replace the count system? & \nMixDecision{} by the registered rule: \nMixEn, \nMixZh{} and \nMixMm{} bits per character (English, Chinese Wikipedia, MiniMind's text) against \nMixEnCounts, \nMixZhCounts{} and \nMixMmCounts; better than the count system on all three but by less than the registered 0.15 on Chinese Wikipedia; \nMixAbove{} above MiniMind on its own text, and \nMixJoinGain{} below it when joined (0.10 was predicted); \nMixHeld{} of \nMixPredictions{} predictions held. Carried forward all the same \\
 E65 & Does one pass over all of the baseline's text keep paying, and does the join with the network grow? & In part: the slice \nScaleSlice{} bits per character (\nScaleSliceSmall{} after 2\%), the steady fall failed; the join \nScaleJoinGain{} below MiniMind (0.057 before) \\
-\ifdefined\nGPUJoined
-E66 & Does a network trained beside an online memory reach a given quality sooner? & \nGPUOutcomes. Training was predominantly Chinese and evaluation was in English. The efficiency conclusion was withdrawn. E66b repeats the comparison on text drawn from the training distribution. With the same memory, the joint and plain endpoints scored \nGPUJoined{} and \nGPUPostJoin{}. \\
-\fi
-E68 & Does keeping a context's unbranched tail in one cell use the same memory better at the baseline's scale? & Half the memory as good as all of it; with all, \nUseFullStretch{} bits per token better (0.15 predicted) \\
-E69 & Does superposing what the passage's signs say lower the loss? & Yes, less than predicted: \nBagTok{} bits per token, \nBagChr{} per character (0.10 and 0.03 predicted) \\
-\ifdefined\nBuiltSlice
+E66 & Does a network trained beside an online memory reach a given quality sooner? & Withdrawn. The four predictions that could be tested held and the fifth could not be tested, but training was predominantly Chinese and evaluation was in English, so nothing follows about efficiency on text like the training text. With the same memory, the joint and plain endpoints scored \nGPUJoined{} and \nGPUPostJoin. E66b repeats the comparison on held-out lines drawn from the training distribution \\
+E67 & Can the learner find for itself the signs that structure a sentence, and count on them? & \nStrDecision: its marks help in all three tests ($-$\nStrZhGain, $-$\nStrTokGain, $-$\nStrMmGain{} bits per character) and are punctuation in each, but with characters on MiniMind's text the gain and its share of the hand-made gain (\nStrMmShare\%) are below the registered bars; \nStrHeld{} of \nStrPredictions{} predictions held \\
+E68 & Does keeping a context's unbranched tail in one cell use the same memory better at the baseline's scale? & Half the memory as good as all of it; with all, \nUseFullStretch{} bits per token better (0.15 predicted); \nUseHeld{} of \nUsePredictions{} predictions held, so not adopted by its rule; carried forward in E70 \\
+E69 & Does superposing what the passage's signs say lower the loss? & Yes, less than predicted: \nBagTok{} bits per token, \nBagChr{} per character (0.10 and 0.03 predicted); \nBagHeld{} of \nBagPredictions{} predictions held, so not adopted by its rule; carried forward in E70 \\
 E70 & Do the memory used better and the passage superposed, together over all of the baseline's text, bring the slice under 2.90? & No: \nBuiltSlice{} bits per character (\nBuiltSliceBase{} before), the first counting learner under 3; joined with the network \nBuiltJoinGain{} below it \\
-\fi
-\ifdefined\nFieldGain
 E72 & Does a field of the signs' vectors, decaying at several time scales and read by learned units, lower the loss at the scale of its test? & Yes: \nFieldGain{} bits per token (0.10 predicted), \nFieldOnBag{} on top of the passage superposed, growing; memory over its bound \\
-\fi
-\ifdefined\nLearnGain
 E73 & Does learning the field's vectors while reading add to the field at the scale of its test? & Yes: \nLearnGain{} bits per token against fixed vectors (0.06 predicted), \nLearnPlain{} against the plain learner; all four predictions held \\
-\fi
-\ifdefined\nWideGain
-E75 & Do wider vectors help the learned field at the scale of its test? & Yes: \nWideGain{} bits per token (0.02 predicted), growing; all three predictions held \\
-\fi
-\ifdefined\nFullSlice
 E74 & Does the learned field keep its gain over all of the baseline's text? & Yes: the slice at \nFullSlice{} bits per character (\nBuiltSlice{} before; MiniMind \nMiniOwn), \nFullStretch{} bits per token on the last stretch, not fading; \nFullHeld{} of \nFullPredictions{} predictions held, the cost prediction failed (\nFullCpuRatio{} times E70's CPU) \\
-\fi
-\ifdefined\nGainVsWide
+E75 & Do wider vectors help the learned field at the scale of its test? & Yes: \nWideGain{} bits per token (0.02 predicted), growing; all three predictions held \\
 E76 & Can each sign's gains replace the units by kind, and the memory saved buy width? & Yes: \nGainVsWide{} bits per token better in less than half the memory; all four predictions held \\
-\fi
-\ifdefined\nSignPairGain
 E77 & Do learned vectors for pairs of neighbouring signs, a second layer of signs in the field, add to it? & Yes: \nSignPairGain{} bits per token (0.04 predicted), not fading (\nSignPairThird{} then \nSignPairLast{} by quarters), for \nSignPairMoreGb{} GB more and no more time; all three predictions held \\
-\fi
-\ifdefined\nSvecGain
 E78 & Does a vector for each sign at each time scale help, and clearing the field where a passage ends? & Yes: \nSvecGain{} bits per token (0.02 predicted) and a further \nResetGain{} (0.008 predicted); the field is \nResetPlain{} below the plain learner; all four predictions held \\
-\fi
-\ifdefined\nSignPairGain
-E79 & At equal quality on held-out lines, how much arithmetic does a network of the baseline's shape need against the learner with every adopted step? & Registered; running on a workstation, one processor core; not yet read \\
-\fi
-\fi
-\fi
-\fi
-\ifdefined\nPageGain
-E34 & Does tilting the count memory by an image of the page help? & \nPageDecision: \nPageGain{} bits at $2^{23}$ characters (\nPageGainSmall{} at $2^{19}$, \nPageGainMid{} at $2^{21}$); shuffled images $-$\nPageShuffled; as an added expert \nPageMixture \\
-\fi
-\ifdefined\nComposeSum
-E38 & Does the sum of two characters' meaning images predict the word's? & Yes: first of \nComposeWords{} for \nComposeSum\% of words against \nComposeSingle\% (difference \nComposeGainLo--\nComposeGainHi{} points); predicted sizes not reached; the product gives \nComposeProduct\% \\
-\fi
-\ifdefined\nValenceAUC
-E32 & Is feeling readable from meaning images built by counting? & Yes at this size: area under the curve \nValenceAUC{} (\nValenceLo--\nValenceHi) on \nValenceHeld{} held-out characters; \nValenceShuffled{} with the images shuffled \\
-\fi
-E23 & Do radical classes help a learner that only counts? & Yes by the rule, by 0.003 bits ($-$0.005 to $-$0.002): too small to matter \\
-\ifdefined\nTiltPixel
-E15 & Does a learned correction add to the count system? & Table: no (\nTiltTable{} bits against \nTiltBase). Pixels: yes by the rule, by \nTiltPixelGain{} bits (\nTiltPixelGainLo--\nTiltPixelGainHi) for \nTiltCPU{} CPU-seconds; inside the hybrid pixels beat the table by \nTiltUnseen{} bits on unseen characters and \nTiltRare{} on rare ones \\
-\else
-E15 & Does a learned table correction add to the count system? & No after 1,024 updates: 5.8605 bits against 5.8601 \\
-\fi
+E79 & At equal quality on held-out lines, how much arithmetic does a network of the baseline's shape need against the learner with every adopted step, frozen? & Registered; running on one processor core of a workstation; not yet read \\
 \bottomrule
 \end{tabularx}
 \caption*{\textbf{Extended Data Table 1 (continued)}}
@@ -287,7 +188,13 @@ E15 & Does a learned table correction add to the count system? & No after 1,024 
 
 
 \head{Data and code availability}
-{\small Code, protocols, frozen results, proofs, trained weights and the open part of the dataset are in the project repository, \repo{datasets/ilm_etym}{datasets/ilm\_etym}, \repo{references}{references} and \repo{formal/ilm_theory}{formal/ilm\_theory}. The numbers and figures of this article are generated from the frozen result files by \repo{publication/ilm-theory/nature/make_figures.py}{make\_figures.py}.\par}
+{\small Code, protocols, frozen results, proofs, trained weights and the open part of the dataset are in the project repository, pinned at commit \texttt{\nCommit}: \repo{datasets/ilm_etym}{datasets/ilm\_etym}, \repo{references}{references} and \repo{formal/ilm_theory}{formal/ilm\_theory}. The numbers and figures of this article are generated from the frozen result files by \repo{publication/ilm-theory/nature/make_figures.py}{make\_figures.py}. MiniMind's weights, tokenizer and training text are its authors' release\cite{minimind}; the typefaces are from the Google Fonts repository; WikiText-2, the LAMBADA novels, SumTablets, EVOBC, OBIMD and the handwriting set are public under their own licences. Text parsed from three copyrighted dictionaries is not distributed.\par}
+
+\head{Use of AI tools}
+{\small Language-model assistants were used throughout this work under the direction of the authors: to write and run code, to draft and check the Lean proofs, and to draft text. Every number in the article is generated from a frozen result file by a script, every proof is checked by the Lean kernel, and an independent reading of the manuscript by a model that had seen none of the project was used as a referee's report. The authors take responsibility for the content.\par}
+
+\head{Author information}
+{\small The author list, affiliations, contributions, acknowledgements and the declaration of competing interests are to be entered by the corresponding author before submission.\par}
 
 {\fontsize{7.6}{8.8}\selectfont
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -295,16 +202,34 @@ E15 & Does a learned table correction add to the count system? & No after 1,024 
 \bibitem{rust} Rust, P. et al. Language modelling with pixels. In \textit{Proc. ICLR} (2023).
 \bibitem{tai} Tai, Y., Liao, X., Suglia, A. \& Vergari, A. PIXAR: auto-regressive language modeling in pixel space. In \textit{Findings of ACL} (2024).
 \bibitem{chai} Chai, Y. et al. Autoregressive pre-training on pixels and texts. In \textit{Proc. EMNLP} (2024).
-\bibitem{hand} AI.FREE Team. Traditional Chinese Handwriting Dataset (2020); https://github.com/AI-FREE-Team/Traditional-Chinese-Handwriting-Dataset.
+\bibitem{mikolov} Mikolov, T., Sutskever, I., Chen, K., Corrado, G. \& Dean, J. Distributed representations of words and phrases and their compositionality. In \textit{Advances in Neural Information Processing Systems} \textbf{26} (2013).
+\bibitem{levy} Levy, O. \& Goldberg, Y. Neural word embedding as implicit matrix factorization. In \textit{Advances in Neural Information Processing Systems} \textbf{27} (2014).
+\bibitem{kanerva} Kanerva, P. Hyperdimensional computing: an introduction to computing in distributed representation with high-dimensional random vectors. \textit{Cogn. Comput.} \textbf{1}, 139--159 (2009).
 \bibitem{kn} Kneser, R. \& Ney, H. Improved backing-off for m-gram language modeling. In \textit{Proc. ICASSP} 181--184 (1995).
 \bibitem{chen} Chen, S. F. \& Goodman, J. An empirical study of smoothing techniques for language modeling. \textit{Comput. Speech Lang.} \textbf{13}, 359--394 (1999).
-\bibitem{kuhn} Kuhn, R. \& De Mori, R. A cache-based natural language model for speech recognition. \textit{IEEE Trans. Pattern Anal. Mach. Intell.} \textbf{12}, 570--583 (1990).
-\bibitem{sumtablets} Simmons, C., Diehl Martinez, R. \& Jurafsky, D. SumTablets: a transliteration dataset of Sumerian tablets. In \textit{Proc. Workshop on Machine Learning for Ancient Languages} (2024).
+\bibitem{cleary} Cleary, J. G. \& Witten, I. H. Data compression using adaptive coding and partial string matching. \textit{IEEE Trans. Commun.} \textbf{32}, 396--402 (1984).
+\bibitem{willems} Willems, F. M. J., Shtarkov, Y. M. \& Tjalkens, T. J. The context-tree weighting method: basic properties. \textit{IEEE Trans. Inf. Theory} \textbf{41}, 653--664 (1995).
 \bibitem{paq} Mahoney, M. Adaptive weighing of context models for lossless data compression. Technical report CS-2005-16, Florida Institute of Technology (2005).
+\bibitem{knoll} Knoll, B. \& de Freitas, N. A machine learning perspective on predictive coding with PAQ8. In \textit{Proc. Data Compression Conference} 377--386 (2012).
 \bibitem{gln} Veness, J. \textit{et al.} Gated linear networks. In \textit{Proc. AAAI Conference on Artificial Intelligence} (2021).
 \bibitem{zinkevich} Zinkevich, M. Online convex programming and generalized infinitesimal gradient ascent. In \textit{Proc. International Conference on Machine Learning} 928--936 (2003).
+\bibitem{yamada} Yamada, H., Yamamoto, K. \& Saito, T. A nonlinear normalization method for handprinted kanji character recognition: line density equalization. \textit{Pattern Recognit.} \textbf{23}, 1023--1029 (1990).
+\bibitem{liu} Liu, C.-L., Nakashima, K., Sako, H. \& Fujisawa, H. Handwritten digit recognition: benchmarking of state-of-the-art techniques. \textit{Pattern Recognit.} \textbf{36}, 2271--2285 (2003).
+\bibitem{nagy} Nagy, G., Seth, S. \& Einspahr, K. Decoding substitution ciphers by means of word matching with application to OCR. \textit{IEEE Trans. Pattern Anal. Mach. Intell.} \textbf{9}, 710--715 (1987).
+\bibitem{ho} Ho, T. K. \& Nagy, G. OCR with no shape training. In \textit{Proc. International Conference on Pattern Recognition} \textbf{4}, 27--30 (2000).
+\bibitem{ocular} Berg-Kirkpatrick, T., Durrett, G. \& Klein, D. Unsupervised transcription of historical documents. In \textit{Proc. ACL} 207--217 (2013).
+\bibitem{kae} Kae, A. \& Learned-Miller, E. Learning on the fly: font-free approaches to difficult OCR problems. In \textit{Proc. International Conference on Document Analysis and Recognition} 571--575 (2009).
+\bibitem{hand} AI.FREE Team. Traditional Chinese Handwriting Dataset (2020); https://github.com/AI-FREE-Team/Traditional-Chinese-Handwriting-Dataset.
+\bibitem{kuhn} Kuhn, R. \& De Mori, R. A cache-based natural language model for speech recognition. \textit{IEEE Trans. Pattern Anal. Mach. Intell.} \textbf{12}, 570--583 (1990).
+\bibitem{sumtablets} Simmons, C., Diehl Martinez, R. \& Jurafsky, D. SumTablets: a transliteration dataset of Sumerian tablets. In \textit{Proc. Workshop on Machine Learning for Ancient Languages} (2024).
+\bibitem{infinigram} Liu, J., Min, S., Zettlemoyer, L., Choi, Y. \& Hajishirzi, S. Infini-gram: scaling unbounded n-gram language models to a trillion tokens. In \textit{Proc. Conference on Language Modeling} (2024).
 \bibitem{zpaq} Mahoney, M. The ZPAQ open standard format for highly compressed data, level 2. \textit{mattmahoney.net} (2016); software zpaq 7.15.
 \bibitem{minimind} Gong, J. MiniMind: train a small language model from scratch. \textit{GitHub} https://github.com/jingyaogong/minimind (2024).
+\bibitem{dawid} Dawid, A. P. Present position and potential developments: some personal views. Statistical theory: the prequential approach. \textit{J. R. Stat. Soc. A} \textbf{147}, 278--292 (1984).
+\bibitem{grave} Grave, E., Joulin, A. \& Usunier, N. Improving neural language models with a continuous cache. In \textit{Proc. ICLR} (2017).
+\bibitem{khandelwal} Khandelwal, U., Levy, O., Jurafsky, D., Zettlemoyer, L. \& Lewis, M. Generalization through memorization: nearest neighbor language models. In \textit{Proc. ICLR} (2020).
+\bibitem{krause} Krause, B., Kahembwe, E., Murray, I. \& Renals, S. Dynamic evaluation of neural sequence models. In \textit{Proc. International Conference on Machine Learning} 2766--2775 (2018).
+\bibitem{mikolovme} Mikolov, T., Deoras, A., Povey, D., Burget, L. \& \v{C}ernock\'y, J. Strategies for training large scale neural network language models. In \textit{Proc. IEEE Workshop on Automatic Speech Recognition and Understanding} 196--201 (2011).
 \bibitem{evobc} Guan, H. et al. An open dataset for the evolution of oracle bone characters: EVOBC. \textit{Sci. Data} \textbf{11} (2024).
 \bibitem{obimd} Li, B. et al. Oracle bone inscriptions multi-modal dataset. Preprint (2024); data, Key Laboratory of Oracle Bone Inscription Information Processing.
 \bibitem{shuowen} Xu, S. \textit{Shuowen jiezi} (100 \textsc{ce}); digital text, shuowen.org.
@@ -313,10 +238,11 @@ E15 & Does a learned table correction add to the count system? & No after 1,024 
 \bibitem{qiu} Qiu, X. \textit{Chinese Writing} (transl. Mattos, G. L. \& Norman, J.) (Society for the Study of Early China, 2000).
 \bibitem{lean} de Moura, L. \& Ullrich, S. The Lean 4 theorem prover and programming language. In \textit{Proc. CADE} 625--635 (2021).
 \bibitem{mathlib} The mathlib Community. The Lean mathematical library. In \textit{Proc. CPP} 367--381 (2020).
+\bibitem{wikitext} Merity, S., Xiong, C., Bradbury, J. \& Socher, R. Pointer sentinel mixture models. In \textit{Proc. ICLR} (2017).
+\bibitem{lambada} Paperno, D. \textit{et al.} The LAMBADA dataset: word prediction requiring a broad discourse context. In \textit{Proc. ACL} 1525--1534 (2016).
 \bibitem{bs} Baxter, W. H. \& Sagart, L. \textit{Old Chinese: A New Reconstruction} (Oxford Univ. Press, 2014).
 \bibitem{zz} Zhengzhang, S. \textit{Shanggu yinxi} (Shanghai Jiaoyu, 2003).
 \bibitem{wiktextract} Ylonen, T. Wiktextract: Wiktionary as machine-readable structured data. In \textit{Proc. LREC} 1317--1325 (2022).
-\bibitem{wikitext} Merity, S., Xiong, C., Bradbury, J. \& Socher, R. Pointer sentinel mixture models. In \textit{Proc. ICLR} (2017).
 \end{thebibliography}}
 
 \input{supplement.tex}

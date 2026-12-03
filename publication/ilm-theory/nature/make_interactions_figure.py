@@ -13,7 +13,8 @@ EV = HERE.parents[2] / "references/evidence/interactions_by_distance"
 GRAINS = [("english", "English characters", "vizblue", "*"), ("tokens", "Chinese tokens, kinds by place", "vizorange", "square*"),
           ("topics", "Chinese tokens, kinds by topic", "vizaqua", "triangle*")]
 SHOWN = [(1, 2), (2, 3), (3, 4), (4, 6), (6, 8), (8, 12), (12, 16), (16, 24), (24, 32), (32, 48), (48, 64)]
-FLOOR = 0.001  # below this the difference is inside the noise of the held-out text; drawn on the floor of the panel
+FLOOR = 0.001  # below this the difference is inside the noise of the held-out text; drawn in the shaded band at the foot of the panel
+DRAWN = 0.0007  # where such a value is drawn
 
 
 def load():
@@ -34,18 +35,20 @@ def write(num=None):
     fig = HERE / "figures"
 
     def series(name, key):
-        return " ".join(f"({i},{max(D[name]['by'][(i, j)][key], FLOOR):.4f})" for i, j in SHOWN)
+        return " ".join(f"({i},{D[name]['by'][(i, j)][key] if D[name]['by'][(i, j)][key] >= FLOOR else DRAWN:.4f})" for i, j in SHOWN)
 
     def panel(key, title, legend):
         plots = "\n".join(
             r"\addplot[%s, mark=%s, mark size=1.2pt, line width=0.9pt] coordinates {%s};%s" % (c, m, series(n, key), (r" \addlegendentry{%s}" % lab) if legend else "")
             for n, lab, c, m in GRAINS)
-        return "\\nextgroupplot[title={%s}, ylabel={bits a sign}]\n%s" % (title, plots)
+        band = "\\fill[ilmgrey!22] (rel axis cs:0,0) rectangle ({rel axis cs:1,0}|-{axis cs:1,%g});\n" % FLOOR
+        return "\\nextgroupplot[title={%s}, ylabel={bits per sign}]\n%s%s" % (title, band, plots)
 
     (fig / "fig_interactions.tex").write_text(r"""\definecolor{vizblue}{HTML}{257DE0}\definecolor{vizorange}{HTML}{F47230}\definecolor{vizaqua}{HTML}{00B894}
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=2 by 1, horizontal sep=18mm}, width=0.44\linewidth, height=56mm, xmode=log, ymode=log, log basis x=2,
-  xmin=0.8, xmax=64, ymin=0.0008, ymax=2.5, xtick={1,2,4,8,16,32}, xticklabels={1,2,4,8,16,32}, ytick={0.001,0.01,0.1,1}, yticklabels={$\le$0.001,0.01,0.1,1},
+  xmin=0.8, xmax=64, ymin=0.0005, ymax=2.5, xtick={1,2,4,8,16,32}, xticklabels={1,2,4,8,16,32}, ytick={0.001,0.01,0.1,1}, yticklabels={,0.01,0.1,1},
+  extra y ticks={0.0007}, extra y tick labels={$<$0.001}, extra y tick style={grid=none},
   xlabel={signs back to the nearer of the two}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, yshift=-3pt},
   axis x line*=bottom, axis y line*=left, ymajorgrids, grid style={ilmgrey!25}, legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.98,0.98)}, anchor=north east, legend cell align=left}]
 %s

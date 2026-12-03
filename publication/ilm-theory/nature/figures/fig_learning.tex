@@ -1,9 +1,9 @@
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=3 by 1, horizontal sep=14mm}, height=50mm, tick label style={font=\sffamily\scriptsize},
-  label style={font=\sffamily\scriptsize}, title style={font=\sffamily\scriptsize\bfseries, at={(0,1.02)}, anchor=south west},
+  label style={font=\sffamily\scriptsize}, title style={font=\sffamily\small\bfseries, at={(-0.24,1.0)}, anchor=south west},
   legend style={font=\sffamily\tiny, draw=none, fill=none, row sep=-2pt}, axis lines=left, tick align=outside, enlargelimits=0.04]
-\nextgroupplot[width=62mm, title={a}, xlabel={training characters}, ylabel={bits per character}, xmin=18, xmax=27.5, ymin=5, ymax=10.2,
-  xtick={18,20,22,24,26}, xticklabels={$2^{18}$,$2^{20}$,$2^{22}$,$2^{24}$,$2^{26}$}, legend pos=north east]
+\nextgroupplot[width=62mm, title={a}, xlabel={training characters}, ylabel={bits per character}, xmin=18, xmax=27.5, ymin=5, ymax=11.8,
+  xtick={18,20,22,24,26}, xticklabels={$2^{18}$,$2^{20}$,$2^{22}$,$2^{24}$,$2^{26}$}, ytick={6,8,10}, legend cell align=left, legend style={at={(1.0,1.0)}, anchor=north east, font=\sffamily\tiny, draw=none, fill=none, row sep=-2pt}]
 \addplot[ilmorange, mark=square*, mark size=1.4pt, thick] coordinates {(18.0,9.842) (19.0,9.846) (20.0,9.479) (21.0,8.955) (22.0,8.52) (23.0,7.667)};
 \addlegendentry{transformer, one pass}
 \addplot[ilmblue, mark=*, mark size=1.4pt, thick] coordinates {(18,8.416) (19,7.722) (20,7.248) (21,6.786) (22,6.404) (23,6.078)};
@@ -12,18 +12,23 @@
 \addlegendentry{count memory, new sizes}
 \addplot[ilmgrey, dashed, thick] coordinates {(18.0,8.4) (18.16,8.291) (18.32,8.184) (18.48,8.081) (18.64,7.98) (18.8,7.883) (18.96,7.788) (19.12,7.695) (19.27,7.605) (19.43,7.518) (19.59,7.433) (19.75,7.351) (19.91,7.27) (20.07,7.192) (20.23,7.116) (20.39,7.042) (20.55,6.971) (20.71,6.901) (20.87,6.833) (21.03,6.767) (21.19,6.703) (21.35,6.64) (21.51,6.58) (21.66,6.521) (21.82,6.463) (21.98,6.408) (22.14,6.353) (22.3,6.301) (22.46,6.249) (22.62,6.199) (22.78,6.151) (22.94,6.104) (23.1,6.058) (23.26,6.013) (23.42,5.97) (23.58,5.928) (23.74,5.887) (23.89,5.847) (24.05,5.808) (24.21,5.771) (24.37,5.734) (24.53,5.699) (24.69,5.664) (24.85,5.63) (25.01,5.598) (25.17,5.566) (25.33,5.535) (25.49,5.505) (25.65,5.475) (25.81,5.447) (25.97,5.419) (26.13,5.392) (26.28,5.366) (26.44,5.341) (26.6,5.316) (26.76,5.292) (26.92,5.269) (27.08,5.246) (27.24,5.224) (27.4,5.202)};
 \addlegendentry{power law fixed in advance}
-\nextgroupplot[width=62mm, title={b}, xmode=log, xlabel={training CPU-seconds}, ylabel={bits per character}, ymin=5, ymax=8.7, xmin=0.15, xmax=120000,
-  legend style={at={(0.52,0.99)}, anchor=north, font=\sffamily\tiny, draw=none, fill=none}]
+\nextgroupplot[width=62mm, title={b}, xmode=log, xlabel={training CPU-seconds}, ylabel={bits per character}, ymin=5, ymax=9.9, xmin=0.15, xmax=120000,
+  ytick={5,6,7,8,9}, legend cell align=left, legend style={at={(1.0,1.0)}, anchor=north east, font=\sffamily\tiny, draw=none, fill=none, row sep=-2pt}]
 \addplot[ilmblue, mark=*, mark size=1.4pt, thick] coordinates {(0.242,8.416) (0.569,7.722) (1.167,7.248) (2.843,6.786) (4.912,6.404) (8.742,6.078)};
 \addlegendentry{count memory}
-\addplot[ilmblue, only marks, mark=o, mark size=1.9pt, thick, forget plot] coordinates {(24.3,5.777) (44.2,5.543) (93.0,5.419)};
+\addplot[ilmblue, only marks, mark=o, mark size=1.9pt, thick] coordinates {(24.3,5.777) (44.2,5.543) (93.0,5.419)};
+\addlegendentry{count memory, new sizes}
 \addplot[ilmgreen, only marks, mark=diamond*, mark size=2.4pt] coordinates {(77,5.860)};
 \addlegendentry{count system}
 \addplot[ilmorange, mark=square*, mark size=1.4pt, thick] coordinates {(4884,7.682) (9055,6.885) (22893,6.588) (40041,6.411) (54537,6.302) (65483,6.212) (78506,6.156) (93163,6.11) (107017,6.089) (121392,6.088)};
 \addlegendentry{transformer, by pass}
-\nextgroupplot[width=46mm, title={c}, ybar, bar width=7pt, ymin=0, ymax=38, ylabel={bits, never-seen characters}, symbolic x coords={T,KN,G,CS},
+\nextgroupplot[width=46mm, title={c}, ybar, bar width=7pt, ymin=0, ymax=38, ylabel={bits per never-seen character}, symbolic x coords={T,KN,G,CS},
   xtick=data, xticklabels={table,counts,pixels,count system}, x tick label style={font=\sffamily\tiny, rotate=25, anchor=east}, enlarge x limits=0.2,
-  nodes near coords, nodes near coords style={font=\sffamily\tiny}]
+  nodes near coords={\pgfmathprintnumber[fixed, fixed zerofill, precision=1, assume math mode=true]{\pgfplotspointmeta}}, nodes near coords style={font=\sffamily\tiny}]
 \addplot[fill=ilmblue!55, draw=ilmblue] coordinates {(T,34.5) (KN,24.4) (G,14.7) (CS,10.9)};
+\draw[ilmgrey, dashed, thick] ({rel axis cs:0,0}|-{axis cs:T,14.44}) -- ({rel axis cs:1,0}|-{axis cs:T,14.44});
+\node[font=\sffamily\tiny, anchor=south east, inner sep=1pt] (u) at ({rel axis cs:1,0}|-{axis cs:T,20.5}) {uniform guess};
+\coordinate (uline) at ({rel axis cs:1,0}|-{axis cs:T,14.44});
+\draw[ilmgrey, thin] ([xshift=-2pt]u.south east) -- ([xshift=-2pt]uline);
 \end{groupplot}
 \end{tikzpicture}

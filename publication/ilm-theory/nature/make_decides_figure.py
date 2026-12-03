@@ -57,7 +57,7 @@ def main():
         share = lambda a: sum(x == y for x, y in zip(a, text) if y.strip()) / out["characters"]
         out["faces"][name] = dict(file=face, first=share(first), after=share(after), truth=text[: SHOWN * COLS], first_reading=first[: SHOWN * COLS], after_reading=after[: SHOWN * COLS])
         y = 4 + k * block
-        d.text((8, y), f"{name}: {100 * share(first):.0f}% of the page read at first sight, {100 * share(after):.1f}% after getting used to it", font=label, fill=(0, 0, 0))
+        d.text((8, y), f"{name}: {100 * share(first):.0f}% of the page read at first sight, {100 * share(after):.1f}% after the page has decided", font=label, fill=(0, 0, 0))
         y += 44
         for row in range(SHOWN):
             sheet.paste(im.crop((0, row * 32, COLS * 32, row * 32 + 32)).resize((COLS * TILE, TILE), Image.LANCZOS).convert("RGB"), (150, y))

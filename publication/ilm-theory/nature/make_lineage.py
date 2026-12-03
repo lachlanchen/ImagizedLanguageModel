@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from ilm import etym  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-CHARS = ["馬", "車", "魚", "鳥", "水", "明", "人", "王"]
+CHARS = ["馬", "車", "魚", "鳥", "水", "月", "人", "王"]  # each is attested in all six stages
 STAGES = ["oracle", "bronze", "spring_autumn", "warring_states", "seal", "clerical"]
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 CELL, PAD = 128, 10

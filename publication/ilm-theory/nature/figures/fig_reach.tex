@@ -4,6 +4,6 @@
   tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}]
 \addplot[mark=*, mark size=1.3pt, thick, color=ilmred] coordinates {(1,11.019) (2,8.490) (4,6.668) (8,5.434) (16,4.538) (32,3.908) (64,3.474) (128,3.243)};
 \addplot[thick, dashed, color=ilmblue, domain=1:128] {4.422};
-\legend{{MiniMind, last $k$ tokens}, {view mixer, whole passage}}
+\legend{{MiniMind, given the last $k$ tokens}, {the learner (counted views), whole passage}}
 \end{axis}
 \end{tikzpicture}

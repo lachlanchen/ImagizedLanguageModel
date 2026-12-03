@@ -11,22 +11,28 @@ and the numbers make_figures.py has already set (the reading tests). Writes
 """
 
 import json
+import subprocess
 from pathlib import Path
+
+import numpy as np
 
 HERE = Path(__file__).resolve().parent
 EV = HERE.parents[2] / "references/evidence"
 FIG = HERE / "figures"
+BLOCK = 4096
+# proof modules about a writer that answers from a pictured page: companion work, not used by this article
+COMPANION = {"Graph", "Requests", "Reply", "Absence", "Binding", "Free", "Exchange", "Routes", "SpanEnd", "OpeningChoice", "Selector", "ScopePairs"}
 
 MODEL = r"""\begin{tikzpicture}[font=\sffamily\tiny, >=Stealth, x=1cm, y=1cm,
   box/.style={draw=#1, fill=#1!10, rounded corners=1.5pt, align=center, inner sep=2.5pt, minimum height=9mm},
   lane/.style={font=\sffamily\tiny\bfseries, text=ilmgrey, anchor=west}, note/.style={font=\sffamily\tiny\itshape, text=ilmgrey}]
-\node[lane] at (-0.2,2.25) {READING \textemdash{} nothing trained};
+\node[lane] at (-0.2,2.25) {READING \textemdash{} an eye that is not trained};
 \node[box=ilmgrey, text width=11mm] (page) at (0.55,1.45) {page\\image};
 \node[box=ilmorange, text width=23mm] (eye) at (2.95,1.45) {\textbf{the eye}\\positions in cumulative ink,\\directions of strokes};
 \node[box=ilmorange, text width=24mm] (dec) at (6.0,1.45) {\textbf{the page decides}\\each form takes the sign under\\which the page is most probable};
 \node[box=ilmgrey, text width=9mm] (sign) at (8.55,1.45) {signs};
 \draw[->] (page) -- (eye); \draw[->] (eye) -- (dec); \draw[->] (dec) -- (sign);
-\node[lane] at (0.85,0.22) {LEARNING \textemdash{} one pass, nothing propagated backward};
+\node[lane] at (0.85,0.22) {LEARNING \textemdash{} one pass, each unit by its own error};
 \node[box=ilmgrey, text width=11mm] (hist) at (0.55,-1.5) {signs\\so far};
 \node[box=ilmblue, text width=27mm] (near) at (3.25,-0.85) {\textbf{near: counted views}\\the last signs, skips, the word,\\the longest match met before};
 \node[box=ilmgreen, text width=27mm] (far) at (3.25,-2.15) {\textbf{far: a field of meaning images}\\each sign adds its image to\\sums that fade at four rates};
@@ -49,31 +55,69 @@ def write(num, N):
     (FIG / "fig_model.tex").write_text(MODEL)
     made.append("model")
 
-    # every registered reading test: the eye's first reading against the reading after the page has decided
+    # every registered reading test: the eye's first reading against the reading after the page has decided,
+    # with the lowest and the highest page of each test behind the marker
+    def spread():
+        out = {}
+        f = EV / "e49_page_decides/result.json"
+        if f.exists():
+            e = json.loads(f.read_text())
+            for tag, kind in (("DecUpright", "upright"), ("DecItalic", "italic"), ("DecScript", "script or display")):
+                v = [r["page_decides_slant"] for r in e["latin"].values() if r["kind"] == kind]
+                out[tag] = (min(v), max(v), len(v))
+            v = [r["page_decides"] for r in e["chinese"].values()]
+            out["DecChinese"] = (min(v), max(v), len(v))
+        f = EV / "e54_line_cuts/result.json"
+        if f.exists():
+            e = json.loads(f.read_text())
+            for tag, kind in (("CutUpright", "upright"), ("CutItalic", "italic")):
+                v = [g["after"] for r in e["faces"].values() if r["kind"] == kind for g in r["pages"].values()]
+                out[tag] = (min(v), max(v), len(v))
+        f = EV / "e56_camera_page/result.json"
+        if f.exists():
+            e = json.loads(f.read_text())
+            for tag, level in (("CamMedium", "medium"), ("CamHeavy", "heavy")):
+                v = [r["pages"][level]["after"] for r in e["faces"].values() if level in r["pages"]]
+                out[tag] = (min(v), max(v), len(v))
+        f = EV / "e51_hand_from_print/result.json"
+        if f.exists():
+            e = json.loads(f.read_text())
+            v = [r["print_alone"]["page_decides"] for r in e["pages"].values()]
+            out["PrintDecides"] = (min(v), max(v), len(v))
+        return out
+
     rows = [("upright text faces", "DecUprightFirst", "DecUpright"), ("italic faces", "DecItalicFirst", "DecItalic"),
-            ("script and display faces", "DecScriptFirst", "DecScript"), ("a connected cursive", "DecCursiveFirst", "DecCursive"),
+            ("script and display faces", "DecScriptFirst", "DecScript"), ("a connected cursive (one face)", "DecCursiveFirst", "DecCursive"),
             ("Chinese faces", "DecChineseFirst", "DecChinese"), ("lines not cut into letters, upright", "CutUprightFirst", "CutUpright"),
-            ("lines not cut into letters, italic", "CutItalicFirst", "CutItalic"), ("camera page, medium damage", "CamMediumFirst", "CamMedium"),
-            ("camera page, heavy damage", "CamHeavyFirst", "CamHeavy"), ("handwriting, knowing only print", "PrintFirst", "PrintDecides")]
+            ("lines not cut into letters, italic", "CutItalicFirst", "CutItalic"), ("simulated camera, medium damage", "CamMediumFirst", "CamMedium"),
+            ("simulated camera, heavy damage", "CamHeavyFirst", "CamHeavy"), ("handwritten characters among print", "PrintFirst", "PrintDecides")]
     if all(a in N and b in N for _, a, b in rows):
         n = len(rows)
+        sp = spread()
         first = " ".join("(%s,%d)" % (N[a], n - 1 - i) for i, (_, a, _) in enumerate(rows))
         last = " ".join("(%s,%d)" % (N[b], n - 1 - i) for i, (_, _, b) in enumerate(rows))
-        links = "\n".join(r"\addplot[ilmgrey!60, line width=0.8pt, forget plot] coordinates {(%s,%d) (%s,%d)};" % (N[a], n - 1 - i, N[b], n - 1 - i)
+        bands = "\n".join(r"\addplot[ilmblue!28, line width=3.2pt, forget plot] coordinates {(%.2f,%d) (%.2f,%d)};" % (100 * sp[b][0], n - 1 - i, 100 * sp[b][1], n - 1 - i)
+                          for i, (_, _, b) in enumerate(rows) if b in sp)
+        links = "\n".join(r"\addplot[ilmgrey!70, line width=0.6pt, forget plot] coordinates {(%s,%d) (%s,%d)};" % (N[a], n - 1 - i, N[b], n - 1 - i)
                           for i, (_, a, b) in enumerate(rows))
         labels = "\n".join(r"\node[font=\sffamily\tiny, anchor=west] at (axis cs:101.5,%d) {%s};" % (n - 1 - i, N[b]) for i, (_, _, b) in enumerate(rows))
         ticks = ",".join("{%s}" % lab for lab, _, _ in reversed(rows))
         (FIG / "fig_reading_summary.tex").write_text(r"""\begin{tikzpicture}
-\begin{axis}[width=0.66\linewidth, height=60mm, xmin=10, xmax=100, ymin=-0.6, ymax=%d.6, xtick={20,40,60,80,100}, ytick={0,...,%d}, yticklabels={%s},
+\begin{axis}[width=0.66\linewidth, height=62mm, xmin=0, xmax=100, ymin=-0.6, ymax=%d.6, xtick={0,20,40,60,80,100}, ytick={0,...,%d}, yticklabels={%s},
   xlabel={characters read correctly (\%%)}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize}, axis x line*=bottom, axis y line*=left,
-  xmajorgrids, grid style={ilmgrey!25}, clip=false, legend style={font=\sffamily\tiny, draw=none, fill=none, at={(0.0,1.01)}, anchor=south west, legend columns=2, legend cell align=left, /tikz/every even column/.append style={column sep=3mm}}]
+  xmajorgrids, grid style={ilmgrey!25}, clip=false, legend style={font=\sffamily\tiny, draw=none, fill=none, at={(-0.75,1.01)}, anchor=south west, legend columns=3, legend cell align=left, /tikz/every even column/.append style={column sep=2mm}}]
+%s
 %s
 \addplot[only marks, mark=o, mark size=1.6pt, ilmorange, line width=0.8pt] coordinates {%s}; \addlegendentry{at first sight}
 \addplot[only marks, mark=*, mark size=1.7pt, ilmblue] coordinates {%s}; \addlegendentry{after the page has decided}
+\addlegendimage{ilmblue!28, line width=3.2pt, sharp plot} \addlegendentry{lowest to highest page}
 %s
 \end{axis}
 \end{tikzpicture}
-""" % (n - 1, n - 1, ticks, links, first, last, labels))
+""" % (n - 1, n - 1, ticks, bands, links, first, last, labels))
+        for tag, (lo, hi, k) in sp.items():
+            num(tag + "RangeLow", 100 * lo, "{:.1f}")
+            num(tag + "RangeHigh", 100 * hi, "{:.1f}")
         made.append("reading summary")
 
     p = EV / "minimind_baseline/operations_per_token.json"
@@ -95,12 +139,12 @@ def write(num, N):
                 return "%.0f million" % (v / 1e6) if v >= 1e6 else "{:,.0f}".format(round(v, -3))
 
             n = len(bars)
-            plots = "\n".join(r"\addplot[fill=%s, draw=none, forget plot] coordinates {(%.0f,%d)};" % (c, v, n - 1 - i) for i, (_, v, c) in enumerate(bars))
-            labels = "\n".join(r"\node[font=\sffamily\tiny, anchor=west] at (axis cs:%.0f,%d) {\,%s};" % (v, n - 1 - i, say(v)) for i, (_, v, _) in enumerate(bars))
+            plots = "\n".join(r"\addplot[only marks, mark=*, mark size=2.2pt, %s, forget plot] coordinates {(%.0f,%d)};" % (c, v, n - 1 - i) for i, (_, v, c) in enumerate(bars))
+            labels = "\n".join(r"\node[font=\sffamily\tiny, anchor=west, xshift=3pt, fill=white, inner sep=1pt] at (axis cs:%.0f,%d) {%s};" % (v, n - 1 - i, say(v)) for i, (_, v, _) in enumerate(bars))
             (FIG / "fig_ops.tex").write_text(r"""\begin{tikzpicture}
-\begin{axis}[width=0.62\linewidth, height=44mm, xbar, bar shift=0pt, xmode=log, log origin=infty, xmin=1e3, xmax=2e10, ymin=-0.6, ymax=%d.6, bar width=6pt, ytick={0,...,%d}, yticklabels={%s},
-  xtick={1e3,1e5,1e7,1e9}, xlabel={arithmetic operations on one token}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize},
-  axis x line*=bottom, axis y line*=left, clip=false]
+\begin{axis}[width=0.62\linewidth, height=46mm, xmode=log, xmin=3e3, xmax=3e9, ymin=-0.6, ymax=%d.6, ytick={0,...,%d}, yticklabels={%s},
+  xtick={1e4,1e5,1e6,1e7,1e8,1e9}, xlabel={arithmetic operations on one token}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize},
+  axis x line*=bottom, axis y line*=left, xmajorgrids, ymajorgrids, grid style={ilmgrey!25}, clip=false]
 %s
 %s
 \end{axis}
@@ -130,4 +174,64 @@ def write(num, N):
         num("LeanResults", len(G["nodes"]), "{:d}")
         num("LeanAudited", G["audited"], "{:d}")
         num("LeanModules", len(G["modules"]), "{:d}")
+        # the results this article rests on; the other modules belong to companion work on writing from a pictured page
+        used = [n for n in G["nodes"] if n["module"] not in COMPANION]
+        num("LeanUsed", len(used), "{:d}")
+        num("LeanUsedAudited", sum(bool(n.get("audited")) for n in used), "{:d}")
+        num("LeanCompanion", len(G["nodes"]) - len(used), "{:d}")
+
+    # the small transformer against the bare counts, token by token, with an interval over blocks of the test text
+    a, b = EV / "e11b_zh/pass10_targets.npz", EV / "e14/zh_targets.npz"
+    if a.exists() and b.exists():
+        d = np.load(a)["bits"].astype(np.float64) - np.load(b)["kn_alone"].astype(np.float64)
+        n = len(d) // BLOCK
+        blocks = d[:n * BLOCK].reshape(n, BLOCK).mean(axis=1)
+        rng = np.random.default_rng(0)
+        means = [blocks[rng.integers(0, n, n)].mean() for _ in range(2000)]
+        num("TMinusKN", float(d.mean()), "{:.3f}")
+        num("TMinusKNLo", float(np.percentile(means, 2.5)), "{:.3f}")
+        num("TMinusKNHi", float(np.percentile(means, 97.5)), "{:.3f}")
+
+    # what a lexicon says of characters the training text showed never or seldom, against a uniform guess
+    p = EV / "e4_zh/summary.json"
+    if p.exists():
+        e4 = json.loads(p.read_text())
+        num("UniformBits", float(np.log2(22298)), "{:.1f}")
+        for arm in ("T", "G"):
+            num(f"Arm{arm}Rare", e4["final"][arm]["1-9"]["bpc"], "{:.1f}")
+        num("ArmUnseenTargets", e4["final"]["T"]["0"]["n"], "{:d}")
+        num("ArmRareTargets", e4["final"]["T"]["1-9"]["n"], "{:d}")
+
+    # a code of the signs built from glyph shape alone, in the view mixer (E64, Chinese Wikipedia)
+    p = EV / "e64_view_mixer/result.json"
+    if p.exists():
+        zh = json.loads(p.read_text())["texts"]["zh"]
+        f, s = zh["arm_minus_main"]["frequency"]["mean"], zh["arm_minus_main"]["shape"]["mean"]
+        num("CodeFrequency", zh["arms"]["frequency"]["bits_per_character"])
+        num("CodeShape", zh["arms"]["shape"]["bits_per_character"])
+        num("CodeShapeShare", 100 * (1 - s / f), "{:.0f}")
+
+    # where the network's lead over the learner with the field is made, by what the passage has shown
+    p = EV / "e74_field_at_scale/gap_by_repetition.json"
+    if p.exists():
+        g = json.loads(p.read_text())
+        num("LeadGap", g["gap"]["mean"], "{:.2f}")
+        num("LeadGapLo", g["gap"]["lo"], "{:.2f}")
+        num("LeadGapHi", g["gap"]["hi"], "{:.2f}")
+        num("LeadTokens", g["tokens"], "{:,d}")
+        num("LeadPassages", g["passages"], "{:,d}")
+        for tag, key in (("New", "new"), ("Return", "returns_in_a_new_place"), ("Pair", "pair_repeats")):
+            num(f"Lead{tag}Tokens", 100 * g[key]["share_of_tokens"], "{:.0f}")
+            num(f"Lead{tag}Part", 100 * g[key]["part_of_the_gap"], "{:.0f}")
+            num(f"Lead{tag}Gap", g[key]["gap"], "{:.2f}")
+        num("LeadTripleAhead", -g["by_class"]["met before; the triple repeats"]["gap"], "{:.2f}")
+        for tag, key in (("A", "0 to 15"), ("B", "16 to 63"), ("C", "64 to 255"), ("D", "256 and beyond")):
+            num(f"LeadNewPlace{tag}", g["by_place_in_the_passage"][key]["new"]["gap"], "{:.2f}")
+
+    # the commit the availability statement points at: the one this build was made from
+    try:
+        head = subprocess.run(["git", "rev-parse", "--short=10", "HEAD"], cwd=HERE, capture_output=True, text=True, check=True).stdout.strip()
+        num("Commit", head)
+    except Exception:
+        pass
     return made

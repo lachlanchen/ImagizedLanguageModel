@@ -1,16 +1,16 @@
 \begin{tikzpicture}
-\begin{axis}[width=0.62\linewidth, height=44mm, xbar, bar shift=0pt, xmode=log, log origin=infty, xmin=1e3, xmax=2e10, ymin=-0.6, ymax=4.6, bar width=6pt, ytick={0,...,4}, yticklabels={{the network, to train on a token},{the network, to read a token},{with the field, learning included},{with the memory used better},{the learner, counted views}},
-  xtick={1e3,1e5,1e7,1e9}, xlabel={arithmetic operations on one token}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize},
-  axis x line*=bottom, axis y line*=left, clip=false]
-\addplot[fill=ilmblue, draw=none, forget plot] coordinates {(9026,4)};
-\addplot[fill=ilmblue, draw=none, forget plot] coordinates {(13864,3)};
-\addplot[fill=ilmgreen, draw=none, forget plot] coordinates {(101274,2)};
-\addplot[fill=ilmred, draw=none, forget plot] coordinates {(55854080,1)};
-\addplot[fill=ilmred, draw=none, forget plot] coordinates {(167562240,0)};
-\node[font=\sffamily\tiny, anchor=west] at (axis cs:9026,4) {\,9,000};
-\node[font=\sffamily\tiny, anchor=west] at (axis cs:13864,3) {\,14,000};
-\node[font=\sffamily\tiny, anchor=west] at (axis cs:101274,2) {\,101,000};
-\node[font=\sffamily\tiny, anchor=west] at (axis cs:55854080,1) {\,56 million};
-\node[font=\sffamily\tiny, anchor=west] at (axis cs:167562240,0) {\,168 million};
+\begin{axis}[width=0.62\linewidth, height=46mm, xmode=log, xmin=3e3, xmax=3e9, ymin=-0.6, ymax=4.6, ytick={0,...,4}, yticklabels={{the network, to train on a token},{the network, to read a token},{with the field, learning included},{with the memory used better},{the learner, counted views}},
+  xtick={1e4,1e5,1e6,1e7,1e8,1e9}, xlabel={arithmetic operations on one token}, tick label style={font=\sffamily\tiny}, label style={font=\sffamily\scriptsize},
+  axis x line*=bottom, axis y line*=left, xmajorgrids, ymajorgrids, grid style={ilmgrey!25}, clip=false]
+\addplot[only marks, mark=*, mark size=2.2pt, ilmblue, forget plot] coordinates {(9026,4)};
+\addplot[only marks, mark=*, mark size=2.2pt, ilmblue, forget plot] coordinates {(13864,3)};
+\addplot[only marks, mark=*, mark size=2.2pt, ilmgreen, forget plot] coordinates {(101274,2)};
+\addplot[only marks, mark=*, mark size=2.2pt, ilmred, forget plot] coordinates {(55854080,1)};
+\addplot[only marks, mark=*, mark size=2.2pt, ilmred, forget plot] coordinates {(167562240,0)};
+\node[font=\sffamily\tiny, anchor=west, xshift=3pt, fill=white, inner sep=1pt] at (axis cs:9026,4) {9,000};
+\node[font=\sffamily\tiny, anchor=west, xshift=3pt, fill=white, inner sep=1pt] at (axis cs:13864,3) {14,000};
+\node[font=\sffamily\tiny, anchor=west, xshift=3pt, fill=white, inner sep=1pt] at (axis cs:101274,2) {101,000};
+\node[font=\sffamily\tiny, anchor=west, xshift=3pt, fill=white, inner sep=1pt] at (axis cs:55854080,1) {56 million};
+\node[font=\sffamily\tiny, anchor=west, xshift=3pt, fill=white, inner sep=1pt] at (axis cs:167562240,0) {168 million};
 \end{axis}
 \end{tikzpicture}

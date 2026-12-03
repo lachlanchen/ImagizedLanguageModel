@@ -6,7 +6,7 @@
    "kind": "lemma",
    "doc": "One term of the Gibbs argument: `p - q ≤ p log (p/q)`.",
    "statement": "lemma gibbs_term {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hs : 0 < a → 0 < b) : a - b ≤ a * Real.log (a / b)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gibbs_term_strict",
@@ -14,7 +14,7 @@
    "kind": "lemma",
    "doc": "Strict version of `gibbs_term` when the two masses differ on the support.",
    "statement": "lemma gibbs_term_strict {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hne : b ≠ a) : a - b < a * Real.log (a / b)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gibbs",
@@ -38,7 +38,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem kl_eq_zero_support (p q : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i) (hs : ∀ i, 0 < p i → 0 < q i) (hp1 : ∑ i, p i = 1) (hq1 : ∑ i, q i ≤ 1) (h0 : kl p q = 0) : ∀ i, 0 < p i → q i = p i",
-   "audited": false
+   "audited": true
   },
   {
    "id": "crossEntropy_eq",
@@ -54,7 +54,7 @@
    "kind": "theorem",
    "doc": "The Bayes predictor is optimal under log-loss.",
    "statement": "theorem crossEntropy_ge_entropy (p q : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i) (hs : ∀ i, 0 < p i → 0 < q i) (hp1 : ∑ i, p i = 1) (hq1 : ∑ i, q i ≤ 1) : entropy p ≤ crossEntropy p q",
-   "audited": false
+   "audited": true
   },
   {
    "id": "neg_log_max_le_entropy",
@@ -78,7 +78,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma le_px (hP : ∀ x y, 0 ≤ P x y) (x : X) (y : Y) : P x y ≤ px P x",
-   "audited": false
+   "audited": true
   },
   {
    "id": "le_pRY",
@@ -86,7 +86,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma le_pRY (hP : ∀ x y, 0 ≤ P x y) (x : X) (y : Y) : P x y ≤ pRY P φ (φ x) y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "pRY_nonneg",
@@ -94,7 +94,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma pRY_nonneg (hP : ∀ x y, 0 ≤ P x y) (r : R) (y : Y) : 0 ≤ pRY P φ r y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "le_pR",
@@ -102,7 +102,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma le_pR (hP : ∀ x y, 0 ≤ P x y) (r : R) (y : Y) : pRY P φ r y ≤ pR P φ r",
-   "audited": false
+   "audited": true
   },
   {
    "id": "condR_nonneg",
@@ -110,7 +110,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma condR_nonneg (hP : ∀ x y, 0 ≤ P x y) (r : R) (y : Y) : 0 ≤ condR P φ r y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "condR_pos",
@@ -118,7 +118,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma condR_pos (hP : ∀ x y, 0 ≤ P x y) (x : X) (y : Y) (h : 0 < P x y) : 0 < condR P φ (φ x) y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sum_condR_le",
@@ -126,7 +126,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma sum_condR_le (hP : ∀ x y, 0 ≤ P x y) (r : R) : ∑ y, condR P φ r y ≤ 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "sum_px",
@@ -134,7 +134,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma sum_px (P : X → Y → ℝ) : ∑ x, px P x = ∑ xy : X × Y, P xy.1 xy.2",
-   "audited": false
+   "audited": true
   },
   {
    "id": "proxy_sum_le",
@@ -142,7 +142,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma proxy_sum_le (hP : ∀ x y, 0 ≤ P x y) (hP1 : ∑ xy : X × Y, P xy.1 xy.2 = 1) : ∑ xy, proxy P φ xy ≤ 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "excessRisk_eq_kl",
@@ -198,7 +198,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma partition_pos (q₀ r : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) : 0 < partition q₀ r",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tilt_nonneg",
@@ -206,7 +206,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma tilt_nonneg (q₀ r : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) (y : Y) : 0 ≤ tilt q₀ r y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tilt_pos",
@@ -214,7 +214,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma tilt_pos (q₀ r : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) (y : Y) (h : 0 < q₀ y) : 0 < tilt q₀ r y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tilt_sum",
@@ -222,7 +222,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma tilt_sum (q₀ r : Y → ℝ) (hq : ∀ y, 0 ≤ q₀ y) (hq1 : ∑ y, q₀ y = 1) : ∑ y, tilt q₀ r y = 1",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gain_le_kl",
@@ -262,7 +262,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem bkl_nonneg (a b : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 < b) (hb1 : b < 1) : 0 ≤ bkl a b",
-   "audited": false
+   "audited": true
   },
   {
    "id": "presence_gain",
@@ -310,7 +310,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma le_pageMix (w : D → ℝ) (p : D → Y → ℝ) (hw : ∀ d, 0 ≤ w d) (hp : ∀ d y, 0 ≤ p d y) (d : D) (y : Y) : w d * p d y ≤ pageMix w p y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "compensation",
@@ -326,7 +326,7 @@
    "kind": "theorem",
    "doc": "Expected log-loss of a page-*blind* predictor equals its log-loss on the mixture. This is why exchanging the page cannot be used to fake page use.",
    "statement": "theorem blind_loss (w : D → ℝ) (p : D → Y → ℝ) (q : Y → ℝ) : ∑ d, w d * crossEntropy (p d) q = crossEntropy (pageMix w p) q",
-   "audited": false
+   "audited": true
   },
   {
    "id": "blind_gain_le",
@@ -342,7 +342,7 @@
    "kind": "lemma",
    "doc": "Support of the base predictor on every page implies support on the mixture.",
    "statement": "lemma mix_support (w : D → ℝ) (p : D → Y → ℝ) (q₀ : Y → ℝ) (hp : ∀ d y, 0 ≤ p d y) (hsd : ∀ d y, 0 < p d y → 0 < q₀ y) : ∀ y, 0 < pageMix w p y → 0 < q₀ y",
-   "audited": false
+   "audited": true
   },
   {
    "id": "aware_gain_le",
@@ -398,7 +398,7 @@
    "kind": "theorem",
    "doc": "Summing two glyphs gives the same plate in either order.",
    "statement": "theorem plate_swap (a b : M) : plate [a, b] = plate [b, a]",
-   "audited": false
+   "audited": true
   },
   {
    "id": "order_task_impossible",
@@ -430,7 +430,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma succ_lt_two_pow (k : ℕ) (hk : 2 ≤ k) : k + 1 < 2 ^ k",
-   "audited": false
+   "audited": true
   },
   {
    "id": "binary_superposition_not_injective",
@@ -486,7 +486,7 @@
    "kind": "theorem",
    "doc": "The concrete length-6 case: `sacred` and `scared` (positions 1 and 2 exchanged) have identical first letter, last letter and bin sums.",
    "statement": "theorem six_letter_isomers {M : Type*} [AddCommMonoid M] (a b c d e f : M) : (a, f, a, b + c, d, e + f) = (a, f, a, c + b, d, e + f)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "invariant_state_fails",
@@ -518,7 +518,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma selfRun_length (dec : List O → W) (fb : W → O) (h : List O) (k : ℕ) : (selfRun dec fb h k).length = k",
-   "audited": false
+   "audited": true
   },
   {
    "id": "refWords_length",
@@ -526,7 +526,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma refWords_length (ws : ℕ → W) (k : ℕ) : (refWords ws k).length = k",
-   "audited": false
+   "audited": true
   },
   {
    "id": "refWords_succ",
@@ -534,7 +534,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma refWords_succ (ws : ℕ → W) (k : ℕ) : refWords ws (k + 1) = refWords ws k ++ [ws k]",
-   "audited": false
+   "audited": true
   },
   {
    "id": "map_refWords",
@@ -542,7 +542,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma map_refWords (ws : ℕ → W) (os : ℕ → O) (fb : W → O) (k : ℕ) (hid : ∀ j < k, fb (ws j) = os j) : (refWords ws k).map fb = refObs os k",
-   "audited": false
+   "audited": true
   },
   {
    "id": "exact_self_fed_iff",
@@ -566,7 +566,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma killed_nonneg (K : S → S → ℝ) (G : Finset S) (μ₀ : S → ℝ) (hK : ∀ s s', 0 ≤ K s s') (hμ : ∀ s, 0 ≤ μ₀ s) (t : ℕ) (s : S) : 0 ≤ killed K G μ₀ t s",
-   "audited": false
+   "audited": true
   },
   {
    "id": "killed_chain_mass",
@@ -654,7 +654,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma hasDerivAt_partition_line (w r v : Y → ℝ) (t : ℝ) : HasDerivAt (fun s => ∑ y, w y * Real.exp (r y + s * v y)) (∑ y, w y * (Real.exp (r y + t * v y) * v y)) t",
-   "audited": false
+   "audited": true
   },
   {
    "id": "partition_line_pos",
@@ -662,7 +662,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma partition_line_pos [Nonempty Y] (w r v : Y → ℝ) (hw : ∀ y, 0 < w y) (t : ℝ) : 0 < ∑ y, w y * Real.exp (r y + t * v y)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "logZ_line_deriv",
@@ -670,7 +670,7 @@
    "kind": "theorem",
    "doc": "The log-partition along the line `r + t v` has derivative `E_q v` at `t = 0`.",
    "statement": "theorem logZ_line_deriv [Nonempty Y] (w r v : Y → ℝ) (hw : ∀ y, 0 < w y) : HasDerivAt (fun t => Real.log (∑ y, w y * Real.exp (r y + t * v y))) (∑ y, tilt w r y * v y) 0",
-   "audited": false
+   "audited": true
   },
   {
    "id": "neg_log_tilt",
@@ -678,7 +678,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma neg_log_tilt [Nonempty Y] (w r : Y → ℝ) (hw : ∀ y, 0 < w y) (y : Y) : -Real.log (tilt w r y) = -Real.log (w y) - r y + Real.log (partition w r)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tiltLoss_line",
@@ -686,7 +686,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma tiltLoss_line [Nonempty Y] (p w r v : Y → ℝ) (hw : ∀ y, 0 < w y) (hp1 : ∑ y, p y = 1) (t : ℝ) : tiltLoss p w (fun y => r y + t * v y) = (∑ y, p y * (-Real.log (w y))) - (∑ y, p y * (r y + t * v y)) + Real.log (∑ y, w y * Real.exp (r y + t * v y))",
-   "audited": false
+   "audited": true
   },
   {
    "id": "tilt_loss_deriv",
@@ -726,7 +726,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma hasDerivAt_mix (a c : ℝ) (γ : ℝ) : HasDerivAt (fun g => (1 - g) * a + g * c) (c - a) γ",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gate_deriv",
@@ -750,7 +750,7 @@
    "kind": "theorem",
    "doc": "",
    "statement": "theorem gate_curvature_nonneg (p a c : Y → ℝ) (hp : ∀ y, 0 ≤ p y) (γ : ℝ) : 0 ≤ ∑ y, p y * ((c y - a y) ^ 2 / ((1 - γ) * a y + γ * c y) ^ 2)",
-   "audited": false
+   "audited": true
   },
   {
    "id": "gate_slope_zero",
@@ -766,7 +766,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma logit_line (A : C → Fin m → ℝ) (θ u : Fin m → ℝ) (t : ℝ) : logit A (fun k => θ k + t * u k) = fun c => logit A θ c + t * logit A u c",
-   "audited": false
+   "audited": true
   },
   {
    "id": "softmax_grad",
@@ -838,7 +838,7 @@
    "kind": "lemma",
    "doc": "",
    "statement": "lemma sum_pruneK (k : Y → ℝ) (P : Finset Y) (d : ℝ) (hP : ∀ y ∈ P, k y = 1 - d) : ∑ y, pruneK k P y = ∑ y, k y - (1 - d) * P.card",
-   "audited": false
+   "audited": true
   },
   {
    "id": "cutoff_normalised",
@@ -1406,7 +1406,7 @@
    "kind": "theorem",
    "doc": "Darkening all the ink by a factor scales the coordinate by that factor.",
    "statement": "theorem cumInk_scale (x w : ι → ℝ) (c : ℝ) (i : ι) : cumInk x (fun j => c * w j) i = c * cumInk x w i",
-   "audited": false
+   "audited": true
   },
   {
    "id": "cumInk_share_ink_invariant",
@@ -5991,7 +5991,7 @@
    "target": "blind_twin_likelihood"
   }
  ],
- "audited": 570,
+ "audited": 609,
  "sorry_free": true,
  "modules": [
   "Information",
