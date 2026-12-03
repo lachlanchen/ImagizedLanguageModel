@@ -4257,262 +4257,6 @@
    "audited": true
   },
   {
-   "id": "same_ink_same_rate",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "A rule that reads only the ink copied so far gives two openings with the same first `j` glyphs the same chance of stopping after them.",
-   "statement": "theorem same_ink_same_rate {ι : Type*} (rule : List ι → ℝ) (a b : List ι) (j : ℕ) (h : a.take j = b.take j) : rule (a.take j) = rule (b.take j)",
-   "audited": true
-  },
-  {
-   "id": "blind_twin_quarter",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "One stopping chance for a page that should stop and a page that should go on: the product of the two right decisions is at most a quarter.",
-   "statement": "theorem blind_twin_quarter (q : ℝ) : q * (1 - q) ≤ 1 / 4",
-   "audited": true
-  },
-  {
-   "id": "blind_twin_two_bits",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "In nats: the two decisions cost such a rule at least `2 log 2` together, one bit each.",
-   "statement": "theorem blind_twin_two_bits (q : ℝ) (h0 : 0 < q) (h1 : q < 1) : 2 * Real.log 2 ≤ -Real.log q - Real.log (1 - q)",
-   "audited": true
-  },
-  {
-   "id": "sighted_twin_right",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "A rule that reads what would be copied next can be right on both pages.",
-   "statement": "theorem sighted_twin_right : ∃ rule : Bool → ℝ, rule true * (1 - rule false) = 1",
-   "audited": true
-  },
-  {
-   "id": "goesOn_zero",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "",
-   "statement": "theorem goesOn_zero (h : ℕ → ℝ) : goesOn h 0 = 1",
-   "audited": true
-  },
-  {
-   "id": "goesOn_succ",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "",
-   "statement": "theorem goesOn_succ (h : ℕ → ℝ) (j : ℕ) : goesOn h (j + 1) = goesOn h j * (1 - h j)",
-   "audited": true
-  },
-  {
-   "id": "endsAt_add_goesOn",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "At each decision the span either ends or goes on.",
-   "statement": "theorem endsAt_add_goesOn (h : ℕ → ℝ) (j : ℕ) : endsAt h j + goesOn h (j + 1) = goesOn h j",
-   "audited": true
-  },
-  {
-   "id": "lengths_sum",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "Stopping chances make a distribution over lengths: the spans that ended within `n` decisions and those still going on share out one.",
-   "statement": "theorem lengths_sum (h : ℕ → ℝ) (n : ℕ) : ∑ j in range n, endsAt h j + goesOn h n = 1",
-   "audited": true
-  },
-  {
-   "id": "goesOn_nonneg",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "",
-   "statement": "theorem goesOn_nonneg (h : ℕ → ℝ) (j : ℕ) (h1 : ∀ i < j, h i ≤ 1) : 0 ≤ goesOn h j",
-   "audited": true
-  },
-  {
-   "id": "referent_kept_le",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "A referent `r` glyphs into the span is kept when copying goes on through `r` decisions. If every one of them stops with chance at least `η`, it is kept at most `(1 - η) ^ r` of the time.",
-   "statement": "theorem referent_kept_le (h : ℕ → ℝ) (η : ℝ) (r : ℕ) (hη : ∀ i < r, η ≤ h i) (h1 : ∀ i < r, h i ≤ 1) : goesOn h r ≤ (1 - η) ^ r",
-   "audited": true
-  },
-  {
-   "id": "referent_kept_ge",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "If every one of them stops with chance at most `η`, it is kept at least `(1 - η) ^ r` of the time.",
-   "statement": "theorem referent_kept_ge (h : ℕ → ℝ) (η : ℝ) (r : ℕ) (hη : ∀ i < r, h i ≤ η) (hη1 : η ≤ 1) : (1 - η) ^ r ≤ goesOn h r",
-   "audited": true
-  },
-  {
-   "id": "referent_kept_ge_linear",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "And so at least `1 - r η`.",
-   "statement": "theorem referent_kept_ge_linear (h : ℕ → ℝ) (η : ℝ) (r : ℕ) (hη : ∀ i < r, h i ≤ η) (hη1 : η ≤ 1) : 1 - r * η ≤ goesOn h r",
-   "audited": true
-  },
-  {
-   "id": "shown_rate_best",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "The rate `d / (d + m)` fits what is shown best: `d` stops and `m` continuations are likeliest under it.",
-   "statement": "theorem shown_rate_best (d m q : ℝ) (hd : 0 < d) (hm : 0 < m) (hq0 : 0 < q) (hq1 : q < 1) : d * Real.log q + m * Real.log (1 - q) ≤ d * Real.log (d / (d + m)) + m * Real.log (m / (d + m))",
-   "audited": true
-  },
-  {
-   "id": "complete_case_ge",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "Dropping pages that showed copying going on (because their answer is not reproduced exactly further along) can only raise the stopping rate.",
-   "statement": "theorem complete_case_ge (d m m' : ℝ) (hd : 0 < d) (hm' : 0 ≤ m') (h : m' ≤ m) : d / (d + m) ≤ d / (d + m')",
-   "audited": true
-  },
-  {
-   "id": "counted_as_stop_ge",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "Counting the pages whose ink shows neither as stops can only raise it.",
-   "statement": "theorem counted_as_stop_ge (d m u : ℝ) (hm : 0 ≤ m) (hu : 0 ≤ u) (hs : 0 < d + m) : d / (d + m) ≤ (d + u) / (d + m + u)",
-   "audited": true
-  },
-  {
-   "id": "rate_bounds",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "Whatever the unknown pages would have shown (`x` of them stops), the full rate lies between counting them all as going on and counting them all as stops.",
-   "statement": "theorem rate_bounds (d m u x : ℝ) (hx0 : 0 ≤ x) (hxu : x ≤ u) (hs : 0 < d + m + u) : d / (d + m + u) ≤ (d + x) / (d + m + u) ∧ (d + x) / (d + m + u) ≤ (d + u) / (d + m + u)",
-   "audited": true
-  },
-  {
-   "id": "bounds_attained",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "Both ends are possible: nothing in the ink excludes either.",
-   "statement": "theorem bounds_attained (d m u : ℝ) (hu : 0 ≤ u) : (∃ x, 0 ≤ x ∧ x ≤ u ∧ (d + x) / (d + m + u) = d / (d + m + u)) ∧ (∃ x, 0 ≤ x ∧ x ≤ u ∧ (d + x) / (d + m + u) = (d + u) / (d + m + u))",
-   "audited": true
-  },
-  {
-   "id": "bounds_width",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "The width of what the ink leaves open is the share of pages that show neither.",
-   "statement": "theorem bounds_width (d m u : ℝ) (hs : d + m + u ≠ 0) : (d + u) / (d + m + u) - d / (d + m + u) = u / (d + m + u)",
-   "audited": true
-  },
-  {
-   "id": "never_shown_going_on",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "Where no page shows copying going on, \"always stop\" fits the ink at least as well as any other rate.",
-   "statement": "theorem never_shown_going_on (d q : ℝ) (hd : 0 ≤ d) (hq0 : 0 < q) (hq1 : q ≤ 1) : d * Real.log q ≤ d * Real.log 1",
-   "audited": true
-  },
-  {
-   "id": "no_continuation_rate_one",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "And the shown rate is one, while the full rate may be as low as `d / (d + u)`.",
-   "statement": "theorem no_continuation_rate_one (d u : ℝ) (hd : 0 < d) (hu : 0 < u) : d / (d + 0) = 1 ∧ d / (d + 0 + u) < 1",
-   "audited": true
-  },
-  {
-   "id": "tail_survives_le",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "If a glyph of the span survives the reviser's rewording with chance at most `ρ`, the spans that are longer than `j` survive, beyond the first `j` glyphs, at most `ρ` of the time: `p ℓ` is the mass of the spans with `ℓ + 1` glyphs beyond `j`.",
-   "statement": "theorem tail_survives_le (p : ℕ → ℝ) (ρ : ℝ) (N : ℕ) (hp : ∀ ℓ, 0 ≤ p ℓ) (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) : ∑ ℓ in range N, p ℓ * ρ ^ (ℓ + 1) ≤ ρ * ∑ ℓ in range N, p ℓ",
-   "audited": true
-  },
-  {
-   "id": "true_le_shown_le_complete",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "Three stopping rates at one decision, in order. `P` is the mass of the spans that end there and `T` of those that go on. The pages that show the next glyph copied hold `ρ T` of the longer spans; the exactly reproduced pages hold `Tρ ≤ ρ T` of them. True ≤ shown ≤ exact pages only.",
-   "statement": "theorem true_le_shown_le_complete (P T Tρ ρ : ℝ) (hP : 0 < P) (hT : 0 ≤ T) (hρ1 : ρ ≤ 1) (h0 : 0 ≤ Tρ) (h : Tρ ≤ ρ * T) : P / (P + T) ≤ P / (P + ρ * T) ∧ P / (P + ρ * T) ≤ P / (P + Tρ)",
-   "audited": true
-  },
-  {
-   "id": "shown_le_inv",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "The shown rate overstates the truth by a factor of at most `1 / ρ`: one glyph's survival, not the whole span's.",
-   "statement": "theorem shown_le_inv (P T ρ : ℝ) (hP : 0 < P) (hT : 0 ≤ T) (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1) : P / (P + ρ * T) ≤ (1 / ρ) * (P / (P + T))",
-   "audited": true
-  },
-  {
-   "id": "lik_strictAnti",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "The likelihood falls with the stopping chance exactly when going on explains the answer better.",
-   "statement": "theorem lik_strictAnti (A B : ℝ) (h : B < A) : StrictAnti (lik A B)",
-   "audited": true
-  },
-  {
-   "id": "lik_antitone",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "",
-   "statement": "theorem lik_antitone (A B : ℝ) (h : B ≤ A) : Antitone (lik A B)",
-   "audited": true
-  },
-  {
-   "id": "no_signal_iff",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "When the two routes explain the answer equally well, the answer says nothing about where the span ends; and only then.",
-   "statement": "theorem no_signal_iff (A B : ℝ) : (∀ q q', lik A B q = lik A B q') ↔ A = B",
-   "audited": true
-  },
-  {
-   "id": "lik_range",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "The whole range of the likelihood over the stopping chance is the difference between the routes.",
-   "statement": "theorem lik_range (A B : ℝ) : lik A B 0 - lik A B 1 = A - B",
-   "audited": true
-  },
-  {
-   "id": "log_lik_hasDerivAt",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "The push on the stopping chance: the logarithm of the likelihood moves by `(B - A) / likelihood`.",
-   "statement": "theorem log_lik_hasDerivAt (A B q : ℝ) (hpos : lik A B q ≠ 0) : HasDerivAt (fun x => Real.log (lik A B x)) ((B - A) / lik A B q) q",
-   "audited": true
-  },
-  {
-   "id": "only_copy_writes_referent",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "An answer that holds the referent and that only copying can write: the likelihood is `(1 - q) A`, and no stopping chance does better than never stopping there.",
-   "statement": "theorem only_copy_writes_referent (A q : ℝ) (hA : 0 ≤ A) (hq : 0 ≤ q) : lik A 0 q = (1 - q) * A ∧ lik A 0 q ≤ lik A 0 0",
-   "audited": true
-  },
-  {
-   "id": "blind_twin_likelihood",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "A page whose answer keeps the referent (`A₁`, written by copying only) and a page whose answer drops it (`B₂`): one stopping chance for both earns at most a quarter of what a rule that tells them apart can.",
-   "statement": "theorem blind_twin_likelihood (A₁ B₂ q : ℝ) (hA : 0 ≤ A₁) (hB : 0 ≤ B₂) : lik A₁ 0 q * lik 0 B₂ q ≤ (1 / 4) * (lik A₁ 0 0 * lik 0 B₂ 1)",
-   "audited": true
-  },
-  {
-   "id": "pooled_between",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "A rate pooled over two kinds of opening lies between their two rates.",
-   "statement": "theorem pooled_between (d₁ n₁ d₂ n₂ : ℝ) (h1 : 0 < n₁) (h2 : 0 < n₂) (h : d₁ / n₁ ≤ d₂ / n₂) : d₁ / n₁ ≤ (d₁ + d₂) / (n₁ + n₂) ∧ (d₁ + d₂) / (n₁ + n₂) ≤ d₂ / n₂",
-   "audited": true
-  },
-  {
-   "id": "pooled_eq_of_same_rate",
-   "module": "SpanEnd",
-   "kind": "theorem",
-   "doc": "It is the copied openings' own rate exactly when the two kinds stop at the same rate.",
-   "statement": "theorem pooled_eq_of_same_rate (d₁ n₁ d₂ n₂ : ℝ) (h1 : 0 < n₁) (h2 : 0 < n₂) : (d₁ + d₂) / (n₁ + n₂) = d₁ / n₁ ↔ d₁ / n₁ = d₂ / n₂",
-   "audited": true
-  },
-  {
    "id": "copy_bank_surface",
    "module": "OpeningChoice",
    "kind": "theorem",
@@ -4846,6 +4590,286 @@
    "kind": "theorem",
    "doc": "With harm at rate `h` on the pages a rule switches, `m` of them show no harm with chance at most `exp (−m h)`.",
    "statement": "theorem no_harm_seen_le (h : ℝ) (m : ℕ) (h1 : h ≤ 1) : (1 - h) ^ m ≤ Real.exp (-(m * h))",
+   "audited": true
+  },
+  {
+   "id": "exact_roster_iff",
+   "module": "ScopePairs",
+   "kind": "theorem",
+   "doc": "Some deterministic readout of the frozen question features gets the whole roster right iff each entire target vector has a cue witness and targets agree on every fibre of the features. The writer is fixed throughout.",
+   "statement": "theorem exact_roster_iff {I S C V : Type*} [Nonempty C] (feature : I → S) (write : C → V) (target : I → V) : (∃ chooseCue : S → C, ∀ i, write (chooseCue (feature i)) = target i) ↔ (∀ i, ∃ c, write c = target i) ∧ (∀ i j, feature i = feature j → target i = target j)",
+   "audited": true
+  },
+  {
+   "id": "chosen_collision_misses",
+   "module": "ScopePairs",
+   "kind": "theorem",
+   "doc": "A common cue cannot hit two different target vectors, even when the representations supplied to a learned router were different.",
+   "statement": "theorem chosen_collision_misses {S C V : Type*} (route : S → C) (write : C → V) {x z : S} {u v : V} (h : route x = route z) (different : u ≠ v) : ¬ (write (route x) = u ∧ write (route z) = v)",
+   "audited": true
+  },
+  {
+   "id": "common_reply_page_ceiling",
+   "module": "ScopePairs",
+   "kind": "theorem",
+   "doc": "The best common response gets at most one hit on each differing page and two on each equal page. This holds even for unrestricted output vectors.",
+   "statement": "theorem common_reply_page_ceiling {P Y : Type*} [DecidableEq P] [DecidableEq Y] (pages : Finset P) (a b reply : P → Y) : (pages.filter fun p => reply p = a p).card + (pages.filter fun p => reply p = b p).card ≤ pages.card + (pages.filter fun p => a p = b p).card",
+   "audited": true
+  },
+  {
+   "id": "same_ink_same_rate",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "A rule that reads only the ink copied so far gives two openings with the same first `j` glyphs the same chance of stopping after them.",
+   "statement": "theorem same_ink_same_rate {ι : Type*} (rule : List ι → ℝ) (a b : List ι) (j : ℕ) (h : a.take j = b.take j) : rule (a.take j) = rule (b.take j)",
+   "audited": true
+  },
+  {
+   "id": "blind_twin_quarter",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "One stopping chance for a page that should stop and a page that should go on: the product of the two right decisions is at most a quarter.",
+   "statement": "theorem blind_twin_quarter (q : ℝ) : q * (1 - q) ≤ 1 / 4",
+   "audited": true
+  },
+  {
+   "id": "blind_twin_two_bits",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "In nats: the two decisions cost such a rule at least `2 log 2` together, one bit each.",
+   "statement": "theorem blind_twin_two_bits (q : ℝ) (h0 : 0 < q) (h1 : q < 1) : 2 * Real.log 2 ≤ -Real.log q - Real.log (1 - q)",
+   "audited": true
+  },
+  {
+   "id": "sighted_twin_right",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "A rule that reads what would be copied next can be right on both pages.",
+   "statement": "theorem sighted_twin_right : ∃ rule : Bool → ℝ, rule true * (1 - rule false) = 1",
+   "audited": true
+  },
+  {
+   "id": "goesOn_zero",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem goesOn_zero (h : ℕ → ℝ) : goesOn h 0 = 1",
+   "audited": true
+  },
+  {
+   "id": "goesOn_succ",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem goesOn_succ (h : ℕ → ℝ) (j : ℕ) : goesOn h (j + 1) = goesOn h j * (1 - h j)",
+   "audited": true
+  },
+  {
+   "id": "endsAt_add_goesOn",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "At each decision the span either ends or goes on.",
+   "statement": "theorem endsAt_add_goesOn (h : ℕ → ℝ) (j : ℕ) : endsAt h j + goesOn h (j + 1) = goesOn h j",
+   "audited": true
+  },
+  {
+   "id": "lengths_sum",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "Stopping chances make a distribution over lengths: the spans that ended within `n` decisions and those still going on share out one.",
+   "statement": "theorem lengths_sum (h : ℕ → ℝ) (n : ℕ) : ∑ j in range n, endsAt h j + goesOn h n = 1",
+   "audited": true
+  },
+  {
+   "id": "goesOn_nonneg",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem goesOn_nonneg (h : ℕ → ℝ) (j : ℕ) (h1 : ∀ i < j, h i ≤ 1) : 0 ≤ goesOn h j",
+   "audited": true
+  },
+  {
+   "id": "referent_kept_le",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "A referent `r` glyphs into the span is kept when copying goes on through `r` decisions. If every one of them stops with chance at least `η`, it is kept at most `(1 - η) ^ r` of the time.",
+   "statement": "theorem referent_kept_le (h : ℕ → ℝ) (η : ℝ) (r : ℕ) (hη : ∀ i < r, η ≤ h i) (h1 : ∀ i < r, h i ≤ 1) : goesOn h r ≤ (1 - η) ^ r",
+   "audited": true
+  },
+  {
+   "id": "referent_kept_ge",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "If every one of them stops with chance at most `η`, it is kept at least `(1 - η) ^ r` of the time.",
+   "statement": "theorem referent_kept_ge (h : ℕ → ℝ) (η : ℝ) (r : ℕ) (hη : ∀ i < r, h i ≤ η) (hη1 : η ≤ 1) : (1 - η) ^ r ≤ goesOn h r",
+   "audited": true
+  },
+  {
+   "id": "referent_kept_ge_linear",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "And so at least `1 - r η`.",
+   "statement": "theorem referent_kept_ge_linear (h : ℕ → ℝ) (η : ℝ) (r : ℕ) (hη : ∀ i < r, h i ≤ η) (hη1 : η ≤ 1) : 1 - r * η ≤ goesOn h r",
+   "audited": true
+  },
+  {
+   "id": "shown_rate_best",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "The rate `d / (d + m)` fits what is shown best: `d` stops and `m` continuations are likeliest under it.",
+   "statement": "theorem shown_rate_best (d m q : ℝ) (hd : 0 < d) (hm : 0 < m) (hq0 : 0 < q) (hq1 : q < 1) : d * Real.log q + m * Real.log (1 - q) ≤ d * Real.log (d / (d + m)) + m * Real.log (m / (d + m))",
+   "audited": true
+  },
+  {
+   "id": "complete_case_ge",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "Dropping pages that showed copying going on (because their answer is not reproduced exactly further along) can only raise the stopping rate.",
+   "statement": "theorem complete_case_ge (d m m' : ℝ) (hd : 0 < d) (hm' : 0 ≤ m') (h : m' ≤ m) : d / (d + m) ≤ d / (d + m')",
+   "audited": true
+  },
+  {
+   "id": "counted_as_stop_ge",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "Counting the pages whose ink shows neither as stops can only raise it.",
+   "statement": "theorem counted_as_stop_ge (d m u : ℝ) (hm : 0 ≤ m) (hu : 0 ≤ u) (hs : 0 < d + m) : d / (d + m) ≤ (d + u) / (d + m + u)",
+   "audited": true
+  },
+  {
+   "id": "rate_bounds",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "Whatever the unknown pages would have shown (`x` of them stops), the full rate lies between counting them all as going on and counting them all as stops.",
+   "statement": "theorem rate_bounds (d m u x : ℝ) (hx0 : 0 ≤ x) (hxu : x ≤ u) (hs : 0 < d + m + u) : d / (d + m + u) ≤ (d + x) / (d + m + u) ∧ (d + x) / (d + m + u) ≤ (d + u) / (d + m + u)",
+   "audited": true
+  },
+  {
+   "id": "bounds_attained",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "Both ends are possible: nothing in the ink excludes either.",
+   "statement": "theorem bounds_attained (d m u : ℝ) (hu : 0 ≤ u) : (∃ x, 0 ≤ x ∧ x ≤ u ∧ (d + x) / (d + m + u) = d / (d + m + u)) ∧ (∃ x, 0 ≤ x ∧ x ≤ u ∧ (d + x) / (d + m + u) = (d + u) / (d + m + u))",
+   "audited": true
+  },
+  {
+   "id": "bounds_width",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "The width of what the ink leaves open is the share of pages that show neither.",
+   "statement": "theorem bounds_width (d m u : ℝ) (hs : d + m + u ≠ 0) : (d + u) / (d + m + u) - d / (d + m + u) = u / (d + m + u)",
+   "audited": true
+  },
+  {
+   "id": "never_shown_going_on",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "Where no page shows copying going on, \"always stop\" fits the ink at least as well as any other rate.",
+   "statement": "theorem never_shown_going_on (d q : ℝ) (hd : 0 ≤ d) (hq0 : 0 < q) (hq1 : q ≤ 1) : d * Real.log q ≤ d * Real.log 1",
+   "audited": true
+  },
+  {
+   "id": "no_continuation_rate_one",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "And the shown rate is one, while the full rate may be as low as `d / (d + u)`.",
+   "statement": "theorem no_continuation_rate_one (d u : ℝ) (hd : 0 < d) (hu : 0 < u) : d / (d + 0) = 1 ∧ d / (d + 0 + u) < 1",
+   "audited": true
+  },
+  {
+   "id": "tail_survives_le",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "If a glyph of the span survives the reviser's rewording with chance at most `ρ`, the spans that are longer than `j` survive, beyond the first `j` glyphs, at most `ρ` of the time: `p ℓ` is the mass of the spans with `ℓ + 1` glyphs beyond `j`.",
+   "statement": "theorem tail_survives_le (p : ℕ → ℝ) (ρ : ℝ) (N : ℕ) (hp : ∀ ℓ, 0 ≤ p ℓ) (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) : ∑ ℓ in range N, p ℓ * ρ ^ (ℓ + 1) ≤ ρ * ∑ ℓ in range N, p ℓ",
+   "audited": true
+  },
+  {
+   "id": "true_le_shown_le_complete",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "Three stopping rates at one decision, in order. `P` is the mass of the spans that end there and `T` of those that go on. The pages that show the next glyph copied hold `ρ T` of the longer spans; the exactly reproduced pages hold `Tρ ≤ ρ T` of them. True ≤ shown ≤ exact pages only.",
+   "statement": "theorem true_le_shown_le_complete (P T Tρ ρ : ℝ) (hP : 0 < P) (hT : 0 ≤ T) (hρ1 : ρ ≤ 1) (h0 : 0 ≤ Tρ) (h : Tρ ≤ ρ * T) : P / (P + T) ≤ P / (P + ρ * T) ∧ P / (P + ρ * T) ≤ P / (P + Tρ)",
+   "audited": true
+  },
+  {
+   "id": "shown_le_inv",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "The shown rate overstates the truth by a factor of at most `1 / ρ`: one glyph's survival, not the whole span's.",
+   "statement": "theorem shown_le_inv (P T ρ : ℝ) (hP : 0 < P) (hT : 0 ≤ T) (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1) : P / (P + ρ * T) ≤ (1 / ρ) * (P / (P + T))",
+   "audited": true
+  },
+  {
+   "id": "lik_strictAnti",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "The likelihood falls with the stopping chance exactly when going on explains the answer better.",
+   "statement": "theorem lik_strictAnti (A B : ℝ) (h : B < A) : StrictAnti (lik A B)",
+   "audited": true
+  },
+  {
+   "id": "lik_antitone",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem lik_antitone (A B : ℝ) (h : B ≤ A) : Antitone (lik A B)",
+   "audited": true
+  },
+  {
+   "id": "no_signal_iff",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "When the two routes explain the answer equally well, the answer says nothing about where the span ends; and only then.",
+   "statement": "theorem no_signal_iff (A B : ℝ) : (∀ q q', lik A B q = lik A B q') ↔ A = B",
+   "audited": true
+  },
+  {
+   "id": "lik_range",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "The whole range of the likelihood over the stopping chance is the difference between the routes.",
+   "statement": "theorem lik_range (A B : ℝ) : lik A B 0 - lik A B 1 = A - B",
+   "audited": true
+  },
+  {
+   "id": "log_lik_hasDerivAt",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "The push on the stopping chance: the logarithm of the likelihood moves by `(B - A) / likelihood`.",
+   "statement": "theorem log_lik_hasDerivAt (A B q : ℝ) (hpos : lik A B q ≠ 0) : HasDerivAt (fun x => Real.log (lik A B x)) ((B - A) / lik A B q) q",
+   "audited": true
+  },
+  {
+   "id": "only_copy_writes_referent",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "An answer that holds the referent and that only copying can write: the likelihood is `(1 - q) A`, and no stopping chance does better than never stopping there.",
+   "statement": "theorem only_copy_writes_referent (A q : ℝ) (hA : 0 ≤ A) (hq : 0 ≤ q) : lik A 0 q = (1 - q) * A ∧ lik A 0 q ≤ lik A 0 0",
+   "audited": true
+  },
+  {
+   "id": "blind_twin_likelihood",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "A page whose answer keeps the referent (`A₁`, written by copying only) and a page whose answer drops it (`B₂`): one stopping chance for both earns at most a quarter of what a rule that tells them apart can.",
+   "statement": "theorem blind_twin_likelihood (A₁ B₂ q : ℝ) (hA : 0 ≤ A₁) (hB : 0 ≤ B₂) : lik A₁ 0 q * lik 0 B₂ q ≤ (1 / 4) * (lik A₁ 0 0 * lik 0 B₂ 1)",
+   "audited": true
+  },
+  {
+   "id": "pooled_between",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "A rate pooled over two kinds of opening lies between their two rates.",
+   "statement": "theorem pooled_between (d₁ n₁ d₂ n₂ : ℝ) (h1 : 0 < n₁) (h2 : 0 < n₂) (h : d₁ / n₁ ≤ d₂ / n₂) : d₁ / n₁ ≤ (d₁ + d₂) / (n₁ + n₂) ∧ (d₁ + d₂) / (n₁ + n₂) ≤ d₂ / n₂",
+   "audited": true
+  },
+  {
+   "id": "pooled_eq_of_same_rate",
+   "module": "SpanEnd",
+   "kind": "theorem",
+   "doc": "It is the copied openings' own rate exactly when the two kinds stop at the same rate.",
+   "statement": "theorem pooled_eq_of_same_rate (d₁ n₁ d₂ n₂ : ℝ) (h1 : 0 < n₁) (h2 : 0 < n₂) : (d₁ + d₂) / (n₁ + n₂) = d₁ / n₁ ↔ d₁ / n₁ = d₂ / n₂",
    "audited": true
   }
  ],
@@ -5899,34 +5923,6 @@
    "target": "endpoint_mass_identified"
   },
   {
-   "source": "sq_nonneg",
-   "target": "blind_twin_quarter"
-  },
-  {
-   "source": "blind_twin_quarter",
-   "target": "blind_twin_two_bits"
-  },
-  {
-   "source": "goesOn_succ",
-   "target": "endsAt_add_goesOn"
-  },
-  {
-   "source": "endsAt_add_goesOn",
-   "target": "lengths_sum"
-  },
-  {
-   "source": "goesOn_zero",
-   "target": "lengths_sum"
-  },
-  {
-   "source": "referent_kept_ge",
-   "target": "referent_kept_ge_linear"
-  },
-  {
-   "source": "blind_twin_quarter",
-   "target": "blind_twin_likelihood"
-  },
-  {
    "source": "same_endpoint_mass_same_marginal",
    "target": "statistic_identifiable_iff"
   },
@@ -5965,9 +5961,37 @@
   {
    "source": "stops_before_first_bad",
    "target": "fixed_sequence_gain_nonneg"
+  },
+  {
+   "source": "sq_nonneg",
+   "target": "blind_twin_quarter"
+  },
+  {
+   "source": "blind_twin_quarter",
+   "target": "blind_twin_two_bits"
+  },
+  {
+   "source": "goesOn_succ",
+   "target": "endsAt_add_goesOn"
+  },
+  {
+   "source": "endsAt_add_goesOn",
+   "target": "lengths_sum"
+  },
+  {
+   "source": "goesOn_zero",
+   "target": "lengths_sum"
+  },
+  {
+   "source": "referent_kept_ge",
+   "target": "referent_kept_ge_linear"
+  },
+  {
+   "source": "blind_twin_quarter",
+   "target": "blind_twin_likelihood"
   }
  ],
- "audited": 567,
+ "audited": 570,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -6012,8 +6036,9 @@
   "Free",
   "Exchange",
   "Routes",
-  "SpanEnd",
   "OpeningChoice",
-  "Selector"
+  "Selector",
+  "ScopePairs",
+  "SpanEnd"
  ]
 }

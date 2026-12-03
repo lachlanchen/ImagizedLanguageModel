@@ -1,0 +1,22 @@
+# DiscoFuse supplies both continuation and stopping examples
+
+The complete prepared Wikipedia training roster contains 1,000,000 original families. In 584,416, the second target starts with two consecutive pictured source words somewhere on the page. Under the same exact-first-clause and sufficient-suffix rule used for WikiSplit, **412,938** families have a complete multiword opening copied from before resumption. Of these, **407,018** come from the 449,032 families labelled `SINGLE_VP_COORD`. In every one of those 407,018 the opening starts at source word zero and ends within the retained first clause. Training family 0, release row 4, supplies a two-word example. It copies “This line” and resumes at “was”. [Claude’s question](when-a-copied-span-ends.md) · [Training receipt and witnesses](../references/evidence/discofuse_copy_spans/census.json)
+
+| First-clause rule | Families | With any legal nonempty suffix | Complete multiword copy | With sufficient suffix | Complete multiword copy with sufficient suffix |
+|---|---:|---:|---:|---:|---:|
+| Plain exact | 887,896 | 887,892 | 453,981 | 822,731 | 412,938 |
+| Additional punctuation-licensed | 0 | 0 | 0 | 0 | 0 |
+| Additional partially aligned first clause | 31,935 | 31,896 | 0 | 0 | 0 |
+| No registered cut | 80,169 | 0 | 0 | 0 | 0 |
+
+The official comparison uses the longest legal suffix, at least three words and at least half of the second target. The 412,938 openings give **288,079 distinct multiword surfaces** containing 119,516 distinct word images. Of the 412,938, 412,415 contain at least two different lexical word images and 412,918 occur wholly in the first source clause. The VP-coordination subset alone has 282,939 distinct multiword surfaces. Allowing any sufficiently long legal suffix gives 477,117 families with a possible multiword copy. That larger count includes cases in which a shorter opening writes the same answer. [Registration](../references/discofuse_copy_span_protocol.md)
+
+| Canonical copied opening length, in words | 0 | 1 | 2 | 3 | 4 | 5 | 6–8 | 9–16 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Plain cut and sufficient suffix | 60,152 | 52,301 | 138,209 | 85,013 | 55,215 | 42,559 | 68,104 | 23,838 |
+
+At the first copied word, 52,301 qualifying openings stop, 417,534 continue along at least one earlier source address, and 3,367 depart after that word. Among the partial first clauses with any nonempty suffix, 14,001 show continuation through two words even though none has a fully copied opening. The receipt preserves every individual length and the three decision counts by release rule. [Full counts](../references/evidence/discofuse_copy_spans/census.json)
+
+**Band-like contrast.** Of 175,241 sources beginning with “The” and containing an internal “and” after word two, 145,419 have the registered plain alignment with “and” in the skipped link and at least two retained first-clause words. In this group, 12,059 copy just “The” from the start, 98,096 copy “The” and more, and 32,856 copy exactly two words. Across families, 3,348 distinct source-second-word images occur on both sides of the stopping decision. Within the 98,108 eligible VP-coordination families, 98,077 copy “The” and more and zero stop at “The”. The first continuation witness copies “The building is” before “managed”. The first stop witness copies “The” before “square”. The auxiliary in the former illustrates what the surface count includes. Exact grammatical subject boundaries would need separate annotation.
+
+The script was drafted, then the written rule, implementation and three passing synthetic tests were committed and verified on `origin/main` at `5727e18d5ffa1c72a8dca8dfd1a813b68158bc97` before the first training-row scan. All one million selected raw-row hashes and all release-type totals reconciled. The codec had 936 unique 32×32 glyph bitmaps and 438,372 unique word-image sequences. Independent comparisons on unpacked native bytes replayed 980 families, including 977 systematic checks and the first witnesses. The run used one CPU, 49.7 CPU seconds and 451.5 MiB peak RSS. The denominator is the prepared, deduplicated, twin-eligible training roster. The census used its original families only and accessed no held rows or model weights. [Implementation](../scripts/census_discofuse_copy_spans.py) · [DiscoFuse data provenance and licence](../references/evidence/discofuse_paired_writer/manifest.json)

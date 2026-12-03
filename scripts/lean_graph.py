@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "formal/ilm_theory/IlmTheory"
 AUDIT = ROOT / "references/evidence/ilm_theory_axioms.txt"
 OUT = ROOT / "references/evidence/dynamics/lean_graph.json"
-MODULES = ["Information", "Tilt", "Superposition", "Specimen", "Autonomy", "Intervention", "Induction", "Dynamics", "Memory", "SideInformation", "Counts", "Sufficiency", "Recognition", "Efficiency", "Chronology", "Decoding", "Composition", "Associative", "Invariance", "PageImage", "Eye", "Line", "Slant", "PageDecides", "Camera", "Layers", "Gist", "Mixer", "Compact", "Passage", "Beside", "Field", "Graph", "Requests", "Attention", "Reply", "Absence", "Binding", "Operators", "Free", "Exchange", "Routes", "SpanEnd", "OpeningChoice", "Selector"]
+# Follow the public Lean entry point, including newly integrated proof modules.
+MODULES = re.findall(r"^import IlmTheory\.(\w+)$", (SRC.parent / "IlmTheory.lean").read_text(), re.MULTILINE)
 COMMAND = re.compile(r"^(theorem|lemma)[ \t]+([A-Za-z_][\w.']*)|"
                      r"^(namespace|section|end)(?:[ \t]+([\w.']+))?[ \t]*$", re.M)
 

@@ -40,6 +40,7 @@ import IlmTheory.Operators
 import IlmTheory.Free
 import IlmTheory.Exchange
 import IlmTheory.Routes
-import IlmTheory.SpanEnd
 import IlmTheory.OpeningChoice
 import IlmTheory.Selector
+import IlmTheory.ScopePairs
+import IlmTheory.SpanEnd

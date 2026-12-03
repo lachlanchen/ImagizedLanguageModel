@@ -271,7 +271,8 @@ def material():
     ), blobs
 
 
-def export(stage, record, blobs):
+def export(stage, record, blobs, script=Path(__file__).with_suffix(".mjs")):
+    name = record["file"]
     deps = Path(
         os.environ.get(
             "ILM_PRESENTATION_DEPENDENCIES",
@@ -289,7 +290,7 @@ def export(stage, record, blobs):
     (stage / "data.json").write_text(json.dumps(record))
     for i, b in enumerate(blobs):
         (stage / f"{i}.png").write_bytes(b)
-    shutil.copyfile(Path(__file__).with_suffix(".mjs"), stage / "slide.mjs")
+    shutil.copyfile(script, stage / "slide.mjs")
     subprocess.run(
         [
             deps / "node/bin/node",
@@ -302,7 +303,7 @@ def export(stage, record, blobs):
         check=True,
         env={**os.environ, "RUNTIME_NODE_MODULES": str(deps / "node/node_modules")},
     )
-    (stage / "output" / (NAME + ".pptx")).replace(stage / (NAME + ".pptx"))
+    (stage / "output" / (name + ".pptx")).replace(stage / (name + ".pptx"))
     options = {
         k: {"type": "boolean", "value": v}
         for k, v in (
@@ -320,17 +321,26 @@ def export(stage, record, blobs):
             "pdf:impress_pdf_Export:" + json.dumps(options),
             "--outdir",
             stage,
-            stage / (NAME + ".pptx"),
+            stage / (name + ".pptx"),
         ],
         check=True,
         timeout=90,
     )
-    with fitz.open(stage / (NAME + ".pdf")) as doc:
-        doc[0].get_pixmap(matrix=fitz.Matrix(4, 4)).save(stage / (NAME + ".png"))
+    with fitz.open(stage / (name + ".pdf")) as doc:
+        doc[0].get_pixmap(matrix=fitz.Matrix(4, 4)).save(stage / (name + ".png"))
 
 
-def check(folder, record, blobs):
-    with ZipFile(folder / (NAME + ".pptx")) as z:
+def check(
+    folder,
+    record,
+    blobs,
+    *,
+    columns=(152, 70, 70, 70, 87, 87, 84),
+    left=14,
+    numeric_y=(32, 115),
+):
+    name = record["file"]
+    with ZipFile(folder / (name + ".pptx")) as z:
         slide = etree.fromstring(z.read("ppt/slides/slide1.xml"))
         (table,) = slide.xpath('//*[local-name()="tbl"]')
         rows = [
@@ -343,7 +353,7 @@ def check(folder, record, blobs):
         require(rows == record["table"], "Native table values differ")
         media = {sha(z.read(n)) for n in z.namelist() if n.startswith("ppt/media/")}
         require(all(sha(b) in media for b in blobs), "Editable evidence pixels differ")
-    with fitz.open(folder / (NAME + ".pdf")) as doc:
+    with fitz.open(folder / (name + ".pdf")) as doc:
         page = doc[0]
         images = page.get_image_info(xrefs=True)
         require(
@@ -364,13 +374,16 @@ def check(folder, record, blobs):
             )
         # Read the printed numbers in each column in their vertical row order.
         words = page.get_text("words")
-        x = 14 + 152
-        for col, width in enumerate((70, 70, 70, 87, 87, 84), 1):
+        x = left
+        for col, width in enumerate(columns):
+            if not all(r[col].isdigit() for r in record["table"][1:]):
+                x += width
+                continue
             nums = sorted(
                 (w[1], w[4])
                 for w in words
                 if w[4].isdigit()
-                and 32 < w[1] < 115
+                and numeric_y[0] < w[1] < numeric_y[1]
                 and x * 0.75 < (0.5 * (w[0] + w[2])) < (x + width) * 0.75
             )
             require(
@@ -380,11 +393,11 @@ def check(folder, record, blobs):
             x += width
         px = page.get_pixmap(matrix=fitz.Matrix(4, 4))
         require(
-            pixels((folder / (NAME + ".png")).read_bytes())
+            pixels((folder / (name + ".png")).read_bytes())
             == ((px.width, px.height), px.samples),
             "PNG pixels differ",
         )
-    return {ext: sha((folder / (NAME + ext)).read_bytes()) for ext in EXTENSIONS}
+    return {ext: sha((folder / (name + ext)).read_bytes()) for ext in EXTENSIONS}
 
 
 def linked_files(record, publish=False):
