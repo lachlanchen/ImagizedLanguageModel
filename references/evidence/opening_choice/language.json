@@ -1,0 +1,144 @@
+{
+  "held": 32,
+  "distinct": 101,
+  "totals": {
+    "choice": {
+      "grammar": 16,
+      "meaning": 29,
+      "complete": 15
+    },
+    "no_bank": {
+      "grammar": 2,
+      "meaning": 31,
+      "complete": 2
+    },
+    "splice": {
+      "grammar": 10,
+      "meaning": 14,
+      "complete": 6
+    },
+    "boundary": {
+      "grammar": 18,
+      "meaning": 28,
+      "complete": 16
+    }
+  },
+  "paired": {
+    "no_bank": {
+      "grammar": {
+        "loss": 1,
+        "gain": 15,
+        "neither": 15,
+        "both": 1
+      },
+      "meaning": {
+        "both": 28,
+        "gain": 1,
+        "loss": 3
+      },
+      "complete": {
+        "loss": 1,
+        "gain": 14,
+        "neither": 16,
+        "both": 1
+      }
+    },
+    "splice": {
+      "grammar": {
+        "neither": 15,
+        "gain": 7,
+        "loss": 1,
+        "both": 9
+      },
+      "meaning": {
+        "both": 14,
+        "gain": 15,
+        "neither": 3
+      },
+      "complete": {
+        "neither": 17,
+        "gain": 9,
+        "both": 6
+      }
+    },
+    "boundary": {
+      "grammar": {
+        "neither": 12,
+        "both": 14,
+        "loss": 4,
+        "gain": 2
+      },
+      "meaning": {
+        "both": 27,
+        "gain": 2,
+        "neither": 2,
+        "loss": 1
+      },
+      "complete": {
+        "neither": 13,
+        "both": 12,
+        "loss": 4,
+        "gain": 3
+      }
+    }
+  },
+  "agreement": {
+    "grammar": 101,
+    "meaning": 99
+  },
+  "first": {
+    "no_bank": {
+      "loss": {
+        "case": "wikisplit/test/257",
+        "source": "bc054b07c71df0648fd0ada4306637fb13eaa873e60aeaa9a4f922d493c97d37",
+        "candidate": "1dac7d0a8ab14325fa9f9e4cb1f881f3d888dc2530abdd95719540e69b9c407e",
+        "control": "bc054b07c71df0648fd0ada4306637fb13eaa873e60aeaa9a4f922d493c97d37"
+      },
+      "gain": {
+        "case": "wikisplit/test/258",
+        "source": "4ac56f9657cb2984820e52a69c2262ec92c538b4d8047ec7db318ae610d7f7e1",
+        "candidate": "af758da1edaae036f4c98de10cbb6eef7955a64c546649356d449a238584e6c8",
+        "control": "4ac56f9657cb2984820e52a69c2262ec92c538b4d8047ec7db318ae610d7f7e1"
+      }
+    },
+    "splice": {
+      "gain": {
+        "case": "wikisplit/test/258",
+        "source": "4ac56f9657cb2984820e52a69c2262ec92c538b4d8047ec7db318ae610d7f7e1",
+        "candidate": "af758da1edaae036f4c98de10cbb6eef7955a64c546649356d449a238584e6c8",
+        "control": "7bae714be1c9202e9fe154ea6392f5a17a4a2b591fdadf2c5a04198b68515606"
+      }
+    },
+    "boundary": {
+      "loss": {
+        "case": "wikisplit/test/260",
+        "source": "11d6b4bf73e80303912e0e59650d9a1d99c228a82e5c2690e8ae6ed18931b713",
+        "candidate": "11d6b4bf73e80303912e0e59650d9a1d99c228a82e5c2690e8ae6ed18931b713",
+        "control": "52ec452ecb832b157307b938adb0f96dc4b735e2e34c5f4cd8f1593517ccce12"
+      },
+      "gain": {
+        "case": "wikisplit/test/276",
+        "source": "3ec5336212aa675fc8fc5c5ae6f61b3de1cb5759743bd8d2a24c1f24d5a099aa",
+        "candidate": "3ec5336212aa675fc8fc5c5ae6f61b3de1cb5759743bd8d2a24c1f24d5a099aa",
+        "control": "81d248496233e3b1397004213ee1ffd0c6bdadd3a23a2789b218d72d88297cf7"
+      }
+    }
+  },
+  "sign_p_complete": {
+    "no_bank": 0.0009765625,
+    "splice": 0.00390625,
+    "boundary": 1.0
+  },
+  "conditions": {
+    "complete": false,
+    "fidelity": true,
+    "gained_over_disabled": true
+  },
+  "advance": false,
+  "bindings": {
+    "emissions.json": "53db4dee3b23d9572a041675be500306c1c8caf8551b80fd924e873c8dd6005a",
+    "source_freeze.json": "9db61a497d57609c9f19792240e27512457f54a6c2afaf1bd7f41ef10b89cbff",
+    "frozen_reviews.json": "c33c5b6da141aaf9fd9b7cb5716cf11aae269f3ed02a6c06ecee034a03febac8",
+    "fit.json": "0b8eacd63d90e6f76baa77bf734c29fb1f37eadb4f13e54920eb5c1d02bbebbc"
+  }
+}
