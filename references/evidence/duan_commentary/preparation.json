@@ -1,0 +1,231 @@
+{
+  "protocol_sha256": "d5d2f3de4359b9ca64840f09092dd92a406234ff8dec76fafc05f76d5dd9a9e5",
+  "source_sha256": "6588a4c0d914e84cade347733cbe41e6ed737c76208ea03f5e594359b679e3f7",
+  "raw_records": 9355,
+  "files": {
+    "demo.references.jsonl.gz": "e8efd2c4ee7bb38460ea396566e6f461790536a18378cc3df9bcde06f7d83432",
+    "demo.sources.jsonl.gz": "6d55a7b095f3dace15c77f58768bc3417979548b943c25dd55414efe3b87c884",
+    "dev.references.jsonl.gz": "61d7bdaa81a2b7718fa43218e6c71f63a6fb46af41135d6478ac8a1553a64a11",
+    "dev.sources.jsonl.gz": "01658e07447d863ffdfa28e17ae01fac9d7c3241fb697a5d6ae0e87fb41935e3",
+    "excluded_entries.jsonl.gz": "74defbfd78637b26858aa0287b580b738c75d5323672330f082885c24755f5dd",
+    "font_exclusions.jsonl.gz": "bede9b54a9eb99e4c8e53e6599e414c514dd5afc8b09aaa2892f91f37c31d6b7",
+    "palette.bin.gz": "61a652e98ae938915295b5d3438b462bb89239650c56eb5058b6a3cd3f2faf03",
+    "test.references.jsonl.gz": "59575b249c74e77ed85fe5e8caae7d7a2fc66a3a540b90b4f04f017b0a4b476f",
+    "test.sources.jsonl.gz": "8092a0136365082b9d887429953824b2983f631f2c0e7d54c94563f7a6bc6d9b",
+    "train.references.jsonl.gz": "a8ca2544f9add2d011350340aa7a4e161c0cd98f7e7ef45fa5157a2117c81bcc",
+    "train.sources.jsonl.gz": "f9a3de60a5f9baf934a0dc1de927ddc47a753ac253de2f91e8e42445899d7ac6"
+  },
+  "registered_limits": {
+    "max_clauses": 12,
+    "max_clause_glyphs": 96,
+    "max_note_glyphs": 256,
+    "min_distinct_visible_clauses": 2,
+    "min_distinct_answered_clauses": 2
+  },
+  "font": {
+    "name": "Noto Sans CJK TC",
+    "font_file": "NotoSansCJK-Regular.ttc",
+    "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "face_index": 3,
+    "pixels": 26
+  },
+  "source": "datasets/ilm_etym/zh/shuowen_duan_notes.jsonl.gz",
+  "source_card": "datasets/ilm_etym/README.md",
+  "attribution": "Xu Shen, Shuowen Jiezi; Duan Yucai, Shuowen Jiezi Zhu (1815). Transcription from shuowen.org, Apache-2.0 data; historical text in the public domain.",
+  "raw_row_base": 0,
+  "raw_note_ordinal_base": 0,
+  "coverage": {
+    "input_codepoints": 13889,
+    "supported_codepoints": 12065,
+    "unique_supported_images": 12064,
+    "missing_codepoints": 1824,
+    "missing_by_reason": {
+      "absent_from_cmap": 1824
+    },
+    "clause": {
+      "codepoints": 7299,
+      "occurrences": 138407,
+      "missing_occurrences": 2633,
+      "missing_distinct": 931
+    },
+    "note": {
+      "codepoints": 13358,
+      "occurrences": 1038643,
+      "missing_occurrences": 6466,
+      "missing_distinct": 1518
+    }
+  },
+  "split_counts": {
+    "train": {
+      "source_entries": 7543,
+      "source_links": 18455,
+      "raw_empty_clause": 1,
+      "raw_overlong_clause": 0,
+      "raw_unsupported_clause": 1911,
+      "raw_empty_note": 0,
+      "raw_overlong_note": 321,
+      "raw_unsupported_note": 2586,
+      "duplicate_clause_occurrences_on_candidate_pages": 4,
+      "links_overlong_note": 234,
+      "links_unsupported_note": 1295,
+      "links_exact_text_in_other_split": 1140,
+      "otherwise_eligible_notes_lost_with_page": 1233,
+      "excluded_fewer_than_two_answered_clauses": 1400,
+      "excluded_unsupported_clause": 1578,
+      "excluded_fewer_than_two_visible_clauses": 543,
+      "links_ambiguous_within_page": 6,
+      "excluded_over_many_clauses": 1,
+      "links_empty_clause": 1,
+      "entries": 4021,
+      "headwords": 4018,
+      "notes": 9710,
+      "distinct_notes": 9122,
+      "distinct_retained_tiles": 8825,
+      "clauses": 10655,
+      "distinct_clauses": 10068,
+      "answered_clauses": 9709,
+      "literal": 450,
+      "nonliteral": 9260,
+      "literal_text_ink_disagreements": 0
+    },
+    "dev": {
+      "source_entries": 887,
+      "source_links": 2155,
+      "raw_empty_clause": 0,
+      "raw_overlong_clause": 0,
+      "raw_unsupported_clause": 257,
+      "raw_empty_note": 1,
+      "raw_overlong_note": 48,
+      "raw_unsupported_note": 319,
+      "duplicate_clause_occurrences_on_candidate_pages": 0,
+      "excluded_unsupported_clause": 211,
+      "links_exact_text_in_other_split": 262,
+      "otherwise_eligible_notes_lost_with_page": 223,
+      "excluded_fewer_than_two_answered_clauses": 249,
+      "excluded_fewer_than_two_visible_clauses": 61,
+      "links_unsupported_note": 138,
+      "links_overlong_note": 33,
+      "links_empty_note": 1,
+      "links_ambiguous_within_page": 5,
+      "entries": 366,
+      "headwords": 365,
+      "notes": 891,
+      "distinct_notes": 888,
+      "distinct_retained_tiles": 3114,
+      "clauses": 1026,
+      "distinct_clauses": 1011,
+      "answered_clauses": 891,
+      "literal": 43,
+      "nonliteral": 848,
+      "literal_text_ink_disagreements": 0
+    },
+    "test": {
+      "source_entries": 924,
+      "source_links": 2286,
+      "raw_empty_clause": 0,
+      "raw_overlong_clause": 0,
+      "raw_unsupported_clause": 235,
+      "raw_empty_note": 0,
+      "raw_overlong_note": 54,
+      "raw_unsupported_note": 314,
+      "duplicate_clause_occurrences_on_candidate_pages": 1,
+      "links_exact_text_in_other_split": 294,
+      "otherwise_eligible_notes_lost_with_page": 201,
+      "excluded_fewer_than_two_answered_clauses": 248,
+      "links_unsupported_note": 151,
+      "links_overlong_note": 38,
+      "excluded_unsupported_clause": 198,
+      "excluded_fewer_than_two_visible_clauses": 69,
+      "entries": 409,
+      "headwords": 409,
+      "notes": 1000,
+      "distinct_notes": 998,
+      "distinct_retained_tiles": 3389,
+      "clauses": 1157,
+      "distinct_clauses": 1144,
+      "answered_clauses": 999,
+      "literal": 47,
+      "nonliteral": 953,
+      "literal_text_ink_disagreements": 0
+    },
+    "demo": {
+      "source_entries": 1,
+      "source_links": 2,
+      "raw_empty_clause": 0,
+      "raw_overlong_clause": 0,
+      "raw_unsupported_clause": 0,
+      "raw_empty_note": 0,
+      "raw_overlong_note": 0,
+      "raw_unsupported_note": 0,
+      "duplicate_clause_occurrences_on_candidate_pages": 0,
+      "entries": 1,
+      "headwords": 1,
+      "notes": 2,
+      "distinct_notes": 2,
+      "distinct_retained_tiles": 64,
+      "clauses": 2,
+      "distinct_clauses": 2,
+      "answered_clauses": 2,
+      "literal": 1,
+      "nonliteral": 1,
+      "literal_text_ink_disagreements": 0
+    }
+  },
+  "shared_notes_excluded": {
+    "distinct_normalized_texts": 535,
+    "distinct_renderable_images": 532
+  },
+  "shared_notes_scope": "Check all nonempty linked records before entry admission. Remove cross-split notes from every experimental split. The reserved headword retains its own renderable unambiguous links solely for demonstration.",
+  "retained_overlap": {
+    "train__dev": {
+      "headwords": 0,
+      "notes": 0,
+      "clauses": 78,
+      "clause_texts": 78,
+      "ordered_clause_pages": 0
+    },
+    "train__test": {
+      "headwords": 0,
+      "notes": 0,
+      "clauses": 87,
+      "clause_texts": 87,
+      "ordered_clause_pages": 0
+    },
+    "train__demo": {
+      "headwords": 0,
+      "notes": 0,
+      "clauses": 0,
+      "clause_texts": 0,
+      "ordered_clause_pages": 0
+    },
+    "dev__test": {
+      "headwords": 0,
+      "notes": 0,
+      "clauses": 19,
+      "clause_texts": 19,
+      "ordered_clause_pages": 0
+    },
+    "dev__demo": {
+      "headwords": 0,
+      "notes": 0,
+      "clauses": 0,
+      "clause_texts": 0,
+      "ordered_clause_pages": 0
+    },
+    "test__demo": {
+      "headwords": 0,
+      "notes": 0,
+      "clauses": 0,
+      "clause_texts": 0,
+      "ordered_clause_pages": 0
+    }
+  },
+  "eligibility": {
+    "train_dev_test_nonempty": true,
+    "demo_available": true,
+    "all_admitted_meet_page_bounds": true,
+    "model_decision": "unmeasured"
+  },
+  "seconds": 6.015466521494091,
+  "peak_rss_kib": 671636
+}
