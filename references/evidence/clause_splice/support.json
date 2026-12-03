@@ -1,0 +1,50 @@
+{
+  "exhaustive_surfaces": 5580,
+  "band": {
+    "selection": "Motivating development input. This exact active target is an investigator-specified construction.",
+    "input_png_sha256": "52c9024a01b68211186d627fe41419754392d2c6e830ce1298a7cba853e7fb62",
+    "plans": [
+      [
+        9,
+        10,
+        0,
+        2
+      ]
+    ],
+    "source_band_occurrences": 1,
+    "target_band_occurrences": 2,
+    "source_words": 21,
+    "first_words": 10,
+    "second_words": 13
+  },
+  "train": {
+    "events": 65536,
+    "reachable": 743,
+    "empty_available": 0,
+    "requires_copy": 743,
+    "multiple": 32,
+    "addresses": 776
+  },
+  "held": {
+    "events": 256,
+    "reachable": 4,
+    "empty_available": 0,
+    "requires_copy": 4,
+    "multiple": 1,
+    "addresses": 5
+  },
+  "hashes": {
+    "scripts/audit_visual_splice_support.py": "bd154ed3f99f91917118065da81f27465cc0933c38a44ca8c049857538a072ae",
+    "formal/span_list/VisualClauseSplice.lean": "c54e5e5a43f405f945a55b17b810c825be90afc7cd711f55cd06e763f8b245cb",
+    "ilm/visual_lm/clause_splice.py": "e52c1175c8212d34f17687cd39d3e49ad1204a4711a4227418f74061d28a7063",
+    "references/evidence/clause_splice/preparation.json": "e897bd0443c485ca7a3fa7558caa67045599281bc45f9bf6a84804749193e866",
+    "references/visual_clause_splice_protocol.md": "ceb4424b166bdc01dc63ed3f486c2a6fa5eab602be89da13ab21ddeeaf44236d"
+  },
+  "kernel_audit": [
+    "'VisualClauseSplice.action_lengths' depends on axioms: [propext, Quot.sound]",
+    "'VisualClauseSplice.align_iff' depends on axioms: [propext, Quot.sound]",
+    "'VisualClauseSplice.earlier_resume_complete' depends on axioms: [propext, Quot.sound]",
+    "'VisualClauseSplice.same_surface_iff' depends on axioms: [propext, Quot.sound]",
+    "'VisualClauseSplice.no_copy_count' depends on axioms: [propext, Quot.sound]"
+  ]
+}

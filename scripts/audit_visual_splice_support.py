@@ -158,11 +158,15 @@ def main():
         ]:
             result["hashes"][str(path.relative_to(ROOT))] = digest(path)
         audit = (WORK / "lean.log").read_text()
-        if (
-            "sorryAx" in audit
-            or "error:" in audit
-            or audit.count("depends on axioms:") != 4
-        ):
+        theorems = (
+            "action_lengths", "align_iff", "earlier_resume_complete",
+            "same_surface_iff", "no_copy_count",
+        )
+        expected = {
+            f"'VisualClauseSplice.{name}' depends on axioms: [propext, Quot.sound]"
+            for name in theorems
+        }
+        if set(audit.splitlines()) != expected:
             raise ValueError("Missing complete kernel axiom audit")
         result["kernel_audit"] = audit.splitlines()
         save_json(out, result)

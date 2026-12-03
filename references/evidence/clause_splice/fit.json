@@ -1,0 +1,177 @@
+{
+  "arm_mapping": "emissions.json",
+  "arms": [
+    "copy",
+    "no_copy",
+    "ordered",
+    "boundary"
+  ],
+  "attribution": {
+    "band": "Band specimen: Wikipedia contributors via DiscoFuse, Mor Geva, Eric Malmi, Idan Szpektor and Jonathan Berant. CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ .",
+    "wikisplit": "Source: Wikipedia contributors via WikiSplit, compiled by Jan A. Botha, Manaal Faruqui, John Alex, Jason Baldridge and Dipanjan Das. https://github.com/google-research-datasets/wiki-split CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Modifications: native word-image rendering and machine-generated clause revisions."
+  },
+  "band": {
+    "arms": {
+      "boundary": {
+        "groups": 2,
+        "id": null,
+        "image": "f46088ea9cea915ed01181139b38e62e49973449fb680f2bae6bc82004fd1cfc",
+        "text": [
+          "The band was allowed to perform their scheduled concert .",
+          "He left for their next destination , Armenia , without hassle ."
+        ]
+      },
+      "copy": {
+        "groups": 2,
+        "id": null,
+        "image": "58916889dd656367d656f933942cd465b5946cb0db906abe7e3941501f189c83",
+        "text": [
+          "The band was allowed to perform their scheduled concert .",
+          "The left for their next destination , Armenia , without hassle ."
+        ]
+      },
+      "no_copy": {
+        "groups": 2,
+        "id": null,
+        "image": "c1a5dde0b772d94ea97c0a90d4bf920d9a6e1a31a25d7c7d79a987af9f7e2582",
+        "text": [
+          "The band was allowed to perform their scheduled concert .",
+          "left for their next destination , Armenia , without hassle ."
+        ]
+      },
+      "ordered": {
+        "groups": 2,
+        "id": null,
+        "image": "fe0cf24ff009507b15147a8e61c7606aa43aa749efb818f5bdf4df51716dcb55",
+        "text": [
+          "The band was allowed to perform their scheduled concert .",
+          "The band was left for their next destination , Armenia , without hassle ."
+        ]
+      }
+    },
+    "id": "band/33075",
+    "plan": [
+      9,
+      10,
+      0,
+      1
+    ],
+    "source": "52c9024a01b68211186d627fe41419754392d2c6e830ce1298a7cba853e7fb62",
+    "source_text": "The band was allowed to perform their scheduled concert and left for their next destination , Armenia , without hassle ."
+  },
+  "bindings": {
+    "artifacts/clause_splice/data/test.sources.zip": "f85ced0545d485dd1cfa25c694f8f49450eb170766c7423fc29baf45479e1ec1",
+    "artifacts/clause_splice/data/test.targets.zip": "4a2bac062c994a5083071fa4c3571607e16632718ae121c5e44ef42421ab39d5",
+    "artifacts/clause_splice/data/train.sources.zip": "365d355518ce73803f8ea27b854a86767e02917d17f9c2596e3356cce170725e",
+    "artifacts/clause_splice/data/train.targets.zip": "57ab364c974b6338226ecfc3a732178427328e020f4613615bcb0a4f52e4942b",
+    "artifacts/visual_clause_split/training/rows.jsonl.gz": "e428d792942df058e275119aea9f89cfaf4df3f94ebc3ee1ad7897b37a8ee521",
+    "ilm/visual_lm/clause_boundary.py": "63e61ff853d321c91e28a4aaac5a33b1ceda461bfd688e39cf86b74ce10c6d0c",
+    "ilm/visual_lm/clause_splice.py": "e52c1175c8212d34f17687cd39d3e49ad1204a4711a4227418f74061d28a7063",
+    "ilm/visual_lm/finite_clause_writer.py": "814c045a54df21db60b7b50d3e9f827cd9bb1180bc9e679f5a0436b74ecb1c5e",
+    "models/finite_subject_writer/reader.npz": "bf59a2c4eeef5efa9ebb6846714a1f0d28acbff33b628b737e2396a952a6d5ef",
+    "models/optical_event_arguments/examples/band_source.png": "52c9024a01b68211186d627fe41419754392d2c6e830ce1298a7cba853e7fb62",
+    "models/reviewed_span_choice/chooser.json.gz": "4f1fc11a1186dbe73899305edec14680e0b67a8ca72fe5cf4f027061ac27a27c",
+    "models/visual_clause_boundary/boundary.safetensors": "f0f959f32d728d4107dd39c120fcba0a2f2ba9a16758dff49ed18b7af8a2a079",
+    "models/visual_clause_boundary/config.json": "9aee15d536583073dd1a5a03f04107de673a180deaaf4c97c41355020a970d07",
+    "models/visual_clause_boundary/operations.zip": "6faaf7d9e60dd72cff07179b9e667ee1685ed80f1c156e85dc50432da5b92cad",
+    "models/visual_span_grammar/grammar.json": "67c9fe42a7264a23e19a57405b4ea622e623f5b280af621d89591b8b760b29cd",
+    "models/visual_span_grammar/literals.zip": "464b84feffff1c3850e7130c0671d4b7ed8a7a77bdae30cb8d2ec9e0cc33c3c2",
+    "references/evidence/clause_splice/preparation.json": "e897bd0443c485ca7a3fa7558caa67045599281bc45f9bf6a84804749193e866",
+    "references/evidence/clause_splice/sources.json": "ad3630dab48db2dda0ddf242920ada7100ed0b949f2619f8dadcfd6bcf7ccc37",
+    "references/evidence/clause_splice/test.locators.jsonl.gz": "a7481f3a1487f76e144328ee07509b3e0b72c58ac055a68e5e1c035da53ee01b",
+    "references/evidence/clause_splice/train.locators.jsonl.gz": "78c42b62dcb4f9f1efb414fae880c7daf94a01eaa5c3ce3ed754bb4e86cea096",
+    "references/visual_clause_splice_estimator.md": "c90a3eeaa5eec9eaaf8544d426950e223fde280969b60aa35cace60850534739",
+    "references/visual_clause_splice_protocol.md": "ceb4424b166bdc01dc63ed3f486c2a6fa5eab602be89da13ab21ddeeaf44236d",
+    "scripts/etym/dictionary_parts.py": "9a90ffa2118a82fb795487dee880e4f351e6027e138dd09410196a34a79e70c1",
+    "scripts/etym/dictionary_stream.py": "ca250c26ffa2cf23a3975708b59ce686f5ed147e46f51aff0d23549af2c4010f",
+    "scripts/etym/prepare_clause_splice.py": "d3a91398454ad8a715a156b673bfbb652c8f3caee67b401a495a064a0220bd84",
+    "scripts/etym/prepare_event_arguments.py": "77ba3d79d09ec464490fac9181bf73f81f49adc1a39cb55de98e84cfb3a6fd9f",
+    "scripts/evaluate_visual_clause_split.py": "53528a37636ad5dcb05bf5daf0157d966468f38315942e7ea7d052f24c377dea",
+    "scripts/natural_reason_data.py": "8799083f78428125fffde4af1867043cfbe94bc0e9e63996cef91a20df458efc",
+    "scripts/read_event_arguments.py": "329361121243c696b20bb3466c44277c3111cead6d1d7b60a2b066239e2195db",
+    "scripts/train_visual_clause_splice.py": "f624abb211db4d4ecb3378a689a90cae22d2c2699d916b4c732cfa6c0b6cea46",
+    "scripts/write_visual_clause_splice.py": "1b2a678037984b6b859b4bf01214fbcb5fd798fcc667530d5f5fa9200d6ef21b"
+  },
+  "boundary_exposure": {
+    "matches": [],
+    "scope": "Same case-folded, whitespace-normalized source in the prior selected training cohort.",
+    "selected": 100000,
+    "supervised": 51273
+  },
+  "cpu_cores": 1,
+  "exact": {
+    "boundary": {
+      "first": 79,
+      "joint": 31,
+      "second": 48,
+      "single_group": 1
+    },
+    "copy": {
+      "first": 75,
+      "joint": 4,
+      "second": 5,
+      "single_group": 0
+    },
+    "no_copy": {
+      "first": 75,
+      "joint": 0,
+      "second": 0,
+      "single_group": 0
+    },
+    "ordered": {
+      "first": 20,
+      "joint": 1,
+      "second": 3,
+      "single_group": 92
+    }
+  },
+  "files": {
+    "answers.zip": "a1252fed6126acf5e869a6bea882a09a82bce23eee83b732233af10cbe9f3826",
+    "emissions.json": "9fd9232750e1e37dd6bcc6f621d4d153726b6aae6d7d43e999f641b7ccfc2acd",
+    "panel.json": "46c2234b8dcb74b6976fc7856a892b7cdef26a5bdcee1853dc12b58e16d10372",
+    "panel_images.zip": "bcb98dc98c27f904a6086a1ad83a6f54ef55bab3f9065ad2df468c7776249a3b"
+  },
+  "fit_seconds": 12.048170913010836,
+  "held": 256,
+  "literal": "One native full-stop image; both clauses otherwise reuse complete source word images.",
+  "masked_distinct": 123,
+  "masked_material": [
+    "panel.json",
+    "panel_images.zip"
+  ],
+  "masked_sources": 32,
+  "model_bytes": 2419230,
+  "no_copy_reachable": 0,
+  "opening_used": 256,
+  "paired_joint_vs_copy": {
+    "boundary": {
+      "both": 4,
+      "gain": 0,
+      "loss": 27,
+      "neither": 225
+    },
+    "no_copy": {
+      "both": 0,
+      "gain": 4,
+      "loss": 0,
+      "neither": 252
+    },
+    "ordered": {
+      "both": 0,
+      "gain": 4,
+      "loss": 1,
+      "neither": 251
+    }
+  },
+  "peak_rss_bytes": 1086799872,
+  "period_bytes": 1024,
+  "period_sha256": "d013b16f54abca8b61a0dd0142854ff5a96903ad47ad22fd8e7d6dea674f2a3f",
+  "reachable": 4,
+  "restored_native_answers": 514,
+  "restored_plans": 257,
+  "seconds_this_invocation": 29.25641010981053,
+  "training": 65536,
+  "training_opening": 743,
+  "training_reachable": 743,
+  "weights": "dcc79560951e0515d6bd7b61b18359cecb9ed1108996cd734951094c3bc634c0"
+}

@@ -1,0 +1,127 @@
+{
+  "frozen": "0fa46ea1c4b1097d3a0873bb9dfee2570937d74778744adc79c136d4b0399789",
+  "fit": "3f19ab8b0bc990202a66fcc618c99b4d9238d0647fe4e864c0ead53b7c127fda",
+  "emissions": "9fd9232750e1e37dd6bcc6f621d4d153726b6aae6d7d43e999f641b7ccfc2acd",
+  "band_id": "063f2d4b8e51c41f1e9d86fa3039792a989c0b8fb7683eee88ed25c5e8a66a18",
+  "held": 32,
+  "unique_readings": 123,
+  "totals": {
+    "copy": {
+      "grammar": 9,
+      "meaning": 5,
+      "complete": 1
+    },
+    "no_copy": {
+      "grammar": 0,
+      "meaning": 23,
+      "complete": 0
+    },
+    "ordered": {
+      "grammar": 6,
+      "meaning": 24,
+      "complete": 4
+    },
+    "boundary": {
+      "grammar": 13,
+      "meaning": 26,
+      "complete": 11
+    }
+  },
+  "paired": {
+    "no_copy": {
+      "grammar": {
+        "neither": 23,
+        "gain": 9
+      },
+      "meaning": {
+        "loss": 18,
+        "neither": 9,
+        "both": 5
+      },
+      "complete": {
+        "neither": 31,
+        "gain": 1
+      }
+    },
+    "ordered": {
+      "grammar": {
+        "neither": 20,
+        "loss": 3,
+        "gain": 6,
+        "both": 3
+      },
+      "meaning": {
+        "neither": 7,
+        "loss": 20,
+        "both": 4,
+        "gain": 1
+      },
+      "complete": {
+        "neither": 28,
+        "both": 1,
+        "loss": 3
+      }
+    },
+    "boundary": {
+      "grammar": {
+        "neither": 15,
+        "loss": 8,
+        "both": 5,
+        "gain": 4
+      },
+      "meaning": {
+        "loss": 21,
+        "both": 5,
+        "neither": 6
+      },
+      "complete": {
+        "neither": 21,
+        "loss": 10,
+        "both": 1
+      }
+    }
+  },
+  "first": {
+    "no_copy": {
+      "gain": {
+        "case": "wikisplit/test/12",
+        "source": "21afbc1c212178ac615874826b0297e4c27bb635529c9dabe2975026b85ed80d",
+        "candidate": "9237c04c08109fd25f48731c0ea5cd802dca7d9625746faa88f38eaecf8fa82d",
+        "control": "f1f145e1591d1ecd0f1419344fc32a820695fb6a32c31d2dc09b82aadbb2ae04"
+      }
+    },
+    "ordered": {
+      "loss": {
+        "case": "wikisplit/test/19",
+        "source": "56a301e93ea1a6d9f4c723a5ee4346762507b200571ee0f973f4d15c9cd374c1",
+        "candidate": "98bbec22efb1b223bd53e1ae2a20e7eb15ac5118a418fb736c85ead2d9237529",
+        "control": "cf081f8ad764593784a06f06892a265b365038fab34a59f0c2323b9914c75d0c"
+      }
+    },
+    "boundary": {
+      "loss": {
+        "case": "wikisplit/test/2",
+        "source": "54065d9d570ce7cc7153de444182fe32f32a84497a9ceee10718f55ed13ffa5a",
+        "candidate": "58dddc1d799c4a59c237a7a68c6a16d3da33fb16f69e740cef64da31b16bd83f",
+        "control": "533a89a0ba8bc41a2b234c9857e9b29c1a834f274abfc9f22a8a1872c1368d41"
+      }
+    }
+  },
+  "sign_p_complete": {
+    "no_copy": 1.0,
+    "ordered": 0.25,
+    "boundary": 0.001953125
+  },
+  "agreement": {
+    "grammar": 122,
+    "meaning": 121
+  },
+  "band_exact_active": false,
+  "conditions": {
+    "more_than_no_copy": false,
+    "more_than_ordered": false,
+    "fidelity": false,
+    "band_active": false
+  },
+  "extend": false
+}
