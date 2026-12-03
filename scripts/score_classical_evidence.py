@@ -1,7 +1,7 @@
 """Join masked judgments only after both ballots seal; audit the original frozen outputs."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from fractions import Fraction
 import gzip
 from hashlib import sha256
@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZipInfo
 
 from scripts import review_classical_evidence as review
 from scripts.etym import prepare_duan_commentary as data
@@ -136,7 +137,7 @@ def summarize(votes, ids):
     return dict(counts=counts, paired={a: paired(outcomes, a) for a in ARMS[1:]})
 
 
-def manual_numbers(cases, freeze, a_sha, b_sha):
+def manual_numbers(cases, freeze, a_sha, b_sha, pixels):
     byid = {r["id"]: r for r in cases}
     ids = json.loads((review.RES / "reservation.json").read_bytes())["panel_ids"]
     va, ba, ka = ballot("A", a_sha, freeze, byid)
@@ -178,6 +179,40 @@ def manual_numbers(cases, freeze, a_sha, b_sha):
             for s, b in [("A", ba), ("B", bb)]
         },
     )
+    byquote = {}
+    for arm in ARMS:
+        split = defaultdict(list)
+        for ident in ids:
+            r = byid[ident]
+            units = [tuple(u["keys"]) for u in r["units"]]
+            excerpts = set(units) | {
+                units[j] + units[j + 1]
+                for j in range(len(units) - 1)
+                if r["units"][j]["join_next"]
+            }
+            answer = pixels[r["arms"][arm]["png"]]
+            label = (
+                "blank"
+                if not answer
+                else ("original_passage" if answer in excerpts else "other")
+            )
+            split[label].append(ident)
+        byquote[arm] = {
+            label: dict(
+                n=len(group),
+                both_whole=sum(whole(va[i, arm]) and whole(vb[i, arm]) for i in group),
+                wrong_topic_A=sum(va[i, arm]["wrong_topic"] == "yes" for i in group),
+                wrong_topic_B=sum(vb[i, arm]["wrong_topic"] == "yes" for i in group),
+                relation_supported_A=sum(
+                    va[i, arm]["relation"] == "supported" for i in group
+                ),
+                relation_supported_B=sum(
+                    vb[i, arm]["relation"] == "supported" for i in group
+                ),
+            )
+            for label, group in split.items()
+        }
+    complete["by_original_quotation"] = byquote
     rows = [
         dict(
             id=i,
@@ -191,6 +226,24 @@ def manual_numbers(cases, freeze, a_sha, b_sha):
         for i in ids
         for a in ARMS
     ]
+    selected = {}
+    for ident, result in zip(ids, outcomes, strict=True):
+        for name, yes in (
+            ("first_gain_vs_bm25", result["learned"] and not result["bm25"]),
+            ("first_loss_vs_bm25", result["bm25"] and not result["learned"]),
+            ("first_joint_support", result["learned"]),
+            ("first_joint_miss", not result["learned"]),
+            (
+                "first_wrong_topic_with_evidence",
+                byid[ident]["units"]
+                and va[ident, "learned"]["wrong_topic"]
+                == vb[ident, "learned"]["wrong_topic"]
+                == "yes",
+            ),
+        ):
+            if yes:
+                selected.setdefault(name, ident)
+    complete["specimen_ids"] = selected
     return complete, rows, ka, kb
 
 
@@ -313,10 +366,50 @@ def objective(cases, pixels):
 def run(freeze, a_sha, b_sha):
     # The scoring process authenticates all arms independently of the masking process.
     cases, pixels, labels, count = review.verify(freeze)
-    semantics, votes, ka, kb = manual_numbers(cases, freeze, a_sha, b_sha)
+    semantics, votes, ka, kb = manual_numbers(cases, freeze, a_sha, b_sha, pixels)
     ledger, numeric = objective(cases, pixels)
     with TemporaryDirectory(dir=PUBLIC) as tmp:
         stage = Path(tmp)
+        byid = {r["id"]: r for r in cases}
+        roster = {r["id"]: r for r in data.read_rows(review.RES / "sources.jsonl.gz")}
+        with ZipFile(review.GEN / "pixels.zip") as original, ZipFile(
+            stage / "specimens.zip", "w"
+        ) as out:
+            for kind, ident in semantics["specimen_ids"].items():
+                r = byid[ident]
+                files = dict(
+                    head=r["head"],
+                    lemma=r["source"],
+                    page=r["page"],
+                    donor_page=r["donor_page"],
+                    spelling=r["field"],
+                )
+                files.update({arm: v["png"] for arm, v in r["arms"].items()})
+                files.update(
+                    {f"unit_{j+1:02d}": u["png"] for j, u in enumerate(r["units"])}
+                )
+                donor = byid[r["donor_id"]]
+                sidecar = dict(
+                    id=ident,
+                    headword=r["headword"],
+                    lemma=roster[ident]["lemma"],
+                    edition=r["edition"],
+                    units=r["units"],
+                    donor_id=r["donor_id"],
+                    donor_headword=donor["headword"],
+                    donor_units=donor["units"],
+                    reads={
+                        arm: review.reading(pixels[v["png"]], labels)
+                        for arm, v in r["arms"].items()
+                    },
+                    witnesses={arm: v["witness"] for arm, v in r["arms"].items()},
+                    original_png_sha256=files,
+                )
+                for name, digest in files.items():
+                    out.writestr(
+                        ZipInfo(f"{kind}/{name}.png"), review.archived(original, digest)
+                    )
+                out.writestr(ZipInfo(f"{kind}/source.json"), data.line(sidecar))
         for slot in ("A", "B"):
             shutil.copyfile(
                 PRIVATE / f"votes_{slot}.json", stage / f"votes_{slot}.json"

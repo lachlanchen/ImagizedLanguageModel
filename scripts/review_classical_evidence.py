@@ -106,6 +106,7 @@ def verify(expected):
             bool(forms) and all(chars[c] == key for c in forms),
             "Wrong output glyph reading",
         )
+    fresh_source = hist.Evidence(r["headword"] for r in roster)
     pixels = {}
     pages = set()
     with ZipFile(GEN / "pixels.zip") as z:
@@ -140,6 +141,26 @@ def verify(expected):
                 units, _ = cli.unpack(im)
             pages.add(r["page"])
             check(len(units) == len(r["units"]), "Source units differ from actual page")
+            fresh_units, _, fresh_records, fresh_omissions = lines.lookup(
+                fresh_source, src["headword"]
+            )
+            check(
+                tuple((u.keys, u.join_next) for u in fresh_units)
+                == tuple((u.keys, u.join_next) for u in units),
+                "Independent historical headword lookup disagrees with pictured page",
+            )
+            check(
+                json.loads(json.dumps(fresh_omissions)) == r["omissions"],
+                "Omitted source lines differ",
+            )
+            for stored, replayed in zip(r["units"], fresh_records, strict=True):
+                check(
+                    all(
+                        stored[k] == json.loads(json.dumps(v))
+                        for k, v in replayed.items()
+                    ),
+                    "Source-unit provenance differs",
+                )
             for u, original in zip(r["units"], units, strict=True):
                 text = hist.visible(
                     lines.volume(u["file"])[u["line"] - 1][u["start"] : u["end"]]
