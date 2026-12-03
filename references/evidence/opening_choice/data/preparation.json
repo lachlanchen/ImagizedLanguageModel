@@ -1,0 +1,233 @@
+{
+  "attribution": "English text by Wikipedia contributors. Jan Botha and colleagues compiled WikiSplit from Wikipedia revision histories. ILM selected the rows and rendered the word images. CC BY-SA 4.0; third-party material as is.",
+  "audit": {
+    "native_target_sentences": 512,
+    "raw_rows": 256,
+    "source_png_roundtrips": 256,
+    "source_spellings": 256
+  },
+  "dependency_sha256": {
+    "artifacts/discofuse_optical_training/freeze.json": "7c62bc71a48780c9e4102b59974a124215a66f064923cf11ab03952eff361e85",
+    "references/evidence/clause_splice/preparation.json": "e897bd0443c485ca7a3fa7558caa67045599281bc45f9bf6a84804749193e866",
+    "references/evidence/clause_splice/sources.json": "ad3630dab48db2dda0ddf242920ada7100ed0b949f2619f8dadcfd6bcf7ccc37",
+    "references/visual_opening_choice_protocol.md": "03a77e8e861bd5a48dab7d8d41ff4b3d33e3869df8eddbd2aabe65f5aaa85264",
+    "scripts/etym/prepare_clause_splice.py": "d3a91398454ad8a715a156b673bfbb652c8f3caee67b401a495a064a0220bd84"
+  },
+  "exposure": "Official test rows through the previous cohort endpoint are development. Both spellings and native word sequences were checked against the enumerated populations. WikiSplit derives from public Wikipedia. Paraphrases, retokenized variants, shared article origins and unrecorded exposures can remain.",
+  "files_sha256": {
+    "test.source_pngs.zip": "0c026ed4052dfecb6c9d04a3fc6e4846bcbf5fd222e07dbdc175ea9fde387cd8",
+    "test.source_text.jsonl.gz": "1f6488190094a314c7a9ad25114ce8320b4c972f1e7f75141df32537f3637807",
+    "test.sources.zip": "9ec5fcd387a236d2e6d7c0ff0286d40c67cd87cae759263596e2b6bbf5189fc0",
+    "test.targets.zip": "cd6b3d94c092bd3e496c5d0570fb0134499e1acb3782def2cadead81634b7dbe"
+  },
+  "first_held_row": 257,
+  "indexing": "One-based official release row. Offset and length use original uncompressed bytes with line ending. Ink hashes bind ordered SHA-256 word-image digests. Source text hash binds original UTF-8. Normalized hash uses NFKC, casefold and split/join whitespace.",
+  "last_held_row": 513,
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "locators_sha256": "82d703fbfd4e2ad9cff629d8b4f00ef38d729ce4471b34fdcf59b5e2507c6453",
+  "operator_sha256": "d0178630f4a5d255f3815e668482be2370f344a968eb2c04c13fc186b15c534f",
+  "primary_font_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+  "prior_data_files_sha256": {
+    "test.sources.zip": "f85ced0545d485dd1cfa25c694f8f49450eb170766c7423fc29baf45479e1ec1",
+    "test.targets.zip": "4a2bac062c994a5083071fa4c3571607e16632718ae121c5e44ef42421ab39d5",
+    "train.sources.zip": "365d355518ce73803f8ea27b854a86767e02917d17f9c2596e3356cce170725e",
+    "train.targets.zip": "57ab364c974b6338226ecfc3a732178427328e020f4613615bcb0a4f52e4942b"
+  },
+  "prior_locators_sha256": {
+    "test.locators.jsonl.gz": "a7481f3a1487f76e144328ee07509b3e0b72c58ac055a68e5e1c035da53ee01b",
+    "train.locators.jsonl.gz": "78c42b62dcb4f9f1efb414fae880c7daf94a01eaa5c3ce3ed754bb4e86cea096"
+  },
+  "prior_test_prefix_skipped": 256,
+  "protocol_commit": "9c1dc3397db075c2addbd1bcf7c9b346a426b08d",
+  "protocol_sha256": "03a77e8e861bd5a48dab7d8d41ff4b3d33e3869df8eddbd2aabe65f5aaa85264",
+  "rebuild": "python -m scripts.etym.prepare_opening_choice --restore rebuilds native files from pinned release and locators. --verify checks each bank, PNG and corresponding original row.",
+  "release_files": {
+    "test.tsv": {
+      "bytes": 1926782,
+      "git_blob": "1667b7055fc84bfc21a93657e498412982061f3d",
+      "sha256": "88c3eff253f7ff3fcce9370bb54f750bc35f646c1b6d2a45df2b993c96670f7f"
+    },
+    "train.tsv.zip": {
+      "bytes": 96439435,
+      "git_blob": "96a849da444a62400d0e6063eb31acaf5316a5b1",
+      "sha256": "42234243209fbb8f11405372284d634728faf47eafd5799cefb932c06c7b3a54"
+    },
+    "tune.tsv": {
+      "bytes": 1928137,
+      "git_blob": "feb50fbc1196b6ee0515a57b9a294dbbbe31dddd",
+      "sha256": "67118f483438fc9f0ba12e63dc37f0eeff8bbad1873157509ced7e3e46582312"
+    },
+    "validation.tsv": {
+      "bytes": 1912947,
+      "git_blob": "939a76a23a7ba66bc2a48050a4d399bcab6866dc",
+      "sha256": "63931ff45b7d95d60480bdcd466d69894fc02a0ec975cab8d0955e9b8cceb922"
+    }
+  },
+  "release_url": "https://github.com/google-research-datasets/wiki-split/tree/80f5bddf42d1a68201b7b107ee4b8d86d82e9fde",
+  "renderer_sha256": {
+    "scripts/etym/dictionary_parts.py": "9a90ffa2118a82fb795487dee880e4f351e6027e138dd09410196a34a79e70c1",
+    "scripts/etym/dictionary_stream.py": "ca250c26ffa2cf23a3975708b59ce686f5ed147e46f51aff0d23549af2c4010f",
+    "scripts/etym/prepare_event_arguments.py": "77ba3d79d09ec464490fac9181bf73f81f49adc1a39cb55de98e84cfb3a6fd9f",
+    "scripts/natural_reason_data.py": "8799083f78428125fffde4af1867043cfbe94bc0e9e63996cef91a20df458efc"
+  },
+  "resources": {
+    "cpu": 1,
+    "gpu": false,
+    "peak_rss_bytes": 1508335616,
+    "seconds": 41.49608942028135
+  },
+  "selection": {
+    "counts": {
+      "admitted": 256,
+      "examined": 257,
+      "unrenderable": 1
+    },
+    "distinct_prior": {
+      "artifacts/attested_openings/inputs/pages.json": {
+        "ink": 24,
+        "normalized": 24
+      },
+      "artifacts/grounded_ink_eval/inputs/pages.json": {
+        "ink": 24,
+        "normalized": 24
+      },
+      "artifacts/visual_boundary_origins/inputs.json": {
+        "ink": 48,
+        "normalized": 48
+      },
+      "artifacts/visual_boundary_origins/training_pairs.json": {
+        "ink": 24,
+        "normalized": 24
+      },
+      "boundary_comparator_100k": {
+        "ink": 99982,
+        "normalized": 99971
+      },
+      "data/asset_valid/asset.valid.orig": {
+        "ink": 2000,
+        "normalized": 2000
+      },
+      "datasets/ilm_etym/origin_revisions/en_wikisplit.jsonl.gz": {
+        "ink": 4268,
+        "normalized": 4268
+      },
+      "development_band": {
+        "ink": 1,
+        "normalized": 1
+      },
+      "discofuse_100k_optical_census": {
+        "ink": 100000,
+        "normalized": 100000
+      },
+      "discofuse_dev_originals_and_twins": {
+        "ink": 2048,
+        "normalized": 2048
+      },
+      "discofuse_train_originals_and_twins": {
+        "ink": 1999998,
+        "normalized": 1999268
+      },
+      "prior_clause_splice_test": {
+        "ink": 256,
+        "normalized": 256
+      },
+      "prior_clause_splice_train": {
+        "ink": 65536,
+        "normalized": 65522
+      },
+      "references/evidence/optical_event_arguments/source_locators.jsonl.gz": {
+        "ink": 18937,
+        "normalized": 18931
+      },
+      "references/evidence/subject_route/locators.jsonl.gz": {
+        "ink": 17956,
+        "normalized": 17951
+      },
+      "wikisplit_tune.tsv": {
+        "ink": 5000,
+        "normalized": 5000
+      },
+      "wikisplit_validation.tsv": {
+        "ink": 5000,
+        "normalized": 5000
+      }
+    },
+    "excluded": [
+      {
+        "reason": "unrenderable",
+        "row": 466
+      }
+    ],
+    "overlaps": {
+      "artifacts/attested_openings/inputs/pages.json": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "artifacts/grounded_ink_eval/inputs/pages.json": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "artifacts/visual_boundary_origins/inputs.json": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "artifacts/visual_boundary_origins/training_pairs.json": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "boundary_comparator_100k": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "data/asset_valid/asset.valid.orig": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "datasets/ilm_etym/origin_revisions/en_wikisplit.jsonl.gz": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "development_band": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "discofuse_100k_optical_census": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "discofuse_dev_originals_and_twins": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "discofuse_train_originals_and_twins": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "prior_clause_splice_test": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "prior_clause_splice_train": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "references/evidence/optical_event_arguments/source_locators.jsonl.gz": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "references/evidence/subject_route/locators.jsonl.gz": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "wikisplit_tune.tsv": {
+        "ink": 0,
+        "normalized": 0
+      },
+      "wikisplit_validation.tsv": {
+        "ink": 0,
+        "normalized": 0
+      }
+    }
+  },
+  "wiki_revision": "80f5bddf42d1a68201b7b107ee4b8d86d82e9fde"
+}
