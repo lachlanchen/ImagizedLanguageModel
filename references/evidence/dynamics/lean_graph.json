@@ -5905,6 +5905,38 @@
    "audited": true
   },
   {
+   "id": "mem_tails",
+   "module": "StandaloneEdit",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mem_tails {xs ys u v : List G} : (u, v) ∈ tails xs ys ↔ ∃ p, xs = p ++ u ∧ ys = p ++ v",
+   "audited": true
+  },
+  {
+   "id": "mem_gaps",
+   "module": "StandaloneEdit",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mem_gaps {xs ys a b : List G} : (a,b) ∈ gaps xs ys ↔ ∃ p s, xs = p ++ a ++ s ∧ ys = p ++ b ++ s",
+   "audited": true
+  },
+  {
+   "id": "writable_iff",
+   "module": "StandaloneEdit",
+   "kind": "theorem",
+   "doc": "Checking the motor on these gaps decides exact surface reachability.",
+   "statement": "theorem writable_iff {motor : List G → List G → Prop} {xs ys : List G} : (∃ e ∈ gaps xs ys, motor e.1 e.2) ↔ ∃ p a b s, xs = p ++ a ++ s ∧ ys = p ++ b ++ s ∧ motor a b",
+   "audited": true
+  },
+  {
+   "id": "smallest_gap_can_miss_title_copy",
+   "module": "StandaloneEdit",
+   "kind": "theorem",
+   "doc": "A surname is expanded to a full pictured name. The shortest difference inserts the forename; a motor allowed to copy only the whole title can still write the answer by replacing the surname. The two operations are observationally identical.",
+   "statement": "theorem smallest_gap_can_miss_title_copy : let titleMotor",
+   "audited": true
+  },
+  {
    "id": "likeness_self",
    "module": "Alike",
    "kind": "theorem",
@@ -6726,6 +6758,110 @@
    "kind": "theorem",
    "doc": "A second expert that does not tell the candidates apart changes nothing.",
    "statement": "theorem overCandidates_of_const (p e : Y → ℝ) (K : Finset Y) (c : ℝ) (hc : c ≠ 0) (he : ∀ y ∈ K, e y = c) (hK : mass p K ≠ 0) (y : Y) : overCandidates p e K y = p y",
+   "audited": true
+  },
+  {
+   "id": "conditional_gain_eq_difference",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem conditional_gain_eq_difference (law : Law Ω) (accept : Ω → Option A → Bool) (action : Option A) : conditionalGain law accept action = (∑ x, law.weight x * credit (accept x action)) - ∑ x, law.weight x * credit (accept x none)",
+   "audited": true
+  },
+  {
+   "id": "conditional_gain_eq_selector",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem conditional_gain_eq_selector (law : Law Ω) (accept : Ω → Option A → Bool) (action : Option A) : conditionalGain law accept action = Selector.gain law.weight (fun _ => 1) (fun x => credit (accept x action)) (fun x => credit (accept x none))",
+   "audited": true
+  },
+  {
+   "id": "keeping_gain_zero",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem keeping_gain_zero (law : Law Ω) (accept : Ω → Option A → Bool) : conditionalGain law accept none = 0",
+   "audited": true
+  },
+  {
+   "id": "value_eq_conditional_gain",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem value_eq_conditional_gain (law : Law Ω) (accept : Ω → Option A → Bool) (action : Option A) : value (fun a => conditionalGain law accept (some a)) action = conditionalGain law accept action",
+   "audited": true
+  },
+  {
+   "id": "choice_available",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem choice_available (f : A → ℝ) (xs : List A) : available xs (choose f xs)",
+   "audited": true
+  },
+  {
+   "id": "choice_maximizes",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem choice_maximizes (f : A → ℝ) (xs : List A) (b : Option A) (hb : available xs b) : value f b ≤ value f (choose f xs)",
+   "audited": true
+  },
+  {
+   "id": "keep_of_no_positive",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem keep_of_no_positive (f : A → ℝ) (xs : List A) (h : ∀ a ∈ xs, f a ≤ 0) : choose f xs = none",
+   "audited": true
+  },
+  {
+   "id": "keep_iff_no_positive",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem keep_iff_no_positive (f : A → ℝ) (xs : List A) : choose f xs = none ↔ ∀ a ∈ xs, f a ≤ 0",
+   "audited": true
+  },
+  {
+   "id": "first_positive_maximum",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "When the first proposal attains a positive maximum, an equally scored later proposal cannot displace it.",
+   "statement": "theorem first_positive_maximum (f : A → ℝ) (a : A) (xs : List A) (pos : 0 < f a) (top : ∀ b ∈ xs, f b ≤ f a) : choose f (a :: xs) = some a",
+   "audited": true
+  },
+  {
+   "id": "shortlist_regret_bound",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "True and predicted gains need only agree uniformly on this decision's own available alternatives. Compare the best action in this list with the action actually chosen, including the possibility that either is identity.",
+   "statement": "theorem shortlist_regret_bound (g pred : A → ℝ) (xs : List A) (ε : ℝ) (hε : 0 ≤ ε) (herr : ∀ a ∈ xs, |pred a - g a| ≤ ε) : 0 ≤ value g (choose g xs) - value g (choose pred xs) ∧ value g (choose g xs) - value g (choose pred xs) ≤ 2 * ε",
+   "audited": true
+  },
+  {
+   "id": "nonpositive_keep_zero_regret",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "When the true gains are nonpositive and the policy keeps the original, it matches the available oracle and its gain and regret are both zero.",
+   "statement": "theorem nonpositive_keep_zero_regret (g pred : A → ℝ) (xs : List A) (h : ∀ a ∈ xs, g a ≤ 0) (kept : choose pred xs = none) : value g (choose pred xs) = 0 ∧ value g (choose g xs) - value g (choose pred xs) = 0",
+   "audited": true
+  },
+  {
+   "id": "expected_policy_regret",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "The same bound in expectation when each observable context has its own shortlist and conditional law of references.",
+   "statement": "theorem expected_policy_regret {X : Type*} [Fintype X] (pages : Law X) (refs : X → Law Ω) (accept : X → Ω → Option A → Bool) (xs : X → List A) (pred : X → A → ℝ) (ε : ℝ) (hε : 0 ≤ ε) (herr : ∀ x a, a ∈ xs x → |pred x a - conditionalGain (refs x) (accept x) (some a)| ≤ ε) : let g",
+   "audited": true
+  },
+  {
+   "id": "reference_shift_reverses_edit",
+   "module": "EditUtility",
+   "kind": "theorem",
+   "doc": "Calibration is exact and selects the edit at +1/2. With the same evidence, candidate and reference labels, changed frequencies yield -1/2 for that action and make keeping optimal.",
+   "statement": "theorem reference_shift_reverses_edit : let cal",
    "audited": true
   }
  ],
@@ -8625,9 +8761,41 @@
   {
    "source": "overCandidates_mass",
    "target": "overCandidates_sum"
+  },
+  {
+   "source": "choice_maximizes",
+   "target": "keep_iff_no_positive"
+  },
+  {
+   "source": "keep_of_no_positive",
+   "target": "keep_iff_no_positive"
+  },
+  {
+   "source": "choice_available",
+   "target": "first_positive_maximum"
+  },
+  {
+   "source": "choice_available",
+   "target": "shortlist_regret_bound"
+  },
+  {
+   "source": "choice_maximizes",
+   "target": "shortlist_regret_bound"
+  },
+  {
+   "source": "keep_of_no_positive",
+   "target": "nonpositive_keep_zero_regret"
+  },
+  {
+   "source": "shortlist_regret_bound",
+   "target": "expected_policy_regret"
+  },
+  {
+   "source": "value_eq_conditional_gain",
+   "target": "expected_policy_regret"
   }
  ],
- "audited": 841,
+ "audited": 858,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -8683,11 +8851,13 @@
   "Hidden",
   "Orbit",
   "Saturation",
+  "StandaloneEdit",
   "Alike",
   "Price",
   "Blind",
   "Parent",
   "FirstMet",
-  "Overlap"
+  "Overlap",
+  "EditUtility"
  ]
 }

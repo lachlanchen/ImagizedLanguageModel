@@ -33,6 +33,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "data/dev/candidates"
 OUT = ROOT / "references/evidence/candidates_sign_by_sign/in_the_join.json"
+SHAPE = (16, 8, 4, 0)  # followers kept for the last one, two, three signs; signs of the passage taken as candidates
 
 EDITS = [
     # one more input of the join
@@ -93,7 +94,7 @@ def main(arm, lg):
     first = np.load(ROOT / "data/minimind/train_tokens.npy").astype(np.int64)
     tree = m.tree_by_likeness(np.bincount(first, minlength=n), m.neighbour_vectors(first, n))  # the tree the learner is given below
     ext = np.zeros((N, 2 * int(tree["length"].max())), np.float32)
-    mix = part.run(T, B, n, end, part.DIM, part.SCALES, arm == "field", 0.05, 0.02, 0.05, 22, 22, 16, 0, tree["node"], tree["bit"], tree["length"], ext)[0]
+    mix = part.run(T, B, n, end, part.DIM, part.SCALES, arm == "field", 0.05, 0.02, 0.05, 22, 22, 16, 0, tree["node"], tree["bit"], tree["length"], ext, *SHAPE)[0]
     t1 = time.process_time()
     m.EXT = ext
     d.mixer, d.OUT = m, WORK

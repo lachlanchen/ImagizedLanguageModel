@@ -72,14 +72,18 @@ def put(tok, cnt, row, y):
 
 
 @njit(cache=True)
-def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, learn_back, seed, node, bit, length, ext):
+def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, learn_back, seed, node, bit, length, ext, M1, M2, M3, P):
     """One pass. With `ext` of one row for each sign, also writes what the part says at every question on the path of the
     sign that came: the candidates' mass on the yes side and on the no side of that question (columns 2d and 2d + 1)."""
     N = len(T)
     masses = ext.shape[0] == N
     S = len(scales)
-    M1, M2, M3 = 16, 8, 4
-    KMAX = M1 + M2 + M3
+    KMAX = M1 + M2 + M3 + P
+    past = np.zeros(max(P, 1), np.int64)  # the last P signs of the passage, newest first
+    np_ = 0
+    ar = np.full(8, 0.5)
+    ar_acc = np.full(8, 1e-8)
+    rc = np.zeros(KMAX)
     t1 = np.full((n, M1), -1, np.int32)
     c1 = np.zeros((n, M1), np.int32)
     n2, n3 = 1 << bits2, 1 << bits3
@@ -164,6 +168,22 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
                     feat[K, 2] = 0.0
                     K += 1
                 feat[where[z], j] = ck[row, m]
+        for k in range(K):
+            rc[k] = 0.0
+        for i in range(np_):  # the signs the passage has just shown are candidates too
+            z = past[i]
+            if stamp[z] != t:
+                stamp[z] = t
+                where[z] = K
+                cand[K] = z
+                feat[K, 0] = 0.0
+                feat[K, 1] = 0.0
+                feat[K, 2] = 0.0
+                rc[K] = 0.0
+                K += 1
+            rc[where[z]] += 1.0
+        for k in range(K):
+            rc[k] = np.log(1.0 + rc[k])
         st = (4 if tot[0] > 0 else 0) + (2 if tot[1] > 0 else 0) + (1 if tot[2] > 0 else 0)
         esc = np.zeros(3)
         for j in range(3):
@@ -178,7 +198,7 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
         top = -1e30
         for k in range(K):
             z = cand[k]
-            v = bias[z] + a[st, 0] * feat[k, 0] + a[st, 1] * feat[k, 1] + a[st, 2] * feat[k, 2]
+            v = bias[z] + a[st, 0] * feat[k, 0] + a[st, 1] * feat[k, 1] + a[st, 2] * feat[k, 2] + ar[st] * rc[k]
             if use_field:
                 for s in range(S):
                     for d in range(D):
@@ -238,6 +258,7 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
                 for d in range(D):
                     dF[s, d] = 0.0
         ga = np.zeros(3)
+        gr = 0.0
         for k in range(K + 1):
             g = pr[k] - (1.0 if k == tgt else 0.0)
             z = cand[k] if k < K else n
@@ -246,6 +267,7 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
                 ga[0] += g * feat[k, 0]
                 ga[1] += g * feat[k, 1]
                 ga[2] += g * feat[k, 2]
+                gr += g * rc[k]
             if use_field:
                 for s in range(S):
                     for d in range(D):
@@ -257,6 +279,9 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
             go = (pr[K] - (1.0 if tgt == K else 0.0)) * esc[j]
             ao_acc[st, j] += go * go
             ao[st, j] -= eta_s * go / np.sqrt(ao_acc[st, j])
+        if P > 0:
+            ar_acc[st] += gr * gr
+            ar[st] -= eta_s * gr / np.sqrt(ar_acc[st])
         go = pr[K] - (1.0 if tgt == K else 0.0)
         bo_acc[st] += go * go
         bo[st] -= eta_s * go / np.sqrt(bo_acc[st])
@@ -287,6 +312,14 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
         put(t1, c1, x1, y)
         # the field
         if y == end:
+            np_ = 0
+        elif P > 0:
+            for i in range(min(np_, P - 1), 0, -1):
+                past[i] = past[i - 1]
+            past[0] = y
+            if np_ < P:
+                np_ += 1
+        if y == end:
             held = 0
             for s in range(S):
                 for d in range(D):
@@ -303,7 +336,7 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
     return mix, own, among, size, theta, a
 
 
-def main(arm, lg, eta_v=0.05, eta_u=0.02, tag=""):
+def main(arm, lg, eta_v=0.05, eta_u=0.02, tag="", m1=16, m2=8, m3=4, past=0, dim=DIM):
     assert arm in ("field", "counts")
     t0 = time.process_time()
     info = json.loads((ROOT / "data/e65/tokens.json").read_text())
@@ -311,15 +344,15 @@ def main(arm, lg, eta_v=0.05, eta_u=0.02, tag=""):
     N = 1 << lg
     T = np.asarray(np.memmap(ROOT / "data/e65/tokens.raw", dtype=np.int64, mode="r")[:N], np.int64)
     B = np.asarray(np.load(ROOT / "data/e78/tok_svec_reset.npy", mmap_mode="r")[:N], np.float32)
-    mix, own, among, size, theta, a = run(T, B, n, end, DIM, SCALES, arm == "field", eta_v, eta_u, 0.05, 22, 22, 16, 0,
-                                          np.zeros((1, 1), np.int32), np.zeros((1, 1), np.int8), np.zeros(1, np.int32), np.zeros((1, 1), np.float32))
+    mix, own, among, size, theta, a = run(T, B, n, end, int(dim), SCALES, arm == "field", eta_v, eta_u, 0.05, 22, 22, 16, 0,
+                                          np.zeros((1, 1), np.int32), np.zeros((1, 1), np.int8), np.zeros(1, np.int32), np.zeros((1, 1), np.float32), int(m1), int(m2), int(m3), int(past))
     WORK.mkdir(parents=True, exist_ok=True)
     np.save(WORK / f"{arm}{tag}_{lg}.npy", mix)
     h = N // 2
     d = (mix.astype(np.float64) - B)[h:]
     blocks = d.reshape(-1, 1 << 14).mean(1)
     inside = among[h:] == 1
-    row = dict(arm=arm + tag, log2_tokens=lg, step_candidate_vectors=eta_v, step_sign_vectors=eta_u,
+    row = dict(arm=arm + tag, log2_tokens=lg, step_candidate_vectors=eta_v, step_sign_vectors=eta_u, followers_kept=[int(m3), int(m2), int(m1)], passage_signs=int(past), numbers_a_rate=int(dim),
                learner_second_half=round(float(B[h:].mean()), 4), mixture_second_half=round(float(mix[h:].mean()), 4),
                difference_second_half=round(float(d.mean()), 4), standard_error=round(float(blocks.std(ddof=1) / np.sqrt(len(blocks))), 4),
                difference_by_eighth=[round(float(x), 4) for x in (mix.astype(np.float64) - B).reshape(8, -1).mean(1)],

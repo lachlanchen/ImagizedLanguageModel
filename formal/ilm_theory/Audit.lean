@@ -752,6 +752,11 @@ open IlmTheory
 #print axioms IlmTheory.Saturation.score_is_linear_in_log_count
 #print axioms IlmTheory.Saturation.urn_score_is_log_of_count
 #print axioms IlmTheory.Saturation.urn_score_difference
+
+#print axioms IlmTheory.StandaloneEdit.mem_tails
+#print axioms IlmTheory.StandaloneEdit.mem_gaps
+#print axioms IlmTheory.StandaloneEdit.writable_iff
+#print axioms IlmTheory.StandaloneEdit.smallest_gap_can_miss_title_copy
 #print axioms IlmTheory.Alike.likeness_self
 #print axioms IlmTheory.Alike.likeness_symm
 #print axioms IlmTheory.Alike.likeness_nonneg
@@ -855,3 +860,16 @@ open IlmTheory
 #print axioms IlmTheory.Overlap.overCandidates_sum
 #print axioms IlmTheory.Overlap.overCandidates_odds
 #print axioms IlmTheory.Overlap.overCandidates_of_const
+#print axioms IlmTheory.EditUtility.conditional_gain_eq_difference
+#print axioms IlmTheory.EditUtility.conditional_gain_eq_selector
+#print axioms IlmTheory.EditUtility.keeping_gain_zero
+#print axioms IlmTheory.EditUtility.value_eq_conditional_gain
+#print axioms IlmTheory.EditUtility.choice_available
+#print axioms IlmTheory.EditUtility.choice_maximizes
+#print axioms IlmTheory.EditUtility.keep_of_no_positive
+#print axioms IlmTheory.EditUtility.keep_iff_no_positive
+#print axioms IlmTheory.EditUtility.first_positive_maximum
+#print axioms IlmTheory.EditUtility.shortlist_regret_bound
+#print axioms IlmTheory.EditUtility.nonpositive_keep_zero_regret
+#print axioms IlmTheory.EditUtility.expected_policy_regret
+#print axioms IlmTheory.EditUtility.reference_shift_reverses_edit

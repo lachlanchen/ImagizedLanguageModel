@@ -1,0 +1,232 @@
+{
+  "admitted": {
+    "dev": {
+      "annotation_categories": {
+        "DONE": 4703,
+        "IMPOSSIBLE": 795,
+        "UNNECESSARY": 1467
+      },
+      "components": 1185,
+      "counts": {
+        "any_impossible": 429,
+        "any_unnecessary": 500,
+        "changed_available": 1243,
+        "conflicting_categories": 697,
+        "identity_available": 500,
+        "inputs": 1383,
+        "multiple_distinct_targets": 1213,
+        "no_writable_target": 10,
+        "original_rows": 1393
+      },
+      "offset_modes": {
+        "byte_exclusive": 1269,
+        "byte_inclusive": 31,
+        "char_exclusive": 93
+      },
+      "unique_article_titles": 1185
+    },
+    "held": {
+      "annotation_categories": {
+        "DONE": 6442,
+        "IMPOSSIBLE": 1165,
+        "UNNECESSARY": 1858
+      },
+      "components": 1624,
+      "counts": {
+        "any_impossible": 609,
+        "any_unnecessary": 639,
+        "changed_available": 1692,
+        "conflicting_categories": 955,
+        "identity_available": 639,
+        "inputs": 1869,
+        "multiple_distinct_targets": 1640,
+        "no_writable_target": 16,
+        "original_rows": 1893
+      },
+      "offset_modes": {
+        "byte_exclusive": 1741,
+        "byte_inclusive": 32,
+        "char_exclusive": 120
+      },
+      "unique_article_titles": 1624
+    },
+    "train": {
+      "annotation_categories": {
+        "DONE": 5495,
+        "IMPOSSIBLE": 799,
+        "UNNECESSARY": 2866
+      },
+      "components": 6351,
+      "counts": {
+        "any_impossible": 798,
+        "any_unnecessary": 2822,
+        "changed_available": 5360,
+        "conflicting_categories": 39,
+        "done_all_words_in_context": 1138,
+        "done_literal_changed": 5495,
+        "done_literal_identity": 0,
+        "identity_available": 2822,
+        "inputs": 8941,
+        "multiple_distinct_targets": 147,
+        "no_writable_target": 792,
+        "original_rows": 9160
+      },
+      "offset_modes": {
+        "byte_exclusive": 8343,
+        "byte_inclusive": 149,
+        "char_exclusive": 668
+      },
+      "unique_article_titles": 6355
+    }
+  },
+  "builder_sha256": "22eb13b2831959d2f7bcec4149c8242edb56bfe8e7de033e18745859a9631e85",
+  "cross_split_collisions_after_admission": 0,
+  "excluded_reasons": {
+    "higher_priority_official_split": 2326,
+    "previous_wikipedia_source": 522,
+    "public_example": 1
+  },
+  "excluded_rows": 2734,
+  "files_sha256": {
+    "audit_roster.json": "947a1a8d60107fa859d22cf6504af938bcb5b12410e9adf654f3c94003ee2a4a",
+    "dev.manifest.jsonl.gz": "11b50b50d24c0446edd95f91a4ef442224b25de6ff2b6f10b4f1864bb1d7ecd4",
+    "dev.references.jsonl.gz": "6eb21f6da8e6981ccd3f9df7721ad1a42c119ebf8f3b981f74dbe32248107128",
+    "dev.sources.jsonl.gz": "98c80882e3a533415319daf48c24baf12deb0c2fb0622c4189209ba40d0a2280",
+    "excluded.jsonl.gz": "264039eb1acebae91a63633f2b584f5f9a6bff1495fb8d42b09d04a0ece5dcf0",
+    "held.manifest.jsonl.gz": "516daba135ed579f4e79f49e91113f6669d43f6cd3d3cc628377dbd58aff9788",
+    "held.references.jsonl.gz": "5551ae44286662e69f03923b9245888898794fd32a9cabfa6a7c1005bccc0a71",
+    "held.sources.jsonl.gz": "6d6432f1081dda50099aadcfa8f24bf3828b8dbf5ba7feac430a8b4f28413edf",
+    "train.manifest.jsonl.gz": "08edfea5b1491bc24b7a11e86d95cacd8355336609b15aa77ac0a0e807d76968",
+    "train.references.jsonl.gz": "13e03d0bd3d83ff925f45b4fecdae83c93ba41adaf390e0331f21fb9afd57e6b",
+    "train.sources.jsonl.gz": "b963c8041788e094568487304d34c955e9a5c4538ef582f19393a4c3a56180ad"
+  },
+  "license": "Creative Commons Share-Alike 3.0 (authors' dataset README); attribute Wikipedia, Choi et al. and the archive providers.",
+  "official": {
+    "dev": {
+      "additional_raw_fields": {
+        "changes": 6527
+      },
+      "categories": {
+        "DONE": 6527,
+        "IMPOSSIBLE": 1149,
+        "UNNECESSARY": 2049
+      },
+      "offset_modes": {
+        "byte_exclusive": 1773,
+        "byte_inclusive": 41,
+        "char_exclusive": 131
+      },
+      "rows": 1945,
+      "votes_per_input": {
+        "5": 1945
+      }
+    },
+    "held": {
+      "additional_raw_fields": {
+        "changes": 6593
+      },
+      "categories": {
+        "DONE": 6593,
+        "IMPOSSIBLE": 1213,
+        "UNNECESSARY": 1919
+      },
+      "offset_modes": {
+        "byte_exclusive": 1790,
+        "byte_inclusive": 33,
+        "char_exclusive": 122
+      },
+      "rows": 1945,
+      "votes_per_input": {
+        "5": 1945
+      }
+    },
+    "train": {
+      "additional_raw_fields": {},
+      "categories": {
+        "DONE": 6812,
+        "IMPOSSIBLE": 984,
+        "UNNECESSARY": 3494
+      },
+      "offset_modes": {
+        "byte_exclusive": 10293,
+        "byte_inclusive": 186,
+        "char_exclusive": 811
+      },
+      "rows": 11290,
+      "votes_per_input": {
+        "1": 11290
+      }
+    }
+  },
+  "protected_screen": {
+    "component_hits": {
+      "discofuse_dev": 4,
+      "discofuse_dev_normalized_original_and_twin": 0,
+      "discofuse_train": 231,
+      "discofuse_train_normalized_original_and_twin": 118,
+      "wikisplit_test.tsv": 0,
+      "wikisplit_train": 29,
+      "wikisplit_tune.tsv": 0,
+      "wikisplit_validation.tsv": 0
+    },
+    "input_sha256": {
+      "artifacts/clause_splice/data/test.tsv": "88c3eff253f7ff3fcce9370bb54f750bc35f646c1b6d2a45df2b993c96670f7f",
+      "artifacts/discofuse_paired_writer/data/dev.locators.jsonl.gz": "504cf006088c6aae9a32248ffc06fb8ebfbb99ea8b02d18b3ea801c7e2cb41a9",
+      "artifacts/discofuse_paired_writer/data/train.locators.jsonl.gz": "753e67dbeb575784f3d50da1cde2a3bf927a25de42bf4c2522ce426491168357",
+      "data/discofuse/wikipedia.zip": "e8a5ec52cdd9820ce9b410b47c3a57a49a300470c976202cd7caab613658ebfe",
+      "data/wiki_split_source/train.tsv.zip": "42234243209fbb8f11405372284d634728faf47eafd5799cefb932c06c7b3a54",
+      "data/wiki_split_source/tune.tsv": "67118f483438fc9f0ba12e63dc37f0eeff8bbad1873157509ced7e3e46582312",
+      "data/wiki_split_source/validation.tsv": "63931ff45b7d95d60480bdcd466d69894fc02a0ec975cab8d0955e9b8cceb922"
+    },
+    "source_identities_examined": {
+      "discofuse_dev": 73348,
+      "discofuse_dev_normalized_original_and_twin": 2048,
+      "discofuse_train": 2881827,
+      "discofuse_train_normalized_original_and_twin": 2000000,
+      "wikisplit_test.tsv": 513,
+      "wikisplit_train": 989944,
+      "wikisplit_tune.tsv": 5000,
+      "wikisplit_validation.tsv": 5000
+    }
+  },
+  "raw_objects": {
+    "dev.jsonl": {
+      "bytes": 8041239,
+      "sha256": "3db20adcfdc0cd76f2c3485618d38096b4f1ba26314c6672715f9fcec1a143fd",
+      "upstream_identity": "f26fb646671311e8617f1324b94a5f0959262886",
+      "url": "https://raw.githubusercontent.com/Tswings/ECSP/e34ee16467f3ff6f9fc90a8f6ba9b7b35bc4cf29/decontext_dataset/decontext_dev.jsonl"
+    },
+    "dev.parquet": {
+      "bytes": 1974258,
+      "sha256": "01fc0990cca7bb2287384445d54b800ff7bb9f178fbfdf6611659fb46a6645a0",
+      "upstream_identity": "01fc0990cca7bb2287384445d54b800ff7bb9f178fbfdf6611659fb46a6645a0",
+      "url": "https://huggingface.co/datasets/nfliu/decontextualization/resolve/c4dae06cfd01ec174f60147c2466592861b468fd/data/validation-00000-of-00001-52ff42debf0f3084.parquet"
+    },
+    "held.jsonl": {
+      "bytes": 8115183,
+      "sha256": "7c6e12b2fe1303c0fec36b105b8408967b540d01f1d31ce6f95c0c9351036b5d",
+      "upstream_identity": "37ac980184bd561c0b11742373366d556f390907",
+      "url": "https://raw.githubusercontent.com/Tswings/ECSP/e34ee16467f3ff6f9fc90a8f6ba9b7b35bc4cf29/decontext_dataset/decontext_test.jsonl"
+    },
+    "held.parquet": {
+      "bytes": 1998609,
+      "sha256": "e6ad0e6b719eada4f679cab7f627a7ada82805aae74459ab608b48d443c1a1d7",
+      "upstream_identity": "e6ad0e6b719eada4f679cab7f627a7ada82805aae74459ab608b48d443c1a1d7",
+      "url": "https://huggingface.co/datasets/nfliu/decontextualization/resolve/c4dae06cfd01ec174f60147c2466592861b468fd/data/test-00000-of-00001-3708b297c044a283.parquet"
+    },
+    "train.jsonl": {
+      "bytes": 18489435,
+      "sha256": "c48c0a3bd4212009f4ad32ef918f4a9b006b3831cf744d4d809af86648033a56",
+      "upstream_identity": "01710796f492d2fafc266d0a12bf5085882a5030",
+      "url": "https://raw.githubusercontent.com/Tswings/ECSP/e34ee16467f3ff6f9fc90a8f6ba9b7b35bc4cf29/decontext_dataset/decontext_train.jsonl"
+    },
+    "train.parquet": {
+      "bytes": 9644608,
+      "sha256": "b6b8c2115dc73bcb7aeb8d01cca3dd6c530c56bddca6e3ff459779fa99672ab4",
+      "upstream_identity": "b6b8c2115dc73bcb7aeb8d01cca3dd6c530c56bddca6e3ff459779fa99672ab4",
+      "url": "https://huggingface.co/datasets/nfliu/decontextualization/resolve/c4dae06cfd01ec174f60147c2466592861b468fd/data/train-00000-of-00001-b0363eb7585ede2a.parquet"
+    }
+  },
+  "registration_sha256": "9aad40a0b0aa4b08194cf3ad3858f23665b3f856efd9b7f606cef98e0e942420",
+  "source": "Choi et al., TACL 2021. English Wikipedia. Human Decontextualization release reproduced from matching mirrors."
+}
