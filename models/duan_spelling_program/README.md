@@ -1,6 +1,6 @@
 # Writing commentary from a pictured lemma and spelling
 
-This writer takes two grayscale PNGs, a *Shuowen* lemma and a two-glyph spelling from a separate field of the dictionary. It chooses a complete commentary program learned from Duan’s training notes. A program can emit remembered glyphs and insert the two input glyphs at one or more learned positions. The field contains no numbered rhyme division. Any division in the answer comes from the selected training program. [Registered method](../../references/duan_spelling_program_protocol.md)
+This writer takes two grayscale PNGs, a *Shuowen* lemma and a two-glyph spelling from a separate field of the dictionary. It chooses a complete commentary program learned from Duan’s training notes. A program can emit remembered glyphs and insert the two input glyphs at one or more learned positions. The field contains no numbered rhyme division. Any division in the answer comes from the selected training program. [Registered method](../../references/duan_spelling_program_protocol.md) · [Lightweight CPU inference](portable.md)
 
 Run the packaged writer from the repository root. A lemma uses contiguous 32 × 32 cells in the published Traditional Chinese face. A spelling PNG is 64 × 32, or a single white 32 × 32 cell for an unavailable field.
 
