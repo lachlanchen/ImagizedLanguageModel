@@ -290,6 +290,17 @@ def write(num, N):
         num("CandCountsJoin", -c["difference_second_half"], "{:.3f}")
         num("CandScoring", c["difference_second_half"] - f["difference_second_half"], "{:.3f}")
         num("CandCost", f["cpu_seconds_part"] / f["cpu_seconds_learner"], "{:.2f}")
+        # the design registered as E90 (two places a context, pair vectors, a vector a rate), and the first design on four times the text
+        reg, far = inj.get(("field_in_pieces", 22, (16, 32, 64))), inj.get(("field_in_pieces", 24, (16, 32, 64)))
+        if reg and far:
+            num("CandJoinReg", -reg["difference_second_half"], "{:.3f}")
+            num("CandJoinLong", -far["difference_second_half"], "{:.3f}")
+        k = EV / "candidates_sign_by_sign/contexts_kept_in_place.json"
+        if k.exists():
+            row = {(r["log2_tokens"], r["signs_in_the_context"]): r for r in json.loads(k.read_text())["rows"]}[(24, 3)]
+            num("CandMet", 100 * row["met_before"], "{:.1f}")
+            num("CandKept", 100 * row["in_its_place_2^22"], "{:.1f}")
+            num("CandKeptTwo", 100 * row["in_one_of_two_places_2^22"], "{:.1f}")
 
     # the commit the availability statement points at: the one this build was made from
     try:
