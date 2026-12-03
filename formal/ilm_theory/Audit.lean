@@ -847,3 +847,16 @@ open IlmTheory
 #print axioms IlmTheory.FirstMet.fit_allRate_le
 #print axioms IlmTheory.FirstMet.fit_first_ge
 #print axioms IlmTheory.FirstMet.all_rate_arbitrarily_worse
+#print axioms IlmTheory.EditUtility.conditional_gain_eq_difference
+#print axioms IlmTheory.EditUtility.conditional_gain_eq_selector
+#print axioms IlmTheory.EditUtility.keeping_gain_zero
+#print axioms IlmTheory.EditUtility.value_eq_conditional_gain
+#print axioms IlmTheory.EditUtility.choice_available
+#print axioms IlmTheory.EditUtility.choice_maximizes
+#print axioms IlmTheory.EditUtility.keep_of_no_positive
+#print axioms IlmTheory.EditUtility.keep_iff_no_positive
+#print axioms IlmTheory.EditUtility.first_positive_maximum
+#print axioms IlmTheory.EditUtility.shortlist_regret_bound
+#print axioms IlmTheory.EditUtility.nonpositive_keep_zero_regret
+#print axioms IlmTheory.EditUtility.expected_policy_regret
+#print axioms IlmTheory.EditUtility.reference_shift_reverses_edit
