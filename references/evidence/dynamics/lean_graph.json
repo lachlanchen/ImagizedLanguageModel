@@ -7007,6 +7007,294 @@
    "doc": "The view is within the weight of the other answer of the candidates' answer.",
    "statement": "theorem view_near_candidates (my mn w b : ℝ) (hm : 0 < my + mn) (hw : 0 ≤ w) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) (hmy : 0 ≤ my) (hmn : 0 ≤ mn) : |view my mn w b - my / (my + mn)| ≤ w / (my + mn + w)",
    "audited": true
+  },
+  {
+   "id": "short_list_keeps",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "A short list is enough for its own signs. Against the product formed over all the signs, the product formed over the candidates gives each candidate at least the first expert's mass on the list times as much.",
+   "statement": "theorem short_list_keeps [Fintype Y] (p e : Y → ℝ) (K : Finset Y) (hp : ∀ y, 0 ≤ p y) (he : ∀ y, 0 ≤ e y) (hK : 0 < mass (fun z => p z * e z) K) (y : Y) (hy : y ∈ K) : mass p K * (p y * e y / ∑ z, p z * e z) ≤ Overlap.overCandidates p e K y",
+   "audited": true
+  },
+  {
+   "id": "short_list_loss",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "In code length: a candidate costs the short list at most what it costs the product over all the signs, and the price of the mass the first expert leaves outside the list.",
+   "statement": "theorem short_list_loss [Fintype Y] (p e : Y → ℝ) (K : Finset Y) (hp : ∀ y, 0 ≤ p y) (he : ∀ y, 0 ≤ e y) (hK : 0 < mass (fun z => p z * e z) K) (hpK : 0 < mass p K) (y : Y) (hy : y ∈ K) (hpy : 0 < p y * e y) : -Real.log (Overlap.overCandidates p e K y) ≤ -Real.log (p y * e y / ∑ z, p z * e z) + -Real.log (mass p K)",
+   "audited": true
+  },
+  {
+   "id": "short_list_outside",
+   "module": "Candidates",
+   "kind": "theorem",
+   "doc": "A sign outside the list is left as the first expert has it: what the second expert says of it is lost.",
+   "statement": "theorem short_list_outside (p e : Y → ℝ) (K : Finset Y) (y : Y) (hy : y ∉ K) : Overlap.overCandidates p e K y = p y",
+   "audited": true
+  },
+  {
+   "id": "sum_exp_pos",
+   "module": "Choice",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem sum_exp_pos (C : Finset K) (hC : C.Nonempty) (s : K → ℝ) : 0 < ∑ j in C, Real.exp (s j)",
+   "audited": true
+  },
+  {
+   "id": "prob_pos",
+   "module": "Choice",
+   "kind": "theorem",
+   "doc": "Every candidate has some probability.",
+   "statement": "theorem prob_pos (C : Finset K) (hC : C.Nonempty) (s : K → ℝ) (j : K) : 0 < prob C s j",
+   "audited": true
+  },
+  {
+   "id": "prob_sum",
+   "module": "Choice",
+   "kind": "theorem",
+   "doc": "The probabilities of the candidates sum to one.",
+   "statement": "theorem prob_sum (C : Finset K) (hC : C.Nonempty) (s : K → ℝ) : ∑ j in C, prob C s j = 1",
+   "audited": true
+  },
+  {
+   "id": "loss_eq_neg_log_prob",
+   "module": "Choice",
+   "kind": "theorem",
+   "doc": "The loss is the code length of the sign that came.",
+   "statement": "theorem loss_eq_neg_log_prob (C : Finset K) (hC : C.Nonempty) (s : K → ℝ) (k : K) : loss C s k = -Real.log (prob C s k)",
+   "audited": true
+  },
+  {
+   "id": "lse_above_tangent",
+   "module": "Choice",
+   "kind": "theorem",
+   "doc": "The logarithm of the summed exponentials lies above its tangent: its slope in the score of a candidate is the candidate's probability.",
+   "statement": "theorem lse_above_tangent (C : Finset K) (hC : C.Nonempty) (s s' : K → ℝ) : lse C s + ∑ j in C, prob C s j * (s' j - s j) ≤ lse C s'",
+   "audited": true
+  },
+  {
+   "id": "loss_above_tangent",
+   "module": "Choice",
+   "kind": "theorem",
+   "doc": "The loss lies above its tangent: its slope in the score of a candidate is the candidate's probability, less one for the sign that came.",
+   "statement": "theorem loss_above_tangent [DecidableEq K] (C : Finset K) (hC : C.Nonempty) (s s' : K → ℝ) (k : K) (hk : k ∈ C) : loss C s k + ∑ j in C, (prob C s j - if j = k then (1 : ℝ) else 0) * (s' j - s j) ≤ loss C s' k",
+   "audited": true
+  },
+  {
+   "id": "direction_norm_le",
+   "module": "Choice",
+   "kind": "theorem",
+   "doc": "The direction is no longer than twice the longest feature vector, however long the list is.",
+   "statement": "theorem direction_norm_le [DecidableEq K] (C : Finset K) (x : K → E) (w : E) (k : K) (hk : k ∈ C) {X : ℝ} (hx : ∀ j ∈ C, ‖x j‖ ≤ X) : ‖direction C x w k‖ ≤ 2 * X",
+   "audited": true
+  },
+  {
+   "id": "choice_within_best_fixed",
+   "module": "Choice",
+   "kind": "theorem",
+   "doc": "**A part that chooses among a list is never far behind the best fixed numbers.** At every sign `t` there is a list `C t` that holds the sign `y t` that comes, and each candidate `j` has features `x t j` no longer than `X`; a candidate's score is the inner product of the learned numbers with its features. After every sign the learned numbers move by `η` times the direction above. Then over any `T` signs, whatever they are and whatever the lists were, the total loss exceeds that of any fixed numbers `u` by at most `‖w 0 - u‖² / (2η) + 2 η T X²`.",
+   "statement": "theorem choice_within_best_fixed [DecidableEq K] (C : ℕ → Finset K) (x : ℕ → K → E) (y : ℕ → K) (w : ℕ → E) (u : E) {η X : ℝ} (hη : 0 < η) (hy : ∀ t, y t ∈ C t) (hx : ∀ t, ∀ j ∈ C t, ‖x t j‖ ≤ X) (hstep : ∀ t, w (t + 1) = w t - η • direction (C t) (x t) (w t) (y t)) (T : ℕ) : ∑ t in range T, loss (C t) (fun j => ⟪w t, x t j⟫) (y t) - ∑ t in range T, loss (C t) (fun j => ⟪u, x t j⟫) (y t) ≤ ‖w 0 - u‖ ^ 2 / (2 * η) + 2 * η * T * X ^ 2",
+   "audited": true
+  },
+  {
+   "id": "choice_within_best_feature",
+   "module": "Choice",
+   "kind": "theorem",
+   "doc": "**Never far behind any one feature used alone.** When the learned numbers are a weight for each of `n` features of a candidate, the fixed weights \"all on feature `i`\" score a candidate by that feature. So the part is within the same bound of the softmax of any single feature over the lists: of one list of followers scored by the logarithm of its shares, for one.",
+   "statement": "theorem choice_within_best_feature [DecidableEq K] {n : ℕ} (C : ℕ → Finset K) (x : ℕ → K → EuclideanSpace ℝ (Fin n)) (y : ℕ → K) (w : ℕ → EuclideanSpace ℝ (Fin n)) (i : Fin n) {η X : ℝ} (hη : 0 < η) (hy : ∀ t, y t ∈ C t) (hx : ∀ t, ∀ j ∈ C t, ‖x t j‖ ≤ X) (hstep : ∀ t, w (t + 1) = w t - η • direction (C t) (x t) (w t) (y t)) (T : ℕ) : ∑ t in range T, loss (C t) (fun j => ⟪w t, x t j⟫) (y t) - ∑ t in range T, loss (C t) (fun j => x t j i) (y t) ≤ ‖w 0 - EuclideanSpace.single i (1 : ℝ)‖ ^ 2 / (2 * η) + 2 * η * T * X ^ 2",
+   "audited": true
+  },
+  {
+   "id": "bound_with_the_best_step",
+   "module": "Choice",
+   "kind": "theorem",
+   "doc": "With the step chosen for the length of the text, the excess over the best fixed numbers at distance `D` is `2 D X √T`: for each sign it goes to nothing.",
+   "statement": "theorem bound_with_the_best_step {D X : ℝ} {T : ℕ} (hD : 0 < D) (hX : 0 < X) (hT : 0 < T) : D ^ 2 / (2 * (D / (2 * X * Real.sqrt T))) + 2 * (D / (2 * X * Real.sqrt T)) * T * X ^ 2 = 2 * D * X * Real.sqrt T",
+   "audited": true
+  },
+  {
+   "id": "byte_le_one",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem byte_le_one (q : ByteLaw) (p : List Byte) (b : Byte) : q.next p b ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "mass_le_one",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mass_le_one (q : ByteLaw) (p s : List Byte) : mass q p s ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "mass_append",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mass_append (q : ByteLaw) (p u v : List Byte) : mass q p (u ++ v) = mass q p u * mass q (p ++ u) v",
+   "audited": true
+  },
+  {
+   "id": "path_le_prefix",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem path_le_prefix (q : ByteLaw) (p u v : List Byte) : mass q p (u ++ v) ≤ mass q p u",
+   "audited": true
+  },
+  {
+   "id": "nonblank_mass_le_bound",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem nonblank_mass_le_bound (q : ByteLaw) (s : List Byte) (hs : s ≠ List.replicate s.length 0) : mass q [] s ≤ firstBound q s.length",
+   "audited": true
+  },
+  {
+   "id": "bytes_length",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem bytes_length (n : ℕ) (r : Raster n) : (bytes n r).length = n",
+   "audited": true
+  },
+  {
+   "id": "raster_total",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem raster_total (q : ByteLaw) (n : ℕ) (p : List Byte) : ∑ r : Raster n, mass q p (bytes n r) = 1",
+   "audited": true
+  },
+  {
+   "id": "normalizer_eq",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem normalizer_eq (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) : normalizer q trained = 1 - ∑ r ∈ forbidden trained, mass q [] (bytes n r)",
+   "audited": true
+  },
+  {
+   "id": "escape_total",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem escape_total (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) (hz : normalizer q trained ≠ 0) : ∑ r ∈ (forbidden trained)ᶜ, mass q [] (bytes n r) / normalizer q trained = 1",
+   "audited": true
+  },
+  {
+   "id": "allowed_le_bound",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem allowed_le_bound (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) (r : Raster n) (hr : r ∉ forbidden trained) : mass q [] (bytes n r) ≤ firstBound q n",
+   "audited": true
+  },
+  {
+   "id": "mixture_total",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mixture_total {D : Type*} [Fintype D] (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) (ε : ℝ≥0) (hε : ε ≤ 1) (hz : normalizer q trained ≠ 0) (π : D → ℝ≥0) (hπ : ∑ d, π d = 1) : (∑ d, (1-ε) * π d) + ∑ r ∈ (forbidden trained)ᶜ, ε * (mass q [] (bytes n r) / normalizer q trained) = 1",
+   "audited": true
+  },
+  {
+   "id": "max_allowed_mass_le_bound",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem max_allowed_mass_le_bound (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) : ((forbidden trained)ᶜ : Finset (Raster n)).sup (fun r => mass q [] (bytes n r)) ≤ firstBound q n",
+   "audited": true
+  },
+  {
+   "id": "greedy_certificate",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "D contains one symbol per trained tile and one for EOS. π is its conditional law at any fixed language history; best may be any member of its original argmax set.",
+   "statement": "theorem greedy_certificate {D : Type*} [Fintype D] (q : ByteLaw) {n : ℕ} (trained : Finset (Raster n)) (ε : ℝ≥0) (hε : ε < 1) (hz : 0 < normalizer q trained) (π : D → ℝ≥0) (hπ : ∑ d, π d = 1) (best : D) (hbest : ∀ d, π d ≤ π best) (hcert : ε * firstBound q n / normalizer q trained < (1-ε) / Fintype.card D) : (∀ r : Raster n, r ∉ forbidden trained → ε * (mass q [] (bytes n r) / normalizer q trained) < (1-ε) * π best) ∧ (∀ d, (1-ε) * π d = (1-ε) * π best ↔ π d = π best) ∧ (∀ d, (1-ε) * π d ≤ (1-ε) * π best)",
+   "audited": true
+  },
+  {
+   "id": "seen_eos_greedy",
+   "module": "RasterEscape",
+   "kind": "theorem",
+   "doc": "The discrete prior has exactly one label per trained tile, plus EOS (`none`). All unseen rasters are strictly below each discrete maximizer; scaling preserves ties.",
+   "statement": "theorem seen_eos_greedy {n : ℕ} (trained : Finset (Raster n)) (q : ByteLaw) (ε : ℝ≥0) (hε : ε < 1) (hz : 0 < normalizer q trained) (π : Option (↥trained) → ℝ≥0) (hπ : ∑ d, π d = 1) (best : Option (↥trained)) (hbest : ∀ d, π d ≤ π best) (hcert : ε * firstBound q n / normalizer q trained < (1-ε) / (trained.card + 1)) : (∀ r : Raster n, r ∉ forbidden trained → ε * (mass q [] (bytes n r) / normalizer q trained) < (1-ε) * π best) ∧ (∀ d, (1-ε) * π d = (1-ε) * π best ↔ π d = π best) ∧ (∀ d, (1-ε) * π d ≤ (1-ε) * π best)",
+   "audited": true
+  },
+  {
+   "id": "readsOnly_const",
+   "module": "InPlace",
+   "kind": "theorem",
+   "doc": "A state that does not depend on the text has read nothing.",
+   "statement": "theorem readsOnly_const (t : Fin N) (u : Θ) : ReadsOnly t (fun _ : Equiv.Perm (Fin N) => u)",
+   "audited": true
+  },
+  {
+   "id": "readsOnly_mono",
+   "module": "InPlace",
+   "kind": "theorem",
+   "doc": "A learner that has read the places before `t` has read no place from `t'` on, for `t ≤ t'`.",
+   "statement": "theorem readsOnly_mono {t t' : Fin N} (h : t ≤ t') {W : Equiv.Perm (Fin N) → Θ} (hW : ReadsOnly t W) : ReadsOnly t' W",
+   "audited": true
+  },
+  {
+   "id": "in_place_eq_frozen",
+   "module": "InPlace",
+   "kind": "theorem",
+   "doc": "**A line read in place and a line kept out are charged alike.** Summed over the orders of the text, the learner stopped before place `t` pays on the line at place `t` what it pays on the line at a later place `s`.",
+   "statement": "theorem in_place_eq_frozen (x : Fin N → X) (ℓ : Θ → X → ℝ) (W : Equiv.Perm (Fin N) → Θ) {t s : Fin N} (hts : t ≤ s) (hW : ReadsOnly t W) : ∑ σ : Equiv.Perm (Fin N), ℓ (W σ) (x (σ t)) = ∑ σ : Equiv.Perm (Fin N), ℓ (W σ) (x (σ s))",
+   "audited": true
+  },
+  {
+   "id": "pass_eq_stopped",
+   "module": "InPlace",
+   "kind": "theorem",
+   "doc": "**A pass read in place is the stopped learner on a line kept out.** Over the places `P` of a pass, all before the place `s` of a line kept out: the loss of the pass, each line predicted by what stood before it, is the loss on the line kept out of the learner stopped at each place of the pass in turn.",
+   "statement": "theorem pass_eq_stopped (x : Fin N → X) (ℓ : Θ → X → ℝ) (W : Fin N → Equiv.Perm (Fin N) → Θ) (hW : ∀ t, ReadsOnly t (W t)) (s : Fin N) (P : Finset (Fin N)) (hP : ∀ t ∈ P, t ≤ s) : ∑ σ : Equiv.Perm (Fin N), ∑ t in P, ℓ (W t σ) (x (σ t)) = ∑ σ : Equiv.Perm (Fin N), ∑ t in P, ℓ (W t σ) (x (σ s))",
+   "audited": true
+  },
+  {
+   "id": "frozen_final_le_pass",
+   "module": "InPlace",
+   "kind": "theorem",
+   "doc": "**Reading in place does not flatter the frozen learner.** If the learner stopped at the end (`F`) is, on a line kept out, no worse than the learner stopped at any place of the pass, then `|P|` times what it pays on that line is at most the loss of the pass read in place.",
+   "statement": "theorem frozen_final_le_pass (x : Fin N → X) (ℓ : Θ → X → ℝ) (W : Fin N → Equiv.Perm (Fin N) → Θ) (hW : ∀ t, ReadsOnly t (W t)) (s : Fin N) (P : Finset (Fin N)) (hP : ∀ t ∈ P, t ≤ s) (F : Equiv.Perm (Fin N) → Θ) (hF : ∀ t ∈ P, ∑ σ : Equiv.Perm (Fin N), ℓ (F σ) (x (σ s)) ≤ ∑ σ : Equiv.Perm (Fin N), ℓ (W t σ) (x (σ s))) : (P.card : ℝ) * ∑ σ : Equiv.Perm (Fin N), ℓ (F σ) (x (σ s)) ≤ ∑ σ : Equiv.Perm (Fin N), ∑ t in P, ℓ (W t σ) (x (σ t))",
+   "audited": true
+  },
+  {
+   "id": "averaged_le_pass",
+   "module": "InPlace",
+   "kind": "theorem",
+   "doc": "**The averaged learner on a line kept out.** For a loss convex in the learner's numbers, the mean of the states of a pass pays on a line kept out, summed over the orders, at most the mean loss of the pass read in place.",
+   "statement": "theorem averaged_le_pass (x : Fin N → X) (ℓ : E → X → ℝ) (hℓ : ∀ z, ConvexOn ℝ Set.univ (fun w => ℓ w z)) (W : Fin N → Equiv.Perm (Fin N) → E) (hW : ∀ t, ReadsOnly t (W t)) (s : Fin N) (P : Finset (Fin N)) (hP : ∀ t ∈ P, t ≤ s) (hne : P.Nonempty) : ∑ σ : Equiv.Perm (Fin N), ℓ ((P.card : ℝ)⁻¹ • ∑ t in P, W t σ) (x (σ s)) ≤ (P.card : ℝ)⁻¹ * ∑ σ : Equiv.Perm (Fin N), ∑ t in P, ℓ (W t σ) (x (σ t))",
+   "audited": true
+  },
+  {
+   "id": "one_pass_within_of_best_fixed",
+   "module": "InPlace",
+   "kind": "theorem",
+   "doc": "**One pass is enough for a convex part.** If on every order the pass read in place pays at most `R` more than fixed numbers `u` would on the same lines (a regret bound: `IlmTheory.Mixer.unit_within_best_fixed`, `IlmTheory.Choice.choice_within_best_fixed`), then on a line kept out the averaged learner pays, summed over the orders, at most what `u` pays there and `R` for every order, divided by the length of the pass.",
+   "statement": "theorem one_pass_within_of_best_fixed (x : Fin N → X) (ℓ : E → X → ℝ) (hℓ : ∀ z, ConvexOn ℝ Set.univ (fun w => ℓ w z)) (W : Fin N → Equiv.Perm (Fin N) → E) (hW : ∀ t, ReadsOnly t (W t)) (s : Fin N) (P : Finset (Fin N)) (hP : ∀ t ∈ P, t ≤ s) (hne : P.Nonempty) (u : E) (R : ℝ) (hR : ∀ σ : Equiv.Perm (Fin N), ∑ t in P, ℓ (W t σ) (x (σ t)) ≤ ∑ t in P, ℓ u (x (σ t)) + R) : ∑ σ : Equiv.Perm (Fin N), ℓ ((P.card : ℝ)⁻¹ • ∑ t in P, W t σ) (x (σ s)) ≤ ∑ σ : Equiv.Perm (Fin N), ℓ u (x (σ s)) + (Fintype.card (Equiv.Perm (Fin N)) : ℝ) * R / P.card",
+   "audited": true
+  },
+  {
+   "id": "fixed_order_can_differ",
+   "module": "InPlace",
+   "kind": "theorem",
+   "doc": "**For one order the two measures can differ.** A text of three lines whose last is unlike the first two, read in its own order by a learner that says the line it read first: in place the second line costs nothing, and the line kept at the end costs one. The equality of `in_place_eq_frozen` is about the mean over orders, and a file whose end is unlike its beginning is one order.",
+   "statement": "theorem fixed_order_can_differ : ∃ (x : Fin 3 → Bool) (W : Equiv.Perm (Fin 3) → Bool), ReadsOnly 1 W ∧ miss (W 1) (x ((1 : Equiv.Perm (Fin 3)) 1)) = 0 ∧ miss (W 1) (x ((1 : Equiv.Perm (Fin 3)) 2)) = 1",
+   "audited": true
+  },
+  {
+   "id": "second_pass_is_silent",
+   "module": "InPlace",
+   "kind": "theorem",
+   "doc": "**A second reading is silent.** A learner that has read every line of the text pays nothing on any of them in any order, and one on every line that is not in the text. What a second pass pays says nothing of a line not read: the lines must be predicted before they are learned from, or kept out.",
+   "statement": "theorem second_pass_is_silent [DecidableEq X] (x : Fin N → X) : (∀ (σ : Equiv.Perm (Fin N)) (t : Fin N), held (univ.image x) (x (σ t)) = 0) ∧ (∀ z, z ∉ univ.image x → held (univ.image x) z = 1)",
+   "audited": true
   }
  ],
  "edges": [
@@ -7623,11 +7911,7 @@
    "target": "any_view_of_the_past_is_a_model"
   },
   {
-   "source": "squash_lt_one",
-   "target": "loss_above_tangent"
-  },
-  {
-   "source": "squash_pos",
+   "source": "lse_above_tangent",
    "target": "loss_above_tangent"
   },
   {
@@ -8961,9 +9245,145 @@
   {
    "source": "view_sub_candidates",
    "target": "view_near_candidates"
+  },
+  {
+   "source": "short_list_keeps",
+   "target": "short_list_loss"
+  },
+  {
+   "source": "sum_exp_pos",
+   "target": "prob_pos"
+  },
+  {
+   "source": "sum_exp_pos",
+   "target": "prob_sum"
+  },
+  {
+   "source": "sum_exp_pos",
+   "target": "loss_eq_neg_log_prob"
+  },
+  {
+   "source": "prob_pos",
+   "target": "lse_above_tangent"
+  },
+  {
+   "source": "prob_sum",
+   "target": "lse_above_tangent"
+  },
+  {
+   "source": "sum_exp_pos",
+   "target": "lse_above_tangent"
+  },
+  {
+   "source": "lse_above_tangent",
+   "target": "loss_above_tangent"
+  },
+  {
+   "source": "prob_pos",
+   "target": "direction_norm_le"
+  },
+  {
+   "source": "prob_sum",
+   "target": "direction_norm_le"
+  },
+  {
+   "source": "direction_norm_le",
+   "target": "choice_within_best_fixed"
+  },
+  {
+   "source": "loss_above_tangent",
+   "target": "choice_within_best_fixed"
+  },
+  {
+   "source": "sq_nonneg",
+   "target": "choice_within_best_fixed"
+  },
+  {
+   "source": "steps_telescope",
+   "target": "choice_within_best_fixed"
+  },
+  {
+   "source": "choice_within_best_fixed",
+   "target": "choice_within_best_feature"
+  },
+  {
+   "source": "byte_le_one",
+   "target": "mass_le_one"
+  },
+  {
+   "source": "mass_append",
+   "target": "path_le_prefix"
+  },
+  {
+   "source": "mass_le_one",
+   "target": "path_le_prefix"
+  },
+  {
+   "source": "mass_append",
+   "target": "nonblank_mass_le_bound"
+  },
+  {
+   "source": "path_le_prefix",
+   "target": "nonblank_mass_le_bound"
+  },
+  {
+   "source": "raster_total",
+   "target": "normalizer_eq"
+  },
+  {
+   "source": "nonblank_mass_le_bound",
+   "target": "allowed_le_bound"
+  },
+  {
+   "source": "escape_total",
+   "target": "mixture_total"
+  },
+  {
+   "source": "allowed_le_bound",
+   "target": "max_allowed_mass_le_bound"
+  },
+  {
+   "source": "allowed_le_bound",
+   "target": "greedy_certificate"
+  },
+  {
+   "source": "greedy_certificate",
+   "target": "seen_eos_greedy"
+  },
+  {
+   "source": "in_place_eq_frozen",
+   "target": "pass_eq_stopped"
+  },
+  {
+   "source": "pass_eq_stopped",
+   "target": "frozen_final_le_pass"
+  },
+  {
+   "source": "card_pos",
+   "target": "averaged_le_pass"
+  },
+  {
+   "source": "pass_eq_stopped",
+   "target": "averaged_le_pass"
+  },
+  {
+   "source": "averaged_le_pass",
+   "target": "one_pass_within_of_best_fixed"
+  },
+  {
+   "source": "card_pos",
+   "target": "one_pass_within_of_best_fixed"
+  },
+  {
+   "source": "pass_eq_stopped",
+   "target": "one_pass_within_of_best_fixed"
+  },
+  {
+   "source": "readsOnly_const",
+   "target": "one_pass_within_of_best_fixed"
   }
  ],
- "audited": 876,
+ "audited": 912,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9027,6 +9447,9 @@
   "FirstMet",
   "Overlap",
   "EditUtility",
-  "Candidates"
+  "Candidates",
+  "Choice",
+  "RasterEscape",
+  "InPlace"
  ]
 }

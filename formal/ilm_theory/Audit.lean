@@ -919,3 +919,12 @@ open IlmTheory
 #print axioms IlmTheory.RasterEscape.max_allowed_mass_le_bound
 #print axioms IlmTheory.RasterEscape.greedy_certificate
 #print axioms IlmTheory.RasterEscape.seen_eos_greedy
+#print axioms IlmTheory.InPlace.readsOnly_const
+#print axioms IlmTheory.InPlace.readsOnly_mono
+#print axioms IlmTheory.InPlace.in_place_eq_frozen
+#print axioms IlmTheory.InPlace.pass_eq_stopped
+#print axioms IlmTheory.InPlace.frozen_final_le_pass
+#print axioms IlmTheory.InPlace.averaged_le_pass
+#print axioms IlmTheory.InPlace.one_pass_within_of_best_fixed
+#print axioms IlmTheory.InPlace.fixed_order_can_differ
+#print axioms IlmTheory.InPlace.second_pass_is_silent

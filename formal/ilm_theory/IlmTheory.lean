@@ -63,3 +63,4 @@ import IlmTheory.EditUtility
 import IlmTheory.Candidates
 import IlmTheory.Choice
 import IlmTheory.RasterEscape
+import IlmTheory.InPlace
