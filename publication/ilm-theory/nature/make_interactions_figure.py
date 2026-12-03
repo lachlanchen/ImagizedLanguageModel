@@ -222,50 +222,32 @@ E87 = HERE.parents[2] / "references/evidence/e87_grain_of_order"
 E88 = HERE.parents[2] / "references/evidence/e88_words_as_the_unit"
 
 
-def words_marks(num=None):
-    """E88 inside E87's panel: units cut at the boundaries of words, and of clauses, kept whole in random order
-    (filled diamonds), against units of the same lengths cut elsewhere (open diamonds), at the mean length of the
-    units. Returns the plot commands, or nothing when the test has no result."""
-    if not (E88 / "result.json").exists():
-        return ""
+def unit_numbers(num=None):
+    """E88: units cut at the boundaries of words, and of clauses, kept whole in random order, against units of the
+    same lengths cut elsewhere. Numbers for the text; nothing is drawn (units of unequal length do not sit on E87's
+    curve of equal runs, which the test's third prediction found)."""
+    if not (E88 / "result.json").exists() or not num:
+        return False
     R = json.loads((E88 / "result.json").read_text())
-    own, wiki = R["texts"]["own"], R["texts"]["wikipedia"]
-    out = []
-    for fam, ctl in (("W", "WR"), ("C", "CR")):
-        x = math.log2(own["units"][fam]["mean_tokens"])
-        for k, mark, fill in ((ctl, "diamond", "white"), (fam, "diamond*", "vizgreen")):
-            q = own["share_kept"][k]
-            out.append(r"\addplot[only marks, mark=%s, mark size=2.1pt, vizgreen, mark options={fill=%s, line width=0.6pt}, forget plot, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.4pt}] coordinates {(%.3f,%.1f) += (0,%.1f) -= (0,%.1f)};"
-                       % (mark, fill, x, 100 * q["share"], 100 * (q["high"] - q["share"]), 100 * (q["share"] - q["low"])))
-    w, c = own["share_kept"]["W"], own["share_kept"]["C"]
-    xw, xc = math.log2(own["units"]["W"]["mean_tokens"]), math.log2(own["units"]["C"]["mean_tokens"])
-    out.append(r"\node[font=\sffamily\tiny, vizgreen!70!black, anchor=south east, inner sep=1.5pt] at (axis cs:%.3f,%.1f) {words};" % (xw - 0.08, 100 * w["share"]))
-    out.append(r"\node[font=\sffamily\tiny, vizgreen!70!black, anchor=south, inner sep=2.5pt] at (axis cs:%.3f,%.1f) {clauses};" % (xc, 100 * c["share"]))
-    if num:
-        pc = lambda v: 100 * v
-        for t, suffix in ((own, ""), (wiki, "Wiki")):
-            for k, tag in (("W", "Words"), ("WR", "WordsElsewhere"), ("C", "Clauses"), ("CR", "ClausesElsewhere")):
-                q = t["share_kept"][k]
-                num(f"Unit{tag}{suffix}", pc(q["share"]), "{:.0f}")
-                num(f"Unit{tag}{suffix}Lo", pc(q["low"]), "{:.0f}")
-                num(f"Unit{tag}{suffix}Hi", pc(q["high"]), "{:.0f}")
-                num(f"Unit{tag}{suffix}Control", pc(t["share_kept_from_the_control"][k]["share"]), "{:.0f}")
-                num(f"Unit{tag}{suffix}One", pc(t["share_kept_one_order"][k]["share"]), "{:.0f}")
-            for fam, tag in (("W", "Words"), ("C", "Clauses")):
-                num(f"Unit{tag}{suffix}Length", t["units"][fam]["mean_tokens"], "{:.1f}")
-                num(f"Unit{tag}{suffix}OnCurve", pc(t["fixed_runs_at_the_mean_length"][fam]), "{:.0f}")
-            d = t["words_below_other_cuts_bits"]
-            num(f"UnitWordsGain{suffix}", d["mean"], "{:.2f}")
-            num(f"UnitWordsGain{suffix}Lo", d["low"], "{:.2f}")
-            num(f"UnitWordsGain{suffix}Hi", d["high"], "{:.2f}")
-            d = t["clauses_below_other_cuts_bits"]
-            num(f"UnitClausesGain{suffix}", d["mean"], "{:.2f}")
-            num(f"UnitClausesGain{suffix}Lo", d["low"], "{:.2f}")
-            num(f"UnitClausesGain{suffix}Hi", d["high"], "{:.2f}")
-        num("UnitSingleTokens", pc(own["units"]["W"]["share_of_single_tokens"]), "{:.0f}")
-        num("UnitHeld", R["predictions_held"], "{:d}")
-        num("UnitPredictions", len(R["predictions"]), "{:d}")
-    return "\n".join(out)
+    pc = lambda v: 100 * v
+    for t, suffix in ((R["texts"]["own"], ""), (R["texts"]["wikipedia"], "Wiki")):
+        for k, tag in (("W", "Words"), ("WR", "WordsElsewhere"), ("C", "Clauses"), ("CR", "ClausesElsewhere")):
+            q = t["share_kept"][k]
+            num(f"Cuts{tag}{suffix}", pc(q["share"]), "{:.0f}")
+            num(f"Cuts{tag}{suffix}Lo", pc(q["low"]), "{:.0f}")
+            num(f"Cuts{tag}{suffix}Hi", pc(q["high"]), "{:.0f}")
+            num(f"Cuts{tag}{suffix}Control", pc(t["share_kept_from_the_control"][k]["share"]), "{:.0f}")
+            num(f"Cuts{tag}{suffix}One", pc(t["share_kept_one_order"][k]["share"]), "{:.0f}")
+        for fam, tag in (("W", "Words"), ("C", "Clauses")):
+            num(f"Cuts{tag}{suffix}Length", t["units"][fam]["mean_tokens"], "{:.1f}")
+            num(f"Cuts{tag}{suffix}OnCurve", pc(t["fixed_runs_at_the_mean_length"][fam]), "{:.0f}")
+            d = t["words_below_other_cuts_bits" if fam == "W" else "clauses_below_other_cuts_bits"]
+            for key, end in (("mean", ""), ("low", "Lo"), ("high", "Hi")):
+                num(f"Cuts{tag}Gain{suffix}{end}", d[key], "{:.3f}")
+    num("CutsSingleTokens", pc(R["texts"]["own"]["units"]["W"]["share_of_single_tokens"]), "{:.0f}")
+    num("CutsHeld", R["predictions_held"], "{:d}")
+    num("CutsPredictions", len(R["predictions"]), "{:d}")
+    return True
 
 
 def grain_panel(num=None):
@@ -304,8 +286,7 @@ def grain_panel(num=None):
 \addplot[vizorange, line width=0.9pt, mark=square*, mark size=1.2pt, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.4pt}] coordinates {%s};
 \addlegendentry{runs in place, the order inside random}
 \addlegendimage{ilmgrey!150, dashed, line width=0.6pt} \addlegendentry{dashed: text new to the network}
-%s
-\end{axis}""" % (last, last, ",".join(str(L) for L in Ls), curve(wiki, "P", False), curve(wiki, "I", False), curve(own, "P", True), curve(own, "I", True), words_marks(num))
+\end{axis}""" % (last, last, ",".join(str(L) for L in Ls), curve(wiki, "P", False), curve(wiki, "I", False), curve(own, "P", True), curve(own, "I", True))
     if num:
         pc = lambda v: 100 * v
         for L in Ls:
@@ -357,7 +338,7 @@ def far_row(num=None):
     if grain or shuffled:
         panels.append(grain or shuffled)
     (HERE / "figures/fig_interactions_far.tex").write_text(
-        "\\definecolor{vizblue}{HTML}{257DE0}\\definecolor{vizorange}{HTML}{F47230}\\definecolor{vizaqua}{HTML}{00B894}\\definecolor{vizgreen}{HTML}{2E9E4F}\n\\begin{tikzpicture}\n"
+        "\\definecolor{vizblue}{HTML}{257DE0}\\definecolor{vizorange}{HTML}{F47230}\\definecolor{vizaqua}{HTML}{00B894}\n\\begin{tikzpicture}\n"
         + "\n".join(panels) + "\n\\end{tikzpicture}\n")
     if num:
         by = {g: {(q["i"], q["j"]): q for q in G[g]["pairs"]} for g in G}
@@ -493,6 +474,7 @@ def write(num=None):
     registered(num)
     far_row(num)
     window_numbers(num)
+    unit_numbers(num)
     return True
 
 
