@@ -30,6 +30,7 @@ ARMS = (*STORED, "exchanged")
 SEED = 20261204
 DRAWS = 10000
 REGISTERED_PROTOCOL = "d5d2f3de4359b9ca64840f09092dd92a406234ff8dec76fafc05f76d5dd9a9e5"
+PREPARATION_SHA = "10a432c8d8a15eda84add8adab0b73080275ee5c9bb58376ceaa76c39f09a1fa"
 SOURCE_BANK = "6588a4c0d914e84cade347733cbe41e6ed737c76208ea03f5e594359b679e3f7"
 
 
@@ -222,6 +223,12 @@ def verify_sources(data, raster, model, read_answer, cases, archive):
                         note_png=row["note_png"],
                         arms=row["arms"],
                         clause_lengths=[len(c) for c in clauses],
+                        clause_ink_sha256=[
+                            sha256(
+                                b"".join(bytes.fromhex(key) for key in c)
+                            ).hexdigest()
+                            for c in clauses
+                        ],
                         note_length=len(query),
                         literal_indices=[
                             i for i, c in enumerate(clauses) if contiguous(c, query)
@@ -439,6 +446,10 @@ def authenticate(expected):
         "runner": ROOT / "scripts/train_duan_commentary.py",
     }.items():
         require(sha(file) == seal[key + "_sha256"], "Changed frozen binding: " + key)
+    require(
+        seal["preparation_sha256"] == PREPARATION_SHA,
+        "Independent data-owner seal differs",
+    )
     prep = read(PUBLIC / "preparation.json")
     require(
         seal["protocol_sha256"] == REGISTERED_PROTOCOL == prep["protocol_sha256"],
