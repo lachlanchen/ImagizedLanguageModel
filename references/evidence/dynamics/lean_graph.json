@@ -4871,6 +4871,142 @@
    "doc": "It is the copied openings' own rate exactly when the two kinds stop at the same rate.",
    "statement": "theorem pooled_eq_of_same_rate (d₁ n₁ d₂ n₂ : ℝ) (h1 : 0 < n₁) (h2 : 0 < n₂) : (d₁ + d₂) / (n₁ + n₂) = d₁ / n₁ ↔ d₁ / n₁ = d₂ / n₂",
    "audited": true
+  },
+  {
+   "id": "pairsOnly_iff_third_difference",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "The same said with differences: the third difference of the score vanishes everywhere.",
+   "statement": "theorem pairsOnly_iff_third_difference (F : Multiset ι → ℝ) : PairsOnly F ↔ ∀ (h : Multiset ι) (a b c : ι), F (a ::ₘ b ::ₘ c ::ₘ h) - F (b ::ₘ c ::ₘ h) - F (a ::ₘ c ::ₘ h) - F (a ::ₘ b ::ₘ h) + F (a ::ₘ h) + F (b ::ₘ h) + F (c ::ₘ h) - F h = 0",
+   "audited": true
+  },
+  {
+   "id": "no_interaction_explicit",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A score without interaction written out: its value on nothing, and for each sign present the change that sign makes alone.",
+   "statement": "theorem no_interaction_explicit (F : Multiset ι → ℝ) (hF : NoInteraction F) (h : Multiset ι) : F h = F 0 + (h.map fun a => F {a} - F 0).sum",
+   "audited": true
+  },
+  {
+   "id": "pairTerm_comm",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "The order of the two signs does not matter.",
+   "statement": "theorem pairTerm_comm (F : Multiset ι → ℝ) (a b : ι) : pairTerm F a b = pairTerm F b a",
+   "audited": true
+  },
+  {
+   "id": "pairSum_zero",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem pairSum_zero (B : ι → ι → ℝ) : pairSum B 0 = 0",
+   "audited": true
+  },
+  {
+   "id": "pairSum_cons",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A sign read in addition meets itself and, in both orders, everything already there.",
+   "statement": "theorem pairSum_cons (B : ι → ι → ℝ) (a : ι) (h : Multiset ι) : pairSum B (a ::ₘ h) = pairSum B h + B a a + (h.map (B a)).sum + (h.map fun x => B x a).sum",
+   "audited": true
+  },
+  {
+   "id": "pairSum_smul",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem pairSum_smul (c : ℝ) (B : ι → ι → ℝ) (h : Multiset ι) : pairSum (fun a b => c * B a b) h = c * pairSum B h",
+   "audited": true
+  },
+  {
+   "id": "pairsOnly_step",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "With no term of three signs, a sign read in addition changes the score by what it says alone and by its pair term with every sign already there.",
+   "statement": "theorem pairsOnly_step (F : Multiset ι → ℝ) (hF : PairsOnly F) (a : ι) (h : Multiset ι) : F (a ::ₘ h) = F h + single F a + (h.map (pairTerm F a)).sum",
+   "audited": true
+  },
+  {
+   "id": "pairsOnly_explicit",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "The score written out: a constant, what each sign present says alone, and half the double sum of the pair terms (each pair is met in both orders, and a sign's term with itself is taken back).",
+   "statement": "theorem pairsOnly_explicit (F : Multiset ι → ℝ) (hF : PairsOnly F) (h : Multiset ι) : F h = F 0 + (h.map fun a => single F a - 2⁻¹ * pairTerm F a a).sum + 2⁻¹ * pairSum (pairTerm F) h",
+   "audited": true
+  },
+  {
+   "id": "pairsOnly_iff_singles_and_pairs",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A score has no term of three signs exactly when it is a constant, a term for each sign present and a symmetric term for each pair of signs present.",
+   "statement": "theorem pairsOnly_iff_singles_and_pairs (F : Multiset ι → ℝ) : PairsOnly F ↔ ∃ (c : ℝ) (w : ι → ℝ) (B : ι → ι → ℝ), (∀ a b, B a b = B b a) ∧ ∀ h, F h = c + (h.map w).sum + pairSum B h",
+   "audited": true
+  },
+  {
+   "id": "pairSum_eq_quadratic",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "The double sum over the signs present is a quadratic reading of the superposed image.",
+   "statement": "theorem pairSum_eq_quadratic [Fintype ι] (B : Matrix ι ι ℝ) (h : Multiset ι) : pairSum (fun a b => B a b) h = superposed h ⬝ᵥ (B *ᵥ superposed h)",
+   "audited": true
+  },
+  {
+   "id": "pairsOnly_iff_quadratic_reading",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A score has no term of three signs exactly when it is a constant, a linear reading and a quadratic reading of the superposed image: what pairs of signs say is held by the same sum of images that holds what single signs say, read a second time.",
+   "statement": "theorem pairsOnly_iff_quadratic_reading [Fintype ι] (F : Multiset ι → ℝ) : PairsOnly F ↔ ∃ (c : ℝ) (w : ι → ℝ) (B : Matrix ι ι ℝ), B.IsSymm ∧ ∀ h, F h = c + w ⬝ᵥ superposed h + superposed h ⬝ᵥ (B *ᵥ superposed h)",
+   "audited": true
+  },
+  {
+   "id": "quadratic_reads_agreement",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "Whether two past signs agree, which no sum of a term for each sign reads (`IlmTheory.Operators.additive_cannot_read_agreement`), is read by a quadratic reading of the superposed image: two of the same sign score four, two different signs two.",
+   "statement": "theorem quadratic_reads_agreement (a b : ι) (hab : a ≠ b) : pairSum (fun x y : ι => if x = y then (1 : ℝ) else 0) (a ::ₘ {a}) = 4 ∧ pairSum (fun x y : ι => if x = y then (1 : ℝ) else 0) (b ::ₘ {b}) = 4 ∧ pairSum (fun x y : ι => if x = y then (1 : ℝ) else 0) (a ::ₘ {b}) = 2",
+   "audited": true
+  },
+  {
+   "id": "cube_not_pairsOnly",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A term of three signs is not held: the cube of how often a sign has been read has a third difference of six.",
+   "statement": "theorem cube_not_pairsOnly (a : ι) : ¬ PairsOnly fun h : Multiset ι => ((h.count a : ℝ)) ^ 3",
+   "audited": true
+  },
+  {
+   "id": "field_cons",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem field_cons (e : ι → n → ℝ) (a : ι) (h : Multiset ι) : field e (a ::ₘ h) = e a + field e h",
+   "audited": true
+  },
+  {
+   "id": "linear_reading_of_field",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A linear reading of the field is a term for each sign present.",
+   "statement": "theorem linear_reading_of_field [Fintype n] (e : ι → n → ℝ) (w : n → ℝ) (h : Multiset ι) : w ⬝ᵥ field e h = (h.map fun a => w ⬝ᵥ e a).sum",
+   "audited": true
+  },
+  {
+   "id": "quadratic_reading_of_field",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "A quadratic reading of the field gives every pair of signs present the term `e a ⬝ᵥ M *ᵥ e b`: `d` numbers hold pair terms of rank at most `d`, at the cost of `d * d` multiplications a reading.",
+   "statement": "theorem quadratic_reading_of_field [Fintype n] (e : ι → n → ℝ) (M : Matrix n n ℝ) (h : Multiset ι) : field e h ⬝ᵥ (M *ᵥ field e h) = pairSum (fun a b => e a ⬝ᵥ (M *ᵥ e b)) h",
+   "audited": true
+  },
+  {
+   "id": "quadratic_reading_of_field_pairsOnly",
+   "module": "Pairs",
+   "kind": "theorem",
+   "doc": "So a constant, a linear and a quadratic reading of the field has no term of three signs.",
+   "statement": "theorem quadratic_reading_of_field_pairsOnly [Fintype n] (e : ι → n → ℝ) (c : ℝ) (w : n → ℝ) (M : Matrix n n ℝ) : PairsOnly fun h => c + w ⬝ᵥ field e h + field e h ⬝ᵥ (M *ᵥ field e h)",
+   "audited": true
   }
  ],
  "edges": [
@@ -5989,9 +6125,89 @@
   {
    "source": "blind_twin_quarter",
    "target": "blind_twin_likelihood"
+  },
+  {
+   "source": "no_interaction_explicit",
+   "target": "pairsOnly_step"
+  },
+  {
+   "source": "pairSum_cons",
+   "target": "pairsOnly_explicit"
+  },
+  {
+   "source": "pairTerm_comm",
+   "target": "pairsOnly_explicit"
+  },
+  {
+   "source": "pairsOnly_step",
+   "target": "pairsOnly_explicit"
+  },
+  {
+   "source": "pairSum_cons",
+   "target": "pairsOnly_iff_singles_and_pairs"
+  },
+  {
+   "source": "pairSum_smul",
+   "target": "pairsOnly_iff_singles_and_pairs"
+  },
+  {
+   "source": "pairTerm_comm",
+   "target": "pairsOnly_iff_singles_and_pairs"
+  },
+  {
+   "source": "pairsOnly_explicit",
+   "target": "pairsOnly_iff_singles_and_pairs"
+  },
+  {
+   "source": "sum_is_reading_of_superposed",
+   "target": "pairSum_eq_quadratic"
+  },
+  {
+   "source": "pairSum_eq_quadratic",
+   "target": "pairsOnly_iff_quadratic_reading"
+  },
+  {
+   "source": "pairsOnly_iff_singles_and_pairs",
+   "target": "pairsOnly_iff_quadratic_reading"
+  },
+  {
+   "source": "sum_is_reading_of_superposed",
+   "target": "pairsOnly_iff_quadratic_reading"
+  },
+  {
+   "source": "pairsOnly_iff_third_difference",
+   "target": "cube_not_pairsOnly"
+  },
+  {
+   "source": "field_cons",
+   "target": "linear_reading_of_field"
+  },
+  {
+   "source": "field_cons",
+   "target": "quadratic_reading_of_field"
+  },
+  {
+   "source": "linear_reading_of_field",
+   "target": "quadratic_reading_of_field"
+  },
+  {
+   "source": "pairSum_cons",
+   "target": "quadratic_reading_of_field"
+  },
+  {
+   "source": "linear_reading_of_field",
+   "target": "quadratic_reading_of_field_pairsOnly"
+  },
+  {
+   "source": "pairSum_cons",
+   "target": "quadratic_reading_of_field_pairsOnly"
+  },
+  {
+   "source": "quadratic_reading_of_field",
+   "target": "quadratic_reading_of_field_pairsOnly"
   }
  ],
- "audited": 609,
+ "audited": 626,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -6039,6 +6255,7 @@
   "OpeningChoice",
   "Selector",
   "ScopePairs",
-  "SpanEnd"
+  "SpanEnd",
+  "Pairs"
  ]
 }

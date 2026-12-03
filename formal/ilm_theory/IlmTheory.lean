@@ -44,3 +44,4 @@ import IlmTheory.OpeningChoice
 import IlmTheory.Selector
 import IlmTheory.ScopePairs
 import IlmTheory.SpanEnd
+import IlmTheory.Pairs
