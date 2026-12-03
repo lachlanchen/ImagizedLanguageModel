@@ -13,7 +13,7 @@ from ilm.visual_lm.standalone_sentence import Page, ink_key
 ORDER = ("title", "section", "before", "sentence", "after")
 SEPARATOR = 127
 DEFAULT_MODEL = (
-    Path(__file__).resolve().parents[2] / "models/standalone_sentence/editor.joblib"
+    Path(__file__).resolve().parents[2] / "models/standalone_reviewed_sentence/editor.joblib"
 )
 
 

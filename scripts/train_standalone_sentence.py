@@ -28,8 +28,8 @@ from ilm.visual_lm.standalone_sentence import Page, VisualEditor, ink_key
 from scripts.natural_reason_data import word
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / "artifacts/standalone_sentence"
-REGISTRATION = ROOT / "references/pictured_standalone_sentence_protocol.md"
+WORK = ROOT / "artifacts/standalone_reviewed_sentence"
+REGISTRATION = ROOT / "references/pictured_standalone_reviewed_fit_protocol.md"
 
 
 def file_hash(path):
@@ -107,7 +107,7 @@ def save(path, obj):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
-def fit(source, destination):
+def fit(source, destination, verified):
     editor = VisualEditor()
     ink = TrainingInk()
     counts, skipped, unusable = {}, {}, {}
@@ -117,7 +117,20 @@ def fit(source, destination):
         unusable[side] = []
 
         def records():
+            observed = set()
             for row in source.samples("train"):
+                sample_id = row["id"]
+                targets = row["targets"]
+                if (
+                    sample_id in observed
+                    or len(targets) != 1
+                    or verified.get(sample_id)
+                    != sha256(targets[0].encode()).hexdigest()
+                ):
+                    raise ValueError(
+                        f"Unexpected target or duplicate verified id: {sample_id}"
+                    )
+                observed.add(sample_id)
                 if partition(row) != side:
                     continue
                 try:
@@ -134,6 +147,8 @@ def fit(source, destination):
                     continue
                 counts[side] += 1
                 yield page, answers
+            if observed != verified.keys():
+                raise ValueError("Missing individually accepted training examples")
 
         if side == "induction":
             for page, answers in records():
@@ -222,6 +237,25 @@ def generate(source, model, directory):
 
 def run():
     from scripts.etym import prepare_decontext as source
+    from scripts.etym import prepare_verified_decontext as training
+
+    bank = ROOT / "references/evidence/verified_decontext/bank.jsonl"
+    verified = {}
+    for line in bank.read_text().splitlines():
+        entry = json.loads(line)
+        if entry["accepted"]:
+            if entry["id"] in verified:
+                raise ValueError("Repeated approved training item")
+            verified[entry["id"]] = entry["target_sha256"]
+    if not verified:
+        raise ValueError("No individually approved training examples")
+    bindings = dict(
+        source_builder_sha256=file_hash(Path(source.__file__)),
+        training_builder_sha256=file_hash(Path(training.__file__)),
+        reviewed_bank_sha256=file_hash(bank),
+        data_preparation_sha256=file_hash(source.PUBLIC / "preparation.json"),
+        protocol_sha256=file_hash(REGISTRATION),
+    )
 
     if len(os.sched_getaffinity(0)) != 1:
         raise ValueError("Launch on one assigned CPU core")
@@ -235,21 +269,20 @@ def run():
             raise ValueError("Existing model has no matching training receipt")
         if not (WORK / "fit.json").exists():
             start = monotonic()
-            receipt = fit(source, stage / "editor.joblib")
+            receipt = fit(training, stage / "editor.joblib", verified)
             receipt.update(
                 seconds=monotonic() - start,
                 weights_sha256=file_hash(stage / "editor.joblib"),
-                protocol_sha256=file_hash(REGISTRATION),
-                source_builder_sha256=file_hash(Path(source.__file__)),
+                **bindings,
             )
             DEFAULT_MODEL.parent.mkdir(parents=True, exist_ok=True)
             (stage / "editor.joblib").replace(DEFAULT_MODEL)
             save(stage / "fit.json", receipt)
             (stage / "fit.json").replace(WORK / "fit.json")
         receipt = json.loads((WORK / "fit.json").read_bytes())
-        if receipt["weights_sha256"] != file_hash(DEFAULT_MODEL) or receipt[
-            "source_builder_sha256"
-        ] != file_hash(Path(source.__file__)):
+        if receipt["weights_sha256"] != file_hash(DEFAULT_MODEL) or any(
+            receipt.get(key) != value for key, value in bindings.items()
+        ):
             raise ValueError(
                 "Training receipt and current model or corpus builder differ"
             )
