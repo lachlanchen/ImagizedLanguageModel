@@ -9,6 +9,8 @@ These author-written sentences exercise the CPU image-to-image interface with no
 
 Both answers read “to stay; to be a staind” and ended after 23 glyphs. The two answer files are byte-identical. The model missed the intended sense in both sentences. Latin readings are used here for shapes shared by Latin and Cyrillic letters. The model was trained to write modern English glosses from Chinese usage. Historical forms and their dates require a separate source-grounded task.
 
+In a separate constrained reading the writer saw the same two pictured choices for each example, [“a word or utterance”](choices/utterance.png) and [“to speak frankly”](choices/speaking.png), in that order. It selected “to speak frankly” twice. The usage changed the scores, but the two choices stayed the same. This pair is an illustration selected by the author. [First score vector](utterance/selection.json) · [Second score vector](speaking/selection.json)
+
 To reproduce the second answer from the repository root, run
 
 ```sh
