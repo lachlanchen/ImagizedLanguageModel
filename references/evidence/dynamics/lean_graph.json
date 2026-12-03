@@ -7343,6 +7343,118 @@
    "doc": "All four log scores are negative. Both independent choices favor A.",
    "statement": "theorem positive_is_insufficient : ∃ s : Scores, discrimination s = 3 / 4 ∧ ∀ order, ¬ bothCorrect s order",
    "audited": true
+  },
+  {
+   "id": "cleared_pos",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "A cleared cell still gives every run a positive probability.",
+   "statement": "theorem cleared_pos (piece : ι → List Bool) : 0 < cleared piece",
+   "audited": true
+  },
+  {
+   "id": "cleared_within",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "**What forgetting costs at most.** Whatever one rate is named afterwards for the whole run, the probability it gives the run is at most the product over the pieces of `n_c + 1` times the probability the cleared cell gave it.",
+   "statement": "theorem cleared_within (piece : ι → List Bool) (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1) : θ ^ (∑ c, (piece c).count true) * (1 - θ) ^ (∑ c, (piece c).count false) ≤ (∏ c, (((piece c).length : ℝ) + 1)) * cleared piece",
+   "audited": true
+  },
+  {
+   "id": "cleared_within_log",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "In logarithms: a cell cleared into `m` pieces over `n` answers loses at most `m log (1 + n / m)` to any one rate. With `m = 1` this is the price of a count, `log (1 + n)`.",
+   "statement": "theorem cleared_within_log [Nonempty ι] (piece : ι → List Bool) (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1) (hpos : 0 < θ ^ (∑ c, (piece c).count true) * (1 - θ) ^ (∑ c, (piece c).count false)) : -Real.log (cleared piece) ≤ -Real.log (θ ^ (∑ c, (piece c).count true) * (1 - θ) ^ (∑ c, (piece c).count false)) + (Fintype.card ι : ℝ) * Real.log (1 + (∑ c, ((piece c).length : ℝ)) / (Fintype.card ι : ℝ))",
+   "audited": true
+  },
+  {
+   "id": "fact_counted",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "A fact met `n` times in a cell that keeps its count: probability `1 / (n + 1)` in all.",
+   "statement": "theorem fact_counted (n : ℕ) : counted 0 0 (List.replicate n true) = 1 / ((n : ℝ) + 1)",
+   "audited": true
+  },
+  {
+   "id": "fact_counted_no",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "The same for a fact whose answer is no.",
+   "statement": "theorem fact_counted_no (n : ℕ) : counted 0 0 (List.replicate n false) = 1 / ((n : ℝ) + 1)",
+   "audited": true
+  },
+  {
+   "id": "fact_cleared",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "A fact in a cell cleared between pieces of `n_c` returns: one over the product of `n_c + 1`.",
+   "statement": "theorem fact_cleared (n : ι → ℕ) : cleared (fun c => List.replicate (n c) true) = 1 / ∏ c, ((n c : ℝ) + 1)",
+   "audited": true
+  },
+  {
+   "id": "forgetting_a_fact_is_paid_in_full",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "**A forgotten fact is paid for in full.** The rate one gives a fact probability one, and the cleared cell gives it exactly one over the product of `n_c + 1`: the bound of `cleared_within` is met.",
+   "statement": "theorem forgetting_a_fact_is_paid_in_full (n : ι → ℕ) : (∏ c, ((n c : ℝ) + 1)) * cleared (fun c => List.replicate (n c) true) = 1",
+   "audited": true
+  },
+  {
+   "id": "forgetting_a_fact_never_helps",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "**Forgetting a fact never helps.** The cleared cell gives a fact at most the probability that a cell which kept its count gives it.",
+   "statement": "theorem forgetting_a_fact_never_helps (n : ι → ℕ) : cleared (fun c => List.replicate (n c) true) ≤ counted 0 0 (List.replicate (∑ c, n c) true)",
+   "audited": true
+  },
+  {
+   "id": "fact_forgotten_each_time",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "Forgotten between every two returns, a fact costs one bit at every return: it has taught the cell nothing.",
+   "statement": "theorem fact_forgotten_each_time : cleared (fun _ : ι => [true]) = (1 / 2 : ℝ) ^ Fintype.card ι",
+   "audited": true
+  },
+  {
+   "id": "factorial_succ_mul_le",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "`(a + 1)! (b + 1)! ≤ (a + b + 1)!`.",
+   "statement": "theorem factorial_succ_mul_le (a b : ℕ) : (a + 1).factorial * (b + 1).factorial ≤ (a + b + 1).factorial",
+   "audited": true
+  },
+  {
+   "id": "clearing_helps_after_a_change",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "**Clearing helps after a change.** A context that answered yes `a` times and then no `b` times is given at least as much probability by a cell cleared at the change as by a cell that kept its count.",
+   "statement": "theorem clearing_helps_after_a_change (a b : ℕ) : counted 0 0 (List.replicate a true ++ List.replicate b false) ≤ counted 0 0 (List.replicate a true) * counted 0 0 (List.replicate b false)",
+   "audited": true
+  },
+  {
+   "id": "saving_nonneg",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "A count never makes the return of its fact dearer.",
+   "statement": "theorem saving_nonneg (n : ℕ) : 0 ≤ saving n",
+   "audited": true
+  },
+  {
+   "id": "saving_mono",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "The more a context has counted, the more its count saves at the next return.",
+   "statement": "theorem saving_mono {a b : ℕ} (h : b ≤ a) : saving b ≤ saving a",
+   "audited": true
+  },
+  {
+   "id": "less_counted_gives_way",
+   "module": "Forget",
+   "kind": "theorem",
+   "doc": "**The less counted gives way.** If each of two contexts returns with a chance in proportion to its count, the expected saving that is lost with the less counted context is at most what would be lost with the other.",
+   "statement": "theorem less_counted_gives_way {a b : ℕ} (h : b ≤ a) : (b : ℝ) * saving b ≤ (a : ℝ) * saving a",
+   "audited": true
   }
  ],
  "edges": [
@@ -9437,9 +9549,85 @@
   {
    "source": "head_terms_cancel",
    "target": "calibrated_both_implies_raw_positive"
+  },
+  {
+   "source": "counted_pos",
+   "target": "cleared_pos"
+  },
+  {
+   "source": "table_within_price",
+   "target": "cleared_within"
+  },
+  {
+   "source": "cleared_pos",
+   "target": "cleared_within_log"
+  },
+  {
+   "source": "cleared_within",
+   "target": "cleared_within_log"
+  },
+  {
+   "source": "price_le_of_cells",
+   "target": "cleared_within_log"
+  },
+  {
+   "source": "counted_eq",
+   "target": "fact_counted"
+  },
+  {
+   "source": "counted_eq",
+   "target": "fact_counted_no"
+  },
+  {
+   "source": "fact_counted",
+   "target": "fact_cleared"
+  },
+  {
+   "source": "fact_cleared",
+   "target": "forgetting_a_fact_is_paid_in_full"
+  },
+  {
+   "source": "fact_cleared",
+   "target": "forgetting_a_fact_never_helps"
+  },
+  {
+   "source": "fact_counted",
+   "target": "forgetting_a_fact_never_helps"
+  },
+  {
+   "source": "one_add_sum_le_prod",
+   "target": "forgetting_a_fact_never_helps"
+  },
+  {
+   "source": "all_new_costs_a_bit_each",
+   "target": "fact_forgotten_each_time"
+  },
+  {
+   "source": "counted_eq",
+   "target": "clearing_helps_after_a_change"
+  },
+  {
+   "source": "fact_counted",
+   "target": "clearing_helps_after_a_change"
+  },
+  {
+   "source": "fact_counted_no",
+   "target": "clearing_helps_after_a_change"
+  },
+  {
+   "source": "factorial_succ_mul_le",
+   "target": "clearing_helps_after_a_change"
+  },
+  {
+   "source": "saving_mono",
+   "target": "less_counted_gives_way"
+  },
+  {
+   "source": "saving_nonneg",
+   "target": "less_counted_gives_way"
   }
  ],
- "audited": 918,
+ "audited": 932,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9507,6 +9695,7 @@
   "Choice",
   "RasterEscape",
   "InPlace",
-  "UsageContrast"
+  "UsageContrast",
+  "Forget"
  ]
 }

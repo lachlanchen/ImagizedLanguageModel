@@ -65,3 +65,4 @@ import IlmTheory.Choice
 import IlmTheory.RasterEscape
 import IlmTheory.InPlace
 import IlmTheory.UsageContrast
+import IlmTheory.Forget

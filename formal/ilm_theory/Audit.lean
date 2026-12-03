@@ -934,3 +934,17 @@ open IlmTheory
 #print axioms IlmTheory.UsageContrast.calibrated_both_implies_raw_positive
 #print axioms IlmTheory.UsageContrast.head_only_contrast_zero
 #print axioms IlmTheory.UsageContrast.positive_is_insufficient
+#print axioms IlmTheory.Forget.cleared_pos
+#print axioms IlmTheory.Forget.cleared_within
+#print axioms IlmTheory.Forget.cleared_within_log
+#print axioms IlmTheory.Forget.fact_counted
+#print axioms IlmTheory.Forget.fact_counted_no
+#print axioms IlmTheory.Forget.fact_cleared
+#print axioms IlmTheory.Forget.forgetting_a_fact_is_paid_in_full
+#print axioms IlmTheory.Forget.forgetting_a_fact_never_helps
+#print axioms IlmTheory.Forget.fact_forgotten_each_time
+#print axioms IlmTheory.Forget.factorial_succ_mul_le
+#print axioms IlmTheory.Forget.clearing_helps_after_a_change
+#print axioms IlmTheory.Forget.saving_nonneg
+#print axioms IlmTheory.Forget.saving_mono
+#print axioms IlmTheory.Forget.less_counted_gives_way
