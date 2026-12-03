@@ -4567,6 +4567,286 @@
    "doc": "On any selected panel, a writer with a restricted repertoire must abstain or miss the exact target on every page outside that repertoire's support. With no abstentions this lower-bounds wrong outputs on the same denominator.",
    "statement": "theorem missing_le_abstained_add_wrong {I Y : Type*} [DecidableEq I] [DecidableEq Y] (selected support : Finset I) (target : I → Y) (prediction : I → Option Y) (sound : ∀ i ∈ selected, prediction i = some (target i) → i ∈ support) : (selected \\ support).card ≤ (selected.filter fun i => prediction i = none).card + (selected.filter fun i => prediction i ≠ none ∧ prediction i ≠ some (target i)).card",
    "audited": true
+  },
+  {
+   "id": "selected_sub_baseline",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The success of the selected answers less the success of the baseline's.",
+   "statement": "theorem selected_sub_baseline (w s a b : I → ℝ) : ∑ i, w i * (s i * a i + (1 - s i) * b i) - ∑ i, w i * b i = gain w s a b",
+   "audited": true
+  },
+  {
+   "id": "gain_eq_rescue_sub_harm",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The gain is what is recovered less what is harmed. Pages where both answers are faithful, or neither, do not enter.",
+   "statement": "theorem gain_eq_rescue_sub_harm (w s a b : I → ℝ) : gain w s a b = rescue w s a b - harm w s a b",
+   "audited": true
+  },
+  {
+   "id": "gain_eq_marginals",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The gain needs no pairwise label: it is the alternative's faithfulness on the switched pages less the baseline's on the same pages.",
+   "statement": "theorem gain_eq_marginals (w s a b : I → ℝ) : gain w s a b = ∑ i, w i * s i * a i - ∑ i, w i * s i * b i",
+   "audited": true
+  },
+  {
+   "id": "replaced_faithful_split",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Replacing an answer that was already faithful is a harm or a change of surface.",
+   "statement": "theorem replaced_faithful_split (w s a b : I → ℝ) : ∑ i, w i * s i * b i = harm w s a b + ∑ i, w i * s i * (a i * b i)",
+   "audited": true
+  },
+  {
+   "id": "rescue_nonneg",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem rescue_nonneg (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, b i ≤ 1) : 0 ≤ rescue w s a b",
+   "audited": true
+  },
+  {
+   "id": "harm_nonneg",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem harm_nonneg (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i) (ha : ∀ i, a i ≤ 1) (hb : ∀ i, 0 ≤ b i) : 0 ≤ harm w s a b",
+   "audited": true
+  },
+  {
+   "id": "rescue_le_exclusive",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "No selector recovers more than the alternative's exclusive successes.",
+   "statement": "theorem rescue_le_exclusive (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, s i ≤ 1) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, b i ≤ 1) : rescue w s a b ≤ ∑ i, w i * (a i * (1 - b i))",
+   "audited": true
+  },
+  {
+   "id": "harm_le_exclusive",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "No selector harms more than the baseline's exclusive successes.",
+   "statement": "theorem harm_le_exclusive (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, s i ≤ 1) (ha : ∀ i, a i ≤ 1) (hb : ∀ i, 0 ≤ b i) : harm w s a b ≤ ∑ i, w i * (b i * (1 - a i))",
+   "audited": true
+  },
+  {
+   "id": "gain_le_exclusive",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The union of the two writers is a ceiling for every selector.",
+   "statement": "theorem gain_le_exclusive (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i ∧ s i ≤ 1) (ha : ∀ i, 0 ≤ a i ∧ a i ≤ 1) (hb : ∀ i, 0 ≤ b i ∧ b i ≤ 1) : gain w s a b ≤ ∑ i, w i * (a i * (1 - b i))",
+   "audited": true
+  },
+  {
+   "id": "neg_exclusive_le_gain",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "And the worst selector loses the baseline's exclusive successes, no more.",
+   "statement": "theorem neg_exclusive_le_gain (w s a b : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i ∧ s i ≤ 1) (ha : ∀ i, 0 ≤ a i ∧ a i ≤ 1) (hb : ∀ i, 0 ≤ b i ∧ b i ≤ 1) : -(∑ i, w i * (b i * (1 - a i))) ≤ gain w s a b",
+   "audited": true
+  },
+  {
+   "id": "gain_pos_iff_ratio",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "With a share `t` of the alternative's exclusive successes caught and a share `f` of the baseline's replaced, the selector gains exactly when `t / f` exceeds the ratio of the two exclusive masses.",
+   "statement": "theorem gain_pos_iff_ratio (α β t f : ℝ) (hα : 0 < α) (hf : 0 < f) : 0 < α * t - β * f ↔ β / α < t / f",
+   "audited": true
+  },
+  {
+   "id": "levelGain_le_best",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "No selector that reads the feature gains more than the positive parts.",
+   "statement": "theorem levelGain_le_best {X : Type*} [Fintype X] (α β : X → ℝ) (S : Finset X) : levelGain α β S ≤ ∑ x, max (α x - β x) 0",
+   "audited": true
+  },
+  {
+   "id": "best_attained",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Switching exactly where the alternative's exclusive mass is the larger attains it.",
+   "statement": "theorem best_attained {X : Type*} [Fintype X] (α β : X → ℝ) : levelGain α β (univ.filter fun x => β x < α x) = ∑ x, max (α x - β x) 0",
+   "audited": true
+  },
+  {
+   "id": "best_formula",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The best gain is half the difference of the two exclusive masses plus half the distance between them as measures over the feature.",
+   "statement": "theorem best_formula {X : Type*} [Fintype X] (α β : X → ℝ) : ∑ x, max (α x - β x) 0 = (∑ x, (α x - β x) + ∑ x, |α x - β x|) / 2",
+   "audited": true
+  },
+  {
+   "id": "beats_fixed_iff_reversal",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A selector beats the better of the two fixed writers exactly when the feature has a reversal: a level where the alternative's exclusive successes outweigh the baseline's and a level where they are outweighed.",
+   "statement": "theorem beats_fixed_iff_reversal {X : Type*} [Fintype X] (α β : X → ℝ) : max (∑ x, (α x - β x)) 0 < ∑ x, max (α x - β x) 0 ↔ (∃ x, β x < α x) ∧ (∃ y, α y < β y)",
+   "audited": true
+  },
+  {
+   "id": "no_reversal_no_gain",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A feature along which the two exclusive masses keep one proportion gives no selector anything over the better fixed writer.",
+   "statement": "theorem no_reversal_no_gain {X : Type*} [Fintype X] (α β : X → ℝ) (h : (∀ x, β x ≤ α x) ∨ (∀ x, α x ≤ β x)) : ∑ x, max (α x - β x) 0 = max (∑ x, (α x - β x)) 0",
+   "audited": true
+  },
+  {
+   "id": "noise_shrinks_margin",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Labels of the two exclusive kinds exchanged at rate `ε` shrink the margin.",
+   "statement": "theorem noise_shrinks_margin (ε α β : ℝ) : ((1 - ε) * α + ε * β) - ((1 - ε) * β + ε * α) = (1 - 2 * ε) * (α - β)",
+   "audited": true
+  },
+  {
+   "id": "noisy_gain",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "So the gain of any selector, measured with such labels, is the true gain shrunk.",
+   "statement": "theorem noisy_gain {X : Type*} (ε : ℝ) (α β : X → ℝ) (S : Finset X) : levelGain (fun x => (1 - ε) * α x + ε * β x) (fun x => (1 - ε) * β x + ε * α x) S = (1 - 2 * ε) * levelGain α β S",
+   "audited": true
+  },
+  {
+   "id": "noisy_selector_same",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Below one half the best selector read from exchanged labels is the true one.",
+   "statement": "theorem noisy_selector_same (ε α β : ℝ) (hε : ε < 1 / 2) : (1 - ε) * β + ε * α < (1 - ε) * α + ε * β ↔ β < α",
+   "audited": true
+  },
+  {
+   "id": "true_gain_ge_noisy",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A gain measured with exchanged labels and found nonnegative understates the true one.",
+   "statement": "theorem true_gain_ge_noisy (ε G : ℝ) (h0 : 0 ≤ ε) (h1 : ε < 1 / 2) (hG : 0 ≤ (1 - 2 * ε) * G) : (1 - 2 * ε) * G ≤ G",
+   "audited": true
+  },
+  {
+   "id": "gain_ge_adjudicated",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "With a share `m i` of page `i` adjudicated, the gain is at least the adjudicated part less every switched page left unadjudicated.",
+   "statement": "theorem gain_ge_adjudicated (w s a b m : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, b i ≤ 1) (hm : ∀ i, m i ≤ 1) : ∑ i, w i * s i * m i * (a i - b i) - ∑ i, w i * s i * (1 - m i) ≤ gain w s a b",
+   "audited": true
+  },
+  {
+   "id": "gain_le_adjudicated",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "And at most the adjudicated part plus the same mass.",
+   "statement": "theorem gain_le_adjudicated (w s a b m : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i) (ha : ∀ i, a i ≤ 1) (hb : ∀ i, 0 ≤ b i) (hm : ∀ i, m i ≤ 1) : gain w s a b ≤ ∑ i, w i * s i * m i * (a i - b i) + ∑ i, w i * s i * (1 - m i)",
+   "audited": true
+  },
+  {
+   "id": "adjudicated_at_one_rate",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Pages adjudicated at one rate whatever their outcome give the gain by a division.",
+   "statement": "theorem adjudicated_at_one_rate (w s a b m : I → ℝ) (c : ℝ) (hm : ∀ i, m i = c) : ∑ i, w i * s i * m i * (a i - b i) = c * gain w s a b",
+   "audited": true
+  },
+  {
+   "id": "margin_within_neutral",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A forced preference is also given where both answers are faithful or neither is. The margin of preferences then stands within that neutral mass of the true margin.",
+   "statement": "theorem margin_within_neutral (α β nC nB : ℝ) (hC : 0 ≤ nC) (hB : 0 ≤ nB) : |((α + nC) - (β + nB)) - (α - β)| ≤ nC + nB",
+   "audited": true
+  },
+  {
+   "id": "margin_beyond_neutral",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "So a margin of preferences larger than the neutral mass has the true sign.",
+   "statement": "theorem margin_beyond_neutral (α β nC nB : ℝ) (hB : 0 ≤ nB) (h : nC + nB < (α + nC) - (β + nB)) : β < α",
+   "audited": true
+  },
+  {
+   "id": "gain_sub_reference",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "The gain counted by exact agreement with a reference (`eC`, `eB`) differs from the true gain by four masses over the switched pages: alternative answers that are faithful without matching and baseline answers that match without being faithful add; baseline answers faithful without matching and alternative answers that match without being faithful subtract.",
+   "statement": "theorem gain_sub_reference (w s a b eC eB : I → ℝ) : gain w s a b - gain w s eC eB = ∑ i, w i * s i * (a i * (1 - eC i)) + ∑ i, w i * s i * (eB i * (1 - b i)) - ∑ i, w i * s i * (b i * (1 - eB i)) - ∑ i, w i * s i * (eC i * (1 - a i))",
+   "audited": true
+  },
+  {
+   "id": "gain_ge_reference",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A usable lower bound: the reference's gain less the switched baseline answers that are faithful without matching and the switched alternative answers that match without being faithful.",
+   "statement": "theorem gain_ge_reference (w s a b eC eB : I → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∀ i, 0 ≤ s i) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, b i ≤ 1) (hC : ∀ i, eC i ≤ 1) (hB : ∀ i, 0 ≤ eB i) : gain w s eC eB - ∑ i, w i * s i * (b i * (1 - eB i)) - ∑ i, w i * s i * (eC i * (1 - a i)) ≤ gain w s a b",
+   "audited": true
+  },
+  {
+   "id": "reference_lower_attained",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Every reference is consistent with a truth in which each switched baseline answer that does not match is faithful and no alternative answer is beyond its matches.",
+   "statement": "theorem reference_lower_attained (w s eC eB : I → ℝ) : gain w s eC (fun _ => 1) = gain w s eC eB - ∑ i, w i * s i * (1 - eB i)",
+   "audited": true
+  },
+  {
+   "id": "reference_upper_attained",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "And with the truth in which every alternative answer is faithful and no baseline answer is beyond its matches.",
+   "statement": "theorem reference_upper_attained (w s eC eB : I → ℝ) : gain w s (fun _ => 1) eB = gain w s eC eB + ∑ i, w i * s i * (1 - eC i)",
+   "audited": true
+  },
+  {
+   "id": "silent_references",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Where neither switched answer matches its reference the reference counts no gain, and the true gain may be all of the switched mass or all of it lost.",
+   "statement": "theorem silent_references (w s : I → ℝ) : gain w s (fun _ => 0) (fun _ => 0) = 0 ∧ gain w s (fun _ => 1) (fun _ => 0) = ∑ i, w i * s i ∧ gain w s (fun _ => 0) (fun _ => 1) = -∑ i, w i * s i",
+   "audited": true
+  },
+  {
+   "id": "stops_before_first_bad",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "A rule loosens its threshold step by step while each step passes its own test. If the first step without a gain fails its test, the rule stops at or before it.",
+   "statement": "theorem stops_before_first_bad (pass : ℕ → Prop) (K k₀ : ℕ) (taken : ∀ j < K, pass j) (fails : ¬ pass k₀) : K ≤ k₀",
+   "audited": true
+  },
+  {
+   "id": "fixed_sequence_gain_nonneg",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Then every step taken gains, and so does the rule. No allowance for the number of thresholds is needed: one test, of the first bad step, carries the risk.",
+   "statement": "theorem fixed_sequence_gain_nonneg (g : ℕ → ℝ) (pass : ℕ → Prop) (K k₀ : ℕ) (taken : ∀ j < K, pass j) (fails : ¬ pass k₀) (good : ∀ j < k₀, 0 ≤ g j) : 0 ≤ ∑ j in Finset.range K, g j",
+   "audited": true
+  },
+  {
+   "id": "all_recoveries_under_no_gain",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "If a selector does not gain, the chance that `m` switched pages on which the two writers differ in faithfulness are all recoveries is at most `2⁻ᵐ`.",
+   "statement": "theorem all_recoveries_under_no_gain (ρ : ℝ) (m : ℕ) (h0 : 0 ≤ ρ) (h : ρ ≤ 1 / 2) : ρ ^ m ≤ (1 / 2) ^ m",
+   "audited": true
+  },
+  {
+   "id": "five_recoveries_needed",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "Five recoveries without a harm is the least evidence at one chance in twenty; three, the most an oracle finds on a panel with three exclusive successes, is not.",
+   "statement": "theorem five_recoveries_needed : (1 / 2 : ℝ) ^ 5 ≤ 1 / 20 ∧ (1 / 20 : ℝ) < (1 / 2) ^ 4 ∧ (1 / 20 : ℝ) < (1 / 2) ^ 3",
+   "audited": true
+  },
+  {
+   "id": "no_harm_seen_le",
+   "module": "Selector",
+   "kind": "theorem",
+   "doc": "With harm at rate `h` on the pages a rule switches, `m` of them show no harm with chance at most `exp (−m h)`.",
+   "statement": "theorem no_harm_seen_le (h : ℝ) (m : ℕ) (h1 : h ≤ 1) : (1 - h) ^ m ≤ Real.exp (-(m * h))",
+   "audited": true
   }
  ],
  "edges": [
@@ -5649,9 +5929,45 @@
   {
    "source": "same_endpoint_mass_same_marginal",
    "target": "statistic_identifiable_iff"
+  },
+  {
+   "source": "gain_eq_rescue_sub_harm",
+   "target": "gain_le_exclusive"
+  },
+  {
+   "source": "harm_nonneg",
+   "target": "gain_le_exclusive"
+  },
+  {
+   "source": "rescue_le_exclusive",
+   "target": "gain_le_exclusive"
+  },
+  {
+   "source": "gain_eq_rescue_sub_harm",
+   "target": "neg_exclusive_le_gain"
+  },
+  {
+   "source": "harm_le_exclusive",
+   "target": "neg_exclusive_le_gain"
+  },
+  {
+   "source": "rescue_nonneg",
+   "target": "neg_exclusive_le_gain"
+  },
+  {
+   "source": "beats_fixed_iff_reversal",
+   "target": "no_reversal_no_gain"
+  },
+  {
+   "source": "gain_sub_reference",
+   "target": "gain_ge_reference"
+  },
+  {
+   "source": "stops_before_first_bad",
+   "target": "fixed_sequence_gain_nonneg"
   }
  ],
- "audited": 532,
+ "audited": 567,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -5697,6 +6013,7 @@
   "Exchange",
   "Routes",
   "SpanEnd",
-  "OpeningChoice"
+  "OpeningChoice",
+  "Selector"
  ]
 }
