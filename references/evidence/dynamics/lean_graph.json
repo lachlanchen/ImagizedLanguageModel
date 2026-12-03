@@ -6975,6 +6975,54 @@
    "doc": "The discrete prior has exactly one label per trained tile, plus EOS (`none`). All unseen rasters are strictly below each discrete maximizer; scaling preserves ties.",
    "statement": "theorem seen_eos_greedy {n : ℕ} (trained : Finset (Raster n)) (q : ByteLaw) (ε : ℝ≥0) (hε : ε < 1) (hz : 0 < normalizer q trained) (π : Option (↥trained) → ℝ≥0) (hπ : ∑ d, π d = 1) (best : Option (↥trained)) (hbest : ∀ d, π d ≤ π best) (hcert : ε * firstBound q n / normalizer q trained < (1-ε) / (trained.card + 1)) : (∀ r : Raster n, r ∉ forbidden trained → ε * (mass q [] (bytes n r) / normalizer q trained) < (1-ε) * π best) ∧ (∀ d, (1-ε) * π d = (1-ε) * π best ↔ π d = π best) ∧ (∀ d, (1-ε) * π d ≤ (1-ε) * π best)",
    "audited": true
+  },
+  {
+   "id": "head_terms_cancel",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem head_terms_cancel (s : Scores) (a b : ℝ) : discrimination (adjusted s a b) = discrimination s",
+   "audited": true
+  },
+  {
+   "id": "discrimination_eq_mean_margins",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem discrimination_eq_mean_margins (s : Scores) : discrimination s = ((s.xA - s.xB) + (s.yB - s.yA)) / 2",
+   "audited": true
+  },
+  {
+   "id": "both_implies_positive",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem both_implies_positive (s : Scores) (aFirst : Bool) (h : bothCorrect s aFirst) : 0 < discrimination s",
+   "audited": true
+  },
+  {
+   "id": "calibrated_both_implies_raw_positive",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem calibrated_both_implies_raw_positive (s : Scores) (a b : ℝ) (order : Bool) (h : bothCorrect (adjusted s a b) order) : 0 < discrimination s",
+   "audited": true
+  },
+  {
+   "id": "head_only_contrast_zero",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem head_only_contrast_zero (a b : ℝ) : discrimination ⟨a, b, a, b⟩ = 0",
+   "audited": true
+  },
+  {
+   "id": "positive_is_insufficient",
+   "module": "UsageContrast",
+   "kind": "theorem",
+   "doc": "All four log scores are negative. Both independent choices favor A.",
+   "statement": "theorem positive_is_insufficient : ∃ s : Scores, discrimination s = 3 / 4 ∧ ∀ order, ¬ bothCorrect s order",
+   "audited": true
   }
  ],
  "edges": [
@@ -8949,9 +8997,17 @@
   {
    "source": "greedy_certificate",
    "target": "seen_eos_greedy"
+  },
+  {
+   "source": "both_implies_positive",
+   "target": "calibrated_both_implies_raw_positive"
+  },
+  {
+   "source": "head_terms_cancel",
+   "target": "calibrated_both_implies_raw_positive"
   }
  ],
- "audited": 872,
+ "audited": 878,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9015,6 +9071,7 @@
   "FirstMet",
   "Overlap",
   "EditUtility",
-  "RasterEscape"
+  "RasterEscape",
+  "UsageContrast"
  ]
 }

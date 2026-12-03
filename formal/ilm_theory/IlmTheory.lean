@@ -61,3 +61,4 @@ import IlmTheory.FirstMet
 import IlmTheory.Overlap
 import IlmTheory.EditUtility
 import IlmTheory.RasterEscape
+import IlmTheory.UsageContrast

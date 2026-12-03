@@ -888,3 +888,9 @@ open IlmTheory
 #print axioms IlmTheory.RasterEscape.max_allowed_mass_le_bound
 #print axioms IlmTheory.RasterEscape.greedy_certificate
 #print axioms IlmTheory.RasterEscape.seen_eos_greedy
+#print axioms IlmTheory.UsageContrast.head_terms_cancel
+#print axioms IlmTheory.UsageContrast.discrimination_eq_mean_margins
+#print axioms IlmTheory.UsageContrast.both_implies_positive
+#print axioms IlmTheory.UsageContrast.calibrated_both_implies_raw_positive
+#print axioms IlmTheory.UsageContrast.head_only_contrast_zero
+#print axioms IlmTheory.UsageContrast.positive_is_insufficient
