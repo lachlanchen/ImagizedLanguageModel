@@ -505,3 +505,6 @@ open IlmTheory
 #print axioms IlmTheory.OpeningChoice.screened_copy_deficit
 #print axioms IlmTheory.OpeningChoice.attempt_scale_cancels
 #print axioms IlmTheory.OpeningChoice.missing_le_abstained_add_wrong
+#print axioms IlmTheory.ScopePairs.exact_roster_iff
+#print axioms IlmTheory.ScopePairs.chosen_collision_misses
+#print axioms IlmTheory.ScopePairs.common_reply_page_ceiling
