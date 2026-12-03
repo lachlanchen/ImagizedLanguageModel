@@ -6127,6 +6127,198 @@
    "doc": "A family of codes grades likeness: two contexts that some code of positive weight joins and some code of positive weight parts are neither wholly alike nor wholly unlike.",
    "statement": "theorem likeness_between (w : H → ℝ) (code : H → X → C) (hw0 : ∀ h, 0 ≤ w h) (hw : ∑ h, w h = 1) (x y : X) (hj hp : H) (wj : 0 < w hj) (wp : 0 < w hp) (join : code hj x = code hj y) (part : code hp x ≠ code hp y) : 0 < likeness w code x y ∧ likeness w code x y < 1",
    "audited": true
+  },
+  {
+   "id": "counted_closed",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The closed form, cleared of fractions.",
+   "statement": "theorem counted_closed (l : List Bool) : ∀ a b : ℕ, counted a b l * ((a.factorial : ℝ) * b.factorial * ((a + b + l.length + 1).factorial : ℝ)) = ((a + l.count true).factorial : ℝ) * ((b + l.count false).factorial : ℝ) * ((a + b + 1).factorial : ℝ)",
+   "audited": true
+  },
+  {
+   "id": "counted_eq",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "From nothing counted: `k! m! / (k + m + 1)!`.",
+   "statement": "theorem counted_eq (l : List Bool) : counted 0 0 l = ((l.count true).factorial : ℝ) * ((l.count false).factorial : ℝ) / ((l.length + 1).factorial : ℝ)",
+   "audited": true
+  },
+  {
+   "id": "count_true_add_count_false",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "A run of answers is yes or no at every place.",
+   "statement": "theorem count_true_add_count_false (l : List Bool) : l.count true + l.count false = l.length",
+   "audited": true
+  },
+  {
+   "id": "counted_perm",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The order of the answers does not matter to a count.",
+   "statement": "theorem counted_perm {l l' : List Bool} (h : l.Perm l') : counted 0 0 l = counted 0 0 l'",
+   "audited": true
+  },
+  {
+   "id": "counted_pos",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "A count gives every run a positive probability.",
+   "statement": "theorem counted_pos (l : List Bool) : 0 < counted 0 0 l",
+   "audited": true
+  },
+  {
+   "id": "choose_mul_rate_le_one",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "One term of the binomial expansion is at most the whole.",
+   "statement": "theorem choose_mul_rate_le_one (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1) (k m : ℕ) : ((k + m).choose k : ℝ) * (θ ^ k * (1 - θ) ^ m) ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "price_of_a_count",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**The price of a count.** Whatever fixed rate is named afterwards, the probability it gives a run of `n` answers is at most `n + 1` times the probability counting gave it.",
+   "statement": "theorem price_of_a_count (l : List Bool) (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1) : θ ^ l.count true * (1 - θ) ^ l.count false ≤ ((l.length : ℝ) + 1) * counted 0 0 l",
+   "audited": true
+  },
+  {
+   "id": "price_of_a_count_log",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "In logarithms: over any run of `n` answers a count loses at most `log (n + 1)` to any fixed rate that gives the run positive probability.",
+   "statement": "theorem price_of_a_count_log (l : List Bool) (θ : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1) (hpos : 0 < θ ^ l.count true * (1 - θ) ^ l.count false) : -Real.log (counted 0 0 l) ≤ -Real.log (θ ^ l.count true * (1 - θ) ^ l.count false) + Real.log ((l.length : ℝ) + 1)",
+   "audited": true
+  },
+  {
+   "id": "first_answer_costs_a_bit",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The first answer at a context costs one bit, whatever it is.",
+   "statement": "theorem first_answer_costs_a_bit (x : Bool) : counted 0 0 [x] = 1 / 2",
+   "audited": true
+  },
+  {
+   "id": "all_new_costs_a_bit_each",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "A view whose contexts were each met at most once gives every answer one half: it has told nothing.",
+   "statement": "theorem all_new_costs_a_bit_each {ι : Type*} [Fintype ι] (ans : ι → List Bool) (h : ∀ c, (ans c).length = 1) : ∏ c, counted 0 0 (ans c) = (1 / 2 : ℝ) ^ Fintype.card ι",
+   "audited": true
+  },
+  {
+   "id": "term_step_up",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem term_step_up (k m j : ℕ) (hj : j < k) : term k m j ≤ term k m (j + 1)",
+   "audited": true
+  },
+  {
+   "id": "term_step_down",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem term_step_down (k m j : ℕ) (hk : k ≤ j) (hj : j < k + m) : term k m (j + 1) ≤ term k m j",
+   "audited": true
+  },
+  {
+   "id": "term_le_mode",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The term at `k` is the largest.",
+   "statement": "theorem term_le_mode (k m j : ℕ) (hj : j ≤ k + m) : term k m j ≤ term k m k",
+   "audited": true
+  },
+  {
+   "id": "pow_le_mode",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The largest term is at least the mean term.",
+   "statement": "theorem pow_le_mode (k m : ℕ) : (k + m) ^ (k + m) ≤ (k + m + 1) * term k m k",
+   "audited": true
+  },
+  {
+   "id": "counted_le_best_rate",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**A count never beats hindsight.** The probability counting gives a run is at most the probability given by the rate at which yes occurred in the run, the best fixed rate there is for it.",
+   "statement": "theorem counted_le_best_rate (l : List Bool) (hl : 0 < l.length) : counted 0 0 l ≤ ((l.count true : ℝ) / l.length) ^ l.count true * ((l.count false : ℝ) / l.length) ^ l.count false",
+   "audited": true
+  },
+  {
+   "id": "counted_le_some_rate",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "Every run has a rate that gives it at least the probability counting gave it.",
+   "statement": "theorem counted_le_some_rate (l : List Bool) : ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧ counted 0 0 l ≤ θ ^ l.count true * (1 - θ) ^ l.count false",
+   "audited": true
+  },
+  {
+   "id": "table_within_price",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**A table of counts is within its price of the best rates.** For every assignment of a rate to each context, the probability the rates give all the answers is at most the product of `n_c + 1` times the probability the counts gave them.",
+   "statement": "theorem table_within_price (ans : ι → List Bool) (θ : ι → ℝ) (h0 : ∀ c, 0 ≤ θ c) (h1 : ∀ c, θ c ≤ 1) : ∏ c, (θ c ^ (ans c).count true * (1 - θ c) ^ (ans c).count false) ≤ (∏ c, (((ans c).length : ℝ) + 1)) * ∏ c, counted 0 0 (ans c)",
+   "audited": true
+  },
+  {
+   "id": "price_le_of_cells",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "The price of a table in logarithms is at most `C log (1 + n / C)` for `C` contexts that were asked `n` questions between them: it is paid by the context, and each context's share falls as it is met.",
+   "statement": "theorem price_le_of_cells [Nonempty ι] (n : ι → ℝ) (hn : ∀ c, 0 ≤ n c) : ∑ c, Real.log (n c + 1) ≤ (Fintype.card ι : ℝ) * Real.log (1 + (∑ c, n c) / (Fintype.card ι : ℝ))",
+   "audited": true
+  },
+  {
+   "id": "one_add_sum_le_prod",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "One and a sum of non-negative numbers are at most the product of one and each.",
+   "statement": "theorem one_add_sum_le_prod {ι : Type*} (s : Finset ι) (n : ι → ℝ) (hn : ∀ c, 0 ≤ n c) : 1 + ∑ c in s, n c ≤ ∏ c in s, (1 + n c)",
+   "audited": true
+  },
+  {
+   "id": "merged_price_le",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**Merging contexts does not raise the price.** For a code `g` of the contexts, the price of the table of merged contexts is at most the price of the table it was merged from.",
+   "statement": "theorem merged_price_le (g : ι → κ) (n : ι → ℝ) (hn : ∀ c, 0 ≤ n c) : ∏ j, (1 + ∑ c in Finset.univ.filter (fun c => g c = j), n c) ≤ ∏ c, (1 + n c)",
+   "audited": true
+  },
+  {
+   "id": "merged_rates_same",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "Rates that do not tell merged contexts apart give the answers the same probability whether the answers are kept by context or by merged context.",
+   "statement": "theorem merged_rates_same (g : ι → κ) (k m : ι → ℕ) (ρ : κ → ℝ) : ∏ c, (ρ (g c) ^ k c * (1 - ρ (g c)) ^ m c) = ∏ j, (ρ j ^ (∑ c in Finset.univ.filter (fun c => g c = j), k c) * (1 - ρ j) ^ (∑ c in Finset.univ.filter (fun c => g c = j), m c))",
+   "audited": true
+  },
+  {
+   "id": "blurred_within",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**A blurred table is within its own price of the rates it can express.** Let the answers be kept by merged context (`ans j` for the merged context `j`), as a view does that knows a sign only by its code. For every assignment of rates to merged contexts, the probability the rates give the answers is at most the merged table's price times the probability its counts gave them. With `merged_price_le` the price is at most that of the table that keeps the sign; with `merged_rates_same` the rates are exactly those of the fine table that do not use what the code forgets.",
+   "statement": "theorem blurred_within (ans : κ → List Bool) (ρ : κ → ℝ) (h0 : ∀ j, 0 ≤ ρ j) (h1 : ∀ j, ρ j ≤ 1) : ∏ j, (ρ j ^ (ans j).count true * (1 - ρ j) ^ (ans j).count false) ≤ (∏ j, (((ans j).length : ℝ) + 1)) * ∏ j, counted 0 0 (ans j)",
+   "audited": true
+  },
+  {
+   "id": "exact_within_price_of_blurred",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**The view that keeps the sign is within its own price of the view that blurs it.** Let the merged table hold, in each merged context, the answers of the contexts merged into it. Then the probability the merged counts gave the answers is at most the fine table's price times the probability the fine counts gave them: keeping the sign can cost at most `∑ log (n_c + 1)`, and it costs that when its contexts are new.",
+   "statement": "theorem exact_within_price_of_blurred (g : ι → κ) (ans : ι → List Bool) (mans : κ → List Bool) (ht : ∀ j, (mans j).count true = ∑ c in Finset.univ.filter (fun c => g c = j), (ans c).count true) (hf : ∀ j, (mans j).count false = ∑ c in Finset.univ.filter (fun c => g c = j), (ans c).count false) : ∏ j, counted 0 0 (mans j) ≤ (∏ c, (((ans c).length : ℝ) + 1)) * ∏ c, counted 0 0 (ans c)",
+   "audited": true
+  },
+  {
+   "id": "blurred_within_gap_and_price",
+   "module": "Price",
+   "kind": "theorem",
+   "doc": "**The view that blurs the sign is within its own, smaller, price and what the forgotten bits tell.** There are rates `θ` for the fine contexts such that for every assignment `ρ` of rates to merged contexts: (probability by the fine counts) × (probability by `ρ`) ≤ (probability by `θ`) × (merged price) × (probability by the merged counts). In logarithms, the blurred view loses to the exact one at most the merged price plus how much better the fine rates fit the answers than rates that do not use what the code forgets.",
+   "statement": "theorem blurred_within_gap_and_price (g : ι → κ) (ans : ι → List Bool) (mans : κ → List Bool) (ht : ∀ j, (mans j).count true = ∑ c in Finset.univ.filter (fun c => g c = j), (ans c).count true) (hf : ∀ j, (mans j).count false = ∑ c in Finset.univ.filter (fun c => g c = j), (ans c).count false) : ∃ θ : ι → ℝ, (∀ c, 0 ≤ θ c) ∧ (∀ c, θ c ≤ 1) ∧ ∀ ρ : κ → ℝ, (∀ j, 0 ≤ ρ j) → (∀ j, ρ j ≤ 1) → (∏ c, counted 0 0 (ans c)) * ∏ c, (ρ (g c) ^ (ans c).count true * (1 - ρ (g c)) ^ (ans c).count false) ≤ (∏ c, (θ c ^ (ans c).count true * (1 - θ c) ^ (ans c).count false)) * ((∏ j, (((mans j).length : ℝ) + 1))",
+   "audited": true
   }
  ],
  "edges": [
@@ -7765,9 +7957,125 @@
   {
    "source": "evidence_mono",
    "target": "blurred_between"
+  },
+  {
+   "source": "counted_closed",
+   "target": "counted_eq"
+  },
+  {
+   "source": "counted_eq",
+   "target": "counted_perm"
+  },
+  {
+   "source": "counted_eq",
+   "target": "counted_pos"
+  },
+  {
+   "source": "choose_mul_rate_le_one",
+   "target": "price_of_a_count"
+  },
+  {
+   "source": "count_true_add_count_false",
+   "target": "price_of_a_count"
+  },
+  {
+   "source": "counted_eq",
+   "target": "price_of_a_count"
+  },
+  {
+   "source": "counted_pos",
+   "target": "price_of_a_count_log"
+  },
+  {
+   "source": "price_of_a_count",
+   "target": "price_of_a_count_log"
+  },
+  {
+   "source": "first_answer_costs_a_bit",
+   "target": "all_new_costs_a_bit_each"
+  },
+  {
+   "source": "term_step_down",
+   "target": "term_le_mode"
+  },
+  {
+   "source": "term_step_up",
+   "target": "term_le_mode"
+  },
+  {
+   "source": "term_le_mode",
+   "target": "pow_le_mode"
+  },
+  {
+   "source": "count_true_add_count_false",
+   "target": "counted_le_best_rate"
+  },
+  {
+   "source": "counted_eq",
+   "target": "counted_le_best_rate"
+  },
+  {
+   "source": "pow_le_mode",
+   "target": "counted_le_best_rate"
+  },
+  {
+   "source": "count_true_add_count_false",
+   "target": "counted_le_some_rate"
+  },
+  {
+   "source": "counted_le_best_rate",
+   "target": "counted_le_some_rate"
+  },
+  {
+   "source": "price_of_a_count",
+   "target": "table_within_price"
+  },
+  {
+   "source": "card_pos",
+   "target": "price_le_of_cells"
+  },
+  {
+   "source": "one_add_sum_le_prod",
+   "target": "merged_price_le"
+  },
+  {
+   "source": "table_within_price",
+   "target": "blurred_within"
+  },
+  {
+   "source": "counted_le_some_rate",
+   "target": "exact_within_price_of_blurred"
+  },
+  {
+   "source": "counted_pos",
+   "target": "exact_within_price_of_blurred"
+  },
+  {
+   "source": "merged_rates_same",
+   "target": "exact_within_price_of_blurred"
+  },
+  {
+   "source": "table_within_price",
+   "target": "exact_within_price_of_blurred"
+  },
+  {
+   "source": "counted_le_some_rate",
+   "target": "blurred_within_gap_and_price"
+  },
+  {
+   "source": "counted_pos",
+   "target": "blurred_within_gap_and_price"
+  },
+  {
+   "source": "merged_rates_same",
+   "target": "blurred_within_gap_and_price"
+  },
+  {
+   "source": "table_within_price",
+   "target": "blurred_within_gap_and_price"
   }
  ],
- "audited": 766,
+ "audited": 790,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -7823,6 +8131,7 @@
   "Hidden",
   "Orbit",
   "Saturation",
-  "Alike"
+  "Alike",
+  "Price"
  ]
 }

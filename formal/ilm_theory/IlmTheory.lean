@@ -52,3 +52,4 @@ import IlmTheory.Hidden
 import IlmTheory.Orbit
 import IlmTheory.Saturation
 import IlmTheory.Alike
+import IlmTheory.Price
