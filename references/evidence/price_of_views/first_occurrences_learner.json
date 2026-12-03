@@ -1,0 +1,39 @@
+{
+ "what": "Development: the learner with one change, a view of the chain of the last 1 to 5 signs counts an answer only when the next longer view of the chain had not yet counted that answer in its cell (the longest counts every answer). Bits per token on the second half of the first n tokens of MiniMind's token stream, less the same learner unchanged. Nothing is added to the learner. Not a registered test.",
+ "rows": [
+  {
+   "learner": "field",
+   "log2_tokens": 22,
+   "against": "E78's frozen tok_svec_reset (the same recipe with every view counting every answer)",
+   "bits_second_half": 5.2684,
+   "control_second_half": 5.2856,
+   "difference_second_half": -0.0172,
+   "standard_error": 0.0003,
+   "difference_by_million_tokens": [
+    -0.0096,
+    -0.0185,
+    -0.0186,
+    -0.0159
+   ]
+  },
+  {
+   "learner": "plain",
+   "log2_tokens": 23,
+   "against": "the same learner with every view counting every answer (dev_like_contexts.py base)",
+   "bits_second_half": 5.3953,
+   "control_second_half": 5.4248,
+   "difference_second_half": -0.0295,
+   "standard_error": 0.0003,
+   "difference_by_million_tokens": [
+    0.0118,
+    -0.015,
+    -0.0237,
+    -0.0256,
+    -0.0276,
+    -0.0295,
+    -0.0299,
+    -0.031
+   ]
+  }
+ ]
+}
