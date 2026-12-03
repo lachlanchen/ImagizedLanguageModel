@@ -37,7 +37,7 @@ An oracle choosing between the two earlier writers’ actual outputs could match
 
 ![Original full-policy output beginning “Live & Kicking used the taglines”](evidence/edit_utility/first_gain.png)
 
-**First loss against copy.** On *Acts of the Apostles* (panel index 17, manifest index 531), the full policy changed the subject “Acts” to “Apostles”. One human annotation accepted the original. The restricted policy, pointer and earlier editor all retained it. [Source revision](https://en.wikipedia.org/w/index.php?oldid=799508580)
+**First loss against copy.** On *Acts of the Apostles* (panel index 17, manifest index 531), the full policy changed the subject “Acts” to “Apostles”. Three of five annotations accepted the original sentence. The other two supplied different revisions. The restricted policy, pointer and earlier editor all retained it. [Source revision](https://en.wikipedia.org/w/index.php?oldid=799508580)
 
 ![Original full-policy output beginning “Apostles and the Gospel of Luke”](evidence/edit_utility/first_loss.png)
 
