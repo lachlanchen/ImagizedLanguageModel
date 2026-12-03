@@ -2,6 +2,12 @@
 
 This 3.84-million-parameter encoder–decoder takes two grayscale strips, one for a Chinese headword and one for its use in a sentence or collocation. It can write an English gloss one glyph at a time. It can also score a supplied set of pictured definitions. The two interfaces answer different questions about language learning. [Study design](../../references/visual_usage_writer_protocol.md) · [Two original 言 replies](examples/yan/README.md)
 
+## Held meanings
+
+On 204 development headwords with two distinct usages each, the writer chose both attached definitions for 48 headwords. A trained bilingual lexical baseline also solved 48. Fourteen successful pairs were shared, with 34 gains and 34 losses. When the writer had to supply the wording itself, none of 408 replies matched the attached gloss. A masked model reviewer assessed 48 of the usages before seeing candidate definitions and credited zero complete, supported free answers. The likelihood of a supplied definition moved in the expected direction on average, but the writer still struggled to choose an appropriate opening. All 134 correct first-word matches were “to”. [Independent assessment](../../references/kaikki_example_sense_assessment_result.md) · [First divergence in the native output](../../references/visual_usage_prefix_result.md)
+
+Only 48 queries contained a Chinese example shape absent from training. Permuting the visual features of those new shapes changed four of 408 individual choices and preserved the overall number correct. With the original features two additional headwords had both meanings correct; the interval for mean attached-definition likelihood included zero. [Unfamiliar-shape control](../../references/visual_usage_novel_ink_result.md)
+
 ## Run on CPU
 
 From the repository root, use Python with PyTorch, Pillow, NumPy and safetensors. The typed-input helper also uses the corpus renderer and its Noto Sans CJK TC face. To try the trained model immediately, run it on a supplied pair of PNGs.
