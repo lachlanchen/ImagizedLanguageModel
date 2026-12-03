@@ -268,11 +268,7 @@ times what the others give it, its share is at most `ε`: a network that begins 
 a learner that already knows much, receives a slope `ε` times the slope it would receive alone. -/
 theorem share_after_le_of_behind {A w ε : ℝ} (hA : 0 < A) (hw : 0 < w) (h : w ≤ ε * A) :
     w / (A + w) ≤ ε := by
-  have hε : 0 < ε := by
-    by_contra hneg
-    have : ε * A ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (not_lt.1 hneg) hA.le
-    linarith
-  rw [div_le_iff (by linarith)]
+  rw [div_le_iff₀ (by linarith)]
   nlinarith
 
 variable [DecidableEq T]

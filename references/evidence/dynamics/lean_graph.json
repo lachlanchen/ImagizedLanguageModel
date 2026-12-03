@@ -5345,6 +5345,38 @@
    "audited": true
   },
   {
+   "id": "share_after_le_one",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**Beside a partner a term is moved less.** The share that multiplies a term's slope is at most one: `A` is what the others (other topics, or a learner trained apart) give the run.",
+   "statement": "theorem share_after_le_one {A w : ℝ} (hA : 0 ≤ A) (hw : 0 < w) : w / (A + w) ≤ 1",
+   "audited": true
+  },
+  {
+   "id": "share_after_lt_one",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "It is below one as soon as the others give the run any weight at all.",
+   "statement": "theorem share_after_lt_one {A w : ℝ} (hA : 0 < A) (hw : 0 < w) : w / (A + w) < 1",
+   "audited": true
+  },
+  {
+   "id": "share_after_antitone",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "The more the others give the run, the less the term is moved.",
+   "statement": "theorem share_after_antitone {A A' w : ℝ} (hA : 0 ≤ A) (h : A ≤ A') (hw : 0 < w) : w / (A' + w) ≤ w / (A + w)",
+   "audited": true
+  },
+  {
+   "id": "share_after_le_of_behind",
+   "module": "Topics",
+   "kind": "theorem",
+   "doc": "**A term that starts far behind is hardly moved.** If what the term gives the run is at most `ε` times what the others give it, its share is at most `ε`: a network that begins knowing nothing, beside a learner that already knows much, receives a slope `ε` times the slope it would receive alone.",
+   "statement": "theorem share_after_le_of_behind {A w ε : ℝ} (hA : 0 < A) (hw : 0 < w) (h : w ≤ ε * A) : w / (A + w) ≤ ε",
+   "audited": true
+  },
+  {
    "id": "mixture_in_one_score",
    "module": "Topics",
    "kind": "theorem",
@@ -5382,6 +5414,150 @@
    "kind": "theorem",
    "doc": "The share after the run is the share before times what the topic gave the run, over what the mixture gave it.",
    "statement": "theorem tilt_eq_share_after (a L : T → ℝ) (t : T) : tilt L a t = Attention.weight a t * L t / ∑ s, Attention.weight a s * L s",
+   "audited": true
+  },
+  {
+   "id": "meanPrediction_sum",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "The mean of predictions is a prediction: it sums to one.",
+   "statement": "theorem meanPrediction_sum [Fintype Y] (μ : Ω → ℝ) (p : Ω → Y → ℝ) (hμ : ∑ ω, μ ω = 1) (hp : ∀ ω, ∑ y, p ω y = 1) : ∑ y, meanPrediction μ p y = 1",
+   "audited": true
+  },
+  {
+   "id": "loss_of_mean_le_mean_loss",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**A mean of predictions loses no more than the mean of the losses.**",
+   "statement": "theorem loss_of_mean_le_mean_loss (μ : Ω → ℝ) (p : Ω → Y → ℝ) (hμ : ∑ ω, μ ω = 1) (hμ0 : ∀ ω, 0 ≤ μ ω) (y : Y) (hp : ∀ ω, 0 < p ω y) : -Real.log (meanPrediction μ p y) ≤ ∑ ω, μ ω * -Real.log (p ω y)",
+   "audited": true
+  },
+  {
+   "id": "mem_orders",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mem_orders {l π : List ι} : π ∈ orders l ↔ π.Perm l",
+   "audited": true
+  },
+  {
+   "id": "orders_of_perm",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "Two pasts with the same signs have the same orders.",
+   "statement": "theorem orders_of_perm {l l' : List ι} (h : l.Perm l') : orders l = orders l'",
+   "audited": true
+  },
+  {
+   "id": "self_mem_orders",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem self_mem_orders (l : List ι) : l ∈ orders l",
+   "audited": true
+  },
+  {
+   "id": "orders_card_pos",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem orders_card_pos (l : List ι) : 0 < ((orders l).card : ℝ)",
+   "audited": true
+  },
+  {
+   "id": "symmetrised_of_perm",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "The averaged reader says the same of two pasts with the same signs.",
+   "statement": "theorem symmetrised_of_perm (r : List ι → Y → ℝ) {l l' : List ι} (h : l.Perm l') (y : Y) : symmetrised r l y = symmetrised r l' y",
+   "audited": true
+  },
+  {
+   "id": "exists_reading_of_image_symmetrised",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**The averaged reader reads only the image.** Whatever the reader, what it says averaged over the orders of a past is one function of the superposed image of the past.",
+   "statement": "theorem exists_reading_of_image_symmetrised (r : List ι → Y → ℝ) : ∃ g : (ι → ℝ) → Y → ℝ, ∀ (l : List ι) (y : Y), symmetrised r l y = g (superposed (l : Multiset ι)) y",
+   "audited": true
+  },
+  {
+   "id": "symmetrised_sum",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "The averaged reader's predictions sum to one where the reader's do.",
+   "statement": "theorem symmetrised_sum [Fintype Y] (r : List ι → Y → ℝ) (l : List ι) (hr : ∀ π ∈ orders l, ∑ y, r π y = 1) : ∑ y, symmetrised r l y = 1",
+   "audited": true
+  },
+  {
+   "id": "symmetrised_of_order_free",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "Where the reader did not use the order, averaging over orders changes nothing.",
+   "statement": "theorem symmetrised_of_order_free (r : List ι → Y → ℝ) (l : List ι) (y : Y) (h : ∀ π ∈ orders l, r π y = r l y) : symmetrised r l y = r l y",
+   "audited": true
+  },
+  {
+   "id": "symmetrised_predictive_of_exchangeable",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "The exact reader of a source that does not depend on the order of its signs loses nothing when its past is shuffled.",
+   "statement": "theorem symmetrised_predictive_of_exchangeable (p : List ι → ℝ) (hp : Exchangeable p) (l : List ι) (y : ι) : symmetrised (predictive p) l y = predictive p l y",
+   "audited": true
+  },
+  {
+   "id": "loss_of_symmetrised_le",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**The averaged reader loses no more than the reader does on a shuffled past.** Its loss on an answer is at most the mean, over the orders of the past, of the reader's loss.",
+   "statement": "theorem loss_of_symmetrised_le (r : List ι → Y → ℝ) (l : List ι) (y : Y) (hr : ∀ π ∈ orders l, 0 < r π y) : -Real.log (symmetrised r l y) ≤ (∑ π in orders l, -Real.log (r π y)) / (orders l).card",
+   "audited": true
+  },
+  {
+   "id": "exists_bag_reader_within_shuffled_loss",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**What a shuffled past certifies.** For any reader of a context and a past, there is a reader of the context and the superposed image of the past, a prediction for every image, whose loss on every case is at most the first reader's mean loss over the orders of the past. The loss of a trained reader on shuffled pasts is an upper bound on the loss of the best reader of a bag.",
+   "statement": "theorem exists_bag_reader_within_shuffled_loss {C : Type*} [Fintype Y] (r : C → List ι → Y → ℝ) (hsum : ∀ c π, ∑ y, r c π y = 1) (hpos : ∀ c π y, 0 < r c π y) : ∃ g : C → (ι → ℝ) → Y → ℝ, (∀ c (l : List ι), ∑ y, g c (superposed (l : Multiset ι)) y = 1) ∧ ∀ c (l : List ι) y, -Real.log (g c (superposed (l : Multiset ι)) y) ≤ (∑ π in orders l, -Real.log (r c π y)) / (orders l).card",
+   "audited": true
+  },
+  {
+   "id": "bag_reader_expected_loss_le",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "The same over any weighted set of cases: the mean loss of that reader of the image is at most the mean loss of the first reader with the pasts shuffled.",
+   "statement": "theorem bag_reader_expected_loss_le {C K : Type*} [Fintype Y] [Fintype K] (r : C → List ι → Y → ℝ) (hsum : ∀ c π, ∑ y, r c π y = 1) (hpos : ∀ c π y, 0 < r c π y) : ∃ g : C → (ι → ℝ) → Y → ℝ, (∀ c (l : List ι), ∑ y, g c (superposed (l : Multiset ι)) y = 1) ∧ ∀ (ρ : K → ℝ) (ctx : K → C) (past : K → List ι) (next : K → Y), (∀ k, 0 ≤ ρ k) → ∑ k, ρ k * -Real.log (g (ctx k) (superposed (past k : Multiset ι)) (next k)) ≤ ∑ k, ρ k * ((∑ π in orders (past k), -Real.log (r (ctx k) π (next k))) / (orders (past k)).card)",
+   "audited": true
+  },
+  {
+   "id": "order_worth_le",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**What order is worth, bounded.** If a reader's loss is `inOrder` with pasts as they stood and a reader of the image has loss at most `shuffled`, that reader of the image is behind the first by at most the rise under shuffling.",
+   "statement": "theorem order_worth_le {bag inOrder shuffled : ℝ} (h : bag ≤ shuffled) : bag - inOrder ≤ shuffled - inOrder",
+   "audited": true
+  },
+  {
+   "id": "exists_bag_reader_equal_on_sorted",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**A rise under shuffling does not show that order is needed.** On pasts that stand in sorted order, every reader is equalled by one reading of the image, whatever the reader does to pasts in other orders.",
+   "statement": "theorem exists_bag_reader_equal_on_sorted (r : List ι → Y → ℝ) : ∃ g : (ι → ℝ) → Y → ℝ, ∀ (l : List ι) (y : Y), l.Sorted (· ≤ ·) → r l y = g (superposed (l : Multiset ι)) y",
+   "audited": true
+  },
+  {
+   "id": "orders_false_true",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem orders_false_true : orders [false, true] = {[false, true], [true, false]}",
+   "audited": true
+  },
+  {
+   "id": "shuffled_loss_can_overstate",
+   "module": "Shuffle",
+   "kind": "theorem",
+   "doc": "**The bound has one side.** On the past `[false, true]` followed by `true` the fussy reader loses nothing; shuffled, it loses half a bit on average (its loss is `log 2` in one of the two orders); yet a reader of the image that says what the fussy reader says of the sorted past loses nothing there either. A rise under shuffling is a bound on what order is worth, and not a measurement of it.",
+   "statement": "theorem shuffled_loss_can_overstate : -Real.log (fussy [false, true] true) = 0 ∧ (∑ π in orders [false, true], -Real.log (fussy π true)) / (orders [false, true]).card = Real.log 2 / 2 ∧ ∃ g : (Bool → ℝ) → Bool → ℝ, -Real.log (g (superposed (([false, true] : List Bool) : Multiset Bool)) true) = 0",
    "audited": true
   }
  ],
@@ -6717,9 +6893,81 @@
   {
    "source": "logZ_line_deriv",
    "target": "hasDerivAt_log_mixture_direction"
+  },
+  {
+   "source": "mem_orders",
+   "target": "orders_of_perm"
+  },
+  {
+   "source": "self_mem_orders",
+   "target": "orders_card_pos"
+  },
+  {
+   "source": "orders_of_perm",
+   "target": "symmetrised_of_perm"
+  },
+  {
+   "source": "superposed_injective",
+   "target": "exists_reading_of_image_symmetrised"
+  },
+  {
+   "source": "symmetrised_of_perm",
+   "target": "exists_reading_of_image_symmetrised"
+  },
+  {
+   "source": "orders_card_pos",
+   "target": "symmetrised_sum"
+  },
+  {
+   "source": "orders_card_pos",
+   "target": "symmetrised_of_order_free"
+  },
+  {
+   "source": "predictive_of_perm",
+   "target": "symmetrised_predictive_of_exchangeable"
+  },
+  {
+   "source": "symmetrised_of_order_free",
+   "target": "symmetrised_predictive_of_exchangeable"
+  },
+  {
+   "source": "orders_card_pos",
+   "target": "loss_of_symmetrised_le"
+  },
+  {
+   "source": "exists_reading_of_image_symmetrised",
+   "target": "exists_bag_reader_within_shuffled_loss"
+  },
+  {
+   "source": "loss_of_symmetrised_le",
+   "target": "exists_bag_reader_within_shuffled_loss"
+  },
+  {
+   "source": "symmetrised_sum",
+   "target": "exists_bag_reader_within_shuffled_loss"
+  },
+  {
+   "source": "exists_bag_reader_within_shuffled_loss",
+   "target": "bag_reader_expected_loss_le"
+  },
+  {
+   "source": "superposed_injective",
+   "target": "exists_bag_reader_equal_on_sorted"
+  },
+  {
+   "source": "mem_orders",
+   "target": "orders_false_true"
+  },
+  {
+   "source": "exists_bag_reader_equal_on_sorted",
+   "target": "shuffled_loss_can_overstate"
+  },
+  {
+   "source": "orders_false_true",
+   "target": "shuffled_loss_can_overstate"
   }
  ],
- "audited": 673,
+ "audited": 695,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -6770,6 +7018,7 @@
   "SpanEnd",
   "Pairs",
   "Bag",
-  "Topics"
+  "Topics",
+  "Shuffle"
  ]
 }
