@@ -5559,6 +5559,54 @@
    "doc": "**The bound has one side.** On the past `[false, true]` followed by `true` the fussy reader loses nothing; shuffled, it loses half a bit on average (its loss is `log 2` in one of the two orders); yet a reader of the image that says what the fussy reader says of the sorted past loses nothing there either. A rise under shuffling is a bound on what order is worth, and not a measurement of it.",
    "statement": "theorem shuffled_loss_can_overstate : -Real.log (fussy [false, true] true) = 0 ∧ (∑ π in orders [false, true], -Real.log (fussy π true)) / (orders [false, true]).card = Real.log 2 / 2 ∧ ∃ g : (Bool → ℝ) → Bool → ℝ, -Real.log (g (superposed (([false, true] : List Bool) : Multiset Bool)) true) = 0",
    "audited": true
+  },
+  {
+   "id": "squares_eq_quadratic",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "**Squares of linear readings are a quadratic reading of the field.**",
+   "statement": "theorem squares_eq_quadratic (v : H → ℝ) (a : H → n → ℝ) (φ : n → ℝ) : ∑ k, v k * (a k ⬝ᵥ φ) ^ 2 = φ ⬝ᵥ (formOf v a *ᵥ φ)",
+   "audited": true
+  },
+  {
+   "id": "formOf_symm",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "The form is symmetric.",
+   "statement": "theorem formOf_symm (v : H → ℝ) (a : H → n → ℝ) : (formOf v a).IsSymm",
+   "audited": true
+  },
+  {
+   "id": "squares_read_pair_terms",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "**Hidden squares read pair terms.** Over a field that is the sum of its signs' images, `H` units give every pair of signs present the term of their form.",
+   "statement": "theorem squares_read_pair_terms {ι : Type*} (e : ι → n → ℝ) (v : H → ℝ) (a : H → n → ℝ) (h : Multiset ι) : ∑ k, v k * (a k ⬝ᵥ field e h) ^ 2 = pairSum (fun x y => e x ⬝ᵥ (formOf v a *ᵥ e y)) h",
+   "audited": true
+  },
+  {
+   "id": "symmetric_is_squares",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "**Every symmetric form is read by as many units as the field has numbers.**",
+   "statement": "theorem symmetric_is_squares [DecidableEq n] (M : Matrix n n ℝ) (hM : M.IsSymm) : ∃ (v : n → ℝ) (a : n → n → ℝ), ∀ φ : n → ℝ, φ ⬝ᵥ (M *ᵥ φ) = ∑ k, v k * (a k ⬝ᵥ φ) ^ 2",
+   "audited": true
+  },
+  {
+   "id": "every_pair_table_of_a_field_by_squares",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "So whatever a field of `d` numbers holds of pairs of signs through a symmetric form, `d` hidden units with a square give.",
+   "statement": "theorem every_pair_table_of_a_field_by_squares [DecidableEq n] {ι : Type*} (e : ι → n → ℝ) (M : Matrix n n ℝ) (hM : M.IsSymm) : ∃ (v : n → ℝ) (a : n → n → ℝ), ∀ h : Multiset ι, pairSum (fun x y => e x ⬝ᵥ (M *ᵥ e y)) h = ∑ k, v k * (a k ⬝ᵥ field e h) ^ 2",
+   "audited": true
+  },
+  {
+   "id": "one_unit_reads_agreement_along",
+   "module": "Hidden",
+   "kind": "theorem",
+   "doc": "**One unit reads agreement along its direction.** Two images that the unit reads as `1` and `-1`: the unit gives the fields of two that agree the value `4` and the field of two that differ `0`, while every linear reading gives the mixed pair the mean of the two agreeing ones.",
+   "statement": "theorem one_unit_reads_agreement_along (a p q : n → ℝ) (hp : a ⬝ᵥ p = 1) (hq : a ⬝ᵥ q = -1) : (a ⬝ᵥ (p + p)) ^ 2 = 4 ∧ (a ⬝ᵥ (q + q)) ^ 2 = 4 ∧ (a ⬝ᵥ (p + q)) ^ 2 = 0 ∧ ∀ w : n → ℝ, w ⬝ᵥ (p + q) = (w ⬝ᵥ (p + p) + w ⬝ᵥ (q + q)) / 2",
+   "audited": true
   }
  ],
  "edges": [
@@ -6965,9 +7013,29 @@
   {
    "source": "orders_false_true",
    "target": "shuffled_loss_can_overstate"
+  },
+  {
+   "source": "quadratic_reading_of_field",
+   "target": "squares_read_pair_terms"
+  },
+  {
+   "source": "squares_eq_quadratic",
+   "target": "squares_read_pair_terms"
+  },
+  {
+   "source": "squares_eq_quadratic",
+   "target": "symmetric_is_squares"
+  },
+  {
+   "source": "quadratic_reading_of_field",
+   "target": "every_pair_table_of_a_field_by_squares"
+  },
+  {
+   "source": "symmetric_is_squares",
+   "target": "every_pair_table_of_a_field_by_squares"
   }
  ],
- "audited": 695,
+ "audited": 701,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -7019,6 +7087,7 @@
   "Pairs",
   "Bag",
   "Topics",
-  "Shuffle"
+  "Shuffle",
+  "Hidden"
  ]
 }
