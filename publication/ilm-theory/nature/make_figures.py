@@ -1287,6 +1287,9 @@ def main():
         num("HeldLatin", 100 * H["held_out"]["share_of_latin_letters"], "{:.0f}")
         num("HeadChinese", 100 * H["along_the_file"][0]["share_of_chinese_characters"], "{:.0f}")
 
+    from make_like_text_figure import write as write_like_text
+    write_like_text(num)  # E66b, setting A: trained alone, joined afterwards, trained beside, on held-out lines
+
     e71 = load("e71_beside_the_mixer_on_cpu/result.json")
     if e71:  # a small network trained beside the learner, and alone and joined afterwards
         num("BesideJoin", e71["end"]["beside_joined"], "{:.3f}")
