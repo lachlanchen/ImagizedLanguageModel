@@ -6559,6 +6559,70 @@
    "doc": "**A fact is paid for once.** A context that gives the same answer `n + 1` times is given, for all of them together, at least `π exp (-s (1 - π) H_n)` and at most `π`, where `π` is what the shorter context gave its first answer and `H_n = 1 + 1/2 + ... + 1/n`.",
    "statement": "theorem fact_written_once (s π : ℝ) (hs : 0 < s) (h0 : 0 ≤ π) (h1 : π ≤ 1) (n : ℕ) : π * Real.exp (-(s * (1 - π) * ∑ i in range n, (1 : ℝ) / ((1 : ℝ) + i))) ≤ led s π 0 0 (List.replicate (n + 1) true) ∧ led s π 0 0 (List.replicate (n + 1) true) ≤ π",
    "audited": true
+  },
+  {
+   "id": "first_rate_best",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "Among fixed rates, the rate of the answers at new contexts fits those answers best.",
+   "statement": "theorem first_rate_best (k l β : ℝ) (hk : 0 < k) (hl : 0 < l) (h0 : 0 < β) (h1 : β < 1) : fit k l β ≤ fit k l (k / (k + l))",
+   "audited": true
+  },
+  {
+   "id": "allRate_eq_first_iff",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "The rate of all answers is the rate of first occurrences exactly when returns come in the same proportion.",
+   "statement": "theorem allRate_eq_first_iff (k l K L : ℝ) (hk : 0 < k) (hl : 0 < l) (hK : 0 ≤ K) (hL : 0 ≤ L) : allRate k l K L = k / (k + l) ↔ K * l = L * k",
+   "audited": true
+  },
+  {
+   "id": "allRate_no_returns",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "With no returns the two rates are one.",
+   "statement": "theorem allRate_no_returns (k l : ℝ) : allRate k l 0 0 = k / (k + l)",
+   "audited": true
+  },
+  {
+   "id": "allRate_mem",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "The all-answers rate lies in the unit interval.",
+   "statement": "theorem allRate_mem (k l K L : ℝ) (hk : 0 ≤ k) (hl : 0 < l) (hK : 0 ≤ K) (hL : 0 ≤ L) : 0 ≤ allRate k l K L ∧ allRate k l K L < 1",
+   "audited": true
+  },
+  {
+   "id": "allRate_no_le",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "What the all-answers rate leaves for no: at most `(l + L) / K`. Yes returning at contexts already met drives it toward nothing.",
+   "statement": "theorem allRate_no_le (k l K L : ℝ) (hk : 0 ≤ k) (hl : 0 ≤ l) (hK : 0 < K) (hL : 0 ≤ L) : 1 - allRate k l K L ≤ (l + L) / K",
+   "audited": true
+  },
+  {
+   "id": "fit_allRate_le",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "The fit of the all-answers rate to the answers at new contexts is at most `l * log ((l + L) / K)`: it falls without bound as yes returns at contexts already met.",
+   "statement": "theorem fit_allRate_le (k l K L : ℝ) (hk : 0 ≤ k) (hl : 0 < l) (hK : 0 < K) (hL : 0 ≤ L) : fit k l (allRate k l K L) ≤ l * Real.log ((l + L) / K)",
+   "audited": true
+  },
+  {
+   "id": "fit_first_ge",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "The rate of first occurrences fits the answers at new contexts at least as well as one half does: never worse than one bit an answer, whatever returns elsewhere.",
+   "statement": "theorem fit_first_ge (k l : ℝ) (hk : 0 < k) (hl : 0 < l) : -((k + l) * Real.log 2) ≤ fit k l (k / (k + l))",
+   "audited": true
+  },
+  {
+   "id": "all_rate_arbitrarily_worse",
+   "module": "FirstMet",
+   "kind": "theorem",
+   "doc": "The all-answers rate can be worse than the rate of first occurrences, on the answers at new contexts, by any amount `M`: enough returns of yes at contexts already met do it.",
+   "statement": "theorem all_rate_arbitrarily_worse (k l L M : ℝ) (hk : 0 < k) (hl : 0 < l) (hL : 0 ≤ L) : ∃ K₀ : ℝ, ∀ K : ℝ, K₀ ≤ K → 0 < K → fit k l (allRate k l K L) ≤ fit k l (k / (k + l)) - M",
+   "audited": true
   }
  ],
  "edges": [
@@ -8413,9 +8477,33 @@
   {
    "source": "rule_first",
    "target": "fact_written_once"
+  },
+  {
+   "source": "shown_rate_best",
+   "target": "first_rate_best"
+  },
+  {
+   "source": "allRate_mem",
+   "target": "fit_allRate_le"
+  },
+  {
+   "source": "allRate_no_le",
+   "target": "fit_allRate_le"
+  },
+  {
+   "source": "first_rate_best",
+   "target": "fit_first_ge"
+  },
+  {
+   "source": "fit_allRate_le",
+   "target": "all_rate_arbitrarily_worse"
+  },
+  {
+   "source": "fit_first_ge",
+   "target": "all_rate_arbitrarily_worse"
   }
  ],
- "audited": 820,
+ "audited": 828,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -8474,6 +8562,7 @@
   "Alike",
   "Price",
   "Blind",
-  "Parent"
+  "Parent",
+  "FirstMet"
  ]
 }

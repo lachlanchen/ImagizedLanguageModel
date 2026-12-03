@@ -834,3 +834,11 @@ open IlmTheory
 #print axioms IlmTheory.Parent.led_swap
 #print axioms IlmTheory.Parent.led_all_no_ge
 #print axioms IlmTheory.Parent.fact_written_once
+#print axioms IlmTheory.FirstMet.first_rate_best
+#print axioms IlmTheory.FirstMet.allRate_eq_first_iff
+#print axioms IlmTheory.FirstMet.allRate_no_returns
+#print axioms IlmTheory.FirstMet.allRate_mem
+#print axioms IlmTheory.FirstMet.allRate_no_le
+#print axioms IlmTheory.FirstMet.fit_allRate_le
+#print axioms IlmTheory.FirstMet.fit_first_ge
+#print axioms IlmTheory.FirstMet.all_rate_arbitrarily_worse
