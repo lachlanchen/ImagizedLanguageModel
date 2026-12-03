@@ -1,0 +1,33 @@
+{
+  "pins": {
+    "references/visual_usage_writer_protocol.md": "94e8811f3f2b503bf8ff787daba027037894d5c446524183ef343a01a69b3a37",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/references/evidence/kaikki_chinese_senses/preparation.json": "a11b077d573da40ebf6fd09eabcf87b5a4466a64c59fe074902b0233bd5d06b0",
+    "scripts/train_visual_usage.py": "49d7ab46f9e32a3e40f74e5a566939fb0c4f08f7638b52781dcdbd905da83e3a",
+    "ilm/visual_lm/usage_writer.py": "5dee2d6fdb5de6cae983f8ef41c8dc7054e35be4409e0a59fc0f37af99753a68"
+  },
+  "steps": 2400,
+  "seed": 20261204,
+  "rows": 36808,
+  "translations": 36081,
+  "pairable_heads": 1901,
+  "parameters": 3842258,
+  "train_shapes": 5686,
+  "output_shapes": 145,
+  "train_probe_before": 4.971300840377808,
+  "train_probe_after": 1.8554743826389313,
+  "probe": "First 128 evenly spaced TRAIN rows; mean of per-definition nats/event incl EOS",
+  "gpu": "NVIDIA GeForce RTX 4090 D",
+  "torch_version": "2.11.0+cu130",
+  "precision": "bfloat16 autocast, fp32 optimizer",
+  "peak_gpu_reserved_bytes": 742391808,
+  "peak_host_rss_kib": 1674364,
+  "seconds": 34.737512399442494,
+  "matched_events": 3253342,
+  "files": {
+    "ink.bin.gz": "c4929965e48433723df7a79997dd66132b5780e81a79e46946dd4951d49f9693",
+    "output.json": "d44989c23e0d2fcbf6f7a5b581b4e11a50d1ca3f9f52e764d9eb082fa0e0d774",
+    "training.jsonl.gz": "8725622356e301b0e8288f9d7be8212e5453e9c5b8792493dbecb4a1139be955",
+    "writer.safetensors": "98d9e6a09f338416f0dbf23a5e746963714c7b2808c72cb0b3d0022c6bd628fa",
+    "architecture.json": "7a41f0dc689e9c492c7f803810a295da1b7c9c5f0f900e9118712a0604356a47"
+  }
+}
