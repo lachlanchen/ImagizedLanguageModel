@@ -4087,6 +4087,174 @@
    "doc": "Agreement does not identify: the two worlds give the same chance to every pair of verdicts, the reviewers agree always in both, in the first every verdict is right and half the answers are faithful, in the second no answer is faithful.",
    "statement": "theorem agreement_does_not_identify : (∀ v₁ v₂ : Bool, worldRight (true, v₁, v₂) + worldRight (false, v₁, v₂) = worldFluent (true, v₁, v₂) + worldFluent (false, v₁, v₂)) ∧ (∀ t v₁ v₂ : Bool, v₁ ≠ v₂ → worldRight (t, v₁, v₂) = 0 ∧ worldFluent (t, v₁, v₂) = 0) ∧ (∀ t v₁ v₂ : Bool, worldRight (t, v₁, v₂) ≠ 0 → v₁ = t ∧ v₂ = t) ∧ (∑ v₁ : Bool, ∑ v₂ : Bool, worldRight (true, v₁, v₂) = 1 / 2) ∧ (∑ v₁ : Bool, ∑ v₂ : Bool, worldFluent (true, v₁, v₂) = 0)",
    "audited": true
+  },
+  {
+   "id": "marginal_through_endpoints",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "If what a route says of the participant depends only on where the route ends, the router enters the likelihood only through the weights of the endpoints.",
+   "statement": "theorem marginal_through_endpoints (w : R → ℝ) (e : R → C) (g : C → Y → ℝ) (y : Y) : marginal w (fun r => g (e r)) y = ∑ c, endpointMass w e c * g c y",
+   "audited": true
+  },
+  {
+   "id": "same_endpoint_mass_same_marginal",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "Two routers with the same weight on every endpoint give every participant the same chance: no likelihood of participants can tell them apart.",
+   "statement": "theorem same_endpoint_mass_same_marginal (w w' : R → ℝ) (e : R → C) (g : C → Y → ℝ) (h : ∀ c, endpointMass w e c = endpointMass w' e c) (y : Y) : marginal w (fun r => g (e r)) y = marginal w' (fun r => g (e r)) y",
+   "audited": true
+  },
+  {
+   "id": "marginal_point_endpoints",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "When each route names one participant, the chance of a participant is the weight of the routes naming it.",
+   "statement": "theorem marginal_point_endpoints (w : R → ℝ) (e : R → C) (c : C) : marginal w (fun r c' => if e r = c' then (1 : ℝ) else 0) c = endpointMass w e c",
+   "audited": true
+  },
+  {
+   "id": "endpoint_mass_identified",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "So the weights of the endpoints are identified by the chances of the participants.",
+   "statement": "theorem endpoint_mass_identified (w w' : R → ℝ) (e : R → C) (h : ∀ c, marginal w (fun r c' => if e r = c' then (1 : ℝ) else 0) c = marginal w' (fun r c' => if e r = c' then (1 : ℝ) else 0) c) (c : C) : endpointMass w e c = endpointMass w' e c",
+   "audited": true
+  },
+  {
+   "id": "route_le_endpoint_mass",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "The endpoint of a route has at least that route's weight.",
+   "statement": "theorem route_le_endpoint_mass (w : R → ℝ) (hw : ∀ r, 0 ≤ w r) (e : R → C) (r : R) : w r ≤ endpointMass w e (e r)",
+   "audited": true
+  },
+  {
+   "id": "routes_not_identified",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "The routes themselves are not identified: two different routers, the same weight on every endpoint.",
+   "statement": "theorem routes_not_identified : ∃ (w w' : Fin 3 → ℝ) (e : Fin 3 → Fin 2), w ≠ w' ∧ ∀ c, endpointMass w e c = endpointMass w' e c",
+   "audited": true
+  },
+  {
+   "id": "top_route_can_mislead",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "The heaviest route can end at the wrong participant: here it carries two fifths and ends at participant 0, while the two routes that end at participant 1 carry three fifths together.",
+   "statement": "theorem top_route_can_mislead : ∃ (w : Fin 3 → ℝ) (e : Fin 3 → Fin 2), (∀ r, 0 ≤ w r) ∧ ∑ r, w r = 1 ∧ (∀ r, w r ≤ w 0) ∧ endpointMass w e (e 0) < endpointMass w e 1",
+   "audited": true
+  },
+  {
+   "id": "agreeing_routes_no_signal",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "Where every route gives the observed participant the same chance, the likelihood does not depend on the router: such a page teaches it nothing.",
+   "statement": "theorem agreeing_routes_no_signal (w : R → ℝ) (hw : ∑ r, w r = 1) (q : R → Y → ℝ) (y : Y) (a : ℝ) (h : ∀ r, q r y = a) : marginal w q y = a",
+   "audited": true
+  },
+  {
+   "id": "gradient_is_share_times_excess",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "The push on a route's score (see `IlmTheory.Binding.route_score_derivative`: `a` is the route's chance of the participant observed, `b` what the other routes give it, `c` the other routes' weight) is the route's share times how far its chance of the participant stands above the router's own, relative to the router's own.",
+   "statement": "theorem gradient_is_share_times_excess {a b c : ℝ} (hc : 0 < c) (t : ℝ) (hpos : 0 < a * Real.exp t + b) : a * Real.exp t / (a * Real.exp t + b) - Real.exp t / (Real.exp t + c) = Real.exp t / (Real.exp t + c) * ((a - (a * Real.exp t + b) / (Real.exp t + c)) / ((a * Real.exp t + b) / (Real.exp t + c)))",
+   "audited": true
+  },
+  {
+   "id": "route_gradient_zero_iff",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "It is zero exactly when the route gives the participant what the other routes give it on average: a route is neither pushed up nor down by a page on which it agrees with the rest.",
+   "statement": "theorem route_gradient_zero_iff {a b c : ℝ} (hc : 0 < c) (t : ℝ) (hpos : 0 < a * Real.exp t + b) : a * Real.exp t / (a * Real.exp t + b) - Real.exp t / (Real.exp t + c) = 0 ↔ a * c = b",
+   "audited": true
+  },
+  {
+   "id": "kept_labels_keep_order",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "Labels kept with chance `c` keep the order of the chances.",
+   "statement": "theorem kept_labels_keep_order {c : ℝ} (hc : 0 < c) (p₁ p₂ : ℝ) : c * p₁ < c * p₂ ↔ p₁ < p₂",
+   "audited": true
+  },
+  {
+   "id": "plain_rule_threshold",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "With a share `c` of the links labelled, the plain rule (follow the link when it is likelier than not among the labels) follows only links whose true chance is above `1 / (2c)`.",
+   "statement": "theorem plain_rule_threshold {c : ℝ} (hc : 0 < c) (p : ℝ) : 1 - c * p < c * p ↔ 1 / (2 * c) < p",
+   "audited": true
+  },
+  {
+   "id": "half_missing_never_follows",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "When half the links or more are unlabelled, the plain rule follows no link, however sure.",
+   "statement": "theorem half_missing_never_follows {c p : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ 1 / 2) (hp : p ≤ 1) : ¬ (1 - c * p < c * p)",
+   "audited": true
+  },
+  {
+   "id": "corrected_rule",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "The rule that compares with half the kept share follows exactly the links likelier than not.",
+   "statement": "theorem corrected_rule {c : ℝ} (hc : 0 < c) (p : ℝ) : c / 2 < c * p ↔ 1 / 2 < p",
+   "audited": true
+  },
+  {
+   "id": "kept_share_not_identified",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "The share of labels kept is not identified by the labels: sure links of which half are labelled, and links that hold half the time and are all labelled, look the same; the first should be followed and the second need not.",
+   "statement": "theorem kept_share_not_identified : ∃ p c p' c' : ℝ, 0 < c ∧ c ≤ 1 ∧ 0 < c' ∧ c' ≤ 1 ∧ 0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ p' ∧ p' ≤ 1 ∧ c * p = c' * p' ∧ 1 / 2 < p ∧ ¬ (1 / 2 < p')",
+   "audited": true
+  },
+  {
+   "id": "mean_score_on_sure_links",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "On contexts in which the link is sure, the mean labelled rate is the share of labels kept.",
+   "statement": "theorem mean_score_on_sure_links (A : Finset X) (hA : A.Nonempty) (p : X → ℝ) (c : ℝ) (h : ∀ x ∈ A, p x = 1) : (∑ x ∈ A, c * p x) / A.card = c",
+   "audited": true
+  },
+  {
+   "id": "mean_score_le_kept_share",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "Where the link is only likely, the mean labelled rate is below the share kept: the estimate errs towards following too many links.",
+   "statement": "theorem mean_score_le_kept_share (A : Finset X) (hA : A.Nonempty) (p : X → ℝ) {c : ℝ} (hc : 0 ≤ c) (h : ∀ x ∈ A, p x ≤ 1) : (∑ x ∈ A, c * p x) / A.card ≤ c",
+   "audited": true
+  },
+  {
+   "id": "observed_sums_to_one",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "The observed chances are chances.",
+   "statement": "theorem observed_sums_to_one (q : Y → ℝ) (c : ℝ) (y₀ : Y) (hq : ∑ y, q y = 1) : ∑ y, observed q c y₀ y = 1",
+   "audited": true
+  },
+  {
+   "id": "named_order_kept",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "Among named participants the labels keep the order of the true chances, whatever share of them is kept: the right endpoint among named participants is identified without knowing that share.",
+   "statement": "theorem named_order_kept (q : Y → ℝ) {c : ℝ} (hc : 0 < c) (y₀ : Y) {y y' : Y} (hy : y ≠ y₀) (hy' : y' ≠ y₀) : observed q c y₀ y < observed q c y₀ y' ↔ q y < q y'",
+   "audited": true
+  },
+  {
+   "id": "blank_inflated",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "\"Absent\" is inflated by the labels not kept.",
+   "statement": "theorem blank_inflated (q : Y → ℝ) {c : ℝ} (hc : c < 1) (y₀ : Y) (h : q y₀ < 1) : q y₀ < observed q c y₀ y₀",
+   "audited": true
+  },
+  {
+   "id": "corrected_beats_blank",
+   "module": "Routes",
+   "kind": "theorem",
+   "doc": "With the kept share known, the comparison of a named participant with \"absent\" is recovered: take the unkept share off the observed chance of \"absent\" before comparing.",
+   "statement": "theorem corrected_beats_blank (q : Y → ℝ) {c : ℝ} (hc : 0 < c) (y₀ : Y) {y : Y} (hy : y ≠ y₀) : observed q c y₀ y₀ - (1 - c) < observed q c y₀ y ↔ q y₀ < q y",
+   "audited": true
   }
  ],
  "edges": [
@@ -5129,9 +5297,17 @@
   {
    "source": "soft_exchange_margin",
    "target": "margin_same_on_exchanged_page"
+  },
+  {
+   "source": "marginal_through_endpoints",
+   "target": "same_endpoint_mass_same_marginal"
+  },
+  {
+   "source": "marginal_point_endpoints",
+   "target": "endpoint_mass_identified"
   }
  ],
- "audited": 472,
+ "audited": 493,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -5174,6 +5350,7 @@
   "Binding",
   "Operators",
   "Free",
-  "Exchange"
+  "Exchange",
+  "Routes"
  ]
 }
