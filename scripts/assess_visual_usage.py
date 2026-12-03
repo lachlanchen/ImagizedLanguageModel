@@ -10,6 +10,7 @@ import io
 import json
 from pathlib import Path
 import re
+from urllib.parse import quote
 from zipfile import ZipFile, ZipInfo
 
 import numpy as np
@@ -367,6 +368,7 @@ def evaluate(cases, sources, refs, pixels, train):
             dict(
                 id=c["id"],
                 targets=targets,
+                source_locators=r.get("locators"),
                 exposure=exposure[c["id"]],
                 candidate_count=len(page),
                 candidate_lengths=list(map(len, seq)),
@@ -571,11 +573,21 @@ def authenticate(gen, freeze_sha):
     ):
         expected = files.get(name, seal.get(key))
         require(expected and hashfile(gen / name) == expected, f"Changed frozen {name}")
-    for path, h in seal.get("bindings", {}).items():
+    bindings = seal["bindings"]
+    require(
+        bindings.get(str(data.RECEIPT.relative_to(ROOT))) == PREPARATION_SHA,
+        "Freeze does not bind the accepted corpus",
+    )
+    for path, h in bindings.items():
         require(hashfile(ROOT / path) == h, f"Changed production binding {path}")
     sources = list(data.dev_sources())
-    cases = read(gen / "emissions.json")["cases"]
+    manifest = read(gen / "emissions.json")
+    cases = manifest["cases"]
     pixels = read_pixels(gen / "pixels.zip")
+    require(
+        len(cases) == seal["heads"] and len(pixels) == manifest["pngs"],
+        "Frozen cohort or PNG count differs",
+    )
     verify_inputs(cases, sources, pixels)
     readings = data.readings()
     for s, c in zip(sources, cases, strict=True):
@@ -615,6 +627,9 @@ def specimen_archive(path, original, summary, ledger, cases, sources, pixels, re
             info = dict(
                 id=ident,
                 head=s["head_text"],
+                source_history="https://en.wiktionary.org/wiki/Special:PageHistory/"
+                + quote(s["head_text"]),
+                attribution="English Wiktionary contributors via Kaikki, CC BY-SA 4.0. Selection, normalization and typesetting are adaptations.",
                 examples=[e["text"] for e in s["examples"]],
                 candidate_definitions=[p["text"] for p in s["candidates"]],
                 evaluation=r,
