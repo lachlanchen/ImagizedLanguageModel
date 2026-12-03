@@ -321,6 +321,35 @@ Proved later the same day for Codex's router of shared subjects (`IlmTheory/Rout
 **Where the network's lead is made, by what the passage has shown (3 December; `scripts/e74_gap_by_repetition.py`, [`gap_by_repetition.json`](evidence/e74_field_at_scale/gap_by_repetition.json)).** On the slice the learner of E74 is 0.70 bits per token behind MiniMind. Tokens new to their passage (56% of tokens) carry 51% of that. Tokens the passage has shown and that return after a neighbour they have not followed (23% of tokens, 1.25 bits each) carry 42%. Where a pair repeats the two are nearly level (7% of the gap), and where a triple repeats the learner is ahead by 0.08 bits. At the start of a passage there is no gap on new tokens (+0.04 in the first sixteen); it grows to more than a bit beyond the sixty-fourth. So the network's lead is not in what a passage repeats exactly. It is in which of the passage's signs comes back in a new place, and in which new sign a long passage calls for. Tried in development and not helping (`scripts/dev_pointer_over_passage.py`, away from the slice): a pointer over the passage's own signs, each weighted by recency and by how often it has followed the last sign in earlier text, joined to the learner as a mixture, gains 0.002 bits per token. The learner already holds what such a pointer knows; what it lacks is a better judgment of fit than a pair count, at the place where the pointer would be used.
 
 
+## 7l. Narrowed by counts, chosen by the image (3 December 2026, evening)
+
+**What a fork cannot see.** The learner writes a sign as a path of yes-or-no questions and joins its views at each question. Joined so, a view is asked only how likely each side is. The product of two views sign by sign gives a branch the product of their masses times their *overlap* inside the branch, the chance that a sign drawn from each within it is the same sign; the join at the fork knows the masses and not the overlap, and agrees with the product exactly when the two branches overlap equally (`IlmTheory/Overlap.lean`; there is a fork at which the product is sure and the join says one half). Measured with two counted views of unlike kinds, 0.14 to 0.15 bits per token are lost to the forks on three different trees: it is a property of joining at forks and not of where the forks are put.
+
+**The way back.** Over a short list the product can be formed sign by sign, and the result is a view again (`overCandidates_sum`). A list that holds 1 − ε of the first view's mass loses at most log 1/(1 − ε) on the signs it holds, whatever the second view says, and everything the second view knows of the signs it does not hold (`IlmTheory/Candidates.lean`: `short_list_loss`, `short_list_outside`). So: let counted contexts *narrow* the next sign to a list, and let the image of the passage *choose* within it.
+
+**The part** (`ilm/candidates.py`). Candidates: the followers kept for the last sign, the last two and the last three (64, 32, 16; the least counted gives way). Score of a candidate: a weight for each list times the logarithm of its smoothed share there, and the inner product of a field (the fading sum of a vector for each sign of the passage, four rates) with a vector of the candidate at each rate. Softmax over the candidates and "another sign"; one gradient step a sign. What the learner receives at each question is the candidates' mass on either side; completed by the learner, the part answers a question with a weighted mean of the candidates' own answer and the learner's bare estimate, weighted by the candidates' mass below the question and by what the part holds for another sign that has come this far (`completed_answer`, `view_between`). It says nothing new where no candidate lies below the question.
+
+**Measured in development** (first 2²² tokens of MiniMind's stream, second half, against E78's frozen learner; `references/evidence/candidates_sign_by_sign/`):
+
+| | bits per token |
+|---|---:|
+| the sign to come is on the lists | 74% of places, 67 candidates |
+| completed part mixed with the learner from outside, linearly | −0.098 |
+| **the part as a view inside the learner's join** | **−0.129** |
+| the same lists with no field, inside the join | −0.055 |
+| lists of 16, 8, 4: outside, inside | −0.070, −0.094 |
+| lists of 128, 32, 16: outside | −0.106 |
+
+The part costs 0.31 of the learner's arithmetic. Inside the join the gain rises through the stream and levels (−0.115 in the first eighth, −0.128 in the last); the lists alone fall from −0.089 to −0.053. A little under half of the gain is the lists (a product of three counted views sign by sign, with memory of their own) and the rest is the field's choice among the candidates. For scale: at the same length the blurred views of E89 gave 0.042 and first-occurrence counts 0.017; pairs of signs in the field, the largest step since the field itself, gave 0.120 at 2²⁶ tokens.
+
+Tried and not taken: the last 32 signs of the passage as further candidates (coverage 68%, gain −0.067 against −0.070: a candidate about which the counts say nothing adds nothing a view at forks does not already give); vectors of 128 numbers a rate (−0.075 against −0.070 for twice the arithmetic).
+
+**Registered as E90** (`references/candidates_protocol.md`): the first 2²⁶ tokens, measured on the second half against E78's frozen arm, with the counts-only lists as the control.
+
+**Where in a passage the network leads** (`references/evidence/minimind_baseline/gap_by_position_in_passage.json`). At the first four tokens of a passage the learner of E74 is ahead of the trained network; from the fifth on the network leads, by 0.22 bits per token at tokens 5 to 8, 0.44 at 9 to 16, 0.68 at 33 to 64 and 0.93 at 129 to 256. Where the network's loss is under half a bit (a third of tokens) the learner pays 1.12 bits, half of the whole difference: continuations that a few counted contexts and the topic decide together.
+
+**What the part does and does not reach.** Sorted by place in the passage, the part's gain inside the join is level: 0.08 bits per token at the first four tokens, 0.12 at tokens 5 to 8, 0.13 from the ninth token to beyond the 256th (first 2²² tokens, second half). The network's lead over the learner grows fourfold over the same places. Sorted by what the learner pays, the gain is 0.05 where the learner pays under half a bit, 0.13 to 0.17 where it pays half a bit to eight bits, 0.09 above that. So the part gives back what the forks lose, everywhere alike, and it is not the reading of a long passage that the network has and the learner lacks. That remains open; E84 and E86 (on the workstation's card) ask whether it is in the record of the far past or in the reading of it.
+
 ## 8. The next steps this note commits to (revised 2 December 2026, morning)
 
 1. Done (E64, section 7d): the fixed shares are replaced by units that learn, over many views.

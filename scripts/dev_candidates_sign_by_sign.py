@@ -72,7 +72,7 @@ def put(tok, cnt, row, y):
 
 
 @njit(cache=True)
-def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, learn_back, seed, node, bit, length, ext, M1, M2, M3, P):
+def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, learn_back, seed, node, bit, length, ext, M1, M2, M3, P, pair_bits, svec, two):
     """One pass. With `ext` of one row for each sign, also writes what the part says at every question on the path of the
     sign that came: the candidates' mass on the yes side and on the no side of that question (columns 2d and 2d + 1)."""
     N = len(T)
@@ -95,6 +95,11 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
     g3 = np.zeros(n3, np.uint32)
     np.random.seed(seed)
     U = np.random.standard_normal((n, D)) * (0.3 / np.sqrt(D))
+    SU = S if svec else 1
+    US = np.zeros((SU, n, D))  # with svec: what a sign adds to the field at each rate, beyond its one vector
+    NP2 = (1 << pair_bits) if pair_bits > 0 else 1
+    U2 = np.zeros((NP2, D))  # with pair_bits: a vector for a pair of neighbouring signs, added to the field with the second
+    ring2 = np.full(learn_back, -1, np.int64)
     V = np.zeros((S, n + 1, D))  # row n: "another sign"
     bias = np.zeros(n)
     a = np.full((8, 3), 0.5)
@@ -136,6 +141,11 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
         h3 = (h2 * np.uint64(0x165667B19E3779F9) + np.uint64(x3) * np.uint64(0x27D4EB2F165667C5)) >> np.uint64(17)
         r3 = np.int64(h3 & np.uint64(n3 - 1))
         k3 = np.uint32((h3 >> np.uint64(bits3)) & np.uint64(0xFFFFFFFF)) | np.uint32(1)
+        if two:  # a context has two places; it is looked for in both
+            if g2[r2] != k2 and g2[r2 ^ 1] == k2:
+                r2 ^= 1
+            if g3[r3] != k3 and g3[r3 ^ 1] == k3:
+                r3 ^= 1
         # the candidates and what each list says of them
         K = 0
         tot = np.zeros(3)
@@ -288,6 +298,7 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
         if use_field and eta_u > 0:
             for i in range(held):
                 x = ring[i]  # the sign read i + 1 places back
+                x2_ = ring2[i]
                 for d in range(D):
                     step = 0.0
                     for s in range(S):
@@ -296,14 +307,37 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
                     U[x, d] -= step
                     for s in range(S):
                         F[s, d] -= pw[i, s] * step
+                    if x2_ >= 0:
+                        U2[x2_, d] -= step
+                        for s in range(S):
+                            F[s, d] -= pw[i, s] * step
+                    if svec:
+                        for s in range(S):
+                            st_ = eta_u * pw[i, s] * dF[s, d]
+                            US[s, x, d] -= st_
+                            F[s, d] -= pw[i, s] * st_
         # the followers
         if g3[r3] != k3:
+            if two:  # of the two places the one that has counted less gives way
+                sa, sb = 0, 0
+                for m in range(M3):
+                    sa += c3[r3, m]
+                    sb += c3[r3 ^ 1, m]
+                if sb < sa:
+                    r3 ^= 1
             g3[r3] = k3
             for m in range(M3):
                 t3[r3, m] = -1
                 c3[r3, m] = 0
         put(t3, c3, r3, y)
         if g2[r2] != k2:
+            if two:
+                sa, sb = 0, 0
+                for m in range(M2):
+                    sa += c2[r2, m]
+                    sb += c2[r2 ^ 1, m]
+                if sb < sa:
+                    r2 ^= 1
             g2[r2] = k2
             for m in range(M2):
                 t2[r2, m] = -1
@@ -325,34 +359,44 @@ def run(T, B, n, end, D, scales, use_field, eta_v, eta_u, eta_s, bits2, bits3, l
                 for d in range(D):
                     F[s, d] = 0.0
         elif use_field:
+            pi_ = -1
+            if pair_bits > 0 and held > 0:
+                pi_ = np.int64(((np.uint64(x1) * np.uint64(0x9E3779B97F4A7C15) + np.uint64(y) * np.uint64(0xC2B2AE3D27D4EB4F)) >> np.uint64(24)) & np.uint64(NP2 - 1))
             for s in range(S):
                 for d in range(D):
-                    F[s, d] = scales[s] * F[s, d] + pw[0, s] * U[y, d]
+                    add = U[y, d]
+                    if pi_ >= 0:
+                        add += U2[pi_, d]
+                    if svec:
+                        add += US[s, y, d]
+                    F[s, d] = scales[s] * F[s, d] + pw[0, s] * add
             for i in range(min(held, learn_back - 1), 0, -1):
                 ring[i] = ring[i - 1]
+                ring2[i] = ring2[i - 1]
             ring[0] = y
+            ring2[0] = pi_
             if held < learn_back:
                 held += 1
     return mix, own, among, size, theta, a
 
 
-def main(arm, lg, eta_v=0.05, eta_u=0.02, tag="", m1=16, m2=8, m3=4, past=0, dim=DIM):
+def main(arm, lg, eta_v=0.05, eta_u=0.02, tag="", m1=16, m2=8, m3=4, past=0, dim=DIM, pairs=0, svec=0, bits=22, two=0, base=""):
     assert arm in ("field", "counts")
     t0 = time.process_time()
     info = json.loads((ROOT / "data/e65/tokens.json").read_text())
     n, end = info["signs"], info["line_end_token"]
     N = 1 << lg
     T = np.asarray(np.memmap(ROOT / "data/e65/tokens.raw", dtype=np.int64, mode="r")[:N], np.int64)
-    B = np.asarray(np.load(ROOT / "data/e78/tok_svec_reset.npy", mmap_mode="r")[:N], np.float32)
-    mix, own, among, size, theta, a = run(T, B, n, end, int(dim), SCALES, arm == "field", eta_v, eta_u, 0.05, 22, 22, 16, 0,
-                                          np.zeros((1, 1), np.int32), np.zeros((1, 1), np.int8), np.zeros(1, np.int32), np.zeros((1, 1), np.float32), int(m1), int(m2), int(m3), int(past))
+    B = np.asarray(np.load(ROOT / (f"data/e69/{base}.npy" if base else "data/e78/tok_svec_reset.npy"), mmap_mode="r")[:N], np.float32)  # base=tok_plain: beside the learner with no field
+    mix, own, among, size, theta, a = run(T, B, n, end, int(dim), SCALES, arm == "field", eta_v, eta_u, 0.05, int(bits), int(bits), 16, 0,
+                                          np.zeros((1, 1), np.int32), np.zeros((1, 1), np.int8), np.zeros(1, np.int32), np.zeros((1, 1), np.float32), int(m1), int(m2), int(m3), int(past), int(pairs), bool(svec), bool(two))
     WORK.mkdir(parents=True, exist_ok=True)
     np.save(WORK / f"{arm}{tag}_{lg}.npy", mix)
     h = N // 2
     d = (mix.astype(np.float64) - B)[h:]
     blocks = d.reshape(-1, 1 << 14).mean(1)
     inside = among[h:] == 1
-    row = dict(arm=arm + tag, log2_tokens=lg, step_candidate_vectors=eta_v, step_sign_vectors=eta_u, followers_kept=[int(m3), int(m2), int(m1)], passage_signs=int(past), numbers_a_rate=int(dim),
+    row = dict(arm=arm + tag, log2_tokens=lg, step_candidate_vectors=eta_v, step_sign_vectors=eta_u, followers_kept=[int(m3), int(m2), int(m1)], passage_signs=int(past), numbers_a_rate=int(dim), pair_vectors_log2=int(pairs), a_vector_a_rate=bool(svec), log2_contexts=int(bits), two_places_a_context=bool(two), beside=base or "tok_svec_reset",
                learner_second_half=round(float(B[h:].mean()), 4), mixture_second_half=round(float(mix[h:].mean()), 4),
                difference_second_half=round(float(d.mean()), 4), standard_error=round(float(blocks.std(ddof=1) / np.sqrt(len(blocks))), 4),
                difference_by_eighth=[round(float(x), 4) for x in (mix.astype(np.float64) - B).reshape(8, -1).mean(1)],
@@ -376,5 +420,5 @@ if __name__ == "__main__":
     kw = {}
     for x in sys.argv[3:]:
         k, v = x.split("=")
-        kw[k] = v if k == "tag" else float(v)
+        kw[k] = v if k in ("tag", "base") else float(v)
     main(sys.argv[1], int(sys.argv[2]), **kw)

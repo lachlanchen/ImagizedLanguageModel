@@ -891,3 +891,16 @@ open IlmTheory
 #print axioms IlmTheory.Candidates.view_lt_one
 #print axioms IlmTheory.Candidates.candidates_weight_antitone
 #print axioms IlmTheory.Candidates.view_near_candidates
+#print axioms IlmTheory.Candidates.short_list_keeps
+#print axioms IlmTheory.Candidates.short_list_loss
+#print axioms IlmTheory.Candidates.short_list_outside
+#print axioms IlmTheory.Choice.sum_exp_pos
+#print axioms IlmTheory.Choice.prob_pos
+#print axioms IlmTheory.Choice.prob_sum
+#print axioms IlmTheory.Choice.loss_eq_neg_log_prob
+#print axioms IlmTheory.Choice.lse_above_tangent
+#print axioms IlmTheory.Choice.loss_above_tangent
+#print axioms IlmTheory.Choice.direction_norm_le
+#print axioms IlmTheory.Choice.choice_within_best_fixed
+#print axioms IlmTheory.Choice.choice_within_best_feature
+#print axioms IlmTheory.Choice.bound_with_the_best_step

@@ -99,7 +99,7 @@ def main(arm, lg, m1=16, m2=8, m3=4):
     first = np.load(ROOT / "data/minimind/train_tokens.npy").astype(np.int64)
     tree = m.tree_by_likeness(np.bincount(first, minlength=n), m.neighbour_vectors(first, n))  # the tree the learner is given below
     ext = np.zeros((N, 2 * int(tree["length"].max())), np.float32)
-    mix = part.run(T, B, n, end, part.DIM, part.SCALES, arm == "field", 0.05, 0.02, 0.05, 22, 22, 16, 0, tree["node"], tree["bit"], tree["length"], ext, m1, m2, m3, 0)[0]
+    mix = part.run(T, B, n, end, part.DIM, part.SCALES, arm == "field", 0.05, 0.02, 0.05, 22, 22, 16, 0, tree["node"], tree["bit"], tree["length"], ext, m1, m2, m3, 0, 0, False, False)[0]
     t1 = time.process_time()
     m.EXT = ext
     d.mixer, d.OUT = m, WORK

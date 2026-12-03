@@ -274,6 +274,23 @@ def write(num, N):
         num("ForkCandidatesAmong", 100 * g["product_over_first_16"]["true_sign_among_them"], "{:.0f}")
         num("ForkCandidatesAlone", g["product_over_first_16"]["bits"], "{:.3f}")
 
+    # the candidates' part: a short list from counted contexts, scored sign by sign with a field (development;
+    # scripts/dev_candidates_sign_by_sign.py, scripts/dev_candidates_in_the_join.py)
+    p = EV / "candidates_sign_by_sign/in_the_join.json"
+    q = EV / "candidates_sign_by_sign/development.json"
+    if p.exists() and q.exists():
+        inj = {(r["arm"], r["log2_tokens"], tuple(r["followers_kept"])): r for r in json.loads(p.read_text())["rows"]}
+        out = {(r["arm"], r["log2_tokens"]): r for r in json.loads(q.read_text())["rows"]}
+        f, c = inj[("field", 22, (16, 32, 64))], inj[("counts", 22, (16, 32, 64))]
+        o = out[("field_m4", 22)]
+        num("CandAmong", 100 * o["sign_among_the_candidates"], "{:.0f}")
+        num("CandCount", o["candidates_mean"], "{:.0f}")
+        num("CandOutside", -o["difference_second_half"], "{:.3f}")
+        num("CandJoin", -f["difference_second_half"], "{:.3f}")
+        num("CandCountsJoin", -c["difference_second_half"], "{:.3f}")
+        num("CandScoring", c["difference_second_half"] - f["difference_second_half"], "{:.3f}")
+        num("CandCost", f["cpu_seconds_part"] / f["cpu_seconds_learner"], "{:.2f}")
+
     # the commit the availability statement points at: the one this build was made from
     try:
         head = subprocess.run(["git", "rev-parse", "--short=10", "HEAD"], cwd=HERE, capture_output=True, text=True, check=True).stdout.strip()

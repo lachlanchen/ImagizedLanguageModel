@@ -186,4 +186,45 @@ theorem view_near_candidates (my mn w b : ℝ) (hm : 0 < my + mn) (hw : 0 ≤ w)
         mul_le_mul_of_nonneg_left h (div_nonneg hw hs.le)
     _ = w / (my + mn + w) := mul_one _
 
+/-- A short list is enough for its own signs. Against the product formed over all the signs, the product formed
+over the candidates gives each candidate at least the first expert's mass on the list times as much. -/
+theorem short_list_keeps [Fintype Y] (p e : Y → ℝ) (K : Finset Y) (hp : ∀ y, 0 ≤ p y) (he : ∀ y, 0 ≤ e y)
+    (hK : 0 < mass (fun z => p z * e z) K) (y : Y) (hy : y ∈ K) :
+    mass p K * (p y * e y / ∑ z, p z * e z) ≤ Overlap.overCandidates p e K y := by
+  have hall : mass (fun z => p z * e z) K ≤ ∑ z, p z * e z := by
+    unfold mass
+    exact Finset.sum_le_univ_sum_of_nonneg (fun z => mul_nonneg (hp z) (he z))
+  have hpos : 0 < ∑ z, p z * e z := lt_of_lt_of_le hK hall
+  have hpK : 0 ≤ mass p K := Finset.sum_nonneg (fun z _ => hp z)
+  have hnum : 0 ≤ p y * e y := mul_nonneg (hp y) (he y)
+  have h1 : p y * e y / ∑ z, p z * e z ≤ p y * e y / mass (fun z => p z * e z) K := by
+    rw [div_le_div_iff hpos hK]
+    exact mul_le_mul_of_nonneg_left hall hnum
+  simp only [Overlap.overCandidates, hy, if_true]
+  calc mass p K * (p y * e y / ∑ z, p z * e z)
+      ≤ mass p K * (p y * e y / mass (fun z => p z * e z) K) := mul_le_mul_of_nonneg_left h1 hpK
+    _ = p y * e y * (mass p K / mass (fun z => p z * e z) K) := by ring
+
+/-- In code length: a candidate costs the short list at most what it costs the product over all the signs, and
+the price of the mass the first expert leaves outside the list. -/
+theorem short_list_loss [Fintype Y] (p e : Y → ℝ) (K : Finset Y) (hp : ∀ y, 0 ≤ p y) (he : ∀ y, 0 ≤ e y)
+    (hK : 0 < mass (fun z => p z * e z) K) (hpK : 0 < mass p K) (y : Y) (hy : y ∈ K) (hpy : 0 < p y * e y) :
+    -Real.log (Overlap.overCandidates p e K y)
+      ≤ -Real.log (p y * e y / ∑ z, p z * e z) + -Real.log (mass p K) := by
+  have h := short_list_keeps p e K hp he hK y hy
+  have hall : mass (fun z => p z * e z) K ≤ ∑ z, p z * e z := by
+    unfold mass
+    exact Finset.sum_le_univ_sum_of_nonneg (fun z => mul_nonneg (hp z) (he z))
+  have hpos : 0 < ∑ z, p z * e z := lt_of_lt_of_le hK hall
+  have hr : 0 < p y * e y / ∑ z, p z * e z := div_pos hpy hpos
+  have hl : 0 < mass p K * (p y * e y / ∑ z, p z * e z) := mul_pos hpK hr
+  have h2 := Real.log_le_log hl h
+  rw [Real.log_mul hpK.ne' hr.ne'] at h2
+  linarith
+
+/-- A sign outside the list is left as the first expert has it: what the second expert says of it is lost. -/
+theorem short_list_outside (p e : Y → ℝ) (K : Finset Y) (y : Y) (hy : y ∉ K) :
+    Overlap.overCandidates p e K y = p y := by
+  simp [Overlap.overCandidates, hy]
+
 end IlmTheory.Candidates
