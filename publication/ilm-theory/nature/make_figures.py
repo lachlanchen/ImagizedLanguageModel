@@ -1197,6 +1197,8 @@ def main():
     write_e66(EV, FIG, num)
     from make_interactions_figure import write as write_interactions
     write_interactions(num)  # what two past signs say of the next one, by distance
+    from make_main_figures import write as write_main
+    write_main(num, N)  # the main text's diagram, reading summary, arithmetic on a token, counts of proofs
     hc = EV / "e66_training_beside_the_mixer/heldout_composition.json"
     if hc.exists():  # what E66's held-out text is made of
         H = json.loads(hc.read_text())
