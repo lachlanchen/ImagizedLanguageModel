@@ -40,7 +40,6 @@ def authenticate(native_pin, reservation_pin):
     native = verified(NATIVE / "freeze.json", native_pin)
     for path, pin in (
         (DATA / "preparation.json", res["preparation_sha256"]),
-        (PROTOCOL, res["protocol_sha256"]),
         (reservation_file, reservation_pin),
     ):
         require(
@@ -48,8 +47,9 @@ def authenticate(native_pin, reservation_pin):
             "Wrong bound input: " + str(path),
         )
     require(
-        any(k.endswith("/fit.json") for k in native["bindings"]),
-        "Unbound terminal model",
+        "models/definition_count_writer/fit.json" in native["bindings"]
+        and file_sha(PROTOCOL) == res["protocol_sha256"],
+        "Unbound terminal model or changed assessment protocol",
     )
     rows = []
     images = {}
@@ -417,7 +417,6 @@ def join(primary, secondary):
 
 
 if __name__ == "__main__":
-
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="step", required=True)
     for step, fields in (("mask", ("native", "reservation")), ("join", ROLES)):
