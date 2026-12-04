@@ -1,0 +1,61 @@
+{
+  "pins": {
+    "references/visual_translation_writer_protocol.md": "9cf8cbc113db8e5a109242bcdee06e3f617ce68a91bfd6fe8b7df96cbe11383c",
+    "references/visual_sentence_translation_assessment_protocol.md": "50ad26dd20cc23df4ed8adcbcd8d478662e311bc90a733a9decd13d47b5c9fe6",
+    "references/visual_translation_partition_protocol.md": "bb3d3ac05c976d576d7b782f7e82a01a9ae64757c50480cef275ce670ce6e422",
+    "references/evidence/visual_translation_partition/partition.json": "8a4607bbca31370e74cb2432198a1a64da6b5bcb0e807f49af6d8e5d47d91ff0",
+    "references/evidence/visual_sentence_translation_assessment/reservation.json": "bf63b0e50113bcfb9a8d0de9dcd9321b0ef0366dd7d5907c4f2fb51d25c59b92",
+    "references/evidence/bilingual_sentence_supervision/cache_result/complete.json": "8caa533ad8d76f48749162df4f38aa7c94955f8b3133367920169cfed3bf3123",
+    "references/evidence/visual_translation_partition/fit.ids.jsonl.gz": "ee23b1faccde1e0c84e0f774cbec99c8bcab5dfc24766ad1050f5bec3f7edfe6",
+    "scripts/train_visual_translation_writer.py": "1bbeef1d807a221d39daff47c61cd8b5cc1a6f1bf549f628c4879a1696ac848b",
+    "scripts/etym/visual_translation_partition.py": "eaa7df5eb8e793d957077c50f13f515c8dc563d8ea40a92ee1efdea72f94ed22",
+    "scripts/etym/cache_bilingual_sentence_targets.py": "308f4311b481992b6d986b7c351e6c17cd931cfbc6571efeb7b3ca00a0955578",
+    "scripts/etym/bilingual_sentence_supervision.py": "370486dec11d1d0edd8c28975c1420e7af897373017996d4863c06782e972af6",
+    "ilm/visual_lm/usage_writer.py": "5dee2d6fdb5de6cae983f8ef41c8dc7054e35be4409e0a59fc0f37af99753a68",
+    "ilm/visual_lm/translation_writer.py": "c57491cf9606f7172f46c69fb6fe1bef33321e5249c5c92d189b7aa9b17052ee",
+    "scripts/write_visual_usage.py": "86fd3d68c29d30bc41f2c77df40e61e690efa45e630eec560a85244e31bda3c0",
+    "scripts/write_visual_translation.py": "6af9e2575c0b134c9625bfa854be89a47b1c92c276040d9d4984c94108bd3e3a",
+    "scripts/train_visual_cue_writer.py": "7508273708767d2cd14512b88cb70fe0b982a4e4ce5604546acf46b508b40271",
+    "models/visual_translation_writer/fit_index.jsonl.gz": "bcbd263335c71dd13e036af71bca25c1e59e8fce976858485753b113d58a2136"
+  },
+  "fit_sha256": {
+    "genuine": "1f1b6c604c2eef758a2fd13be566c0284c3d84c9decbb0f0a41ae4308fd80215",
+    "permuted": "5272db060d6a9a8af2ae0d817ba55c3748669165ad39bb8024e8bffcc1fd132c"
+  },
+  "weights_sha256": {
+    "genuine": "fb83647a851642e2af2e872c12e8b3037f6bd57cb3cb6cfb413549aed562b91f",
+    "permuted": "5aad99e9ac049885563fdccbbe6f765e5293ccbcbc8bd85edcee15c9c99f891f"
+  },
+  "initial_sha256": "724c6aa905052876f0be35c3e0d78ed9403fd0fa447632f82f1e27b5fac354ac",
+  "schedule_sha256": "3720d9f66a36c81a2d17c36780661b8730e3362977a8d84d4baa78ab36a2ef85",
+  "cohort": {
+    "rows": 59898,
+    "domains": {
+      "tatoeba": 31181,
+      "kaikki": 28717
+    },
+    "distinct_source_surfaces": 55671,
+    "distinct_target_surfaces": 45040,
+    "distinct_cache_indices": 45040,
+    "source_weight_sum": 55671.0,
+    "target_events": 1925020,
+    "fixed_rows": 3,
+    "same_vector_index": 7,
+    "same_target_surface": 7,
+    "ordered_true_vector_sha256": "15f0e818eb8fa6f29302b8ddba0cf0eb5afe60bbb34873725019a037e5f6ce63",
+    "ink_shapes": 5736,
+    "output_shapes": 120
+  },
+  "steps_per_arm": 7488,
+  "epochs_per_arm": 8,
+  "active_seconds_total": 270.7834284035489,
+  "first_fit_replay": {
+    "genuine.npy": "70a5cc0299d13aff1dd2183f16b783d56854d21917be43bed2d2169be9da98ab",
+    "genuine.png": "0d9e12989ba7cf92e6dd2745aff1ee08c72129a65e645efe5251f7a63bca718b",
+    "permuted.json": "58a4dc611a3c38755a5c3c96d28ef1a080dd0f181f372bf576547d7d3f96984b",
+    "permuted.png": "147aa3cfe569e180cd12b1f7a1d8333e2e924886cd5d726b49e29fd2eeb54d04",
+    "source.png": "e6877ad41bfcba0aa62fbebdd904962bddba4dced1b8853defa76e1213c46dd0",
+    "genuine.json": "51bac1fd216235733d9831f980e2bbee9cc6cf78faa05d4e9f72d82e07f076d6",
+    "permuted.npy": "a0dc167bbd7b14163c98fed12582bca9f25b1d5793fdacc94bda79a4690a2633"
+  }
+}
