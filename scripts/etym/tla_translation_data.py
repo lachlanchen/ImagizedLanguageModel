@@ -16,8 +16,8 @@ from PIL import Image, ImageDraw, ImageFont
 import regex
 
 ROOT = Path(__file__).resolve().parents[2]
-PUBLIC = ROOT / "references/evidence/tla_translation_data"
-PRIVATE = ROOT / "artifacts/tla_translation_data"
+PUBLIC = ROOT / "references/evidence/tla_translation_data_64"
+PRIVATE = ROOT / "artifacts/tla_translation_data_64"
 RECEIPT = PUBLIC / "preparation.json"
 PROTOCOL = ROOT / "references/tla_translation_data_protocol.md"
 FONTS = {
@@ -27,6 +27,7 @@ FONTS = {
         ("target", "NotoSans-Regular.ttf"),
     )
 }
+AMENDMENT = ROOT / "references/tla_translation_data_amendment.md"
 WHITE = bytes(1024)
 
 
@@ -220,7 +221,8 @@ def checked(name, private=False):
     info = json.loads(RECEIPT.read_bytes())
     check(
         info["api_sha256"] == file_hash(__file__)
-        and info["protocol_sha256"] == file_hash(PROTOCOL),
+        and info["protocol_sha256"] == file_hash(PROTOCOL)
+        and info["amendment_sha256"] == file_hash(AMENDMENT),
         "Changed codec or registration",
     )
     path = (PRIVATE if private else PUBLIC) / name

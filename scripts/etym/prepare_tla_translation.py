@@ -17,6 +17,9 @@ CREDIT = {
     "earlier_egyptian": "tla_earlier_egyptian.jsonl",
     "late_egyptian": "tla_late_egyptian.jsonl",
 }
+ORIGINAL_RELEASE = d.ROOT / "references/evidence/tla_translation_data"
+ORIGINAL_SHA = "26aaaa9412c443d13acf0ef9511a4afe02b7a1d6560059cf0786480aa7298b56"
+AMENDMENT_SHA = "e28e642b47d11d5d8a799d150295947b6d78391e4126d4ce6dcb9a68e906236c"
 SCHEMA = {
     "hieroglyphs",
     "transliteration",
@@ -58,7 +61,10 @@ def group_keys(w):
 
 
 def original(name):
-    for p in (d.ROOT / "data/etym/raw" / name, d.PRIVATE / "upstream" / name):
+    for p in (
+        d.ROOT / "data/etym/raw" / name,
+        d.ROOT / "artifacts/tla_translation_data/upstream" / name,
+    ):
         if p.is_file():
             return p
     raise FileNotFoundError(name)
@@ -101,6 +107,11 @@ class Components:
 
 def prepare():
     assert d.file_hash(CORPUS) == CORPUS_SHA and d.file_hash(d.PROTOCOL) == PROTOCOL_SHA
+    assert d.file_hash(d.AMENDMENT) == AMENDMENT_SHA
+    assert d.file_hash(ORIGINAL_RELEASE / "preparation.json") == ORIGINAL_SHA
+    original_files = json.loads((ORIGINAL_RELEASE / "preparation.json").read_bytes())[
+        "files"
+    ]
     rows = []
     pool = {}
     fg = Components()
@@ -198,7 +209,7 @@ def prepare():
     )
     panels = {"dev": [], "test": []}
     splits = {c: "train" for c in components}
-    for i, c in enumerate(ordered[:256]):
+    for i, c in enumerate(ordered[:128]):
         split = ("dev", "test")[i % 2]
         row = min(
             components[c],
@@ -267,6 +278,20 @@ def prepare():
                     refs.append(dict(id=r["id"], entries=entries))
             ledger(stage / (split + ".sources.jsonl.gz"), sources)
             ledger(stage / (split + ".references.jsonl.gz"), refs)
+            name = split + ".sources.jsonl.gz"
+            assert d.file_hash(ORIGINAL_RELEASE / name) == original_files[name]
+            assert (
+                list(d.records(stage / name))
+                == list(d.records(ORIGINAL_RELEASE / name))[:64]
+            )
+            name = split + ".sources.zip"
+            assert d.file_hash(ORIGINAL_RELEASE / name) == original_files[name]
+            with ZipFile(ORIGINAL_RELEASE / name) as old, ZipFile(
+                stage / name
+            ) as current:
+                assert all(
+                    old.read(s["member"]) == current.read(s["member"]) for s in sources
+                )
             rosters[split] = dict(
                 panel=len(selected),
                 all_eligible_in_components=sum(
@@ -303,6 +328,8 @@ def prepare():
         assert all(n == 0 for v in intersections.values() for n in v.values())
         receipt = dict(
             protocol_sha256=PROTOCOL_SHA,
+            amendment_sha256=AMENDMENT_SHA,
+            original_preparation_sha256=ORIGINAL_SHA,
             code_sha256=d.file_hash(__file__),
             api_sha256=d.file_hash(d.__file__),
             corpus_sha256=CORPUS_SHA,
