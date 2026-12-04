@@ -7095,6 +7095,54 @@
    "doc": "Repeated tiles can produce two witnesses with the same anchor and different frames.",
    "statement": "theorem repeated_tile_has_two_addresses : let W : Finset (List ℕ)",
    "audited": true
+  },
+  {
+   "id": "gloss_margin_change",
+   "module": "GlossTransfer",
+   "kind": "theorem",
+   "doc": "Only displacement along the difference of the fixed glosses changes the signed margin.",
+   "statement": "theorem gloss_margin_change (u v a b : E) : glossMargin v a b - glossMargin u a b = ⟪v - u, a - b⟫",
+   "audited": true
+  },
+  {
+   "id": "paired_transfer_iff",
+   "module": "GlossTransfer",
+   "kind": "theorem",
+   "doc": "Exact simultaneous strict correctness. The second usage prefers the opposite candidate.",
+   "statement": "theorem paired_transfer_iff (u₁ u₂ v₁ v₂ a b : E) : (0 < glossMargin v₁ a b ∧ 0 < glossMargin v₂ b a) ↔ (-glossMargin u₁ a b < ⟪v₁ - u₁, a - b⟫ ∧ ⟪v₂ - u₂, a - b⟫ < glossMargin u₂ b a)",
+   "audited": true
+  },
+  {
+   "id": "paired_transfer_of_norm_bounds",
+   "module": "GlossTransfer",
+   "kind": "theorem",
+   "doc": "Bounding each displacement by its own teacher margin keeps both choices strictly correct.",
+   "statement": "theorem paired_transfer_of_norm_bounds (u₁ u₂ v₁ v₂ a b : E) (h₁ : ‖v₁ - u₁‖ * ‖a - b‖ < glossMargin u₁ a b) (h₂ : ‖v₂ - u₂‖ * ‖b - a‖ < glossMargin u₂ b a) : 0 < glossMargin v₁ a b ∧ 0 < glossMargin v₂ b a",
+   "audited": true
+  },
+  {
+   "id": "projected_query_ties",
+   "module": "GlossTransfer",
+   "kind": "theorem",
+   "doc": "For distinct gloss vectors the displayed perturbation gives an exact tie.",
+   "statement": "theorem projected_query_ties (u d : E) (hd : d ≠ 0) : ⟪tieQuery u d, d⟫ = 0",
+   "audited": true
+  },
+  {
+   "id": "projected_tie_distance",
+   "module": "GlossTransfer",
+   "kind": "theorem",
+   "doc": "The ambient distance to this tie is the absolute teacher margin divided by the gloss distance.",
+   "statement": "theorem projected_tie_distance (u d : E) (hd : d ≠ 0) : ‖tieQuery u d - u‖ = |⟪u, d⟫| / ‖d‖",
+   "audited": true
+  },
+  {
+   "id": "projection_nearest_tie",
+   "module": "GlossTransfer",
+   "kind": "theorem",
+   "doc": "Every ambient perturbation that reaches a tie is at least as long as the displayed projection.",
+   "statement": "theorem projection_nearest_tie (u v d : E) (hd : d ≠ 0) (hv : ⟪v, d⟫ = 0) : ‖tieQuery u d - u‖ ≤ ‖v - u‖",
+   "audited": true
   }
  ],
  "edges": [
@@ -9105,9 +9153,21 @@
   {
    "source": "fixed_anchor_iff",
    "target": "panel_ceilings"
+  },
+  {
+   "source": "gloss_margin_change",
+   "target": "paired_transfer_iff"
+  },
+  {
+   "source": "stable_of_margin",
+   "target": "paired_transfer_of_norm_bounds"
+  },
+  {
+   "source": "projected_tie_distance",
+   "target": "projection_nearest_tie"
   }
  ],
- "audited": 887,
+ "audited": 893,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9173,6 +9233,7 @@
   "EditUtility",
   "RasterEscape",
   "UsageContrast",
-  "WordFrame"
+  "WordFrame",
+  "GlossTransfer"
  ]
 }

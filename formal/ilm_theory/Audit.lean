@@ -903,3 +903,9 @@ open IlmTheory
 #print axioms IlmTheory.WordFrame.expressible_iff
 #print axioms IlmTheory.WordFrame.panel_ceilings
 #print axioms IlmTheory.WordFrame.repeated_tile_has_two_addresses
+#print axioms IlmTheory.GlossTransfer.gloss_margin_change
+#print axioms IlmTheory.GlossTransfer.paired_transfer_iff
+#print axioms IlmTheory.GlossTransfer.paired_transfer_of_norm_bounds
+#print axioms IlmTheory.GlossTransfer.projected_query_ties
+#print axioms IlmTheory.GlossTransfer.projected_tie_distance
+#print axioms IlmTheory.GlossTransfer.projection_nearest_tie

@@ -1,0 +1,45 @@
+{
+  "toolchain": "leanprover/lean4:v4.12.0",
+  "baseline_graph_commit": "0180856b84e54d7a82fa6fdf55ab35021e345bc4",
+  "prior_nodes": 887,
+  "prior_edges": 501,
+  "prior_audit_bytes": 84835,
+  "previous_graph_and_audit_preserved": true,
+  "public_theorems": 893,
+  "audited_theorems": 893,
+  "graph_edges": 504,
+  "public_modules": 65,
+  "new_theorems": [
+    "gloss_margin_change",
+    "paired_transfer_iff",
+    "paired_transfer_of_norm_bounds",
+    "projected_query_ties",
+    "projected_tie_distance",
+    "projection_nearest_tie"
+  ],
+  "axioms_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "no_sorryAx": true,
+  "synthetic_checks": {
+    "tests": 3,
+    "random_normalized_pairs": 64,
+    "strict_pair_outcomes": 4,
+    "production_scorer": "score() on synthetic vectors only; includes a tie and a correct assignment"
+  },
+  "sha256": {
+    "formal/ilm_theory/IlmTheory/GlossTransfer.lean": "e0b7565da109eff1b0fc0e96d15b5a5d71a9d826dfc652ace23b683748bddecd",
+    "formal/ilm_theory/Audit.lean": "b2646c9a27cd7c8385a52b1b786d4f6086733ba8a29ed0588223ef8e3256f429",
+    "formal/ilm_theory/IlmTheory.lean": "32c279954077a857b5a2fb0474768cade2ca9ce75684ae22dd9f90f860d4279e",
+    "formal/ilm_theory/IlmTheory/Graph.lean": "16c9b6481fb4271d88eef9d240ca2f2c1318b9291e659c605e64ba08c3295c92",
+    "formal/ilm_theory/lean-toolchain": "e6930c662006db4d6dc76c651d60a608e4f6a18bcfd53e6b0167d70a125285d5",
+    "references/evidence/ilm_theory_axioms.txt": "311546ccd9d54246b092c26112777ffdf41c94d6e8dcf8f0f43573cd9a8de764",
+    "references/evidence/dynamics/lean_graph.json": "0ffb3270177afc28c3034177a7b5fdd838f95beedb587a71c76704da455f2ca4",
+    "scripts/lean_graph.py": "db576481e8031f8c005df655b3c606a47f25bf6cb680b5543508d7e68eff3f42",
+    "references/bilingual_sentence_supervision_protocol.md": "0ff0fe2ac75798f08945e2572c8a50b3441639d16c10ac0dde076c1988481821",
+    "scripts/etym/probe_bilingual_sentence_teacher.py": "eba7c3024aa5d633bad9f53f3eceb1f4c0951347aa29a2cbdf4ac1b15b794fee",
+    "tests/test_gloss_transfer_margin.py": "2954035f8cac8d6218cd9f7863b89c3499739602a0a5bd942d16abe67db2b3b6"
+  }
+}

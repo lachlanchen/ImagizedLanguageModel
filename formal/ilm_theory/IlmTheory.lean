@@ -63,3 +63,4 @@ import IlmTheory.EditUtility
 import IlmTheory.RasterEscape
 import IlmTheory.UsageContrast
 import IlmTheory.WordFrame
+import IlmTheory.GlossTransfer
