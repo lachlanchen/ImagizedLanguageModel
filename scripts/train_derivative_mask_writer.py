@@ -1,7 +1,6 @@
 """Train one registered conditional denoiser using only family-held training images."""
 import argparse
 from collections import Counter
-import fcntl
 import gzip
 from hashlib import sha256
 import json
@@ -18,6 +17,7 @@ from ilm import derivative_ink as ink
 from ilm.derivative_mask_writer import (MAX_SOURCE, MAX_TARGET, Network, Writer,
                                         source_addresses, source_words)
 from scripts.observe_derivative_board_energy import difference, snapshot
+from scripts.derivative_training_reservation import reserve
 
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -125,7 +125,7 @@ def run(args):
               Path(data.__file__).resolve(),ROOT/"references/evidence/affix_definition_data/fit.jsonl.gz",
               ROOT/"references/evidence/derivative_mask_projection/result.json",
               ROOT/"scripts/observe_derivative_board_energy.py", ROOT/"scripts/measure_writer_energy.py",
-              ROOT/"scripts/with_ilm_gpu"]:
+              ROOT/"scripts/derivative_training_reservation.py", ROOT/"scripts/with_ilm_gpu"]:
         binding[str(p.relative_to(ROOT))]=digest(p)
     if ck.exists():
         if not args.resume: raise FileExistsError("Checkpoint exists; explicitly resume verified sweep")
@@ -221,13 +221,5 @@ if __name__=="__main__":
     p.add_argument("--resume",action="store_true")
     args=p.parse_args()
     if os.environ.get("CUDA_VISIBLE_DEVICES")!="0": raise RuntimeError("Select physical GPU0")
-    with (ROOT/"artifacts/ilm_gpu0.lock").open("a") as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        priority=ROOT/"artifacts/e66b_like_text/visual_priority.json"
-        with priority.open("x") as claim:
-            claim.write(json.dumps(dict(reason="Pictured derivative definitions",pid=os.getpid())))
-            claim.flush()
-            try: run(args)
-            finally:
-                if priority.exists() and priority.stat().st_ino==os.fstat(claim.fileno()).st_ino:
-                    priority.unlink()
+    with reserve(ROOT/"artifacts"):
+        run(args)
