@@ -1,0 +1,263 @@
+{
+  "score_sha256": "9f7f3e96dbe618fbbdb06d3b0b6e75fecb46c245828994a5a8e767c62c026c1a",
+  "ledger_sha256": "e0c457341dac0384084e5df48cdb90c934da25234e7a7b77d934f380df5b4937",
+  "native_sha256": "7bdd4afd0c5eab766ed27f679e669ed440912a966348326329e37e88bd82d2dd",
+  "data_sha256": "fae4324199ace8bfaf238057e0b5dfc7343f52cb589947fa01e6c1dcdb117523",
+  "implementation_sha256": "c2c719abdd1e6d82ee720b452c97fb53870398ca4e9a6d49a16e2ae90c6a022e",
+  "distinct_training_base_clues": 4008,
+  "full": {
+    "dev": {
+      "rows": 699,
+      "families": 422,
+      "senses": 1183,
+      "cells_with_eos": 60654,
+      "word_decisions": 11108,
+      "arms": {
+        "ordered": {
+          "bits": 135279.74247391196,
+          "bits_per_cell": 2.230351542749233,
+          "equal_family_bpc": 1.9937394493632872
+        },
+        "bag": {
+          "bits": 135759.81922845,
+          "bits_per_cell": 2.238266548429617,
+          "equal_family_bpc": 2.0030162299298286
+        },
+        "exchanged": {
+          "bits": 139045.78132906905,
+          "bits_per_cell": 2.29244207025207,
+          "equal_family_bpc": 2.1016474749474128
+        },
+        "plain": {
+          "bits": 133198.3691494807,
+          "bits_per_cell": 2.1960360264694945,
+          "equal_family_bpc": 2.009988778357762
+        }
+      },
+      "comparisons": {
+        "bag": {
+          "ordered_saves_bpc": 0.009276780566541448,
+          "ci95": [
+            0.0008529734780660782,
+            0.017837932777331166
+          ]
+        },
+        "exchanged": {
+          "ordered_saves_bpc": 0.10790802558412566,
+          "ci95": [
+            0.07956919221229823,
+            0.13843033526140713
+          ]
+        },
+        "plain": {
+          "ordered_saves_bpc": 0.01624932899447477,
+          "ci95": [
+            -0.012901582915021914,
+            0.0468258540196352
+          ]
+        }
+      }
+    },
+    "test": {
+      "rows": 641,
+      "families": 397,
+      "senses": 1018,
+      "cells_with_eos": 50113,
+      "word_decisions": 9325,
+      "arms": {
+        "ordered": {
+          "bits": 113071.710107182,
+          "bits_per_cell": 2.2563348853028558,
+          "equal_family_bpc": 2.07215730855817
+        },
+        "bag": {
+          "bits": 113765.17979007289,
+          "bits_per_cell": 2.270173004810586,
+          "equal_family_bpc": 2.0890838371758655
+        },
+        "exchanged": {
+          "bits": 115857.40553128698,
+          "bits_per_cell": 2.311923164274479,
+          "equal_family_bpc": 2.1612925248236374
+        },
+        "plain": {
+          "bits": 111000.28947426449,
+          "bits_per_cell": 2.21499988973449,
+          "equal_family_bpc": 2.0740122142252075
+        }
+      },
+      "comparisons": {
+        "bag": {
+          "ordered_saves_bpc": 0.016926528617695752,
+          "ci95": [
+            0.009214715516227557,
+            0.02489621677758456
+          ]
+        },
+        "exchanged": {
+          "ordered_saves_bpc": 0.08913521626546711,
+          "ci95": [
+            0.0628365249691197,
+            0.11765419764937816
+          ]
+        },
+        "plain": {
+          "ordered_saves_bpc": 0.0018549056670373086,
+          "ci95": [
+            -0.025594604041914694,
+            0.03149463851108097
+          ]
+        }
+      }
+    }
+  },
+  "full_gate": false,
+  "excluded_train_clue_senses": {
+    "dev": {
+      "rows": 11,
+      "families": 6,
+      "senses": 30,
+      "cells_with_eos": 1580,
+      "word_decisions": 282,
+      "distinct_targets": 29
+    },
+    "test": {
+      "rows": 9,
+      "families": 3,
+      "senses": 23,
+      "cells_with_eos": 1018,
+      "word_decisions": 197,
+      "distinct_targets": 23
+    }
+  },
+  "without_training_base_clues": {
+    "dev": {
+      "rows": 688,
+      "families": 416,
+      "senses": 1153,
+      "cells_with_eos": 59074,
+      "word_decisions": 10826,
+      "arms": {
+        "ordered": {
+          "bits": 131658.87734360623,
+          "bits_per_cell": 2.2287110631344795,
+          "equal_family_bpc": 1.9834644399250319
+        },
+        "bag": {
+          "bits": 132122.8936676462,
+          "bits_per_cell": 2.236565894770054,
+          "equal_family_bpc": 1.9927458280723622
+        },
+        "exchanged": {
+          "bits": 135313.8431201658,
+          "bits_per_cell": 2.2905820347389003,
+          "equal_family_bpc": 2.092036137671985
+        },
+        "plain": {
+          "bits": 129710.93825455906,
+          "bits_per_cell": 2.1957365042922277,
+          "equal_family_bpc": 2.0015610621921023
+        }
+      },
+      "comparisons": {
+        "bag": {
+          "ordered_saves_bpc": 0.00928138814733052,
+          "ci95": [
+            0.0008837351105084697,
+            0.017790407579074477
+          ]
+        },
+        "exchanged": {
+          "ordered_saves_bpc": 0.10857169774695305,
+          "ci95": [
+            0.07958991225794156,
+            0.13911530234666955
+          ]
+        },
+        "plain": {
+          "ordered_saves_bpc": 0.01809662226707039,
+          "ci95": [
+            -0.010855924411944239,
+            0.04884026629352811
+          ]
+        }
+      }
+    },
+    "test": {
+      "rows": 632,
+      "families": 394,
+      "senses": 995,
+      "cells_with_eos": 49095,
+      "word_decisions": 9128,
+      "arms": {
+        "ordered": {
+          "bits": 110758.562545543,
+          "bits_per_cell": 2.256004940330848,
+          "equal_family_bpc": 2.068181338166138
+        },
+        "bag": {
+          "bits": 111461.21373297287,
+          "bits_per_cell": 2.270317012587287,
+          "equal_family_bpc": 2.0850286083377543
+        },
+        "exchanged": {
+          "bits": 113491.1803556662,
+          "bits_per_cell": 2.311664738887182,
+          "equal_family_bpc": 2.156464280941201
+        },
+        "plain": {
+          "bits": 108816.58136217862,
+          "bits_per_cell": 2.2164493606717306,
+          "equal_family_bpc": 2.0709709051535814
+        }
+      },
+      "comparisons": {
+        "bag": {
+          "ordered_saves_bpc": 0.016847270171616503,
+          "ci95": [
+            0.009052516358007112,
+            0.024981946198839085
+          ]
+        },
+        "exchanged": {
+          "ordered_saves_bpc": 0.08828294277506354,
+          "ci95": [
+            0.06224140401351996,
+            0.11627725778075561
+          ]
+        },
+        "plain": {
+          "ordered_saves_bpc": 0.0027895669874438496,
+          "ci95": [
+            -0.02456516003163413,
+            0.032262137001713764
+          ]
+        }
+      }
+    }
+  },
+  "sensitivity_gate": false,
+  "max_absolute_row_bits_drift": {
+    "ordered": 2.2737367544323206e-13,
+    "bag": 6.821210263296962e-13,
+    "exchanged": 2.2737367544323206e-13,
+    "plain": 4.547473508864641e-13
+  },
+  "max_absolute_published_statistic_drift": {
+    "dev": {
+      "bits": 2.3283064365386963e-10,
+      "bits_per_cell": 3.9968028886505635e-15,
+      "equal_family_bpc": 0,
+      "paired_mean": 1.0408340855860843e-17,
+      "ci95": 4.163336342344337e-17
+    },
+    "test": {
+      "bits": 1.6007106751203537e-10,
+      "bits_per_cell": 3.1086244689504383e-15,
+      "equal_family_bpc": 4.440892098500626e-16,
+      "paired_mean": 6.938893903907228e-18,
+      "ci95": 2.7755575615628914e-17
+    }
+  },
+  "scope": "Internal original-FIT subdivisions. Native input/target addresses and denominators checked. Frozen per-sense bits are the inputs to this independent statistical recount."
+}
