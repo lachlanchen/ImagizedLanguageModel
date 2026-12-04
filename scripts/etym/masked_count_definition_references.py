@@ -20,8 +20,8 @@ RESERVATION = (
 RESERVATION_SHA256 = "d16160b394fa70f6cfc15a0dffeeaab82883cde57db3c4cef59ac700da398308"
 NATIVE = src.PUBLIC.with_name("masked_count_definition")
 MODEL = src.data.ROOT / "models/masked_count_definition/fit.json"
-AUTOREGRESSIVE = src.data.ROOT / "models/definition_count_writer/fit.json"
-AR_SHA256 = "e60b0ef915067f88914d6967d842f886116324cb5d815074616cede5e553650d"
+AUTOREGRESSIVE = src.data.ROOT / "models/full_definition_count/fit.json"
+AR_SHA256 = "27333c69e90fbd255051ef68635556e4069557063692df02825ca2a9c91bc9b1"
 KEYS = ("id", "group", "split", "ordinal")
 ARMS = {"infill", "left", "autoregressive"}
 
