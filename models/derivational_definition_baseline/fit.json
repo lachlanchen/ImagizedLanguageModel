@@ -1,0 +1,109 @@
+{
+  "bindings": {
+    "references/evidence/affix_definition_data/preparation.json": "0d3ab9c2bd81e13a13923ebc5ea8a5dbd58639430601f89d956fe5d7019f1dc6",
+    "references/evidence/visual_derivative_assessment/reservation.json": "ddb3ffb68e66ff37994900fbd69ecd6e7002720f9c9ceee925b6f9c49ad614c4",
+    "references/evidence/visual_derivative_qwen/requests.json": "ef4362b4c6e9c9cac3c4594199bc06d5dc32bba4df986f160dd3c26f5c3ace57",
+    "references/derivational_definition_baseline_protocol.md": "012ce388edaa2fc8e64b939f86071264054125c730d6f150f0f44e686c372d2f",
+    "scripts/etym/affix_definition_data.py": "d720d718a0d1abd4372163a00971e9eb086ff508669147a9a0894d6ba8c22992",
+    "ilm/derivative_ink.py": "754328a8dbff3ccd5fd1dad84d32ac4b93e6b73c6ffe4821e6db97ac3bad3140",
+    "ilm/derivational_definition_baseline.py": "1f18e2c3c3d611c6aa597414da1d0163ff553435d6702a866ac6c2b0c0d5dc6f",
+    "scripts/fit_derivational_definition_baseline.py": "9c66558e1bad50989c2eedd7e014340b17590e47a752c4706f30404bd4070ded",
+    "scripts/write_derivational_definition.py": "61086f354c1e36a98aa4d017d58dee0617e4ff48b9ae9d1957e470390a6ce751",
+    "tests/test_derivational_definition_baseline.py": "b9ee9f2064b29ada3fe0bfb98da0ba442929b019db5912a8ca0cb8bcb8f9cdc3",
+    "references/evidence/affix_definition_data/fit.jsonl.gz": "3a6cb8144579c9f9ae662101a8a837c89b9b5c636279357a53a1bd0664810788"
+  },
+  "files": {
+    "model.json.gz": "5aaca40ece1bede04a0cd5f7de4773d36aaf5ebcefbfeba3b22d2983e1ec0ea6",
+    "WORDNET-LICENSE.txt": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f"
+  },
+  "evidence": {
+    "fit.images.jsonl.gz": "dd8e3f1b0ec0198bb5666a89db090e416e280ea981d90acaa1aa41a498d0e232",
+    "validation.json.gz": "1987afaaf840212008265e9baf5453ca5153376cd1964e2a841da10df99515d4",
+    "replay.json": "31655cb5599cca5b67e54038b318321056dd1990e59d88496fb8850e1c8d31a8"
+  },
+  "fit_rows": 7754,
+  "fit_families": 4488,
+  "fit_affixes": 577,
+  "attested_targets": 13019,
+  "actual_target_surfaces": 11597,
+  "programs": 11347,
+  "dynamic_rows": 3748,
+  "atom_fields": {
+    "literal": 15651,
+    "base": 3979,
+    "base_gloss": 638,
+    "head": 311
+  },
+  "validation_queries": 512,
+  "validation": {
+    "global": "common",
+    "affixes": {
+      "-ly": "common",
+      "-er": "vote",
+      "-ness": "common",
+      "-ity": "common",
+      "-ment": "nearest",
+      "-ion": "common",
+      "un-": "common",
+      "-ed": "common",
+      "-y": "nearest",
+      "-ic": "common",
+      "-ing": "donor_program",
+      "-ist": "common",
+      "-less": "common"
+    }
+  },
+  "global_validation_scores": [
+    0.13260487432896556,
+    0.14807622123240421,
+    0.1593126035436297,
+    0.15153226978167134
+  ],
+  "policies": [
+    "nearest",
+    "donor_program",
+    "common",
+    "vote"
+  ],
+  "wall_s": 20.683234333992004,
+  "cpu_s": 19.379409367999997,
+  "source_qa_and_induction_s": 16.277038191445172,
+  "indexing_validation_s": 2.6351239532232285,
+  "latency": {
+    "nearest": {
+      "cold_cli_wall_s": 0.6362109454348683,
+      "warm_n": 32,
+      "warm_median_s": 0.0036820797249674797,
+      "warm_sum_s": 0.11627250164747238
+    },
+    "transfer": {
+      "cold_cli_wall_s": 0.6593120200559497,
+      "warm_n": 32,
+      "warm_median_s": 0.0030746585689485073,
+      "warm_sum_s": 0.09722167439758778
+    }
+  },
+  "cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "4294967296",
+    "memory.peak": "254271488",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "cpu.stat": "usage_usec 20955212\nuser_usec 20700136\nsystem_usec 255075\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 210\nnr_throttled 1\nthrottled_usec 634\nnr_bursts 0\nburst_usec 0"
+  },
+  "cpu_affinity": [
+    5
+  ],
+  "maxrss_kib": 143512,
+  "packages": {
+    "python": "3.10.13",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pillow": "10.4.0"
+  },
+  "fonts": {
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf": "c805f9436dbc268644c1d9584f01a601a653e028e08fd74b9b949f6cf8304d88",
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+  },
+  "model_bytes": 1375893
+}

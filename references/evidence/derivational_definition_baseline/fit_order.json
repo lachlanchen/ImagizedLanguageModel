@@ -1,0 +1,48 @@
+{
+  "clock": "Unix UTC seconds",
+  "gpu": {
+    "unit": "ilm-derivative-mask-fit-v1.service",
+    "invocation": "e102e3a71ce242fdb2a6235c1f4a2fc8",
+    "launched": 1796400645.5087717,
+    "exit": {
+      "INVOCATION_ID": "e102e3a71ce242fdb2a6235c1f4a2fc8",
+      "SERVICE_RESULT": "success",
+      "EXIT_CODE": "exited",
+      "EXIT_STATUS": "0",
+      "time": 1796400712.619926,
+      "unit": "ilm-derivative-mask-fit-v1.service",
+      "marker_cleanup": "no outstanding claim",
+      "cgroup": {
+        "memory.peak": "1951612928",
+        "memory.swap.peak": "0",
+        "cpu.stat": "usage_usec 64783744\nuser_usec 62622350\nsystem_usec 2161394\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 671\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+      },
+      "fit_sha256": "e35f755dfe4550c24ff6cf73eaf5fac8fa0489bd3dcca7b919bd3cad093c16be"
+    },
+    "exit_sha256": "5c4e4a22e1cff7f6620c62971c43587afe6e6262d2336e9a5d5b5f6b4928e559",
+    "launch_sha256": "fad9002833e6c493618536da4b276015df1c0ea9d8a08f04f30ecde28eca3481"
+  },
+  "cpu": {
+    "unit": "ilm-derivational-definition-fit-v1.service",
+    "invocation": "31372aa420624df7b626afc0400abd64",
+    "launched": 1796400764.1248841,
+    "child_finished": 1796400785.0813096,
+    "systemd_exit": {
+      "INVOCATION_ID": "31372aa420624df7b626afc0400abd64",
+      "SERVICE_RESULT": "success",
+      "EXIT_CODE": "exited",
+      "EXIT_STATUS": "0",
+      "unit": "ilm-derivational-definition-fit-v1.service",
+      "fit_sha256": "03212b1189b7c4c77187229b2ca342692cff10e4be34d922628a1e63af24debf",
+      "time": 1796400785.1207712,
+      "predecessor_fit_sha256": "e35f755dfe4550c24ff6cf73eaf5fac8fa0489bd3dcca7b919bd3cad093c16be",
+      "causal_receipt_sha256": "042022b20e72d81e11256ce7c65f949763773374da19e55e0a4afbe1cd0a31d3",
+      "cgroup": {
+        "memory.peak": "254271488",
+        "memory.swap.peak": "0",
+        "cpu.stat": "usage_usec 21034235\nuser_usec 20764155\nsystem_usec 270080\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 211\nnr_throttled 1\nthrottled_usec 634\nnr_bursts 0\nburst_usec 0"
+      }
+    }
+  },
+  "fit_sha256": "03212b1189b7c4c77187229b2ca342692cff10e4be34d922628a1e63af24debf"
+}
