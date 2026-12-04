@@ -1,0 +1,736 @@
+{
+ "what": "Bits per token on held-out lines by place in the passage: a network of E66b and the frozen learner of E79 on the same tokens. A passage is a line. By place in the passage only targets whose passage began inside the network's window are counted (and not the first passage of a part). Intervals resample passages. Nothing is run again: both readings were kept by their runs.",
+ "data": "artifacts/e66b_like_text/B",
+ "network": "artifacts/e66b_like_text/setting_B/plain/evals/step_00108908.npz",
+ "learner": "artifacts/e79_station/table_25/evals/at_339389076.npz",
+ "seq": 512,
+ "line_end": 201,
+ "parts": {
+  "dev": {
+   "tokens": 65535,
+   "passages": 782,
+   "counted_by_place_in_passage": 48103,
+   "all": {
+    "network": 2.9646,
+    "learner": 4.9789
+   },
+   "where_counted": {
+    "network": 2.8959,
+    "learner": 4.9599
+   },
+   "by_tokens_of_the_passage_before": [
+    {
+     "tokens_before": [
+      0,
+      0
+     ],
+     "tokens": 782,
+     "share": 0.0163,
+     "network": 4.3721,
+     "learner": 7.9838,
+     "learner_minus_network": 3.6116,
+     "interval_95": [
+      3.2678,
+      3.9558
+     ],
+     "passages": 782
+    },
+    {
+     "tokens_before": [
+      1,
+      1
+     ],
+     "tokens": 673,
+     "share": 0.014,
+     "network": 2.5052,
+     "learner": 3.6704,
+     "learner_minus_network": 1.1651,
+     "interval_95": [
+      0.982,
+      1.3523
+     ],
+     "passages": 673
+    },
+    {
+     "tokens_before": [
+      2,
+      3
+     ],
+     "tokens": 1254,
+     "share": 0.0261,
+     "network": 3.1274,
+     "learner": 4.585,
+     "learner_minus_network": 1.4576,
+     "interval_95": [
+      1.2797,
+      1.6391
+     ],
+     "passages": 650
+    },
+    {
+     "tokens_before": [
+      4,
+      7
+     ],
+     "tokens": 2365,
+     "share": 0.0492,
+     "network": 2.9558,
+     "learner": 4.4475,
+     "learner_minus_network": 1.4917,
+     "interval_95": [
+      1.3314,
+      1.6503
+     ],
+     "passages": 601
+    },
+    {
+     "tokens_before": [
+      8,
+      15
+     ],
+     "tokens": 4170,
+     "share": 0.0867,
+     "network": 2.8763,
+     "learner": 4.5699,
+     "learner_minus_network": 1.6936,
+     "interval_95": [
+      1.5731,
+      1.8056
+     ],
+     "passages": 571
+    },
+    {
+     "tokens_before": [
+      16,
+      31
+     ],
+     "tokens": 6616,
+     "share": 0.1375,
+     "network": 2.851,
+     "learner": 4.7037,
+     "learner_minus_network": 1.8527,
+     "interval_95": [
+      1.7373,
+      1.9653
+     ],
+     "passages": 470
+    },
+    {
+     "tokens_before": [
+      32,
+      63
+     ],
+     "tokens": 9279,
+     "share": 0.1929,
+     "network": 2.8993,
+     "learner": 4.9844,
+     "learner_minus_network": 2.0852,
+     "interval_95": [
+      1.9637,
+      2.2049
+     ],
+     "passages": 354
+    },
+    {
+     "tokens_before": [
+      64,
+      127
+     ],
+     "tokens": 11408,
+     "share": 0.2372,
+     "network": 2.9404,
+     "learner": 5.2177,
+     "learner_minus_network": 2.2773,
+     "interval_95": [
+      2.1496,
+      2.4018
+     ],
+     "passages": 243
+    },
+    {
+     "tokens_before": [
+      128,
+      255
+     ],
+     "tokens": 9514,
+     "share": 0.1978,
+     "network": 2.782,
+     "learner": 5.0295,
+     "learner_minus_network": 2.2475,
+     "interval_95": [
+      2.0754,
+      2.4086
+     ],
+     "passages": 129
+    },
+    {
+     "tokens_before": [
+      256,
+      null
+     ],
+     "tokens": 2042,
+     "share": 0.0425,
+     "network": 2.7007,
+     "learner": 4.7997,
+     "learner_minus_network": 2.0991,
+     "interval_95": [
+      1.8548,
+      2.3386
+     ],
+     "passages": 33
+    }
+   ],
+   "by_tokens_of_the_window_before": [
+    {
+     "tokens_before": [
+      1,
+      1
+     ],
+     "tokens": 128,
+     "share": 0.002,
+     "network": 7.5389,
+     "learner": 5.2117,
+     "learner_minus_network": -2.3272,
+     "interval_95": [
+      -2.9672,
+      -1.633
+     ],
+     "passages": 121
+    },
+    {
+     "tokens_before": [
+      2,
+      3
+     ],
+     "tokens": 256,
+     "share": 0.0039,
+     "network": 5.5313,
+     "learner": 4.952,
+     "learner_minus_network": -0.5793,
+     "interval_95": [
+      -0.9301,
+      -0.1929
+     ],
+     "passages": 123
+    },
+    {
+     "tokens_before": [
+      4,
+      7
+     ],
+     "tokens": 512,
+     "share": 0.0078,
+     "network": 4.1957,
+     "learner": 4.7417,
+     "learner_minus_network": 0.546,
+     "interval_95": [
+      0.2696,
+      0.8006
+     ],
+     "passages": 126
+    },
+    {
+     "tokens_before": [
+      8,
+      15
+     ],
+     "tokens": 1024,
+     "share": 0.0156,
+     "network": 3.7767,
+     "learner": 4.8051,
+     "learner_minus_network": 1.0284,
+     "interval_95": [
+      0.8167,
+      1.2458
+     ],
+     "passages": 131
+    },
+    {
+     "tokens_before": [
+      16,
+      31
+     ],
+     "tokens": 2048,
+     "share": 0.0313,
+     "network": 3.3401,
+     "learner": 4.9677,
+     "learner_minus_network": 1.6276,
+     "interval_95": [
+      1.4263,
+      1.8178
+     ],
+     "passages": 138
+    },
+    {
+     "tokens_before": [
+      32,
+      63
+     ],
+     "tokens": 4096,
+     "share": 0.0625,
+     "network": 3.2174,
+     "learner": 5.0854,
+     "learner_minus_network": 1.868,
+     "interval_95": [
+      1.7183,
+      2.0127
+     ],
+     "passages": 167
+    },
+    {
+     "tokens_before": [
+      64,
+      127
+     ],
+     "tokens": 8192,
+     "share": 0.125,
+     "network": 3.0095,
+     "learner": 4.9593,
+     "learner_minus_network": 1.9497,
+     "interval_95": [
+      1.7944,
+      2.1011
+     ],
+     "passages": 215
+    },
+    {
+     "tokens_before": [
+      128,
+      255
+     ],
+     "tokens": 16384,
+     "share": 0.25,
+     "network": 2.8944,
+     "learner": 4.9904,
+     "learner_minus_network": 2.096,
+     "interval_95": [
+      1.9756,
+      2.2134
+     ],
+     "passages": 303
+    },
+    {
+     "tokens_before": [
+      256,
+      null
+     ],
+     "tokens": 32895,
+     "share": 0.5019,
+     "network": 2.8514,
+     "learner": 4.9739,
+     "learner_minus_network": 2.1225,
+     "interval_95": [
+      2.0291,
+      2.2124
+     ],
+     "passages": 519
+    }
+   ],
+   "by_the_network_s_loss": [
+    {
+     "network_bits": [
+      0,
+      0.5
+     ],
+     "share": 0.3592,
+     "learner": 1.9535,
+     "network": 0.1056,
+     "share_of_the_difference": 0.3295
+    },
+    {
+     "network_bits": [
+      0.5,
+      2
+     ],
+     "share": 0.1909,
+     "learner": 3.8986,
+     "network": 1.1496,
+     "share_of_the_difference": 0.2606
+    },
+    {
+     "network_bits": [
+      2,
+      8
+     ],
+     "share": 0.3416,
+     "learner": 6.7006,
+     "network": 4.4929,
+     "share_of_the_difference": 0.3744
+    },
+    {
+     "network_bits": [
+      8,
+      null
+     ],
+     "share": 0.1082,
+     "learner": 11.4912,
+     "network": 10.8309,
+     "share_of_the_difference": 0.0355
+    }
+   ]
+  },
+  "test": {
+   "tokens": 65535,
+   "passages": 605,
+   "counted_by_place_in_passage": 46080,
+   "all": {
+    "network": 2.7866,
+    "learner": 4.919
+   },
+   "where_counted": {
+    "network": 2.7633,
+    "learner": 4.9769
+   },
+   "by_tokens_of_the_passage_before": [
+    {
+     "tokens_before": [
+      0,
+      0
+     ],
+     "tokens": 605,
+     "share": 0.0131,
+     "network": 5.2052,
+     "learner": 10.3588,
+     "learner_minus_network": 5.1536,
+     "interval_95": [
+      4.7708,
+      5.5399
+     ],
+     "passages": 605
+    },
+    {
+     "tokens_before": [
+      1,
+      1
+     ],
+     "tokens": 575,
+     "share": 0.0125,
+     "network": 2.8861,
+     "learner": 4.6839,
+     "learner_minus_network": 1.7979,
+     "interval_95": [
+      1.5399,
+      2.0872
+     ],
+     "passages": 575
+    },
+    {
+     "tokens_before": [
+      2,
+      3
+     ],
+     "tokens": 1109,
+     "share": 0.0241,
+     "network": 3.2319,
+     "learner": 5.0391,
+     "learner_minus_network": 1.8072,
+     "interval_95": [
+      1.5769,
+      2.0643
+     ],
+     "passages": 559
+    },
+    {
+     "tokens_before": [
+      4,
+      7
+     ],
+     "tokens": 2146,
+     "share": 0.0466,
+     "network": 2.7801,
+     "learner": 4.461,
+     "learner_minus_network": 1.6809,
+     "interval_95": [
+      1.5298,
+      1.8432
+     ],
+     "passages": 547
+    },
+    {
+     "tokens_before": [
+      8,
+      15
+     ],
+     "tokens": 3908,
+     "share": 0.0848,
+     "network": 2.9323,
+     "learner": 4.8072,
+     "learner_minus_network": 1.8749,
+     "interval_95": [
+      1.7454,
+      2.0025
+     ],
+     "passages": 515
+    },
+    {
+     "tokens_before": [
+      16,
+      31
+     ],
+     "tokens": 6258,
+     "share": 0.1358,
+     "network": 2.7849,
+     "learner": 4.9119,
+     "learner_minus_network": 2.127,
+     "interval_95": [
+      2.0176,
+      2.2332
+     ],
+     "passages": 444
+    },
+    {
+     "tokens_before": [
+      32,
+      63
+     ],
+     "tokens": 9066,
+     "share": 0.1967,
+     "network": 2.7714,
+     "learner": 4.9111,
+     "learner_minus_network": 2.1398,
+     "interval_95": [
+      2.031,
+      2.2484
+     ],
+     "passages": 336
+    },
+    {
+     "tokens_before": [
+      64,
+      127
+     ],
+     "tokens": 10710,
+     "share": 0.2324,
+     "network": 2.6288,
+     "learner": 4.9499,
+     "learner_minus_network": 2.321,
+     "interval_95": [
+      2.1841,
+      2.4454
+     ],
+     "passages": 231
+    },
+    {
+     "tokens_before": [
+      128,
+      255
+     ],
+     "tokens": 9033,
+     "share": 0.196,
+     "network": 2.6863,
+     "learner": 5.0573,
+     "learner_minus_network": 2.371,
+     "interval_95": [
+      2.2367,
+      2.5144
+     ],
+     "passages": 115
+    },
+    {
+     "tokens_before": [
+      256,
+      null
+     ],
+     "tokens": 2670,
+     "share": 0.0579,
+     "network": 2.4503,
+     "learner": 4.6694,
+     "learner_minus_network": 2.2191,
+     "interval_95": [
+      1.9606,
+      2.4704
+     ],
+     "passages": 36
+    }
+   ],
+   "by_tokens_of_the_window_before": [
+    {
+     "tokens_before": [
+      1,
+      1
+     ],
+     "tokens": 128,
+     "share": 0.002,
+     "network": 7.6715,
+     "learner": 5.1418,
+     "learner_minus_network": -2.5297,
+     "interval_95": [
+      -3.1511,
+      -1.884
+     ],
+     "passages": 118
+    },
+    {
+     "tokens_before": [
+      2,
+      3
+     ],
+     "tokens": 256,
+     "share": 0.0039,
+     "network": 6.0698,
+     "learner": 5.4772,
+     "learner_minus_network": -0.5926,
+     "interval_95": [
+      -1.0477,
+      -0.1438
+     ],
+     "passages": 118
+    },
+    {
+     "tokens_before": [
+      4,
+      7
+     ],
+     "tokens": 512,
+     "share": 0.0078,
+     "network": 4.6013,
+     "learner": 4.7571,
+     "learner_minus_network": 0.1558,
+     "interval_95": [
+      -0.1475,
+      0.4495
+     ],
+     "passages": 120
+    },
+    {
+     "tokens_before": [
+      8,
+      15
+     ],
+     "tokens": 1024,
+     "share": 0.0156,
+     "network": 3.6105,
+     "learner": 4.6737,
+     "learner_minus_network": 1.0632,
+     "interval_95": [
+      0.8799,
+      1.2481
+     ],
+     "passages": 125
+    },
+    {
+     "tokens_before": [
+      16,
+      31
+     ],
+     "tokens": 2048,
+     "share": 0.0313,
+     "network": 3.2722,
+     "learner": 4.8778,
+     "learner_minus_network": 1.6056,
+     "interval_95": [
+      1.4041,
+      1.7908
+     ],
+     "passages": 135
+    },
+    {
+     "tokens_before": [
+      32,
+      63
+     ],
+     "tokens": 4096,
+     "share": 0.0625,
+     "network": 3.0827,
+     "learner": 5.0053,
+     "learner_minus_network": 1.9226,
+     "interval_95": [
+      1.7559,
+      2.0838
+     ],
+     "passages": 156
+    },
+    {
+     "tokens_before": [
+      64,
+      127
+     ],
+     "tokens": 8192,
+     "share": 0.125,
+     "network": 2.8292,
+     "learner": 4.9228,
+     "learner_minus_network": 2.0935,
+     "interval_95": [
+      1.9523,
+      2.2302
+     ],
+     "passages": 184
+    },
+    {
+     "tokens_before": [
+      128,
+      255
+     ],
+     "tokens": 16384,
+     "share": 0.25,
+     "network": 2.6275,
+     "learner": 4.8937,
+     "learner_minus_network": 2.2662,
+     "interval_95": [
+      2.1516,
+      2.3902
+     ],
+     "passages": 250
+    },
+    {
+     "tokens_before": [
+      256,
+      null
+     ],
+     "tokens": 32895,
+     "share": 0.5019,
+     "network": 2.6896,
+     "learner": 4.9274,
+     "learner_minus_network": 2.2378,
+     "interval_95": [
+      2.1535,
+      2.3169
+     ],
+     "passages": 428
+    }
+   ],
+   "by_the_network_s_loss": [
+    {
+     "network_bits": [
+      0,
+      0.5
+     ],
+     "share": 0.3756,
+     "learner": 2.0652,
+     "network": 0.1072,
+     "share_of_the_difference": 0.3448
+    },
+    {
+     "network_bits": [
+      0.5,
+      2
+     ],
+     "share": 0.1959,
+     "learner": 3.9433,
+     "network": 1.1468,
+     "share_of_the_difference": 0.2569
+    },
+    {
+     "network_bits": [
+      2,
+      8
+     ],
+     "share": 0.3324,
+     "learner": 6.8476,
+     "network": 4.4646,
+     "share_of_the_difference": 0.3714
+    },
+    {
+     "network_bits": [
+      8,
+      null
+     ],
+     "share": 0.0962,
+     "learner": 11.3831,
+     "network": 10.7871,
+     "share_of_the_difference": 0.0269
+    }
+   ]
+  }
+ }
+}
