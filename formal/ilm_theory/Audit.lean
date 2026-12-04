@@ -954,3 +954,13 @@ open IlmTheory
 #print axioms IlmTheory.MaskedWord.decomposition_exhausted
 #print axioms IlmTheory.MaskedWord.fused_prototypes_stop_exactly
 #print axioms IlmTheory.MaskedWord.Repair.deferred_stop_repairs
+
+-- Free word rows, tied inference and Euclidean spelling-feature updates.
+#print axioms IlmTheory.WordPrototype.reassign
+#print axioms IlmTheory.WordPrototype.inference_eq
+#print axioms IlmTheory.WordPrototype.increment
+#print axioms IlmTheory.WordPrototype.pullback
+#print axioms IlmTheory.WordPrototype.sgd_increment
+#print axioms IlmTheory.WordPrototype.impulse
+#print axioms IlmTheory.WordPrototype.self_coefficient
+#print axioms IlmTheory.WordPrototype.cross_coefficient

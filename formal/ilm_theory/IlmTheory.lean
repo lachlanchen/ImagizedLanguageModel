@@ -67,3 +67,4 @@ import IlmTheory.GlossTransfer
 import IlmTheory.RetrievedTranslation
 import IlmTheory.OrderedBlock
 import IlmTheory.MaskedWord
+import IlmTheory.WordPrototype

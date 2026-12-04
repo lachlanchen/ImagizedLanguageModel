@@ -7503,6 +7503,70 @@
    "doc": "",
    "statement": "theorem deferred_stop_repairs : let ink",
    "audited": true
+  },
+  {
+   "id": "reassign",
+   "module": "WordPrototype",
+   "kind": "theorem",
+   "doc": "Reassign all spelling features while preserving every effective word row.",
+   "statement": "theorem reassign (H : Words w d) (Q : Words w f) (B : Words f d) : effective (H - Q * B) Q B = H",
+   "audited": true
+  },
+  {
+   "id": "inference_eq",
+   "module": "WordPrototype",
+   "kind": "theorem",
+   "doc": "The same table suffices for any deterministic use of the tied rows, including all rounds, ties and readout with remaining state fixed.",
+   "statement": "theorem inference_eq {Output : Type*} (readout : Words w d → Output) (R : Words w d) (F Q : Words w f) (B : Words f d) : readout (effective (effective R F B - Q * B) Q B) = readout (effective R F B)",
+   "audited": true
+  },
+  {
+   "id": "increment",
+   "module": "WordPrototype",
+   "kind": "theorem",
+   "doc": "The effective table has this exact linear increment in both trainables.",
+   "statement": "theorem increment (R U : Words w d) (F : Words w f) (B V : Words f d) : effective (R + U) F (B + V) - effective R F B = U + F * V",
+   "audited": true
+  },
+  {
+   "id": "pullback",
+   "module": "WordPrototype",
+   "kind": "theorem",
+   "doc": "With upstream Euclidean derivative G, the two parameter gradients are G and FᵀG.",
+   "statement": "theorem pullback (G U : Words w d) (F : Words w f) (V : Words f d) : pairing G (U + F * V) = pairing G U + pairing (F.transpose * G) V",
+   "audited": true
+  },
+  {
+   "id": "sgd_increment",
+   "module": "WordPrototype",
+   "kind": "theorem",
+   "doc": "Simultaneously stepping the two parameters induces the feature Gram update on H.",
+   "statement": "theorem sgd_increment (R G : Words w d) (F : Words w f) (B : Words f d) (η : ℝ) : effective (R - η • G) F (B - η • (F.transpose * G)) - effective R F B = -(η • (((1 : Words w w) + F * F.transpose) * G))",
+   "audited": true
+  },
+  {
+   "id": "impulse",
+   "module": "WordPrototype",
+   "kind": "theorem",
+   "doc": "A gradient supported on one word updates another by their feature dot product.",
+   "statement": "theorem impulse (F : Words w f) (j i : Fin w) (v : Fin d → ℝ) (k : Fin d) : (((1 : Words w w) + F * F.transpose) * atWord j v) i k = ((if i = j then 1 else 0) + ∑ a, F i a * F j a) * v k",
+   "audited": true
+  },
+  {
+   "id": "self_coefficient",
+   "module": "WordPrototype",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem self_coefficient (F : Words w f) (j : Fin w) (v : Fin d → ℝ) (k : Fin d) : (((1 : Words w w) + F * F.transpose) * atWord j v) j k = (1 + ∑ a, (F j a)^2) * v k",
+   "audited": true
+  },
+  {
+   "id": "cross_coefficient",
+   "module": "WordPrototype",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem cross_coefficient (F : Words w f) (j i : Fin w) (h : i ≠ j) (v : Fin d → ℝ) (k : Fin d) : (((1 : Words w w) + F * F.transpose) * atWord j v) i k = (∑ a, F i a * F j a) * v k",
+   "audited": true
   }
  ],
  "edges": [
@@ -9657,9 +9721,21 @@
   {
    "source": "fourth_pass_full",
    "target": "deferred_stop_repairs"
+  },
+  {
+   "source": "reassign",
+   "target": "inference_eq"
+  },
+  {
+   "source": "impulse",
+   "target": "self_coefficient"
+  },
+  {
+   "source": "impulse",
+   "target": "cross_coefficient"
   }
  ],
- "audited": 938,
+ "audited": 946,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9729,6 +9805,7 @@
   "GlossTransfer",
   "RetrievedTranslation",
   "OrderedBlock",
-  "MaskedWord"
+  "MaskedWord",
+  "WordPrototype"
  ]
 }
