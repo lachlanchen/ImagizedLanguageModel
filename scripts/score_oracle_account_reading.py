@@ -43,6 +43,8 @@ def authenticate(pin):
     frozen = json.loads(receipt.read_bytes())
     bind(Path("."), frozen["bindings"])
     bind(EMISSION, frozen["files"])
+    assert set(frozen["probabilities"]) == {str(PROBS / (s+".zip")) for s in SPLITS}
+    bind(Path("."), frozen["probabilities"])
     assert hashfile(OUT / "roster.json") == ROSTER_PIN
     prep = json.loads((ROOT / "preparation.json").read_bytes())
     assert hashfile(ROOT / "preparation.json") == json.loads((OUT / "roster.json").read_bytes())["data_sha256"]
