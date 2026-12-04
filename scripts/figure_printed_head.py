@@ -28,7 +28,7 @@ def material():
     private = {r["source"] for r in rows} | {r["normalized_sha256"] for r in rows}
     examples = {(r["split"], r["selection"]): r for r in outputs["cases"]}
     rec = dict(file=NAME, score=score_hash, specimens=file_hash(EXAMPLES / "receipt.json"),
-               details=[], cases=[], table=[["Split", "Requests", "Families", "Head exact", "All three", "Strip only"]],
+               details=[], cases=[], table=[["Split", "Requests", "Families", "Head exact", "All three", "Literal rule"]],
                layout=dict(width=656, height=417, labels=[],
                            table=dict(x=4, y=27, height=81, columns=[87,110,103,122,111,115], size=14)),
                notes="Source locators refer to the privately consulted volumes. All pictures are complete public "
