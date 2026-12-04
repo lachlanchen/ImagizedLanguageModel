@@ -47,7 +47,7 @@ load = primary.load
 bound = primary.bound
 
 
-def prepare(native_sha):
+def prepare(native_sha, *, frozen_plan=None):
     paths = PINS | {NATIVE / "freeze.json": native_sha}
     for p, h in paths.items():
         bound(p, h)
@@ -61,7 +61,7 @@ def prepare(native_sha):
     plan = dict(
         bindings={str(p.relative_to(ROOT)): h for p, h in paths.items()}, cases={}
     )
-    reader = Reader.load(writer.MODEL)
+    reader = Reader.load(writer.MODEL) if frozen_plan is None else None
     images, calls = {}, {}
     assessor = load(ASSESS)
     for split in data.SPLITS:
@@ -76,8 +76,12 @@ def prepare(native_sha):
         ):
             assert q.id == expected
             h = writer.digest(q.png)
-            cues, _, body = original.read_source(reader, q.png)
             member = f"{split}/{i:02}/relay.request.json"
+            if reader is None:
+                cues = frozen_plan["cases"][split][i]["cues"]
+                body = original.remove_attachment(writer.payload(q.png, cues))
+            else:
+                cues, _, body = original.read_source(reader, q.png)
             assert "images" not in json.loads(body)["messages"][1]
             plan["cases"][split].append(
                 dict(
@@ -340,7 +344,11 @@ def main():
     p.add_argument("--plan-sha256")
     args = p.parse_args()
     started = monotonic()
-    plan, images, calls = prepare(args.native_sha256)
+    frozen_plan = None
+    if args.mode == "run":
+        bound(PUBLIC / "plan.json", args.plan_sha256)
+        frozen_plan = load(PUBLIC / "plan.json")
+    plan, images, calls = prepare(args.native_sha256, frozen_plan=frozen_plan)
     packed = writer.compact(plan)
     if args.mode == "plan":
         writer.immutable(PUBLIC / "requests.zip", original.archive(calls))
