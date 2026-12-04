@@ -1,0 +1,14 @@
+# Reference coverage for 48 unlisted derivatives
+
+**45 of 48 reserved families have a verified, renderable English definition on the same publisher entry as their attested formation.** Both cohorts exceed the registered minimum of 16 families. All three unavailable cases retain their original source IDs and positions. [Registration](unlisted_head_cohort_protocol.md) · [Public availability receipt](evidence/unlisted_head_cohort/availability.json)
+
+| Cohort | Selected families | Families with definitions | Distinct definitions within cases | Unavailable |
+|---|---:|---:|---:|---|
+| DEV | 24 | 23 | 24 | One inflection-only sense |
+| TEST | 24 | 22 | 23 | Two alternative-spelling pointers |
+
+Selection used 17,425 eligible components after excluding the pilot family. All 48 original head-only images were sealed before publisher retrieval. Independent reconstruction reproduced the selected IDs, order and original 24-pixel images. The attested base, affix and first base synset are separately addressable for the supplied-analysis control. [Source reservation](evidence/unlisted_head_cohort/reservation.json) · [Original head PNGs](evidence/unlisted_head_cohort/sources.zip) · [Independent selection replay](evidence/unlisted_head_assessment/selection.json)
+
+For all 48 selected words, Kaikki supplied a linked single-word JSONL entry with the exact English head, an attested POS, and the matching two-part morphology template. All 48 publisher pages identify the 1 October 2026 English Wiktionary dump and 30 October 2026 extraction. The compact morphology acquisition was recorded on 30 November. Whole-dump byte identity with that acquisition is unverified. One model-based source auditor inspected 50 individual senses and retained 47 complete original wordings. The native answer codec reproduced each retained string exactly. These checks establish answer availability; writing quality requires a separate comparison. [Sense audit hashes](evidence/unlisted_head_cohort/sense_checks.json) · [Verification code](../scripts/etym/verify_unlisted_head_entries.py)
+
+The source iterator `scripts.etym.unlisted_head_data.inputs(split)` yields the original head PNG in `png`. The separate `attestations(split)` iterator supplies the attested components. For independent scoring, `scripts.etym.unlisted_head_references.references(split,native_sha256,qwen_sha256)` checks both terminal releases and the recovered pages before opening the private sense file. It yields every source in split order, with original definitions and corresponding lists of JSONL, template, sense and gloss addresses. Unavailable rows have empty lists. Credit belongs to English Wiktionary contributors via Kaikki and Wiktextract under CC BY-SA 4.0 and GFDL. Princeton WordNet 3.0 supplies the base synset addresses. [Source API](../scripts/etym/unlisted_head_data.py) · [Reference API](../scripts/etym/unlisted_head_references.py)
