@@ -60,11 +60,15 @@ def bindings(source_sha, panel_sha):
     )
     bind(
         ROOT / "references/visual_word_translation_assessment_protocol.md",
-        "37a282f80a84e0f53d2bcb11766d3099302f45535ea6a6b5fafdef8378206822",
+        "18462a2329b22f7711c3a718400ed4ef63814dca7b129a1f641bfd814d6095fb",
     )
     bind(
         ROOT / "references/word_translation_sources_protocol.md",
         "130d95c91ca449c5ee908fce6de72bf8be25dbf8dc8cef1c8c68225280691d25",
+    )
+    bind(
+        ROOT / "references/visual_word_run_spelling_control_protocol.md",
+        "dccc784d23bbc62f197f568a366f1eb3663e8132cabee04173f6b86e8d90f0ef",
     )
     bind(E / "word_translation_sources/preparation.json", source_sha)
     bind(E / "visual_word_translation_assessment/reservation.json", panel_sha)
@@ -249,9 +253,22 @@ def losses(model, src, words, gaps, mask, valid, weights):
     return terms.sum(), terms
 
 
-def fit(bank, pins, stop, prep):
+def fit(bank, pins, stop, prep, arm):
     torch.manual_seed(20261224)
-    model = word.MaskedWriter(bank.inv, bank.runs, bank.max_words, bank.max_gap)
+    model = word.MaskedWriter(
+        bank.inv, bank.runs, bank.max_words, bank.max_gap, assignment=arm
+    )
+    address = word.donors(len(bank.runs), arm)
+    feat = model.spelling.numpy()
+    inverse = np.argsort(address)
+    feature_binding = dict(
+        arm=arm,
+        donor_sha256=sha256(encode(address)).hexdigest(),
+        spelling_sha256=sha256(feat.tobytes()).hexdigest(),
+        canonical_spelling_sha256=sha256(feat[inverse].tobytes()).hexdigest(),
+        non_eos_same_feature=int(np.all(feat[1:] == feat[inverse[1:]], axis=1).sum()),
+    )
+    del feat
     state = model.state_dict()
     parent = load_file(str(PARENT / "writer.safetensors"))
     for k in state:
@@ -263,13 +280,14 @@ def fit(bank, pins, stop, prep):
     batches = schedule(bank.n)
     initial = state_hash(model)
     binding = dict(
+        **feature_binding,
         pins=pins,
         initial_sha256=initial,
         schedule_sha256=sha256(encode(batches)).hexdigest(),
         inventory_sha256=sha256(encode(bank.runs)).hexdigest(),
     )
     opt = torch.optim.AdamW(model.parameters(), weight_decay=0.01, fused=True)
-    path = WORK / "optimizer.pt"
+    path = WORK / (arm + "_optimizer.pt")
     ledger = []
     prior_seconds = 0.0
     peak = [0, 0]
@@ -358,7 +376,7 @@ def fit(bank, pins, stop, prep):
                     cuda_rng=torch.cuda.get_rng_state(),
                 ),
             )
-            print(step, len(batches), round(elapsed, 1), flush=True)
+            print(arm, step, len(batches), round(elapsed, 1), flush=True)
         if stop or timeout:
             raise SystemExit("Resumable checkpoint retained at interruption or budget")
     if len(opt.state) != len(list(model.parameters())) or any(
@@ -403,12 +421,13 @@ def fit(bank, pins, stop, prep):
     return model, report, ledger
 
 
-def publish_state(bank, net, report, ledger):
-    with TemporaryDirectory(dir=MODEL) as scratch:
+def publish_state(dest, bank, net, report, ledger):
+    with TemporaryDirectory(dir=dest) as scratch:
         temp = Path(scratch)
         bank.inv.save(temp)
         write_json(
-            temp / "architecture.json", word.architecture(bank.max_words, bank.max_gap)
+            temp / "architecture.json",
+            word.architecture(bank.max_words, bank.max_gap, assignment=report["arm"]),
         )
         (temp / "runs.json").write_bytes(encode(bank.runs))
         save_file(
@@ -424,13 +443,13 @@ def publish_state(bank, net, report, ledger):
                     f.write(encode(r))
         report["files"] = {p.name: H(p) for p in temp.iterdir()}
         for p in temp.iterdir():
-            p.replace(MODEL / p.name)
+            p.replace(dest / p.name)
 
 
-def replay(raw):
+def replay(directory, raw):
     torch.set_num_threads(1)
-    rt = word.WordRunTranslator.load(MODEL)
-    dest = MODEL / "fit_replay"
+    rt = word.WordRunTranslator.load(directory)
+    dest = directory / "fit_replay"
     dest.mkdir(exist_ok=True)
     (dest / "source.png").write_bytes(raw)
     for passes in (1, 4):
@@ -443,7 +462,7 @@ def replay(raw):
                 "-m",
                 "scripts.write_visual_word_run_translation",
                 "--model",
-                str(MODEL),
+                str(directory),
                 "--source",
                 str(dest / "source.png"),
                 "--output",
@@ -473,23 +492,105 @@ def main():
         fcntl.flock(owner, fcntl.LOCK_NB | fcntl.LOCK_EX)
         start = monotonic()
         pins = bindings(args.source_sha256, args.reservation_sha256)
-        if (MODEL / "fit.json").exists():
-            report = read(MODEL / "fit.json")
-            if pins != report["pins"] or any(
-                H(MODEL / k) != h for k, h in report["files"].items()
-            ):
-                raise ValueError("Incompatible terminal state")
-            return
+        control = MODEL.with_name(MODEL.name + "_permuted")
+        control.mkdir(exist_ok=True)
+        reports = []
         with gpu_claim():
             bank = Bank("cuda")
-            net, report, ledger = fit(bank, pins, stop, monotonic() - start)
-            publish_state(bank, net, report, ledger)
-            raw = bank.first
-            del net, bank
-        report["first_fit_replay"] = replay(raw)
-        report["invocation_wall_seconds"] = monotonic() - start
-        write_json(MODEL / "fit.json", report)
-        print("Terminal fit", H(MODEL / "fit.json"), flush=True)
+            for arm, dest in (("genuine", MODEL), ("permuted", control)):
+                receipt = dest / "fit.json"
+                if receipt.exists():
+                    rp = read(receipt)
+                    if (
+                        rp["pins"] != pins
+                        or rp["arm"] != arm
+                        or any(H(dest / k) != h for k, h in rp["files"].items())
+                    ):
+                        raise ValueError("Incompatible existing terminal arm")
+                else:
+                    if stop:
+                        raise SystemExit("Interrupted before next arm")
+                    torch.set_num_threads(2)
+                    arm_start = monotonic()
+                    net, rp, ledger = fit(bank, pins, stop, monotonic() - start, arm)
+                    publish_state(dest, bank, net, rp, ledger)
+                    del net, ledger
+                    torch.cuda.empty_cache()
+                    rp["first_fit_replay"] = replay(dest, bank.first)
+                    rp["arm_this_invocation_wall_seconds"] = monotonic() - arm_start
+                    write_json(receipt, rp)
+                    print("Terminal", arm, H(receipt), flush=True)
+                reports.append(rp)
+        genuine, permuted = reports
+        matched = (
+            "pins",
+            "initial_sha256",
+            "schedule_sha256",
+            "inventory_sha256",
+            "canonical_spelling_sha256",
+            "cohort",
+            "parameters",
+            "epochs",
+            "steps",
+            "presentations",
+            "masked_positions",
+            "word_decisions",
+            "gap_decisions",
+            "length_decisions",
+            "masked_eos",
+            "masked_by_domain",
+        )
+        if (
+            any(genuine[k] != permuted[k] for k in matched)
+            or genuine["spelling_sha256"] == permuted["spelling_sha256"]
+        ):
+            raise ValueError(
+                "Arms differ on a matched property or use identical spelling matrices"
+            )
+        paired_steps = 0
+        with gzip.open(MODEL / "training.jsonl.gz", "rt") as a, gzip.open(
+            control / "training.jsonl.gz", "rt"
+        ) as b:
+            for x, y in zip(a, b, strict=True):
+                left, right = json.loads(x), json.loads(y)
+                keys = (
+                    "step",
+                    "epoch",
+                    "indices",
+                    "rate",
+                    "weight_sum",
+                    "slot_count",
+                    "masked_positions",
+                    "masked_eos",
+                    "mask_sha256",
+                    "masked_by_domain",
+                )
+                if any(left[k] != right[k] for k in keys):
+                    raise ValueError("Unmatched step")
+                paired_steps += 1
+        if paired_steps != genuine["steps"]:
+            raise ValueError("Incomplete matched ledger")
+        comparison = dict(
+            pins=pins,
+            paired_steps=paired_steps,
+            initial_sha256=genuine["initial_sha256"],
+            fit_sha256={
+                rp["arm"]: H(dest / "fit.json")
+                for rp, dest in zip(reports, (MODEL, control))
+            },
+            weights_sha256={
+                rp["arm"]: rp["files"]["writer.safetensors"] for rp in reports
+            },
+            seconds_training=sum(rp["training_seconds"] for rp in reports),
+            feature_sha256={rp["arm"]: rp["spelling_sha256"] for rp in reports},
+            permuted_equal_non_eos_features=permuted["non_eos_same_feature"],
+            canonical_spelling_sha256=genuine["canonical_spelling_sha256"],
+        )
+        result = MODEL / "comparison.json"
+        if result.exists() and read(result) != comparison:
+            raise ValueError("Conflicting terminal comparison")
+        write_json(result, comparison)
+        print("Verified matched comparison", H(result), flush=True)
 
 
 if __name__ == "__main__":

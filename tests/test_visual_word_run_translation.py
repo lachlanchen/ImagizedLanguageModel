@@ -138,3 +138,21 @@ def test_masked_training_objectives(runtime):
         model.prototype.grad.abs().sum() > 0 and model.spell.weight.grad.abs().sum() > 0
     )
     assert model.reader.layers[0].linear1.weight.grad.abs().sum() > 0
+
+
+def test_permuted_features_restore_only_the_wrong_word_rows(runtime):
+    inv, runs = runtime.inv, runtime.indices
+    expected = word.features(inv, runs)
+    donors = word.donors(len(runs), "permuted")
+    assert sorted(donors) == list(range(len(runs))) and donors[0] == 0
+    assert all(i != j for i, j in enumerate(donors) if i)
+    torch.manual_seed(104)
+    genuine = word.MaskedWriter(inv, runs, 4, 2, runtime.model.cfg)
+    torch.manual_seed(104)
+    other = word.MaskedWriter(inv, runs, 4, 2, runtime.model.cfg, assignment="permuted")
+    assert torch.equal(other.spelling, expected[donors])
+    assert torch.equal(genuine.spelling, expected)
+    assert all(
+        torch.equal(x, y)
+        for x, y in zip(genuine.parameters(), other.parameters(), strict=True)
+    )

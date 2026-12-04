@@ -4,6 +4,7 @@ from dataclasses import asdict
 from hashlib import sha256
 import json
 import math
+import random
 from pathlib import Path
 
 import numpy as np
@@ -64,9 +65,23 @@ def features(inv, runs):
     return torch.from_numpy(result)
 
 
-def architecture(max_words, max_gap, cfg=CONFIG):
+def donors(n, assignment):
+    indices = list(range(n))
+    if assignment == "genuine":
+        return indices
+    if assignment != "permuted" or n < 3:
+        raise ValueError("Invalid spelling feature reassignment")
+    cycle = indices[1:]
+    random.Random(20261227).shuffle(cycle)
+    for i, j in zip(cycle, cycle[1:] + cycle[:1]):
+        indices[i] = j
+    return indices
+
+
+def architecture(max_words, max_gap, cfg=CONFIG, assignment="genuine"):
     return dict(
         version=1,
+        spelling_assignment=assignment,
         config=asdict(cfg),
         max_words=max_words,
         max_gap=max_gap,
@@ -77,14 +92,18 @@ def architecture(max_words, max_gap, cfg=CONFIG):
 
 
 class MaskedWriter(glyph.Writer):
-    def __init__(self, inv, runs, max_words, max_gap, cfg=CONFIG):
+    def __init__(self, inv, runs, max_words, max_gap, cfg=CONFIG, assignment="genuine"):
         super().__init__(inv, cfg)
         del self.out
         self.max_words, self.max_gap = max_words, max_gap
         self.prototype = nn.Parameter(torch.empty(len(runs), DIM))
         nn.init.normal_(self.prototype, std=0.06)
         self.spell = nn.Linear(FEATURES, DIM, bias=False)
-        self.register_buffer("spelling", features(inv, runs), persistent=False)
+        self.register_buffer(
+            "spelling",
+            features(inv, runs)[donors(len(runs), assignment)],
+            persistent=False,
+        )
         self.mask = nn.Parameter(torch.zeros(cfg.width))
         self.gap = nn.Embedding(max_gap + 1, cfg.width)
         self.word_in = nn.Linear(DIM, cfg.width)
@@ -163,7 +182,8 @@ class WordRunTranslator:
         root = Path(directory)
         spec = json.loads((root / "architecture.json").read_bytes())
         cfg = glyph.Config(**spec["config"])
-        if spec != architecture(spec["max_words"], spec["max_gap"], cfg):
+        assignment = spec["spelling_assignment"]
+        if spec != architecture(spec["max_words"], spec["max_gap"], cfg, assignment):
             raise ValueError("Invalid masked word writer architecture")
         inv = glyph.Inventory.load(root)
         rows = json.loads((root / "runs.json").read_bytes())
@@ -176,7 +196,9 @@ class WordRunTranslator:
             or not all(word and all(i in permitted for i in word) for word in runs[1:])
         ):
             raise ValueError("Invalid native prototypes")
-        model = MaskedWriter(inv, runs, spec["max_words"], spec["max_gap"], cfg)
+        model = MaskedWriter(
+            inv, runs, spec["max_words"], spec["max_gap"], cfg, assignment
+        )
         model.load_state_dict(load_file(str(root / "writer.safetensors")))
         return cls(model.to(device), inv, runs)
 
