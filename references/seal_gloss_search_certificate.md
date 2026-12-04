@@ -23,3 +23,24 @@ The bound implementation admits only finite binary32 coordinates with absolute v
 The synthetic checks cover an identical canonical image under two labels, an exact three-row tie, distinct heads with the same gloss, a different-gloss tie, an empty gallery and a numerical near tie. The original address ordering, all maximizers, the selected unrounded score and the complete native record are checked separately. [Fixtures](../tests/test_seal_gloss_search.py) · [FIT replay registration](seal_gloss_search_protocol.md)
 
 Six new public results passed the full Lean 4.12 build and axiom audit. The umbrella contains 1,016 audited results in 76 modules with 589 proof citations. The separate SpanGrammar audit brings the distinct total to 1,025. The previous canonical audit is a byte-identical prefix. The combined axiom set contains only `propext`, `Classical.choice` and `Quot.sound`. [Kernel audit](evidence/ilm_theory_axioms.txt) · [Proof graph](evidence/dynamics/lean_graph.json)
+
+## Timing and agreement on original FIT crops
+
+All 64 registered CODH crops returned **byte-identical complete nine-arm records**. All 128 open and closed learned decisions matched exhaustive search on every maximizing address, the resolved head, short gloss, full text, Xu ID and unrounded score. Each query excluded exactly one identical canonical image. Every scoped maximum in this cohort was unique. Synthetic fixtures exercise the tied cases. [Per-query decisions and paired times](evidence/seal_gloss_search/replay.json)
+
+| Gallery | Eligible exemplar comparisons across 64 queries | Retained for optical rescoring | Range retained per query |
+|---|---:|---:|---:|
+| Open, 13,371 exemplars | 855,680 | 257 | 1–41 |
+| Closed, 11,676 exemplars | 747,200 | 257 | 1–37 |
+
+A warm pass comprises 64 original images or their precomputed query vectors. The table reports median wall time over six paired passes in alternating order on one CPU. Index construction took 0.193 s and used 5,776,272 bytes for the two additional arrays. The entire verification and timing process took 27.16 s and peaked at 647 MiB resident. [Replay code](../scripts/replay_seal_gloss_search.py)
+
+| Work per pass | Exhaustive reader | Two-stage search | Time change |
+|---|---:|---:|---:|
+| Both learned galleries, compact scores | 0.375 s | 0.168 s | −55.2% |
+| Both learned galleries, portable exact scores | 0.375 s | 0.475 s | +26.7% |
+| Original image through all nine arms, exact records | 1.099 s | 1.174 s | +6.8% |
+
+Compact search reproduced all 128 native score bit patterns on NumPy 2.2.6. The sufficient order-independence check declined the selected optical dot for at least one scope on each of the 64 queries, so portable strict search recomputed the full optical scores every time. The nine-arm reader also uses those scores for its optical control. Pruning saved time for the compact learned lookup on this host. The end-to-end comparison records a slowdown for the strict reader. These timings and scope counts describe original FIT queries only.
+
+A separate follow-up counted what the first-stage intervals alone determined after scoring the seed and before rescoring the other surviving optical rows. They fixed the address on 16/64 queries in each gallery. They fixed the headword and short gloss on 24/64 open queries and 25/64 closed queries. Thus several queries already had a determinate lexical answer while more than one exemplar address remained feasible. Every first-stage gloss certificate on these FIT queries also fixed the head. The synthetic shared-gloss fixture supplies the distinct-head case. A certificate here proves agreement with the reader's decision. Correctness against Xu's entry is a separate assessment. [First-stage recount](evidence/seal_gloss_search/first_stage.json) · [Counting code](../scripts/check_seal_gloss_first_stage.py)
