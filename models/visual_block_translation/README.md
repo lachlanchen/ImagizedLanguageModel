@@ -1,0 +1,25 @@
+# Chinese-to-English translation through ordered image blocks
+
+This checkpoint takes a grayscale strip of 32×32 Chinese glyphs and writes a strip of English glyphs. Its English image codec represents four consecutive cells with one learned 64-coordinate vector. The Chinese predictor supplies a new vector for each block. After drawing four cells, it re-encodes the emitted pixels for use in the next prediction. The motor can draw 120 English glyph shapes and choose EOS.
+
+```sh
+python -m scripts.write_visual_block_translation \
+    --source source.png --output answer.png \
+    --trace events.json --blocks predicted.npy
+```
+
+The input is one 32-pixel-high, unpadded, 8-bit grayscale PNG with up to 256 cells, written with dark ink on white. The trace lists events in emitted order. Index zero is EOS. If the motor chooses another glyph after 192 drawn cells, the trace records that decision and reports `cap`. An empty answer is a white 1×32 PNG. The NumPy file stores the original predicted vectors in order. [First FIT source](fit_replay/source.png) · [Actual CPU output](fit_replay/answer.png) · [Event trace](fit_replay/trace.json)
+
+## What each stage learns
+
+The English-only codec maps four ordered optical features, including explicit EOS and terminal filler, through a joint bottleneck. A shared motor reads the whole vector and scores every position. The Chinese predictor initializes its source encoder from the genuine translation student. A new causal decoder learns the English block sequence from Chinese pixels, with both native glyph cross-entropy and distance to the authentic English block vectors. The original sentence-vector teacher and English candidate lists are absent from this model. [Training protocol](../../references/visual_block_translation_protocol.md) · [FIT cohort](../../references/visual_translation_partition_result.md)
+
+Both stages saw eight passes over all 59,898 original FIT pairs, retaining the linked-source weights. In each stage this supplied 479,184 row presentations and 15,400,160 glyph and EOS events. The codec reconstructed 58,112 of 59,898 complete FIT translations including EOS. It recovered 501,257 of 503,432 blocks, 1,922,350 of 1,925,020 valid positions, and 59,820 of 59,898 EOS events. The codec receipt retains the positions and predicted events for every missed translation. This measures reconstruction given the authentic English image. Translation from Chinese requires the predictor to supply each block. [Codec fit and errors](codec_fit.json) · [Predictor fit](fit.json)
+
+The 288,996-parameter codec took 3,744 optimizer steps. The 6,455,616-parameter predictor took 7,488 steps with the codec frozen. In epochs two through eight, 775,399 of 3,104,738 eligible preceding blocks used the model’s decoded and re-encoded proposal in place of the authentic block. The serial invocation took 155.3 seconds on one RTX 4090 D with two CPU threads. Peak reserved GPU memory was 452 MiB. A fresh CPU process reproduced the first FIT output PNG, terminal decision and every predicted block vector. [Codec ledger](codec_training.jsonl.gz) · [Predictor ledger](predictor_training.jsonl.gz)
+
+## Diagnostic interface
+
+Load `BlockTranslator` from `ilm.visual_lm.ordered_block_translation` with the model directory. `generate(source_png)` performs free translation. `reconstruct(target_png)` supplies the English image to the codec. `diagnose(source_png, target_png)` also predicts each block under the authentic preceding English blocks. Its `gold_blocks` and `predicted_blocks` are 64-dimensional. The aligned `logits` and `predicted_logits` give all 121 scores for each of the four positions. The joint motor scores all four at once. An intervention on the local visible prefix therefore leaves its scores unchanged.
+
+In `target_indices`, zero denotes EOS, −1 denotes filler, and −2 identifies an English tile outside the motor inventory. Unknown target tiles retain their actual intensities in the encoder. The `valid` mask includes every authentic cell and EOS. The oracle draws from all four motor decisions in every supplied block and reports `no_eos` if the stream ends before a stop. Long targets retain all authentic vectors. `length_censored` marks rows beyond the 192-cell output limit and `predicted_valid` marks the available predictor positions. [Runtime](../../ilm/visual_lm/ordered_block_translation.py)
