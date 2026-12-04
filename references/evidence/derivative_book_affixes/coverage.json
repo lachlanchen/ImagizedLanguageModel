@@ -1,0 +1,497 @@
+{
+  "bindings": {
+    "references/derivative_book_affix_dictionary_protocol.md": "78990552c8b16ac380cf2c8abf1cc32dd28d47bddb9f9d516634d776d542be70",
+    "references/evidence/affix_definition_data/fit.jsonl.gz": "3a6cb8144579c9f9ae662101a8a837c89b9b5c636279357a53a1bd0664810788",
+    "references/evidence/affix_definition_data/preparation.json": "0d3ab9c2bd81e13a13923ebc5ea8a5dbd58639430601f89d956fe5d7019f1dc6",
+    "references/evidence/definition_count_data/preparation.json": "fae4324199ace8bfaf238057e0b5dfc7343f52cb589947fa01e6c1dcdb117523",
+    "references/evidence/definition_count_data/train.jsonl.gz": "d9c7b85687040a03d6bcb7b616d003ad6a69827444913f2baadf252a1f94f403",
+    "references/evidence/derivative_fit_book_overlap/result.json": "f216f61445160a3ca1a434559772fa8d31fe3893aed85a63fa989c07490e9adb",
+    "scripts/audit_derivative_fit_book_overlap.py": "f46a557225fe55f4106a83d6319c2cdbd5c3acd1eb7d3088c27fdffe64572a6f",
+    "scripts/etym/affix_definition_data.py": "d720d718a0d1abd4372163a00971e9eb086ff508669147a9a0894d6ba8c22992",
+    "scripts/etym/definition_count_data.py": "81d4fbcd963af3cc51e621c285c4145d14fb78f7d6a2d68bccc4bf915ac1e505",
+    "scripts/etym/derivative_book_affixes.py": "0cc1fb26c2a0605c87943cf57cf5a7935dd3fe4d46bba7acd8e35c72606b8e51",
+    "scripts/prepare_derivative_book_affixes.py": "c4b0d6156f07cf80957561ca688ef45f88f3386ddbfea8e39dc6f546ac981b80"
+  },
+  "graph": {
+    "by_component_role": {
+      "prefix": 26,
+      "root": 232,
+      "suffix": 9
+    },
+    "exact_signed_paths": 35,
+    "first_edges": 698,
+    "paths": 267
+  },
+  "graph_sha256": "e2cd516905f2aaccba4b7890fefce98c43752c9afbf357c79bcbdd9d6adaac20",
+  "original_fit": {
+    "denominator": 7754,
+    "exact_supplied_affix_also_on_base": 0,
+    "exact_supplied_affix_also_on_head": 4,
+    "exact_supplied_affix_on_either": 4,
+    "families": 4488,
+    "graph": {
+      "available_keys": [
+        "-en",
+        "-ism",
+        "-ize",
+        "-less",
+        "amphi-",
+        "apo-",
+        "eu-",
+        "intro-",
+        "post-",
+        "super-",
+        "syn-"
+      ],
+      "by_affix": {
+        "-en": 52,
+        "-ism": 96,
+        "-ize": 90,
+        "-less": 110,
+        "amphi-": 1,
+        "apo-": 0,
+        "eu-": 2,
+        "intro-": 0,
+        "post-": 5,
+        "super-": 24,
+        "syn-": 1
+      },
+      "families": 355,
+      "queried_keys": 9,
+      "rows": 381
+    },
+    "original": {
+      "available_keys": [
+        "-en",
+        "-ism",
+        "-ize",
+        "-less",
+        "apo-",
+        "eu-",
+        "intro-",
+        "post-",
+        "syn-"
+      ],
+      "by_affix": {
+        "-en": 52,
+        "-ism": 96,
+        "-ize": 90,
+        "-less": 110,
+        "apo-": 0,
+        "eu-": 2,
+        "intro-": 0,
+        "post-": 5,
+        "syn-": 1
+      },
+      "families": 335,
+      "queried_keys": 7,
+      "rows": 356
+    },
+    "prefix": {
+      "available_keys": [
+        "apo-",
+        "eu-",
+        "intro-",
+        "post-",
+        "syn-"
+      ],
+      "by_affix": {
+        "apo-": 0,
+        "eu-": 2,
+        "intro-": 0,
+        "post-": 5,
+        "syn-": 1
+      },
+      "families": 8,
+      "queried_keys": 3,
+      "rows": 8
+    },
+    "qualified": false,
+    "strict": {
+      "available_keys": [
+        "-ize",
+        "-less"
+      ],
+      "by_affix": {
+        "-ize": 90,
+        "-less": 110
+      },
+      "families": 197,
+      "queried_keys": 2,
+      "rows": 200
+    },
+    "suffix": {
+      "available_keys": [
+        "-en",
+        "-ism",
+        "-ize",
+        "-less"
+      ],
+      "by_affix": {
+        "-en": 52,
+        "-ism": 96,
+        "-ize": 90,
+        "-less": 110
+      },
+      "families": 327,
+      "queried_keys": 4,
+      "rows": 348
+    },
+    "supplied_affixes": 577
+  },
+  "private_bank_sha256": "290f673462f6dc89ac041bbf02561a6151f53bde399d7161f6abfa005006ae93",
+  "resource": {
+    "affinity": [
+      5
+    ],
+    "peak_rss_kib": 73552,
+    "seconds": 0.6542002819478512
+  },
+  "review": [
+    {
+      "affix": "-en",
+      "component_id": "morpheme-b31a409e-526f-50cb-a589-7606c011de1d",
+      "decision": "same_english_words_source_punctuation",
+      "entry": "p0667-t050-r001",
+      "first_edges": 6,
+      "graph_declared_language": "en",
+      "graph_sha256": "a37f0612891998309165cb3d610c7c7acc14c026d19ee480c9b6e0575c89fdcc",
+      "graph_verbatim_anywhere_in_entry": false,
+      "meaning_id": "meaning-a7e905e1-63bc-52de-ab57-a0f190ae19af",
+      "original_wording_sha256": "0a163839b125b6e9375f92c96bbd2c41dfc4dd8326ac1dd042491b7579d4a716",
+      "source_locator": {
+        "book": "english-affix-dictionary-jin-pdf2tex",
+        "cell": 1,
+        "end": 42,
+        "entry": "p0667-t050-r001",
+        "field": "cells",
+        "file": "english-affix-dictionary-jin-pdf2tex/json/entries.jsonl",
+        "line": 2820,
+        "page": 667,
+        "quotation": 0,
+        "start": 16
+      }
+    },
+    {
+      "affix": "-ism",
+      "component_id": "morpheme-73783065-2491-53dd-aa6f-49fe92976e2f",
+      "decision": "same_english_words_source_punctuation",
+      "entry": "p0674-t013-r001",
+      "first_edges": 1,
+      "graph_declared_language": "en",
+      "graph_sha256": "cf6b71be57ca44e757324ed188fb875a40af5c6db9be07560719b0c0ef4c0d90",
+      "graph_verbatim_anywhere_in_entry": false,
+      "meaning_id": "meaning-980bcf2f-71ba-5046-89e9-2620d6a86465",
+      "original_wording_sha256": "3db43f0d8f44fed9e98ab24714ce1ef3c43c0d89fcb5456491c5abc5a52beeb0",
+      "source_locator": {
+        "book": "english-affix-dictionary-jin-pdf2tex",
+        "cell": 1,
+        "end": 45,
+        "entry": "p0674-t013-r001",
+        "field": "cells",
+        "file": "english-affix-dictionary-jin-pdf2tex/json/entries.jsonl",
+        "line": 2880,
+        "page": 674,
+        "quotation": 0,
+        "start": 12
+      }
+    },
+    {
+      "affix": "-ize",
+      "component_id": "morpheme-8c64bef8-30b0-5230-ae90-7249ca56fdc6",
+      "decision": "same_wording",
+      "entry": "p0677-t048-r001",
+      "first_edges": 1,
+      "graph_declared_language": "en",
+      "graph_sha256": "d05aa2a15fb3c40efeeb03bec445393f00074484cf01c8fb2da90ca6695a5531",
+      "graph_verbatim_anywhere_in_entry": true,
+      "meaning_id": "meaning-bd612b2a-048c-539d-97e5-29b3e7a8bfd1",
+      "original_wording_sha256": "d05aa2a15fb3c40efeeb03bec445393f00074484cf01c8fb2da90ca6695a5531",
+      "source_locator": {
+        "book": "english-affix-dictionary-jin-pdf2tex",
+        "cell": 1,
+        "end": 16,
+        "entry": "p0677-t048-r001",
+        "field": "cells",
+        "file": "english-affix-dictionary-jin-pdf2tex/json/entries.jsonl",
+        "line": 2909,
+        "page": 677,
+        "quotation": 0,
+        "start": 12
+      }
+    },
+    {
+      "affix": "-less",
+      "component_id": "morpheme-3655b485-7e21-537e-ab20-0c46adeb4a5d",
+      "decision": "same_wording",
+      "entry": "p0681-t001-r001",
+      "first_edges": 1,
+      "graph_declared_language": "en",
+      "graph_sha256": "1216b2a88975f9d3c0ba5e043bae1803d4f0f1cfab98eeccb800fdd82fff9aca",
+      "graph_verbatim_anywhere_in_entry": true,
+      "meaning_id": "meaning-ba3819d7-e013-52bc-b614-37c058a202db",
+      "original_wording_sha256": "1216b2a88975f9d3c0ba5e043bae1803d4f0f1cfab98eeccb800fdd82fff9aca",
+      "source_locator": {
+        "book": "english-affix-dictionary-jin-pdf2tex",
+        "cell": 1,
+        "end": 21,
+        "entry": "p0681-t001-r001",
+        "field": "cells",
+        "file": "english-affix-dictionary-jin-pdf2tex/json/entries.jsonl",
+        "line": 2938,
+        "page": 681,
+        "quotation": 0,
+        "start": 14
+      }
+    },
+    {
+      "affix": "amphi-",
+      "component_id": "morpheme-39fb936c-2b08-5d44-8c59-c6159c326959",
+      "decision": "comparison_to_another_spelling",
+      "entry": "p0448-t021-r001",
+      "first_edges": 1,
+      "graph_declared_language": "en",
+      "graph_sha256": "5fe569f9d56d65e965b13b8db967b5606038e99c885ce38dbc5f8d5270fed913",
+      "graph_verbatim_anywhere_in_entry": false,
+      "meaning_id": "meaning-cbaf529b-40d2-5197-93b1-444d78a0670d",
+      "original_wording_sha256": null,
+      "source_locator": null
+    },
+    {
+      "affix": "apo-",
+      "component_id": "morpheme-9f32de40-0165-53a6-9938-89e4e15eb100",
+      "decision": "same_english_words_source_punctuation",
+      "entry": "p0453-t057-r001",
+      "first_edges": 1,
+      "graph_declared_language": "en",
+      "graph_sha256": "0d7d2a62033e6c771b38bc62dcc010cc9a8730350203fd52eaf8bf73e3eb1aa8",
+      "graph_verbatim_anywhere_in_entry": false,
+      "meaning_id": "meaning-6188aeb4-6424-5b3d-8a3a-d2bd1c1bd2b8",
+      "original_wording_sha256": "679d9342c2d0a309c686449c54ce1cbf50f93332099fa78f8d9fe4e610bf45d7",
+      "source_locator": {
+        "book": "english-affix-dictionary-jin-pdf2tex",
+        "cell": 1,
+        "end": 29,
+        "entry": "p0453-t057-r001",
+        "field": "cells",
+        "file": "english-affix-dictionary-jin-pdf2tex/json/entries.jsonl",
+        "line": 1559,
+        "page": 453,
+        "quotation": 0,
+        "start": 10
+      }
+    },
+    {
+      "affix": "eu-",
+      "component_id": "morpheme-35b2ba97-cc8f-5852-829c-7d0dac0834be",
+      "decision": "same_english_words_source_punctuation",
+      "entry": "p0473-t050-r001",
+      "first_edges": 2,
+      "graph_declared_language": "en",
+      "graph_sha256": "71e3bd9e4f38a6771e0b01f025259cdc17ef0b98978bb71dceded2674b3846a4",
+      "graph_verbatim_anywhere_in_entry": false,
+      "meaning_id": "meaning-47bd271a-ade6-585e-80bf-05d680598744",
+      "original_wording_sha256": "41e06cec4d9ef68b72d489da304482bd2c714468c323e22932d2b0619d4db0f4",
+      "source_locator": {
+        "book": "english-affix-dictionary-jin-pdf2tex",
+        "cell": 1,
+        "end": 19,
+        "entry": "p0473-t050-r001",
+        "field": "cells",
+        "file": "english-affix-dictionary-jin-pdf2tex/json/entries.jsonl",
+        "line": 1742,
+        "page": 473,
+        "quotation": 0,
+        "start": 10
+      }
+    },
+    {
+      "affix": "intro-",
+      "component_id": "morpheme-134a1f54-427c-552b-987f-047666162ec0",
+      "decision": "other_gloss_in_same_entry",
+      "entry": "p0480-t052-r001",
+      "first_edges": 1,
+      "graph_declared_language": "en",
+      "graph_sha256": "f106376011688eda079ceb77accc1e24b0761bc383f6d209d1065e709aa056f2",
+      "graph_verbatim_anywhere_in_entry": true,
+      "meaning_id": "meaning-35615186-47cc-5c8b-9aee-38dbf1abe4d0",
+      "original_wording_sha256": "2a7fc2dc38e5b62d04a93ba23f53482b50f760b16a81bd505ea3362066a306cd",
+      "source_locator": {
+        "book": "english-affix-dictionary-jin-pdf2tex",
+        "cell": 1,
+        "end": 77,
+        "entry": "p0480-t052-r001",
+        "field": "cells",
+        "file": "english-affix-dictionary-jin-pdf2tex/json/entries.jsonl",
+        "line": 1797,
+        "page": 480,
+        "quotation": 1,
+        "start": 66
+      }
+    },
+    {
+      "affix": "post-",
+      "component_id": "morpheme-c8db32eb-f5fb-572f-ae53-b5fa5e4b21a5",
+      "decision": "same_english_words_source_punctuation",
+      "entry": "p0494-t044-r001",
+      "first_edges": 3,
+      "graph_declared_language": "en",
+      "graph_sha256": "94ca193cc8168ffe5aaa03ea33820b591dfd87df3d943241b88015c14a4414be",
+      "graph_verbatim_anywhere_in_entry": false,
+      "meaning_id": "meaning-91476637-b2e5-5950-bdcf-12c31aee98f8",
+      "original_wording_sha256": "b3f59418b6e53d0fbf993a40606decfadef3f5da439dc2d380c8a3227002f1af",
+      "source_locator": {
+        "book": "english-affix-dictionary-jin-pdf2tex",
+        "cell": 1,
+        "end": 22,
+        "entry": "p0494-t044-r001",
+        "field": "cells",
+        "file": "english-affix-dictionary-jin-pdf2tex/json/entries.jsonl",
+        "line": 1915,
+        "page": 494,
+        "quotation": 0,
+        "start": 10
+      }
+    },
+    {
+      "affix": "super-",
+      "component_id": "morpheme-b133529a-d7a6-57c2-a58f-52e301715101",
+      "decision": "comparison_to_another_spelling",
+      "entry": "p0479-t032-r001",
+      "first_edges": 5,
+      "graph_declared_language": "en",
+      "graph_sha256": "20cee603e4c2394b3781ab9a0e749ca31c19fd56a66fe41daffbee8c0fc84641",
+      "graph_verbatim_anywhere_in_entry": false,
+      "meaning_id": "meaning-5205b23d-493d-51da-ac08-214b191b5543",
+      "original_wording_sha256": null,
+      "source_locator": null
+    },
+    {
+      "affix": "syn-",
+      "component_id": "morpheme-773f7dc3-4cef-5dc6-82ad-fded7ecf5d3e",
+      "decision": "same_english_words_source_punctuation",
+      "entry": "p0500-t001-r001",
+      "first_edges": 13,
+      "graph_declared_language": "en",
+      "graph_sha256": "3e5374eaef214c9862dcd769dcb732900530f8551fbdc74c51a516cafa598c0a",
+      "graph_verbatim_anywhere_in_entry": false,
+      "meaning_id": "meaning-9e9e322d-26ff-5b0b-9c8e-5c9dce78a163",
+      "original_wording_sha256": "a68b46054e24d5fd86086741c7a7a6f2f9f42dddfa50cfa0472ea9e109d24e0b",
+      "source_locator": {
+        "book": "english-affix-dictionary-jin-pdf2tex",
+        "cell": 1,
+        "end": 58,
+        "entry": "p0500-t001-r001",
+        "field": "cells",
+        "file": "english-affix-dictionary-jin-pdf2tex/json/entries.jsonl",
+        "line": 1962,
+        "page": 500,
+        "quotation": 0,
+        "start": 10
+      }
+    }
+  ],
+  "shelf_files": {
+    "ILM/books.jsonl": "9269533a83e991a4549cb649bb1dc98315a624f44ef48bc4a9e4e34e10702040",
+    "english-affix-dictionary-jin-pdf2tex/json/entries.jsonl": "f59193f782665f5fd8d7fddb346272e2da6c9d76b3ad2d228fd30c794c8acf25",
+    "vocabulary-dictionaries-editorial-polish/english-affix-dictionary-jin/new-color-editorial-version/output/json/entries-editorial.jsonl": "a0d419c7c1a053313413cf448299f32d8adc6d0efbfef9257e6b2d481053b574"
+  },
+  "writer_fit": {
+    "denominator": 6139,
+    "exact_supplied_affix_also_on_base": 0,
+    "exact_supplied_affix_also_on_head": 3,
+    "exact_supplied_affix_on_either": 3,
+    "families": 3541,
+    "graph": {
+      "available_keys": [
+        "-en",
+        "-ism",
+        "amphi-",
+        "apo-",
+        "eu-",
+        "intro-",
+        "post-",
+        "super-",
+        "syn-"
+      ],
+      "by_affix": {
+        "-en": 38,
+        "-ism": 76,
+        "amphi-": 0,
+        "apo-": 0,
+        "eu-": 2,
+        "intro-": 0,
+        "post-": 4,
+        "super-": 17,
+        "syn-": 1
+      },
+      "families": 132,
+      "queried_keys": 6,
+      "rows": 138
+    },
+    "original": {
+      "available_keys": [
+        "-en",
+        "-ism",
+        "apo-",
+        "eu-",
+        "intro-",
+        "post-",
+        "syn-"
+      ],
+      "by_affix": {
+        "-en": 38,
+        "-ism": 76,
+        "apo-": 0,
+        "eu-": 2,
+        "intro-": 0,
+        "post-": 4,
+        "syn-": 1
+      },
+      "families": 116,
+      "queried_keys": 5,
+      "rows": 121
+    },
+    "prefix": {
+      "available_keys": [
+        "apo-",
+        "eu-",
+        "intro-",
+        "post-",
+        "syn-"
+      ],
+      "by_affix": {
+        "apo-": 0,
+        "eu-": 2,
+        "intro-": 0,
+        "post-": 4,
+        "syn-": 1
+      },
+      "families": 7,
+      "queried_keys": 3,
+      "rows": 7
+    },
+    "qualified": false,
+    "strict": {
+      "available_keys": [],
+      "by_affix": {},
+      "families": 0,
+      "queried_keys": 0,
+      "rows": 0
+    },
+    "suffix": {
+      "available_keys": [
+        "-en",
+        "-ism"
+      ],
+      "by_affix": {
+        "-en": 38,
+        "-ism": 76
+      },
+      "families": 109,
+      "queried_keys": 2,
+      "rows": 114
+    },
+    "supplied_affixes": 527
+  }
+}
