@@ -1,0 +1,17 @@
+# A seal photograph and a masked usage quotation
+
+Each of the **426 pairs** contains an original CODH JPEG of the printed seal and a separate, newly typeset quotation from its linked Xu entry. The source stream contains the complete quoted body with punctuation. A uniform gray cell replaces the one occurrence of the head. All 426 quotations were renderable and recovered exactly after reinstating that head. The source images contain 2,324 cells, including the 426 masks. [Enrollment protocol](../../shuowen_usage_data.md) · [Source qualification and printed-page check](../../shuowen_usage_source_result.md)
+
+| Split | Families | Distinct physical quotations | Cells including masks | Physical types absent from context FIT |
+|---|---:|---:|---:|---:|
+| FIT | 345 | 341 | 1,897 | |
+| DEV | 40 | 40 | 211 | 45 |
+| TEST | 41 | 41 | 216 | 47 |
+
+Two DEV quotations exactly duplicate FIT context pixels. All original head photographs are distinct across folds, and no TEST quotation duplicates a FIT or DEV context. Noto Sans CJK TC supplied 664 visible character types and HanaMinB supplied six. All 670 have different 32-pixel tiles. The 488 characters shared with the earlier FIT target painter agree in every pixel. The invariant mask has ink intensity 128 and displayed gray 127. [Preparation receipt](preparation.json) · [Font credits and licence notices](../../../models/seal_gloss_ink/README.md)
+
+`scripts.etym.shuowen_usage_data.train()` yields FIT records in edition order with `jpeg`, `context_png`, `gloss` and `radical`. `inputs("dev")` and `inputs("test")` supply the two image payloads in original order together with their source addresses and rendering status. Only the image bytes enter a reader. `read_context(png)` returns a tuple of opaque SHA-256 keys, one per 1,024-byte row-major ink cell. The inventory includes punctuation. Unfamiliar physical keys remain distinct. A malformed strip or a strip missing its unique mask raises an error. Source character mappings in `glyphs.json` serve external readback. The tile file concatenates the physical bytes in ascending key order. [Loader](../../../scripts/etym/shuowen_usage_data.py) · [Public source-byte replay](../../../scripts/etym/replay_shuowen_usage_data.py)
+
+`references(split, freeze_sha256)` authenticates the whole native release and both ordered source rosters before opening the requested private references. It returns the original Xu entry ID, opening, heading, `target_keys` including the final 也, `body_keys` omitting it, and the full `target_png_bytes` and its SHA-256 `target_png`. After release, the same pinned font chain paints any reference character outside the FIT painter. An unsupported position has a null physical key and appears in `target_missing`. Aliases are reported in `target_aliases`. Supplied reference keys remain separate from the reader’s training inventory. [Reference rendering](../../../scripts/etym/shuowen_usage_reference_ink.py)
+
+The heading photographs come from Kyoto University’s copy of the 1873 Chen Changzhi edition, prepared by the National Institute of Japanese Literature, CODH and the International Institute for Digital Humanities. The CODH data are licensed CC BY-SA 4.0. The quoted wording is the Shuowen.org transcription of Xu Shen’s dictionary as revised by Xu Xuan and colleagues. The transcription is distributed under Apache-2.0. Work names record the dictionary’s attributions. [Image and text provenance](../../shuowen_codh_source_result.md)
