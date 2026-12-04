@@ -4,9 +4,11 @@ import argparse
 from collections import Counter, defaultdict
 from itertools import combinations
 import secrets
+from zipfile import ZipFile
 
 from scripts.assess_seal_radical_outputs import (
     ARMS,
+    NATIVE,
     OUT,
     PANEL,
     PIN,
@@ -17,7 +19,7 @@ from scripts.assess_seal_radical_outputs import (
 from scripts.assess_seal_gloss_meanings import ROLES, RUBRIC
 from scripts.assess_visual_usage import encode, read, require, save
 from scripts.etym import shuowen_codh_source as codh
-from scripts.reserve_visual_derivative_assessment import read_rows, file_sha
+from scripts.reserve_visual_derivative_assessment import read_rows, file_sha, sha
 from scripts.review_tla_translation import zip_bytes
 from scripts.review_visual_usage import h
 from scripts.score_classical_evidence import agreement
@@ -47,6 +49,18 @@ def mask(numerical_pin):
                 "Detached panel",
             )
             images[r["source"] + ".jpg"] = jpeg(r["id"])
+    for split in SPLITS:
+        with ZipFile(NATIVE / (split + ".pixels.zip")) as archive:
+            for r in rows:
+                if r["split"] != split:
+                    continue
+                for out in r["arms"].values():
+                    if out["png"] is None:
+                        continue
+                    member = out["png"] + ".png"
+                    image = archive.read(member)
+                    require(sha(image) == out["png"], "Wrong native reply image")
+                    images[member] = image
     archive = zip_bytes(images)
     seals = {}
     for role in ROLES:
@@ -59,17 +73,30 @@ def mask(numerical_pin):
         cards, seen = [], set()
         for r in rows:
             for text in sorted({v["answer"] for v in r["arms"].values()}):
+                rendered = {v["png"] for v in r["arms"].values() if v["answer"] == text}
+                require(
+                    len(rendered) == 1,
+                    "Identical wording has different original displays",
+                )
                 cid = h(opaque, r["id"], text)
                 require(cid not in seen, "Card collision")
                 seen.add(cid)
-                cards.append(dict(id=cid, answer=text, **{k: r[k] for k in CONTEXT}))
+                cards.append(
+                    dict(
+                        id=cid,
+                        answer=text,
+                        answer_png=rendered.pop(),
+                        **{k: r[k] for k in CONTEXT},
+                    )
+                )
         save(where / "crops.zip", archive)
         save(
             where / "packet.json",
             encode(
                 dict(
                     cards=sorted(cards, key=lambda c: c["id"]),
-                    rubric=RUBRIC,
+                    rubric=RUBRIC
+                    + " The archive also contains the original answer strips under their answer_png hash for every available rendering. Assess the recorded wording and mark any material uncertainty.",
                     crops_sha256=file_sha(where / "crops.zip"),
                     credit="NIJL, CODH/DHII and Kyoto University, TE00039 (CC BY-SA 4.0). Xu Shen’s dictionary, revised by Xu Xuan and colleagues, digital text from Shuowen.org (Apache-2.0).",
                 )
@@ -138,7 +165,9 @@ def join(seal_pin, primary, secondary):
                 "Invalid vote",
             )
             require(
-                c["answer"] in {o["answer"] for o in r["arms"].values()}, "Wrong reply"
+                (c["answer"], c["answer_png"])
+                in {(o["answer"], o["png"]) for o in r["arms"].values()},
+                "Wrong reply",
             )
             by_reply[key] = v
         labels[role] = {k: v["fidelity"] for k, v in by_reply.items()}
