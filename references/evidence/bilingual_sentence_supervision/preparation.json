@@ -1,0 +1,121 @@
+{
+  "input_sha256": {
+    "tatoeba": "8d9f963308837d5f1219b5c58af34617c6ee83d8456187de68e5dc0a85494ecd",
+    "kaikki": "17c6a5068707a04870137c09f3097a1762eaf7a026fc24add31d515239dae173",
+    "paws_en": "0de6e8a4ba4bd88ee79c883349d112ec1ca85cda78726b59c215fab5849e49f3",
+    "paws_zh": "87aa77e8c763193c40b7ddf38c0cad5b35550f5186e5922bd2a6c631bc73ce0e",
+    "opus": "e48b522a92493526c39bb9417a5ece77cf406b07c59797bc652072b296914dd9"
+  },
+  "protocol_sha256": "0ff0fe2ac75798f08945e2572c8a50b3441639d16c10ac0dde076c1988481821",
+  "builder_sha256": "370486dec11d1d0edd8c28975c1420e7af897373017996d4863c06782e972af6",
+  "files": {
+    "train.jsonl.gz": "e26c3567a45f34e789b682c07aab9efcf590bf6cdc90464efc9fb6e21c261444",
+    "probes.json": "a19c85e6e40d9a95bb96998ee7f7307a23b17dccb4be46754a8bcf51fe1c7a8e",
+    "characters.json": "e14fb93d92940a741de203cadf288a447aad0f27a0add0352ae740c7212c9995"
+  },
+  "renderer_sha256": "67fe0a351f136c16a7e95362eea9431d60422265eabdcfb8948c75d45cfb73a2",
+  "font_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+  "icu": "uconv v2.1  ICU 74.2",
+  "raw_rows": {
+    "tatoeba": 31387,
+    "kaikki": 36808,
+    "paws": 98802
+  },
+  "screening": {
+    "tatoeba": {
+      "eligible": 31335,
+      "script": 52,
+      "unsupported_native": 5,
+      "released": 31330
+    },
+    "kaikki": {
+      "eligible": 33975,
+      "script": 2078,
+      "no_translation": 727,
+      "length": 28,
+      "released": 29322,
+      "duplicate_native_pair": 4653
+    },
+    "paws": {
+      "eligible": 98054,
+      "length": 738,
+      "script": 10,
+      "unsupported_native": 1599,
+      "released": 40186,
+      "duplicate_native_pair": 56269
+    }
+  },
+  "counts": {
+    "tatoeba": {
+      "pairs": 31330,
+      "zh_native": 27350,
+      "en_native": 29550,
+      "zh_normalized": 27165,
+      "en_normalized": 29508,
+      "source_families": 25791,
+      "joined_components": 25670,
+      "multiple_en_for_zh": 2918,
+      "multiple_zh_for_en": 1542,
+      "max_en_degree": 17,
+      "max_zh_degree": 11
+    },
+    "kaikki": {
+      "pairs": 29322,
+      "zh_native": 29094,
+      "en_native": 16138,
+      "zh_normalized": 16463,
+      "en_normalized": 16110,
+      "source_families": 7532,
+      "joined_components": 6026,
+      "multiple_en_for_zh": 226,
+      "multiple_zh_for_en": 12583,
+      "max_en_degree": 3,
+      "max_zh_degree": 16
+    },
+    "paws": {
+      "pairs": 40186,
+      "zh_native": 37271,
+      "en_native": 39301,
+      "zh_normalized": 36971,
+      "en_normalized": 39002,
+      "source_families": 27745,
+      "joined_components": 9966,
+      "multiple_en_for_zh": 2694,
+      "multiple_zh_for_en": 884,
+      "max_en_degree": 5,
+      "max_zh_degree": 3
+    },
+    "all": {
+      "pairs": 100838,
+      "zh_native": 93677,
+      "en_native": 84827,
+      "zh_normalized": 80481,
+      "en_normalized": 84433,
+      "source_families": 61068,
+      "joined_components": 41543,
+      "multiple_en_for_zh": 5868,
+      "multiple_zh_for_en": 15042,
+      "max_en_degree": 17,
+      "max_zh_degree": 19
+    }
+  },
+  "unrenderable_codepoints": 27,
+  "opus_inventory": {
+    "counts": {
+      "train_rows": 1000000,
+      "both_nonempty_normalized": 999077,
+      "zh_also_in_licensed_stream": 14037,
+      "en_also_in_licensed_stream": 16502,
+      "paired_both_in_licensed_stream": 3682
+    },
+    "distinct_normalized_zh": 884348,
+    "distinct_normalized_en": 868362,
+    "distinct_zh_shared": 1633,
+    "distinct_en_shared": 1990,
+    "fields": [
+      "en",
+      "zh"
+    ]
+  },
+  "availability_pass": true
+}
