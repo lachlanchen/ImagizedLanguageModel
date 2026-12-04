@@ -385,7 +385,33 @@ def score(split, cases, freeze_sha, exemplars, phrases):
                         )
                     )
     comp = {a: paired(rows, a) for a in ARMS[1:]}
+    marginal_pair = Counter(
+        dict(
+            groups=len(rows),
+            different_predictions=0,
+            joint_exact=0,
+            composed_marginals_exact=0,
+            joint_only=0,
+            marginals_only=0,
+            both_exact=0,
+            neither_exact=0,
+        )
+    )
+    for c, r in zip(cases, rows, strict=True):
+        arm = c["arms"]["learned"]
+        marginal = [v[0] for v in arm["topk"]]
+        joint = r["arms"]["learned"]["both"]
+        composed = tuple(marginal) == tuple(r["targets"])
+        marginal_pair["different_predictions"] += arm["labels"] != marginal
+        marginal_pair["joint_exact"] += joint
+        marginal_pair["composed_marginals_exact"] += composed
+        marginal_pair[
+            ("neither_exact", "marginals_only", "joint_only", "both_exact")[
+                2 * int(joint) + int(composed)
+            ]
+        ] += 1
     res = dict(
+        learned_joint_vs_composed_marginals=marginal_pair,
         split=split,
         freeze_sha256=freeze_sha,
         groups=len(rows),

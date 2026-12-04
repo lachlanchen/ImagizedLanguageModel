@@ -120,6 +120,7 @@ def recount(freeze_sha):
         arm_counts = defaultdict(Counter)
         first = {"first_gain": None, "first_loss": None}
         checked_images = 0
+        joint_vs_marginal = Counter()
         with ZipFile(BASE / (prefix + "pixels.zip")) as z, ZipFile(
             PUBLIC / (split + ".specimens.zip")
         ) as specimens:
@@ -172,6 +173,22 @@ def recount(freeze_sha):
                     )
                     arm_counts[arm].update(m)
                     wins[arm] = int(i and j)
+                learned = c["arms"]["learned"]
+                alternative = [lst[0] for lst in learned["topk"]]
+                jhit = learned["labels"] == true
+                mhit = alternative == true
+                joint_vs_marginal.update(
+                    dict(
+                        groups=1,
+                        different_predictions=alternative != learned["labels"],
+                        joint_exact=jhit,
+                        composed_marginals_exact=mhit,
+                        joint_only=jhit and not mhit,
+                        marginals_only=mhit and not jhit,
+                        both_exact=jhit and mhit,
+                        neither_exact=not (jhit or mhit),
+                    )
+                )
                 for ctrl in ARMS[1:]:
                     if ctrl in wins:
                         pairs[ctrl][s["piece"]].append((wins["learned"], wins[ctrl]))
@@ -198,6 +215,10 @@ def recount(freeze_sha):
                             ink(specimens.read(kind + "/reference.png")) == tuple(bits),
                             "Wrong native hidden pair",
                         )
+        require(
+            dict(joint_vs_marginal) == summary["learned_joint_vs_composed_marginals"],
+            "Marginal pair recount differs",
+        )
         for arm, counts in arm_counts.items():
             require(dict(counts) == summary["arms"][arm]["totals"], "Totals differ")
         for kind, ident in first.items():
