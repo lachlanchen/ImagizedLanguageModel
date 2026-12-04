@@ -18,10 +18,8 @@ OUT = ROOT / "models/tla_dictionary_reader"
 BASE = OUT.parent / "tla_open_spelling_reader" / "fit.json"
 PINS = {
     BASE: "49a83535daab60e293403c3e4f2db2f96a48aba2c5600c9a9652bf4e8cfb75ef",
-    old.PUBLIC
-    / "preparation.json": "ecdc51396a5a6af38d054b41d085f8320a7bad1bb16dbb77d8d71aac065edfed",
-    recent.PUBLIC
-    / "preparation.json": "edb2d389312f18bbc314dd80c4d14f862ef4e006645f52605ba9c46f07951a9c",
+    old.RECEIPT: "ecdc51396a5a6af38d054b41d085f8320a7bad1bb16dbb77d8d71aac065edfed",
+    recent.RECEIPT: "edb2d389312f18bbc314dd80c4d14f862ef4e006645f52605ba9c46f07951a9c",
 }
 
 
