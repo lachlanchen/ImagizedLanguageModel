@@ -721,10 +721,14 @@ def main():
         plates.insert(page, (record["file"], record["details"], record["file"] + ".pptx"))
         choice_pixels[record["file"]] = pixels
 
+    from scripts.verify_e79_article_figure import FIGURE as crossing_figure, SOURCE as crossing_receipt, verify as verify_crossings
+    following = next(i for i, (name, _, _) in enumerate(plates) if name == "Book_order_learning") + 1
+    plates.insert(following, (crossing_figure, [], crossing_figure + ".pptx"))
+
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==61, len(paper)
-        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (41,46)),plates,strict=True):
+        assert len(paper)==62, len(paper)
+        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (41,47)),plates,strict=True):
             expected=Counter()
             for i, row in enumerate(items):
                 if filename in choice_pixels:
@@ -746,6 +750,8 @@ def main():
                 media={bitmap(slides.read(n)) for n in slides.namelist() if n.startswith('ppt/media/')}
                 assert set(expected)<=media
                 assert f'Fig. {len(index)+1}' in ' '.join(paper[page].get_text().split())
+                if filename == crossing_figure:
+                    verify_crossings(FIG/deck, plate[0], paper[page])
                 if filename in editable_comparisons:
                     numeric,scale=editable_comparisons[filename]
                     rects=[d['rect'].width for d in plate[0].get_drawings() if d['type']=='f']
@@ -813,8 +819,8 @@ def main():
             if filename == inclusive["file"]:
                 index[-1]["typeface_panel"] = dict(file=typeface["file"], hashes=typeface["outputs"],
                                                   original_png_instances=sum(companion.values()))
-        assert '66,987' in paper[46].get_text() and '256 pairs' in ' '.join(paper[46].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=61, oracle_account=signs["score"], hyz_topics=topics["score"], seal_gloss=seals["score"], tla_dictionary=dictionary["score"], tla_open_spelling=open_spelling["score"],
+        assert '66,987' in paper[47].get_text() and '256 pairs' in ' '.join(paper[47].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=62, e79_early_checkpoints=hash_file(crossing_receipt), oracle_account=signs["score"], hyz_topics=topics["score"], seal_gloss=seals["score"], tla_dictionary=dictionary["score"], tla_open_spelling=open_spelling["score"],
                 tla_phrases=phrases["score"], tla_phrase_capacity=hash_file(EVIDENCE/"tla_phrase_held_capacity/result.json"),
                 tla_phrase_costs=hash_file(EVIDENCE/"tla_phrase_accounting/result.json"),
                 tla_glossary=glossary["score"], tla_glossary_image_removal=glossary["supplement"],

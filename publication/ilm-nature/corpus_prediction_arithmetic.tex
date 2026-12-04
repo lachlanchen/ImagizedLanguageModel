@@ -1,0 +1,17 @@
+\pageheading{Training arithmetic at matched next-token loss}
+\begin{multicols}{2}
+\section*{Predicting the next token}
+How much training does a transformer need to reach the prediction loss of a one-pass count model? We compared a 25.83-million-parameter transformer with a learner that counts recurring token contexts and updates their vector representations. Both used the same tokenizer and predicted the same 65,535 held-out next tokens within each setting. We scored the probabilities with both models frozen.
+\columnbreak
+\section*{Two amounts of training text}
+The count model used a nominal table size of $2^{24}$ cells, with allocation varying by context. We measured its loss after the first 50 million tokens of MiniMind's training text and after one pass over all 339.4 million tokens. The full pass took 59,313 CPU seconds of online learning. Its final loss was 5.069 bits per token, above the prespecified target of 3.85. The transformer reached 2.787 bits per token on the same held-out text.
+\end{multicols}
+\displayfigure{Training_arithmetic_at_matched_prediction_loss.pdf}{The fiftyfold arithmetic criterion holds on the prefix and fails on the full corpus}{Each panel shows 21 checkpoints from one transformer run. At 300 seconds both runs reproduced the original test losses within 0.002 bits per character. Horizontal lines mark the frozen comparison models' test losses. The intervals span adjacent checkpoints on either side of each loss. The operation ratios divide accumulated transformer training operations by the count model's operations at the indicated loss. Each setting had its own held-out sample.}
+\begin{multicols}{2}
+\section*{What enters the operation count?}
+The convention counts table accesses, hash steps and arithmetic, including multiply-adds. It excludes construction of the count model's initial codes, neural normalization and optimizer updates. The simpler 31-view memory used 9,030 operations per training token, compared with 331,409 for the richer count learner. Its 2,229-second prefix pass yielded a higher loss of 4.345 bits per character. The 2,773--4,165-fold bracket in panel a applies to this cost and loss.
+\columnbreak
+\section*{Combining the predictors}
+On the full corpus, a mixture weight of 3.08\% for the count model, selected on development text, reduced transformer loss from 2.01002 to 2.00320 bits per character. The gain of 0.00682 (paired 95\% block interval 0.00358--0.01006) fell below the prespecified 0.10. Excluding the document shared by development and test from scoring and refitting the weight gave a gain of 0.00614 bits per retained character. Later predictions could still use that document as preceding context.
+\end{multicols}
+\smallskip\noindent\small\repo{references/e79_smaller_table_result.md}{Prediction losses, training costs and checkpoint calibration}.\normalsize
