@@ -1,0 +1,427 @@
+{
+  "bindings": {
+    "artifacts/e66b_like_text/setting_A/plain/log.jsonl": "6b4ca54348fc904ca2c5e01b735c5307c47f1ebd97424840913ce19b718977e5",
+    "artifacts/e66b_like_text/setting_A/plain_early/activation.json": "62ecad1c490a3f6179eb1c33d7d13421139e78383829dffdf301bc6975f98929",
+    "artifacts/e66b_like_text/setting_A/plain_early/log.jsonl": "7f4ede49f7cdc614cb72bed111720a79909351f0fe31e0a002405ec8b8e4855b",
+    "artifacts/e66b_like_text/setting_A/plain_early/qualification.json": "de11a741ffcd4b32c90e61358359ed4e6cd5f3359192e425a86bcd7b99193f0e",
+    "artifacts/e66b_like_text/setting_B/plain/log.jsonl": "a7b9f4b950d76f280e1004c7ea91e72949dd7d67bdb992fa9bfa37a38e29568b",
+    "artifacts/e66b_like_text/setting_B/plain_early/activation.json": "7eb6eb49b6c5118a9a5e864240bcbd312cd59830717d69aa3e47684e3f8fc158",
+    "artifacts/e66b_like_text/setting_B/plain_early/log.jsonl": "d981bc376eb03fb5006249545941a970c509a409d6008697a8415aca6e46ec0f",
+    "artifacts/e66b_like_text/setting_B/plain_early/qualification.json": "6c9c47751d2006e2b8a4acb31bcc1877b667be6681494f24ab6671c90f2a3ca7",
+    "artifacts/e79_station/table_24/evals/at_339389076.npz": "e487d482ea852eafe7142d8e58c0d04ec6f0956e5604cf9097ec8b384a671bb7",
+    "artifacts/e79_station/table_24/evals/at_50000000.npz": "4f3a001e34215c9e18d807c132524d68cfe8d3eb4ccc2f62c0b306dda9537f8c",
+    "artifacts/e79_station/table_24/run.json": "f1e2f147aaa525ac30cf38119bbf842eeb7b7f5f9a73dec1c634fbbb0abcc4f0",
+    "references/evidence/e79_24_mixture_recount/result.json": "ea4c0c27734998bae8ba19060acbaf93372d42325f29432f5e8652a26809362c",
+    "references/evidence/minimind_baseline/operations_per_token.json": "a29e0117ac990f8d3bf71d20aebdd94f4099dcbe2a3aa431d9cb44613d5dfc3f",
+    "scripts/recount_e79_24_crossings.py": "036656fbd291cb2fb8761c2ff2ce2dd1009fe0998a3a929a6e9b15033948be74"
+  },
+  "learner_operations_per_token": 331409.4510153192,
+  "network_operations_per_token": 167562240.0,
+  "scope": "Separate qualified 15-second early network runs. Ratios count online training arithmetic at saved checkpoints. Initialization, code construction, time and energy are separate.",
+  "settings": {
+    "A": {
+      "at_least_factor_50": true,
+      "calibration": {
+        "absolute_difference_bpc": 0.0016421854444019779,
+        "early_bpc": 2.9988230631203714,
+        "early_seconds": 300.5,
+        "early_step": 4570,
+        "registered_bpc": 2.9971808776759694,
+        "registered_seconds": 300.0,
+        "registered_step": 4546,
+        "within_005": true
+      },
+      "early_grid": [
+        {
+          "bpc": 9.963211209509021,
+          "operations": 0.0,
+          "ratio": 0.0,
+          "seconds": 0.0,
+          "step": 0,
+          "tokens": 0
+        },
+        {
+          "bpc": 6.429255557863117,
+          "operations": 623192121016320.0,
+          "ratio": 37.60859076933888,
+          "seconds": 15.0,
+          "step": 227,
+          "tokens": 3719168
+        },
+        {
+          "bpc": 4.855629989919153,
+          "operations": 1251874921512960.0,
+          "ratio": 75.54853476131511,
+          "seconds": 30.1,
+          "step": 456,
+          "tokens": 7471104
+        },
+        {
+          "bpc": 4.214871965575971,
+          "operations": 1880557722009600.0,
+          "ratio": 113.48847875329133,
+          "seconds": 45.1,
+          "step": 685,
+          "tokens": 11223040
+        },
+        {
+          "bpc": 3.855293530561297,
+          "operations": 2509240522506240.0,
+          "ratio": 151.42842274526757,
+          "seconds": 60.1,
+          "step": 914,
+          "tokens": 14974976
+        },
+        {
+          "bpc": 3.64879756812135,
+          "operations": 3137923323002880.0,
+          "ratio": 189.36836673724378,
+          "seconds": 75.1,
+          "step": 1143,
+          "tokens": 18726912
+        },
+        {
+          "bpc": 3.5147445275603766,
+          "operations": 3763860783759360.0,
+          "ratio": 227.14263411790134,
+          "seconds": 90.1,
+          "step": 1371,
+          "tokens": 22462464
+        },
+        {
+          "bpc": 3.417844218419902,
+          "operations": 4392543584256000.0,
+          "ratio": 265.08257810987755,
+          "seconds": 105.1,
+          "step": 1600,
+          "tokens": 26214400
+        },
+        {
+          "bpc": 3.3572613612719735,
+          "operations": 5018481045012480.0,
+          "ratio": 302.85684549053514,
+          "seconds": 120.2,
+          "step": 1828,
+          "tokens": 29949952
+        },
+        {
+          "bpc": 3.2965016829375244,
+          "operations": 5644418505768960.0,
+          "ratio": 340.63111287119267,
+          "seconds": 135.2,
+          "step": 2056,
+          "tokens": 33685504
+        },
+        {
+          "bpc": 3.244234394383676,
+          "operations": 6270355966525440.0,
+          "ratio": 378.4053802518502,
+          "seconds": 150.2,
+          "step": 2284,
+          "tokens": 37421056
+        },
+        {
+          "bpc": 3.2006265896908808,
+          "operations": 6896293427281920.0,
+          "ratio": 416.1796476325078,
+          "seconds": 165.2,
+          "step": 2512,
+          "tokens": 41156608
+        },
+        {
+          "bpc": 3.1722047245933584,
+          "operations": 7524976227778560.0,
+          "ratio": 454.11959162448403,
+          "seconds": 180.2,
+          "step": 2741,
+          "tokens": 44908544
+        },
+        {
+          "bpc": 3.129134273024955,
+          "operations": 8153659028275200.0,
+          "ratio": 492.0595356164602,
+          "seconds": 195.3,
+          "step": 2970,
+          "tokens": 48660480
+        },
+        {
+          "bpc": 3.1067482631994485,
+          "operations": 8782341828771840.0,
+          "ratio": 529.9994796084364,
+          "seconds": 210.3,
+          "step": 3199,
+          "tokens": 52412416
+        },
+        {
+          "bpc": 3.0905109756064233,
+          "operations": 9411024629268480.0,
+          "ratio": 567.9394236004127,
+          "seconds": 225.3,
+          "step": 3428,
+          "tokens": 56164352
+        },
+        {
+          "bpc": 3.0709869988519056,
+          "operations": 1.00342167502848e+16,
+          "ratio": 605.5480143697515,
+          "seconds": 240.3,
+          "step": 3655,
+          "tokens": 59883520
+        },
+        {
+          "bpc": 3.052229598374645,
+          "operations": 1.066289955078144e+16,
+          "ratio": 643.4879583617278,
+          "seconds": 255.4,
+          "step": 3884,
+          "tokens": 63635456
+        },
+        {
+          "bpc": 3.0308332982077237,
+          "operations": 1.128883701153792e+16,
+          "ratio": 681.2622257423853,
+          "seconds": 270.4,
+          "step": 4112,
+          "tokens": 67371008
+        },
+        {
+          "bpc": 3.024183988676465,
+          "operations": 1.191751981203456e+16,
+          "ratio": 719.2021697343615,
+          "seconds": 285.4,
+          "step": 4341,
+          "tokens": 71122944
+        },
+        {
+          "bpc": 2.9988230631203714,
+          "operations": 1.25462026125312e+16,
+          "ratio": 757.1421137263378,
+          "seconds": 300.5,
+          "step": 4570,
+          "tokens": 74874880
+        }
+      ],
+      "first_reaching": {
+        "bpc": 3.855293530561297,
+        "operations": 2509240522506240.0,
+        "ratio": 151.42842274526757,
+        "seconds": 60.1,
+        "step": 914,
+        "tokens": 14974976
+      },
+      "learner_test_bpc": 4.049992509714111,
+      "learner_train_tokens": 50000000,
+      "learner_training_operations": 16570472550765.96,
+      "prior": {
+        "bpc": 4.214871965575971,
+        "operations": 1880557722009600.0,
+        "ratio": 113.48847875329133,
+        "seconds": 45.1,
+        "step": 685,
+        "tokens": 11223040
+      }
+    },
+    "B": {
+      "at_least_factor_50": false,
+      "calibration": {
+        "absolute_difference_bpc": 0.0014559686842057218,
+        "early_bpc": 2.6551404501151583,
+        "early_seconds": 300.6,
+        "early_step": 4586,
+        "registered_bpc": 2.6536844814309526,
+        "registered_seconds": 300.0,
+        "registered_step": 4564,
+        "within_005": true
+      },
+      "early_grid": [
+        {
+          "bpc": 9.225338139922666,
+          "operations": 0.0,
+          "ratio": 0.0,
+          "seconds": 0.0,
+          "step": 0,
+          "tokens": 0
+        },
+        {
+          "bpc": 6.133080163300027,
+          "operations": 628682800496640.0,
+          "ratio": 5.589446843594964,
+          "seconds": 15.0,
+          "step": 229,
+          "tokens": 3751936
+        },
+        {
+          "bpc": 4.707129403399455,
+          "operations": 1257365600993280.0,
+          "ratio": 11.178893687189928,
+          "seconds": 30.1,
+          "step": 458,
+          "tokens": 7503872
+        },
+        {
+          "bpc": 4.016924448578733,
+          "operations": 1886048401489920.0,
+          "ratio": 16.76834053078489,
+          "seconds": 45.1,
+          "step": 687,
+          "tokens": 11255808
+        },
+        {
+          "bpc": 3.618909068339948,
+          "operations": 2517476541726720.0,
+          "ratio": 22.382195439199048,
+          "seconds": 60.2,
+          "step": 917,
+          "tokens": 15024128
+        },
+        {
+          "bpc": 3.3782642832671717,
+          "operations": 3146159342223360.0,
+          "ratio": 27.97164228279401,
+          "seconds": 75.2,
+          "step": 1146,
+          "tokens": 18776064
+        },
+        {
+          "bpc": 3.209918860664509,
+          "operations": 3774842142720000.0,
+          "ratio": 33.56108912638898,
+          "seconds": 90.2,
+          "step": 1375,
+          "tokens": 22528000
+        },
+        {
+          "bpc": 3.1012798932078676,
+          "operations": 4406270282956800.0,
+          "ratio": 39.17494403480313,
+          "seconds": 105.3,
+          "step": 1605,
+          "tokens": 26296320
+        },
+        {
+          "bpc": 3.0284119410773793,
+          "operations": 5037698423193600.0,
+          "ratio": 44.78879894321729,
+          "seconds": 120.3,
+          "step": 1835,
+          "tokens": 30064640
+        },
+        {
+          "bpc": 2.9627230062152226,
+          "operations": 5666381223690240.0,
+          "ratio": 50.37824578681225,
+          "seconds": 135.3,
+          "step": 2064,
+          "tokens": 33816576
+        },
+        {
+          "bpc": 2.913628654529838,
+          "operations": 6295064024186880.0,
+          "ratio": 55.967692630407214,
+          "seconds": 150.3,
+          "step": 2293,
+          "tokens": 37568512
+        },
+        {
+          "bpc": 2.8783395762708865,
+          "operations": 6923746824683520.0,
+          "ratio": 61.55713947400218,
+          "seconds": 165.3,
+          "step": 2522,
+          "tokens": 41320448
+        },
+        {
+          "bpc": 2.8326211477042507,
+          "operations": 7555174964920320.0,
+          "ratio": 67.17099438241634,
+          "seconds": 180.4,
+          "step": 2752,
+          "tokens": 45088768
+        },
+        {
+          "bpc": 2.796257721940761,
+          "operations": 8186603105157120.0,
+          "ratio": 72.7848492908305,
+          "seconds": 195.4,
+          "step": 2982,
+          "tokens": 48857088
+        },
+        {
+          "bpc": 2.7781180999798747,
+          "operations": 8818031245393920.0,
+          "ratio": 78.39870419924465,
+          "seconds": 210.5,
+          "step": 3212,
+          "tokens": 52625408
+        },
+        {
+          "bpc": 2.750888514209423,
+          "operations": 9446714045890560.0,
+          "ratio": 83.9881510428396,
+          "seconds": 225.5,
+          "step": 3441,
+          "tokens": 56377344
+        },
+        {
+          "bpc": 2.7256013386287115,
+          "operations": 1.00753968463872e+16,
+          "ratio": 89.57759788643457,
+          "seconds": 240.5,
+          "step": 3670,
+          "tokens": 60129280
+        },
+        {
+          "bpc": 2.70478936999744,
+          "operations": 1.0706824986624e+16,
+          "ratio": 95.19145279484873,
+          "seconds": 255.6,
+          "step": 3900,
+          "tokens": 63897600
+        },
+        {
+          "bpc": 2.6920897437063256,
+          "operations": 1.133550778712064e+16,
+          "ratio": 100.7808996384437,
+          "seconds": 270.6,
+          "step": 4129,
+          "tokens": 67649536
+        },
+        {
+          "bpc": 2.674454988781487,
+          "operations": 1.196144524787712e+16,
+          "ratio": 106.34593841721947,
+          "seconds": 285.6,
+          "step": 4357,
+          "tokens": 71385088
+        },
+        {
+          "bpc": 2.6551404501151583,
+          "operations": 1.259012804837376e+16,
+          "ratio": 111.93538526081443,
+          "seconds": 300.6,
+          "step": 4586,
+          "tokens": 75137024
+        }
+      ],
+      "first_reaching": {
+        "bpc": 3.618909068339948,
+        "operations": 2517476541726720.0,
+        "ratio": 22.382195439199048,
+        "seconds": 60.2,
+        "step": 917,
+        "tokens": 15024128
+      },
+      "learner_test_bpc": 3.656585667688308,
+      "learner_train_tokens": 339389076,
+      "learner_training_operations": 112476747357756.45,
+      "prior": {
+        "bpc": 4.016924448578733,
+        "operations": 1886048401489920.0,
+        "ratio": 16.76834053078489,
+        "seconds": 45.1,
+        "step": 687,
+        "tokens": 11255808
+      }
+    }
+  }
+}
