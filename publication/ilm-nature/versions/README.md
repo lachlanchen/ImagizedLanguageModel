@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-04 | [5048b363](https://github.com/lachlanchen/ImagizedLanguageModel/commit/5048b363) | [German phrase composition from Egyptian lines, 56 pages](2026-12-04-5048b363/reading.pdf) | [Typesetting source and figures](2026-12-04-5048b363/source.zip) |
 | 2026-12-04 | [8f95234c](https://github.com/lachlanchen/ImagizedLanguageModel/commit/8f95234c) | [German glossary cues and image removal, 55 pages](2026-12-04-8f95234c/reading.pdf) | [Typesetting source and figures](2026-12-04-8f95234c/source.zip) |
 | 2026-12-04 | [d16ee415](https://github.com/lachlanchen/ImagizedLanguageModel/commit/d16ee415) | [Contextual Egyptian word readings, 54 pages](2026-12-04-d16ee415/reading.pdf) | [Typesetting source and figures](2026-12-04-d16ee415/source.zip) |
 | 2026-12-04 | [1319803d](https://github.com/lachlanchen/ImagizedLanguageModel/commit/1319803d) | [German translation from pictured Egyptian lines, 53 pages](2026-12-04-1319803d/reading.pdf) | [Typesetting source and figures](2026-12-04-1319803d/source.zip) |
