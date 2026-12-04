@@ -7,3 +7,7 @@ Show all four registered first gains and losses. Bind the actual CODH JPEG and t
 ## Meaning and lookup time on the original 48 crops
 
 Archive 07a4a97f and retain the literal scores and Figure 5. On the same page, report both masked readers' judgments against the attested Xu opening, including equivalences missed by literal scoring, and the restricted comparison on the original 24 + 24 families. Verify serving medians from paired timings and eligibility for the exact single-answer path across 1,386 crops. Stage the manuscript until the first physical source check and portable CPU measurements arrive, then verify and sync one edition.
+
+## Opening clauses inferred from a radical
+
+Keep the open-gallery study and its matched meaning grades on the existing seal page. Follow it with the closed, training-only comparison and a plate containing the original crops and complete native replies. Use the first gain over nearest retrieval on each split and the first development error with the correct radical. Link the independently scored ballots, show the four free conditions, distinguish literal wording, supplied alternatives and semantic credit, and document the limits of radical-only prediction. Condense the abstract's seal result to cover both tasks. Archive the 66-page edition at 6ef2fa8b, rebuild and inspect the canonical PDF and verify the figure against the emitted strips and editable PowerPoint before updating the single local delivery.

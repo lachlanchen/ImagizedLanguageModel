@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-04 | [6ef2fa8b](https://github.com/lachlanchen/ImagizedLanguageModel/commit/6ef2fa8b) | [Meaning and lookup cost for 48 seal crops, 66 pages](2026-12-04-6ef2fa8b/reading.pdf) | [Typesetting source and figures](2026-12-04-6ef2fa8b/source.zip) |
 | 2026-12-04 | [07a4a97f](https://github.com/lachlanchen/ImagizedLanguageModel/commit/07a4a97f) | [Filling definitions in confidence order, 66 pages](2026-12-04-07a4a97f/reading.pdf) | [Typesetting source and figures](2026-12-04-07a4a97f/source.zip) |
 | 2026-12-04 | [b14bd48f](https://github.com/lachlanchen/ImagizedLanguageModel/commit/b14bd48f) | [Sibling definitions and sparse decoding, 65 pages](2026-12-04-b14bd48f/reading.pdf) | [Typesetting source and figures](2026-12-04-b14bd48f/source.zip) |
 | 2026-12-04 | [f87ffc33](https://github.com/lachlanchen/ImagizedLanguageModel/commit/f87ffc33) | [Writing English definitions from derivatives, 65 pages](2026-12-04-f87ffc33/reading.pdf) | [Typesetting source and figures](2026-12-04-f87ffc33/source.zip) |

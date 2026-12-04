@@ -1,0 +1,18 @@
+\pageheading{What can a seal's radical tell us about its meaning?}
+When the open gallery lacked the headword, lookup conveyed none of 15 reviewed meanings (Fig.~\ref{fig:sealgloss}). Could a writer infer an opening from a radical shared by other characters? From the seal crop alone, the writer estimated Xu's radical and chose a clause using counts from 5,626 training entries. The encoder had previously seen atlas exemplars of training heads. Two masked model readers scored replies on 48 families excluded from the earlier review. Both credited five complete meanings.
+
+\displayfigure{Writing_Xus_opening_from_a_seal_radical.pdf}{A shared radical can suggest the action while leaving the particular sense unresolved}{\textbf{a}, Both readers gave identical whole-meaning counts. Exact wording was scored separately on the full, previously studied cohorts. Direct voting uses 32 training neighbours. \textbf{b}, First gain over the nearest crop in each split and first development miss with the correct radical. The photographs show the 1873 edition. The strips show complete model replies in modern character cells. The head and opening beneath each crop are editorial transcriptions. Kyoto University, T\=oh\=ogaku Digital Library and CODH, CC BY-SA 4.0. \repo{references/seal_radical_assessment_result.md}{Graded originals and ballots}.\label{fig:sealradical}}
+
+\begin{multicols}{2}
+\section*{From heading to opening}
+The optical model identified Xu's radical on 398/679 development and 405/707 test crops. The writer could substitute a predicted radical into a training clause and sum the probabilities of identical wordings. This gave positive probability to 73 recorded openings absent from training. Every chosen reply still reproduced a training clause. Supplying Xu's true radical raised exact matches from 22 to 32 and from 33 to 46. Even with access to each split's labels, choosing one fixed opening per true radical could recover at most 200/679 and 206/707. \repo{references/seal_radical_support_result.md}{Wording support} and \repo{references/evidence/seal_radical_ceiling/certificate.json}{radical-only bound}.
+
+For the cutting verb, both readers accepted \emph{sever} for \emph{cut}. The neighbours added an ear as the object. This was the only complete radical-writer reply among 27 reviewed entries whose opening was absent from training. For the last seal the writer found the gate radical but offered \emph{open} for a barrier at a gate.
+\columnbreak
+\section*{Free answers and supplied choices}
+The writer gained two meanings over direct voting on development and none on test. It gained two over the nearest crop on each split. Neither control had a win over the writer. All four paired 95\% family-bootstrap intervals included zero, falling short of the prespecified criterion. Both readers saw the true head and full entry and agreed on whole credit for all 138 anonymous cards.
+
+Given two crops and their two true openings, the writer assigned both correctly on 40 development pairs, tied on 295 and erred on four. On test the counts were 41, 307 and five. With half credit for ties, accuracy was 55.3\% and 55.1\% (95\% intervals 53.5--57.2\% and 53.3--56.9\%). Nearest retrieval and the frequency prior tied throughout. Direct voting resolved two test pairs, both correctly. \repo{references/evidence/seal_radical_choice/result.json}{Supplied-choice scores}.
+
+Eight CPU replays reproduced the original answers. Processing the two timed crops took 6.89 and 8.92 ms each for all four answers after loading (6.21 MB of project files). \repo{references/evidence/seal_radical_cli/README.md}{Runtime and model files}.
+\end{multicols}
