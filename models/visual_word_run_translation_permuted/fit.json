@@ -1,0 +1,104 @@
+{
+  "arm": "permuted",
+  "donor_sha256": "431afa55ff21369640bdadd3041101b59137ca04068d59f5c4ff7969fc334ce2",
+  "spelling_sha256": "1c314892894bc4466daff6aab65c99677add7913f857fbd7e3ac896848077150",
+  "canonical_spelling_sha256": "40185db3b84317cf674001530ca92f7ab4833e4dcff9d78f79f4fe47aa2e91e0",
+  "non_eos_same_feature": 0,
+  "pins": {
+    "references/visual_word_run_translation_protocol.md": "131bdf37401ba49457adf935e5a284640f719c0e9fb83ddad0db11e99e066587",
+    "references/visual_word_translation_assessment_protocol.md": "18462a2329b22f7711c3a718400ed4ef63814dca7b129a1f641bfd814d6095fb",
+    "references/word_translation_sources_protocol.md": "130d95c91ca449c5ee908fce6de72bf8be25dbf8dc8cef1c8c68225280691d25",
+    "references/visual_word_run_spelling_control_protocol.md": "dccc784d23bbc62f197f568a366f1eb3663e8132cabee04173f6b86e8d90f0ef",
+    "references/evidence/word_translation_sources/preparation.json": "44aa3d7591157d538cf7c84640c2dcfd23bae55901f3575a7e38633b1cdee470",
+    "references/evidence/visual_word_translation_assessment/reservation.json": "8def01aad269968ff62a105c1668cbd28ae0ea55bdccdcd1e96c664d2df87561",
+    "references/evidence/visual_translation_partition/partition.json": "8a4607bbca31370e74cb2432198a1a64da6b5bcb0e807f49af6d8e5d47d91ff0",
+    "scripts/etym/visual_translation_partition.py": "eaa7df5eb8e793d957077c50f13f515c8dc563d8ea40a92ee1efdea72f94ed22",
+    "references/evidence/visual_translation_partition/fit.ids.jsonl.gz": "ee23b1faccde1e0c84e0f774cbec99c8bcab5dfc24766ad1050f5bec3f7edfe6",
+    "models/visual_translation_writer/genuine/fit.json": "1f1b6c604c2eef758a2fd13be566c0284c3d84c9decbb0f0a41ae4308fd80215",
+    "models/visual_translation_writer/genuine/writer.safetensors": "fb83647a851642e2af2e872c12e8b3037f6bd57cb3cb6cfb413549aed562b91f",
+    "models/visual_translation_writer/genuine/ink.bin.gz": "0300836126ce456e53dc1e50202f35ab8bde430fd16ec7513d941107eba8a33e",
+    "models/visual_translation_writer/genuine/output.json": "587ff0714f6dedb4c5a1fbb8c2ed11d516087d33588862d22e318656342c32c5",
+    "models/visual_translation_writer/genuine/architecture.json": "4cd1d9e67511b1d8aa5034b17aedd72a179d9a19d117fa4ca3b7a36b49018e26",
+    "scripts/train_visual_word_run_translation.py": "16387e1fe6009ecf3d0667c13b72159433b73e81c291d219167aeafa5878ab2f",
+    "ilm/visual_lm/word_run_translation.py": "9bbfd3e8c2b793f0bd42f9b5d182318edd5550eb77a0b148c9dd9274009a1b8c",
+    "ilm/visual_lm/usage_writer.py": "5dee2d6fdb5de6cae983f8ef41c8dc7054e35be4409e0a59fc0f37af99753a68",
+    "ilm/visual_lm/translation_writer.py": "c57491cf9606f7172f46c69fb6fe1bef33321e5249c5c92d189b7aa9b17052ee",
+    "scripts/write_visual_usage.py": "86fd3d68c29d30bc41f2c77df40e61e690efa45e630eec560a85244e31bda3c0",
+    "scripts/write_visual_word_run_translation.py": "9dd4571f4cd0584df43c0a986b10db89021e3fffb5f096ee46be540ee8faf21d",
+    "scripts/train_visual_block_translation.py": "b40175d18275c03eb2adfdecf64256cd1be7a30b8928711da8d13fb3a68704d7",
+    "scripts/train_visual_cue_writer.py": "7508273708767d2cd14512b88cb70fe0b982a4e4ce5604546acf46b508b40271",
+    "scripts/train_visual_translation_writer.py": "1bbeef1d807a221d39daff47c61cd8b5cc1a6f1bf549f628c4879a1696ac848b"
+  },
+  "initial_sha256": "cc5122c660c2b2bdf0f9fed40841305c97fe974945367c62b1b2890c2772f31d",
+  "schedule_sha256": "eac0be10836b2616495911c8eaa4b4ed66cbee2853c51ddabb7b1593f6479dfe",
+  "inventory_sha256": "1ba298320a2264d3bb598a27a53dfaafc59a654f025d9df868ac53a729c4899d",
+  "terminal_sha256": "4680e016042d4f7b2d002211fd082eead6013b3d00b18fc6516e86622018ad3e",
+  "parameters": 9807927,
+  "cohort": {
+    "rows": 59898,
+    "lexical_prototypes": 25871,
+    "max_lexical_length": 36,
+    "max_white_gap": 1,
+    "slots_per_epoch": 414072,
+    "native_roundtrips": 59898,
+    "fit_surfaces_sha256": "69144c32748eae7e5016490f57adf3656b2d4526bb5b3708e266a62752e68a88",
+    "fit_order_sha256": "dc4cd1b23f3c9fbd4ffa60495324c1c2c9fe11a7d52d17051c99f3b4988cb7ea",
+    "first_id": "tatoeba/0"
+  },
+  "presentations": 718776,
+  "epochs": 12,
+  "steps": 11232,
+  "masked_positions": 3846539,
+  "word_decisions": 3846539,
+  "gap_decisions": 3846539,
+  "length_decisions": 718776,
+  "masked_eos": 560579,
+  "masked_by_domain": {
+    "tatoeba": 2060619,
+    "kaikki": 1785920
+  },
+  "restored_source_modules": [
+    "emb",
+    "eye",
+    "pos",
+    "reader"
+  ],
+  "resumed_from": 0,
+  "training_seconds": 199.15097529813647,
+  "preparation_seconds": 228.53974943514913,
+  "peak_gpu_bytes": {
+    "allocated": 591354880,
+    "reserved": 1159725056
+  },
+  "device": "NVIDIA GeForce RTX 4090 D",
+  "cpu_affinity": [
+    4,
+    5
+  ],
+  "threads": 2,
+  "cgroup": {
+    "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-visual-word-run-matched.service",
+    "memory.peak": "2153451520",
+    "memory.max": "7516192768",
+    "cpu.max": "200000 100000"
+  },
+  "peak_rss_kib": 1920668,
+  "torch_version": "2.11.0+cu130",
+  "files": {
+    "ink.bin.gz": "0300836126ce456e53dc1e50202f35ab8bde430fd16ec7513d941107eba8a33e",
+    "output.json": "587ff0714f6dedb4c5a1fbb8c2ed11d516087d33588862d22e318656342c32c5",
+    "training.jsonl.gz": "e0d4fad71c09f3c77dd7cccf713e7eb95faec9b90597b3b777711baf8faa86bb",
+    "writer.safetensors": "d8a9634b85bb4ea6f72c821ba2f84ca1529c6ebf1ccc7211e6c7efb49524a15d",
+    "architecture.json": "b972b4dff0a4a18146ecc25d1d74c15a29ba29f727d11c9813ad8417bbde3148",
+    "fit_inventory.json.gz": "d4ca0f9fe00b22c338fea6adc04eed1720a738879fbfcbca74b88c1f6eb95fdc",
+    "runs.json": "1ba298320a2264d3bb598a27a53dfaafc59a654f025d9df868ac53a729c4899d"
+  },
+  "first_fit_replay": {
+    "pass1.json": "908caa8bf1c33462dc6f92485dd1e224fec4fa04622df20a19ef8bf87ddac379",
+    "pass1.png": "ab8da6bfc33f1a3ead5f255a79a7bae2e425cd67f59a49ea0cbfcbf6c2b31f60",
+    "pass4.json": "f9037a370d643dd62457603c849ff42da90e2c0889eb356a7df49047222d58b5",
+    "pass4.png": "ab8da6bfc33f1a3ead5f255a79a7bae2e425cd67f59a49ea0cbfcbf6c2b31f60",
+    "source.png": "e6877ad41bfcba0aa62fbebdd904962bddba4dced1b8853defa76e1213c46dd0"
+  },
+  "arm_this_invocation_wall_seconds": 210.8799780178815
+}
