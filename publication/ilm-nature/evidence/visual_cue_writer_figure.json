@@ -149,11 +149,119 @@
           2656
         ]
       ]
+    },
+    {
+      "case": "48c26a3fe29a49b3be639ab560af38343d3b59c49eb81759f57d1becdf7a4c88",
+      "label": "usage.png",
+      "member": "first_word_success/usage.png",
+      "original_size": [
+        64,
+        32
+      ],
+      "display_sha256": "6659fd893a8f3d9801793ae031a9bddb351adc6ba22ad4474dd8a324a892004c",
+      "box_css": [
+        4,
+        452,
+        42.24,
+        21.12
+      ],
+      "original_png": "6659fd893a8f3d9801793ae031a9bddb351adc6ba22ad4474dd8a324a892004c",
+      "wrap_columns": null
+    },
+    {
+      "case": "48c26a3fe29a49b3be639ab560af38343d3b59c49eb81759f57d1becdf7a4c88",
+      "label": "cue.png",
+      "member": "first_word_success/cue.png",
+      "original_size": [
+        224,
+        32
+      ],
+      "display_sha256": "3d3852f8789e8767234d42011e915d39a2d306af8aec40723145d06996d6e2c3",
+      "box_css": [
+        139,
+        452,
+        123.20000000000002,
+        17.6
+      ],
+      "original_png": "3d3852f8789e8767234d42011e915d39a2d306af8aec40723145d06996d6e2c3",
+      "wrap_columns": null
+    },
+    {
+      "case": "48c26a3fe29a49b3be639ab560af38343d3b59c49eb81759f57d1becdf7a4c88",
+      "label": "own.png",
+      "member": "first_word_success/own.png",
+      "original_size": [
+        448,
+        32
+      ],
+      "display_sha256": "aef099c9fd32ce566f856d56b24ebbf1284a6df52af4c0f852f11dacd4cc54d2",
+      "box_css": [
+        324,
+        452,
+        246.40000000000003,
+        17.6
+      ],
+      "original_png": "aef099c9fd32ce566f856d56b24ebbf1284a6df52af4c0f852f11dacd4cc54d2",
+      "wrap_columns": null
+    },
+    {
+      "case": "9a49039fc6850d33cc153767b67a8e054ee2835e41ed80a77d73358aedec32c9",
+      "label": "usage.png",
+      "member": "first_word_failure/usage.png",
+      "original_size": [
+        64,
+        32
+      ],
+      "display_sha256": "ba22090f98b96b8246d495bf5beff69c7b83bb7a9d26382917925ef10f119e13",
+      "box_css": [
+        4,
+        480,
+        42.24,
+        21.12
+      ],
+      "original_png": "ba22090f98b96b8246d495bf5beff69c7b83bb7a9d26382917925ef10f119e13",
+      "wrap_columns": null
+    },
+    {
+      "case": "9a49039fc6850d33cc153767b67a8e054ee2835e41ed80a77d73358aedec32c9",
+      "label": "cue.png",
+      "member": "first_word_failure/cue.png",
+      "original_size": [
+        192,
+        32
+      ],
+      "display_sha256": "84964b04662e925dd9beebaade86bd8b7bb5e6fa7260c5a3c7aec2163f40b39b",
+      "box_css": [
+        139,
+        480,
+        105.60000000000001,
+        17.6
+      ],
+      "original_png": "84964b04662e925dd9beebaade86bd8b7bb5e6fa7260c5a3c7aec2163f40b39b",
+      "wrap_columns": null
+    },
+    {
+      "case": "9a49039fc6850d33cc153767b67a8e054ee2835e41ed80a77d73358aedec32c9",
+      "label": "own.png",
+      "member": "first_word_failure/own.png",
+      "original_size": [
+        544,
+        32
+      ],
+      "display_sha256": "b618430886ad5bbf4c0e7a0c809874a205a8b4cf3aa904b786c53bb4e4e8edf4",
+      "box_css": [
+        324,
+        480,
+        299.20000000000005,
+        17.6
+      ],
+      "original_png": "b618430886ad5bbf4c0e7a0c809874a205a8b4cf3aa904b786c53bb4e4e8edf4",
+      "wrap_columns": null
     }
   ],
   "layout": {
     "width": 656,
-    "height": 400,
+    "height": 509,
     "labels": [
       [
         "a   Following the predicted word when writing freely",
@@ -217,6 +325,42 @@
         23,
         13,
         "axis"
+      ],
+      [
+        "c   Giving the writer one word from the attached definition",
+        4,
+        398,
+        644,
+        23,
+        17,
+        "heading"
+      ],
+      [
+        "Chinese usage",
+        4,
+        427,
+        644,
+        23,
+        13,
+        "axis"
+      ],
+      [
+        "Supplied word",
+        139,
+        427,
+        509,
+        23,
+        13,
+        "axis"
+      ],
+      [
+        "Free output",
+        324,
+        427,
+        324,
+        23,
+        13,
+        "axis"
       ]
     ],
     "table": {
@@ -231,10 +375,13 @@
       "size": 13
     }
   },
-  "notes": "First source-ordered loss against complete-gloss retrieval. All five source and answer strips are bound to the original emitted bytes. The retrieved gloss wraps at original word boundaries. English Wiktionary contributors via Kaikki, CC BY-SA 4.0.",
+  "notes": "Panel c shows the first emitted and first omitted word under reference assistance. The supplied word images are exact crops of the dictionary target. First source-ordered loss against complete-gloss retrieval. The unassisted source and answer strips are bound to the original emitted bytes. The retrieved gloss wraps at original word boundaries. English Wiktionary contributors via Kaikki, CC BY-SA 4.0.",
+  "slot": "9a0af8baa223b084acb12507bebb4fab32f5ac8ddc7f2c5196d678dcbf69f491",
+  "slot_archive": "18647fc911feb3b17b4b3e8bca324f3bc3e7bdc4cc943eccd1f675331aa98554",
+  "shortlist": "737da1457c75f30723750287e17dc9533690931f2834241ff707378f58b98178",
   "outputs": {
-    ".pptx": "9c443441b00293e637239fad9be0cd833329fc7669b15702c8990c58800d2415",
-    ".pdf": "dc2f479a48d098259773ae857128a6334c4696ace06e7ab8ef1ec533115aacf2",
-    ".png": "27645cdb85fda947e997ebb21f577717722b99105a64bcb97c80d84f3ad9ffe9"
+    ".pptx": "c2fa7e1419d116265c29e56bec5d8bbd3f574fce7488b7ffd36282f92a697260",
+    ".pdf": "3d19d9e049bdb14bb51fa538f9b37855e8c2e159bb1d1a4dcbdecc19c695e323",
+    ".png": "4e3afa31c2173c281db8e80b9d22d33a231b9dad7b9850b651f06dfe4a462515"
   }
 }

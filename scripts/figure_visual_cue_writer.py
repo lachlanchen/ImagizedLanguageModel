@@ -1,8 +1,11 @@
 """Compare matched cue labels and display the registered loss of a supported gloss."""
 
 from argparse import ArgumentParser
+from io import BytesIO
 import json
 from zipfile import ZipFile
+
+from PIL import Image
 
 from scripts.figure_clause_splice_language import EV
 from scripts.figure_duan_visible_glyph import publish_plate
@@ -15,6 +18,8 @@ EVIDENCE = ROOT / "references/evidence"
 ASSESSMENT = EVIDENCE / "visual_cue_assessment"
 WRITER = EVIDENCE / "visual_cue_writer"
 TRACE = EVIDENCE / "visual_cue_word_trace"
+SLOT = EVIDENCE / "visual_cue_slot_intervention"
+SHORTLIST = EVIDENCE / "visual_cue_shortlist"
 RECEIPT = EV / "visual_cue_writer_figure.json"
 NAME = "Following_a_predicted_word_in_a_free_definition"
 
@@ -52,9 +57,11 @@ def material():
         freeze=result["freeze_sha256"], exact=result["files"]["exact.json"],
         archive=result["files"]["specimens.zip"], ballots=result["ballot_sha256"],
         table=table, details=[],
-        layout=dict(width=656, height=400, labels=[],
+        layout=dict(width=656, height=509, labels=[],
                     table=dict(x=4, y=28, height=135, columns=[326, 157, 165], size=13)),
-        notes="First source-ordered loss against complete-gloss retrieval. All five source and "
+        notes="Panel c shows the first emitted and first omitted word under reference assistance. "
+              "The supplied word images are exact crops of the dictionary target. "
+              "First source-ordered loss against complete-gloss retrieval. The unassisted source and "
               "answer strips are bound to the original emitted bytes. The retrieved gloss wraps "
               "at original word boundaries. English Wiktionary contributors via Kaikki, CC BY-SA 4.0.",
     )
@@ -85,7 +92,43 @@ def material():
             require(sha(data) == digest and data == raw.read(digest + ".png"),
                     "A displayed source or answer differs from the original")
             add_image(record, blobs, choice["head_id"], member, data, x, y, scale, wrap)
+    add_assisted_examples(record, blobs)
     return record, blobs
+
+
+def add_assisted_examples(record, blobs):
+    slot = read(SLOT / "result.json")
+    shortlist = read(SHORTLIST / "result.json")
+    require(shortlist["ledger_sha256"] == file_hash(SHORTLIST / "rows.jsonl.gz"),
+            "Shortlist count ledger differs")
+    require(slot["pins"]["references/evidence/visual_cue_writer/freeze.json"] == record["freeze"],
+            "Assisted comparisons use different writer outputs")
+    for name, digest in slot["files"].items():
+        require(file_hash(SLOT / name) == digest, f"Assisted evidence differs: {name}")
+    record.update(slot=file_hash(SLOT / "result.json"), slot_archive=slot["files"]["specimens.zip"],
+                  shortlist=file_hash(SHORTLIST / "result.json"))
+    label(record, "c   Giving the writer one word from the attached definition", 4, 398, True)
+    for title, x in (("Chinese usage", 4), ("Supplied word", 139), ("Free output", 324)):
+        label(record, title, x, 427)
+    with ZipFile(SLOT / "specimens.zip") as specimens, ZipFile(SLOT / "pixels.zip") as raw:
+        for group, y in (("first_word_success", 452), ("first_word_failure", 480)):
+            case = json.loads(specimens.read(group + "/case.json"))
+            require(case["id"] == slot["specimens"][group], "Registered slot specimen differs")
+            with Image.open(BytesIO(specimens.read(group + "/target.png"))) as target:
+                lo, hi = case["selected"]["span"]
+                with Image.open(BytesIO(specimens.read(group + "/cue.png"))) as word:
+                    require(target.crop((lo * 32, 0, hi * 32, 32)).tobytes() == word.tobytes(),
+                            "Supplied cue differs from the selected reference span")
+            for role, digest, x, scale in (
+                ("usage", case["usage_png"], 4, 0.66),
+                ("cue", case["cue_png"], 139, 0.55),
+                ("own", case["arms"]["own"]["png"], 324, 0.55),
+            ):
+                member = group + "/" + role + ".png"
+                data = specimens.read(member)
+                require(sha(data) == digest and data == raw.read(digest + ".png"),
+                        "Displayed source, cue or free answer differs")
+                add_image(record, blobs, case["id"], member, data, x, y, scale)
 
 
 def publish(build=False):
