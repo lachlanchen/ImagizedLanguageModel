@@ -330,6 +330,18 @@ def main(seal):
                 joint[mode] = v["joint_map"] if v else None
                 if v:
                     require(
+                        v["dictionary"] == dictionary.get(v["predicted"]["lemma_id"]),
+                        "Inconsistent dictionary provenance",
+                    )
+                    require(
+                        Counter(
+                            {tuple(i["analysis"]): i["count"] for i in v["candidates"]}
+                        )
+                        == forms[g.form_sha256]
+                        and len(v["candidates"]) == len(forms[g.form_sha256]),
+                        "Incomplete or label-leaking form analyses",
+                    )
+                    require(
                         v["predicted"]["lemma_id"] in observed
                         if observed
                         else v["predicted"]["lemma_id"] is None,
@@ -366,6 +378,22 @@ def main(seal):
         id_seen=sum(r["id_in_fit"] for r in rows),
     )
     result["dictionary_status"] = dict(Counter(r["dictionary_status"] for r in rows))
+    result["strict_dictionary"] = {}
+    for arm in ARMS:
+        selected = [r for r in rows if r["arms"][arm] is not None]
+        displayed = [
+            r
+            for r in selected
+            if data.lookup(r["arms"][arm]["lemma_id"], dictionary)["status"] == "german"
+        ]
+        result["strict_dictionary"][arm] = dict(
+            eligible=len(selected),
+            mapped_target=sum(r["dictionary_status"] == "german" for r in selected),
+            displayed=len(displayed),
+            correct_lemma_and_entry=sum(
+                r["arms"][arm]["lemma_id"] == r["target"]["lemma_id"] for r in displayed
+            ),
+        )
     result["joint_map"] = {
         arm: dict(
             eligible=sum(r["arms"][arm] is not None for r in rows),
