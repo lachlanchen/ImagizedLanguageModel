@@ -3,12 +3,14 @@
 import argparse
 import base64
 from collections import Counter
+from contextlib import contextmanager
 import fcntl
 import gzip
 from io import BytesIO
 import json
 import os
 from pathlib import Path
+import signal
 from time import monotonic
 from zipfile import ZipFile
 
@@ -153,9 +155,20 @@ def plan_for(prep_sha, fit_sha):
     return dict(selection, bindings=pins, native_fit_files=fit["files"]), bodies
 
 
+@contextmanager
 def post_once(url, **kwargs):
+    def expired(signum, frame):
+        raise requests.Timeout("120-second request deadline")
+
     kwargs["timeout"] = (10, 120)
-    return requests.post(url, **kwargs)
+    previous = signal.signal(signal.SIGALRM, expired)
+    signal.setitimer(signal.ITIMER_REAL, 120)
+    try:
+        with requests.post(url, **kwargs) as response:
+            yield response
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
 
 
 def observation(url):
