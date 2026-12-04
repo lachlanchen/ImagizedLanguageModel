@@ -1,0 +1,293 @@
+{
+  "files": {
+    "replay.json": "87090bfd0f7fa1b1d1a73cb57f77f8f3a1c99736c629e6f84b4cae2fa2be741f",
+    "dev.sources.jsonl.gz": "cbceee42d9d598cfe1ef0451b0422c390898a401f697553724039030fbb05739",
+    "test.sources.jsonl.gz": "9f1ba7a0f2c3aebaa1c9d28ed8d58fe038ec2011d9d55c91b69811a1f4d44ddb"
+  },
+  "private_pixels_sha256": "bce16ccf5778d9159f4744cd26db8a69e025e48e251a66e346141e0b684f5b75",
+  "png_members": 206,
+  "bindings": {
+    "references/printed_derivative_heads_protocol.md": "3c6d5fb36aec08b4d8eba040d214e476b0986a9d1ed8f412f386e98ad0ff3aca",
+    "references/printed_derivative_heads_locator.md": "78dcd32eae41315eac09451e435941b370a45df8e23222daa1a2e1c131afbb5d",
+    "datasets/ilm_etym/reference_shelf_counts.json": "98825ce3ece6ffb6392d065216eef5ea17c00df3fcf9d1ba44b2b0d8f0fa6404",
+    "references/evidence/dictionary_parts_v1/scan_reader.json": "bd90293448001c6bdf70042db3d09c86fb26d9ea7820361ea9912b054b083701",
+    "scripts/etym/prepare_printed_derivative_heads.py": "1769a042985bfdebb58561836f11847e167e78c314e9bf7023376cfb87344c79",
+    "references/evidence/affix_definition_data/preparation.json": "0d3ab9c2bd81e13a13923ebc5ea8a5dbd58639430601f89d956fe5d7019f1dc6",
+    "scripts/train_scan_word_reader.py": "a3ffeee6fb372177d0ec2717bc495711ab0d8ce51d6b4ee22dca39a623523c2b",
+    "scripts/etym/prepare_scan_words.py": "f723e0efb9ab8156d32405c151e9e702aa52e11b9b6d4bb675cbf559e1c86405",
+    "scripts/etym/prepare_reference_shelf.py": "d8a6901677935106e2b620c225eb717fbfba417927b18c27bea605c40938da19",
+    "ilm/visual_lm/word_strip.py": "8ea61bb533fd6fcfcdafb74eb27f1c5546bca12adbcf8d8c6d60e9fd6b4a5b78",
+    "scripts/etym/dictionary_parts.py": "9a90ffa2118a82fb795487dee880e4f351e6027e138dd09410196a34a79e70c1",
+    "references/evidence/affix_definition_data/dev.sources.jsonl.gz": "30b615bb76f4e0b088e4e8fa1b36ed61e224b8fce0f2106dd37ee0d052e7bbb9",
+    "references/evidence/affix_definition_data/test.sources.jsonl.gz": "676a4152e5054203ea2612c4697c58a144e2003e7da1fa2f22baadec16b9d2f0"
+  },
+  "editions": {
+    "jin-root": {
+      "pdf_sha256": "aa972eff6648ebaa904aa5e4de50fd4da8e9f52b9cfd4963d47cb1e67f4dbf18",
+      "entries_sha256": "c5014c0d820a03bc16d0e88a5b583053c08e4c99c76665426d14ea66fb3135c5"
+    },
+    "jin-affix": {
+      "pdf_sha256": "63b4e3626745e89c9c4035abd8ec56fc6221f72d898afc4a17fa0a9f6e7502ff",
+      "entries_sha256": "a0d419c7c1a053313413cf448299f32d8adc6d0efbfef9257e6b2d481053b574"
+    },
+    "ayto": {
+      "pdf_sha256": "0e7ee8049d59ee33263176f7f8c24bf2e112baa240afda50e0f815ca1c5f4ab9",
+      "entries_sha256": "b65a2845e649451a1f5d20013d150b4a7668afcb09e794756867fd843918adf5"
+    }
+  },
+  "exposure": {
+    "unique_spellings": {
+      "real_train": 5857,
+      "synthetic_train": 10000,
+      "jin_fresh": 1538,
+      "jin_parts": 71,
+      "ayto_test": 24,
+      "ayto_reserved": 24,
+      "pictured_parts_train": 46578,
+      "pictured_parts_test": 11878
+    },
+    "real_rows": 8717,
+    "synthetic_rows": 10000,
+    "synthetic_eligible": 46475,
+    "real_order_sha256": "669d8e360e178531bed684a253a174f93b6751dad9a028a1e55e925c5c7d7748",
+    "synthetic_order_faces_sha256": "4fd0a6fbbce3554bbbe85deb304b939a30711811c15a1abfb0b5ae7ee4f584c4",
+    "private_npz_sha256": {
+      "word_strip_training.npz": "60404063e102fbd0618bd1ac0392e736c8e4808c927a2a773050d41ee9bf9e66",
+      "scan_test.npz": "526cbeb52d79e8fbeb6660a3c9187b6826929a6ecfce2f9effb19e7d73cee781",
+      "ayto_scan_test.npz": "4dde4613b19f6776dd2bad85170abb579a28bcaa17968b54fe96d43b3e588521",
+      "jin_fresh_readings.npz": "a723104136ba059cf51540c2f544c4dc4e1e2683676e7cfc28b800c36017e644",
+      "jin_scan_readings.npz": "3cbdf5724184084ee64f96c81553989590a4fcad12017ad2d2471344cbb73621",
+      "ayto_scan_readings.npz": "a70cb02267c1ad37c5b71f674d166b1e61cc1a63247e3fb1856c97945047d851"
+    },
+    "pictured_parts_sha256": "b98bf3d4a7f794ebec2a5781cccc57c1355060e8323cd1077a9a1603ebca048c",
+    "fonts_sha256": {
+      "0": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+      "1": "93069d8e9e45d515cc421c971a79e6a5777704b348e36a9ef86578bf58adef77",
+      "2": "8f2c103bfa3fd5de71f1b92b18f21906b5a26871fb7e19a9a4c9af539c3cc7ab",
+      "3": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+    }
+  },
+  "historical_jin_records_replayed": {
+    "jin-root": 6044,
+    "jin-affix": 5100
+  },
+  "historical_ayto_first_spans_replayed": 24,
+  "address_counts_distinct_heads": {
+    "jin-root": {
+      "index_matches": 124,
+      "rejected": {
+        "ambiguous_editorial_line": 7
+      },
+      "valid_addresses": 117,
+      "duplicate_addresses": 14,
+      "unsupported_matched_heads": 4
+    },
+    "jin-affix": {
+      "index_matches": 72,
+      "rejected": {
+        "ambiguous_editorial_line": 6
+      },
+      "valid_addresses": 66,
+      "duplicate_addresses": 10,
+      "unsupported_matched_heads": 4
+    },
+    "ayto": {
+      "index_matches": 47,
+      "rejected": {},
+      "valid_addresses": 47,
+      "duplicate_addresses": 0,
+      "unsupported_matched_heads": 0
+    }
+  },
+  "coverage": {
+    "dev": {
+      "jin-root": {
+        "requests": 39,
+        "heads": 39,
+        "groups": 35,
+        "unique_first_png": 39,
+        "training_spelling_requests": {
+          "both": 4,
+          "real": 29,
+          "neither": 6
+        },
+        "training_spelling_heads": {
+          "real": 29,
+          "synthetic": 0,
+          "both": 4,
+          "neither": 6
+        },
+        "training_spelling_groups": {
+          "real": 28,
+          "synthetic": 0,
+          "both": 4,
+          "neither": 6
+        }
+      },
+      "jin-affix": {
+        "requests": 24,
+        "heads": 24,
+        "groups": 22,
+        "unique_first_png": 24,
+        "training_spelling_requests": {
+          "real": 17,
+          "neither": 6,
+          "both": 1
+        },
+        "training_spelling_heads": {
+          "real": 17,
+          "synthetic": 0,
+          "both": 1,
+          "neither": 6
+        },
+        "training_spelling_groups": {
+          "real": 15,
+          "synthetic": 0,
+          "both": 1,
+          "neither": 6
+        }
+      },
+      "ayto": {
+        "requests": 23,
+        "heads": 23,
+        "groups": 19,
+        "unique_first_png": 23,
+        "training_spelling_requests": {
+          "neither": 17,
+          "real": 5,
+          "synthetic": 1
+        },
+        "training_spelling_heads": {
+          "real": 5,
+          "synthetic": 1,
+          "both": 0,
+          "neither": 17
+        },
+        "training_spelling_groups": {
+          "real": 4,
+          "synthetic": 1,
+          "both": 0,
+          "neither": 16
+        }
+      },
+      "any": {
+        "requests": 72,
+        "heads": 72,
+        "groups": 62,
+        "unique_first_png": 72,
+        "training_spelling_requests": {
+          "neither": 26,
+          "real": 40,
+          "both": 5,
+          "synthetic": 1
+        },
+        "training_spelling_heads": {
+          "real": 40,
+          "synthetic": 1,
+          "both": 5,
+          "neither": 26
+        },
+        "training_spelling_groups": {
+          "real": 37,
+          "synthetic": 1,
+          "both": 5,
+          "neither": 25
+        }
+      }
+    },
+    "test": {
+      "jin-root": {
+        "requests": 64,
+        "heads": 64,
+        "groups": 53,
+        "unique_first_png": 64,
+        "training_spelling_requests": {
+          "real": 44,
+          "both": 4,
+          "neither": 16
+        },
+        "training_spelling_heads": {
+          "real": 44,
+          "synthetic": 0,
+          "both": 4,
+          "neither": 16
+        },
+        "training_spelling_groups": {
+          "real": 39,
+          "synthetic": 0,
+          "both": 3,
+          "neither": 16
+        }
+      },
+      "jin-affix": {
+        "requests": 32,
+        "heads": 32,
+        "groups": 32,
+        "unique_first_png": 32,
+        "training_spelling_requests": {
+          "real": 21,
+          "neither": 9,
+          "both": 2
+        },
+        "training_spelling_heads": {
+          "real": 21,
+          "synthetic": 0,
+          "both": 2,
+          "neither": 9
+        },
+        "training_spelling_groups": {
+          "real": 21,
+          "synthetic": 0,
+          "both": 2,
+          "neither": 9
+        }
+      },
+      "ayto": {
+        "requests": 27,
+        "heads": 24,
+        "groups": 22,
+        "unique_first_png": 24,
+        "training_spelling_requests": {
+          "neither": 23,
+          "real": 4
+        },
+        "training_spelling_heads": {
+          "real": 4,
+          "synthetic": 0,
+          "both": 0,
+          "neither": 20
+        },
+        "training_spelling_groups": {
+          "real": 4,
+          "synthetic": 0,
+          "both": 0,
+          "neither": 18
+        }
+      },
+      "any": {
+        "requests": 100,
+        "heads": 97,
+        "groups": 77,
+        "unique_first_png": 97,
+        "training_spelling_requests": {
+          "real": 52,
+          "neither": 43,
+          "both": 5
+        },
+        "training_spelling_heads": {
+          "real": 52,
+          "synthetic": 0,
+          "both": 5,
+          "neither": 40
+        },
+        "training_spelling_groups": {
+          "real": 46,
+          "synthetic": 0,
+          "both": 4,
+          "neither": 35
+        }
+      }
+    }
+  },
+  "scope": "Indexed entries and named supervised/evaluated print rosters only. Other optical exposure is unresolved. Pages may recur across records. Source-side first-line geometry can retain stars or imperfect segmentation."
+}
