@@ -978,3 +978,16 @@ open IlmTheory
 #print axioms IlmTheory.ErasedPair.logscore_pair_regret
 #print axioms IlmTheory.ErasedPair.uniform_logscore_oscillation
 #print axioms IlmTheory.ErasedPair.source_pair_ceiling
+#print axioms IlmTheory.HieroglyphAnalogy.top_surface_singleton_iff
+#print axioms IlmTheory.HieroglyphAnalogy.repeated_placement_agreement
+#print axioms IlmTheory.HieroglyphAnalogy.repeated_placement_examples
+#print axioms IlmTheory.HieroglyphAnalogy.cancel_analogy_frame
+#print axioms IlmTheory.HieroglyphAnalogy.mismatching_heads_expose_prefix
+#print axioms IlmTheory.HieroglyphAnalogy.native_frame_from_directed_edit
+#print axioms IlmTheory.HieroglyphAnalogy.authentic_edit_placement_unique
+#print axioms IlmTheory.HieroglyphAnalogy.transfer_from_anchored_witness
+#print axioms IlmTheory.HieroglyphAnalogy.unanimous_analogies_opposite_outcomes
+#print axioms IlmTheory.HieroglyphAnalogy.accepted_difference_eq_flips
+#print axioms IlmTheory.HieroglyphAnalogy.source_error_ledger
+#print axioms IlmTheory.HieroglyphAnalogy.routed_conditional_gain_floor
+#print axioms IlmTheory.HieroglyphAnalogy.robust_directional_threshold

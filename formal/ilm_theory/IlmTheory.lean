@@ -69,3 +69,4 @@ import IlmTheory.OrderedBlock
 import IlmTheory.MaskedWord
 import IlmTheory.WordPrototype
 import IlmTheory.ErasedPair
+import IlmTheory.HieroglyphAnalogy

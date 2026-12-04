@@ -7679,6 +7679,110 @@
    "doc": "The maximum achievable exact count sums the largest addressable pair count within each visible-source class. Unknowns stay in the denominator. Different full contexts with identical surviving ink share one decision.",
    "statement": "theorem source_pair_ceiling (observe : I → O) (ink : K → S) (target : I → S × S) : let ok",
    "audited": true
+  },
+  {
+   "id": "top_surface_singleton_iff",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "The deduplicated best surfaces contain one answer precisely when some best placement survives and every surviving placement paints that answer.",
+   "statement": "theorem top_surface_singleton_iff [DecidableEq β] (top : Finset ι) (surface : ι → β) (y : β) : top.image surface = {y} ↔ top.Nonempty ∧ ∀ i ∈ top, surface i = y",
+   "audited": true
+  },
+  {
+   "id": "repeated_placement_agreement",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "Two disjoint occurrences of the same old span may survive the rank tie. Cancellation gives the exact test for whether replacing the first or the second paints the same complete reply. The spans can have different lengths.",
+   "statement": "theorem repeated_placement_agreement (p old mid new s : List α) : paint new (p, mid ++ old ++ s) = paint new (p ++ old ++ mid, s) ↔ new ++ mid ++ old = old ++ mid ++ new",
+   "audited": true
+  },
+  {
+   "id": "repeated_placement_examples",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "A repeated occurrence can split the winning surfaces; length-changing edits can also make two different addresses yield one surface.",
+   "statement": "theorem repeated_placement_examples : paint [1] ([], [0]) ≠ paint [1] ([0], []) ∧ paint [0, 0] ([], [0]) = paint [0, 0] ([0], [])",
+   "audited": true
+  },
+  {
+   "id": "cancel_analogy_frame",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "A fixed target frame identifies the entire replaced native span.",
+   "statement": "theorem cancel_analogy_frame (f : Frame α) (a b : List α) : paint a f = paint b f ↔ a = b",
+   "audited": true
+  },
+  {
+   "id": "mismatching_heads_expose_prefix",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "A genuine substitution whose two first words differ exposes its starting address in the complete before/after pair.",
+   "statement": "theorem mismatching_heads_expose_prefix [DecidableEq α] (p s a b : List α) (ha : a ≠ []) (hb : b ≠ []) (hd : a.head? ≠ b.head?) : sharedFront (paint a (p, s)) (paint b (p, s)) = p",
+   "audited": true
+  },
+  {
+   "id": "native_frame_from_directed_edit",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "For an admitted maximal German alignment, both boundary words differ. Its full native before/after images recover both parts of the frame, even if the old span occurs many times in the retrieved translation.",
+   "statement": "theorem native_frame_from_directed_edit [DecidableEq α] (f : Frame α) (a b : List α) (ha : a ≠ []) (hb : b ≠ []) (heads : a.head? ≠ b.head?) (tails : a.getLast? ≠ b.getLast?) : (sharedFront (paint a f) (paint b f), (sharedFront (paint a f).reverse (paint b f).reverse).reverse) = f",
+   "audited": true
+  },
+  {
+   "id": "authentic_edit_placement_unique",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "Two admitted placements with identical before and after images necessarily have the same frame, old word span and new word span. Independent TRAIN witnesses for that one edit can still have different row addresses.",
+   "statement": "theorem authentic_edit_placement_unique [DecidableEq α] (f k : Frame α) (a b u v : List α) (ha : a ≠ []) (hb : b ≠ []) (hu : u ≠ []) (hv : v ≠ []) (h₁ : a.head? ≠ b.head?) (h₂ : a.getLast? ≠ b.getLast?) (h₃ : u.head? ≠ v.head?) (h₄ : u.getLast? ≠ v.getLast?) (before : paint a f = paint u k) (after : paint b f = paint v k) : f = k ∧ a = u ∧ b = v",
+   "audited": true
+  },
+  {
+   "id": "transfer_from_anchored_witness",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "A training witness identifies the two target slot values when its observed German prefix and suffix are the true frame. If realization factors through these same slot values in the new context, and its true placement survives among agreeing best proposals, their chosen reply translates the query.",
+   "statement": "theorem transfer_from_anchored_witness {C : Type*} (translate : C → Bool → List α) (slot : Bool → List α) (frame : C → Frame α) (w q : C) (old new out : List α) (survivors : Finset (Frame α)) (trainFactor : ∀ b, translate w b = paint (slot b) (frame w)) (queryFactor : ∀ b, translate q b = paint (slot b) (frame q)) (before : translate w false = paint old (frame w)) (after : translate w true = paint new (frame w)) (kept : frame q ∈ survivors) (agree : ∀ f ∈ survivors, paint new f = out) : translate q false = paint old (frame q) ∧ translate q true = out",
+   "audited": true
+  },
+  {
+   "id": "unanimous_analogies_opposite_outcomes",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "Arbitrarily many unanimous training contexts plus the authentic new donor leave open opposite gains for this edit. A deterministic answer on that evidence cannot be exactly right in both worlds.",
+   "statement": "theorem unanimous_analogies_opposite_outcomes (n : ℕ) : (∀ c < n, ∀ neutral, contextualReply n neutral c false = [2 + c, 0] ∧ contextualReply n neutral c true = [2 + c, 1]) ∧ (∀ neutral, contextualReply n neutral n false = [2 + n, 0]) ∧ contextualReply n false n true = [2 + n, 1] ∧ contextualReply n true n true = [2 + n, 0] ∧ ∀ answer, ¬ (answer = contextualReply n false n true ∧ answer = contextualReply n true n true)",
+   "audited": true
+  },
+  {
+   "id": "accepted_difference_eq_flips",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "Accepted-count difference is the number of gains less the number of losses on the same rows. Both alternatives may be acceptable.",
+   "statement": "theorem accepted_difference_eq_flips (rows : Finset ι) (written copied : ι → Bool) : (∑ i ∈ rows, (verdict (written i) - verdict (copied i))) = flips rows copied written - flips rows written copied",
+   "audited": true
+  },
+  {
+   "id": "source_error_ledger",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "On an edited row an incorrect identification can cost at most one credit. Abstentions are removed exactly when the two judgments respect equal surfaces.",
+   "statement": "theorem source_error_ledger (rows : Finset ι) (active correct written copied : ι → Bool) (copyAgreement : ∀ i ∈ rows, active i = false → written i = copied i) : let good",
+   "audited": true
+  },
+  {
+   "id": "routed_conditional_gain_floor",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "A probability law may include arbitrary dependence between routing errors and which German answers are acceptable. The signed gain on correct active routes less the total mass of wrong active routes is a lower bound on the actual policy gain, including its abstentions.",
+   "statement": "theorem routed_conditional_gain_floor [Fintype ι] (law : EditUtility.Law ι) (accept : ι → Option Unit → Bool) (active correct : ι → Bool) (copyAgreement : ∀ i, active i = false → accept i (some ()) = accept i none) : let delta",
+   "audited": true
+  },
+  {
+   "id": "robust_directional_threshold",
+   "module": "HieroglyphAnalogy",
+   "kind": "theorem",
+   "doc": "Among edits let q be correct-identification mass, g the mean paired gain there and b the mean gain on misidentifications. The copy-relative gain is positive for every possible b exactly above this threshold. Equality permits zero gain, since b = -1 is realized by losing a correct copy every time.",
+   "statement": "theorem robust_directional_threshold (q g : ℝ) (hq : q ≤ 1) : (∀ b : ℝ, -1 ≤ b → b ≤ 1 → 0 < q*g + (1-q)*b) ↔ 1 < q*(1+g)",
+   "audited": true
   }
  ],
  "edges": [
@@ -9905,9 +10009,29 @@
   {
    "source": "successes_le_ceiling",
    "target": "source_pair_ceiling"
+  },
+  {
+   "source": "mismatching_heads_expose_prefix",
+   "target": "native_frame_from_directed_edit"
+  },
+  {
+   "source": "cancel_analogy_frame",
+   "target": "authentic_edit_placement_unique"
+  },
+  {
+   "source": "native_frame_from_directed_edit",
+   "target": "authentic_edit_placement_unique"
+  },
+  {
+   "source": "cancel_analogy_frame",
+   "target": "transfer_from_anchored_witness"
+  },
+  {
+   "source": "accepted_difference_eq_flips",
+   "target": "source_error_ledger"
   }
  ],
- "audited": 960,
+ "audited": 973,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9979,6 +10103,7 @@
   "OrderedBlock",
   "MaskedWord",
   "WordPrototype",
-  "ErasedPair"
+  "ErasedPair",
+  "HieroglyphAnalogy"
  ]
 }
