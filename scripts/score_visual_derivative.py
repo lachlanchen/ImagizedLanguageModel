@@ -100,6 +100,7 @@ def authenticate(native_pin, qwen_pin, fit):
             )
             for arm, value in arms.items():
                 text = value["text"]
+                require(value["length"] == len(text.split()), "Wrong native word count")
                 png = images[value["png"]]
                 require(
                     ink.read_answer(png) == text and ink.answer(text) == png,

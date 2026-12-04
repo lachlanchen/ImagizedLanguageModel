@@ -101,7 +101,7 @@ def mask(native, qwen):
                     cards=cards,
                     images_sha256=file_sha(folder / "images.zip"),
                     rubric=RUBRIC,
-                    credit="English sense definitions from Princeton WordNet 3.0.",
+                    credit="English definitions from Princeton WordNet 3.0. Morphological relations from English Wiktionary contributors via Kaikki (CC BY-SA 4.0).",
                 )
             ),
         )
@@ -337,7 +337,9 @@ def join(primary, secondary):
     result["files"] = {
         str(p.relative_to(OUT)): file_sha(p)
         for p in sorted(OUT.rglob("*"))
-        if p.is_file() and p.name != "result.json" and "specimens" not in p.parts
+        if p.is_file()
+        and p.name not in {"result.json", "recount.json"}
+        and "specimens" not in p.parts
     }
     save(OUT / "result.json", encode(result))
 
