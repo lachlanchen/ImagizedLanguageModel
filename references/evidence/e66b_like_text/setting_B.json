@@ -1,0 +1,1014 @@
+{
+ "protocol": "references/training_beside_the_mixer_like_text_protocol.md",
+ "setting": "B",
+ "manifest": {
+  "protocol": "references/training_beside_the_mixer_like_text_protocol.md",
+  "setting": "B",
+  "rule": "held out when int(sha256(text)[:8], 16) % 100 == 0; held-out lines in the order of their full sha256",
+  "file_sha256": "6dd6716c84ab36897bdbfc7f88e04f4441c48c1ab7ecee88ce0b0e7d4685560c",
+  "tokenizer_sha256": "d98595c6aef70d95f72748582fb9b4f53d76dd58c1ae1dd702ad7c84e1caf5e4",
+  "lines_read": 1270238,
+  "training_lines": 1257498,
+  "boundary_line": null,
+  "held_out_lines": 12740,
+  "held_out_lines_used": 523,
+  "train_tokens": 339389076,
+  "dev_tokens": 65536,
+  "test_tokens": 65536,
+  "dev_characters": 96060,
+  "test_characters": 90855,
+  "characters": "the length of the decoded interval of tokens",
+  "sha256": {
+   "train_tokens": "b1564a4d469044c2b7b7359f7f52ccac1a38d5561963fd88db420ca0fee24e16",
+   "dev_tokens": "1a40c6e87c8cf64f6643ecd86039a7ea8cf064cc77aad1b8afefad3a15b38ed8",
+   "test_tokens": "024521969d779bc132323d0ec8472ac9546494d0206c903ee00d59f732c54ed6"
+  },
+  "smoke_test": false
+ },
+ "memory": {
+  "seconds": 14617.1,
+  "mixer_bits": 24,
+  "frozen_read_repeats": true,
+  "training_bits_per_token_last_stretch": 3.6093201637268066,
+  "bits_per_character": {
+   "dev_frozen": 3.9266284374600713,
+   "test_frozen": 4.096657362413896,
+   "dev_learning": 3.3371225343724826,
+   "test_learning": 3.3804384733983115
+  }
+ },
+ "smoke_test": false,
+ "chosen": {
+  "plain": {
+   "step": 108908,
+   "seconds": 7200.1,
+   "dev": {
+    "network": 2.022596605774599,
+    "joined": 2.017744607209484,
+    "joined_learning": 2.005693164983607
+   },
+   "test": {
+    "network": 2.0100154574436218,
+    "joined": 2.006073318882163,
+    "joined_learning": 1.9908614701096154
+   },
+   "share": 0.013753547822661145
+  },
+  "plain_joined": {
+   "step": 108908,
+   "seconds": 7200.1,
+   "dev": {
+    "network": 2.022596605774599,
+    "joined": 2.017744607209484,
+    "joined_learning": 2.005693164983607
+   },
+   "test": {
+    "network": 2.0100154574436218,
+    "joined": 2.006073318882163,
+    "joined_learning": 1.9908614701096154
+   },
+   "share": 0.013753547822661145
+  },
+  "beside": {
+   "step": 105735,
+   "seconds": 7200.0,
+   "dev": {
+    "network": 2.1759829094556884,
+    "joined": 2.094224176341211,
+    "joined_learning": 2.05795999844891
+   },
+   "test": {
+    "network": 2.1784015382560353,
+    "joined": 2.100534268924328,
+    "joined_learning": 2.0550479842014986
+   },
+   "share": 0.06909759168518247
+  }
+ },
+ "test_bits_per_character": {
+  "plain": 2.0100154574436218,
+  "plain_joined": 2.006073318882163,
+  "beside": 2.100534268924328,
+  "memory": 4.096657362336079
+ },
+ "differences": {
+  "memory minus plain": {
+   "mean": 2.086641904892457,
+   "low": 2.017652806212492,
+   "high": 2.1556241764191673,
+   "blocks": 128
+  },
+  "plain minus joined afterwards": {
+   "mean": 0.0039421385614587775,
+   "low": 0.0010949134430987208,
+   "high": 0.006789098936970403,
+   "blocks": 128
+  },
+  "joined afterwards minus trained beside": {
+   "mean": -0.09446095004216509,
+   "low": -0.10725782779115159,
+   "high": -0.08166223019628233,
+   "blocks": 128
+  }
+ },
+ "seconds_for_joined_afterwards_to_reach_beside": {
+  "at 900 s": 600.1,
+  "at 1800 s": 1200.1
+ },
+ "predictions": {
+  "5 the plain network is at least 0.3 below the frozen memory": true,
+  "6 joined afterwards is at least 0.05 below the plain network, interval excluding zero": false,
+  "7 trained beside is at least 0.01 below joined afterwards, interval excluding zero": false
+ },
+ "held": 1,
+ "of": 3,
+ "curves": {
+  "plain": [
+   {
+    "step": 0,
+    "seconds": 0.0,
+    "share": 0.9765584815294414,
+    "dev": {
+     "network": 8.725665064240353,
+     "joined": 3.903324046455775,
+     "joined_learning": 3.3358308275165722
+    },
+    "test": {
+     "network": 9.225338139922666,
+     "joined": 4.074098446734986,
+     "joined_learning": 3.380093664448972
+    }
+   },
+   {
+    "step": 4564,
+    "seconds": 300.0,
+    "share": 0.10124276232237034,
+    "dev": {
+     "network": 2.648515526909314,
+     "joined": 2.601187983502324,
+     "joined_learning": 2.5461616980139548
+    },
+    "test": {
+     "network": 2.6536844814309526,
+     "joined": 2.614742716367538,
+     "joined_learning": 2.547182066298153
+    }
+   },
+   {
+    "step": 9123,
+    "seconds": 600.1,
+    "share": 0.05893180386864352,
+    "dev": {
+     "network": 2.45037802293275,
+     "joined": 2.4271181224057647,
+     "joined_learning": 2.392015798754027
+    },
+    "test": {
+     "network": 2.467722546849532,
+     "joined": 2.4467789004068514,
+     "joined_learning": 2.3994885588072896
+    }
+   },
+   {
+    "step": 13667,
+    "seconds": 900.1,
+    "share": 0.047575435729710965,
+    "dev": {
+     "network": 2.371891044223305,
+     "joined": 2.3540741122104136,
+     "joined_learning": 2.324076041360224
+    },
+    "test": {
+     "network": 2.374847963416903,
+     "joined": 2.3603369608458595,
+     "joined_learning": 2.3216593369173304
+    }
+   },
+   {
+    "step": 18188,
+    "seconds": 1200.1,
+    "share": 0.03692553013788981,
+    "dev": {
+     "network": 2.306530070363203,
+     "joined": 2.293828073038925,
+     "joined_learning": 2.2691839398589364
+    },
+    "test": {
+     "network": 2.3159670855686936,
+     "joined": 2.304765131070869,
+     "joined_learning": 2.2719168405281596
+    }
+   },
+   {
+    "step": 22721,
+    "seconds": 1500.2,
+    "share": 0.03449817046973814,
+    "dev": {
+     "network": 2.26820544112771,
+     "joined": 2.255914207688843,
+     "joined_learning": 2.2332634550323056
+    },
+    "test": {
+     "network": 2.2658088076234657,
+     "joined": 2.256595733920619,
+     "joined_learning": 2.227067538332498
+    }
+   },
+   {
+    "step": 27270,
+    "seconds": 1800.3,
+    "share": 0.030788438088120915,
+    "dev": {
+     "network": 2.2334642779387277,
+     "joined": 2.222540193440507,
+     "joined_learning": 2.201025905857792
+    },
+    "test": {
+     "network": 2.237644234928785,
+     "joined": 2.228194354330785,
+     "joined_learning": 2.19973395942752
+    }
+   },
+   {
+    "step": 31811,
+    "seconds": 2100.3,
+    "share": 0.027420387593764525,
+    "dev": {
+     "network": 2.211877446554162,
+     "joined": 2.202552265050402,
+     "joined_learning": 2.1819949983070135
+    },
+    "test": {
+     "network": 2.2109651683398255,
+     "joined": 2.203321184807505,
+     "joined_learning": 2.178604374712402
+    }
+   },
+   {
+    "step": 36291,
+    "seconds": 2400.4,
+    "share": 0.024519606011891737,
+    "dev": {
+     "network": 2.1831324564842873,
+     "joined": 2.174903358340886,
+     "joined_learning": 2.156733911566534
+    },
+    "test": {
+     "network": 2.1878785702522694,
+     "joined": 2.1810817232611526,
+     "joined_learning": 2.1575866581320815
+    }
+   },
+   {
+    "step": 40812,
+    "seconds": 2700.4,
+    "share": 0.02393495683620674,
+    "dev": {
+     "network": 2.1683109545648027,
+     "joined": 2.16030344975404,
+     "joined_learning": 2.142402026721523
+    },
+    "test": {
+     "network": 2.1616088555021538,
+     "joined": 2.1552427359085877,
+     "joined_learning": 2.133609309667379
+    }
+   },
+   {
+    "step": 45363,
+    "seconds": 3000.4,
+    "share": 0.021397844856577565,
+    "dev": {
+     "network": 2.145052655597386,
+     "joined": 2.1378569155179434,
+     "joined_learning": 2.121405580449614
+    },
+    "test": {
+     "network": 2.145093597877969,
+     "joined": 2.139030912596621,
+     "joined_learning": 2.117880795482431
+    }
+   },
+   {
+    "step": 49915,
+    "seconds": 3300.5,
+    "share": 0.019616963810950072,
+    "dev": {
+     "network": 2.1300880126908774,
+     "joined": 2.123687499982853,
+     "joined_learning": 2.1080617971262243
+    },
+    "test": {
+     "network": 2.1292095917051093,
+     "joined": 2.1232144524068683,
+     "joined_learning": 2.103134222941349
+    }
+   },
+   {
+    "step": 54466,
+    "seconds": 3600.5,
+    "share": 0.020374169977957594,
+    "dev": {
+     "network": 2.1188928658384314,
+     "joined": 2.1120181904962707,
+     "joined_learning": 2.0965829195045025
+    },
+    "test": {
+     "network": 2.113020018892813,
+     "joined": 2.10732826124641,
+     "joined_learning": 2.08721497394705
+    }
+   },
+   {
+    "step": 58991,
+    "seconds": 3900.6,
+    "share": 0.017836469529962474,
+    "dev": {
+     "network": 2.103918223848089,
+     "joined": 2.0979823222015597,
+     "joined_learning": 2.0834992121868434
+    },
+    "test": {
+     "network": 2.0979994064492242,
+     "joined": 2.093255896255018,
+     "joined_learning": 2.0750766266955902
+    }
+   },
+   {
+    "step": 63514,
+    "seconds": 4200.6,
+    "share": 0.018868178715420937,
+    "dev": {
+     "network": 2.0936923172207718,
+     "joined": 2.087210165162257,
+     "joined_learning": 2.072544236394318
+    },
+    "test": {
+     "network": 2.0859156599277635,
+     "joined": 2.080915176258816,
+     "joined_learning": 2.062352788920044
+    }
+   },
+   {
+    "step": 68034,
+    "seconds": 4500.6,
+    "share": 0.016911667266826032,
+    "dev": {
+     "network": 2.0792046763204803,
+     "joined": 2.073696171315169,
+     "joined_learning": 2.0597428705859553
+    },
+    "test": {
+     "network": 2.0749617901899007,
+     "joined": 2.0703980236605646,
+     "joined_learning": 2.0523598706669803
+    }
+   },
+   {
+    "step": 72558,
+    "seconds": 4800.7,
+    "share": 0.01701112725487964,
+    "dev": {
+     "network": 2.067287130055192,
+     "joined": 2.0614171277461764,
+     "joined_learning": 2.0477188844310033
+    },
+    "test": {
+     "network": 2.059168198836889,
+     "joined": 2.0547576439172293,
+     "joined_learning": 2.0375793015340045
+    }
+   },
+   {
+    "step": 77094,
+    "seconds": 5100.7,
+    "share": 0.015572016739627626,
+    "dev": {
+     "network": 2.0577956193666327,
+     "joined": 2.0525120908758727,
+     "joined_learning": 2.039323252096578
+    },
+    "test": {
+     "network": 2.0516352648302987,
+     "joined": 2.0478117916548757,
+     "joined_learning": 2.031268955286784
+    }
+   },
+   {
+    "step": 81627,
+    "seconds": 5400.7,
+    "share": 0.0152933932437961,
+    "dev": {
+     "network": 2.0503250310782626,
+     "joined": 2.0454285295351546,
+     "joined_learning": 2.0326325285918214
+    },
+    "test": {
+     "network": 2.0427569166460215,
+     "joined": 2.038299874666724,
+     "joined_learning": 2.0217299227237646
+    }
+   },
+   {
+    "step": 86178,
+    "seconds": 5700.7,
+    "share": 0.01545582374448618,
+    "dev": {
+     "network": 2.042150634524126,
+     "joined": 2.036836739756277,
+     "joined_learning": 2.0239275758920368
+    },
+    "test": {
+     "network": 2.034967113826084,
+     "joined": 2.0308489569678465,
+     "joined_learning": 2.0145301366763517
+    }
+   },
+   {
+    "step": 90738,
+    "seconds": 6000.8,
+    "share": 0.014469535343104108,
+    "dev": {
+     "network": 2.0358797972219267,
+     "joined": 2.031058376782797,
+     "joined_learning": 2.0185875000104083
+    },
+    "test": {
+     "network": 2.0282756761152125,
+     "joined": 2.0240789668498955,
+     "joined_learning": 2.0084478295302097
+    }
+   },
+   {
+    "step": 95287,
+    "seconds": 6300.8,
+    "share": 0.014685337413594164,
+    "dev": {
+     "network": 2.033138570621455,
+     "joined": 2.0280459789431435,
+     "joined_learning": 2.0154164199580755
+    },
+    "test": {
+     "network": 2.0192786006085006,
+     "joined": 2.015243591807697,
+     "joined_learning": 1.9997020253865516
+    }
+   },
+   {
+    "step": 99829,
+    "seconds": 6600.9,
+    "share": 0.014211589283770178,
+    "dev": {
+     "network": 2.027699158685803,
+     "joined": 2.0228592370697838,
+     "joined_learning": 2.010758728839862
+    },
+    "test": {
+     "network": 2.0170183565953943,
+     "joined": 2.0130813146402056,
+     "joined_learning": 1.997631880902979
+    }
+   },
+   {
+    "step": 104375,
+    "seconds": 6900.9,
+    "share": 0.014306630208026895,
+    "dev": {
+     "network": 2.0243138202314865,
+     "joined": 2.019226193460192,
+     "joined_learning": 2.0070250381799757
+    },
+    "test": {
+     "network": 2.0137243352137157,
+     "joined": 2.0098181839811637,
+     "joined_learning": 1.9944268395679277
+    }
+   },
+   {
+    "step": 108908,
+    "seconds": 7200.1,
+    "share": 0.013753547822661145,
+    "dev": {
+     "network": 2.022596605774599,
+     "joined": 2.017744607209484,
+     "joined_learning": 2.005693164983607
+    },
+    "test": {
+     "network": 2.0100154574436218,
+     "joined": 2.006073318882163,
+     "joined_learning": 1.9908614701096154
+    }
+   }
+  ],
+  "beside": [
+   {
+    "step": 0,
+    "seconds": 0.0,
+    "share": 0.9765584815294414,
+    "dev": {
+     "network": 8.725665064240353,
+     "joined": 3.903324046455775,
+     "joined_learning": 3.3358308275165722
+    },
+    "test": {
+     "network": 9.225338139922666,
+     "joined": 4.074098446734986,
+     "joined_learning": 3.380093664448972
+    }
+   },
+   {
+    "step": 4466,
+    "seconds": 300.0,
+    "share": 0.2879185896808882,
+    "dev": {
+     "network": 3.3273875465569063,
+     "joined": 2.820748282983158,
+     "joined_learning": 2.70184428345871
+    },
+    "test": {
+     "network": 3.3275484059653015,
+     "joined": 2.853874143861162,
+     "joined_learning": 2.7057325245114208
+    }
+   },
+   {
+    "step": 8925,
+    "seconds": 600.1,
+    "share": 0.19253484434083867,
+    "dev": {
+     "network": 2.8729790385852856,
+     "joined": 2.5825565149168566,
+     "joined_learning": 2.5009256052980198
+    },
+    "test": {
+     "network": 2.8838448754497596,
+     "joined": 2.6138208055232455,
+     "joined_learning": 2.5094318971174867
+    }
+   },
+   {
+    "step": 13372,
+    "seconds": 900.1,
+    "share": 0.16019755701607372,
+    "dev": {
+     "network": 2.714932057002746,
+     "joined": 2.488322310925633,
+     "joined_learning": 2.4185048520087675
+    },
+    "test": {
+     "network": 2.707336188738987,
+     "joined": 2.4992230745066135,
+     "joined_learning": 2.4118172589412334
+    }
+   },
+   {
+    "step": 17818,
+    "seconds": 1200.1,
+    "share": 0.14017394504296002,
+    "dev": {
+     "network": 2.607891112360187,
+     "joined": 2.419234613784512,
+     "joined_learning": 2.3559924592329677
+    },
+    "test": {
+     "network": 2.6085604586165307,
+     "joined": 2.432893241071106,
+     "joined_learning": 2.3527344530893832
+    }
+   },
+   {
+    "step": 22127,
+    "seconds": 1500.2,
+    "share": 0.12645888814391357,
+    "dev": {
+     "network": 2.535966768590644,
+     "joined": 2.3722638924105617,
+     "joined_learning": 2.3143658409822034
+    },
+    "test": {
+     "network": 2.5245119548518287,
+     "joined": 2.374639489130762,
+     "joined_learning": 2.303647240581322
+    }
+   },
+   {
+    "step": 26581,
+    "seconds": 1800.2,
+    "share": 0.11684847100366107,
+    "dev": {
+     "network": 2.483290966147351,
+     "joined": 2.3340771461975494,
+     "joined_learning": 2.2801468381331675
+    },
+    "test": {
+     "network": 2.480543561688174,
+     "joined": 2.3457571057767312,
+     "joined_learning": 2.277845113214326
+    }
+   },
+   {
+    "step": 30978,
+    "seconds": 2100.2,
+    "share": 0.10962187079018773,
+    "dev": {
+     "network": 2.4429312836888153,
+     "joined": 2.3049089526769753,
+     "joined_learning": 2.253363103161876
+    },
+    "test": {
+     "network": 2.4400199247964487,
+     "joined": 2.3129948746712428,
+     "joined_learning": 2.2489594504276584
+    }
+   },
+   {
+    "step": 35424,
+    "seconds": 2400.2,
+    "share": 0.10275186759344251,
+    "dev": {
+     "network": 2.4060827255306365,
+     "joined": 2.279905177019999,
+     "joined_learning": 2.2300507952762847
+    },
+    "test": {
+     "network": 2.4001448061588095,
+     "joined": 2.2826891776315663,
+     "joined_learning": 2.220977541578949
+    }
+   },
+   {
+    "step": 39884,
+    "seconds": 2700.3,
+    "share": 0.09670091815532371,
+    "dev": {
+     "network": 2.373517997511812,
+     "joined": 2.256130159207071,
+     "joined_learning": 2.20873882160775
+    },
+    "test": {
+     "network": 2.3656111156924764,
+     "joined": 2.25665206401776,
+     "joined_learning": 2.1978557915269388
+    }
+   },
+   {
+    "step": 44359,
+    "seconds": 3000.3,
+    "share": 0.09385056900845008,
+    "dev": {
+     "network": 2.3475347127860364,
+     "joined": 2.2325260457427487,
+     "joined_learning": 2.18750215154824
+    },
+    "test": {
+     "network": 2.3413270736061755,
+     "joined": 2.238009642133221,
+     "joined_learning": 2.18067812642007
+    }
+   },
+   {
+    "step": 48837,
+    "seconds": 3300.4,
+    "share": 0.09161754146433639,
+    "dev": {
+     "network": 2.3286102299903932,
+     "joined": 2.216626172411875,
+     "joined_learning": 2.172398812584234
+    },
+    "test": {
+     "network": 2.3209621295388048,
+     "joined": 2.2187393339751744,
+     "joined_learning": 2.1635640011042154
+    }
+   },
+   {
+    "step": 53246,
+    "seconds": 3600.4,
+    "share": 0.08594959540001162,
+    "dev": {
+     "network": 2.2992837959652332,
+     "joined": 2.1974061123768442,
+     "joined_learning": 2.1557894938331965
+    },
+    "test": {
+     "network": 2.297693931170123,
+     "joined": 2.200983960798516,
+     "joined_learning": 2.147066849159203
+    }
+   },
+   {
+    "step": 57582,
+    "seconds": 3900.4,
+    "share": 0.08232294381435355,
+    "dev": {
+     "network": 2.2786687643422816,
+     "joined": 2.180071043910086,
+     "joined_learning": 2.1389363029563744
+    },
+    "test": {
+     "network": 2.2817219321729563,
+     "joined": 2.1884560676808475,
+     "joined_learning": 2.1363113202309054
+    }
+   },
+   {
+    "step": 61921,
+    "seconds": 4200.5,
+    "share": 0.0809998787726321,
+    "dev": {
+     "network": 2.2649313064562175,
+     "joined": 2.169696102165208,
+     "joined_learning": 2.1291669968649605
+    },
+    "test": {
+     "network": 2.2623292586035273,
+     "joined": 2.1730280250684495,
+     "joined_learning": 2.1216183834347198
+    }
+   },
+   {
+    "step": 66329,
+    "seconds": 4500.5,
+    "share": 0.07742608513080756,
+    "dev": {
+     "network": 2.2428731129186104,
+     "joined": 2.1518764863226316,
+     "joined_learning": 2.113298784099452
+    },
+    "test": {
+     "network": 2.2416147350152587,
+     "joined": 2.1573783497138597,
+     "joined_learning": 2.108182205787408
+    }
+   },
+   {
+    "step": 70735,
+    "seconds": 4800.5,
+    "share": 0.07862403609334069,
+    "dev": {
+     "network": 2.2387976616685945,
+     "joined": 2.1454251073797703,
+     "joined_learning": 2.1064523072234147
+    },
+    "test": {
+     "network": 2.2374112563051347,
+     "joined": 2.1507226321950577,
+     "joined_learning": 2.1012327979579717
+    }
+   },
+   {
+    "step": 75050,
+    "seconds": 5100.5,
+    "share": 0.0753062245118183,
+    "dev": {
+     "network": 2.2214232841599,
+     "joined": 2.1336402088094526,
+     "joined_learning": 2.096010957474885
+    },
+    "test": {
+     "network": 2.2225154900617885,
+     "joined": 2.1398932533672474,
+     "joined_learning": 2.091232693007995
+    }
+   },
+   {
+    "step": 79388,
+    "seconds": 5400.6,
+    "share": 0.07546167726511639,
+    "dev": {
+     "network": 2.219136703371755,
+     "joined": 2.1308584158420096,
+     "joined_learning": 2.092538855502486
+    },
+    "test": {
+     "network": 2.2122797681249216,
+     "joined": 2.1299267101606962,
+     "joined_learning": 2.0810451481488292
+    }
+   },
+   {
+    "step": 83771,
+    "seconds": 5700.6,
+    "share": 0.07289331053245204,
+    "dev": {
+     "network": 2.2044961169874724,
+     "joined": 2.1191353055259694,
+     "joined_learning": 2.0811679374191514
+    },
+    "test": {
+     "network": 2.200506558752096,
+     "joined": 2.120807783389294,
+     "joined_learning": 2.0732957679611492
+    }
+   },
+   {
+    "step": 88173,
+    "seconds": 6000.7,
+    "share": 0.0722462032572329,
+    "dev": {
+     "network": 2.194771075467577,
+     "joined": 2.1092917700750062,
+     "joined_learning": 2.072196886220002
+    },
+    "test": {
+     "network": 2.195552092505193,
+     "joined": 2.116001365360643,
+     "joined_learning": 2.0688651450532354
+    }
+   },
+   {
+    "step": 92581,
+    "seconds": 6300.7,
+    "share": 0.0711849435936242,
+    "dev": {
+     "network": 2.1903891106791185,
+     "joined": 2.10567522157749,
+     "joined_learning": 2.069096524516772
+    },
+    "test": {
+     "network": 2.189297797414783,
+     "joined": 2.1095481037651616,
+     "joined_learning": 2.0629026523143135
+    }
+   },
+   {
+    "step": 96945,
+    "seconds": 6600.8,
+    "share": 0.07022387513776661,
+    "dev": {
+     "network": 2.1839062872600175,
+     "joined": 2.1004481752923874,
+     "joined_learning": 2.0640655579887275
+    },
+    "test": {
+     "network": 2.1818829168366025,
+     "joined": 2.1039533475422507,
+     "joined_learning": 2.0582034091357526
+    }
+   },
+   {
+    "step": 101361,
+    "seconds": 6900.8,
+    "share": 0.0693562620548357,
+    "dev": {
+     "network": 2.177982887699864,
+     "joined": 2.095913284691821,
+     "joined_learning": 2.060388097674249
+    },
+    "test": {
+     "network": 2.1753147650275184,
+     "joined": 2.0990303423797165,
+     "joined_learning": 2.0540258170098737
+    }
+   },
+   {
+    "step": 105735,
+    "seconds": 7200.0,
+    "share": 0.06909759168518247,
+    "dev": {
+     "network": 2.1759829094556884,
+     "joined": 2.094224176341211,
+     "joined_learning": 2.05795999844891
+    },
+    "test": {
+     "network": 2.1784015382560353,
+     "joined": 2.100534268924328,
+     "joined_learning": 2.0550479842014986
+    }
+   }
+  ]
+ },
+ "memory_pass_seconds": 14617.1,
+ "time_to_quality": [
+  {
+   "test_bits_per_character": 2.0100154574436218,
+   "plain_network": {
+    "reached": true,
+    "seconds": 7200.1,
+    "not_reached_within": null
+   },
+   "joined_afterwards": {
+    "training_only": {
+     "reached": true,
+     "seconds": 6900.9,
+     "not_reached_within": null
+    },
+    "with_memory_pass": {
+     "reached": true,
+     "seconds": 21518.0,
+     "not_reached_within": null
+    }
+   },
+   "trained_beside": {
+    "training_only": {
+     "reached": false,
+     "seconds": null,
+     "not_reached_within": 7200.1
+    },
+    "with_memory_pass": {
+     "reached": false,
+     "seconds": null,
+     "not_reached_within": 21817.2
+    }
+   }
+  },
+  {
+   "test_bits_per_character": 2.3457571057767312,
+   "plain_network": {
+    "reached": true,
+    "seconds": 1200.1,
+    "not_reached_within": null
+   },
+   "joined_afterwards": {
+    "training_only": {
+     "reached": true,
+     "seconds": 1200.1,
+     "not_reached_within": null
+    },
+    "with_memory_pass": {
+     "reached": true,
+     "seconds": 15817.2,
+     "not_reached_within": null
+    }
+   },
+   "trained_beside": {
+    "training_only": {
+     "reached": true,
+     "seconds": 1800.2,
+     "not_reached_within": null
+    },
+    "with_memory_pass": {
+     "reached": true,
+     "seconds": 16417.3,
+     "not_reached_within": null
+    }
+   }
+  },
+  {
+   "test_bits_per_character": 2.4992230745066135,
+   "plain_network": {
+    "reached": true,
+    "seconds": 600.1,
+    "not_reached_within": null
+   },
+   "joined_afterwards": {
+    "training_only": {
+     "reached": true,
+     "seconds": 600.1,
+     "not_reached_within": null
+    },
+    "with_memory_pass": {
+     "reached": true,
+     "seconds": 15217.2,
+     "not_reached_within": null
+    }
+   },
+   "trained_beside": {
+    "training_only": {
+     "reached": true,
+     "seconds": 900.1,
+     "not_reached_within": null
+    },
+    "with_memory_pass": {
+     "reached": true,
+     "seconds": 15517.2,
+     "not_reached_within": null
+    }
+   }
+  }
+ ],
+ "without_shared_document": {
+  "dropped": {
+   "dev_tail_tokens": 802,
+   "test_head_tokens": 1410
+  },
+  "test_bits_per_character": {
+   "plain": 2.0148599489238905,
+   "plain_joined": 2.0116736414747187,
+   "beside": 2.105861264026692,
+   "memory": 4.101301985892233
+  },
+  "differences": {
+   "memory minus plain": {
+    "mean": 2.0864420369683425,
+    "low": 2.0166665959435157,
+    "high": 2.152000381990158,
+    "blocks": 126
+   },
+   "plain minus joined afterwards": {
+    "mean": 0.003186307449171601,
+    "low": 0.00043268302391349977,
+    "high": 0.005831293452609462,
+    "blocks": 126
+   },
+   "joined afterwards minus trained beside": {
+    "mean": -0.09418762255197338,
+    "low": -0.10719213067234767,
+    "high": -0.08029669873535247,
+    "blocks": 126
+   }
+  },
+  "note": "characters per token are those of the whole intervals"
+ },
+ "decision_training_beside_is_more_efficient": false
+}
