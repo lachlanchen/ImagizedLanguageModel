@@ -41,3 +41,42 @@ def test_zero_overlap_still_beats_fit_and_exact_form_keeps_all_addresses():
     assert r.lookup(tuple("cc"), 3) == (2, (1,))
     assert r.lookup(tuple("aa"), 3) == (1, (0, 2))
     assert r.lookup(tuple("aaa"), 1) == (0, (0, 2))
+
+
+def test_two_distinct_dictionary_tie_decisions_on_native_images():
+    """Replay actual multi-form conflicts and agreement with their edition witnesses."""
+    from copy import copy
+
+    import pytest
+
+    from scripts.replay_tla_dictionary_lookup import DIRECTORY, FIT_SHA, DictionaryReader, data, form_key
+
+    if not (DIRECTORY / "fit.json").exists():
+        pytest.skip("requires the pooled dictionary and its frozen FIT reader")
+    assert data.file_hash(DIRECTORY / "fit.json") == FIT_SHA
+    dense = DictionaryReader.load(DIRECTORY)
+    indexed = copy(dense)
+    indexed.lookup = DictionaryLookup.from_reader(dense).lookup
+    fixtures = [
+        (111, 0, "275c6d531af8b31f286d3b1c94b49a06343daa3da95bf2f2828c3a3d46fb10a3",
+         2, [111, 1326, 5160], ["133240", "83540", "851818"], 5),
+        (165, 7, "99c842f86eb9e53432a802865e4beb43f54be5601972fe8f93057d68a16e988d",
+         4, [165, 166], ["175260"], 2),
+    ]
+    for address, drop, digest, threshold, tied, labels, entry_count in fixtures:
+        source = data.read(dense.dictionary_png(address))[0]
+        keys = source[:drop] + source[drop + 1 :]
+        assert form_key(keys) == digest
+        png = data.pack((keys,), dense.palette)
+        assert data.read(png) == (keys,)
+        expected = exhaustive(dense.surface_forms, keys, threshold)
+        assert expected == (1, tuple(tied))
+        full = dense.predict(png)
+        assert indexed.predict(png) == full
+        word, = full["words"]
+        assert not word["known"] and word["train_distance"] == threshold
+        assert word["dictionary_distance"] == 1 and word["witness_indices"] == tied
+        witnesses = [e for i in tied for e in dense.entries[i]]
+        assert len(witnesses) == entry_count
+        assert sorted({e["lemma_id"] for e in witnesses}) == labels == word["tied_lemmas"]
+        assert word["full"] == (labels[0] if len(labels) == 1 else word["baseline"])
