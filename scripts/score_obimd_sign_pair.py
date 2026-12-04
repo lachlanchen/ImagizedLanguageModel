@@ -412,7 +412,7 @@ def score(split, cases, freeze_sha, exemplars, phrases):
     audit.save(PUBLIC / (split + ".result.json"), audit.encode(res))
     print(
         split,
-        {a: v["totals"]["both"] for a, v in res["arms"].items()},
+        {a: v["totals"].get("both", 0) for a, v in res["arms"].items()},
         comp,
         flush=True,
     )
