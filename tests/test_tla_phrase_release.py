@@ -1,10 +1,34 @@
 from types import SimpleNamespace
 import unittest
 
+from scripts.account_tla_phrase_translation import pair_test, summary
 from scripts.freeze_tla_phrase_translation import attach_donors, path_summary
 
 
 class PhraseReleaseTest(unittest.TestCase):
+    def test_paired_quality_and_latency_have_separate_denominators(self):
+        self.assertEqual(pair_test(0, 0), 1)
+        self.assertEqual(pair_test(5, 0), 1 / 32)
+        rows = [
+            dict(
+                native_seconds=2.0,
+                relay_online_seconds=t,
+                novel=True,
+                path="multiple_emitting_phrases",
+                grades={
+                    role: {"context": c, "relay": q}
+                    for role in ("primary", "secondary")
+                },
+            )
+            for t, c, q in ((24, True, False), (None, False, True), (2, False, False))
+        ]
+        result = summary(rows)
+        self.assertEqual(
+            (result["n"], result["measured"], result["ratio_summed"]), (3, 2, 6.5)
+        )
+        self.assertEqual(result["pairs_above_tenfold"], 1)
+        self.assertEqual(result["readers"]["primary"]["sign_test_native_better"], 0.75)
+
     def test_native_word_slots_and_silent_witness(self):
         training = {
             "r": SimpleNamespace(
