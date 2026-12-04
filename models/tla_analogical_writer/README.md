@@ -2,6 +2,12 @@
 
 This CPU writer retrieves a parallel training sentence from the Egyptian sign images. It copies the full published German translation unless a separate pair of training examples supplies evidence for a specific substitution. An edit can combine words into a complete translation absent from training. The source images are font-rendered hieroglyphs in edition-supplied reading order, with word boundaries marked by white cells. [Model and controls](../../references/tla_analogical_writer_protocol.md) · [Corpus and native image conventions](../../references/tla_translation_data_protocol.md)
 
+## Held editing coverage
+
+**The writer made zero edits on the 64 development and 64 test sentences.** The saved traces identify two reasons. On 55 development and 53 test sources, the difference from the retrieved Egyptian sentence fell outside the registered class of contiguous substitutions. The remaining 9 and 11 sources had an admissible change but lacked an independent training witness for it. Every learned and shuffled answer was byte-identical to the intact retrieved German translation. With no changed answers, the sample supplies no estimate of how often an edit repairs or damages meaning. [Frozen decisions and images](../../references/evidence/tla_translation/freeze.json) · [Independent output recount](../../references/evidence/tla_translation_assessment/exact.json)
+
+None of the four arms reproduced a complete attached German wording on either split. Mean native chrF2, a measure of character-sequence overlap, was 0.228 on development and 0.248 on test for the intact retrieved answers, versus 0.119 and 0.112 after exchanging the Egyptian inputs. [Wording scores](../../references/evidence/tla_translation_assessment/wording.json)
+
 ## Use the writer
 
 Supply a horizontal 32-pixel-high grayscale PNG containing the Egyptian sign cells. The command saves the German answer, the retrieved translation before editing and a JSON record of the decision. [CPU CLI](../../scripts/write_tla_analogy.py)
