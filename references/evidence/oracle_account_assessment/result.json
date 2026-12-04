@@ -1,0 +1,664 @@
+{
+  "freeze_sha256": "ea7f05f57df54cac48f910c7aa6b593e471da7679049c158b5736dabbab6a3f0",
+  "roster_sha256": "c2681074a9221b8ff4a7b3d6c4944f45ccf31aafb74d58f1223dbe74fda6e45e",
+  "code_sha256": "e6e7a4bf39b33711c3c7246b18a56e23f85a0caea2670f3e9a9785c2f6b11d12",
+  "passed": false,
+  "files": {
+    "heji.judgments.jsonl.gz": "6f8accdfd31e3f25e4c6963bafb675dd1ad5804c117dcb82561d7a10ebaae3e0",
+    "huadong.judgments.jsonl.gz": "72bbff0c6d882e8e700d52b42f9a4aa169f0236f24ccbc92a3ba598649535bdf"
+  },
+  "splits": {
+    "heji": {
+      "facsimile": {
+        "counts": {
+          "total_sites": 10403,
+          "pictured": 9267,
+          "labelled": 8218,
+          "eligible": 8195,
+          "unlabelled_pictured": 1072,
+          "unlabelled_missing": 1113,
+          "labelled_missing": 23,
+          "eligible_supported": 8114,
+          "eligible_oov": 81,
+          "all_labelled_lines": 650,
+          "all_labelled_pictured_lines": 647,
+          "lines": 1626
+        },
+        "methods": {
+          "optical": {
+            "correct": 6441,
+            "whole_fully_pictured": 264,
+            "whole_all_labelled": 264,
+            "p_sum": 5751.31124358132,
+            "supported_zero": 0,
+            "finite_nll_sum": 8551.41456582952,
+            "mean_attached_mass_supported": 0.7088133156989549,
+            "mean_nll_supported_nats": 1.0539086228530343
+          },
+          "context": {
+            "correct": 6834,
+            "whole_fully_pictured": 372,
+            "whole_all_labelled": 372,
+            "p_sum": 6533.436023287206,
+            "supported_zero": 0,
+            "finite_nll_sum": 7017.300273417969,
+            "mean_attached_mass_supported": 0.8052053270011346,
+            "mean_nll_supported_nats": 0.864838584350255
+          },
+          "bag": {
+            "correct": 5460,
+            "whole_fully_pictured": 163,
+            "whole_all_labelled": 163,
+            "p_sum": 4961.837701101022,
+            "supported_zero": 0,
+            "finite_nll_sum": 13237.726783378064,
+            "mean_attached_mass_supported": 0.6115156151221373,
+            "mean_nll_supported_nats": 1.6314674369457807
+          },
+          "reverse": {
+            "correct": 5103,
+            "whole_fully_pictured": 123,
+            "whole_all_labelled": 123,
+            "p_sum": 4595.022052962514,
+            "supported_zero": 0,
+            "finite_nll_sum": 14344.374989615802,
+            "mean_attached_mass_supported": 0.566307869480221,
+            "mean_nll_supported_nats": 1.7678549407956374
+          }
+        },
+        "by_transcript": {
+          "unseen_complete_transcript": {
+            "lines": 490,
+            "eligible": 3128,
+            "all_labelled_pictured_lines": 488,
+            "optical_sites": 2561,
+            "optical_whole_fully_pictured": 162,
+            "context_sites": 2710,
+            "context_whole_fully_pictured": 230,
+            "bag_sites": 2157,
+            "bag_whole_fully_pictured": 92,
+            "reverse_sites": 2007,
+            "reverse_whole_fully_pictured": 62
+          },
+          "incomplete_edition_labels": {
+            "lines": 976,
+            "eligible": 4413,
+            "all_labelled_pictured_lines": 0,
+            "optical_sites": 3298,
+            "optical_whole_fully_pictured": 0,
+            "context_sites": 3491,
+            "context_whole_fully_pictured": 0,
+            "bag_sites": 2785,
+            "bag_whole_fully_pictured": 0,
+            "reverse_sites": 2611,
+            "reverse_whole_fully_pictured": 0
+          },
+          "seen_complete_transcript": {
+            "lines": 160,
+            "eligible": 654,
+            "all_labelled_pictured_lines": 159,
+            "optical_sites": 582,
+            "optical_whole_fully_pictured": 102,
+            "context_sites": 633,
+            "context_whole_fully_pictured": 142,
+            "bag_sites": 518,
+            "bag_whole_fully_pictured": 71,
+            "reverse_sites": 485,
+            "reverse_whole_fully_pictured": 61
+          }
+        },
+        "first_context_vs_optical": {
+          "gain": {
+            "id": "H2/0",
+            "position": 1,
+            "order": 1,
+            "gold": "ve0ebxq620",
+            "predictions": {
+              "optical": "1vataolxj9",
+              "context": "ve0ebxq620",
+              "bag": "ve0ebxq620",
+              "reverse": "1vataolxj9"
+            },
+            "strip": "references/evidence/oracle_account_assessment/specimens/heji-facsimile-gain.png"
+          },
+          "loss": {
+            "id": "H37/0",
+            "position": 2,
+            "order": 2,
+            "gold": "l2i17obgyi",
+            "predictions": {
+              "optical": "l2i17obgyi",
+              "context": "kqep0e5n7r",
+              "bag": "l2i17obgyi",
+              "reverse": "l2i17obgyi"
+            },
+            "strip": "references/evidence/oracle_account_assessment/specimens/heji-facsimile-loss.png"
+          }
+        },
+        "equal_piece_accuracy": {
+          "optical": 0.766514051840105,
+          "context": 0.8070824288403834,
+          "bag": 0.6621690755690296,
+          "reverse": 0.6203062016847061
+        },
+        "context_minus": {
+          "optical": {
+            "mean": 0.04056837700027958,
+            "ci95": [
+              0.03101013199640428,
+              0.050016118755188445
+            ],
+            "pieces": 985,
+            "positive_lower": true
+          },
+          "bag": {
+            "mean": 0.14491335327135482,
+            "ci95": [
+              0.13337831850627094,
+              0.1567597174604982
+            ],
+            "pieces": 985,
+            "positive_lower": true
+          },
+          "reverse": {
+            "mean": 0.18677622715567804,
+            "ci95": [
+              0.1748533518807028,
+              0.198797879744628
+            ],
+            "pieces": 985,
+            "positive_lower": true
+          }
+        }
+      },
+      "rubbing": {
+        "counts": {
+          "total_sites": 10403,
+          "pictured": 10173,
+          "labelled": 8218,
+          "eligible": 8215,
+          "unlabelled_pictured": 1958,
+          "unlabelled_missing": 227,
+          "labelled_missing": 3,
+          "eligible_supported": 8134,
+          "eligible_oov": 81,
+          "all_labelled_lines": 650,
+          "all_labelled_pictured_lines": 650,
+          "lines": 1626
+        },
+        "methods": {
+          "optical": {
+            "correct": 5274,
+            "whole_fully_pictured": 138,
+            "whole_all_labelled": 138,
+            "p_sum": 4472.118553951054,
+            "supported_zero": 0,
+            "finite_nll_sum": 13993.860822051935,
+            "mean_attached_mass_supported": 0.5498055758484207,
+            "mean_nll_supported_nats": 1.7204156407735351
+          },
+          "context": {
+            "correct": 6067,
+            "whole_fully_pictured": 271,
+            "whole_all_labelled": 271,
+            "p_sum": 5607.468875726477,
+            "supported_zero": 0,
+            "finite_nll_sum": 10870.333909840505,
+            "mean_attached_mass_supported": 0.6893863874755934,
+            "mean_nll_supported_nats": 1.3364069227736053
+          },
+          "bag": {
+            "correct": 4421,
+            "whole_fully_pictured": 103,
+            "whole_all_labelled": 103,
+            "p_sum": 3901.000488768576,
+            "supported_zero": 0,
+            "finite_nll_sum": 19173.75285502338,
+            "mean_attached_mass_supported": 0.47959189682426556,
+            "mean_nll_supported_nats": 2.357235413698473
+          },
+          "reverse": {
+            "correct": 4111,
+            "whole_fully_pictured": 65,
+            "whole_all_labelled": 65,
+            "p_sum": 3557.8872017546782,
+            "supported_zero": 0,
+            "finite_nll_sum": 20767.011356432202,
+            "mean_attached_mass_supported": 0.43740929453585914,
+            "mean_nll_supported_nats": 2.5531117969550285
+          }
+        },
+        "by_transcript": {
+          "unseen_complete_transcript": {
+            "lines": 490,
+            "eligible": 3130,
+            "all_labelled_pictured_lines": 490,
+            "optical_sites": 2099,
+            "optical_whole_fully_pictured": 72,
+            "context_sites": 2467,
+            "context_whole_fully_pictured": 155,
+            "bag_sites": 1741,
+            "bag_whole_fully_pictured": 52,
+            "reverse_sites": 1602,
+            "reverse_whole_fully_pictured": 28
+          },
+          "incomplete_edition_labels": {
+            "lines": 976,
+            "eligible": 4430,
+            "all_labelled_pictured_lines": 0,
+            "optical_sites": 2663,
+            "optical_whole_fully_pictured": 0,
+            "context_sites": 3006,
+            "context_whole_fully_pictured": 0,
+            "bag_sites": 2237,
+            "bag_whole_fully_pictured": 0,
+            "reverse_sites": 2101,
+            "reverse_whole_fully_pictured": 0
+          },
+          "seen_complete_transcript": {
+            "lines": 160,
+            "eligible": 655,
+            "all_labelled_pictured_lines": 160,
+            "optical_sites": 512,
+            "optical_whole_fully_pictured": 66,
+            "context_sites": 594,
+            "context_whole_fully_pictured": 116,
+            "bag_sites": 443,
+            "bag_whole_fully_pictured": 51,
+            "reverse_sites": 408,
+            "reverse_whole_fully_pictured": 37
+          }
+        },
+        "first_context_vs_optical": {
+          "gain": {
+            "id": "H2/0",
+            "position": 1,
+            "order": 1,
+            "gold": "ve0ebxq620",
+            "predictions": {
+              "optical": "wpbo51inbu",
+              "context": "ve0ebxq620",
+              "bag": "9smcf52kd1",
+              "reverse": "dagr43m1aj"
+            },
+            "strip": "references/evidence/oracle_account_assessment/specimens/heji-rubbing-gain.png"
+          },
+          "loss": {
+            "id": "H41/1",
+            "position": 7,
+            "order": 7,
+            "gold": "ls6kprxw1j",
+            "predictions": {
+              "optical": "ls6kprxw1j",
+              "context": "ex96ntmoie",
+              "bag": "ls6kprxw1j",
+              "reverse": "ls6kprxw1j"
+            },
+            "strip": "references/evidence/oracle_account_assessment/specimens/heji-rubbing-loss.png"
+          }
+        },
+        "equal_piece_accuracy": {
+          "optical": 0.6310961215372959,
+          "context": 0.7098613746223031,
+          "bag": 0.5393728694336243,
+          "reverse": 0.5036128376522975
+        },
+        "context_minus": {
+          "optical": {
+            "mean": 0.07876525308500748,
+            "ci95": [
+              0.06748002115390309,
+              0.09009682958829011
+            ],
+            "pieces": 985,
+            "positive_lower": true
+          },
+          "bag": {
+            "mean": 0.17048850518867956,
+            "ci95": [
+              0.1580301520636746,
+              0.18281467449700128
+            ],
+            "pieces": 985,
+            "positive_lower": true
+          },
+          "reverse": {
+            "mean": 0.20624853697000614,
+            "ci95": [
+              0.1932003771249293,
+              0.21932419789663005
+            ],
+            "pieces": 985,
+            "positive_lower": true
+          }
+        }
+      }
+    },
+    "huadong": {
+      "facsimile": {
+        "counts": {
+          "total_sites": 7732,
+          "pictured": 7652,
+          "labelled": 7437,
+          "eligible": 7432,
+          "unlabelled_pictured": 220,
+          "unlabelled_missing": 75,
+          "labelled_missing": 5,
+          "eligible_supported": 7091,
+          "eligible_oov": 341,
+          "all_labelled_lines": 783,
+          "all_labelled_pictured_lines": 781,
+          "lines": 968
+        },
+        "methods": {
+          "optical": {
+            "correct": 4983,
+            "whole_fully_pictured": 78,
+            "whole_all_labelled": 78,
+            "p_sum": 4352.186186861832,
+            "supported_zero": 0,
+            "finite_nll_sum": 12883.629126436172,
+            "mean_attached_mass_supported": 0.6137619781218209,
+            "mean_nll_supported_nats": 1.8168987627183997
+          },
+          "context": {
+            "correct": 4684,
+            "whole_fully_pictured": 70,
+            "whole_all_labelled": 70,
+            "p_sum": 4310.185857055632,
+            "supported_zero": 0,
+            "finite_nll_sum": 15099.541247614306,
+            "mean_attached_mass_supported": 0.6078389306241196,
+            "mean_nll_supported_nats": 2.1293951836996623
+          },
+          "bag": {
+            "correct": 3933,
+            "whole_fully_pictured": 53,
+            "whole_all_labelled": 53,
+            "p_sum": 3474.4106111053206,
+            "supported_zero": 0,
+            "finite_nll_sum": 18080.46742387931,
+            "mean_attached_mass_supported": 0.4899747018904697,
+            "mean_nll_supported_nats": 2.5497768190494017
+          },
+          "reverse": {
+            "correct": 3873,
+            "whole_fully_pictured": 43,
+            "whole_all_labelled": 43,
+            "p_sum": 3426.652353637472,
+            "supported_zero": 0,
+            "finite_nll_sum": 18050.65319115346,
+            "mean_attached_mass_supported": 0.483239649363626,
+            "mean_nll_supported_nats": 2.54557230167162
+          }
+        },
+        "by_transcript": {
+          "unseen_complete_transcript": {
+            "lines": 761,
+            "eligible": 6075,
+            "all_labelled_pictured_lines": 759,
+            "optical_sites": 4056,
+            "optical_whole_fully_pictured": 60,
+            "context_sites": 3825,
+            "context_whole_fully_pictured": 50,
+            "bag_sites": 3189,
+            "bag_whole_fully_pictured": 33,
+            "reverse_sites": 3173,
+            "reverse_whole_fully_pictured": 25
+          },
+          "incomplete_edition_labels": {
+            "lines": 185,
+            "eligible": 1326,
+            "all_labelled_pictured_lines": 0,
+            "optical_sites": 900,
+            "optical_whole_fully_pictured": 0,
+            "context_sites": 830,
+            "context_whole_fully_pictured": 0,
+            "bag_sites": 715,
+            "bag_whole_fully_pictured": 0,
+            "reverse_sites": 673,
+            "reverse_whole_fully_pictured": 0
+          },
+          "seen_complete_transcript": {
+            "lines": 22,
+            "eligible": 31,
+            "all_labelled_pictured_lines": 22,
+            "optical_sites": 27,
+            "optical_whole_fully_pictured": 18,
+            "context_sites": 29,
+            "context_whole_fully_pictured": 20,
+            "bag_sites": 29,
+            "bag_whole_fully_pictured": 20,
+            "reverse_sites": 27,
+            "reverse_whole_fully_pictured": 18
+          }
+        },
+        "first_context_vs_optical": {
+          "loss": {
+            "id": "HD102/0",
+            "position": 0,
+            "order": 0,
+            "gold": "jbgbxt897u",
+            "predictions": {
+              "optical": "jbgbxt897u",
+              "context": "89m3dkhxyy",
+              "bag": "jbgbxt897u",
+              "reverse": "jbgbxt897u"
+            },
+            "strip": "references/evidence/oracle_account_assessment/specimens/huadong-facsimile-loss.png"
+          },
+          "gain": {
+            "id": "HD102/2",
+            "position": 12,
+            "order": 12,
+            "gold": "55qv0winah",
+            "predictions": {
+              "optical": "mdwfmpr3c8",
+              "context": "55qv0winah",
+              "bag": "0uhj5zj3ce",
+              "reverse": "34yhwco17n"
+            },
+            "strip": "references/evidence/oracle_account_assessment/specimens/huadong-facsimile-gain.png"
+          }
+        },
+        "equal_piece_accuracy": {
+          "optical": 0.6500637851044027,
+          "context": 0.6182173865058684,
+          "bag": 0.5209222841760587,
+          "reverse": 0.5073229243947486
+        },
+        "context_minus": {
+          "optical": {
+            "mean": -0.0318463985985343,
+            "ci95": [
+              -0.04609744054854963,
+              -0.018170305882794925
+            ],
+            "pieces": 164,
+            "positive_lower": false
+          },
+          "bag": {
+            "mean": 0.09729510232980974,
+            "ci95": [
+              0.07785696784835572,
+              0.11645903481805872
+            ],
+            "pieces": 164,
+            "positive_lower": true
+          },
+          "reverse": {
+            "mean": 0.11089446211112025,
+            "ci95": [
+              0.0921642342157887,
+              0.12905645795569085
+            ],
+            "pieces": 164,
+            "positive_lower": true
+          }
+        }
+      },
+      "rubbing": {
+        "counts": {
+          "total_sites": 7732,
+          "pictured": 7696,
+          "labelled": 7437,
+          "eligible": 7437,
+          "unlabelled_pictured": 259,
+          "unlabelled_missing": 36,
+          "labelled_missing": 0,
+          "eligible_supported": 7096,
+          "eligible_oov": 341,
+          "all_labelled_lines": 783,
+          "all_labelled_pictured_lines": 783,
+          "lines": 968
+        },
+        "methods": {
+          "optical": {
+            "correct": 2791,
+            "whole_fully_pictured": 28,
+            "whole_all_labelled": 28,
+            "p_sum": 2196.056167938544,
+            "supported_zero": 0,
+            "finite_nll_sum": 25361.197485191704,
+            "mean_attached_mass_supported": 0.3094780394501894,
+            "mean_nll_supported_nats": 3.5740131743505783
+          },
+          "context": {
+            "correct": 2703,
+            "whole_fully_pictured": 27,
+            "whole_all_labelled": 27,
+            "p_sum": 2339.0377785207475,
+            "supported_zero": 0,
+            "finite_nll_sum": 27402.50576667837,
+            "mean_attached_mass_supported": 0.3296276463529802,
+            "mean_nll_supported_nats": 3.8616834507720363
+          },
+          "bag": {
+            "correct": 2114,
+            "whole_fully_pictured": 21,
+            "whole_all_labelled": 21,
+            "p_sum": 1774.6111005078346,
+            "supported_zero": 0,
+            "finite_nll_sum": 31656.412474826026,
+            "mean_attached_mass_supported": 0.2500861190118144,
+            "mean_nll_supported_nats": 4.46116297559555
+          },
+          "reverse": {
+            "correct": 2127,
+            "whole_fully_pictured": 19,
+            "whole_all_labelled": 19,
+            "p_sum": 1780.6204959988656,
+            "supported_zero": 0,
+            "finite_nll_sum": 31062.62333893969,
+            "mean_attached_mass_supported": 0.2509329898532787,
+            "mean_nll_supported_nats": 4.37748355960255
+          }
+        },
+        "by_transcript": {
+          "unseen_complete_transcript": {
+            "lines": 761,
+            "eligible": 6078,
+            "all_labelled_pictured_lines": 761,
+            "optical_sites": 2315,
+            "optical_whole_fully_pictured": 17,
+            "context_sites": 2251,
+            "context_whole_fully_pictured": 14,
+            "bag_sites": 1749,
+            "bag_whole_fully_pictured": 10,
+            "reverse_sites": 1764,
+            "reverse_whole_fully_pictured": 10
+          },
+          "incomplete_edition_labels": {
+            "lines": 185,
+            "eligible": 1328,
+            "all_labelled_pictured_lines": 0,
+            "optical_sites": 458,
+            "optical_whole_fully_pictured": 0,
+            "context_sites": 432,
+            "context_whole_fully_pictured": 0,
+            "bag_sites": 347,
+            "bag_whole_fully_pictured": 0,
+            "reverse_sites": 347,
+            "reverse_whole_fully_pictured": 0
+          },
+          "seen_complete_transcript": {
+            "lines": 22,
+            "eligible": 31,
+            "all_labelled_pictured_lines": 22,
+            "optical_sites": 18,
+            "optical_whole_fully_pictured": 11,
+            "context_sites": 20,
+            "context_whole_fully_pictured": 13,
+            "bag_sites": 18,
+            "bag_whole_fully_pictured": 11,
+            "reverse_sites": 16,
+            "reverse_whole_fully_pictured": 9
+          }
+        },
+        "first_context_vs_optical": {
+          "gain": {
+            "id": "HD102/1",
+            "position": 0,
+            "order": 0,
+            "gold": "jbgbxt897u",
+            "predictions": {
+              "optical": "i3lktxnh52",
+              "context": "jbgbxt897u",
+              "bag": "i3lktxnh52",
+              "reverse": "jbgbxt897u"
+            },
+            "strip": "references/evidence/oracle_account_assessment/specimens/huadong-rubbing-gain.png"
+          },
+          "loss": {
+            "id": "HD102/2",
+            "position": 1,
+            "order": 1,
+            "gold": "h0gzv3styy",
+            "predictions": {
+              "optical": "h0gzv3styy",
+              "context": "4r0g6bx5rc",
+              "bag": "h0gzv3styy",
+              "reverse": "hlxb5g91kc"
+            },
+            "strip": "references/evidence/oracle_account_assessment/specimens/huadong-rubbing-loss.png"
+          }
+        },
+        "equal_piece_accuracy": {
+          "optical": 0.38832475723034576,
+          "context": 0.3660243953801218,
+          "bag": 0.30104564753220764,
+          "reverse": 0.2961741306518834
+        },
+        "context_minus": {
+          "optical": {
+            "mean": -0.022300361850224024,
+            "ci95": [
+              -0.039355716977981105,
+              -0.006939671261149176
+            ],
+            "pieces": 164,
+            "positive_lower": false
+          },
+          "bag": {
+            "mean": 0.06497874784791402,
+            "ci95": [
+              0.04859665321215378,
+              0.08046204609641663
+            ],
+            "pieces": 164,
+            "positive_lower": true
+          },
+          "reverse": {
+            "mean": 0.06985026472823819,
+            "ci95": [
+              0.05046032213711628,
+              0.08827477506959197
+            ],
+            "pieces": 164,
+            "positive_lower": true
+          }
+        }
+      }
+    }
+  }
+}

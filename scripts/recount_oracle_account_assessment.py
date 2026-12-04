@@ -20,6 +20,11 @@ def recount(pin):
     path = BASE / "result.json"
     assert digest(path) == pin
     result = json.loads(path.read_bytes())
+    # Compare against the separately prepared project transcription in its original group order.
+    corpus_path = Path("datasets/ilm_etym/zh/oracle_corpus.jsonl.gz")
+    tested_pieces = set()
+    with gzip.open(corpus_path, "rt") as corpus:
+        indexed = {p["piece"]:p["groups"] for p in map(json.loads,corpus)}
     all_counts = {}
     for split, tables in result["splits"].items():
         ledger = BASE / (split+".judgments.jsonl.gz")
@@ -37,6 +42,10 @@ def recount(pin):
                 if r["view"] != view:
                     continue
                 g = r["edition"]
+                piece, group = r["id"].split("/")
+                checked = [c["label"] or None for c in indexed[piece][int(group)]["signs"]]
+                assert g == checked
+                tested_pieces.add(piece)
                 meth = r["methods"]
                 eligible = {j for j,(l,p) in enumerate(zip(g,r["pictured"],strict=True)) if l and p}
                 items = {m:{i for i in eligible if meth[m]["ids"][i]==g[i]} for m in ARMS}
@@ -82,7 +91,7 @@ def recount(pin):
     passed=all(all_counts["huadong"][v]["intervals"][m][0]>0 for v in tables for m in ("bag","optical"))
     assert passed==result["passed"]
     (BASE/"recount.json").write_text(json.dumps(dict(result_sha256=pin,script_sha256=digest(Path(__file__)),
-            passed=passed,counts=all_counts),indent=2)+"\n")
+            transcription_sha256=digest(corpus_path),transcription_pieces=len(tested_pieces),passed=passed,counts=all_counts),indent=2)+"\n")
 
 
 if __name__ == "__main__":
