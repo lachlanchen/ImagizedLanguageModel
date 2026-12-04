@@ -19,6 +19,8 @@ On development, the ordered reader gained 18 correct IDs over nearest spelling a
 
 The correct lemma ID was absent from the FIT inventory on 105 development and 103 test occurrences. Among unseen spellings whose correct ID was in FIT, the ordered reader recovered 88/225 and 98/228. Only nine unseen words contained a sign shape absent from FIT (five development, four test); none received the correct lemma ID. The independent recount recovered every paired cell and interval from the publisher’s original word addresses. The specimen ledger identifies the first ordered gain and loss against nearest spelling in source order for each split. [Full report](../../references/tla_open_form_assessment_result.md) · [Original-address recount](../../references/evidence/tla_open_form_assessment/recount.json) · [Specimen ledger and crop addresses](../../references/evidence/tla_open_form_assessment/specimens.json) · [Replayed examples](examples/unseen/README.md)
 
+On a separate panel of 48 unseen words, the ordered reader chose the correct edition lemma on 19. Qwen3-VL 8B saw the line, focal crop and the reader’s top eight candidates in shuffled order. It chose the correct ID on eight words, all among the reader’s 19 successes. The correct ID appeared in the list on 27/48. Across the 48 requests, the restored CPU reader took 0.256 seconds in total. Adding request preparation and the GPU reranker brought the total to 76.362 seconds on this workstation. [Paired results and timing breakdown](../../references/tla_open_form_qwen_result.md)
+
 ## Run the reader
 
 From the repository root, use Python with Pillow, NumPy and RapidFuzz. The input is a 32-pixel-high grayscale PNG of native square sign cells. White cells separate words and count toward the reported physical offsets. The following example uses a constructed six-sign strip formed by repeating the first FIT word. It exercises the unseen-spelling route and has no edition gold label. [Input PNG](fit_probe.png)
@@ -26,8 +28,10 @@ From the repository root, use Python with Pillow, NumPy and RapidFuzz. The input
 ```sh
 python -m scripts.read_tla_open_spelling \
   --source models/tla_open_spelling_reader/fit_probe.png \
-  --mode ordered --output reading.json
+  --mode nearest --output reading.json
 ```
+
+`--mode nearest` selects the mode with the highest lemma accuracy across the full development and test cohorts. Use `--mode ordered` to inspect the sign runs and neighboring words used by the ordered reader. The examples show its first correct and incorrect reading on an unseen spelling in each cohort. [Original lines and ordered readings](examples/unseen/README.md)
 
 `words[i].predicted` contains the four marginal winners. `joint_map` is the highest-probability attested tuple; its fields can differ from the marginal winners. For a new spelling, `candidates` and each list in `marginals` show the top eight with probabilities normalized over the full inventory. `confidence` reports the winning probability for each field and for the joint tuple. A candidate’s address identifies a genuine training occurrence. The evidence records give the matched sign runs or neighboring words, their FIT counts and their first training addresses. A nearest-spelling result also reports edit distance, tie count and an original witness. A reported probability describes the estimator’s distribution; its interpretation as a success probability depends on calibration. [Native CLI](../../scripts/read_tla_open_spelling.py) · [Runtime](../../ilm/tla_open_spelling.py)
 
