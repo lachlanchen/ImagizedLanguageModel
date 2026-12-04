@@ -292,7 +292,15 @@ def main():
         "primary_gate": r["passed"],
         "verifier_sha256": digest(Path(__file__).read_bytes()),
     }
-    (PUBLIC / "independent_recount.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
+    # This receipt binds the joined result. Keep it outside the directory whose
+    # contents the original scorer binds on replay.
+    receipt = BASE / "visual_dictionary_assessment_recount.json"
+    serialized = (json.dumps(out, indent=2, sort_keys=True) + "\n").encode()
+    if receipt.exists():
+        check(receipt.read_bytes() == serialized, "Independent recount changed")
+    else:
+        with receipt.open("xb") as stream:
+            stream.write(serialized)
 
 
 if __name__ == "__main__":
