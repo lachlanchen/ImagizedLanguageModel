@@ -61,6 +61,12 @@ def recount(native_sha, relay_sha):
         "Unexpected original scoring inputs",
     )
     train = {from_slots(t.target) for t in original.train()}
+    from scripts.score_tla_translation import gzip_jsonl
+    from scripts.review_tla_translation import zip_bytes
+
+    private = original.ROOT / "artifacts/tla_phrase_capacity_inputs"
+    target_images = {}
+    exports = {}
     totals = {}
     instances = 0
     for sp, prefix in SPLITS.items():
@@ -81,6 +87,7 @@ def recount(native_sha, relay_sha):
             relay_path=RELAY / "freeze.json",
             relay_sha256=relay_sha,
         )
+        projection = []
         sums = {m: Counter() for m in ARMS}
         cached = {}
         with ZipFile(NATIVE / (prefix + "pixels.zip")) as images:
@@ -90,6 +97,25 @@ def recount(native_sha, relay_sha):
                 require(
                     row["stored_target"] == bool(gold & train),
                     "Stored reference count mismatch",
+                )
+                alternatives = {}
+                for entry in ref.entries:
+                    words = entry["target"]
+                    if words not in alternatives:
+                        blob = original.render_png(entry["target_text"])
+                        require(
+                            from_png(blob) == from_slots(words),
+                            "Incorrect German capacity input",
+                        )
+                        digest = sha256(blob).hexdigest()
+                        target_images[digest + ".png"] = blob
+                        alternatives[words] = dict(png=digest, target=words)
+                require(
+                    tuple(alternatives) == ref.alternatives,
+                    "Wrong native alternatives or order",
+                )
+                projection.append(
+                    dict(id=ref.id, alternatives=list(alternatives.values()))
                 )
                 for m in ARMS:
                     v = record["arms"][m]
@@ -120,6 +146,9 @@ def recount(native_sha, relay_sha):
                 ),
                 "Totals disagree",
             )
+        name = sp + ".jsonl.gz"
+        audit.save(private / name, gzip_jsonl(projection))
+        exports[name] = audit.hashfile(private / name)
         totals[sp] = dict(
             arms=sums, distinct_answer_pngs=len(cached), sources=len(native)
         )
@@ -130,6 +159,20 @@ def recount(native_sha, relay_sha):
         answer_instances=instances,
         splits=totals,
     )
+    audit.save(private / "targets.zip", zip_bytes(target_images))
+    exports["targets.zip"] = audit.hashfile(private / "targets.zip")
+    audit.save(
+        private / "receipt.json",
+        audit.encode(
+            dict(
+                native=native_sha,
+                relay=relay_sha,
+                exact=report["exact_sha256"],
+                files=exports,
+            )
+        ),
+    )
+    report["capacity_projection_sha256"] = audit.hashfile(private / "receipt.json")
     audit.save(PUB / "surface_recount.json", audit.encode(report))
     print(audit.hashfile(PUB / "surface_recount.json"))
 
