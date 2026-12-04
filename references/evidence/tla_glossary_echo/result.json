@@ -1,0 +1,945 @@
+{
+  "protocol_sha256": "551090a776d18d5d0af88efee79ac3b592a506ce15884018aa90e3109e4f28bd",
+  "inventory_sha256": "f90f2e8f2ad7b1c3be1e70c29ac5b44cb624ef0eba6fdf92c902e4566981a3ee",
+  "preparation_sha256": "50abeeb4d3af7043cdb97671475fc079c3ce1ee7df93378505794a31f58abeef",
+  "native_sha256": "53a80c6f9cad60e1b03eb787248e50f7165fe495a7a71258376c562958f9b38c",
+  "qwen_sha256": "074ff5e6074349e98a032febe4a06bf38506a90da52adccc3ab97d20849fe2d0",
+  "assessment_sha256": "685d413a538d10b9e468982a244cf7101102a2230c0fb66b8e80a3bc2fe68e12",
+  "assessment_records_sha256": "da9f18d8544d6c1fa4e6d1da60d2a685b3b31cafa96dc93e265d6acf9077d2ab",
+  "code_sha256": "04d00b4b16ff042ffa18c624e40e87b17d57a662dbb1c1c038e26100c2605c7d",
+  "matched_sha256": "45e490a89e7521c5a52c66a719cb6435924bafca98b54f2892c6812336d010e3",
+  "groups": {
+    "all": {
+      "sources": 32,
+      "sources_with_units": 25,
+      "changed_positions": 55,
+      "arms": {
+        "context": {
+          "stops": {
+            "eos": 31,
+            "cap": 1
+          },
+          "empty": 0
+        },
+        "focal": {
+          "stops": {
+            "eos": 31,
+            "cap": 1
+          },
+          "empty": 0
+        },
+        "exchanged": {
+          "stops": {
+            "eos": 30,
+            "cap": 2
+          },
+          "empty": 0
+        },
+        "none": {
+          "stops": {
+            "eos": 25,
+            "cap": 7
+          },
+          "empty": 0
+        },
+        "nearest": {
+          "stops": {
+            "end_of_template": 32
+          },
+          "empty": 0
+        }
+      },
+      "by_cue_side": {
+        "either": {
+          "all": {
+            "units": 92,
+            "arm_hits": {
+              "context": 13,
+              "focal": 7,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 2
+            },
+            "paired": {
+              "gain": 13,
+              "loss": 7,
+              "both": 0,
+              "neither": 72
+            },
+            "context_minus_focal": 6,
+            "delta_fraction": 0.06521739130434782
+          },
+          "attested": {
+            "units": 7,
+            "arm_hits": {
+              "context": 1,
+              "focal": 1,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 1,
+              "loss": 1,
+              "both": 0,
+              "neither": 5
+            },
+            "context_minus_focal": 0,
+            "delta_fraction": 0.0
+          },
+          "absent": {
+            "units": 85,
+            "arm_hits": {
+              "context": 12,
+              "focal": 6,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 12,
+              "loss": 6,
+              "both": 0,
+              "neither": 67
+            },
+            "context_minus_focal": 6,
+            "delta_fraction": 0.07058823529411765
+          },
+          "attested_outside_brackets": {
+            "units": 7,
+            "arm_hits": {
+              "context": 1,
+              "focal": 1,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 1,
+              "loss": 1,
+              "both": 0,
+              "neither": 5
+            },
+            "context_minus_focal": 0,
+            "delta_fraction": 0.0
+          }
+        },
+        "context": {
+          "all": {
+            "units": 44,
+            "arm_hits": {
+              "context": 13,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 2
+            },
+            "paired": {
+              "gain": 13,
+              "loss": 0,
+              "both": 0,
+              "neither": 31
+            },
+            "context_minus_focal": 13,
+            "delta_fraction": 0.29545454545454547
+          },
+          "attested": {
+            "units": 5,
+            "arm_hits": {
+              "context": 1,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 1,
+              "loss": 0,
+              "both": 0,
+              "neither": 4
+            },
+            "context_minus_focal": 1,
+            "delta_fraction": 0.2
+          },
+          "absent": {
+            "units": 39,
+            "arm_hits": {
+              "context": 12,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 12,
+              "loss": 0,
+              "both": 0,
+              "neither": 27
+            },
+            "context_minus_focal": 12,
+            "delta_fraction": 0.3076923076923077
+          },
+          "attested_outside_brackets": {
+            "units": 5,
+            "arm_hits": {
+              "context": 1,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 1,
+              "loss": 0,
+              "both": 0,
+              "neither": 4
+            },
+            "context_minus_focal": 1,
+            "delta_fraction": 0.2
+          }
+        },
+        "focal": {
+          "all": {
+            "units": 48,
+            "arm_hits": {
+              "context": 0,
+              "focal": 7,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 7,
+              "both": 0,
+              "neither": 41
+            },
+            "context_minus_focal": -7,
+            "delta_fraction": -0.14583333333333334
+          },
+          "attested": {
+            "units": 2,
+            "arm_hits": {
+              "context": 0,
+              "focal": 1,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 1,
+              "both": 0,
+              "neither": 1
+            },
+            "context_minus_focal": -1,
+            "delta_fraction": -0.5
+          },
+          "absent": {
+            "units": 46,
+            "arm_hits": {
+              "context": 0,
+              "focal": 6,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 6,
+              "both": 0,
+              "neither": 40
+            },
+            "context_minus_focal": -6,
+            "delta_fraction": -0.13043478260869565
+          },
+          "attested_outside_brackets": {
+            "units": 2,
+            "arm_hits": {
+              "context": 0,
+              "focal": 1,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 1,
+              "both": 0,
+              "neither": 1
+            },
+            "context_minus_focal": -1,
+            "delta_fraction": -0.5
+          }
+        }
+      }
+    },
+    "dev": {
+      "sources": 16,
+      "sources_with_units": 13,
+      "changed_positions": 28,
+      "arms": {
+        "context": {
+          "stops": {
+            "eos": 16
+          },
+          "empty": 0
+        },
+        "focal": {
+          "stops": {
+            "eos": 16
+          },
+          "empty": 0
+        },
+        "exchanged": {
+          "stops": {
+            "eos": 14,
+            "cap": 2
+          },
+          "empty": 0
+        },
+        "none": {
+          "stops": {
+            "eos": 11,
+            "cap": 5
+          },
+          "empty": 0
+        },
+        "nearest": {
+          "stops": {
+            "end_of_template": 16
+          },
+          "empty": 0
+        }
+      },
+      "by_cue_side": {
+        "either": {
+          "all": {
+            "units": 59,
+            "arm_hits": {
+              "context": 7,
+              "focal": 5,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 2
+            },
+            "paired": {
+              "gain": 7,
+              "loss": 5,
+              "both": 0,
+              "neither": 47
+            },
+            "context_minus_focal": 2,
+            "delta_fraction": 0.03389830508474576
+          },
+          "attested": {
+            "units": 5,
+            "arm_hits": {
+              "context": 1,
+              "focal": 1,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 1,
+              "loss": 1,
+              "both": 0,
+              "neither": 3
+            },
+            "context_minus_focal": 0,
+            "delta_fraction": 0.0
+          },
+          "absent": {
+            "units": 54,
+            "arm_hits": {
+              "context": 6,
+              "focal": 4,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 6,
+              "loss": 4,
+              "both": 0,
+              "neither": 44
+            },
+            "context_minus_focal": 2,
+            "delta_fraction": 0.037037037037037035
+          },
+          "attested_outside_brackets": {
+            "units": 5,
+            "arm_hits": {
+              "context": 1,
+              "focal": 1,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 1,
+              "loss": 1,
+              "both": 0,
+              "neither": 3
+            },
+            "context_minus_focal": 0,
+            "delta_fraction": 0.0
+          }
+        },
+        "context": {
+          "all": {
+            "units": 27,
+            "arm_hits": {
+              "context": 7,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 2
+            },
+            "paired": {
+              "gain": 7,
+              "loss": 0,
+              "both": 0,
+              "neither": 20
+            },
+            "context_minus_focal": 7,
+            "delta_fraction": 0.25925925925925924
+          },
+          "attested": {
+            "units": 4,
+            "arm_hits": {
+              "context": 1,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 1,
+              "loss": 0,
+              "both": 0,
+              "neither": 3
+            },
+            "context_minus_focal": 1,
+            "delta_fraction": 0.25
+          },
+          "absent": {
+            "units": 23,
+            "arm_hits": {
+              "context": 6,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 6,
+              "loss": 0,
+              "both": 0,
+              "neither": 17
+            },
+            "context_minus_focal": 6,
+            "delta_fraction": 0.2608695652173913
+          },
+          "attested_outside_brackets": {
+            "units": 4,
+            "arm_hits": {
+              "context": 1,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 1
+            },
+            "paired": {
+              "gain": 1,
+              "loss": 0,
+              "both": 0,
+              "neither": 3
+            },
+            "context_minus_focal": 1,
+            "delta_fraction": 0.25
+          }
+        },
+        "focal": {
+          "all": {
+            "units": 32,
+            "arm_hits": {
+              "context": 0,
+              "focal": 5,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 5,
+              "both": 0,
+              "neither": 27
+            },
+            "context_minus_focal": -5,
+            "delta_fraction": -0.15625
+          },
+          "attested": {
+            "units": 1,
+            "arm_hits": {
+              "context": 0,
+              "focal": 1,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 1,
+              "both": 0,
+              "neither": 0
+            },
+            "context_minus_focal": -1,
+            "delta_fraction": -1.0
+          },
+          "absent": {
+            "units": 31,
+            "arm_hits": {
+              "context": 0,
+              "focal": 4,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 4,
+              "both": 0,
+              "neither": 27
+            },
+            "context_minus_focal": -4,
+            "delta_fraction": -0.12903225806451613
+          },
+          "attested_outside_brackets": {
+            "units": 1,
+            "arm_hits": {
+              "context": 0,
+              "focal": 1,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 1,
+              "both": 0,
+              "neither": 0
+            },
+            "context_minus_focal": -1,
+            "delta_fraction": -1.0
+          }
+        }
+      }
+    },
+    "test": {
+      "sources": 16,
+      "sources_with_units": 12,
+      "changed_positions": 27,
+      "arms": {
+        "context": {
+          "stops": {
+            "cap": 1,
+            "eos": 15
+          },
+          "empty": 0
+        },
+        "focal": {
+          "stops": {
+            "cap": 1,
+            "eos": 15
+          },
+          "empty": 0
+        },
+        "exchanged": {
+          "stops": {
+            "eos": 16
+          },
+          "empty": 0
+        },
+        "none": {
+          "stops": {
+            "eos": 14,
+            "cap": 2
+          },
+          "empty": 0
+        },
+        "nearest": {
+          "stops": {
+            "end_of_template": 16
+          },
+          "empty": 0
+        }
+      },
+      "by_cue_side": {
+        "either": {
+          "all": {
+            "units": 33,
+            "arm_hits": {
+              "context": 6,
+              "focal": 2,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 6,
+              "loss": 2,
+              "both": 0,
+              "neither": 25
+            },
+            "context_minus_focal": 4,
+            "delta_fraction": 0.12121212121212122
+          },
+          "attested": {
+            "units": 2,
+            "arm_hits": {
+              "context": 0,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 0,
+              "both": 0,
+              "neither": 2
+            },
+            "context_minus_focal": 0,
+            "delta_fraction": 0.0
+          },
+          "absent": {
+            "units": 31,
+            "arm_hits": {
+              "context": 6,
+              "focal": 2,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 6,
+              "loss": 2,
+              "both": 0,
+              "neither": 23
+            },
+            "context_minus_focal": 4,
+            "delta_fraction": 0.12903225806451613
+          },
+          "attested_outside_brackets": {
+            "units": 2,
+            "arm_hits": {
+              "context": 0,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 0,
+              "both": 0,
+              "neither": 2
+            },
+            "context_minus_focal": 0,
+            "delta_fraction": 0.0
+          }
+        },
+        "context": {
+          "all": {
+            "units": 17,
+            "arm_hits": {
+              "context": 6,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 6,
+              "loss": 0,
+              "both": 0,
+              "neither": 11
+            },
+            "context_minus_focal": 6,
+            "delta_fraction": 0.35294117647058826
+          },
+          "attested": {
+            "units": 1,
+            "arm_hits": {
+              "context": 0,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 0,
+              "both": 0,
+              "neither": 1
+            },
+            "context_minus_focal": 0,
+            "delta_fraction": 0.0
+          },
+          "absent": {
+            "units": 16,
+            "arm_hits": {
+              "context": 6,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 6,
+              "loss": 0,
+              "both": 0,
+              "neither": 10
+            },
+            "context_minus_focal": 6,
+            "delta_fraction": 0.375
+          },
+          "attested_outside_brackets": {
+            "units": 1,
+            "arm_hits": {
+              "context": 0,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 0,
+              "both": 0,
+              "neither": 1
+            },
+            "context_minus_focal": 0,
+            "delta_fraction": 0.0
+          }
+        },
+        "focal": {
+          "all": {
+            "units": 16,
+            "arm_hits": {
+              "context": 0,
+              "focal": 2,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 2,
+              "both": 0,
+              "neither": 14
+            },
+            "context_minus_focal": -2,
+            "delta_fraction": -0.125
+          },
+          "attested": {
+            "units": 1,
+            "arm_hits": {
+              "context": 0,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 0,
+              "both": 0,
+              "neither": 1
+            },
+            "context_minus_focal": 0,
+            "delta_fraction": 0.0
+          },
+          "absent": {
+            "units": 15,
+            "arm_hits": {
+              "context": 0,
+              "focal": 2,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 2,
+              "both": 0,
+              "neither": 13
+            },
+            "context_minus_focal": -2,
+            "delta_fraction": -0.13333333333333333
+          },
+          "attested_outside_brackets": {
+            "units": 1,
+            "arm_hits": {
+              "context": 0,
+              "focal": 0,
+              "exchanged": 0,
+              "none": 0,
+              "nearest": 0
+            },
+            "paired": {
+              "gain": 0,
+              "loss": 0,
+              "both": 0,
+              "neither": 1
+            },
+            "context_minus_focal": 0,
+            "delta_fraction": 0.0
+          }
+        }
+      }
+    }
+  },
+  "first_examples": {
+    "attested_gain": {
+      "id": "tla:earlier_egyptian:10103",
+      "component": "tla:earlier_egyptian:10096",
+      "source": "5a86f2082e3c535cf5b8d82730469a0cfd7b3fcd34b463756e834f5cb01a6c36",
+      "split": "dev",
+      "context_png": "6052d97cdfae11dcac815173e75cffbd019b223d42161024c27248cf4863a9a3",
+      "focal_png": "60cf878d7f7d13a1f80d0dabaab66cc064fbd45e5aa467a1548bd2cb6dde76d9",
+      "side": "context",
+      "word": "herr",
+      "changed_positions": [
+        1
+      ],
+      "all_side_positions": [
+        1
+      ],
+      "hits": {
+        "context": [
+          1
+        ],
+        "focal": [],
+        "exchanged": [],
+        "none": [],
+        "nearest": [
+          0
+        ]
+      },
+      "matched_references": [
+        {
+          "id": "tla:earlier_egyptian:10103",
+          "raw_run_indices": [
+            0
+          ],
+          "outside_run_indices": [
+            0
+          ]
+        }
+      ],
+      "attested": true,
+      "attested_outside_brackets": true,
+      "transition": "gain"
+    },
+    "attested_loss": {
+      "id": "tla:late_egyptian:715",
+      "component": "tla:late_egyptian:712",
+      "source": "8fa79906544405841222796eaa1bce40f023ab3c6e35a479dba98030f7539202",
+      "split": "dev",
+      "context_png": "68894c41f0fdd02e76b4e76e1a1639358e78f539b2b9a0d77ecdd174a831db4e",
+      "focal_png": "92ce94a616cdbee8b758521621c0dbb38460c9eb9667cd845c85674f05cff60c",
+      "side": "focal",
+      "word": "gut",
+      "changed_positions": [
+        3
+      ],
+      "all_side_positions": [
+        3
+      ],
+      "hits": {
+        "context": [],
+        "focal": [
+          1
+        ],
+        "exchanged": [],
+        "none": [],
+        "nearest": []
+      },
+      "matched_references": [
+        {
+          "id": "tla:late_egyptian:715",
+          "raw_run_indices": [
+            2
+          ],
+          "outside_run_indices": [
+            2
+          ]
+        }
+      ],
+      "attested": true,
+      "attested_outside_brackets": true,
+      "transition": "loss"
+    },
+    "absent_gain": {
+      "id": "tla:late_egyptian:3420",
+      "component": "tla:late_egyptian:3416",
+      "source": "c0a010c0133cd4c419840e0428a915ef02405b09e0be1c8684c8c5566bd09a52",
+      "split": "dev",
+      "context_png": "e96ac10da0583d53284cf41f7f07c3d9dcbca8bc80a93214b394dc844314a1fa",
+      "focal_png": "0ac367a87e7ad9f72e744e28f9720e3c0554d2aca93cb6e7c140481eb5a728a9",
+      "side": "context",
+      "word": "ebenso",
+      "changed_positions": [
+        6
+      ],
+      "all_side_positions": [
+        6
+      ],
+      "hits": {
+        "context": [
+          3
+        ],
+        "focal": [],
+        "exchanged": [],
+        "none": [],
+        "nearest": []
+      },
+      "matched_references": [],
+      "attested": false,
+      "attested_outside_brackets": false,
+      "transition": "gain"
+    },
+    "absent_loss": {
+      "id": "tla:late_egyptian:734",
+      "component": "tla:late_egyptian:728",
+      "source": "3bb905f424c1e0cbfc9dc57f0aba1fd28757966516005e66e9fad1747c388bbb",
+      "split": "dev",
+      "context_png": "6eb5bbdf959b093c8cd516b7fc552f5d688247c262ed21dabe26694d78306f3e",
+      "focal_png": "9d7ad5318effad28ce4ddcafc9352a7ab7c7d111c8d4a591e8111add90779781",
+      "side": "focal",
+      "word": "tun",
+      "changed_positions": [
+        2
+      ],
+      "all_side_positions": [
+        2
+      ],
+      "hits": {
+        "context": [],
+        "focal": [
+          18
+        ],
+        "exchanged": [],
+        "none": [],
+        "nearest": []
+      },
+      "matched_references": [],
+      "attested": false,
+      "attested_outside_brackets": false,
+      "transition": "loss"
+    }
+  }
+}
