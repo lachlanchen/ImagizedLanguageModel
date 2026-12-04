@@ -1,0 +1,19 @@
+\pageheading{Reconstructing English and translating from Chinese}
+Could a writer recover a translation by predicting its English glyphs four at a time? We trained an encoder to represent four ordered English cells, including the end signal, with 64 numbers. Its decoder draws the four positions together. We froze both networks and trained a predictor initialized from the Chinese sentence encoder. It sees only the pictured Chinese and the English blocks it has already written. Each stage saw eight passes over 59,898 training pairs. The two fits took 155.3 seconds together on one RTX 4090 D. \repo{models/visual_block_translation/README.md}{Model and training}.
+
+\displayfigure{Reconstructing_English_and_translating_from_Chinese.pdf}{The decoder can reproduce a supplied translation that the Chinese predictor fails to write}{\textbf{a}, Exact reconstruction of 142 English alternatives, exact translation from their 128 Chinese sources, and whole meaning on 32 sources selected before fitting. \textbf{b}, First exact reconstruction in source order. Supplied and reconstructed English pixels coincide. \textbf{c}, Only masked loss to either earlier writer. Both conveyed the speaker's absence from home tomorrow in words different from the attached reference. All pictured replies ended naturally and are shown in full. Tatoeba sources by Lemmih (b, including English) and xjjAstrus (c), CC BY 2.0 France. \repo{references/evidence/fresh_translation_sources/source_credits.jsonl}{Source credits}. \repo{references/evidence/visual_ordered_translation_assessment/specimens.zip}{Original outputs}.\label{fig:orderedtranslation}}
+
+\begin{multicols}{2}
+\section*{Where the wording diverged}
+Reconstruction was exact for at least one English wording on 116/128 fresh Mandarin sources. Three targets exceeded 192 cells. From Chinese alone, the writer stopped on 99/128. All four arms matched zero references. On the earlier panel, reconstruction scored 262/271 and Chinese-only translation 0/256. \repo{references/visual_ordered_translation_assessment_result.md}{Reconstruction and translation scores}.
+
+With empty English history, all four opening cells matched on 32/128 original sources and 1/128 exchanges (230 versus 73 of 512 cells). Correct preceding blocks reproduced all 128 first wording errors. The decoder read the authentic English block correctly at each error. \repo{references/ordered_translation_opening_result.md}{Opening cells}. \repo{references/ordered_translation_paths_result.md}{First errors}.
+
+On 64 training sources, adding block counts lowered loss with true prefixes from 9.250 to 7.271 nats/block. All three writers scored 0/64 exact. Preserving neural stopping eliminated all 42 empty replies and still scored 0/64. \repo{references/ordered_translation_candidates_result.md}{Counts}. \repo{references/evidence/ordered_translation_stop/result.json}{Stopping}.
+
+\columnbreak
+\section*{Which replies conveyed the sentence?}
+Two masked model readers judged complete meaning against the Chinese source. Each credited 0/32 ordered replies, 0/32 with exchanged sources and 1/32 for each earlier writer. The ordered writer gained zero and lost one against each earlier writer (paired 95\% interval $-9.38$ to 0 percentage points). The readers agreed on all 128 whole-meaning decisions. Both had graded related material, and one had contributed a proof about the architecture. \repo{references/evidence/visual_ordered_translation_assessment/meaning.json}{Paired assessments}.
+
+On the same 32 pictures, a local Qwen3-VL-8B model (Q4\_K\_M) conveyed 26 complete meanings and six partial meanings. All replies ended naturally. One of the primary readers judged its rendered English text in a separate masked assessment without English references. Exposure to these public sentences during pretraining is unknown. \repo{references/qwen_fresh_translation_result.md}{Pictured comparison}.
+\end{multicols}
