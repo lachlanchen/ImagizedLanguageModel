@@ -1029,3 +1029,10 @@ open IlmTheory
 #print axioms IlmTheory.DictionaryThreshold.signature_false_positive
 #print axioms IlmTheory.DictionaryThreshold.all_closer_ties_preserved
 #print axioms IlmTheory.DictionaryThreshold.all_tied_witnesses_preserved
+
+#print axioms IlmTheory.SealRetrieval.two_view_residual_interval
+#print axioms IlmTheory.SealRetrieval.spatial_residual_upper
+#print axioms IlmTheory.SealRetrieval.fewer_than_k_implies_at_cut
+#print axioms IlmTheory.SealRetrieval.ranked_witnesses_preserved
+#print axioms IlmTheory.SealRetrieval.possible_winner_iff
+#print axioms IlmTheory.SealRetrieval.gloss_certificate_iff

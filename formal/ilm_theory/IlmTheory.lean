@@ -74,3 +74,4 @@ import IlmTheory.ContextReading
 import IlmTheory.PhraseCapacity
 import IlmTheory.OpenSpelling
 import IlmTheory.DictionaryThreshold
+import IlmTheory.SealRetrieval

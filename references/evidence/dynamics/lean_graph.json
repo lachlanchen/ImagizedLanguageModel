@@ -8079,6 +8079,54 @@
    "doc": "All raw labels and original witnesses can be projected from tied addresses, even if an individual form has multiple entries or a label is absent from FIT.",
    "statement": "theorem all_tied_witnesses_preserved {I W : Type} [DecidableEq I] [DecidableEq W] (full checked : Finset I) (score : I → Nat) (d : Nat) (witnesses : I → Finset W) (sub : checked ⊆ full) (keep : ∀ i ∈ full, score i < d → i ∈ checked) : (minimaBelow checked score d).biUnion witnesses = (minimaBelow full score d).biUnion witnesses",
    "audited": true
+  },
+  {
+   "id": "two_view_residual_interval",
+   "module": "SealRetrieval",
+   "kind": "theorem",
+   "doc": "The cheap term includes one complete view and the inspected coordinates of the second. Its remaining inner product and an implementation error are both covered by this radius, with no exact-unit norm assumption.",
+   "statement": "theorem two_view_residual_interval (cheap reported err : ℝ) (qTail rowTail : E) (h : |reported - (cheap + ⟪qTail, rowTail⟫ / 2)| ≤ err) : |reported - cheap| ≤ err + ‖qTail‖ * ‖rowTail‖ / 2",
+   "audited": true
+  },
+  {
+   "id": "spatial_residual_upper",
+   "module": "SealRetrieval",
+   "kind": "theorem",
+   "doc": "Grouping optical residual coordinates by spatial cell gives a tighter screen. Sum a separate Cauchy bound per cell before arithmetic averaging.",
+   "statement": "theorem spatial_residual_upper {B : Type*} (cells : Finset B) (q row : B → E) (cheap reported err : ℝ) (h : reported ≤ cheap + (∑ b ∈ cells, ⟪q b, row b⟫) / 2 + err) : reported ≤ cheap + (∑ b ∈ cells, ‖q b‖ * ‖row b‖) / 2 + err",
+   "audited": true
+  },
+  {
+   "id": "fewer_than_k_implies_at_cut",
+   "module": "SealRetrieval",
+   "kind": "theorem",
+   "doc": "Distinct heads with a witnessed lower bound of at least t establish a safe cutoff. Multiple exemplars of one head contribute only once.",
+   "statement": "theorem fewer_than_k_implies_at_cut (anchors pool : Finset I) (head : I → H) (score : I → ℝ) (k : ℕ) (t : ℝ) (includeA : anchors ⊆ pool) (enough : k ≤ (anchors.image head).card) (atCut : ∀ a ∈ anchors, t ≤ score a) (i : I) (rank : (aboveHeads pool head score (score i)).card < k) : t ≤ score i",
+   "audited": true
+  },
+  {
+   "id": "ranked_witnesses_preserved",
+   "module": "SealRetrieval",
+   "kind": "theorem",
+   "doc": "Pruning strictly below a witnessed cutoff preserves the complete ranked exemplar set, including all ties, before deterministic tie ordering.",
+   "statement": "theorem ranked_witnesses_preserved (pool kept anchors : Finset I) (head : I → H) (score : I → ℝ) (k : ℕ) (t : ℝ) (sub : kept ⊆ pool) (keep : ∀ i ∈ pool, t ≤ score i → i ∈ kept) (ha : anchors ⊆ kept) (enough : k ≤ (anchors.image head).card) (strong : ∀ a ∈ anchors, t ≤ score a) (i : I) : rankedWitness kept head score k i ↔ rankedWitness pool head score k i",
+   "audited": true
+  },
+  {
+   "id": "possible_winner_iff",
+   "module": "SealRetrieval",
+   "kind": "theorem",
+   "doc": "Exact set of possible first keys under independently bounded row scores. Tying an earlier key is insufficient. Raising the proposed winner to its upper endpoint and taking every other lower endpoint witnesses sufficiency.",
+   "statement": "theorem possible_winner_iff {K : Type*} [LinearOrder K] [DecidableEq I] (key : I → K) (lo hi : I → ℝ) (valid : ∀ i, lo i ≤ hi i) (i : I) : (∃ s : I → ℝ, (∀ j, lo j ≤ s j ∧ s j ≤ hi j) ∧ wins key s i) ↔ ∀ j, lo j ≤ hi i ∧ (key j < key i → lo j < hi i)",
+   "audited": true
+  },
+  {
+   "id": "gloss_certificate_iff",
+   "module": "SealRetrieval",
+   "kind": "theorem",
+   "doc": "The gloss of every possible deterministic winner is fixed exactly when every feasible winning address maps to that gloss. Several heads may qualify.",
+   "statement": "theorem gloss_certificate_iff {K : Type*} [LinearOrder K] [DecidableEq I] (key : I → K) (lo hi : I → ℝ) (valid : ∀ i, lo i ≤ hi i) (gloss : I → G) (target : G) : (∀ (s : I → ℝ), (∀ j, lo j ≤ s j ∧ s j ≤ hi j) → ∀ i, wins key s i → gloss i = target) ↔ ∀ i, (∀ j, lo j ≤ hi i ∧ (key j < key i → lo j < hi i)) → gloss i = target",
+   "audited": true
   }
  ],
  "edges": [
@@ -10429,9 +10477,17 @@
   {
    "source": "all_closer_ties_preserved",
    "target": "all_tied_witnesses_preserved"
+  },
+  {
+   "source": "fewer_than_k_implies_at_cut",
+   "target": "ranked_witnesses_preserved"
+  },
+  {
+   "source": "possible_winner_iff",
+   "target": "gloss_certificate_iff"
   }
  ],
- "audited": 1010,
+ "audited": 1016,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -10508,6 +10564,7 @@
   "ContextReading",
   "PhraseCapacity",
   "OpenSpelling",
-  "DictionaryThreshold"
+  "DictionaryThreshold",
+  "SealRetrieval"
  ]
 }
