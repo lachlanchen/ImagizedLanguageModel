@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 
 from scripts.assess_visual_usage import encode, read, require, save
-from scripts.reserve_printed_head_assessment import BOOKS, EVIDENCE, OUT, SRC
+from scripts.reserve_printed_head_assessment import BOOKS, OUT, SRC
 from scripts.reserve_visual_derivative_assessment import SPLITS, file_sha, read_rows
 from scripts.score_printed_head_reading import ARMS, CANONICAL, CANONICAL_SHA, NATIVE
 
