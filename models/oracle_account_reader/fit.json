@@ -1,0 +1,126 @@
+{
+  "seed": 20261205,
+  "training_positions": 70785,
+  "updates": 4428,
+  "sweeps": [
+    {
+      "sweep": 1,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35393,
+      "address_and_view_sha256": "aa6631d03e58001c2c956b2c13ecc4965c380770d8a90d73e2cb6177e84b7c23",
+      "cross_entropy": 3.530072137458501
+    },
+    {
+      "sweep": 2,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35123,
+      "address_and_view_sha256": "14e73df7b8b3c74beefe765f9198150c8802858aef521090e608c925f3a6f93c",
+      "cross_entropy": 2.223997845588755
+    },
+    {
+      "sweep": 3,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35146,
+      "address_and_view_sha256": "4804c31e2bc2d4ddbbabca6c0daae47ba15b2c728e10cbd786a6dee56e2e727f",
+      "cross_entropy": 1.8260997209860845
+    },
+    {
+      "sweep": 4,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35349,
+      "address_and_view_sha256": "59c38929d747c0d1ab5ae060708e23ac301c12e6a17e5104c5db3046efd5a96c",
+      "cross_entropy": 1.6012941919191919
+    },
+    {
+      "sweep": 5,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35578,
+      "address_and_view_sha256": "19b71b44929a5a743f0c1be4eecc1e242a8cdd7f75af05bc9c9b7552a0e6b5c5",
+      "cross_entropy": 1.4442202841350569
+    },
+    {
+      "sweep": 6,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35548,
+      "address_and_view_sha256": "5c8c7a492013d6f55d63f954a8e351192b260446a8d6cc1b37b2861086c99388",
+      "cross_entropy": 1.326225542134633
+    },
+    {
+      "sweep": 7,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35351,
+      "address_and_view_sha256": "3df597ee81fcdb99e1c1a1bfc525e158babe567c99623bb11b43ad1342d83012",
+      "cross_entropy": 1.2396588260224624
+    },
+    {
+      "sweep": 8,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35426,
+      "address_and_view_sha256": "553574dd59524207208cb20c77501ff4d4c265873cff7466fdd2803c04fb1a95",
+      "cross_entropy": 1.1561685473617291
+    },
+    {
+      "sweep": 9,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35196,
+      "address_and_view_sha256": "5595a2a2b7f5dbf084aed0d0df51247f63fa5395337659401bd5a157077e4b7c",
+      "cross_entropy": 1.0998075157166067
+    },
+    {
+      "sweep": 10,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35396,
+      "address_and_view_sha256": "b86c6606c6b14368b09b96fb7afdda0d80ead70533858313b9679f85b403e0cf",
+      "cross_entropy": 1.053945707070707
+    },
+    {
+      "sweep": 11,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35395,
+      "address_and_view_sha256": "44b7d73d585774be7caec595796f70961253cbcc2215d7398347990b73aa2cfb",
+      "cross_entropy": 1.0150756913541004
+    },
+    {
+      "sweep": 12,
+      "presentations": 70785,
+      "updates": 369,
+      "facsimile": 35590,
+      "address_and_view_sha256": "6bd4c7cc11b55a1f98a4b83364a7e50c0e70f9fbbaa1c0a63893523f963cfa48",
+      "cross_entropy": 0.974184921770149
+    }
+  ],
+  "labels": 1541,
+  "bigrams": 10792,
+  "pairs": 48834,
+  "parameters": 666917,
+  "device": "NVIDIA GeForce RTX 4090 D",
+  "train_seconds": 9.492558200843632,
+  "elapsed_seconds": 16.5727078653872,
+  "peak_gpu_bytes": 2470602240,
+  "files": {
+    "transitions.npz": "ee44396b0b4ad1f0a545694d9816626c1ea818745153563fe77ca2a31328c651",
+    "signs.safetensors": "15ef4f34e32fec2439391980845405faf9abf95abf946967e8a2d2c21266151b",
+    "labels.json.gz": "3591b4202e9988d5444a02499258867f8b0bb0d0e7035fe17025a7af5e84e75f"
+  },
+  "bindings": {
+    "references/evidence/oracle_account_data/preparation.json": "df50499c1340fa139cd1c91455e06ca368963a0cf8d232071b3582e8f3f0896e",
+    "references/evidence/oracle_account_assessment/roster.json": "c2681074a9221b8ff4a7b3d6c4944f45ccf31aafb74d58f1223dbe74fda6e45e",
+    "references/evidence/oracle_account_data/fit.jsonl.gz": "4e5c3e55703263c230ff5b0c5d70af1ed8a9bb22aefac3d578dc5653a0249166",
+    "scripts/train_oracle_account_reader.py": "afa88e8e4ac28a327a26c0725c129fd2420666902f4cd772064a91a07423385a",
+    "ilm/oracle_account_reader.py": "5343e8b9675df1752023f5e9131511f9a29227e2699761c8db860f7e8716fab5",
+    "scripts/read_oracle_account.py": "8027d99c6a933f9a4d26619220c6b0b901dfaa129c41b6f4605d9ab52c9dae96",
+    "scripts/etym/oracle_account_data.py": "6e98810a6fd541d84b2b0ba29ab1fa946f76c71d4d5ed133fb45ce04f9482911",
+    "references/oracle_account_reader_protocol.md": "4721e0ec528708b7a714bd11970d87b050eb185b5caae938f7f388b825e46d3f"
+  }
+}
