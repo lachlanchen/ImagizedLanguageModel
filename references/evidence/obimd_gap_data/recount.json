@@ -1,0 +1,94 @@
+{
+  "preparation_sha256": "60e98f256138a52949c900bf17e2bb1c65cc4a1468e086cfd3b47d118c4bcd25",
+  "originals": {
+    "datasets/ilm_etym/zh/oracle_corpus.jsonl.gz": "082404fb3c51efb72dae82c23563cc84bf1d5238d19964a42e9bccdfad8e1cc8",
+    "datasets/ilm_etym/glyphs/obimd_oracle.parquet": "5b292d056a005e1f99a9b908acb904e1fee7d0e59423d896fc1dc116b6ec2995"
+  },
+  "recount_script_sha256": "c90fae28ccbe4006f6a32891949c8c465fe18d17f734b360e972cb6cd94acda0",
+  "parquet_rows": 104168,
+  "groups": {
+    "train": 5733,
+    "test": 679,
+    "dev": 803
+  },
+  "checked": {
+    "train": {
+      "positions": 51300,
+      "eligible_windows": 25756,
+      "holes": 11466,
+      "visible_pictured": 37256,
+      "missing_images": 2578
+    },
+    "test": {
+      "positions": 5975,
+      "eligible_windows": 2924,
+      "holes": 1358,
+      "visible_pictured": 4276,
+      "missing_images": 341
+    },
+    "dev": {
+      "positions": 7075,
+      "eligible_windows": 3682,
+      "holes": 1606,
+      "visible_pictured": 5159,
+      "missing_images": 310
+    }
+  },
+  "exemplar_addresses": 1327,
+  "labelled_pictured_train_positions": 44469,
+  "most_frequent_train_labels": [
+    {
+      "label": "h0gzv3styy",
+      "reading": "卜",
+      "occurrences": 3219
+    },
+    {
+      "label": "dhewuxyotl",
+      "reading": "貞",
+      "occurrences": 2920
+    },
+    {
+      "label": "hftl4m18q0",
+      "reading": "王",
+      "occurrences": 1433
+    },
+    {
+      "label": "jjm889wxay",
+      "reading": "于",
+      "occurrences": 1227
+    },
+    {
+      "label": "qmvfvw99v9",
+      "reading": "其",
+      "occurrences": 1089
+    }
+  ],
+  "labelled_train_mask_positions": 11466,
+  "most_frequent_train_hidden_labels": [
+    {
+      "label": "h0gzv3styy",
+      "reading": "卜",
+      "occurrences": 1251
+    },
+    {
+      "label": "dhewuxyotl",
+      "reading": "貞",
+      "occurrences": 789
+    },
+    {
+      "label": "hftl4m18q0",
+      "reading": "王",
+      "occurrences": 487
+    },
+    {
+      "label": "qmvfvw99v9",
+      "reading": "其",
+      "occurrences": 405
+    },
+    {
+      "label": "jjm889wxay",
+      "reading": "于",
+      "occurrences": 381
+    }
+  ]
+}
