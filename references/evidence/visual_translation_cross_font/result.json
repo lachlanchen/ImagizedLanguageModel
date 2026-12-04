@@ -1,0 +1,306 @@
+{
+  "freeze_sha256": "df80b62b978529cccdc7c3c34d324e8000190e0a61c8e163229081639f8b1c4d",
+  "reference_ledger_sha256": "d95314708e4306e884a3fa62c3f94d39ced11668581663b66741b25a2dafd318",
+  "translation_cache_sha256": "8caa533ad8d76f48749162df4f38aa7c94955f8b3133367920169cfed3bf3123",
+  "implementation_sha256": "38bc35c4a372a99aff28657dbaec2e9e6421577897813152da3896bc77bf49c5",
+  "ranks_sha256": "f5cbccd912181be31d4350c1f11d2f09ecd711be059c9585d073e3fa314e4a43",
+  "canonical_byte_identical": 32,
+  "canonical_max_abs_vs_original": 0.0,
+  "canonical_rank_reproduced": 32,
+  "fit_prototypes": 5736,
+  "fit_physical_shapes_with_multiple_upstream_labels": 12,
+  "english_alternatives_by_domain": {
+    "tatoeba": 143,
+    "kaikki": 128
+  },
+  "domains": {
+    "tatoeba": {
+      "n": 16,
+      "metrics": {
+        "sans": {
+          "available": 16,
+          "top1": 15,
+          "top8": 15,
+          "mean_reciprocal_rank": 0.9431818181818181,
+          "median_rank": 1.0
+        },
+        "serif": {
+          "available": 16,
+          "top1": 0,
+          "top8": 2,
+          "mean_reciprocal_rank": 0.053443007877952156,
+          "median_rank": 40.5
+        },
+        "resolved": {
+          "available": 16,
+          "top1": 14,
+          "top8": 15,
+          "mean_reciprocal_rank": 0.9119318181818181,
+          "median_rank": 1.0
+        }
+      },
+      "paired": {
+        "serif_vs_sans": {
+          "top1_gains": 0,
+          "top1_losses": 15,
+          "both_top1": 0,
+          "neither_top1": 1,
+          "improved": 0,
+          "same": 0,
+          "worse": 16
+        },
+        "resolved_vs_sans": {
+          "top1_gains": 0,
+          "top1_losses": 1,
+          "both_top1": 14,
+          "neither_top1": 1,
+          "improved": 0,
+          "same": 15,
+          "worse": 1
+        },
+        "resolved_vs_serif": {
+          "top1_gains": 14,
+          "top1_losses": 0,
+          "both_top1": 0,
+          "neither_top1": 2,
+          "improved": 16,
+          "same": 0,
+          "worse": 0
+        }
+      },
+      "coverage": {
+        "all": {
+          "positions": 170,
+          "exact_positions": 163,
+          "distinct_original_shapes": 110,
+          "distinct_always_exact": 106,
+          "distinct_ever_exact": 106
+        },
+        "in_fit": {
+          "positions": 170,
+          "exact_positions": 163,
+          "distinct_original_shapes": 110,
+          "distinct_always_exact": 106,
+          "distinct_ever_exact": 106
+        },
+        "outside_fit": {
+          "positions": 0,
+          "exact_positions": 0,
+          "distinct_original_shapes": 0,
+          "distinct_always_exact": 0,
+          "distinct_ever_exact": 0
+        },
+        "distinct_codepoints": 110,
+        "missing_positions": 0,
+        "missing_sources": 0,
+        "sources_with_outside_fit": 0,
+        "physically_changed_positions": 170,
+        "raw_serif_positions_matching_a_fit_key": 0,
+        "changed_source_pngs": 16,
+        "exact_resolved_source_pngs": 12,
+        "exact_descriptor_tie_positions": 0,
+        "distinct_serif_tiles_tied": 0,
+        "original_multi_label_positions": 0,
+        "mapped_multi_label_positions": 0,
+        "distinct_labels_colliding_in_sans": 0,
+        "distinct_serif_shapes_with_multiple_panel_readings": 0
+      }
+    },
+    "kaikki": {
+      "n": 16,
+      "metrics": {
+        "sans": {
+          "available": 16,
+          "top1": 12,
+          "top8": 12,
+          "mean_reciprocal_rank": 0.7647769764957264,
+          "median_rank": 1.0
+        },
+        "serif": {
+          "available": 16,
+          "top1": 1,
+          "top8": 1,
+          "mean_reciprocal_rank": 0.09356061912533264,
+          "median_rank": 38.5
+        },
+        "resolved": {
+          "available": 16,
+          "top1": 11,
+          "top8": 12,
+          "mean_reciprocal_rank": 0.7236617804172951,
+          "median_rank": 1.0
+        }
+      },
+      "paired": {
+        "serif_vs_sans": {
+          "top1_gains": 0,
+          "top1_losses": 11,
+          "both_top1": 1,
+          "neither_top1": 4,
+          "improved": 1,
+          "same": 1,
+          "worse": 14
+        },
+        "resolved_vs_sans": {
+          "top1_gains": 0,
+          "top1_losses": 1,
+          "both_top1": 11,
+          "neither_top1": 4,
+          "improved": 1,
+          "same": 14,
+          "worse": 1
+        },
+        "resolved_vs_serif": {
+          "top1_gains": 10,
+          "top1_losses": 0,
+          "both_top1": 1,
+          "neither_top1": 5,
+          "improved": 14,
+          "same": 1,
+          "worse": 1
+        }
+      },
+      "coverage": {
+        "all": {
+          "positions": 83,
+          "exact_positions": 75,
+          "distinct_original_shapes": 79,
+          "distinct_always_exact": 71,
+          "distinct_ever_exact": 71
+        },
+        "in_fit": {
+          "positions": 80,
+          "exact_positions": 75,
+          "distinct_original_shapes": 76,
+          "distinct_always_exact": 71,
+          "distinct_ever_exact": 71
+        },
+        "outside_fit": {
+          "positions": 3,
+          "exact_positions": 0,
+          "distinct_original_shapes": 3,
+          "distinct_always_exact": 0,
+          "distinct_ever_exact": 0
+        },
+        "distinct_codepoints": 79,
+        "missing_positions": 0,
+        "missing_sources": 0,
+        "sources_with_outside_fit": 3,
+        "physically_changed_positions": 83,
+        "raw_serif_positions_matching_a_fit_key": 0,
+        "changed_source_pngs": 16,
+        "exact_resolved_source_pngs": 10,
+        "exact_descriptor_tie_positions": 0,
+        "distinct_serif_tiles_tied": 0,
+        "original_multi_label_positions": 0,
+        "mapped_multi_label_positions": 0,
+        "distinct_labels_colliding_in_sans": 0,
+        "distinct_serif_shapes_with_multiple_panel_readings": 0
+      }
+    },
+    "all": {
+      "n": 32,
+      "metrics": {
+        "sans": {
+          "available": 32,
+          "top1": 27,
+          "top8": 27,
+          "mean_reciprocal_rank": 0.8539793973387724,
+          "median_rank": 1.0
+        },
+        "serif": {
+          "available": 32,
+          "top1": 1,
+          "top8": 3,
+          "mean_reciprocal_rank": 0.0735018135016424,
+          "median_rank": 40.5
+        },
+        "resolved": {
+          "available": 32,
+          "top1": 25,
+          "top8": 27,
+          "mean_reciprocal_rank": 0.8177967992995566,
+          "median_rank": 1.0
+        }
+      },
+      "paired": {
+        "serif_vs_sans": {
+          "top1_gains": 0,
+          "top1_losses": 26,
+          "both_top1": 1,
+          "neither_top1": 5,
+          "improved": 1,
+          "same": 1,
+          "worse": 30
+        },
+        "resolved_vs_sans": {
+          "top1_gains": 0,
+          "top1_losses": 2,
+          "both_top1": 25,
+          "neither_top1": 5,
+          "improved": 1,
+          "same": 29,
+          "worse": 2
+        },
+        "resolved_vs_serif": {
+          "top1_gains": 24,
+          "top1_losses": 0,
+          "both_top1": 1,
+          "neither_top1": 7,
+          "improved": 30,
+          "same": 1,
+          "worse": 1
+        }
+      },
+      "coverage": {
+        "all": {
+          "positions": 253,
+          "exact_positions": 238,
+          "distinct_original_shapes": 175,
+          "distinct_always_exact": 164,
+          "distinct_ever_exact": 164
+        },
+        "in_fit": {
+          "positions": 250,
+          "exact_positions": 238,
+          "distinct_original_shapes": 172,
+          "distinct_always_exact": 164,
+          "distinct_ever_exact": 164
+        },
+        "outside_fit": {
+          "positions": 3,
+          "exact_positions": 0,
+          "distinct_original_shapes": 3,
+          "distinct_always_exact": 0,
+          "distinct_ever_exact": 0
+        },
+        "distinct_codepoints": 175,
+        "missing_positions": 0,
+        "missing_sources": 0,
+        "sources_with_outside_fit": 3,
+        "physically_changed_positions": 253,
+        "raw_serif_positions_matching_a_fit_key": 0,
+        "changed_source_pngs": 32,
+        "exact_resolved_source_pngs": 22,
+        "exact_descriptor_tie_positions": 0,
+        "distinct_serif_tiles_tied": 0,
+        "original_multi_label_positions": 0,
+        "mapped_multi_label_positions": 0,
+        "distinct_labels_colliding_in_sans": 0,
+        "distinct_serif_shapes_with_multiple_panel_readings": 0
+      }
+    }
+  },
+  "standalone_resolver_replays": [
+    {
+      "id": "vt-bb3d83afa2e3ab5b464d332e8efaac69e0278d7c58ed58454c2529a584556a98",
+      "domain": "tatoeba",
+      "sha256": "66f52a47d1456b4c9e7dbced70797302500851e382bd5b1f33030477546ec920"
+    },
+    {
+      "id": "vt-fa6746d368b2ab2aab955553dc2b8ef8d4bd2c75e44bc5369adf1adc503c52ff",
+      "domain": "kaikki",
+      "sha256": "1c6baadb62804dcb931ed875ce563bf8c765975e9750ffe8fceda81c87f3ec5f"
+    }
+  ]
+}
