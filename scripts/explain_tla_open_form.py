@@ -10,6 +10,13 @@ from scripts.explain_tla_reading import ROOT, reading_page
 
 def open_page(raw, reading):
     tree = html.fromstring(reading_page(raw, reading))
+    if reading["mode"] == "nearest":
+        footer = tree.xpath("//footer")[0]
+        footer.text = (
+            "For unseen spellings, the reader pools analyses of the closest training "
+            "spellings by sign-edit distance. Familiar spellings use the contextual reader. "
+            + footer.text.split(". ", 1)[1]
+        )
     for word in reading["words"]:
         if word["status"] != "open_spelling":
             continue
