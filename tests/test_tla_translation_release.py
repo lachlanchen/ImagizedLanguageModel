@@ -48,3 +48,35 @@ def test_edit_must_reproduce_visible_native_surface():
     result["trace"]["replacement"] = [list(b)]
     with pytest.raises(ValueError):
         check_result(result, "edited", training, {base})
+
+
+def test_selected_response_and_failed_call_accounting():
+    from scripts.score_tla_routing import summary
+
+    rows = []
+    for branch, small, large, t in (
+        ("learned", True, False, 1.5),
+        ("qwen", True, False, None),
+        ("learned", False, True, 2.0),
+    ):
+        chosen = small if branch == "learned" else large
+        marks = dict(learned=small, qwen=large, route=chosen)
+        rows.append(
+            dict(
+                branch=branch,
+                teacher_active_s=t,
+                student_seconds=0.1,
+                chrf2=marks,
+                whole=dict(primary=marks, secondary=marks),
+            )
+        )
+    result = summary(rows)
+    assert (
+        result["sources"] == 3
+        and result["saved_calls"] == 2
+        and result["missing_teacher_durations"] == 1
+    )
+    assert result["avoided_teacher_active_s"] == 3.5
+    assert result["whole"]["primary"]["paired_vs_qwen"] == dict(
+        both=0, gains=1, losses=1, neither=1
+    )
