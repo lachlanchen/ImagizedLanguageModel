@@ -172,21 +172,41 @@ def load_release(seal, reservation_sha):
     return batches, reservation
 
 
+def replay_codec(logits, labels):
+    """Read every motor position in the supplied code stream, including the last block."""
+    a.require(
+        logits.ndim == 3
+        and logits.shape[1:] == (4, len(labels))
+        and np.isfinite(logits).all()
+        and labels[0] is None,
+        "Invalid native motor",
+    )
+    drawn = []
+    for i in np.argmax(logits, axis=-1).ravel():
+        if i == 0:
+            return tuple(drawn), "eos"
+        if len(drawn) == 192:
+            return tuple(drawn), "cap"
+        drawn.append(labels[i])
+    return tuple(drawn), "no_eos"
+
+
 def native_decode(runtime, target_png, target_keys):
     result = runtime.reconstruct(target_png)
     out = result["png"]
     keys = reg.ink_keys(out)
+    labels = runtime.labels
+    replay, end = replay_codec(result["logits"], labels)
     a.require(
-        len(keys) == result["length"]
-        and result["stop"] in ("eos", "cap")
-        and (result["stop"] != "cap" or len(keys) == 192),
-        "Codec output metadata differs from PNG",
+        len(keys) == result["length"] and result["stop"] == end and keys == replay,
+        "Decoded target-code logits disagree with original native PNG or stop",
     )
-    unknown = list(map(int, result["unknown_positions"]))
+    known = set(labels[1:])
+    unknown = [i for i, key in enumerate(target_keys) if key not in known]
     a.require(
-        len(set(unknown)) == len(unknown)
-        and all(0 <= x < len(target_keys) for x in unknown),
-        "Codec unsupported positions outside input",
+        unknown == list(result["unknown_positions"])
+        and bool(result["admissible"]) == (not unknown and len(target_keys) <= 192),
+        "Codec vocabulary or length accounting differs",
     )
     return dict(
         png=sha256(out).hexdigest(),
@@ -235,6 +255,7 @@ def evaluate(cases, pixels, refs, target_images, runtime, fit, blobs, cache):
             arms[arm] = {
                 **{k: f[k] for k in ("png", "length", "stop")},
                 "verbatim_fit": seq in fit,
+                "ink": sha256(bytes.fromhex("".join(seq))).hexdigest(),
                 "exact": bool(seq) and seq in targets and f["stop"] == "eos",
             }
         ledger.append(
@@ -259,6 +280,7 @@ def totals(rows):
             empty=sum(v["length"] == 0 for v in records),
             stops=dict(Counter(v["stop"] for v in records)),
             verbatim_fit=sum(v["verbatim_fit"] for v in records),
+            distinct_native=len({v["ink"] for v in records}),
             distinct_pngs=len({v["png"] for v in records}),
             lengths=a.lengths([v["length"] for v in records]),
         )

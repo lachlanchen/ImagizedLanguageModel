@@ -2,6 +2,7 @@ from hashlib import sha256
 from io import BytesIO
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 from PIL import Image
 
@@ -70,13 +71,24 @@ def test_multiple_references_and_unsupported_oracle_retain_all_rows():
     calls = []
 
     class Codec:
+        labels = (None, *reg.ink_keys(original[0]))
+        scores = np.array(
+            [[[0.0, 1.0], [1.0, 0.0], [1.0, 0.0], [0.0, 1.0]]], dtype=np.float32
+        )
+
         def reconstruct(self, b):
             calls.append(b)
             if b == original[0]:
                 return dict(
-                    png=b, stop="eos", admissible=True, unknown_positions=[], length=1
+                    logits=self.scores,
+                    png=b,
+                    stop="eos",
+                    admissible=True,
+                    unknown_positions=[],
+                    length=1,
                 )
             return dict(
+                logits=self.scores,
                 png=original[0],
                 stop="eos",
                 admissible=False,
@@ -125,3 +137,15 @@ def test_independent_masks_and_strict_paired_gate():
         c["arms"]["ordered"]["stop"] = "cap"
     result, _ = review.summarize(cases, votes)
     assert not result["passed"] and result["paired"]["hybrid"]["all"]["neither"] == 2
+
+
+def test_codec_reads_entire_latent_stream_without_gold_final_length():
+    labels = (None, "x")
+    logits = np.array([[[0.0, 1.0], [0.0, 1.0], [0.0, 1.0], [0.0, 1.0]]])
+    assert score.replay_codec(logits, labels) == (("x",) * 4, "no_eos")
+    logits[0, 2] = [1.0, 0.0]
+    assert score.replay_codec(logits, labels) == (("x", "x"), "eos")
+    full = np.tile([[[0.0, 1.0]] * 4], (49, 1, 1))
+    assert score.replay_codec(full, labels) == (("x",) * 192, "cap")
+    full[-1, 0] = [1.0, 0.0]
+    assert score.replay_codec(full, labels) == (("x",) * 192, "eos")
