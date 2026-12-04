@@ -89,39 +89,51 @@ def cohort(split, prep, data_sha):
     mh = audit.hashfile(path)
     audit.require(mh == prep["files"][path.name], "Unsigned source roster")
     addresses = [(r["piece"].encode(), r["line"], r["group"]) for r in manifest]
-    audit.require(addresses == sorted(set(addresses)), "Duplicate or disordered release address")
+    audit.require(
+        addresses == sorted(set(addresses)), "Duplicate or disordered release address"
+    )
     archive_path = DATA / (split + ".sources.zip")
-    audit.require(audit.hashfile(archive_path) == prep["files"][archive_path.name], "Unsigned source PNGs")
+    audit.require(
+        audit.hashfile(archive_path) == prep["files"][archive_path.name],
+        "Unsigned source PNGs",
+    )
     rows = []
     with ZipFile(archive_path) as archive:
-      for r, s in zip(manifest, source.inputs(split), strict=True):
-          audit.require(
-              s.id == r["id"]
-              and s.piece == r["piece"]
-              and s.component == r["component"]
-              and s.mask_start == r["mask_start"]
-              and s.group == r["group"],
-              "Source roster mismatch",
-          )
-          audit.require(archive.read(r["member"]) == s.png, "Source PNG bytes differ")
-          digest = sha256(s.png).hexdigest()
-          audit.require(
-              audit.require(archive.read(r["member"]) == s.png, "Source PNG bytes differ")
-          digest == r["png_sha256"] and s.positions == r["positions"], "Source PNG is absent from public roster row"
-          )
-          cells = verify_source(s.png, s.positions, s.mask_start)
-          audit.require([sha256(bits).hexdigest() if kind == "ink" else None for kind, bits in cells] == r["cells"], "Original visible crops differ")
-          rows.append(
-              dict(
-                  id=s.id,
-                  piece=s.piece,
-                  group=s.group,
-                  component=s.component,
-                  length=s.positions,
-                  mask=s.mask_start,
-                  source=digest,
-              )
-          )
+        for r, s in zip(manifest, source.inputs(split), strict=True):
+            audit.require(
+                s.id == r["id"]
+                and s.piece == r["piece"]
+                and s.component == r["component"]
+                and s.mask_start == r["mask_start"]
+                and s.group == r["group"],
+                "Source roster mismatch",
+            )
+            audit.require(archive.read(r["member"]) == s.png, "Source PNG bytes differ")
+            digest = sha256(s.png).hexdigest()
+            audit.require(
+                digest == r["png_sha256"] and s.positions == r["positions"],
+                "Source PNG is absent from public roster row",
+            )
+            cells = verify_source(s.png, s.positions, s.mask_start)
+            audit.require(
+                [
+                    sha256(bits).hexdigest() if kind == "ink" else None
+                    for kind, bits in cells
+                ]
+                == r["cells"],
+                "Original visible crops differ",
+            )
+            rows.append(
+                dict(
+                    id=s.id,
+                    piece=s.piece,
+                    group=s.group,
+                    component=s.component,
+                    length=s.positions,
+                    mask=s.mask_start,
+                    source=digest,
+                )
+            )
     audit.require(
         rows and len(rows) == len({r["id"] for r in rows}),
         "Empty or duplicate source roster",
@@ -145,10 +157,16 @@ def cohort(split, prep, data_sha):
         for (size, offset), group in sorted(bins.items())
     ]
     return dict(
-        split=split, protocol_sha256=PROTOCOL_SHA, preparation_sha256=data_sha,
-        source_roster_sha256=mh, groups=len(rows), pieces=len(held_pieces),
-        components=len(held_components), exchangeable=sum(v is not None for v in assigned.values()),
-        shape_strata=strata, cases=rows,
+        split=split,
+        protocol_sha256=PROTOCOL_SHA,
+        preparation_sha256=data_sha,
+        source_roster_sha256=mh,
+        groups=len(rows),
+        pieces=len(held_pieces),
+        components=len(held_components),
+        exchangeable=sum(v is not None for v in assigned.values()),
+        shape_strata=strata,
+        cases=rows,
     )
 
 
@@ -157,7 +175,12 @@ def reserve(data_sha):
     prep = json.loads(checked(DATA / "preparation.json", data_sha))
     panels = {split: cohort(split, prep, data_sha) for split in ("dev", "test")}
     train_path = DATA / "train.sources.jsonl.gz"
-    train = map(json.loads, gzip.decompress(checked(train_path, prep["files"][train_path.name])).splitlines())
+    train = map(
+        json.loads,
+        gzip.decompress(
+            checked(train_path, prep["files"][train_path.name])
+        ).splitlines(),
+    )
     keys = ("piece", "component", "source")
     sets = {key: set() for key in keys}
     for row in train:
@@ -165,13 +188,26 @@ def reserve(data_sha):
             sets[key].add(row["png_sha256" if key == "source" else key])
     for key in keys:
         dev, test = ({r[key] for r in panel["cases"]} for panel in panels.values())
-        audit.require(dev.isdisjoint(test) and sets[key].isdisjoint(dev | test),
-                      "Overlap among TRAIN/DEV/TEST for " + key)
+        audit.require(
+            dev.isdisjoint(test) and sets[key].isdisjoint(dev | test),
+            "Overlap among TRAIN/DEV/TEST for " + key,
+        )
     for split, panel in panels.items():
-        panel.update(fit_pieces=len(sets["piece"]), fit_components=len(sets["component"]))
-        path = PUBLIC / ("reservation.json" if split == "dev" else "test_reservation.json")
+        panel.update(
+            fit_pieces=len(sets["piece"]), fit_components=len(sets["component"])
+        )
+        path = PUBLIC / (
+            "reservation.json" if split == "dev" else "test_reservation.json"
+        )
         audit.save(path, audit.encode(panel))
-        print(split, panel["groups"], panel["pieces"], panel["exchangeable"], audit.hashfile(path), flush=True)
+        print(
+            split,
+            panel["groups"],
+            panel["pieces"],
+            panel["exchangeable"],
+            audit.hashfile(path),
+            flush=True,
+        )
 
 
 if __name__ == "__main__":
