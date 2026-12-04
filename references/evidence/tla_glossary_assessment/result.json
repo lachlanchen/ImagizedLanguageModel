@@ -1,0 +1,627 @@
+{
+  "agreement": {
+    "dev": {
+      "fidelity": {
+        "agreement": 0.975,
+        "equal": 78,
+        "kappa": 0.9344262295081968,
+        "n": 80
+      },
+      "whole": {
+        "agreement": 1.0,
+        "equal": 80,
+        "kappa": 1.0,
+        "n": 80
+      }
+    },
+    "test": {
+      "fidelity": {
+        "agreement": 0.9625,
+        "equal": 77,
+        "kappa": 0.904610492845787,
+        "n": 80
+      },
+      "whole": {
+        "agreement": 1.0,
+        "equal": 80,
+        "kappa": null,
+        "n": 80
+      }
+    }
+  },
+  "ballots": {
+    "primary": "6b3df4ff16139b4814088644c38f9bd55f5d76b0f3610eba0bfc68680ad32f4d",
+    "secondary": "d8651b01b056d824d7cc873137bbcec93e0ff7a847a66ec71eff59b1a24a5563"
+  },
+  "files": {
+    "judgments.jsonl.gz": "c8cb17aae86bb36f9b225d465e4dcf2d65cc874ef96590beb99e52a64565d6b7",
+    "packets.json": "685d413a538d10b9e468982a244cf7101102a2230c0fb66b8e80a3bc2fe68e12",
+    "records.jsonl.gz": "da9f18d8544d6c1fa4e6d1da60d2a685b3b31cafa96dc93e265d6acf9077d2ab",
+    "recount.json": "e65692e8548375eca7497a4a5a0bcf019c0a17d47518da3abcecc955ddaa5fdb",
+    "specimens.json": "fca5fcccc3c6954808cfff5510920d19f479b8b4ff4585fa2ee38689d5c593b1",
+    "specimens.zip": "29657d18fff03cdf3d8467002da081e8771d9ec62b903a2f82502ea64155ccbe"
+  },
+  "passes": false,
+  "reviewers": {
+    "primary": {
+      "dev": {
+        "arms": {
+          "context": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 10,
+              "partial": 6
+            },
+            "n": 16,
+            "partial_or_whole": 6,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "eos": 16
+            },
+            "uncertain": 1
+          },
+          "exchanged": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 16
+            },
+            "n": 16,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "cap": 2,
+              "eos": 14
+            },
+            "uncertain": 0
+          },
+          "focal": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 8,
+              "partial": 8
+            },
+            "n": 16,
+            "partial_or_whole": 8,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "eos": 16
+            },
+            "uncertain": 0
+          },
+          "nearest": {
+            "entire_fit_wording": 16,
+            "fidelity": {
+              "none": 9,
+              "partial": 6,
+              "whole": 1
+            },
+            "n": 16,
+            "partial_or_whole": 7,
+            "stopped_whole": 1,
+            "stopped_whole_fit_wording": 1,
+            "stops": {
+              "end_of_template": 16
+            },
+            "uncertain": 0
+          },
+          "none": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 16
+            },
+            "n": 16,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "cap": 5,
+              "eos": 11
+            },
+            "uncertain": 0
+          }
+        },
+        "first": {
+          "first_gain": null,
+          "first_loss": null,
+          "first_partial": "tla:earlier_egyptian:1715"
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          },
+          "focal": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          },
+          "nearest": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 1,
+              "neither": 15
+            },
+            "delta": -0.0625,
+            "interval": [
+              -0.1875,
+              0.0
+            ],
+            "n": 16
+          },
+          "none": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          }
+        },
+        "passes": false
+      },
+      "test": {
+        "arms": {
+          "context": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 10,
+              "partial": 6
+            },
+            "n": 16,
+            "partial_or_whole": 6,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "cap": 1,
+              "eos": 15
+            },
+            "uncertain": 0
+          },
+          "exchanged": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 16
+            },
+            "n": 16,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "eos": 16
+            },
+            "uncertain": 0
+          },
+          "focal": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 11,
+              "partial": 5
+            },
+            "n": 16,
+            "partial_or_whole": 5,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "cap": 1,
+              "eos": 15
+            },
+            "uncertain": 1
+          },
+          "nearest": {
+            "entire_fit_wording": 16,
+            "fidelity": {
+              "none": 6,
+              "partial": 10
+            },
+            "n": 16,
+            "partial_or_whole": 10,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "end_of_template": 16
+            },
+            "uncertain": 1
+          },
+          "none": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 16
+            },
+            "n": 16,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "cap": 2,
+              "eos": 14
+            },
+            "uncertain": 0
+          }
+        },
+        "first": {
+          "first_gain": null,
+          "first_loss": null,
+          "first_partial": "tla:earlier_egyptian:5759"
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          },
+          "focal": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          },
+          "nearest": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          },
+          "none": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          }
+        },
+        "passes": false
+      }
+    },
+    "secondary": {
+      "dev": {
+        "arms": {
+          "context": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 11,
+              "partial": 5
+            },
+            "n": 16,
+            "partial_or_whole": 5,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "eos": 16
+            },
+            "uncertain": 4
+          },
+          "exchanged": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 16
+            },
+            "n": 16,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "cap": 2,
+              "eos": 14
+            },
+            "uncertain": 1
+          },
+          "focal": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 9,
+              "partial": 7
+            },
+            "n": 16,
+            "partial_or_whole": 7,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "eos": 16
+            },
+            "uncertain": 1
+          },
+          "nearest": {
+            "entire_fit_wording": 16,
+            "fidelity": {
+              "none": 9,
+              "partial": 6,
+              "whole": 1
+            },
+            "n": 16,
+            "partial_or_whole": 7,
+            "stopped_whole": 1,
+            "stopped_whole_fit_wording": 1,
+            "stops": {
+              "end_of_template": 16
+            },
+            "uncertain": 0
+          },
+          "none": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 16
+            },
+            "n": 16,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "cap": 5,
+              "eos": 11
+            },
+            "uncertain": 0
+          }
+        },
+        "first": {
+          "first_gain": null,
+          "first_loss": null,
+          "first_partial": "tla:earlier_egyptian:1715"
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          },
+          "focal": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          },
+          "nearest": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 1,
+              "neither": 15
+            },
+            "delta": -0.0625,
+            "interval": [
+              -0.1875,
+              0.0
+            ],
+            "n": 16
+          },
+          "none": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          }
+        },
+        "passes": false
+      },
+      "test": {
+        "arms": {
+          "context": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 10,
+              "partial": 6
+            },
+            "n": 16,
+            "partial_or_whole": 6,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "cap": 1,
+              "eos": 15
+            },
+            "uncertain": 1
+          },
+          "exchanged": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 16
+            },
+            "n": 16,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "eos": 16
+            },
+            "uncertain": 0
+          },
+          "focal": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 9,
+              "partial": 7
+            },
+            "n": 16,
+            "partial_or_whole": 7,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "cap": 1,
+              "eos": 15
+            },
+            "uncertain": 2
+          },
+          "nearest": {
+            "entire_fit_wording": 16,
+            "fidelity": {
+              "none": 7,
+              "partial": 9
+            },
+            "n": 16,
+            "partial_or_whole": 9,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "end_of_template": 16
+            },
+            "uncertain": 4
+          },
+          "none": {
+            "entire_fit_wording": 0,
+            "fidelity": {
+              "none": 16
+            },
+            "n": 16,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stopped_whole_fit_wording": 0,
+            "stops": {
+              "cap": 2,
+              "eos": 14
+            },
+            "uncertain": 0
+          }
+        },
+        "first": {
+          "first_gain": null,
+          "first_loss": null,
+          "first_partial": "tla:earlier_egyptian:5759"
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          },
+          "focal": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          },
+          "nearest": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          },
+          "none": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 16
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 16
+          }
+        },
+        "passes": false
+      }
+    }
+  }
+}
