@@ -14,10 +14,10 @@ from ilm.printed_derivative import MODES, Reader
 from scripts.define_from_head import publish
 
 
-def analyze(reader, raw, mode="greedy", analysis_only=False, writer=None):
+def analyze(reader, raw, mode="greedy", analysis_only=False, writer=None, early=False):
     if analysis_only and writer:
         raise ValueError("Analysis-only mode does not call a writer")
-    analysis = reader.predict(raw, mode)
+    analysis = reader.predict(raw, mode, early=early)
     canonical = ink.answer(analysis["head"])
     if analysis_only:
         files = {"head.png": canonical}
@@ -37,6 +37,7 @@ def main():
     p.add_argument("image", type=Path)
     p.add_argument("--out-dir", required=True, type=Path)
     p.add_argument("--mode", choices=MODES, default="greedy")
+    p.add_argument("--early", action="store_true", help="Check for an exact majority before searching other spellings")
     options = p.add_mutually_exclusive_group()
     options.add_argument("--writer", choices=("masked", "edit", "nearest"))
     options.add_argument("--analysis-only", action="store_true")
@@ -45,7 +46,7 @@ def main():
         p.error("Choose an empty or new output directory")
     torch.set_num_threads(1)
     cv2.setNumThreads(1)
-    files, trace = analyze(Reader.load(), args.image.read_bytes(), args.mode, args.analysis_only, args.writer)
+    files, trace = analyze(Reader.load(), args.image.read_bytes(), args.mode, args.analysis_only, args.writer, args.early)
     args.out_dir.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.out_dir.parent) as tmp:
         stage = Path(tmp) / "answer"

@@ -59,3 +59,14 @@ def test_blank_refused_before_neural_inference():
     Image.new("L", (25,8), 255).save(im, "PNG")
     with pytest.raises(ValueError, match="no readable ink"):
         Reader(None, None).frames(im.getvalue())
+
+
+def test_half_mass_shortcut_never_changes_pooled_record():
+    reader = Reader(None, None)
+    reader.parse = lambda s, arm: dict(head=s, arm=arm, base=None, affix=None, status="abstain", witness={"head": s})
+    for row, certain in (([1, 3], True), ([2, 2], False), ([2, 1, 2], False)):
+        w = np.array([row], dtype=float)
+        g = spelling_of_path(w.argmax(-1).tolist())
+        original, _ = reader.select(w, g, "pooled")
+        fast, early = reader.select(w, g, "pooled", early=True)
+        assert original == fast and early is certain

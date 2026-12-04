@@ -106,17 +106,8 @@ class Reader:
         cert = certify(weights, candidates, group)
         return parsed, cert
 
-    def predict(self, raw, mode="greedy"):
-        if mode not in MODES:
-            raise ValueError("Unknown scan reading mode")
-        weights, greedy = self.frames(raw)
-        if mode in ("greedy", "literal"):
-            return self.parse(greedy, "literal" if mode == "literal" else "joint")
-        arms, _ = self.decisions(weights, greedy)
-        return arms[mode]
-
-    def decisions(self, weights, greedy):
-        parsed, cert = self.classify_candidates(weights, greedy)
+    @staticmethod
+    def top_spellings(parsed, cert):
         top = cert["head_choice"]["value"]
         winning_pair = cert["pair_choice"]["value"]
         masses = cert["spelling_numerators"]
@@ -125,8 +116,34 @@ class Reader:
             pair = (r["base"], r["affix"]) if r["status"] == "ok" else None
             if pair == winning_pair:
                 compatible.append(s)
-        chosen = min(compatible, key=lambda s: (-int(masses[s]), s))
-        arms = dict(greedy=parsed[greedy], literal=self.parse(greedy, "literal"), beam=parsed[top], pooled=parsed[chosen])
+        pooled = min(compatible, key=lambda s: (-int(masses[s]), s))
+        return top, pooled
+
+    def select(self, weights, greedy, mode, early=False):
+        if mode not in MODES:
+            raise ValueError("Unknown scan reading mode")
+        if mode in ("greedy", "literal"):
+            return self.parse(greedy, "literal" if mode == "literal" else "joint"), False
+        if early:
+            from ilm.ctc_mass_certificate import certify
+            # A singleton spelling with more than half the path mass also dominates
+            # its group's competitors under every deterministic morphological map.
+            singleton = certify(weights, [greedy], lambda s: None)
+            if singleton["head_choice"]["certified"]:
+                return self.parse(greedy, "joint"), True
+        parsed, cert = self.classify_candidates(weights, greedy)
+        top, pooled = self.top_spellings(parsed, cert)
+        return parsed[top if mode == "beam" else pooled], False
+
+    def predict(self, raw, mode="greedy", *, early=False):
+        weights, greedy = self.frames(raw)
+        result, _ = self.select(weights, greedy, mode, early)
+        return result
+
+    def decisions(self, weights, greedy):
+        parsed, cert = self.classify_candidates(weights, greedy)
+        top, pooled = self.top_spellings(parsed, cert)
+        arms = dict(greedy=parsed[greedy], literal=self.parse(greedy, "literal"), beam=parsed[top], pooled=parsed[pooled])
         cert["candidate_analyses"] = {s: [r["base"], r["affix"]] if r["status"] == "ok" else None
                                       for s, r in parsed.items()}
         return arms, cert
