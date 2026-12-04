@@ -731,10 +731,15 @@ def main():
     plates.insert(following, (headword["file"], headword["details"], headword["file"] + ".pptx"))
     choice_pixels[headword["file"]] = headword_pixels
 
+    from scripts.figure_printed_head import publish as printed_head_figure
+    printed, printed_pixels = printed_head_figure()
+    plates.insert(following + 1, (printed["file"], printed["details"], printed["file"] + ".pptx"))
+    choice_pixels[printed["file"]] = printed_pixels
+
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==63, len(paper)
-        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (42,48)),plates,strict=True):
+        assert len(paper)==64, len(paper)
+        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (43,49)),plates,strict=True):
             expected=Counter()
             for i, row in enumerate(items):
                 if filename in choice_pixels:
@@ -825,8 +830,8 @@ def main():
             if filename == inclusive["file"]:
                 index[-1]["typeface_panel"] = dict(file=typeface["file"], hashes=typeface["outputs"],
                                                   original_png_instances=sum(companion.values()))
-        assert '66,987' in paper[48].get_text() and '256 pairs' in ' '.join(paper[48].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=63, headword_analysis=headword["score"], headword_strips=headword["replay"], e79_early_checkpoints=hash_file(crossing_receipt), oracle_account=signs["score"], hyz_topics=topics["score"], seal_gloss=seals["score"], tla_dictionary=dictionary["score"], tla_open_spelling=open_spelling["score"],
+        assert '66,987' in paper[49].get_text() and '256 pairs' in ' '.join(paper[49].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=64, printed_head=printed["score"], printed_head_strips=printed["specimens"], headword_analysis=headword["score"], headword_strips=headword["replay"], e79_early_checkpoints=hash_file(crossing_receipt), oracle_account=signs["score"], hyz_topics=topics["score"], seal_gloss=seals["score"], tla_dictionary=dictionary["score"], tla_open_spelling=open_spelling["score"],
                 tla_phrases=phrases["score"], tla_phrase_capacity=hash_file(EVIDENCE/"tla_phrase_held_capacity/result.json"),
                 tla_phrase_costs=hash_file(EVIDENCE/"tla_phrase_accounting/result.json"),
                 tla_glossary=glossary["score"], tla_glossary_image_removal=glossary["supplement"],

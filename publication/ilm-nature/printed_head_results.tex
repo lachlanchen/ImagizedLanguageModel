@@ -1,0 +1,18 @@
+\pageheading{Reading the spelling and structure of a printed headword}
+\begin{multicols}{2}
+\section*{From a book crop to a base and affix}
+A reader that handles regularly spaced letters must first recover the spelling when a book uses proportional print. We gave an optical sequence reader a cropped headword from Jin's English root or affix dictionary or John Ayto's \emph{Word Origins}. Its predicted spelling went to the same morphological rules as in Fig.~40. The crop supplied neither the expected word length nor the book identity.
+\columnbreak
+\section*{Which spellings were new?}
+The three books supplied 206 distinct crops covering 72 of 699 development requests and 100 of 811 test requests. We used the first available book in the order above for each request. The primary comparison comprised 26 development and 43 test requests whose whole spelling was absent from optical training. Across all covered requests the joint reader recovered all three fields on 53/72 and 62/100. \repo{references/printed_derivative_heads_result.md}{Source locations and prior exposure}.
+\end{multicols}
+\displayfigure{Reading_a_headword_in_proportional_print.pdf}{Recognizing a printed word can leave its morphological analysis unresolved}{\textbf{a}, Exact spelling and exact agreement on all three fields for words outside optical training. Literal stripping used the same recognized spelling. \textbf{b}, First complete success and failure in each split, in source order within each outcome. \textbf{c}, First development gain over literal stripping (Jin's root dictionary) and the sole misread head (Ayto's \emph{Word Origins}). All strips are the reader's outputs. The final column gives the recorded base and affix. Page numbers identify the source in each book.}
+\begin{multicols}{2}
+\section*{Where the analysis failed}
+Of 29 incomplete analyses, 28 followed a correct spelling. The joint rules gained five development and eight test answers over stripping, with zero losses. Supplying the correct spelling yielded the same 18 and 22 complete analyses. Greedy decoding, a width-16 beam and pooling spelling probabilities by analysis agreed on every crop. The only spelling error was \emph{newel}, read as \emph{newvel}. On \emph{skipper} the reader returned \emph{skip} and \emph{-er}. This matched one request for the crop, while another recorded \emph{ship} and \emph{-er}.
+\par The complete counts exceeded half of requests in both splits. With equal weight per family, accuracy was 72.0\% and 49.0\%. Among spellings also absent from three earlier scan tests, only 5/13 and 6/19 requests had all three fields correct. \repo{references/printed_head_assessment_result.md}{Paired scores and original locations}.
+\columnbreak
+\section*{When one spelling dominates}
+For every crop the greedy spelling carried more than half of the total probability under the fitted optical model. Returning it immediately preserved every pooled decision, including \emph{newvel}. On 32 fixed crops, six alternating warm runs on one CPU core took a median of 0.172 seconds per batch with the shortcut and 0.633 seconds with full search. In a second comparison on the same crops, ordinary greedy decoding took 0.131 seconds against 0.176 for the shortcut and returned identical answers. These times cover crop input through analysis. \repo{references/printed_head_reading_result.md}{Timings and model}.
+\par Looking up the base's first WordNet sense reproduced the complete input page on 18/26 and 21/43 optically unseen requests. Across all book appearances, including repeats, the counts were 61/86 and 76/123. Free definitions were ungraded. \repo{references/evidence/printed_head_pages/result.json}{Page reconstruction}.
+\end{multicols}
