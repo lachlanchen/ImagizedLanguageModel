@@ -991,3 +991,10 @@ open IlmTheory
 #print axioms IlmTheory.HieroglyphAnalogy.source_error_ledger
 #print axioms IlmTheory.HieroglyphAnalogy.routed_conditional_gain_floor
 #print axioms IlmTheory.HieroglyphAnalogy.robust_directional_threshold
+#print axioms IlmTheory.ContextReading.context_hits_by_cell
+#print axioms IlmTheory.ContextReading.context_deficit_sum
+#print axioms IlmTheory.ContextReading.lexical_ceiling_eq_iff_common_mode
+#print axioms IlmTheory.ContextReading.measured_gain_from_cell_deficits
+#print axioms IlmTheory.ContextReading.exchanged_drop_with_zero_lexical_gain
+#print axioms IlmTheory.ContextReading.damaged_hits_budget
+#print axioms IlmTheory.ContextReading.damaged_hits_budget_attained

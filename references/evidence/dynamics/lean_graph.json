@@ -7783,6 +7783,62 @@
    "doc": "Among edits let q be correct-identification mass, g the mean paired gain there and b the mean gain on misidentifications. The copy-relative gain is positive for every possible b exactly above this threshold. Equality permits zero gain, since b = -1 is realized by losing a correct copy every time.",
    "statement": "theorem robust_directional_threshold (q g : ℝ) (hq : q ≤ 1) : (∀ b : ℝ, -1 ≤ b → b ≤ 1 → 0 < q*g + (1-q)*b) ↔ 1 < q*(1+g)",
    "audited": true
+  },
+  {
+   "id": "context_hits_by_cell",
+   "module": "ContextReading",
+   "kind": "theorem",
+   "doc": "Count the actual reader by cells. A cell may contain repeated observations and different edition labels; an unreachable label contributes zero hits.",
+   "statement": "theorem context_hits_by_cell (ctx : I → C) (A : I → Finset Y) (read : C → Y) : Graph.successes ctx A read = ∑ c, cell ctx A c (read c)",
+   "audited": true
+  },
+  {
+   "id": "context_deficit_sum",
+   "module": "ContextReading",
+   "kind": "theorem",
+   "doc": "Exact gap between the attainable context ceiling and any fixed readout. A pooled maximizer used in every cell gives the exact price of hiding context.",
+   "statement": "theorem context_deficit_sum (ctx : I → C) (A : I → Finset Y) (read : C → Y) : (∑ c, Graph.classBest ctx A c) - Graph.successes ctx A read = ∑ c, (Graph.classBest ctx A c - cell ctx A c (read c))",
+   "audited": true
+  },
+  {
+   "id": "lexical_ceiling_eq_iff_common_mode",
+   "module": "ContextReading",
+   "kind": "theorem",
+   "doc": "Equality of the two attainable ceilings is equivalent to a common maximizer in every cell. Ties, empty cells and all-unreadable targets impose exactly their actual constraints.",
+   "statement": "theorem lexical_ceiling_eq_iff_common_mode [Nonempty Y] (ctx : I → C) (A : I → Finset Y) : wordBest ctx A = ∑ c, Graph.classBest ctx A c ↔ ∃ y : Y, ∀ c, cell ctx A c y = Graph.classBest ctx A c",
+   "audited": true
+  },
+  {
+   "id": "measured_gain_from_cell_deficits",
+   "module": "ContextReading",
+   "kind": "theorem",
+   "doc": "Exact empirical gain for the two *fitted* choices on any scored roster. Relative to its attainable refinement gain, add the shortfall of the TRAIN constant and subtract the contextual reader's within-cell deficits. Either shortfall can be positive on fresh data.",
+   "statement": "theorem measured_gain_from_cell_deficits (ctx : I → C) (A : I → Finset Y) (fitted : C → Y) (baseline : Y) : (Graph.successes ctx A fitted : ℤ) - Graph.successes ctx A (fun _ => baseline) = ((∑ c, Graph.classBest ctx A c : ℕ) - wordBest ctx A : ℤ) + ((wordBest ctx A - Graph.successes ctx A (fun _ => baseline) : ℕ) : ℤ) - ((∑ c, (Graph.classBest ctx A c - cell ctx A c (fitted c)) : ℕ) : ℤ)",
+   "audited": true
+  },
+  {
+   "id": "exchanged_drop_with_zero_lexical_gain",
+   "module": "ContextReading",
+   "kind": "theorem",
+   "doc": "Fixed ink, two equipopulous context cells. The first cell ties, the second forces label true. A reader choosing false on the tie reaches the word-only ceiling; exchanging the two contexts still costs two of four hits.",
+   "statement": "theorem exchanged_drop_with_zero_lexical_gain : let ctx : Bool × Bool → Bool",
+   "audited": true
+  },
+  {
+   "id": "damaged_hits_budget",
+   "module": "ContextReading",
+   "kind": "theorem",
+   "doc": "At an occurrence budget k the number of destroyed hits is bounded both by k and by the intact hits that some permitted context could overturn.",
+   "statement": "theorem damaged_hits_budget (donor : I → C) (k : ℕ) (valid : ∀ i ∈ rows, donor i ≠ ctx i → donor i ∈ allowed i) (budget : (rows.filter fun i => donor i ≠ ctx i).card ≤ k) : (harmed rows ctx A read donor).card ≤ min k (vulnerable rows ctx A read allowed).card",
+   "audited": true
+  },
+  {
+   "id": "damaged_hits_budget_attained",
+   "module": "ContextReading",
+   "kind": "theorem",
+   "doc": "Sharp for independent per-row corruptions: choose up to k vulnerable occurrences and preserve every other observation. This loses exactly that many hits and repairs none. A preassigned exchange can impose extra constraints.",
+   "statement": "theorem damaged_hits_budget_attained (k : ℕ) : ∃ donor : I → C, (∀ i ∈ rows, donor i ≠ ctx i → donor i ∈ allowed i) ∧ (rows.filter fun i => donor i ≠ ctx i).card ≤ k ∧ (harmed rows ctx A read donor).card = min k (vulnerable rows ctx A read allowed).card ∧ ∀ i ∈ rows, read (ctx i) ∉ A i → donor i = ctx i",
+   "audited": true
   }
  ],
  "edges": [
@@ -10029,9 +10085,33 @@
   {
    "source": "accepted_difference_eq_flips",
    "target": "source_error_ledger"
+  },
+  {
+   "source": "context_hits_by_cell",
+   "target": "context_deficit_sum"
+  },
+  {
+   "source": "context_deficit_sum",
+   "target": "lexical_ceiling_eq_iff_common_mode"
+  },
+  {
+   "source": "context_hits_by_cell",
+   "target": "lexical_ceiling_eq_iff_common_mode"
+  },
+  {
+   "source": "successes_le_ceiling",
+   "target": "lexical_ceiling_eq_iff_common_mode"
+  },
+  {
+   "source": "context_deficit_sum",
+   "target": "measured_gain_from_cell_deficits"
+  },
+  {
+   "source": "successes_le_ceiling",
+   "target": "measured_gain_from_cell_deficits"
   }
  ],
- "audited": 973,
+ "audited": 980,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -10104,6 +10184,7 @@
   "MaskedWord",
   "WordPrototype",
   "ErasedPair",
-  "HieroglyphAnalogy"
+  "HieroglyphAnalogy",
+  "ContextReading"
  ]
 }
