@@ -23,6 +23,8 @@ python -m scripts.match_count_definitions \
 
 The preferred definition numbers are `[2, 1]`, by 46.47 bits. Across 532 disjoint pairs of words from different families sharing the same affix, the ordered writer assigned 431 correctly, tied on three and assigned 98 incorrectly. [Original images and scores](examples/matching) · [Pair selection](../../references/definition_count_pairing_protocol.md)
 
+The same command accepts `--explain` to show the contribution of each pictured target word and EOS to the assignment. In 212 sibling pairs with the same base and gloss, the ordered writer assigned 172 pairs correctly. The first development example gives the evidence definition to *argument* and the person definition to *arguer*. [Sibling examples and usage](../../references/definition_count_same_base_result.md)
+
 ## What the tables learn
 
 English Wiktionary via Kaikki supplies the formation and Princeton WordNet 3.0 supplies the definitions. Within the earlier public training corpus, this experiment separated connected lexical families and removed complete target definitions shared across splits. The three tables learned from 6,139 pictured requests and 10,159 distinct within-request senses in 16.06 seconds on one core. The input alphabet uses the primary 24-by-16 glyph cells. Inputs with other fonts or arbitrary page layouts require a separate optical front end. [Data construction](../../references/evidence/definition_count_data/preparation.json) · [Method](../../references/definition_count_writer_protocol.md) · [Fit receipt](fit.json)
