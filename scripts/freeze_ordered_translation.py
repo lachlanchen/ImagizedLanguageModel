@@ -55,7 +55,17 @@ def release_bindings(fit_sha, prep_sha, roster_sha):
 
     pin(MODEL / "fit.json", fit_sha)
     files = read(MODEL / "fit.json")["files"]
-    if not {"codec.safetensors", "predictor.safetensors"} <= files.keys():
+    if (
+        not {
+            "codec.safetensors",
+            "predictor.safetensors",
+            "codec_fit.json",
+            "architecture.json",
+            "ink.bin.gz",
+            "output.json",
+        }
+        <= files.keys()
+    ):
         raise ValueError("Missing terminal weights")
     pin_children(MODEL, files)
     pin(FRESH / "preparation.json", prep_sha)
@@ -71,7 +81,9 @@ def release_bindings(fit_sha, prep_sha, roster_sha):
     for path in (
         Path(__file__).resolve(),
         ROOT / "scripts/etym/fresh_translation_sources.py",
-        ROOT / "ilm/visual_lm/block_translation.py",
+        ROOT / "ilm/visual_lm/ordered_block_translation.py",
+        ROOT / "scripts/write_visual_block_translation.py",
+        ROOT / "references/visual_block_translation_protocol.md",
         ROOT / "references/ordered_visual_translation_release_protocol.md",
         ROOT / "references/visual_ordered_translation_assessment_protocol.md",
     ):
@@ -222,7 +234,7 @@ def materialize(db, cohort, rows, stage, prefix):
 
 @torch.inference_mode()
 def freeze(fit_sha, prep_sha, roster_sha):
-    from ilm.visual_lm.block_translation import BlockTranslator
+    from ilm.visual_lm.ordered_block_translation import BlockTranslator
     from scripts.etym import fresh_translation_sources as fresh
     from scripts.etym import visual_translation_partition as internal
 
