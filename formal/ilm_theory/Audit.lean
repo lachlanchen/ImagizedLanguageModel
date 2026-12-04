@@ -1021,3 +1021,11 @@ open IlmTheory
 #print axioms IlmTheory.OpenSpelling.lemma_mass_sparse
 #print axioms IlmTheory.OpenSpelling.omitted_prior_winner_certificate
 #print axioms IlmTheory.OpenSpelling.rounded_unposted_class
+
+#print axioms IlmTheory.DictionaryThreshold.common_deletion_signature
+#print axioms IlmTheory.DictionaryThreshold.sign_deficit_le_edit
+#print axioms IlmTheory.DictionaryThreshold.mem_one_signatures_iff
+#print axioms IlmTheory.DictionaryThreshold.one_edit_has_indexed_signature
+#print axioms IlmTheory.DictionaryThreshold.signature_false_positive
+#print axioms IlmTheory.DictionaryThreshold.all_closer_ties_preserved
+#print axioms IlmTheory.DictionaryThreshold.all_tied_witnesses_preserved

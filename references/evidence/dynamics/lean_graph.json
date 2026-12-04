@@ -8023,6 +8023,62 @@
    "doc": "Rounding-safe specialization. At any unposted label each level executes the same unary operation on the preceding floating value. Equal initial values therefore remain exactly equal with arbitrary deterministic rounding.",
    "statement": "theorem rounded_unposted_class {A B : Type} (ss : List (A → B → B)) (a b : A) (same : ∀ step ∈ ss, ∀ v, step a v = step b v) (v : B) : ss.foldl (fun x step => step a x) v = ss.foldl (fun x step => step b x) v",
    "audited": true
+  },
+  {
+   "id": "common_deletion_signature",
+   "module": "DictionaryThreshold",
+   "kind": "theorem",
+   "doc": "Every edit alignment within radius r leaves an ordered common signature after at most r deletions from each form. Both budgets matter for substitution.",
+   "statement": "theorem common_deletion_signature (xs ys : List α) (r : Nat) (h : distance xs ys ≤ r) : ∃ z : List α, z.Sublist xs ∧ z.Sublist ys ∧ xs.length ≤ z.length + r ∧ ys.length ≤ z.length + r",
+   "audited": true
+  },
+  {
+   "id": "sign_deficit_le_edit",
+   "module": "DictionaryThreshold",
+   "kind": "theorem",
+   "doc": "The inverted unigram table may reject a form if the larger directional multiset deficit exceeds the radius. Multiplicities include repeated signs.",
+   "statement": "theorem sign_deficit_le_edit (xs ys : List α) : max xs.length ys.length - overlap xs ys ≤ distance xs ys",
+   "audited": true
+  },
+  {
+   "id": "mem_one_signatures_iff",
+   "module": "DictionaryThreshold",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem mem_one_signatures_iff (s xs : List α) : s ∈ signatures xs ↔ s.Sublist xs ∧ xs.length ≤ s.length + 1",
+   "audited": true
+  },
+  {
+   "id": "one_edit_has_indexed_signature",
+   "module": "DictionaryThreshold",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem one_edit_has_indexed_signature (xs ys : List α) (h : distance xs ys ≤ 1) : ∃ s ∈ signatures xs, s ∈ signatures ys",
+   "audited": true
+  },
+  {
+   "id": "signature_false_positive",
+   "module": "DictionaryThreshold",
+   "kind": "theorem",
+   "doc": "A shared deletion signature alone cannot certify distance one. Transposing two unequal signs still requires two unit-cost edits in this motor.",
+   "statement": "theorem signature_false_positive : ([1] : List Nat) ∈ signatures [1,2] ∧ [1] ∈ signatures [2,1] ∧ distance [1,2] [2,1] = 2",
+   "audited": true
+  },
+  {
+   "id": "all_closer_ties_preserved",
+   "module": "DictionaryThreshold",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem all_closer_ties_preserved {I : Type} [DecidableEq I] (full checked : Finset I) (score : I → Nat) (d : Nat) (sub : checked ⊆ full) (keep : ∀ i ∈ full, score i < d → i ∈ checked) : minimaBelow checked score d = minimaBelow full score d",
+   "audited": true
+  },
+  {
+   "id": "all_tied_witnesses_preserved",
+   "module": "DictionaryThreshold",
+   "kind": "theorem",
+   "doc": "All raw labels and original witnesses can be projected from tied addresses, even if an individual form has multiple entries or a label is absent from FIT.",
+   "statement": "theorem all_tied_witnesses_preserved {I W : Type} [DecidableEq I] [DecidableEq W] (full checked : Finset I) (score : I → Nat) (d : Nat) (witnesses : I → Finset W) (sub : checked ⊆ full) (keep : ∀ i ∈ full, score i < d → i ∈ checked) : (minimaBelow checked score d).biUnion witnesses = (minimaBelow full score d).biUnion witnesses",
+   "audited": true
   }
  ],
  "edges": [
@@ -10357,9 +10413,25 @@
   {
    "source": "surplus_zero_off_postings",
    "target": "unposted_join_exact"
+  },
+  {
+   "source": "common_deletion_signature",
+   "target": "sign_deficit_le_edit"
+  },
+  {
+   "source": "common_deletion_signature",
+   "target": "one_edit_has_indexed_signature"
+  },
+  {
+   "source": "mem_one_signatures_iff",
+   "target": "one_edit_has_indexed_signature"
+  },
+  {
+   "source": "all_closer_ties_preserved",
+   "target": "all_tied_witnesses_preserved"
   }
  ],
- "audited": 1003,
+ "audited": 1010,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -10435,6 +10507,7 @@
   "HieroglyphAnalogy",
   "ContextReading",
   "PhraseCapacity",
-  "OpenSpelling"
+  "OpenSpelling",
+  "DictionaryThreshold"
  ]
 }
