@@ -1,0 +1,170 @@
+{
+  "preparation_sha256": "88878ae0c420a2660c1c1233eddfc35f6fcbd8f5745079225048042bd7d6e5ba",
+  "probes_sha256": "a19c85e6e40d9a95bb96998ee7f7307a23b17dccb4be46754a8bcf51fe1c7a8e",
+  "probe_code_sha256": "eba7c3024aa5d633bad9f53f3eceb1f4c0951347aa29a2cbdf4ac1b15b794fee",
+  "strings": 575,
+  "general": {
+    "tatoeba": {
+      "zh_en": {
+        "rows": 32,
+        "strict_correct": 32,
+        "mrr": 1.0,
+        "mean_own": 0.892559254423696,
+        "mean_cyclic": 0.4538898213381394,
+        "mean_margin": 0.43866943308555667
+      },
+      "en_zh": {
+        "rows": 32,
+        "strict_correct": 32,
+        "mrr": 1.0,
+        "mean_own": 0.892559254423696,
+        "mean_cyclic": 0.44879151087972075,
+        "mean_margin": 0.4437677435439753
+      }
+    },
+    "kaikki": {
+      "zh_en": {
+        "rows": 32,
+        "strict_correct": 25,
+        "mrr": 0.8643229166666667,
+        "mean_own": 0.646300168405646,
+        "mean_cyclic": 0.3899218629966743,
+        "mean_margin": 0.2563783054089718
+      },
+      "en_zh": {
+        "rows": 32,
+        "strict_correct": 24,
+        "mrr": 0.7911644345238096,
+        "mean_own": 0.646300168405646,
+        "mean_cyclic": 0.3798439408580371,
+        "mean_margin": 0.266456227547609
+      }
+    },
+    "paws": {
+      "zh_en": {
+        "rows": 32,
+        "strict_correct": 32,
+        "mrr": 1.0,
+        "mean_own": 0.8157592183074291,
+        "mean_cyclic": 0.27976922454706976,
+        "mean_margin": 0.5359899937603595
+      },
+      "en_zh": {
+        "rows": 32,
+        "strict_correct": 32,
+        "mrr": 1.0,
+        "mean_own": 0.8157592183074291,
+        "mean_cyclic": 0.27686369654948767,
+        "mean_margin": 0.5388955217579416
+      }
+    }
+  },
+  "same_head": {
+    "zh_gloss": {
+      "rows": 128,
+      "heads": 64,
+      "strict_correct": 90,
+      "both_correct": 29,
+      "neither_correct": 3,
+      "correct_assignment": 54,
+      "assignment_ties": 0,
+      "usage_ties": 0,
+      "mean_own": 0.5363671676879631,
+      "mean_mate": 0.4859687507501037,
+      "mean_margin": 0.050398416937859486,
+      "margin_quantiles": {
+        "min": -0.16791849824967825,
+        "q25": -0.011718154881031367,
+        "median": 0.04357529563950291,
+        "q75": 0.11036765517588827,
+        "max": 0.32702548604346354
+      }
+    },
+    "en_gloss": {
+      "rows": 128,
+      "heads": 64,
+      "strict_correct": 109,
+      "both_correct": 48,
+      "neither_correct": 3,
+      "correct_assignment": 58,
+      "assignment_ties": 0,
+      "usage_ties": 0,
+      "mean_own": 0.6381571695057293,
+      "mean_mate": 0.5204115974799047,
+      "mean_margin": 0.1177455720258245,
+      "margin_quantiles": {
+        "min": -0.275759559785577,
+        "q25": 0.037279280811271326,
+        "median": 0.11483970425121875,
+        "q75": 0.1746268248578901,
+        "max": 0.4404107033900173
+      }
+    },
+    "zh_en": {
+      "rows": 128,
+      "heads": 64,
+      "strict_correct": 118,
+      "both_correct": 55,
+      "neither_correct": 1,
+      "correct_assignment": 63,
+      "assignment_ties": 0,
+      "usage_ties": 0,
+      "mean_own": 0.6925822521837033,
+      "mean_mate": 0.47741988028878296,
+      "mean_margin": 0.21516237189492043,
+      "margin_quantiles": {
+        "min": -0.2632509319979568,
+        "q25": 0.11588904374634675,
+        "median": 0.22824204329707015,
+        "q75": 0.3212675070253759,
+        "max": 0.6418874706241517
+      }
+    },
+    "gloss_zh": {
+      "rows": 128,
+      "heads": 64,
+      "strict_correct": 84,
+      "both_correct": 21,
+      "neither_correct": 1,
+      "correct_assignment": 54,
+      "assignment_ties": 0,
+      "usage_ties": 0,
+      "mean_own": 0.5363671676879631,
+      "mean_mate": 0.4859687507501037,
+      "mean_margin": 0.0503984169378595,
+      "margin_quantiles": {
+        "min": -0.19405880143207782,
+        "q25": -0.026801905250453895,
+        "median": 0.05521605700119814,
+        "q75": 0.1107474660524633,
+        "max": 0.3232540715334715
+      }
+    }
+  },
+  "general_pass": true,
+  "sense_pass": false,
+  "execution": {
+    "seconds": 68.54433146305382,
+    "threads": 2,
+    "affinity": [
+      4,
+      5
+    ],
+    "gpu_layers": 0,
+    "pool": "CLS",
+    "dimension": 1024,
+    "server_sha256": "2455aa95608d9a0be9118bed7fb7206970f6a323697c505bef4669d749380990",
+    "server_version": [
+      "built with GNU 13.3.0 for Linux x86_64",
+      "0.00.032.541 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected"
+    ],
+    "model_sha256": "daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
+    "license_layer_sha256": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde",
+    "model_manifest_sha256": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "diagnostics": []
+  },
+  "files": {
+    "teacher_vectors.npy": "60b59a284ac48cb35b0774d261816b578610eebe6a1cb7dacac047122591253e",
+    "teacher_rows.json": "448d7107a0314a51d4b4ec54b5421b3ea3e4f05128a273c47c6062505e393599"
+  }
+}
