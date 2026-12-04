@@ -2,7 +2,26 @@
 
 These checkpoints read one Chinese PNG strip and write an English translation a glyph at a time. Both learned from the same 59,898 bilingual training links. For the **genuine** checkpoint, an auxiliary objective aligned the Chinese sentence with the vector of its attached English translation. For **permuted**, the vector came from another row of the same domain and duplicate weight, subject to the coincidences below. Both decoders learned from the complete, correctly attached English glyph sequence throughout training. [Preregistered fit](../../references/visual_translation_writer_protocol.md)
 
+## Translation results
+
+On 256 reserved Chinese inputs, the genuine encoder ranked the attached English translation group first **207/256** times (126/128 Tatoeba, 81/128 Kaikki). The permuted encoder ranked it first **3/256** times (2/128 and 1/128). Each encoder ranked 128 candidate groups within the source’s domain by cosine similarity, taking the highest score among a group’s attested English alternatives. An independent calculation reproduced all 512 ranks. [Ranking scores](../../references/evidence/visual_sentence_translation_assessment/scores.json) · [Independent recount](../../references/evidence/visual_sentence_translation_assessment/rank_recount.json)
+
+**Both masked model reviewers credited 0/32 complete translations to the genuine free writer, the permuted free writer and the genuine writer with translation memory (hybrid).** Semantic nearest-neighbour retrieval earned 1/32 from each reviewer. For 人无法长生不死。 it retrieved “Nobody can avoid death.” The hybrid wrote “No one wone is not death.” It missed the registered criterion for improving on retrieval and exchanged inputs. Across all 256 sources, the genuine writer reproduced an attached English translation exactly on three, the permuted writer on one and the hybrid on two. The 32-source meaning panel contained 16 sources per domain, selected before fitting from this internal reservation. [Masked assessment and ballots](../../references/visual_sentence_translation_assessment_result.md) · [Original source and answers](../../references/evidence/visual_sentence_translation_assessment/specimens.zip)
+
+A separate local Qwen3-VL 8B Instruct comparison used those same 32 sources. One masked model reviewer, who had already sealed a student ballot, credited **23/32** complete translations from the original Chinese PNGs (15 Tatoeba, 8 Kaikki) and **27/32** from the corresponding typed Chinese (16 and 11). Qwen generated UTF-8 text that was then rendered for review. Its pretraining exposure to these sources is unknown. [Qwen protocol, results and specimens](../../references/qwen_pictured_translation_result.md)
+
+The genuine encoder’s ranking also depended on the typeface. On the same 32 sources, it ranked the attached English group first on **27/32** original Noto Sans CJK TC strips and **1/32** raw Noto Serif CJK TC strips. Mapping each Serif tile to its nearest prototype in the fixed training glyph bank recovered **25/32** first-place ranks. This diagnostic evaluated encoder ranks only. [Cross-font experiment and independent rank checks](../../references/visual_translation_cross_font_result.md)
+
 ## Run on CPU
+
+To translate typed Chinese, run the following command from the repository root. It renders the source in the training typeface and saves the input PNG, native English output and a JSON readback that flags ambiguous glyphs. Use `--mode free` for the student alone or `--mode hybrid` to add translation memory. [Typed-to-PNG CLI](../../scripts/translate_visual_text.py)
+
+```sh
+python -m scripts.translate_visual_text '他一言不發，默默離開了會場。' \
+  --mode hybrid --input-png source.png --output translation.png --readback translation.json
+```
+
+The hybrid wrote “He went away without saying a word.” for this author-selected example, capturing the silence and departure while omitting the venue. For 他直言這個計畫還不成熟。 it wrote “He is not common sense.” and missed the statement about the plan. Both original source strips, free answers and hybrid answers are available. [Two 言 examples with authentic output PNGs](examples/yan/README.md)
 
 Supply a grayscale PNG with height 32 and one 32-pixel-wide cell per glyph. Interior spaces are cells. The free decoder takes only the pictured Chinese sentence and its checkpoint. This example uses the first admitted training source included with the model.
 
@@ -49,4 +68,4 @@ The fixed probe used 128 regularly spaced FIT rows and their original source wei
 | Active fit time, seconds | 135.10 | 135.68 |
 | CUDA time around updates, seconds | 118.61 | 118.83 |
 
-One GPU0 service ran both fits in sequence with a two-CPU quota, zero swap and a 7 GiB host limit. The teacher’s original cache production and the subsequent held evaluation are separate costs. The FIT measurements establish training alignment and teacher-forced prediction. The separately reserved assessment tests whether a reader can recover the whole Chinese meaning from an independently written English answer. [Genuine fit receipt](genuine/fit.json) · [Permuted fit receipt](permuted/fit.json) · [Shared comparison receipt](comparison.json) · [Assessment protocol](../../references/visual_sentence_translation_assessment_protocol.md)
+One GPU0 service ran both fits in sequence with a two-CPU quota, zero swap and a 7 GiB host limit. The teacher’s original cache production and the subsequent held evaluation are separate costs. These probe values describe teacher-forced prediction and vector alignment on training links. [Genuine fit receipt](genuine/fit.json) · [Permuted fit receipt](permuted/fit.json) · [Shared comparison receipt](comparison.json) · [Assessment protocol](../../references/visual_sentence_translation_assessment_protocol.md)
