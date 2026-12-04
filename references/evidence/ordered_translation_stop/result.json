@@ -1,0 +1,1541 @@
+{
+  "original_sha256": "e53ebf9687a026e51950ad44bcc28bb090c25a652950f1ffdbaf5851ba2c7786",
+  "protocol_sha256": "6ac2781f718a39afe512ff83baa810dfb3ae7a848159ec049a34db5662b7764e",
+  "script_sha256": "199583adb74821e3efb95b023e8c895a5f7671b52091191fd5e0e5405ee23838",
+  "arms": {
+    "neural_stop": {
+      "exact": 0,
+      "empty": 0,
+      "median_length": 31.0,
+      "stops": {
+        "eos": 63,
+        "cap": 1
+      },
+      "distinct": 63
+    },
+    "neural": {
+      "exact": 0,
+      "empty": 0,
+      "median_length": 32.0,
+      "stops": {
+        "eos": 59,
+        "cap": 5
+      },
+      "distinct": 64
+    },
+    "joined": {
+      "exact": 0,
+      "empty": 42,
+      "median_length": 0.0,
+      "stops": {
+        "eos": 64
+      },
+      "distinct": 22
+    }
+  },
+  "paired": {
+    "neural": {
+      "gain": 0,
+      "loss": 0,
+      "both": 0,
+      "neither": 64,
+      "first": {
+        "gain": null,
+        "loss": null
+      }
+    },
+    "joined": {
+      "gain": 0,
+      "loss": 0,
+      "both": 0,
+      "neither": 64,
+      "first": {
+        "gain": null,
+        "loss": null
+      }
+    }
+  },
+  "first_repaired": "tatoeba/4056",
+  "repaired_empties": 42,
+  "wall_seconds": 4.615737128071487,
+  "cpu_seconds": 4.601068414,
+  "peak_rss_kib": 781704,
+  "files": {
+    "first_repaired.zip": "b1ad9c566a80fe00bf093a33d90baf334c4f214bf74eaeaf7871dba7d767e0a1",
+    "pixels.zip": "90cd98716a679a30d406764bc3651b2fed8384cbdb04c764ef31142e7fd61dbd"
+  },
+  "cases": [
+    {
+      "id": "tatoeba/1468",
+      "source": "9fa44be121ef3638633f95d1153abe64f83fd3f606851f1f979569d4ce85c5fa",
+      "target": "22ae50b8238c323deec6f6879d411c0bea9fabb15b580066e7f662370f4b4ea3",
+      "neural": {
+        "png": "32b9850a80208e44cfe7a6ec259b6badd659ee73def379ad27d236d0382f5294",
+        "length": 28,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "7c76fdd9f6594b5cb64fe2c800723f2181a89fdf06cf725ca3d1b06e6a174fb4",
+        "length": 9,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "0b37ffb9f098230df9eda1fbd57716bd7ad5a9b945244df6fdc5992fdb07a98d",
+        "length": 25,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/2755",
+      "source": "b8278ebaca9b150b9802172905a12210eba31d249a8d5af5ae6fc65c88779937",
+      "target": "6c0893b13d805f6aaacde0e0b48f5dca23c63a022fb4c970bb908b517c7a4e2d",
+      "neural": {
+        "png": "bf610390b8ab3029f243685ac3104e22f78d845be45cb4825b89e419651c0f00",
+        "length": 192,
+        "stop": "cap",
+        "exact": false
+      },
+      "joined": {
+        "png": "82de5e8e8ed462b5599362f33fad19f450ec297c371ca06fac117fb07e705ea8",
+        "length": 44,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "82de5e8e8ed462b5599362f33fad19f450ec297c371ca06fac117fb07e705ea8",
+        "length": 44,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/4056",
+      "source": "2109913d7b6b2547e99ae52fb41f1b37d8053ecf257ecb44e3bceac0b860e3f0",
+      "target": "f0b7e4abf47ea9b3665d17af5359389014af1bd518bd0df2d445c953f03d569d",
+      "neural": {
+        "png": "e7d36c1e8e36d97efa1270dc358fdf7907584fcc24f080a47c3e14133b884a26",
+        "length": 24,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "0b3a37ca6dc63e1dfa4ec5169ff4f6585b4aada68856820ab06b87277a750a73",
+        "length": 29,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/4095",
+      "source": "78ebb0a8d6162053415c7532875c2d0340f028c75ee22ada26496f5c3ce8843c",
+      "target": "2d71cd6b6fd79addb318644ab4c11356444b95edff64067882921832701fcebc",
+      "neural": {
+        "png": "836b751ce0b014c76f6bb7bd43814c3e036cbcc70ef2b6f85a706f93143df550",
+        "length": 15,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "9dc77c61b214186f8b60e47d7a1831ac33357be99e3bbc05f631a3dad36ba33d",
+        "length": 13,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "0b33137f853232d675306074b660e4317b5ab800fd4ef5dd29af85927840d263",
+        "length": 20,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/5095",
+      "source": "1bcb37aba90f969fdeff7965ab5c24ce70cdd51d6ed6efc56cb8a3fb880e0650",
+      "target": "f73c67d32d84d5824a53104f3b903208d542f1578f9401a2e29aa726e036f981",
+      "neural": {
+        "png": "16aa250be4f3cdf2e93fb4a2c2c918347860b5ea6c4ff75204fd1f35c9655351",
+        "length": 28,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "f1dc1fd053a4c2b1390731d4e1efe47d8ad5b5be0dae6689d0f9c1c341668566",
+        "length": 18,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "0b8a9cc3ec57fb1f09d29b64e44d7f3296f44553a6f787816ce749bb3b662d0e",
+        "length": 38,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/5228",
+      "source": "054c4159e0b2f6b9db2b2016a8e45b95cbd65b0c62bd22af3922fa5a9e8ff50b",
+      "target": "1f6f832199e00f1e6c4d60693732871eae42fe32f07c8f82c6bb56e90fe9594b",
+      "neural": {
+        "png": "d4d83290adcb817f0a7d32a8fd426f9d1a3af53a386b10eee8e6a2b787f4ddbc",
+        "length": 68,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "64b4a3d77c2efc1ab114d187367401b39c2afe0d5b4a1fcad96907ccc172cc7f",
+        "length": 68,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/5858",
+      "source": "2d0a735881958d568a5b5e1f1472805d8cc30955ec7b64188c1b1b8feb2d247c",
+      "target": "eb9681713cb3dad3a51e964f3207aa0c6663b4ef663c529ef6810a0bd30c487c",
+      "neural": {
+        "png": "d81d1194783bfdd01970fe24a54d4498ca41b6a984f59852180d85c23932d7d5",
+        "length": 13,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "8aa80231042c0064b19dc8a1b32d3ce85193dac15ab04885913bbd5bc1c23f6e",
+        "length": 12,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/6821",
+      "source": "1d6c1ad52693178d8043c8463f078cb3220e7c6302693e540ddbece881b71586",
+      "target": "cc145517101459134f16d25840a88be9c59a70e03d023ebac427743271f379f8",
+      "neural": {
+        "png": "e02a073a37aa739c5fc57df4c6c13debae2d0096f26998a098e8cf8e7cb39d71",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "938fb0d4e8055c81eed2cb14765d91ef26419b59a6b69bb7088b733badfd0e46",
+        "length": 33,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "7282aafc71f33684d5d929efce6e6346cf8299e07c9fa2290e9628e540dce8f3",
+        "length": 34,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/6977",
+      "source": "9ec4986ca3c7bea84222f006d1a1e5928e91d3c60377b1ea2dab2f8ff208341d",
+      "target": "ae1724b9bd06021db5fcc3deb850e86c475af5685d0fa1b1f79a2fbc479e649d",
+      "neural": {
+        "png": "7a84db80e983d78de52b4a80360287b7f547e87dcb46e34cc149ca003077f96e",
+        "length": 30,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "f24705f05f5aa95ee88a75816170e85224b20156a5ea711152e3a154645360e0",
+        "length": 29,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "f24705f05f5aa95ee88a75816170e85224b20156a5ea711152e3a154645360e0",
+        "length": 29,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/9334",
+      "source": "0c517fbd10618d8524d4e2e3037965a080c606a42c837a9543a3ceefb01b4568",
+      "target": "90f8f30e9198cd218089914db7995d5bdac1a06f67afb10cedc686e6567b0d49",
+      "neural": {
+        "png": "9517c86575b87498fbaccf41c7ffba8b3e2065a64933b32b7497064a97a4814d",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "37942936926a3271760b1fa8c4c21867b118f785340f9680f4a5a86296f09d93",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/11146",
+      "source": "732c706e1d20b9df7c4085fee8cc969947dce55f9f2dc171ab1d5a9304bc8d05",
+      "target": "91b66e82bcc94eb8a2528aeae637425d19da575d84b644d5578ff6912d4f92b6",
+      "neural": {
+        "png": "35ad0b423afc73950e4365d40730ee88497228d1958c29e447281aa1d91f1bb9",
+        "length": 24,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "f853eb1c3aa6a9ac3a2d5f10df8ec4195d37666988b7ff3cb7fbdddfe0ae5a3a",
+        "length": 22,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "6fb3ba4e726318e0d20a7b0b6ae310c617db894705297a1cad5071c852462c15",
+        "length": 34,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/12931",
+      "source": "a469749d79731bd80e5c2c542a5dc9645528f28042557ec519bbc23e6f466322",
+      "target": "3366e6cb16960022bdae86ac8ee5912b564beb43aa227c26c0f7cf915eb840c5",
+      "neural": {
+        "png": "56c2a106e55381df084d98c0c513ac244cf9db02a3de0e04f5e505162ed3f659",
+        "length": 40,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "76af42033665cfeb3e168e0fe28cee3522f2c899f3e4b7eeeb938e7560c61847",
+        "length": 56,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/14073",
+      "source": "be21e1f99a7ba8225b311723f87059fc8ff431d1e2332f6d490710299e64c539",
+      "target": "c3dfdc2e5fcb2413c3e12c3d335d50bb0e61107f2a9cf064af3041178585bf70",
+      "neural": {
+        "png": "ed443138ccb2c1e6f259011a80a49e57b04d156d8af3803b48da0d65ec4dda09",
+        "length": 37,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "f24705f05f5aa95ee88a75816170e85224b20156a5ea711152e3a154645360e0",
+        "length": 29,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "f24705f05f5aa95ee88a75816170e85224b20156a5ea711152e3a154645360e0",
+        "length": 29,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/14390",
+      "source": "9183d840983149fe85812bc5755a015fccc8981fb706238a6d1ddd0b24505b4d",
+      "target": "23690cdfd7882a74ff93c578cb3d2579bed69556ea68388583c7b521f616b17a",
+      "neural": {
+        "png": "c001e0ad1b0bf79396315438e2f4135b48ce9d63dff0de8f24a1240402a858fc",
+        "length": 72,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "548e247c8aafc23825fdbb4500dbbfd4e7b541ac5136fcc8f1c8caf57b93c5b6",
+        "length": 40,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/14661",
+      "source": "eb921565a4c439976975fc1b4d6479a04b43199330859cee0fbc891cfbd9336e",
+      "target": "c72080b57dcef7c7d1b35c7b8f660c5ab6c30b41b41b268cce4a63ced21bb5d2",
+      "neural": {
+        "png": "c887a6ebb1b77d51f19320f06dd4065aa978d712d26aacf3c8123b351d291754",
+        "length": 28,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "09f80776eb87a755edbed39f74dacba3b7600a0703a33f73a85e2d85afc55474",
+        "length": 17,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "8b7618bc63f70a3d27faa066c425edbee5a24c210ec541cdfaf5b00b2485942b",
+        "length": 40,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/14912",
+      "source": "704602eddcfbbb21be9d734453bac454dcd503c559987e932679f652502c58bc",
+      "target": "6e6ffe871afdb63d64b80be771bfc363a40ee9320cbce22b769af4187186dfe1",
+      "neural": {
+        "png": "0452f4663e275518d5c0a48356bfedcf2078f9b44d25839dc8243599c7cb9888",
+        "length": 192,
+        "stop": "cap",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "8c1b06d52dcde37e2fae4598e8ab32b4dbd7649eac02c0b437a1792d27114003",
+        "length": 56,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/16991",
+      "source": "8767cd2e24d6a70f1eaab1a7ee71aec40aa8efc47ddcf0ea3effbb48a1b72a4e",
+      "target": "f84422a700a05687e9b4c43f02798cc558ae1094579bece161b3d6cd836e5ab5",
+      "neural": {
+        "png": "200c77c3a06cf34375cc20c757204c28e94097e2894695f843f0e1a9b03231b9",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "4ceecf43bf74ca176336abdd429ee0e60ad33b94210f29a7a3dc8e1de7fbae6d",
+        "length": 27,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/18501",
+      "source": "668348dec90e0d218cc0d12076efc688d0750552e7ae50a09e1a0c96f38095e6",
+      "target": "4231245da02e4205ac6d5ade737e31976c66bf7751c9f1159fb031038e385b38",
+      "neural": {
+        "png": "c71900745b3e009f549f797647f97480f179c301827ac3b6ffd12769b9bfb5d3",
+        "length": 28,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "01f648904c8f24c9367fafe68cd0dd81aeb159ac5c187f06ea4b3ac573343872",
+        "length": 30,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/19873",
+      "source": "fd4690c485cfd8aae979c174912bb13e7b2446e9b719b6387958c8f5bae46b78",
+      "target": "07e5a1c356655c674bda07fc36b039ec37a2899564c9a65db0c05c48879229a8",
+      "neural": {
+        "png": "22d9697791c27aeb7d1b6245918d12ae934a39aa836d6688186e357251303680",
+        "length": 33,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "c0d66318ce999ab2a8fa01fa0a44903ad7e7fb1a6afd7113a989165c9618ebe0",
+        "length": 9,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "30e30a3f3437545a2288cfd1d8ad2d13abe7e0a79976fa23805f1bec0de33cfa",
+        "length": 24,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/20507",
+      "source": "1b125b1a1551e9f73c986325fb799e9d4255bf8317ae9db05aedec0ec014c896",
+      "target": "2e863b62c0c40b16ae30d9fffb375197dfa5f99be966a92cb7183398d46752b3",
+      "neural": {
+        "png": "130b2b733f0541c0031a430edfa7459d1c88f217e98531173c8795859ca1eefc",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "fd326099ec2ffbf540a569a46f17c8c66112a0037942d463cd35257aa04cdda6",
+        "length": 26,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/21131",
+      "source": "12e1b0736ba508d5a456437601850634130dacb1194518272aa9f883fdbfbab7",
+      "target": "f56ae293a1454ae7e6e23944fcb2169c97c8a948685a95488e6831a1cdfc8c24",
+      "neural": {
+        "png": "f2219ee850005b869e3be2bd71172412107bf856835274a83fa8a5e9c4824333",
+        "length": 13,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "501f606979e89e630d114d7c9e7c00cc875c57a5672f10dc8d3aa2a29f4f3c80",
+        "length": 13,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "5c20208b559788b01f25545ea3241a6b76611ce1c0ebf7257e5736d941d06efa",
+        "length": 12,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/22028",
+      "source": "5bfb4c25ac4a3da81560774ea99ca805af7ebe5bd0426acf06453aa3cd911126",
+      "target": "2ed5d57b0a79bef5071d9a513b7cea4fe2241f0e8af16d49c5ded9b9272927ee",
+      "neural": {
+        "png": "bc789592f693385c8aa10196ead6f9502ced1796dde02ee0c6989394347f8d45",
+        "length": 24,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "bac1b0269d31176679d3dd7d2bc6621d51ff52fee713a745973a5283a608412e",
+        "length": 24,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/24295",
+      "source": "108321c49619544a101fc556d630ad3fd531d0cee0a17211cd751ee743696f7d",
+      "target": "ccfcf9ccc82fc53d2853c1d7e00909a7a1bd2b43cc49d5e09fe827a8604b15c2",
+      "neural": {
+        "png": "2784a947b98235d45d0030254ae11dfc4043477c4fd48908dbda4a9c09b87005",
+        "length": 9,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "bab3d2ef6d02e23bddffae4a77db81b84debe368964c786170b6bc9aea2ade47",
+        "length": 10,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/25766",
+      "source": "b842e0fa5cb28d196e34f644a88fd7e3c2fe863c6238589dbbfb0bb2cd51fd15",
+      "target": "d6729e965073e6580e99f60b6240aeb16da0139d7a66c18959c2c1f91ac59f93",
+      "neural": {
+        "png": "eaa6589d74821595ebfc4cee24f9016e6f1a6459d0a2caf56516c212f6277ffb",
+        "length": 28,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "81d5882d372e3fc0880d356e5d5e408371f92ad9fa150b805fe4db2ef1861163",
+        "length": 9,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "7df644dc8722d064159afb32ec714187b1bc33457af524e495445736068ee55c",
+        "length": 28,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/26818",
+      "source": "c4f3e7c03959b215c5fbcba637e62861200744c0b71ac5aa2548b6617b016e6f",
+      "target": "6824c5d32389b62e2177cbbdaedd537d403dad1b4a303671577006c9302c8dcc",
+      "neural": {
+        "png": "8a5f7bf9db642ae6d967ee3505e5c24d858215ca73b37857b7753480f0b09ec8",
+        "length": 16,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "5f35c52d39d604ef5a19d91b7565a77cf4e7dca39ff329df8f8704c4c2b319c7",
+        "length": 14,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/27026",
+      "source": "1f600762d8bd3ac263c5ab82f2718f50bdabc17aa3ce293013214068d5d52637",
+      "target": "5cd870f58b1b552fa92a525cf131c853bb90d8fa34526e612c349453d4d31e3f",
+      "neural": {
+        "png": "d7a3ced0f82f9bb74958e3a6acd00394aff82078d21c82a5f52464737ff6cd1f",
+        "length": 36,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "3167ccd9142c9920b8e2532c0edbe28d5f3b074f470689499bf5f47a8886bb2f",
+        "length": 36,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/27131",
+      "source": "cc41e06d366d7591a7460cb6d39ff740a396c968990bc855fceb37b3b321c60b",
+      "target": "44a79941c1cc5052702d5d1b030fc001cc7588b373aebe6bb36a9ab53f5b5fae",
+      "neural": {
+        "png": "049753824727d0f957e2e5196de8156b8645b9d9d7fd045fc79d5b9acf66060f",
+        "length": 29,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "4b20cc87ba64f2faf2ec8f226be08b7f477ecd576fa62ebb97f25c42850930fb",
+        "length": 27,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/28400",
+      "source": "08410b315ae65ac6d7ee800972da56252afb58d56bfcdd58759b4ff916b7c477",
+      "target": "3a2e3f4c99181bdf7ac7bc79c1ed2290ab22a58c978c154516b58c3d20a2f345",
+      "neural": {
+        "png": "fe2feaf3768d4026a7d1176f05a71e002d82b637f867bc5aa2f8ee786559d946",
+        "length": 24,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "73125eafa5e3d4b0aba95520447f4ba429352ea13154a95857dfb3c0d5557040",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/29477",
+      "source": "380a42c86260d9f2bb425cfc7e2e97feaad95393d5bfb96ab47a32397b40122c",
+      "target": "2209dc8c1a2be9e29f615d5e6b147c52e220a8ebea1b75febe103313aab82181",
+      "neural": {
+        "png": "8c4f18bf3ed503235a226cd6cbb2b937b6b6d2b17b59bacf1aa2562c6c1d5aee",
+        "length": 12,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "39f2cc41b103c4cc35d31dbf3b4f926c1c368036753295149775b4edc5886368",
+        "length": 13,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/29801",
+      "source": "5842b6109b26eb71683aedab2a85dbaa6f9ee5312925d44a6f71eb809657f5b6",
+      "target": "5a8957bc929d63b35714e52459fe1c02695d75a19ad71e20fd5831cb80ca45ae",
+      "neural": {
+        "png": "83d3e24368593e1e913f5308339e25837f9e9a496c9fe396dc3bbfea06723c62",
+        "length": 52,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "b6aaa9fd35b88a0f78a19ccd3552a4da75044e6274865feff2d38a1e3a2531ad",
+        "length": 52,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/30329",
+      "source": "0240fb4aaf01bf74bc8b4aacb366c9f2690f2f918e4792fb8ce3b809419824d6",
+      "target": "0de4459ffdbe77752e66c10617fc64e72fc5a74704a42cf043614437f7602bd9",
+      "neural": {
+        "png": "6e0f2c5d78d9e9f5b82ebd67f5f51cdcfffb10ca401956c5b821b519dbbdb534",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "6bcf15be4c58aeb27a9d5c8583400dfeb7318bb2e7af849c70a862a8ba142b1a",
+        "length": 16,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "efe844cefbc2846b1b03196d974938a5718f467627329a6d600170df09eee72a",
+        "length": 35,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "tatoeba/30714",
+      "source": "908889014303ca5d87acebd0dbf5b7d7fa60372cbc74e0c895ae2451c568c3bb",
+      "target": "c76d39c3fc102a714c39736e84ec6c800b52138b5b500e81f54d13cf63f4bac0",
+      "neural": {
+        "png": "44cfeeeab5806ed59c077b15c2a73b5245978ee45cca559282d9a3af5be203ec",
+        "length": 36,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "2d94cfca44cb91772132e0c279d698579e2242340ea4e3cd082ae4172a797b90",
+        "length": 40,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/75a668aa4ec2573ee99b4357f1af51fb0be2bb5997083349f5f3e0c4726edb05",
+      "source": "08713a713e81e985ee664e4c1612fcd2d1f527cd54164ea984932809ca527129",
+      "target": "b0d35e755aae9a3bef2beef68e27b9c9faa12064a95edcac17c33948813dd428",
+      "neural": {
+        "png": "670f6cb4d124cb6f176c641b7fe5230388c912f18baeedd518db78306aefcf0e",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "6db77f101fc2864e26c2c45c015f4a6864a9e1278e21c50b723f32f8a66fb790",
+        "length": 17,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "4ad19579f1de40b2063ecfae9cfd61e084fd5dc1d247c433ed2dfff4dd6efdde",
+        "length": 38,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/4f730f52b2bab1356127aea5257e28c538d04fce3e7f9105208e95b4f29ef286",
+      "source": "d8e921ff8196933252f3b58f4fca65e7a56ca3b89ab703813bb6e677e63e7599",
+      "target": "3a76aed730970c59cccd9889162d9a9ec0531092957b4dfeec31da2427f6a10e",
+      "neural": {
+        "png": "4780617dfcc78c36d01623ead274d7d16d878392678946c884d1554d6b3285fb",
+        "length": 12,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "bfb415785ddab6f5f09da3f58dd26255b3412b8d5d042f9c7856732db17aefc9",
+        "length": 16,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/06555a675824f5d906f1355adc692a837036563145a12cfbcaa94cb875125695",
+      "source": "e7538ca1f29547330503f34ed0de341fc39adda699a05184b2b80bf81dfa8dea",
+      "target": "378549c46625e059b3bcd88efe4e6102a8f5630cb87ede8e72e569ce34d960e6",
+      "neural": {
+        "png": "dd836d97181bd9adbd74e9cb50dbd773234d21d64a62c891f7510348f28f33fc",
+        "length": 36,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "3eecac22c7dc348a848455c6ff66f4c1a748ba16735ce288820a552bea214d77",
+        "length": 48,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/d61fe166358dfb72cca8e273ef190cd1734f6f09a9777abe1ddeedc324dea97a",
+      "source": "626e57827d05160ad163d4fdc010efebcd0d4b766dec0355cb4d4e8731bef4bf",
+      "target": "637c89f5b28878a2e91a258412638b80504641ab2e3614f94f482c85d7117f2d",
+      "neural": {
+        "png": "a25d1b2f54396d4548e6691b7f7f6d96d800a2ca0c2d15ad27bd39922305ed9c",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "110877adc355832c69e16d703eadec09a75d9c48221261452fcb4bf42143e202",
+        "length": 33,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/7a7991d4b41b0cc666883cd82784f98bd0dfcc785139d43a9799f3a42d902e3d",
+      "source": "1ef51f821b9d98945ef251c660877122d7c85d6c5f39eb650074d40c997d6ce6",
+      "target": "104eb27421fa9bb53f230c1a8109803f660dff0fa30ea86b9cef678986dd8814",
+      "neural": {
+        "png": "2e9e2a5eb781a9c90aebe1caaaf976c25fd61faaea15002d762d340f74c4307b",
+        "length": 8,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "7b13f27e0ba94aa2e47a8d7593f17c48273673f861c80d513a61c355bb7fd1f6",
+        "length": 12,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/8ed2685faaf49df9ad7958082f5ac5e54f1a00348de8857ecb38f01c677bc8c6",
+      "source": "057dd7f99a944555fc23e585dff31e21742fc2beddd46a84ab40cf3cea343704",
+      "target": "3f1dea10ec0f1e1bcabc9492158d552dc2352960fa78b50c3d5d15c0b1cba482",
+      "neural": {
+        "png": "21d3b335f4bb3fc8bbdf64d67c65e931b89fe1d2d8e8778ff2aa0531ac9bdd8f",
+        "length": 16,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "3e3e075660ecc42bc79b31356bb2b5decab338521b73550b54210f59b9f34738",
+        "length": 20,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "3e3e075660ecc42bc79b31356bb2b5decab338521b73550b54210f59b9f34738",
+        "length": 20,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/a2637b184e1c85d05654ef3bbd3c02b296e5412a12329330ef079f157f650e54",
+      "source": "a752831c194f52a8be899538d871d583fb1917e8ef9efc7c9abfe05b29441707",
+      "target": "8cf907523576a8618cb4a10d340254d3670404eb37667216ad757fbd96dcec53",
+      "neural": {
+        "png": "8f6acae39b5388a0a50c27ea57497c7af743b5ecb2a8dacf1aa355be58519b36",
+        "length": 8,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "aa9fa012e7bc02beacb87dd0f8036b1de6179d33736580060485cd5548c96046",
+        "length": 8,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/d2454306c33bee66ebb3124b9153e57b833f885df50bee72f9d24878f580022a",
+      "source": "88882be007a637d5592d17130913bd3ccf8ef0f2caef36dd15bea49f8163f8b5",
+      "target": "a1a9fb02ac99b67de87f555b19aae1723d798f83bbd9389d0c5e1d08ae3afbd2",
+      "neural": {
+        "png": "482721c5c1d99e53df44e3c2096f6e281b624a95e588d261fe934c6845d07211",
+        "length": 16,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "5ca1b559f66ad023a180d1b601652dd149768b188143fb22068b8b579735f695",
+        "length": 18,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "a0bd8ebfb62f59a38ebac4e8e5736bf097b040d5456c9423a66aac913f1dbfa7",
+        "length": 20,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/08cc461625d329552e63c9864cdf7ea3bf0d1aff31beec385e82826286c370ba",
+      "source": "bfd3aea1ce0032db66c97cc78da28e729e57fb09c41c54f1e0c77b38447e2a65",
+      "target": "a424ffff0bc24f8031acfae11c672cb3e86c658b68b17dbd4c7382bb3bb3a76c",
+      "neural": {
+        "png": "d2ca2c363e7c5b4843b0bbdc59de7ea0ee249d213edc0ded25a66b061e4d4a34",
+        "length": 12,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "2bd5e49554f89be596139d2851a02f21f0bd88a79eb022cf4efc714fe4ff5213",
+        "length": 12,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/8a5507fea126dbc27f6b72b61b9dd69ef83e9c0b898c63d43aa52c75e7b8421b",
+      "source": "c631ccfcad2b61974e8e9b84dd00906cda780a0970202e5c74f68a3a57614bbb",
+      "target": "19408a47dff0811c8cd86dee2fe3cbcbe6d467dd8d7b685a7c741f9b1c77185d",
+      "neural": {
+        "png": "7ee09755169f32cec304e1718d18c525552695fe748ecafbdb6c89cc7a897c7e",
+        "length": 19,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "fdd7dfd46d24bfc8c361d624208d0fb71a055acad90cd0e72d107079728bfcbf",
+        "length": 28,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "fdd7dfd46d24bfc8c361d624208d0fb71a055acad90cd0e72d107079728bfcbf",
+        "length": 28,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/961ca58593cbb865000ec7440b1b1c8310058e90022b4e432ad2d991efaf2210",
+      "source": "e15581cb214749817c2a6ebad79f00e247a4d0d32b98671a2092d374837739ce",
+      "target": "c606f7568be124146e8eeab548cadb51df8b46aed9d28f7fec42d664d2fb3c03",
+      "neural": {
+        "png": "cd7fb1349a1fba79c11a049ce6204d6458d2552f46a551d40314b9757c40b73e",
+        "length": 52,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "ede30e8e78e0cf8a5dd18d9932d7a9a9ab84732d4f1b3374cf023c9ceaff8950",
+        "length": 68,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/9324a4559a115b1f51767956a5499f5e081c55a9fce1bac2bbd47214f65a76b5",
+      "source": "9a1e327c6f5d41c74564f55dd378984feb0f58597081dbb739cefb219ba3aece",
+      "target": "7c81f0c87966e2451d502f1befc20270297c5af1829ab6f1872ee64d11c239ea",
+      "neural": {
+        "png": "d416510479ca9cd5db5dfbd782cc7769f41bd426eec4c1dd4ea1be909d810e7f",
+        "length": 72,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "0321839a1e11654ea498805bc5fb5e8e529994509c8d8473c7a47eedb7365c1c",
+        "length": 64,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/2673ac54dfbb7870eb26552a34d1a3d162f57c8d89fb8df0bd95b828cdf06c89",
+      "source": "b5f9a73d31c43371ed9e7eec326abb6f92311e3b8ecc9a0d885c1d7f6639fcfd",
+      "target": "802b093383eb40517525676154033c5d0a383ad294ee646d7486ea7186346e4f",
+      "neural": {
+        "png": "112c4645347d7d4b44bb05427bc6258e4761e4daa17f1d8994c0cc97cab5509f",
+        "length": 192,
+        "stop": "cap",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "2a6ef88e413698604e9db01adf72ecaf935c4146f30c8ed2cd7416f95aacf3fe",
+        "length": 84,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/755f8316d6e7aa4e0778d52a6cd8758e38d089ff5ec7cb12af160b9f389bbac7",
+      "source": "7ea5040381477ddbafa9fa58db7fab37c8ac8ec6d8eb0ebd296fcdcac4e2ceba",
+      "target": "7983e65712a771369b5d1914f06ae557e2120434eac4615d934f8f59e661d65a",
+      "neural": {
+        "png": "1f99c6e912e90f2bd8db13bf7ee7c523a646b42cbf2700c230f413150a7eccf1",
+        "length": 28,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "f068781b16c5471c64c026a1f13151a1bc548422a844277861bb2a2ae13b9685",
+        "length": 25,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/fa2de78cdfceb2ba994f87d10a8d9400983bd4a69e19d1e5ba85506c2ba444e5",
+      "source": "393bfb12c16513d26aaa4680778e0044883ec08e7fd59659d203107200130829",
+      "target": "e356b5fd67a0779da9286485fd595ec181d107f743d9ef4451a6e848da138e33",
+      "neural": {
+        "png": "9d6a49a73b3352587beb6b55e669344884c077f3d7f078d7446fe859a0c33d94",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "981455166b2bcb5bb88a80b5d6dc5030968e4460e2dcedb86e77caf27b286be7",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/90d0c80f7cc5cff4a5c2c1241a8e4637d6d4dd45c791cabe429f1fb088d134f5",
+      "source": "caaab742d036487cc833867c0e125650e68013c1454786a0618538f2481f8357",
+      "target": "36545f1a4904aa002ad805012280a065126b3be231a9486306d856813bffb51e",
+      "neural": {
+        "png": "a6adbbe5ca9cca542c7bf4d9ac9f118a5abd2e16c9af0d2724b3c00a011689f7",
+        "length": 16,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "3e0e6c7e0bc8bb53bee391ba086ac84f8c13488b75b915b2ab4299ba536f0e0e",
+        "length": 16,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/1d11a1aec7a8b46166d4e6fa31765f8713e8d8af1017695a0aacce7df46241d0",
+      "source": "a5aa1e55dc6f9476f27b355b61296d47a5601db0d79823ecdda775de918cec44",
+      "target": "02ccc5952e1c751f3e792087827366fbd4aff36fc8157f549dcdbf1e13416479",
+      "neural": {
+        "png": "b55116ef295005528b67949b46b8020efe3445a63656a7531246f3ec141ff3a7",
+        "length": 68,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "c044aec80527a07fe1a4e28787c617856e4aba67061e59ceb95ef7f9699057be",
+        "length": 60,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/aea2d8fa734490d880da5c4fc55c52d3cb5ae9232e5e1d2045e4eec00195ac0d",
+      "source": "e3fa5f403700e82876e9c1ff82c290fb7a6dc06d65c30252d2d8cb141df18088",
+      "target": "5948f15fb9d9267da6365599c6808c3c3aaec346adfe5fccdc760fe89b32a021",
+      "neural": {
+        "png": "1ae08da6cb0ab9f0c09206282a288d6e55983a347c2cb374947a526e8e57358f",
+        "length": 28,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "a3bdb3a322d20d1e1b74495e4eae4277454b9d48136b07a72a78c5ab49507a35",
+        "length": 25,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/cc18cc9e3015592c404e3b15e7325fa65e33706891de9c3fa2663cf0b5abbbc4",
+      "source": "fb9ab40f1aa7532c48ae8fbb14397bc7af3d1b2061a261d06f39d7fd2166c475",
+      "target": "39020abb157c52890e8d4d5c5b0bc088e22fba3609f3988d9bb2f6955579ad0c",
+      "neural": {
+        "png": "dc7ead58277e4e86379540a347194a48444e63fe9fe0cf41388d88dc52a1fb9b",
+        "length": 20,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "69c26fc95d9b0d42462e28a3f947b8abf033f9337e952ab36b3ea9e1f017ed06",
+        "length": 17,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "3ef93d1a21b9f307bfd4e074acaf61cfbc01e95e31235ab4954f45927099b677",
+        "length": 26,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/fd201d0aba4862428356046f4a030d7756c788d7fbfe5120b8b1629f59dc0fe1",
+      "source": "951884b18cff7bbb1a9713a5c664ac5ddfdb1f5de0908b345ab91f374f972383",
+      "target": "b59690f195049c664e8425c2ec4a2cf3ab4e129902ed5a72c7181b4442694029",
+      "neural": {
+        "png": "9200f85cc8b604837b74a2f2fab926ade1ffbd24356f2856366d0cc2e51e0627",
+        "length": 16,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "39fa7697fac06beeabde8345953206632f21073d3cb7552a8a81cf148eae1606",
+        "length": 16,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/a7ce993f1799ed63c0f440065efde2f961aad27543fcc6555f9cec1d5cd0db81",
+      "source": "96583b2e88d2521f1cecfe54aff8b6323cd4473787ca07e4691b79b6e6334fc4",
+      "target": "351c14b06e73c90525908cbf2a39df83f9e9fd0d551527fe264b328da7a9ff5d",
+      "neural": {
+        "png": "7a3013e577add93de97e9052e680c8de7e1588ab0548ace3156d1211d05854a5",
+        "length": 72,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "d5a2b1e088eb76a9ff701b7f118ac3bfd35a387b937fd881cf20bbeacd8f1b3c",
+        "length": 8,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "281b7282fab0aa351d66372a79f1c4ace0d0bdeddf00201489e6f3274621bb5b",
+        "length": 44,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/490a24d63878896f1605169b67f0e5c889b2e9bf1cc4b9e78b3a8e075e445f71",
+      "source": "6f207954c4574ecb288b2819f63141ae66b1308f9b5bbb48485796c210ce7c55",
+      "target": "f1a4f2bff2689ed3f3fd53035881f620db5ea6d674b4874f58c2f157447dae17",
+      "neural": {
+        "png": "a4b956010415f9dd11cc1e2d53574bc8e39893a0ec7e26db261bd7a148262c9b",
+        "length": 68,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "f068c036911877dc67b01c8827700a7822a67f4acaf05e4299815a8340ba17af",
+        "length": 58,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/c1baec037e2ec6768741d1812c850b633f5427c26fa11356cb46b854e25271ca",
+      "source": "ff0be9598c48b600bc9dbe1a92147ceb89db3c2897b5d05439b4db8e6bc33964",
+      "target": "bf7018cd46259fe975ee997e6ac2c2e23d96ce8a19451c88f46ac5a3738585b1",
+      "neural": {
+        "png": "2b681cd1d8f83a18df72908e9b827fb86dc2693dcbcd2ba6c8a7ba1e9159a61d",
+        "length": 192,
+        "stop": "cap",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "3d876e8110feb6788e9e0838c3689ccc331b60fa3defeaa0f1e9c99bbfc444b1",
+        "length": 192,
+        "stop": "cap",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/386abb512ca658115625cd6dbee439fc48423a9fdb1dc20b0221be3d80fd3bd3",
+      "source": "79248188f53bd4aeeeb7c54581f903bc8e889b070e67b50f747dfb52fdba34fc",
+      "target": "6730b2a5a7ce640fa4d14a7f7d26503ef4b626993c99666e940d2e59916e1141",
+      "neural": {
+        "png": "ec8223cc755f9db5d14e293556339363d56fed556cff402f9b9ab8d5c91a066a",
+        "length": 36,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "482e4a865ec9e0c71a46171b368feab6d94a22c41e1720e6f259ccd329cb97ab",
+        "length": 8,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "ebb29a85efe2eb13ef8b854cac8bb555b5cb3468df8c8be1b265bcadcfab3512",
+        "length": 32,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/1eee4a12622b09ed1d05be1ece194328631cc6ae73ea3131594682779234b489",
+      "source": "475bc8a19f482ef93234685d67e8536c56bc42b4803986457c6f14792aaec223",
+      "target": "e2788d2a533f40a585a7d9cff656985082b370c6d0f0b6a6dbe73514b093ede4",
+      "neural": {
+        "png": "df51145b93ca04195ef59a51fec848001afd8d6b8f015f232f58398621f67bcd",
+        "length": 14,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "ffa435e9d4b250fb5b7540df3c21aafbea093616f4ac2d10170b6e0afedd0663",
+        "length": 17,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "ffa435e9d4b250fb5b7540df3c21aafbea093616f4ac2d10170b6e0afedd0663",
+        "length": 17,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/a4ed9ecb030b42d4dd79e7b501e0bedb803b9c234c4a80ac71598a7f9ab28947",
+      "source": "91c8f2f1b32eecd9378fbdc7c6f0885339a62764829e12e68f6b4e4f02f385a3",
+      "target": "df390ff766fbd3882be70b9c0f05c1af35b073c5dedfa500ff8a5f500023bd60",
+      "neural": {
+        "png": "05d7e56a845fa6798f05e7f97747e2f849e6cd61b9d6de7ab4be5c0fb0c84223",
+        "length": 48,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "89b2e3ffe339be784cc630d9d2423c94343b98bbd37b14d4f22e2154c70b3718",
+        "length": 28,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "fae9529b9bf1f81a131ac2a6b688c9bcc09a0f7550b2823d76af5e7242d4d024",
+        "length": 47,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/6fb7aadf27219ad7f6ce6a4ad512ad2cb5bd2b4e1fb640c5b4542eea25a7f869",
+      "source": "d2ed6c5733f338ebb1cd5a893017ca08ed0416c7dbbb85b6531770dc6b3b90e0",
+      "target": "583e027ebbe9a62df3d3230d6b20a5597803bd3199e247cdc2dc9ab786b615e3",
+      "neural": {
+        "png": "9b0446c5bc1646c8590f62e671d949c356742d0df02aae6f85090c24a533eaf4",
+        "length": 72,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "22ecfef911612918364eaec562d69b3eb5fc34f7c54026f09433f54bb52d6e50",
+        "length": 64,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/e9d5876305c19880ca7e8a4a64e3e4378dc76aa1036747c54e368f3e22a0fdf4",
+      "source": "39be9170f60f7294d20fcd54abc7b4405185348994c8ced321b20a69815f83bc",
+      "target": "2c3b33be54a6ea5d276264070895b1c0ef07bf3161663e2eb6fccc6b2f6ed932",
+      "neural": {
+        "png": "7fc0761d123375c3547085c43c3aa9bee99421a3206f010fb259bb3eb2496e90",
+        "length": 16,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "3ede2bf42ff08c3f7c26309a94663dff210cb29cb6499862d4f6585deb11ebb3",
+        "length": 12,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/b4f0f51138403ab659b93ef85d4e50f2734e3fe8a50d43db32a5819a64944182",
+      "source": "1bcaf5ce1e68518cd700fd8af9e451270973aad933a99b791191fa84f7c68ba4",
+      "target": "6d14b4dacf7019dd35ccc820b6d5e634fd345b23d6162e97e5314b75fa5f9f84",
+      "neural": {
+        "png": "8d7b1bf4bb54c305128bd06af2e60d51ce39b4b057f5ef62d267bcb94f5f23a4",
+        "length": 60,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "0a62d2f8055f2cb3faa060e8c1b6c1b127844d89456e7d8009f8493976a5772e",
+        "length": 68,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/bcc5c842a34cce074d0367af1741a636e749765f946b955f0a813c55c34a1bc1",
+      "source": "634a68104f7f6cd1975ecba1ea9f5f4ce696558ea88136042db20267afc2fcc5",
+      "target": "5074daa423cf34840f7695d9793fc97b7f0f71d81b2345430d913cd45704d0d9",
+      "neural": {
+        "png": "ab5d588ad546e8675e55a6a5aaa590eaee5a98d497c3e8e76d1f74b864018462",
+        "length": 36,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "3f6c80466ddc0ce8a7262939f269f0582a4ed69dea6fae380f73f78f52ef6373",
+        "length": 33,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/f11e271fa2972009b5b162e76bd85220715981ad82a20ba09909750769e53a1f",
+      "source": "932aaa6b2383fbb6aa1b5d4203e337183f4b2b2f1ad6fe1668d0349cb4787689",
+      "target": "4b830e750ca05b2b7785d4dd943bbcbdab2870818bdaf361ee7464d0a3493c96",
+      "neural": {
+        "png": "909b7adb78062761ebc0410fb1c1c1919ef804c3e120cd0eda80a5ebb51ffd9f",
+        "length": 192,
+        "stop": "cap",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "c3eb26381cb7ec65443ea12fb95b88e1738330b1d57bd772575f0d6679305492",
+        "length": 92,
+        "stop": "eos",
+        "exact": false
+      }
+    },
+    {
+      "id": "kaikki/46e83197698ca4058d0629c5d117e5d41afb55d8746e8336e7b3933a274b23bd",
+      "source": "26da31a9e6214d41773e417ce2decc2a6857acae1f2122a805ec2305dc28f15c",
+      "target": "91005bfbe51c7061c9fdf12af1861f878b51ab901120fafd1f78e68414e85730",
+      "neural": {
+        "png": "036e4c712f73f183b9e7e54f277b9d62fabbea249ada18eb0335c3e2ce8ea320",
+        "length": 48,
+        "stop": "eos",
+        "exact": false
+      },
+      "joined": {
+        "png": "77b8840a5e9233f7b6c28aab3439ecbb11c55568a1cf2d838df69e79f54a26ee",
+        "length": 0,
+        "stop": "eos",
+        "exact": false
+      },
+      "neural_stop": {
+        "png": "f6998fb9c8682afeb7f23c349489847cde0cb6e0f24ca5424fa29fc44a5aef27",
+        "length": 24,
+        "stop": "eos",
+        "exact": false
+      }
+    }
+  ]
+}
