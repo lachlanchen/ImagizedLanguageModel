@@ -23,3 +23,7 @@ The supplied example is a newly typeset training word. The actual output reads *
 For `beam` or `pooled`, `--early` computes the full probability of the greedy spelling first. If it exceeds one half, that spelling and its analysis are determined. Otherwise the reader performs the regular search. Use `--analysis-only` to stop after writing the spelling and any recovered base and affix. [Proof and numeric checks](../references/wordstrip_ctc_mass_certificate.md)
 
 The optical network reads grayscale ink using 26 lowercase letter classes and a blank. Its morphological reader supports spellings one to sixteen letters long. Supply the crop yourself. The result can preserve an incorrect optical spelling or propose a plausible alternative formation. The fixed book assessment measures spelling and morphology against an addressed entry. A free definition of the derivative has a separate meaning assessment. [Book source coverage](../references/printed_derivative_heads_result.md) · [Morphology model and weights](../models/pictured_head_analysis/README.md)
+
+## Performance on original book crops
+
+Across the two splits the default reader recovered 68/69 unseen spellings and 40/69 full analyses. The certificate and full pooled search returned identical analyses on every observed crop. Ordinary greedy reading was fastest among the measured methods. [Evaluation, timings and original-output examples](../references/printed_head_reading_result.md)
