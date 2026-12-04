@@ -133,3 +133,69 @@ def test_checksummed_restart_and_domain_exchange(tmp_path):
         assert all(sha256(z.read(n)).hexdigest() + ".png" == n for n in z.namelist())
     assert json.loads((tmp_path / "emissions.json").read_bytes())["cases"] == rows
     conn.close()
+
+
+def test_six_arm_native_comparison_and_both_paired_score_channels(tmp_path):
+    from types import SimpleNamespace
+    from scripts.write_visual_usage import native
+
+    conn = sqlite3.connect(":memory:")
+    conn.execute("create table images(cohort,sha,raw,primary key(cohort,sha))")
+    store = release.Packet(conn, "cohort")
+    pngs = [answer([1, 0], [i, 0], passes=1)["png"] for i in range(5)]
+    images = {sha256(p).hexdigest(): p for p in pngs}
+    head, e1, e2, c1, c2 = images
+
+    class Canvas:
+        runs = RUNS
+
+        def __init__(self, control):
+            self.control = control
+
+        def condition(self, source):
+            return len(native(source)[0])
+
+        def generate_conditioned(self, state, passes):
+            return answer([1, 0], [self.control, 0], passes)
+
+        def generate(self, source, passes):
+            return self.generate_conditioned(self.condition(source), passes)
+
+        def score_conditioned(self, state, target):
+            value = -0.05 * (self.control + state + len(target))
+            return dict(
+                score=value,
+                log_score=value * 5,
+                events=5,
+                fully_addressed=self.control == 0,
+                length_supported=True,
+                within_cap=True,
+            )
+
+    rt, permuted = Canvas(0), Canvas(1)
+    src = SimpleNamespace(id="a", domain="Tatoeba", component="one", png=pngs[0])
+    block = SimpleNamespace(generate=lambda source: answer([1, 0], [2, 0], 1))
+    old = SimpleNamespace(condition=lambda s: s, free=lambda s: (pngs[3], "eos", 4))
+    row = release.fresh_row(src, store, rt, permuted, block, old)
+    assert set(row["arms"]) == {
+        "four_step",
+        "one_step",
+        "permuted_ink",
+        "ordered",
+        "genuine_free",
+    }
+    assert row["arms"]["four_step"]["png"] != row["arms"]["permuted_ink"]["png"]
+    page = dict(
+        id="a",
+        head=head,
+        examples=[dict(id="x", png=e1), dict(id="y", png=e2)],
+        candidates=[dict(id="s", png=c1), dict(id="t", png=c2)],
+    )
+    result = release.sense_row(page, store, rt, permuted, images.__getitem__)
+    assert len(result["head_permuted_scores"]) == 2
+    for ex in result["examples"]:
+        assert ex["free"]["passes"] == 4 and ex["one_step"]["passes"] == 1
+        assert ex["permuted_ink"]["passes"] == 4
+        assert ex["permuted_scores"][0]["strict_score"] is None
+        assert ex["scores"][0]["strict_score"] == ex["scores"][0]["score"]
+    conn.close()

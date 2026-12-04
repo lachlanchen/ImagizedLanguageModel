@@ -23,6 +23,7 @@ from scripts.freeze_visual_usage import Archive, digest, save
 from scripts.write_visual_usage import native
 
 MODEL = ROOT / "models/visual_word_run_translation"
+PERMUTED = ROOT / "models/visual_word_run_translation_permuted"
 OUT = EVIDENCE / "visual_word_translation"
 WORK = ROOT / "artifacts/visual_word_translation"
 SOURCE = EVIDENCE / "word_translation_sources"
@@ -46,7 +47,7 @@ def json_data(value):
     return value
 
 
-def bindings(fit_sha, source_sha, panel_sha):
+def bindings(fit_sha, permuted_sha, source_sha, panel_sha):
     pins = {}
 
     def pin(path, expected=None):
@@ -55,20 +56,22 @@ def bindings(fit_sha, source_sha, panel_sha):
             raise ValueError(f"Binding changed: {path}")
         pins[path.relative_to(ROOT).as_posix()] = h
 
-    pin(MODEL / "fit.json", fit_sha)
-    files = read(MODEL / "fit.json")["files"]
-    if not {
-        "writer.safetensors",
-        "runs.json",
-        "ink.bin.gz",
-        "output.json",
-        "architecture.json",
-    } <= set(files):
-        raise ValueError("Incomplete release of fitted model")
-    for name, h in files.items():
-        if Path(name).name != name:
-            raise ValueError("Unsafe model receipt path")
-        pin(MODEL / name, h)
+    for directory, expect_sha in ((MODEL, fit_sha), (PERMUTED, permuted_sha)):
+        pin(directory / "fit.json", expect_sha)
+        files = read(directory / "fit.json")["files"]
+        if not {
+            "writer.safetensors",
+            "runs.json",
+            "ink.bin.gz",
+            "output.json",
+            "architecture.json",
+        } <= set(files):
+            raise ValueError("Incomplete release of fitted model")
+        for name, h in files.items():
+            if Path(name).name != name:
+                raise ValueError("Unsafe model receipt path")
+            pin(directory / name, h)
+    pin(MODEL / "comparison.json")
     pin(SOURCE / "preparation.json", source_sha)
     for name in (
         "sources.jsonl",
@@ -225,7 +228,7 @@ def score(runtime, state, target):
     return r
 
 
-def fresh_row(src, packet, runtime, block, previous):
+def fresh_row(src, packet, runtime, permuted, block, previous):
     arms = {}
     seconds = {}
 
@@ -235,6 +238,8 @@ def fresh_row(src, packet, runtime, block, previous):
         seconds[name] = perf_counter() - start
         if name in {"one_step", "four_step"}:
             verify_word_answer(result, runtime.runs)
+        if name == "permuted_ink":
+            verify_word_answer(result, permuted.runs)
         arms[name] = encode_answer(packet, result)
 
     def ordered():
@@ -247,6 +252,7 @@ def fresh_row(src, packet, runtime, block, previous):
 
     emit("one_step", lambda: runtime.generate(src.png, passes=1))
     emit("four_step", lambda: runtime.generate(src.png, passes=4))
+    emit("permuted_ink", lambda: permuted.generate(src.png, passes=4))
     emit("ordered", ordered)
     emit("genuine_free", glyph)
     for k in ("word_ids", "gaps", "confidence"):
@@ -278,20 +284,26 @@ def bind_exchange(rows):
             )
 
 
-def sense_row(item, packet, runtime, lookup):
+def sense_row(item, packet, runtime, permuted, lookup):
     def native_image(h):
         raw = lookup(h)
         if packet.image(raw) != h:
             raise ValueError("Kaikki source PNG failed checksum")
         return raw
 
-    head = runtime.condition(native_image(item["head"]))
+    head_raw = native_image(item["head"])
+    head = runtime.condition(head_raw)
+    control_head = permuted.condition(head_raw)
     if len(item["candidates"]) != 2 or len(item["examples"]) != 2:
         raise ValueError("Expected paired Kaikki inputs")
     options = [native_image(c["png"]) for c in item["candidates"]]
     examples = []
     for e in item["examples"]:
-        state = runtime.condition(native_image(e["png"]))
+        query = native_image(e["png"])
+        state = runtime.condition(query)
+        control_state = permuted.condition(query)
+        control = permuted.generate_conditioned(control_state, passes=4)
+        verify_word_answer(control, permuted.runs)
         four_raw = runtime.generate_conditioned(state, passes=4)
         one_raw = runtime.generate_conditioned(state, passes=1)
         for answer in (four_raw, one_raw):
@@ -302,6 +314,10 @@ def sense_row(item, packet, runtime, lookup):
                 e,
                 free=free,
                 one_step=one,
+                permuted_ink=encode_answer(packet, control),
+                permuted_scores=[
+                    score(permuted, control_state, raw) for raw in options
+                ],
                 scores=[score(runtime, state, raw) for raw in options],
             )
         )
@@ -310,6 +326,7 @@ def sense_row(item, packet, runtime, lookup):
         head=item["head"],
         candidates=item["candidates"],
         head_scores=[score(runtime, head, raw) for raw in options],
+        head_permuted_scores=[score(permuted, control_head, raw) for raw in options],
         examples=examples,
     )
 
@@ -327,16 +344,19 @@ def validate_seal(pins):
 
 
 @torch.inference_mode()
-def freeze(fit_sha, source_sha, panel_sha):
+def freeze(fit_sha, permuted_sha, source_sha, panel_sha):
     from ilm.visual_lm.word_run_translation import WordRunTranslator
     from scripts.etym import word_translation_sources as corpus
 
-    pins = bindings(fit_sha, source_sha, panel_sha)
+    pins = bindings(fit_sha, permuted_sha, source_sha, panel_sha)
     if OUT.exists():
         return validate_seal(pins)
     fingerprint = sha256(json.dumps(pins, sort_keys=True).encode()).hexdigest()
     start = perf_counter()
     rt = WordRunTranslator.load(MODEL)
+    permuted = WordRunTranslator.load(PERMUTED)
+    if rt.runs != permuted.runs:
+        raise ValueError("Matched target-ink control changed the output inventory")
     block = BlockTranslator.load(BLOCK_MODEL)
     prior = Translator.load(CONTROL_MODEL)
     loaded = perf_counter() - start
@@ -361,7 +381,9 @@ def freeze(fit_sha, source_sha, panel_sha):
             if key != (b["id"], b["domain"], b["component"], b["png_sha256"]):
                 raise ValueError("Fresh source order or identity changed")
             rows.append(
-                ext.once(s.id, key, lambda: fresh_row(s, ext, rt, block, prior))
+                ext.once(
+                    s.id, key, lambda: fresh_row(s, ext, rt, permuted, block, prior)
+                )
             )
         if len(rows) != 128:
             raise ValueError("Incomplete external cohort")
@@ -373,7 +395,7 @@ def freeze(fit_sha, source_sha, panel_sha):
                 dev.once(
                     item["id"],
                     item,
-                    lambda: sense_row(item, dev, rt, corpus.kaikki_png),
+                    lambda: sense_row(item, dev, rt, permuted, corpus.kaikki_png),
                 )
             )
         if len(paired) != 204:
@@ -400,7 +422,7 @@ def freeze(fit_sha, source_sha, panel_sha):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("fit", "preparation", "reservation"):
+    for name in ("fit", "permuted-fit", "preparation", "reservation"):
         parser.add_argument("--" + name + "-sha256", required=True)
     args = parser.parse_args()
     torch.set_num_threads(1)
@@ -409,6 +431,11 @@ if __name__ == "__main__":
         fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
         print(
             "Verified release",
-            freeze(args.fit_sha256, args.preparation_sha256, args.reservation_sha256),
+            freeze(
+                args.fit_sha256,
+                args.permuted_fit_sha256,
+                args.preparation_sha256,
+                args.reservation_sha256,
+            ),
             flush=True,
         )
