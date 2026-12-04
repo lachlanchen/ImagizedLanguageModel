@@ -1,0 +1,59 @@
+{
+  "files": {
+    "ilm/visual_lm/usage_writer.py": "5dee2d6fdb5de6cae983f8ef41c8dc7054e35be4409e0a59fc0f37af99753a68",
+    "ilm/visual_lm/translation_writer.py": "c57491cf9606f7172f46c69fb6fe1bef33321e5249c5c92d189b7aa9b17052ee",
+    "ilm/visual_lm/translation_memory.py": "c6aa17593a7550de394a2f73f7829dcbf407d7e25b95aba2324ad20ab30f4b66",
+    "ilm/visual_lm/usage_planner.py": "d640f92c22cdf784f931331617b790c6d447de2debf534b63ac07b02ac6d516e",
+    "ilm/visual_lm/duan_page.py": "e05ded2440cd10aebb4246d7633261d79c2a999d652a9d77d28584191bad0044",
+    "scripts/write_visual_usage.py": "86fd3d68c29d30bc41f2c77df40e61e690efa45e630eec560a85244e31bda3c0",
+    "scripts/write_visual_translation.py": "6af9e2575c0b134c9625bfa854be89a47b1c92c276040d9d4984c94108bd3e3a",
+    "scripts/translate_visual_text.py": "2af77ef7cd4768b252fba0a4fcd1b49f3f1a2e6b036249c301c2f2b1f6f7f15f",
+    "scripts/etym/prepare_kaikki_chinese_senses.py": "bd52112075112d2ba6b793c39b405d5955d50a58d40b277cf90d5d2c86674b84",
+    "scripts/etym/prepare_duan_commentary.py": "67fe0a351f136c16a7e95362eea9431d60422265eabdcfb8948c75d45cfb73a2",
+    "models/visual_translation_writer/genuine/architecture.json": "4cd1d9e67511b1d8aa5034b17aedd72a179d9a19d117fa4ca3b7a36b49018e26",
+    "models/visual_translation_writer/genuine/output.json": "587ff0714f6dedb4c5a1fbb8c2ed11d516087d33588862d22e318656342c32c5",
+    "models/visual_translation_writer/genuine/ink.bin.gz": "0300836126ce456e53dc1e50202f35ab8bde430fd16ec7513d941107eba8a33e",
+    "models/visual_translation_writer/genuine/writer.safetensors": "fb83647a851642e2af2e872c12e8b3037f6bd57cb3cb6cfb413549aed562b91f",
+    "models/visual_translation_writer/memory/vectors.f16.npy": "5a491aa5a0839ef4cc395d463ca82b750ab39c96a4626d5d7ecd1e3c7b13af86",
+    "models/visual_translation_writer/memory/surfaces.json.gz": "4d3224dc5fb5f6a35731612dde2d4b3dc68ed451f479a2bee895b3057b7071be",
+    "models/visual_translation_writer/readback.json": "ac4933d97f4016029d5dde1a833db77763d859925fc77b4982e2aed2e7a0567d"
+  },
+  "student_bytes": 29160915,
+  "optional_memory_bytes": 95894905,
+  "checks": [
+    {
+      "example": "utterance",
+      "interface": "png",
+      "mode": "free",
+      "png": "0fd30f168666ef076c75c2964405b8bc62f20526d3d975ee3a86a12b53a7cab2",
+      "stop": "eos",
+      "length": 29
+    },
+    {
+      "example": "utterance",
+      "interface": "text",
+      "mode": "hybrid",
+      "png": "6ab681a5d114a0aed5bc3e17c79044aa6b934d15ce5198a3283407e4aa7e8966",
+      "stop": "eos",
+      "length": 35
+    },
+    {
+      "example": "speaking",
+      "interface": "png",
+      "mode": "free",
+      "png": "33ca36a87f2b7e1984407a5e034ef94e0423b74c488f36421703e1d221f5cdfb",
+      "stop": "eos",
+      "length": 41
+    },
+    {
+      "example": "speaking",
+      "interface": "text",
+      "mode": "hybrid",
+      "png": "a1fc396170cff8e15f900f24c07b003d665f0daa9e5183622f80e924766e2041",
+      "stop": "eos",
+      "length": 23
+    }
+  ],
+  "network_namespace": "isolated",
+  "cuda_devices": "none"
+}

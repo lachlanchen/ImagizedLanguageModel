@@ -42,11 +42,15 @@ def test_source_only_release_replays_each_arm_and_domain_exchange():
         neighbours=nearest,
         lexical=lambda x: (str(keys.index(x[0])), keys.index(x[0]), 1.0),
     )
-    sources = [SimpleNamespace(id=str(i), domain="AB"[i % 2], component=str(i),
-                               png=raw) for i, raw in enumerate(rasters)]
+    sources = [
+        SimpleNamespace(id=str(i), domain="AB"[i % 2], component=str(i), png=raw)
+        for i, raw in enumerate(rasters)
+    ]
     stream = BytesIO()
     with ZipFile(stream, "w") as archive:
-        cases, vectors = generate(sources, dict(genuine=Reader(), permuted=Reader()), bank, archive)
+        cases, vectors = generate(
+            sources, dict(genuine=Reader(), permuted=Reader()), bank, archive
+        )
     with ZipFile(stream) as archive:
         assert len(archive.namelist()) == len(rasters)
         for i, row in enumerate(cases):
@@ -67,4 +71,7 @@ def test_transcription_exposes_ambiguous_or_unknown_cells():
     k = native(raw)[0][0]
     reading = transcribe(raw, 1, {k: ["a", "а"]})
     assert reading["text"] == "a" and reading["uncertain"][0]["position"] == 0
-    assert transcribe(raw, 1, {}) == {"text": "�", "uncertain": [{"position": 0, "candidates": []}]}
+    assert transcribe(raw, 1, {}) == {
+        "text": "�",
+        "uncertain": [{"position": 0, "candidates": []}],
+    }
