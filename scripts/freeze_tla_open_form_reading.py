@@ -51,6 +51,15 @@ def authenticate(preparation_sha, roster_sha, fit_sha):
             if directory == DATA and not location.is_file():
                 continue
             pin(location, h)
+    supplement = ASSESS / "shortlist_reservation.json"
+    production = PUBLIC.parent / "tla_open_form_qwen/reservation.json"
+    pin(supplement, "7843e56f7b541ffdf79744d0c9ffb96779f339eeb706e258d6cabdf2598d062b")
+    pin(production, "6e643ad791cee2f020540bb51b552743c98542bd15243cdaa440f8b4835765cb")
+    if (
+        json.loads(supplement.read_bytes())["cases"]
+        != json.loads(production.read_bytes())["cases"]
+    ):
+        raise ValueError("The two supplemental source panels differ")
     fit = json.loads((MODEL / "fit.json").read_bytes())
     for path, sha in fit["bindings"].items():
         pin(ROOT / path, sha)
