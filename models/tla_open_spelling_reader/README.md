@@ -2,6 +2,21 @@
 
 Give the reader a word-spaced Egyptian PNG to obtain an edition lemma ID, transliteration, part of speech and grammatical gloss at each nonempty word. On a spelling it knows, the reader returns the original contextual reader’s complete word record. On a new spelling, it considers all 12,896 analyses attested in FIT. It scores the pictured signs, their order and up to two nearby pictured words on either side. The attached dictionary record describes the predicted lemma and may include several senses or an explicit missing status. [Estimator and controls](../../references/tla_open_spelling_protocol.md) · [Original contextual reader](../tla_contextual_reader/README.md)
 
+## Reading accuracy on unseen spellings
+
+The ordered reader recovered more edition lemma IDs than the unordered sign bag in both cohorts. **Nearest spelling recovered the most lemma IDs in each cohort**, so the ordered reader failed its registered requirement to outperform both controls. All six conditions preserved the complete original records on all 2,578 known-word occurrences. [Signed assessment](../../references/evidence/tla_open_form_assessment/result.json) · [Per-word scores](../../references/evidence/tla_open_form_assessment/scores.jsonl.gz)
+
+| Outcome on unseen pictured words | Development (330) | Test (331) |
+|---|---:|---:|
+| Correct lemma ID, ordered runs | 88 | 98 |
+| Correct lemma ID, nearest spelling | 111 | 114 |
+| Correct lemma ID, unordered bag | 54 | 44 |
+| Correct lemma ID, context only / frequency / original abstention | 0 / 0 / 0 | 0 / 0 / 0 |
+| Complete correct analysis, ordered runs | 37 | 34 |
+| Correct lemma ID with qualifying stored German wording, ordered runs | 25 | 36 |
+
+On development, the ordered reader gained 18 correct IDs over nearest spelling and lost 41. On test it gained 25 and lost 41. The differences with equal weight per source component were −5.96 percentage points (95% interval −10.17 to −1.39) and −4.78 points (−9.50 to −0.0083). Against the bag, the corresponding differences were +9.26 points (+4.94 to +13.60) and +15.43 points (+9.87 to +20.48). A dictionary wording here is retrieved through an ID; these scores address word reading and do not measure sentence translation. [Registered comparison and interval method](../../references/tla_open_form_assessment_protocol.md)
+
 ## Run the reader
 
 From the repository root, use Python with Pillow, NumPy and RapidFuzz. The input is a 32-pixel-high grayscale PNG of native square sign cells. White cells separate words and count toward the reported physical offsets. The following example uses a constructed six-sign strip formed by repeating the first FIT word. It exercises the unseen-spelling route and has no edition gold label. [Input PNG](fit_probe.png)
