@@ -964,3 +964,17 @@ open IlmTheory
 #print axioms IlmTheory.WordPrototype.impulse
 #print axioms IlmTheory.WordPrototype.self_coefficient
 #print axioms IlmTheory.WordPrototype.cross_coefficient
+#print axioms IlmTheory.ErasedPair.pair_and_sign_credit
+#print axioms IlmTheory.ErasedPair.optimal_sign_credit_iff
+#print axioms IlmTheory.ErasedPair.marginal_product_best
+#print axioms IlmTheory.ErasedPair.marginal_pair_map_iff
+#print axioms IlmTheory.ErasedPair.marginal_pair_regret_le_half
+#print axioms IlmTheory.ErasedPair.half_regret_sharp
+#print axioms IlmTheory.ErasedPair.motor_rows_sum
+#print axioms IlmTheory.ErasedPair.motor_log_pair
+#print axioms IlmTheory.ErasedPair.motor_cross_odds
+#print axioms IlmTheory.ErasedPair.motor_independent_iff
+#print axioms IlmTheory.ErasedPair.row_peak_map_iff
+#print axioms IlmTheory.ErasedPair.logscore_pair_regret
+#print axioms IlmTheory.ErasedPair.uniform_logscore_oscillation
+#print axioms IlmTheory.ErasedPair.source_pair_ceiling

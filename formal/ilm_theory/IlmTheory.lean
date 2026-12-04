@@ -68,3 +68,4 @@ import IlmTheory.RetrievedTranslation
 import IlmTheory.OrderedBlock
 import IlmTheory.MaskedWord
 import IlmTheory.WordPrototype
+import IlmTheory.ErasedPair

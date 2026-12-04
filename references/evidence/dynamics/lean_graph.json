@@ -7567,6 +7567,118 @@
    "doc": "",
    "statement": "theorem cross_coefficient (F : Words w f) (j i : Fin w) (h : i ≠ j) (v : Fin d → ℝ) (k : Fin d) : (((1 : Words w w) + F * F.transpose) * atWord j v) i k = (∑ a, F i a * F j a) * v k",
    "audited": true
+  },
+  {
+   "id": "pair_and_sign_credit",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "Exact-pair risk and expected number of correct signs, computed from the same conditional joint law.",
+   "statement": "theorem pair_and_sign_credit [DecidableEq A] [DecidableEq B] (p : A → B → ℝ) (total : ∑ a, ∑ b, p a b = 1) (i : A) (j : B) : (∑ a, ∑ b, if (a,b) = (i,j) then 0 else p a b) = 1 - p i j ∧ (∑ a, ∑ b, ((if a = i then p a b else 0) + (if b = j then p a b else 0))) = leftMass p i + rightMass p j",
+   "audited": true
+  },
+  {
+   "id": "optimal_sign_credit_iff",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem optimal_sign_credit_iff (p : A → B → ℝ) (i : A) (j : B) : Best (fun z : A × B => leftMass p z.1 + rightMass p z.2) (i,j) ↔ Best (leftMass p) i ∧ Best (rightMass p) j",
+   "audited": true
+  },
+  {
+   "id": "marginal_product_best",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem marginal_product_best (p : A → B → ℝ) (hp : ∀ a b, 0 ≤ p a b) (i : A) (j : B) (hl : Best (leftMass p) i) (hr : Best (rightMass p) j) : Best (independentMass p) (i,j)",
+   "audited": true
+  },
+  {
+   "id": "marginal_pair_map_iff",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "In particular apply this to the pair of marginal modes. Independence suffices, and dependence is allowed up to the product-mass lead over each rival.",
+   "statement": "theorem marginal_pair_map_iff (p : A → B → ℝ) (m : A × B) : Best (fun z : A × B => p z.1 z.2) m ↔ ∀ z, interaction p z - interaction p m ≤ independentMass p m - independentMass p z",
+   "audited": true
+  },
+  {
+   "id": "marginal_pair_regret_le_half",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "A pair with more than half the mass forces both unique marginal modes. Thus even for a non-independent law the excess exact-pair risk of *any* pair of marginal modes is at most one half.",
+   "statement": "theorem marginal_pair_regret_le_half [DecidableEq A] [DecidableEq B] (p : A → B → ℝ) (hp : ∀ a b, 0 ≤ p a b) (total : ∑ a, ∑ b, p a b = 1) (i : A) (j : B) (hl : Best (leftMass p) i) (hr : Best (rightMass p) j) (a : A) (b : B) : p a b - p i j ≤ 1/2",
+   "audited": true
+  },
+  {
+   "id": "half_regret_sharp",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem half_regret_sharp (ε : ℝ) (he : 0 < ε) (small : ε < 1/6) : let p",
+   "audited": true
+  },
+  {
+   "id": "motor_rows_sum",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "Each conditional row normalizes separately over the entire second alphabet. The marginal on the first sign is exactly its softmax.",
+   "statement": "theorem motor_rows_sum [Nonempty A] [Nonempty B] (u : A → ℝ) (v : A → B → ℝ) : (∀ a, leftMass (pairMass u v) a = Attention.weight u a) ∧ (∑ a, ∑ b, pairMass u v a b) = 1",
+   "audited": true
+  },
+  {
+   "id": "motor_log_pair",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "The first partition is common; the second partition depends on the first choice and must survive comparisons between different rows.",
+   "statement": "theorem motor_log_pair [Nonempty A] [Nonempty B] (u : A → ℝ) (v : A → B → ℝ) (a : A) (b : B) : Real.log (pairMass u v a b) = (u a + v a b - logPartition (v a)) - logPartition u",
+   "audited": true
+  },
+  {
+   "id": "motor_cross_odds",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "The interaction in log odds is the dot product of the two embedding contrasts. Both unary heads and both levels of normalization cancel.",
+   "statement": "theorem motor_cross_odds [Nonempty A] [Nonempty B] (u : A → ℝ) (v : B → ℝ) (l : A → Fin 16 → ℝ) (r : B → Fin 16 → ℝ) (a c : A) (b d : B) : let logP",
+   "audited": true
+  },
+  {
+   "id": "motor_independent_iff",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "First and second signs under this motor are independent exactly when all crossed embedding contrasts vanish. Whole tables can be nonzero in this case.",
+   "statement": "theorem motor_independent_iff [Nonempty A] [Nonempty B] (u : A → ℝ) (v : B → ℝ) (l : A → Fin 16 → ℝ) (r : B → Fin 16 → ℝ) : let p",
+   "audited": true
+  },
+  {
+   "id": "row_peak_map_iff",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "Test any proposed pair, in particular the pair of marginal modes. Its second sign must maximize the given conditional row, and that row must win on first logit plus its largest *normalized* second log-probability.",
+   "statement": "theorem row_peak_map_iff [Nonempty A] [Nonempty B] (u : A → ℝ) (v : A → B → ℝ) (winner : A → B) (hw : ∀ a, Best (v a) (winner a)) (i : A) (j : B) : Best (fun z : A × B => pairMass u v z.1 z.2) (i,j) ↔ Best (v i) j ∧ Best (fun a => u a + v a (winner a) - logPartition (v a)) i",
+   "audited": true
+  },
+  {
+   "id": "logscore_pair_regret",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "Excess exact-match risk under a positive reference law when the predicted pair score maximizes an approximate log mass. D bounds oscillation of score error, so a shared intercept has no effect.",
+   "statement": "theorem logscore_pair_regret {Y : Type*} [Fintype Y] [Nonempty Y] [DecidableEq Y] (p s : Y → ℝ) (positive : ∀ y, 0 < p y) (total : ∑ y, p y = 1) (j : Y) (best : Best s j) (D : ℝ) (err : OrderedBlock.oscillation (fun y => s y - Real.log (p y)) ≤ D) (i : Y) : p i ≤ Real.exp D * p j ∧ p i - p j ≤ (Real.exp D - 1) / (Real.exp D + 1)",
+   "audited": true
+  },
+  {
+   "id": "uniform_logscore_oscillation",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem uniform_logscore_oscillation {Y : Type*} [Fintype Y] [Nonempty Y] (truth score : Y → ℝ) (offset ε : ℝ) (h : ∀ y, |score y - truth y - offset| ≤ ε) : OrderedBlock.oscillation (fun y => score y - truth y) ≤ 2*ε",
+   "audited": true
+  },
+  {
+   "id": "source_pair_ceiling",
+   "module": "ErasedPair",
+   "kind": "theorem",
+   "doc": "The maximum achievable exact count sums the largest addressable pair count within each visible-source class. Unknowns stay in the denominator. Different full contexts with identical surviving ink share one decision.",
+   "statement": "theorem source_pair_ceiling (observe : I → O) (ink : K → S) (target : I → S × S) : let ok",
+   "audited": true
   }
  ],
  "edges": [
@@ -9733,9 +9845,69 @@
   {
    "source": "impulse",
    "target": "cross_coefficient"
+  },
+  {
+   "source": "minority_lt",
+   "target": "marginal_pair_regret_le_half"
+  },
+  {
+   "source": "weight_sum",
+   "target": "motor_rows_sum"
+  },
+  {
+   "source": "weight_pos",
+   "target": "motor_log_pair"
+  },
+  {
+   "source": "motor_log_pair",
+   "target": "motor_cross_odds"
+  },
+  {
+   "source": "motor_cross_odds",
+   "target": "motor_independent_iff"
+  },
+  {
+   "source": "motor_rows_sum",
+   "target": "motor_independent_iff"
+  },
+  {
+   "source": "weight_pos",
+   "target": "motor_independent_iff"
+  },
+  {
+   "source": "weight_shift",
+   "target": "motor_independent_iff"
+  },
+  {
+   "source": "weight_sum",
+   "target": "motor_independent_iff"
+  },
+  {
+   "source": "motor_log_pair",
+   "target": "row_peak_map_iff"
+  },
+  {
+   "source": "weight_pos",
+   "target": "row_peak_map_iff"
+  },
+  {
+   "source": "oscillation_le_iff",
+   "target": "logscore_pair_regret"
+  },
+  {
+   "source": "oscillation_le_iff",
+   "target": "uniform_logscore_oscillation"
+  },
+  {
+   "source": "ceiling_attained",
+   "target": "source_pair_ceiling"
+  },
+  {
+   "source": "successes_le_ceiling",
+   "target": "source_pair_ceiling"
   }
  ],
- "audited": 946,
+ "audited": 960,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9806,6 +9978,7 @@
   "RetrievedTranslation",
   "OrderedBlock",
   "MaskedWord",
-  "WordPrototype"
+  "WordPrototype",
+  "ErasedPair"
  ]
 }
