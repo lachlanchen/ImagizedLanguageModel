@@ -1,0 +1,59 @@
+{
+  "cpu": [
+    23
+  ],
+  "source": "HD34/0",
+  "account": "34.1",
+  "scope": "illustrative full fit",
+  "sign_model_sha256": "7af775ea19fb3225d561165277673b9ee683a1079ee33e161d272f028e4ebb25",
+  "model_bytes": 29977,
+  "additional_source_bytes": 1999,
+  "files": {
+    "models/hyz_factual_reader/optical_topic.json": {
+      "bytes": 478,
+      "sha256": "0eba4e498cfad647b083460f0f72e9558eb6ebfdc9834702f7bb0dbf132c7d1f"
+    },
+    "models/hyz_factual_reader/optical_topic.json.gz": {
+      "bytes": 29499,
+      "sha256": "640788f8c2de312cede8a2825b718e1a75a0b6678f3379ae69b369c2679286af"
+    },
+    "ilm/hyz_optical_topic.py": {
+      "bytes": 1403,
+      "sha256": "b4c08e5d1977c63895ee274b38337ea9d11d57ea1d62967640eea811cf4e6f31"
+    },
+    "scripts/read_hyz_topic.py": {
+      "bytes": 596,
+      "sha256": "b41b401241e1a97e7d586402033bba6d253a5eea0bb2b98da195539047497cfb"
+    }
+  },
+  "checks": {
+    "facsimile": {
+      "args": [
+        "-m",
+        "scripts.read_hyz_topic",
+        "--view",
+        "facsimile",
+        "--source",
+        "models/hyz_factual_reader/examples/hd34_group0/facsimile.png"
+      ],
+      "seconds": 2.120581707917154,
+      "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+      "answer": "ritual",
+      "output_sha256": "f29b272f8753caf46f5616841141cca501a2fe3f21734cfaa9f1435d44474049"
+    },
+    "rubbing": {
+      "args": [
+        "-m",
+        "scripts.read_hyz_topic",
+        "--view",
+        "rubbing",
+        "--source",
+        "models/hyz_factual_reader/examples/hd34_group0/rubbing.png"
+      ],
+      "seconds": 2.336776092648506,
+      "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+      "answer": "ritual",
+      "output_sha256": "a58714a2b43bb38c47ad17c497c32e9b0debd5eae0004ab5457248f966a5e176"
+    }
+  }
+}

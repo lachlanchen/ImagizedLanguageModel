@@ -1,0 +1,1350 @@
+{
+  "verification": "two first held source rows and first numeric aligned factual account",
+  "cpu": [
+    23
+  ],
+  "python": "3.10.13",
+  "platform": "Linux-6.17.0-1032-oem-x86_64-with-glibc2.39",
+  "numpy": "2.2.6",
+  "torch": "2.11.0+cu130",
+  "effective_torch_threads": 1,
+  "visible_gpu_devices": "",
+  "verifier_sha256": "137edcba75bf256f328045199c676e99cdd74fe639574374e2099958f4785138",
+  "bindings": {
+    "models/oracle_account_reader/fit.json": "7af775ea19fb3225d561165277673b9ee683a1079ee33e161d272f028e4ebb25",
+    "models/hyz_factual_reader/fit.json": "c4b9d6d72affe9b063ffa10196c452ae03e5fb6fabea7aacf41242f7d39b5349",
+    "references/evidence/oracle_account_reading/freeze.json": "ea7f05f57df54cac48f910c7aa6b593e471da7679049c158b5736dabbab6a3f0",
+    "references/evidence/hyz_pictured_facts/freeze.json": "573b6ee6b6b34f30f0fe4a633651c27bd80b8802848f92f311cbb3f1d6ddd177",
+    "references/evidence/schwartz_proposition/features.jsonl.gz": "d1c11eb65a8d4c22bafbe44eea7bd45dece1558021aa11a119be66174c788a89",
+    "models/oracle_account_reader/transitions.npz": "ee44396b0b4ad1f0a545694d9816626c1ea818745153563fe77ca2a31328c651",
+    "models/oracle_account_reader/signs.safetensors": "15ef4f34e32fec2439391980845405faf9abf95abf946967e8a2d2c21266151b",
+    "models/oracle_account_reader/labels.json.gz": "3591b4202e9988d5444a02499258867f8b0bb0d0e7035fe17025a7af5e84e75f",
+    "models/hyz_factual_reader/facts.json.gz": "0b973d75d2000b7081fa5daa1e67667a2c1097143afddb02453108353d8cd2e0",
+    "references/evidence/oracle_account_data/heji.sources.jsonl.gz": "4f7b66f00c6f9e0e7929ab85946ef9fd87a6d4c166ab97db3cdcb4021c577c3e",
+    "references/evidence/oracle_account_reading/heji.emissions.jsonl.gz": "00f4503cc026a481868d00b05d1951928f4b639b2d67a2b88b16907309ffd556",
+    "artifacts/oracle_account_probabilities/heji.zip": "78b60ab96528fa542fe1adb2efbcf9e592c2c45c876b9021ea4f47388678fb9e",
+    "references/evidence/oracle_account_data/huadong.sources.jsonl.gz": "1437f1a79ad12de3cf935324b3791a21366cfb0db525f05eab704ac2cc7f76a8",
+    "references/evidence/oracle_account_reading/huadong.emissions.jsonl.gz": "674a641cdd9e0fd39658f35dfea5e0b251537c71d3f20fc65230a795d95e1feb",
+    "artifacts/oracle_account_probabilities/huadong.zip": "6d01d4c99b8603ba1a75111ce56fb993616c63c48e66413a5749ab2c91d49f57"
+  },
+  "footprint": {
+    "sign_model": {
+      "files": {
+        "models/oracle_account_reader/fit.json": 4602,
+        "models/oracle_account_reader/labels.json.gz": 23248,
+        "models/oracle_account_reader/signs.safetensors": 2670868,
+        "models/oracle_account_reader/transitions.npz": 25386
+      },
+      "bytes": 2724104
+    },
+    "additional_fact_model": {
+      "files": {
+        "models/hyz_factual_reader/facts.json.gz": 1379361,
+        "models/hyz_factual_reader/fit.json": 326
+      },
+      "bytes": 1379687
+    },
+    "sign_algorithm": {
+      "files": {
+        "ilm/__init__.py": 14,
+        "ilm/oracle_account_reader.py": 5360,
+        "scripts/read_oracle_account.py": 1914
+      },
+      "bytes": 7288
+    },
+    "full_fact_algorithm": {
+      "files": {
+        "ilm/__init__.py": 14,
+        "ilm/oracle_account_reader.py": 5360,
+        "ilm/hyz_factual_reader.py": 6296,
+        "scripts/read_hyz_fact.py": 724
+      },
+      "bytes": 12394
+    },
+    "additional_fact_algorithm": {
+      "files": {
+        "ilm/hyz_factual_reader.py": 6296,
+        "scripts/read_hyz_fact.py": 724
+      },
+      "bytes": 7020
+    },
+    "sign_dependencies": {
+      "direct": [
+        "numpy",
+        "pillow",
+        "safetensors",
+        "scipy",
+        "torch"
+      ],
+      "installed": {
+        "cuda-bindings": {
+          "version": "13.2.0",
+          "inventory": "wheel RECORD",
+          "files": 93,
+          "absent_manifest_paths": 0,
+          "bytes": 23995027,
+          "required_extras": []
+        },
+        "cuda-pathfinder": {
+          "version": "1.5.2",
+          "inventory": "wheel RECORD",
+          "files": 63,
+          "absent_manifest_paths": 0,
+          "bytes": 249258,
+          "required_extras": []
+        },
+        "cuda-toolkit": {
+          "version": "13.0.2",
+          "inventory": "wheel RECORD",
+          "files": 4,
+          "absent_manifest_paths": 0,
+          "bytes": 9855,
+          "required_extras": [
+            "cublas",
+            "cudart",
+            "cufft",
+            "cufile",
+            "cupti",
+            "curand",
+            "cusolver",
+            "cusparse",
+            "nvjitlink",
+            "nvrtc",
+            "nvtx"
+          ]
+        },
+        "filelock": {
+          "version": "3.29.4",
+          "inventory": "wheel RECORD",
+          "files": 34,
+          "absent_manifest_paths": 0,
+          "bytes": 254188,
+          "required_extras": []
+        },
+        "fsspec": {
+          "version": "2024.3.1",
+          "inventory": "wheel RECORD",
+          "files": 104,
+          "absent_manifest_paths": 0,
+          "bytes": 1168878,
+          "required_extras": []
+        },
+        "jinja2": {
+          "version": "3.1.4",
+          "inventory": "wheel RECORD",
+          "files": 57,
+          "absent_manifest_paths": 0,
+          "bytes": 921053,
+          "required_extras": []
+        },
+        "markupsafe": {
+          "version": "2.1.5",
+          "inventory": "wheel RECORD",
+          "files": 14,
+          "absent_manifest_paths": 0,
+          "bytes": 83300,
+          "required_extras": []
+        },
+        "mpmath": {
+          "version": "1.3.0",
+          "inventory": "wheel RECORD",
+          "files": 180,
+          "absent_manifest_paths": 0,
+          "bytes": 3622513,
+          "required_extras": []
+        },
+        "networkx": {
+          "version": "3.4.2",
+          "inventory": "wheel RECORD",
+          "files": 1149,
+          "absent_manifest_paths": 0,
+          "bytes": 12005739,
+          "required_extras": []
+        },
+        "numpy": {
+          "version": "2.2.6",
+          "inventory": "wheel RECORD",
+          "files": 1497,
+          "absent_manifest_paths": 0,
+          "bytes": 66345695,
+          "required_extras": []
+        },
+        "nvidia-cublas": {
+          "version": "13.1.0.3",
+          "inventory": "wheel RECORD",
+          "files": 15,
+          "absent_manifest_paths": 0,
+          "bytes": 597132557,
+          "required_extras": []
+        },
+        "nvidia-cuda-cupti": {
+          "version": "13.0.85",
+          "inventory": "wheel RECORD",
+          "files": 48,
+          "absent_manifest_paths": 0,
+          "bytes": 45234086,
+          "required_extras": []
+        },
+        "nvidia-cuda-nvrtc": {
+          "version": "13.0.88",
+          "inventory": "wheel RECORD",
+          "files": 11,
+          "absent_manifest_paths": 0,
+          "bytes": 228019648,
+          "required_extras": []
+        },
+        "nvidia-cuda-runtime": {
+          "version": "13.0.96",
+          "inventory": "wheel RECORD",
+          "files": 100,
+          "absent_manifest_paths": 0,
+          "bytes": 7252062,
+          "required_extras": []
+        },
+        "nvidia-cudnn-cu13": {
+          "version": "9.19.0.56",
+          "inventory": "wheel RECORD",
+          "files": 28,
+          "absent_manifest_paths": 0,
+          "bytes": 493809194,
+          "required_extras": []
+        },
+        "nvidia-cufft": {
+          "version": "12.0.0.61",
+          "inventory": "wheel RECORD",
+          "files": 12,
+          "absent_manifest_paths": 0,
+          "bytes": 287646370,
+          "required_extras": []
+        },
+        "nvidia-cufile": {
+          "version": "1.15.1.6",
+          "inventory": "wheel RECORD",
+          "files": 9,
+          "absent_manifest_paths": 0,
+          "bytes": 3321622,
+          "required_extras": []
+        },
+        "nvidia-curand": {
+          "version": "10.4.0.35",
+          "inventory": "wheel RECORD",
+          "files": 24,
+          "absent_manifest_paths": 0,
+          "bytes": 134866771,
+          "required_extras": []
+        },
+        "nvidia-cusolver": {
+          "version": "12.0.4.66",
+          "inventory": "wheel RECORD",
+          "files": 14,
+          "absent_manifest_paths": 0,
+          "bytes": 245428082,
+          "required_extras": []
+        },
+        "nvidia-cusparse": {
+          "version": "12.6.3.3",
+          "inventory": "wheel RECORD",
+          "files": 9,
+          "absent_manifest_paths": 0,
+          "bytes": 162926678,
+          "required_extras": []
+        },
+        "nvidia-cusparselt-cu13": {
+          "version": "0.8.0",
+          "inventory": "wheel RECORD",
+          "files": 8,
+          "absent_manifest_paths": 0,
+          "bytes": 233662776,
+          "required_extras": []
+        },
+        "nvidia-nccl-cu13": {
+          "version": "2.28.9",
+          "inventory": "wheel RECORD",
+          "files": 51,
+          "absent_manifest_paths": 0,
+          "bytes": 218295565,
+          "required_extras": []
+        },
+        "nvidia-nvjitlink": {
+          "version": "13.0.88",
+          "inventory": "wheel RECORD",
+          "files": 8,
+          "absent_manifest_paths": 0,
+          "bytes": 98885825,
+          "required_extras": []
+        },
+        "nvidia-nvshmem-cu13": {
+          "version": "3.4.5",
+          "inventory": "wheel RECORD",
+          "files": 65,
+          "absent_manifest_paths": 0,
+          "bytes": 80816818,
+          "required_extras": []
+        },
+        "nvidia-nvtx": {
+          "version": "13.0.85",
+          "inventory": "wheel RECORD",
+          "files": 42,
+          "absent_manifest_paths": 0,
+          "bytes": 590442,
+          "required_extras": []
+        },
+        "pillow": {
+          "version": "10.4.0",
+          "inventory": "wheel RECORD",
+          "files": 229,
+          "absent_manifest_paths": 0,
+          "bytes": 15226950,
+          "required_extras": []
+        },
+        "safetensors": {
+          "version": "0.4.3",
+          "inventory": "wheel RECORD",
+          "files": 22,
+          "absent_manifest_paths": 0,
+          "bytes": 4522726,
+          "required_extras": []
+        },
+        "scipy": {
+          "version": "1.15.3",
+          "inventory": "wheel RECORD",
+          "files": 2337,
+          "absent_manifest_paths": 0,
+          "bytes": 136348058,
+          "required_extras": []
+        },
+        "setuptools": {
+          "version": "78.1.1",
+          "inventory": "conda manifest",
+          "files": 871,
+          "absent_manifest_paths": 0,
+          "bytes": 7394312,
+          "required_extras": []
+        },
+        "sympy": {
+          "version": "1.14.0",
+          "inventory": "wheel RECORD",
+          "files": 3105,
+          "absent_manifest_paths": 0,
+          "bytes": 51101240,
+          "required_extras": []
+        },
+        "torch": {
+          "version": "2.11.0",
+          "inventory": "wheel RECORD",
+          "files": 14074,
+          "absent_manifest_paths": 0,
+          "bytes": 1167055474,
+          "required_extras": []
+        },
+        "triton": {
+          "version": "3.6.0",
+          "inventory": "wheel RECORD",
+          "files": 468,
+          "absent_manifest_paths": 0,
+          "bytes": 669340106,
+          "required_extras": []
+        },
+        "typing-extensions": {
+          "version": "4.15.0",
+          "inventory": "wheel RECORD",
+          "files": 7,
+          "absent_manifest_paths": 0,
+          "bytes": 293892,
+          "required_extras": []
+        }
+      },
+      "unavailable": [],
+      "direct_unique_bytes": 1389498903,
+      "closure_unique_bytes": 4997826760,
+      "paths": 24752
+    },
+    "fact_dependencies": {
+      "direct": [
+        "numpy",
+        "pillow",
+        "rapidfuzz",
+        "safetensors",
+        "scipy",
+        "torch"
+      ],
+      "installed": {
+        "cuda-bindings": {
+          "version": "13.2.0",
+          "inventory": "wheel RECORD",
+          "files": 93,
+          "absent_manifest_paths": 0,
+          "bytes": 23995027,
+          "required_extras": []
+        },
+        "cuda-pathfinder": {
+          "version": "1.5.2",
+          "inventory": "wheel RECORD",
+          "files": 63,
+          "absent_manifest_paths": 0,
+          "bytes": 249258,
+          "required_extras": []
+        },
+        "cuda-toolkit": {
+          "version": "13.0.2",
+          "inventory": "wheel RECORD",
+          "files": 4,
+          "absent_manifest_paths": 0,
+          "bytes": 9855,
+          "required_extras": [
+            "cublas",
+            "cudart",
+            "cufft",
+            "cufile",
+            "cupti",
+            "curand",
+            "cusolver",
+            "cusparse",
+            "nvjitlink",
+            "nvrtc",
+            "nvtx"
+          ]
+        },
+        "filelock": {
+          "version": "3.29.4",
+          "inventory": "wheel RECORD",
+          "files": 34,
+          "absent_manifest_paths": 0,
+          "bytes": 254188,
+          "required_extras": []
+        },
+        "fsspec": {
+          "version": "2024.3.1",
+          "inventory": "wheel RECORD",
+          "files": 104,
+          "absent_manifest_paths": 0,
+          "bytes": 1168878,
+          "required_extras": []
+        },
+        "jinja2": {
+          "version": "3.1.4",
+          "inventory": "wheel RECORD",
+          "files": 57,
+          "absent_manifest_paths": 0,
+          "bytes": 921053,
+          "required_extras": []
+        },
+        "markupsafe": {
+          "version": "2.1.5",
+          "inventory": "wheel RECORD",
+          "files": 14,
+          "absent_manifest_paths": 0,
+          "bytes": 83300,
+          "required_extras": []
+        },
+        "mpmath": {
+          "version": "1.3.0",
+          "inventory": "wheel RECORD",
+          "files": 180,
+          "absent_manifest_paths": 0,
+          "bytes": 3622513,
+          "required_extras": []
+        },
+        "networkx": {
+          "version": "3.4.2",
+          "inventory": "wheel RECORD",
+          "files": 1149,
+          "absent_manifest_paths": 0,
+          "bytes": 12005739,
+          "required_extras": []
+        },
+        "numpy": {
+          "version": "2.2.6",
+          "inventory": "wheel RECORD",
+          "files": 1497,
+          "absent_manifest_paths": 0,
+          "bytes": 66345695,
+          "required_extras": []
+        },
+        "nvidia-cublas": {
+          "version": "13.1.0.3",
+          "inventory": "wheel RECORD",
+          "files": 15,
+          "absent_manifest_paths": 0,
+          "bytes": 597132557,
+          "required_extras": []
+        },
+        "nvidia-cuda-cupti": {
+          "version": "13.0.85",
+          "inventory": "wheel RECORD",
+          "files": 48,
+          "absent_manifest_paths": 0,
+          "bytes": 45234086,
+          "required_extras": []
+        },
+        "nvidia-cuda-nvrtc": {
+          "version": "13.0.88",
+          "inventory": "wheel RECORD",
+          "files": 11,
+          "absent_manifest_paths": 0,
+          "bytes": 228019648,
+          "required_extras": []
+        },
+        "nvidia-cuda-runtime": {
+          "version": "13.0.96",
+          "inventory": "wheel RECORD",
+          "files": 100,
+          "absent_manifest_paths": 0,
+          "bytes": 7252062,
+          "required_extras": []
+        },
+        "nvidia-cudnn-cu13": {
+          "version": "9.19.0.56",
+          "inventory": "wheel RECORD",
+          "files": 28,
+          "absent_manifest_paths": 0,
+          "bytes": 493809194,
+          "required_extras": []
+        },
+        "nvidia-cufft": {
+          "version": "12.0.0.61",
+          "inventory": "wheel RECORD",
+          "files": 12,
+          "absent_manifest_paths": 0,
+          "bytes": 287646370,
+          "required_extras": []
+        },
+        "nvidia-cufile": {
+          "version": "1.15.1.6",
+          "inventory": "wheel RECORD",
+          "files": 9,
+          "absent_manifest_paths": 0,
+          "bytes": 3321622,
+          "required_extras": []
+        },
+        "nvidia-curand": {
+          "version": "10.4.0.35",
+          "inventory": "wheel RECORD",
+          "files": 24,
+          "absent_manifest_paths": 0,
+          "bytes": 134866771,
+          "required_extras": []
+        },
+        "nvidia-cusolver": {
+          "version": "12.0.4.66",
+          "inventory": "wheel RECORD",
+          "files": 14,
+          "absent_manifest_paths": 0,
+          "bytes": 245428082,
+          "required_extras": []
+        },
+        "nvidia-cusparse": {
+          "version": "12.6.3.3",
+          "inventory": "wheel RECORD",
+          "files": 9,
+          "absent_manifest_paths": 0,
+          "bytes": 162926678,
+          "required_extras": []
+        },
+        "nvidia-cusparselt-cu13": {
+          "version": "0.8.0",
+          "inventory": "wheel RECORD",
+          "files": 8,
+          "absent_manifest_paths": 0,
+          "bytes": 233662776,
+          "required_extras": []
+        },
+        "nvidia-nccl-cu13": {
+          "version": "2.28.9",
+          "inventory": "wheel RECORD",
+          "files": 51,
+          "absent_manifest_paths": 0,
+          "bytes": 218295565,
+          "required_extras": []
+        },
+        "nvidia-nvjitlink": {
+          "version": "13.0.88",
+          "inventory": "wheel RECORD",
+          "files": 8,
+          "absent_manifest_paths": 0,
+          "bytes": 98885825,
+          "required_extras": []
+        },
+        "nvidia-nvshmem-cu13": {
+          "version": "3.4.5",
+          "inventory": "wheel RECORD",
+          "files": 65,
+          "absent_manifest_paths": 0,
+          "bytes": 80816818,
+          "required_extras": []
+        },
+        "nvidia-nvtx": {
+          "version": "13.0.85",
+          "inventory": "wheel RECORD",
+          "files": 42,
+          "absent_manifest_paths": 0,
+          "bytes": 590442,
+          "required_extras": []
+        },
+        "pillow": {
+          "version": "10.4.0",
+          "inventory": "wheel RECORD",
+          "files": 229,
+          "absent_manifest_paths": 0,
+          "bytes": 15226950,
+          "required_extras": []
+        },
+        "rapidfuzz": {
+          "version": "3.14.5",
+          "inventory": "wheel RECORD",
+          "files": 105,
+          "absent_manifest_paths": 0,
+          "bytes": 12156161,
+          "required_extras": []
+        },
+        "safetensors": {
+          "version": "0.4.3",
+          "inventory": "wheel RECORD",
+          "files": 22,
+          "absent_manifest_paths": 0,
+          "bytes": 4522726,
+          "required_extras": []
+        },
+        "scipy": {
+          "version": "1.15.3",
+          "inventory": "wheel RECORD",
+          "files": 2337,
+          "absent_manifest_paths": 0,
+          "bytes": 136348058,
+          "required_extras": []
+        },
+        "setuptools": {
+          "version": "78.1.1",
+          "inventory": "conda manifest",
+          "files": 871,
+          "absent_manifest_paths": 0,
+          "bytes": 7394312,
+          "required_extras": []
+        },
+        "sympy": {
+          "version": "1.14.0",
+          "inventory": "wheel RECORD",
+          "files": 3105,
+          "absent_manifest_paths": 0,
+          "bytes": 51101240,
+          "required_extras": []
+        },
+        "torch": {
+          "version": "2.11.0",
+          "inventory": "wheel RECORD",
+          "files": 14074,
+          "absent_manifest_paths": 0,
+          "bytes": 1167055474,
+          "required_extras": []
+        },
+        "triton": {
+          "version": "3.6.0",
+          "inventory": "wheel RECORD",
+          "files": 468,
+          "absent_manifest_paths": 0,
+          "bytes": 669340106,
+          "required_extras": []
+        },
+        "typing-extensions": {
+          "version": "4.15.0",
+          "inventory": "wheel RECORD",
+          "files": 7,
+          "absent_manifest_paths": 0,
+          "bytes": 293892,
+          "required_extras": []
+        }
+      },
+      "unavailable": [],
+      "direct_unique_bytes": 1401655064,
+      "closure_unique_bytes": 5009982921,
+      "paths": 24857
+    }
+  },
+  "sign": [
+    {
+      "collection": "heji",
+      "id": "H2/0",
+      "view": "facsimile",
+      "positions": 7,
+      "classes": 1541,
+      "probability_member": "H2/0/facsimile/context.npy",
+      "probability_sha256": "1e41ef2d84600780c1703d5bbe4196368ca654da9acbdde3b3335509299e5757",
+      "png": "models/oracle_account_reader/examples/heji/facsimile.png",
+      "source_sha256": "f70e850b62b64d9a2b2927e89f233af160226ac9f0662fe1fa982e12105d83d8",
+      "ids": [
+        "9xhq4zclpe",
+        "ve0ebxq620",
+        "55qv0winah",
+        "qmvfvw99v9",
+        "52a130pcmy",
+        "xkubtjk815",
+        "8gxzzbv7w8"
+      ],
+      "json_sha256": "c69c3ce26a660426fa82c54c7458c0f6e696e84429982c7d686e9946a1624fa3",
+      "html_sha256": "ffe81376f3779a2b28cdc856a7f6ee50ffd3bcb9d47b16e999d1949f099bed05",
+      "cold_cli_seconds": 1.8221533270552754,
+      "warm_api_seconds": [
+        0.006869565695524216,
+        0.007096859626471996,
+        0.006720585748553276,
+        0.0075265225023031235,
+        0.006619195453822613,
+        0.00671587698161602,
+        0.0064773233607411385
+      ]
+    },
+    {
+      "collection": "heji",
+      "id": "H2/0",
+      "view": "rubbing",
+      "positions": 7,
+      "classes": 1541,
+      "probability_member": "H2/0/rubbing/context.npy",
+      "probability_sha256": "523f7ef9aa1175aa724b722ccabc9cb21d510ac1b02efb4333416fe14cd822c0",
+      "png": "models/oracle_account_reader/examples/heji/rubbing.png",
+      "source_sha256": "a4fb05ec2a1dd8eca0f93460fc9b3c68b12f38199d11b0c209f0c3eddf824cc2",
+      "ids": [
+        "9xhq4zclpe",
+        "ve0ebxq620",
+        "h2mhpxskhk",
+        "qmvfvw99v9",
+        "52a130pcmy",
+        "xkubtjk815",
+        "jjm889wxay"
+      ],
+      "json_sha256": "66f00f93366b90c26764d7ed274fe33a47588250520eb7583d61c1464cc3e506",
+      "html_sha256": "dbe165100829ecda25f1619cd720d71d9179884faf687c8672be4d9e37791f3f",
+      "cold_cli_seconds": 1.8674098728224635,
+      "warm_api_seconds": [
+        0.007526717148721218,
+        0.0071896743029356,
+        0.008099924772977829,
+        0.007112087681889534,
+        0.00722930021584034,
+        0.007556751370429993,
+        0.007986504584550858
+      ]
+    },
+    {
+      "collection": "huadong",
+      "id": "HD102/0",
+      "view": "facsimile",
+      "positions": 9,
+      "classes": 1541,
+      "probability_member": "HD102/0/facsimile/context.npy",
+      "probability_sha256": "2d0f69f8fc69f48772d3ba1b8954e0c43781f32b3bfafec138886e5409619196",
+      "png": "models/oracle_account_reader/examples/huadong/facsimile.png",
+      "source_sha256": "67b7fb6051e8ca571f60064ccdd3d8819f254cab3a8a201b3205b14bb203ada0",
+      "ids": [
+        "89m3dkhxyy",
+        "h0gzv3styy",
+        "dhewuxyotl",
+        "iuzkqe17tf",
+        "8lxqk97zyh",
+        "c40r3zyq5t",
+        "fmdym8mxmv",
+        "rdt31ynd6t",
+        "tyazlz2ugv"
+      ],
+      "json_sha256": "1cd6934992a3c431c73eee1958b547981b6c8852498ae924c81a70bf0fc4ca54",
+      "html_sha256": "4e5bae57a35dd7c22eedc25a83cd810a49ae713c73d8858a4a326b667f1f7fdb",
+      "cold_cli_seconds": 1.8582360595464706,
+      "warm_api_seconds": [
+        0.007922939024865627,
+        0.009895008988678455,
+        0.010083182714879513,
+        0.008295380510389805,
+        0.008527914993464947,
+        0.009287767112255096,
+        0.008486595936119556
+      ]
+    },
+    {
+      "collection": "huadong",
+      "id": "HD102/0",
+      "view": "rubbing",
+      "positions": 9,
+      "classes": 1541,
+      "probability_member": "HD102/0/rubbing/context.npy",
+      "probability_sha256": "f4c5717c5fd35097c607dbc3dc65954a988a28ad75c623565274c66cfbaeeccd",
+      "png": "models/oracle_account_reader/examples/huadong/rubbing.png",
+      "source_sha256": "b0decc4154b66154097ad1f759595f1b8230ce43d2ab67c9a3d3846327b13e4f",
+      "ids": [
+        "89m3dkhxyy",
+        "h0gzv3styy",
+        "dhewuxyotl",
+        "iuzkqe17tf",
+        "2s666tklgo",
+        "c40r3zyq5t",
+        "p8w7ujqanz",
+        "ghln7uplih",
+        "tyazlz2ugv"
+      ],
+      "json_sha256": "500f0ecc46bd1b199febae78f2e2e8f33218d8a632b0e03a395ee1875eb3ff01",
+      "html_sha256": "fbc13cbaea4998cd2fae80120a5b746bed7559ef6e75781da96325b34281541c",
+      "cold_cli_seconds": 2.1167651498690248,
+      "warm_api_seconds": [
+        0.009334326721727848,
+        0.009086289443075657,
+        0.00956845935434103,
+        0.008849493227899075,
+        0.009599625132977962,
+        0.009991027414798737,
+        0.009150397032499313
+      ]
+    }
+  ],
+  "fact": {
+    "first_id": "HD34/0",
+    "account": "34.1",
+    "tier": "expanded",
+    "accounts": 95,
+    "pieces": 52,
+    "checks": [
+      {
+        "field": "topic",
+        "view": "facsimile",
+        "answer": "ritual",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "b6558bd0a5a4e0d42cabfeec8be0c2bdfdd47df9b4ce057f572e72ae1b1e717b",
+        "admitted_accounts": 76,
+        "coded_on_example": true,
+        "classes": 8,
+        "max_abs_score_error": 1.1102230246251565e-16,
+        "cold_cli_seconds": 2.143830494955182,
+        "warm_api_seconds": [
+          0.007106524892151356,
+          0.007886571809649467,
+          0.007590579800307751,
+          0.008964285254478455,
+          0.009567352943122387,
+          0.008614410646259785,
+          0.00817178376019001
+        ]
+      },
+      {
+        "field": "relation",
+        "view": "facsimile",
+        "answer": "select",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "b6523bba396fe53f684c130613798a2e106d9b963b9482dccdba5dedc3116852",
+        "admitted_accounts": 80,
+        "coded_on_example": true,
+        "classes": 32,
+        "max_abs_score_error": 1.1102230246251565e-16,
+        "cold_cli_seconds": 2.232030195184052,
+        "warm_api_seconds": [
+          0.007431960664689541,
+          0.006672182120382786,
+          0.008028128184378147,
+          0.007578810676932335,
+          0.009280077181756496,
+          0.00812595896422863,
+          0.008043292909860611
+        ]
+      },
+      {
+        "field": "divination_day",
+        "view": "facsimile",
+        "answer": "xinmao",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "0086491012cc9a7ee63459be5eea7bd746abab55ee7ea25e14560b22d86079fe",
+        "admitted_accounts": 73,
+        "coded_on_example": true,
+        "classes": 40,
+        "max_abs_score_error": 1.1102230246251565e-16,
+        "cold_cli_seconds": 2.0927650406956673,
+        "warm_api_seconds": [
+          0.007109171710908413,
+          0.006939427927136421,
+          0.006708675064146519,
+          0.007095313630998135,
+          0.0087875472381711,
+          0.007492209784686565,
+          0.007318947464227676
+        ]
+      },
+      {
+        "field": "event_day",
+        "view": "facsimile",
+        "answer": "tomorrow",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "b6b053600a42ff3384690e7bdfa328dc3050223dbeefd2cf94a224c63e7ad82b",
+        "admitted_accounts": 18,
+        "coded_on_example": false,
+        "classes": 16,
+        "max_abs_score_error": 1.1102230246251565e-16,
+        "cold_cli_seconds": 1.958405839279294,
+        "warm_api_seconds": [
+          0.007811989635229111,
+          0.007162589579820633,
+          0.006980554200708866,
+          0.007337926886975765,
+          0.007788701914250851,
+          0.006980637088418007,
+          0.007501944899559021
+        ]
+      },
+      {
+        "field": "divination_time",
+        "view": "facsimile",
+        "answer": "evening",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "e1294439eb5856559b430a79796e091e3adc66bcf8da6b65c042972b792b6f20",
+        "admitted_accounts": 2,
+        "coded_on_example": false,
+        "classes": 1,
+        "max_abs_score_error": 0.0,
+        "cold_cli_seconds": 2.1538708796724677,
+        "warm_api_seconds": [
+          0.006865718401968479,
+          0.007051621563732624,
+          0.007186630740761757,
+          0.008475498296320438,
+          0.010610920377075672,
+          0.007394325919449329,
+          0.00807874370366335
+        ]
+      },
+      {
+        "field": "event_time",
+        "view": "facsimile",
+        "answer": "afternoon",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "96ae3b35944c6a25d480f8b31d3d8f0e8cb530eb09c1b769e9f17223a84b06c3",
+        "admitted_accounts": 6,
+        "coded_on_example": false,
+        "classes": 5,
+        "max_abs_score_error": 2.7755575615628914e-17,
+        "cold_cli_seconds": 1.8712301421910524,
+        "warm_api_seconds": [
+          0.007141798734664917,
+          0.007468077354133129,
+          0.006914702244102955,
+          0.008173136971890926,
+          0.009700638242065907,
+          0.007535179145634174,
+          0.007443184964358807
+        ]
+      },
+      {
+        "field": "polarity",
+        "view": "facsimile",
+        "answer": "affirmative",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "84a40e1fd662b9e917bfbc78cd2461de12f647331953f659d3ffa3766404ac6b",
+        "admitted_accounts": 78,
+        "coded_on_example": true,
+        "classes": 2,
+        "max_abs_score_error": 1.1102230246251565e-16,
+        "cold_cli_seconds": 2.0764693785458803,
+        "warm_api_seconds": [
+          0.006951375864446163,
+          0.007021750323474407,
+          0.00807558000087738,
+          0.008242991752922535,
+          0.008811571635305882,
+          0.008306846022605896,
+          0.007455785758793354
+        ]
+      },
+      {
+        "field": "weather",
+        "view": "facsimile",
+        "answer": "rain",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "7c461df1967dfcf2241a3cad8e5f36f95dcff5886021ad6e028b3185ad84ffbe",
+        "admitted_accounts": 4,
+        "coded_on_example": false,
+        "classes": 1,
+        "max_abs_score_error": 0.0,
+        "cold_cli_seconds": 2.164320091716945,
+        "warm_api_seconds": [
+          0.006789275445044041,
+          0.007089047692716122,
+          0.006918095052242279,
+          0.008796478621661663,
+          0.00861536804586649,
+          0.007648853585124016,
+          0.007206682115793228
+        ]
+      },
+      {
+        "field": "actor",
+        "view": "facsimile",
+        "answer": "lord",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "c3893419164cf21e93963568a5e8721564a866a8dbe39f08175a71771a7283bb",
+        "admitted_accounts": 20,
+        "coded_on_example": false,
+        "classes": 3,
+        "max_abs_score_error": 1.1102230246251565e-16,
+        "cold_cli_seconds": 2.0877606961876154,
+        "warm_api_seconds": [
+          0.0070158448070287704,
+          0.0068453336134552956,
+          0.007860546000301838,
+          0.008882146328687668,
+          0.008140675723552704,
+          0.008516119793057442,
+          0.007409496232867241
+        ]
+      },
+      {
+        "field": "patient",
+        "view": "facsimile",
+        "answer": "dark_red_antelope",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "e39d97d7db1b7a7e20d031e6a3c43e1cb38faeb25eb2db3ed36dda5de71f59b5",
+        "admitted_accounts": 52,
+        "coded_on_example": true,
+        "classes": 32,
+        "max_abs_score_error": 2.220446049250313e-16,
+        "cold_cli_seconds": 2.0657117553055286,
+        "warm_api_seconds": [
+          0.006819572299718857,
+          0.00839925929903984,
+          0.006817755289375782,
+          0.008066263049840927,
+          0.008293382823467255,
+          0.008667233400046825,
+          0.007745755836367607
+        ]
+      },
+      {
+        "field": "recipient",
+        "view": "facsimile",
+        "answer": "ancestor_jia",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "eb3479aa3ecfd6b5bf46000f7f1e9664c6659307ed40ba07e82c5954d233130d",
+        "admitted_accounts": 3,
+        "coded_on_example": false,
+        "classes": 3,
+        "max_abs_score_error": 5.551115123125783e-17,
+        "cold_cli_seconds": 2.2108864141628146,
+        "warm_api_seconds": [
+          0.007410785183310509,
+          0.006983103230595589,
+          0.0075845662504434586,
+          0.0076722996309399605,
+          0.008893094956874847,
+          0.00955895148217678,
+          0.008211211301386356
+        ]
+      },
+      {
+        "field": "place",
+        "view": "facsimile",
+        "answer": "ru",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/facsimile.png",
+        "source_sha256": "2709582a4ddc6f424047bce8a140969171aba2499646fe6a6a25b9dc0f2ea4e1",
+        "cli_sha256": "cdd387d664ea640abd12318a8f86428f2acbe9877a52aa4ad375f562acc9dacd",
+        "admitted_accounts": 6,
+        "coded_on_example": false,
+        "classes": 3,
+        "max_abs_score_error": 0.0,
+        "cold_cli_seconds": 1.9442409751936793,
+        "warm_api_seconds": [
+          0.006684691645205021,
+          0.006879916414618492,
+          0.007280350662767887,
+          0.006849061697721481,
+          0.008858446031808853,
+          0.008487931452691555,
+          0.00813595112413168
+        ]
+      },
+      {
+        "field": "topic",
+        "view": "rubbing",
+        "answer": "ritual",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "b43ed0c12764b87e2a072d82f304f1b852bf36f5f8e2539adb2b82e59c27b2cd",
+        "admitted_accounts": 76,
+        "coded_on_example": true,
+        "classes": 8,
+        "max_abs_score_error": 1.1102230246251565e-16,
+        "cold_cli_seconds": 2.2064519114792347,
+        "warm_api_seconds": [
+          0.007506918162107468,
+          0.007346317172050476,
+          0.008271384984254837,
+          0.00770809780806303,
+          0.009699616581201553,
+          0.009343467652797699,
+          0.008813401684165001
+        ]
+      },
+      {
+        "field": "relation",
+        "view": "rubbing",
+        "answer": "select",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "6819a6ab7b728b16d88f95cbb881529ac90c3e98c82ca1cffe86dbe93a250bd5",
+        "admitted_accounts": 80,
+        "coded_on_example": true,
+        "classes": 32,
+        "max_abs_score_error": 4.440892098500626e-16,
+        "cold_cli_seconds": 1.874069849960506,
+        "warm_api_seconds": [
+          0.008144862949848175,
+          0.007386797107756138,
+          0.008086137473583221,
+          0.008339972235262394,
+          0.010130587965250015,
+          0.00932497251778841,
+          0.008184727281332016
+        ]
+      },
+      {
+        "field": "divination_day",
+        "view": "rubbing",
+        "answer": "xinmao",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "da916ddc0372a91bf3425b562a4b93df8bc728cb8bd6ab86728d84e8fe806f49",
+        "admitted_accounts": 73,
+        "coded_on_example": true,
+        "classes": 40,
+        "max_abs_score_error": 2.220446049250313e-16,
+        "cold_cli_seconds": 2.1465090420097113,
+        "warm_api_seconds": [
+          0.007375670596957207,
+          0.009039919823408127,
+          0.007620043121278286,
+          0.009153628721833229,
+          0.01102313119918108,
+          0.00987795740365982,
+          0.008662968873977661
+        ]
+      },
+      {
+        "field": "event_day",
+        "view": "rubbing",
+        "answer": "today",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "a053060c6236183fc574b75a73f4f8d7e0e6a678568ff961d25d3baa7e5f4f96",
+        "admitted_accounts": 18,
+        "coded_on_example": false,
+        "classes": 16,
+        "max_abs_score_error": 1.3877787807814457e-16,
+        "cold_cli_seconds": 1.8874611593782902,
+        "warm_api_seconds": [
+          0.007515266537666321,
+          0.007639039307832718,
+          0.007879449054598808,
+          0.008497215807437897,
+          0.009333128109574318,
+          0.009665105491876602,
+          0.009441742673516273
+        ]
+      },
+      {
+        "field": "divination_time",
+        "view": "rubbing",
+        "answer": "evening",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "ce13c502399ae5270ba63fc70c807fd1efa8b4f10789d3a1ef746585eb3bd27a",
+        "admitted_accounts": 2,
+        "coded_on_example": false,
+        "classes": 1,
+        "max_abs_score_error": 0.0,
+        "cold_cli_seconds": 2.031446738168597,
+        "warm_api_seconds": [
+          0.007504438981413841,
+          0.007749032229185104,
+          0.009035773575305939,
+          0.008120149374008179,
+          0.00827364157885313,
+          0.010540816001594067,
+          0.00895239133387804
+        ]
+      },
+      {
+        "field": "event_time",
+        "view": "rubbing",
+        "answer": "afternoon",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "db85ecf8553cac87917818b7645a6391139fab5180a064fe95e369758eb1f265",
+        "admitted_accounts": 6,
+        "coded_on_example": false,
+        "classes": 5,
+        "max_abs_score_error": 1.1102230246251565e-16,
+        "cold_cli_seconds": 1.8794748969376087,
+        "warm_api_seconds": [
+          0.008048724383115768,
+          0.007829454727470875,
+          0.00811475608497858,
+          0.00763394869863987,
+          0.009728491306304932,
+          0.00986292865127325,
+          0.007907846942543983
+        ]
+      },
+      {
+        "field": "polarity",
+        "view": "rubbing",
+        "answer": "affirmative",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "352b9c97e8fc5b30de4410c3f99434ee059787bbf74f2b1196cc84157c9da1bc",
+        "admitted_accounts": 78,
+        "coded_on_example": true,
+        "classes": 2,
+        "max_abs_score_error": 2.7755575615628914e-17,
+        "cold_cli_seconds": 1.9613754246383905,
+        "warm_api_seconds": [
+          0.007426917552947998,
+          0.009679676033556461,
+          0.007424069568514824,
+          0.008314470760524273,
+          0.011182939633727074,
+          0.009455720894038677,
+          0.00872292835265398
+        ]
+      },
+      {
+        "field": "weather",
+        "view": "rubbing",
+        "answer": "rain",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "3bf66592c97dec904a9b5f6cf3784b1bcd1821f879af32ea36f40c0f6af313ad",
+        "admitted_accounts": 4,
+        "coded_on_example": false,
+        "classes": 1,
+        "max_abs_score_error": 0.0,
+        "cold_cli_seconds": 2.0988639937713742,
+        "warm_api_seconds": [
+          0.0075267162173986435,
+          0.008224105462431908,
+          0.007728487253189087,
+          0.007803957909345627,
+          0.00908744428306818,
+          0.00859532319009304,
+          0.00759753305464983
+        ]
+      },
+      {
+        "field": "actor",
+        "view": "rubbing",
+        "answer": "lord",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "1b9f3fd35a973971b9d545482a0efdcf8a12d361a36e18d6de5e2b2d982d2bf3",
+        "admitted_accounts": 20,
+        "coded_on_example": false,
+        "classes": 3,
+        "max_abs_score_error": 2.7755575615628914e-17,
+        "cold_cli_seconds": 1.9398291949182749,
+        "warm_api_seconds": [
+          0.007711666636168957,
+          0.008396174758672714,
+          0.007808023132383823,
+          0.008267452009022236,
+          0.009116674773395061,
+          0.01024245098233223,
+          0.007871652953326702
+        ]
+      },
+      {
+        "field": "patient",
+        "view": "rubbing",
+        "answer": "dark_red_antelope",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "049bcee59fe9f7e14438613ac0f6198a3f1bd56354ce311a0fdb4226b049aecb",
+        "admitted_accounts": 52,
+        "coded_on_example": true,
+        "classes": 32,
+        "max_abs_score_error": 2.220446049250313e-16,
+        "cold_cli_seconds": 1.8699915502220392,
+        "warm_api_seconds": [
+          0.00888839177787304,
+          0.008955545723438263,
+          0.008015532977879047,
+          0.007408290170133114,
+          0.008923771791160107,
+          0.008067791350185871,
+          0.007713537663221359
+        ]
+      },
+      {
+        "field": "recipient",
+        "view": "rubbing",
+        "answer": "gui_day_child",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "1523fff549a57b0399fba2b157c8409dde3ccfad427a1ca07660ab6789f43ccb",
+        "admitted_accounts": 3,
+        "coded_on_example": false,
+        "classes": 3,
+        "max_abs_score_error": 5.551115123125783e-17,
+        "cold_cli_seconds": 2.0347295328974724,
+        "warm_api_seconds": [
+          0.008613133803009987,
+          0.008448966778814793,
+          0.007650492712855339,
+          0.008105171844363213,
+          0.008959366008639336,
+          0.008666634559631348,
+          0.0075917476788163185
+        ]
+      },
+      {
+        "field": "place",
+        "view": "rubbing",
+        "answer": "viand_trays",
+        "png": "models/hyz_factual_reader/examples/hd34_group0/rubbing.png",
+        "source_sha256": "3c35336ae5c660aabcc3144ba1b7b5a5ecb2e9b08ba2d8c1fff2c18c816f19d5",
+        "cli_sha256": "9772fa0c4d51794c3d5d99430bf8c036acb8816233628e4bc1e40ee8888a01e7",
+        "admitted_accounts": 6,
+        "coded_on_example": false,
+        "classes": 3,
+        "max_abs_score_error": 0.0,
+        "cold_cli_seconds": 1.9310485487803817,
+        "warm_api_seconds": [
+          0.008308352902531624,
+          0.007459847256541252,
+          0.008042965084314346,
+          0.007480604574084282,
+          0.008498471230268478,
+          0.008383222855627537,
+          0.007596351206302643
+        ]
+      }
+    ]
+  },
+  "timing": {
+    "warm_process_load_seconds": {
+      "sign": 0.014369209297001362,
+      "fact": 0.13029817398637533
+    },
+    "by_reader": {
+      "sign": {
+        "cold_cli_median_seconds": 1.862822966184467,
+        "warm_api_median_seconds": 0.008043214678764343
+      },
+      "fact": {
+        "cold_cli_median_seconds": 2.0502206441015005,
+        "warm_api_median_seconds": 0.008043128997087479
+      }
+    }
+  }
+}
