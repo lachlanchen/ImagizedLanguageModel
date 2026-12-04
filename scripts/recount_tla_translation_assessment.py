@@ -153,13 +153,21 @@ def recount(native_sha, qwen_sha, primary_sha, secondary_sha):
                         ("first_loss", lambda learned, nearest: learned < nearest),
                         ("first_whole", lambda learned, nearest: learned == 1),
                         ("first_miss", lambda learned, nearest: learned == 0),
+                        ("first_gain_vs_exchanged", lambda own, control: own > control),
+                        ("first_loss_vs_exchanged", lambda own, control: own < control),
                     ):
                         row = next(
                             (
                                 r
                                 for r in primary
                                 if test(
-                                    hits[r["id"], "learned"], hits[r["id"], "nearest"]
+                                    hits[r["id"], "learned"],
+                                    hits[
+                                        r["id"],
+                                        "exchanged"
+                                        if name.endswith("_exchanged")
+                                        else "nearest",
+                                    ],
                                 )
                             ),
                             None,
@@ -179,6 +187,16 @@ def recount(native_sha, qwen_sha, primary_sha, secondary_sha):
                                 entry = split + "/" + name + "/" + item + ".png"
                                 members[entry] = z.read(h + ".png")
                                 paths[item] = entry
+                            with ZipFile(QWEN / "pixels.zip") as comparator:
+                                h = row["arms"]["qwen"]["png"]
+                                entry = split + "/" + name + "/qwen.png"
+                                members[entry] = comparator.read(h + ".png")
+                                paths["qwen"] = entry
+                            for i, e in enumerate(row["references"]):
+                                role_name = f"reference_{i+1}"
+                                entry = split + "/" + name + "/" + role_name + ".png"
+                                members[entry] = data.render_png(e["text"])
+                                paths[role_name] = entry
                             picked[name] = dict(
                                 id=row["id"],
                                 source=row["source"],
