@@ -1,0 +1,21 @@
+\pageheading{Does revising whole English words improve a translation?}
+Given a pictured Mandarin sentence, the writer predicts an English word count. A single pass fills every position. Four passes fix the most confident words first, then predict the rest with words visible on either side. Each fit had 9.81 million trainable parameters and saw the same 59,898 pairs and masks over 12 epochs. The control reassigned spelling features among 25,871 words, preserving their learned identities and the images drawn. Genuine and reassigned fits took 214.9 and 199.2 seconds on one RTX 4090 D. \repo{models/visual_word_run_translation/README.md}{Model and replay}.
+
+\displayfigure{Refining_a_translation_in_whole_word_images.pdf}{Refinement changed the words but recovered no complete translation on the masked panel}{\textbf{a}, Two masked model readers judged six replies per source. Partial credit means that the reply conveyed some substantive source content, including any complete translation. Swap uses another Chinese source. Ordered and free denote the earlier four-glyph and single-glyph writers. \textbf{b}, First output changed between one and four passes, in source order. The speaker finds the listener's anger understandable. \textbf{c}, Only whole-meaning loss. Both refinement settings introduced a price into an exclamation of approval. Both sources are by fengli, Tatoeba 1699043 and 1646771 (CC BY 2.0 France). All strips are complete original images. \repo{references/evidence/word_translation_sources/source_credits.jsonl}{Credits}. \repo{references/evidence/visual_word_translation_assessment/specimens.zip}{Paired loss}.\label{fig:wordimagetranslation}}
+
+\begin{multicols}{2}
+\section*{Which wordings remained possible?}
+Four passes changed 78/128 fresh outputs. All six conditions scored 0/128 exact against 147 attested translations. Both genuine settings emitted an end signal on 127/128. The inventory could draw 104/147 English wordings. For 32 of these it had to join adjacent images to form an unlisted word. At maximum width 92/128 sources admitted an exact reply. At the predicted width 39 did. After successive passes 13, one, zero and zero remained. The reassigned fit went from 47 at predicted width to 14, one, zero and zero. Other wordings could still convey the meaning. \repo{references/word_image_surface_paths_result.md}{Exact capacity}.
+
+Warm one-core median times on these sources, including PNG input and output, were 10.2 and 27.7 ms for one and four passes, versus 37.3 and 130.9 ms for the earlier ordered and free writers. Calls ran in fixed order after model loading. Lengths and stopping varied. \repo{references/evidence/visual_word_translation/emissions.json}{Timings}.
+
+Because each word retains its own trainable vector, either assignment can represent the same word table. Training can still favour different words. \repo{references/word_prototype_capacity.md}{Formal result}. \repo{models/visual_word_run_translation/examples/yan/README.md}{Two author-selected replies and CPU replay}.
+
+\columnbreak
+\section*{What survived translation?}
+Both readers credited substantive content in 24/32 four-pass replies and zero with exchanged input. They agreed on all 184 distinct whole-meaning decisions. Four passes gained zero and lost one against the earlier free writer (paired 95\% interval $-9.38$ to 0 percentage points). Four passes tied every other control at zero. Refinement and correct spelling features yielded no whole-meaning gain. Both readers had graded translations before. One contributed a proof about word commitments. \repo{references/visual_word_translation_assessment_result.md}{Assessments}.
+
+On the same pictures Qwen3-VL-8B (Q4\_K\_M) conveyed 27/32 whole meanings. All 32 replies ended naturally. For panel b, a returning masked reader judged “upset” in “It's no wonder you're so upset” broader than anger. Qwen's English text was rendered for review. Pretraining exposure is unknown. \repo{references/word_translation_qwen_result.md}{Pictured comparison}.
+
+On 204 previously studied headwords, strict scoring selected both supplied glosses correctly on four heads with genuine features and five with reassigned features. Both options were addressable on 20 heads. \repo{references/evidence/visual_word_translation_assessment/scores.json}{Supplied choices}.
+\end{multicols}

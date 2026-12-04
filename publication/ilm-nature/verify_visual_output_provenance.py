@@ -619,6 +619,11 @@ def main():
     plates.insert(-1, (ordered["file"], ordered["details"], ordered["file"] + ".pptx"))
     choice_pixels[ordered["file"]] = ordered_pixels
 
+    from scripts.figure_word_image_translation import publish as word_image_figure
+    word_image, word_image_pixels = word_image_figure()
+    plates.insert(-1, (word_image["file"], word_image["details"], word_image["file"] + ".pptx"))
+    choice_pixels[word_image["file"]] = word_image_pixels
+
     from scripts.figure_duan_commentary import publish as duan_figure
     duan, duan_ink = duan_figure()
     plates.insert(-1, (duan["file"], duan["details"], duan["file"] + ".pptx"))
@@ -670,7 +675,7 @@ def main():
 
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==50, len(paper)
+        assert len(paper)==51, len(paper)
         for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (31,36)),plates,strict=True):
             expected=Counter()
             for i, row in enumerate(items):
@@ -761,7 +766,10 @@ def main():
                 index[-1]["typeface_panel"] = dict(file=typeface["file"], hashes=typeface["outputs"],
                                                   original_png_instances=sum(companion.values()))
         assert '66,987' in paper[36].get_text() and '256 pairs' in ' '.join(paper[36].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=50,
+    result=dict(paper=hash_file(pdf),pages=51,
+                word_image_translation=word_image["score"], word_image_translation_exact=word_image["exact"],
+                word_image_capacity=hash_file(EVIDENCE/"word_image_surface_paths/result.json"),
+                word_translation_qwen=hash_file(EVIDENCE/"word_translation_qwen/result.json"),
                 ordered_translation=ordered["score"], ordered_translation_exact=ordered["exact"],
                 ordered_translation_paths=hash_file(EVIDENCE/"ordered_translation_paths/result.json"),
                 ordered_translation_opening=hash_file(EVIDENCE/"ordered_translation_opening/result.json"),

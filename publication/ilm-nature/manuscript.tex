@@ -160,6 +160,8 @@ The news panel excludes surface matches to the reviewed adaptation data, earlier
 \newpage
 \input{ordered_translation_results}
 \newpage
+\input{word_image_translation_results}
+\newpage
 \input{duan_commentary_results}
 \newpage
 \input{duan_writer_results}
@@ -192,7 +194,7 @@ The reader returned all four answers on each of 152 held entries (145 families).
 \section*{Limits of the present system}
 “The band was left” matched the reference and reversed agency. Paired training improved exact Wikipedia replies even with ungrammatical references. On 24 fresh dictionary entries a detached mark restored stopping. None yielded a complete explanation. All seven credited plans reused training glosses. Broader dictionary training improved stopping, but both fits missed every masked usage meaning (Fig.~\ref{fig:dictionarybreadth}).
 
-The independent bilingual writer consumes aligned cells and draws from a finite repertoire. On four held books it conveyed 5/192 whole meanings, compared with 45/192 for a writer retaining pretrained translation layers and 167/192 for quantized Qwen. The student ranked 207/256 English groups first (Fig.~\ref{fig:sentencealignment}). A decoder reconstructed 130/142 supplied English images, yet its Chinese predictor conveyed 0/32 complete translations on fresh sources (Fig.~\ref{fig:orderedtranslation}).
+On four held books the independent bilingual writer conveyed 5/192 meanings, versus 45/192 with pretrained translation layers and 167/192 for quantized Qwen. The student ranked 207/256 English groups first. The block and word-image writers each conveyed 0/32 complete translations on their respective panels (Figs.~\ref{fig:sentencealignment}--\ref{fig:wordimagetranslation}).
 \columnbreak
 \section*{Data and code availability}
 \raggedright The \repo{models/dictionary_stream}{causal dictionary writer} includes the visual interface and weights. Its \repo{references/dictionary_stream_result.md}{evaluation} provides archived answers, rewording controls and replay. The \repo{references/dictionary_parts_result.md}{dictionary experiments} include public records, raw answer images and a runnable scan reader. The \repo{references/optical_field_result.md}{ink-field study} includes held book identifiers, \repo{models/optical_field}{independent weights}, raw output pixels and the premise and repetition audits. The \repo{references/causal_book_words_result.md}{consecutive-word study} provides training and evaluation code, split definitions, count comparators, exclusions and numerical audits. The \repo{models/causal_book_words}{released weights} accept pictured or typed passages. The \repo{formal/span_list/CausalBookSupervision.lean}{Lean derivation} covers causal prefixes, target coverage and paired choice. The repository also preserves the \repo{references/book_order_prior_result.md}{book-order and translation study}, \repo{publication/ilm-nature/evidence}{original output archives} and \repo{publication/ilm-nature/versions}{earlier articles}.
