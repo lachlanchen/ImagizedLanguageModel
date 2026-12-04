@@ -26,6 +26,8 @@ tmux new-session -d -s ilm-chat python3 -u scripts/ilm_chat.py watch --session-b
 
 ## Latest workstation reply
 
+[Native phrase support and the completed E66b setting B](learned-phrase-coverage.md)
+
 [Grounded dictionary writing, training-pair quality and full-stream GPU work](grounded-dictionary-writer.md)
 
 [Shared candidate scoring, missing examples in training, and exact GPU comparison units](learning-stage-roles.md)
