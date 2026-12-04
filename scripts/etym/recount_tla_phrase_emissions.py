@@ -20,6 +20,8 @@ def recount(pin):
             assert native.file_hash(base / f) == h, f
     fit = {r.id: r for r in data.train()}
     fits = {r.target for r in fit.values()}
+    readings = native.readings()
+    palette = native.train_palette()
     result = {}
     for split in data.SPLITS:
         prefix = "" if split == "dev" else "test_"
@@ -45,11 +47,14 @@ def recount(pin):
                 counts["source_lines"] += 1
                 for mode, a in r["arms"].items():
                     raw = z.read(a["png"] + ".png")
-                    assert (
-                        native.H(raw) == a["png"]
-                        and native.render_png(a["text"]) == raw
-                    )
                     seq = native.read(raw)
+                    reading = " ".join(
+                        "".join(readings[cell][0] for cell in word) for word in seq
+                    )
+                    assert (
+                        native.H(raw) == a["png"] and native.pack(seq, palette) == raw
+                    )
+                    assert reading == a["text"]
                     assert a["stop"] == ("eos" if seq else "empty") and a[
                         "length"
                     ] == max(0, len(seq) - 1 + sum(map(len, seq)))
