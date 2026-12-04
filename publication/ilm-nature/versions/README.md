@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-04 | [87716973](https://github.com/lachlanchen/ImagizedLanguageModel/commit/87716973) | [Visual lookup of Xu Shen’s seal glosses, 59 pages](2026-12-04-87716973/reading.pdf) | [Typesetting source and figures](2026-12-04-87716973/source.zip) |
 | 2026-12-04 | [2f0c7f61](https://github.com/lachlanchen/ImagizedLanguageModel/commit/2f0c7f61) | [Retrospective Egyptian dictionary reading, 58 pages](2026-12-04-2f0c7f61/reading.pdf) | [Typesetting source and figures](2026-12-04-2f0c7f61/source.zip) |
 | 2026-12-04 | [5cfe5dc6](https://github.com/lachlanchen/ImagizedLanguageModel/commit/5cfe5dc6) | [Reading unseen Egyptian spellings, 57 pages](2026-12-04-5cfe5dc6/reading.pdf) | [Typesetting source and figures](2026-12-04-5cfe5dc6/source.zip) |
 | 2026-12-04 | [5048b363](https://github.com/lachlanchen/ImagizedLanguageModel/commit/5048b363) | [German phrase composition from Egyptian lines, 56 pages](2026-12-04-5048b363/reading.pdf) | [Typesetting source and figures](2026-12-04-5048b363/source.zip) |

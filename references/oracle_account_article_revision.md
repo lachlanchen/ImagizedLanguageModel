@@ -1,0 +1,7 @@
+# Reading signs and subjects on Huayuanzhuang accounts
+
+Preserve the 59-page edition (87716973) and its typesetting sources. Extend the existing OBIMD section after Figure 6. The gap-restoration study ends with two hidden signs. The new sign study uses all the visible positions in an account. Compare context with independent optics, reversed order and order-free input on Heji and Huadong. Show the four source-ordered Huadong gains and losses on actual facsimile and rubbing strips. Distinguish editorial identity, whole-line transcription and the separate piece-held-out test of a Schwartz subject category.
+
+Use the sealed scores, native source images and verified comparison costs. Explain the edition alignment, supported and uncertain fields, development exposure and any supervised or external comparison on its own denominator. Use an adjacent page for the interpretation test if the original evidence needs it. Revise the abstract and discussion to the extent supported by both results. Preserve the earlier analyses and the privacy of the edition translations.
+
+Verify the first transitions and their source coordinates, editable text and numerical table, and the PDF and PNG displays. Check all figures in the compiled manuscript, inspect affected pages and full pagination, rebuild the baseline from the archived source, and verify both public PDF aliases and the single latest local Nutstore copy. Publish the combined result only after the independent semantic and sign evidence is available.

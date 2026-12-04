@@ -713,10 +713,18 @@ def main():
     plates.insert(4, (seals["file"], seals["details"], seals["file"] + ".pptx"))
     choice_pixels[seals["file"]] = seal_pixels
 
+    from scripts.figure_oracle_account import publish as sign_figure
+    from scripts.figure_hyz_topics import publish as topic_figure
+    signs, sign_pixels = sign_figure()
+    topics, topic_pixels = topic_figure()
+    for page, record, pixels in ((6, signs, sign_pixels), (7, topics, topic_pixels)):
+        plates.insert(page, (record["file"], record["details"], record["file"] + ".pptx"))
+        choice_pixels[record["file"]] = pixels
+
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==59, len(paper)
-        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (39,44)),plates,strict=True):
+        assert len(paper)==61, len(paper)
+        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (41,46)),plates,strict=True):
             expected=Counter()
             for i, row in enumerate(items):
                 if filename in choice_pixels:
@@ -805,8 +813,8 @@ def main():
             if filename == inclusive["file"]:
                 index[-1]["typeface_panel"] = dict(file=typeface["file"], hashes=typeface["outputs"],
                                                   original_png_instances=sum(companion.values()))
-        assert '66,987' in paper[44].get_text() and '256 pairs' in ' '.join(paper[44].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=59, seal_gloss=seals["score"], tla_dictionary=dictionary["score"], tla_open_spelling=open_spelling["score"],
+        assert '66,987' in paper[46].get_text() and '256 pairs' in ' '.join(paper[46].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=61, oracle_account=signs["score"], hyz_topics=topics["score"], seal_gloss=seals["score"], tla_dictionary=dictionary["score"], tla_open_spelling=open_spelling["score"],
                 tla_phrases=phrases["score"], tla_phrase_capacity=hash_file(EVIDENCE/"tla_phrase_held_capacity/result.json"),
                 tla_phrase_costs=hash_file(EVIDENCE/"tla_phrase_accounting/result.json"),
                 tla_glossary=glossary["score"], tla_glossary_image_removal=glossary["supplement"],
