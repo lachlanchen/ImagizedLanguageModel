@@ -42,6 +42,18 @@ def authenticate(pin):
     all_rows = []
     pixels = defaultdict(set)
     files = defaultdict(set)
+    ink = Path("models/seal_gloss_ink")
+    manifest = read(ink / "manifest.json")
+    require(
+        file_sha(ink / "glyphs.json") == manifest["files"]["glyphs.json"],
+        "Changed character-to-tile correspondence",
+    )
+    char_keys = {v["char"]: v["key"] for v in read(ink / "glyphs.json")}
+    aliases = defaultdict(set)
+    for c, k in char_keys.items():
+        aliases[k].add(c)
+    used_aliases = defaultdict(set)
+    decoded = {}
     with data.crop_archive() as original:
         for split in SPLITS:
             rows = read_rows(NATIVE / (split + ".emissions.jsonl.gz"))
@@ -75,11 +87,34 @@ def authenticate(pin):
                         if v["png"] is None:
                             continue
                         raw = bank[v["png"] + ".png"]
-                        with Image.open(BytesIO(raw)) as im:
-                            surface = sha(
-                                encode([im.width, im.height])
-                                + im.convert("RGBA").tobytes()
-                            )
+                        if v["png"] not in decoded:
+                            with Image.open(BytesIO(raw)) as im:
+                                require(
+                                    im.mode == "L"
+                                    and im.height == 32
+                                    and im.width % 32 == 0,
+                                    "Invalid native output cell dimensions",
+                                )
+                                surface = sha(
+                                    encode([im.width, im.height]) + im.tobytes()
+                                )
+                                cells = [
+                                    sha(
+                                        im.crop((x, 0, x + 32, 32))
+                                        .tobytes()
+                                        .translate(bytes(range(255, -1, -1)))
+                                    )
+                                    for x in range(0, im.width, 32)
+                                ]
+                            decoded[v["png"]] = surface, cells
+                        surface, cells = decoded[v["png"]]
+                        require(
+                            cells == [char_keys.get(c) for c in v["gloss"]],
+                            "Pixel cells do not encode their reported gloss",
+                        )
+                        for k in cells:
+                            if len(aliases[k]) > 1:
+                                used_aliases[k].update(aliases[k])
                         files[v["png"]].add(v["gloss"])
                         pixels[surface].add(v["gloss"])
                     all_rows.append(row)
@@ -92,6 +127,8 @@ def authenticate(pin):
         all_rows,
         dict(
             unique_surface_count=len(pixels),
+            glyph_ledger_sha256=manifest["files"]["glyphs.json"],
+            emitted_tile_aliases={k: sorted(v) for k, v in used_aliases.items()},
             same_encoding_multiple_text={
                 k: sorted(v) for k, v in files.items() if len(v) > 1
             },
