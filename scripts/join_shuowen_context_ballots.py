@@ -7,7 +7,6 @@ from zipfile import ZipFile
 
 from scripts.assess_shuowen_context import (
     FREE_CONTEXT,
-    NATIVE,
     OUT,
     PRIVATE,
     REVIEW,

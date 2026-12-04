@@ -17,7 +17,6 @@ from scripts.assess_visual_usage import encode, read, require, save
 from scripts.etym import shuowen_seal_gloss_data as old, shuowen_usage_data as data
 from scripts.reserve_shuowen_context import (
     OUT,
-    PRIOR,
     PREP,
     PROTOCOL,
     entries,
