@@ -909,3 +909,14 @@ open IlmTheory
 #print axioms IlmTheory.GlossTransfer.projected_query_ties
 #print axioms IlmTheory.GlossTransfer.projected_tie_distance
 #print axioms IlmTheory.GlossTransfer.projection_nearest_tie
+#print axioms IlmTheory.RetrievedTranslation.sum_share
+#print axioms IlmTheory.RetrievedTranslation.total_fromStrings
+#print axioms IlmTheory.RetrievedTranslation.score_sum
+#print axioms IlmTheory.RetrievedTranslation.base_floor
+#print axioms IlmTheory.RetrievedTranslation.score_nonneg
+#print axioms IlmTheory.RetrievedTranslation.no_votes
+#print axioms IlmTheory.RetrievedTranslation.beats_iff
+#print axioms IlmTheory.RetrievedTranslation.choose_of_margin
+#print axioms IlmTheory.RetrievedTranslation.stopped_of_margins
+#print axioms IlmTheory.RetrievedTranslation.duplicates_can_win
+#print axioms IlmTheory.RetrievedTranslation.Counterexample.lower_loss_stops_early

@@ -7143,6 +7143,94 @@
    "doc": "Every ambient perturbation that reaches a tie is at least as long as the displayed projection.",
    "statement": "theorem projection_nearest_tie (u v d : E) (hd : d ≠ 0) (hv : ⟪v, d⟫ = 0) : ‖tieQuery u d - u‖ ≤ ‖v - u‖",
    "audited": true
+  },
+  {
+   "id": "sum_share",
+   "module": "RetrievedTranslation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem sum_share [Fintype R] [DecidableEq R] (hits : Finset R) (w : ℝ) : ∑ r, share hits w r = if hits.Nonempty then w else 0",
+   "audited": true
+  },
+  {
+   "id": "total_fromStrings",
+   "module": "RetrievedTranslation",
+   "kind": "theorem",
+   "doc": "Only neighbors with a matching occurrence contribute their example mass to S. Many matches in the same retrieved example still contribute its mass just once.",
+   "statement": "theorem total_fromStrings {E : Type*} [Fintype E] (text : E → List G) (mass : E → ℝ) (hm : ∀ e, 0 ≤ mass e) (test : List G → Bool) : total (fromStrings text mass hm test) = ∑ e, if (matchingCursors (text e) test).Nonempty then mass e else 0",
+   "audited": true
+  },
+  {
+   "id": "score_sum",
+   "module": "RetrievedTranslation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem score_sum [Fintype G] (v : Votes R G) (base : Option G → ℝ) (hb : ∑ g, base g = 1) {α : ℝ} (ha : 0 < α) : ∑ g, score v base α g = 1",
+   "audited": true
+  },
+  {
+   "id": "base_floor",
+   "module": "RetrievedTranslation",
+   "kind": "theorem",
+   "doc": "The smoothed law keeps a fixed fraction of every base probability, EOS included.",
+   "statement": "theorem base_floor (v : Votes R G) (base : Option G → ℝ) {α : ℝ} (ha : 0 < α) (g : Option G) : α * base g / (total v + α) ≤ score v base α g",
+   "audited": true
+  },
+  {
+   "id": "score_nonneg",
+   "module": "RetrievedTranslation",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem score_nonneg (v : Votes R G) (base : Option G → ℝ) (hb : ∀ g, 0 ≤ base g) {α : ℝ} (ha : 0 < α) (g : Option G) : 0 ≤ score v base α g",
+   "audited": true
+  },
+  {
+   "id": "no_votes",
+   "module": "RetrievedTranslation",
+   "kind": "theorem",
+   "doc": "If every retrieved address abstains, the distribution reduces to the base law.",
+   "statement": "theorem no_votes (v : Votes R G) (base : Option G → ℝ) {α : ℝ} (ha : 0 < α) (abstain : ∀ r, v.weight r = 0) (g : Option G) : score v base α g = base g",
+   "audited": true
+  },
+  {
+   "id": "beats_iff",
+   "module": "RetrievedTranslation",
+   "kind": "theorem",
+   "doc": "The pooled vote difference must pay for the competitor's weighted base advantage.",
+   "statement": "theorem beats_iff (v : Votes R G) (base : Option G → ℝ) {α : ℝ} (ha : 0 < α) (a b : Option G) : score v base α b < score v base α a ↔ α * (base b - base a) < vote v a - vote v b",
+   "audited": true
+  },
+  {
+   "id": "choose_of_margin",
+   "module": "RetrievedTranslation",
+   "kind": "theorem",
+   "doc": "Comparing painted branches permits several individually weak occurrences to win together.",
+   "statement": "theorem choose_of_margin (v : Votes R G) (base : Option G → ℝ) {α : ℝ} (ha : 0 < α) (chosen a : Option G) (best : ∀ b, score v base α b ≤ score v base α chosen) (lead : ∀ b, b ≠ a → α * (base b - base a) < vote v a - vote v b) : chosen = a",
+   "audited": true
+  },
+  {
+   "id": "stopped_of_margins",
+   "module": "RetrievedTranslation",
+   "kind": "theorem",
+   "doc": "A strict aggregate margin against every *unsupported* continuation at each live prefix guarantees an actual EOS and membership by the maximum glyph depth.",
+   "statement": "theorem stopped_of_margins [Fintype R] [DecidableEq G] (tree : Finset (List G)) (nonempty : tree.Nonempty) (depth : ℕ) (bound : ∀ t ∈ tree, t.length ≤ depth) (votes : List G → Votes R G) (base : List G → Option G → ℝ) {α : ℝ} (ha : 0 < α) (choose : List G → Option G) (best : ∀ p b, score (votes p) (base p) α b ≤ score (votes p) (base p) α (choose p)) (margin : ∀ p, Live tree p → ∃ a, Allowed tree p a ∧ ∀ b, ¬ Allowed tree p b → α * (base p b - base p a) < vote (votes p) a - vote (votes p) b) : ∃ t ∈ tree, t.length ≤ depth ∧ stopped choose [] depth = some t",
+   "audited": true
+  },
+  {
+   "id": "duplicates_can_win",
+   "module": "RetrievedTranslation",
+   "kind": "theorem",
+   "doc": "Two addresses painting the same glyph can defeat a heavier individual EOS vote after smoothing, for every positive smoothing weight on the uniform binary base.",
+   "statement": "theorem duplicates_can_win {α : ℝ} (ha : 0 < α) : ∃ v : Votes (Fin 3) Unit, v.paint 0 = some () ∧ v.paint 1 = some () ∧ v.paint 2 = none ∧ v.weight 0 < v.weight 2 ∧ v.weight 1 < v.weight 2 ∧ score v (fun _ => 1 / 2) α none < score v (fun _ => 1 / 2) α (some ())",
+   "audited": true
+  },
+  {
+   "id": "lower_loss_stops_early",
+   "module": "RetrievedTranslation",
+   "kind": "theorem",
+   "doc": "With valid laws at every prefix, even a strict improvement in mean forced loss can turn a correct greedy translation into an unsupported empty one.",
+   "statement": "theorem lower_loss_stops_early : (∀ p, (∀ g, 0 ≤ base p g) ∧ ∑ g, base p g = 1) ∧ (∀ p, (∀ g, 0 ≤ mixed p g) ∧ ∑ g, mixed p g = 1) ∧ (base [] (some ()) + base [()] none) / 2 < (mixed [] (some ()) + mixed [()] none) / 2 ∧ loss mixed < loss base ∧ (∀ ch : List Unit → Option Unit, (∀ p g, base p g ≤ base p (ch p)) → stopped ch [] 1 = some [()]) ∧ (∀ ch : List Unit → Option Unit, (∀ p g, mixed p g ≤ mixed p (ch p)) → stopped ch [] 1 = some [])",
+   "audited": true
   }
  ],
  "edges": [
@@ -9165,9 +9253,49 @@
   {
    "source": "projected_tie_distance",
    "target": "projection_nearest_tie"
+  },
+  {
+   "source": "sum_share",
+   "target": "total_fromStrings"
+  },
+  {
+   "source": "pooled_sum",
+   "target": "score_sum"
+  },
+  {
+   "source": "pooled_nonneg",
+   "target": "base_floor"
+  },
+  {
+   "source": "base_floor",
+   "target": "score_nonneg"
+  },
+  {
+   "source": "beats_iff",
+   "target": "choose_of_margin"
+  },
+  {
+   "source": "beats_iff",
+   "target": "stopped_of_margins"
+  },
+  {
+   "source": "alias_split_loses_greedy",
+   "target": "duplicates_can_win"
+  },
+  {
+   "source": "beats_iff",
+   "target": "duplicates_can_win"
+  },
+  {
+   "source": "score_nonneg",
+   "target": "lower_loss_stops_early"
+  },
+  {
+   "source": "score_sum",
+   "target": "lower_loss_stops_early"
   }
  ],
- "audited": 893,
+ "audited": 904,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9234,6 +9362,7 @@
   "RasterEscape",
   "UsageContrast",
   "WordFrame",
-  "GlossTransfer"
+  "GlossTransfer",
+  "RetrievedTranslation"
  ]
 }
