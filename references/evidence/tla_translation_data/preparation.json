@@ -1,0 +1,113 @@
+{
+  "protocol_sha256": "84f4e19df87e56487d4ddf77d999747a5adf7fa471a9ec67ebe3c4536979a84a",
+  "code_sha256": "1f3ec8877d07af365c4dcd8eb1f7c65982f041b8a03329a45ad5fe83fd6a7bec",
+  "api_sha256": "f2e8d4a203d6798970c44e0c92403b82384a26ab77e309874dec1a86f301358d",
+  "corpus_sha256": "2f4eb1d5669eb6020638aa6b0a2a407725f07941692822e69d692bc4756c1e34",
+  "source_manifest_sha256": "011c540a801b87385e01bae0a4e666581732102bcf0f4581717f67c0ad4aca80",
+  "originals": {
+    "earlier_egyptian": "13d4f6e17e5348c4a1dcf1c02795c8401367e187eaf903da325a1cf83a998f99",
+    "late_egyptian": "dfded75c7d34bc1f2f12e18af6936394dc0c5cadacd1229dc28d46751d6389df"
+  },
+  "original_fields": [
+    "UPOS",
+    "dateNotAfter",
+    "dateNotBefore",
+    "glossing",
+    "hieroglyphs",
+    "lemmatization",
+    "translation",
+    "transliteration"
+  ],
+  "font_sha256": {
+    "source": "ad50e535500acc88b9582c648cc84ca9a4679c1810a426aa85b7ba8bada8af15",
+    "target": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+  },
+  "rows": 16379,
+  "admission": {
+    "eligible": 13579,
+    "unrenderable_source": 2727,
+    "unrenderable_or_nonlinguistic_target": 73
+  },
+  "render_issues": {
+    "source_markup": 2615,
+    "target_unsupported_glyph": 87,
+    "source_variation": 105,
+    "source_nonsign": 7,
+    "target_no_letter": 1
+  },
+  "formats": {
+    "JSesh_markup": 2615,
+    "variation_selector": 139,
+    "source_other_nonhieroglyph": 2727,
+    "target_whitespace_fold": 437,
+    "target_nfc_changed": 21
+  },
+  "components": 215,
+  "largest_train_component": "tla:earlier_egyptian:0",
+  "largest_eligible_rows": 12138,
+  "train_rows": 12138,
+  "train_components": 1,
+  "train_unique_source": 9192,
+  "train_unique_target": 8649,
+  "train_prior_mod5": 2438,
+  "train_source_glyphs": 707,
+  "train_target_glyphs": 106,
+  "source_only_extra_glyphs": 2,
+  "prior_structural_exposure": {
+    "all_rows": 16379,
+    "old_dev": 3276
+  },
+  "panels": {
+    "dev": {
+      "panel": 107,
+      "all_eligible_in_components": 684,
+      "old_mod5_dev": 22,
+      "by_corpus": {
+        "earlier_egyptian": 19,
+        "late_egyptian": 88
+      },
+      "attached_original_rows": 107,
+      "distinct_alternatives": 107
+    },
+    "test": {
+      "panel": 107,
+      "all_eligible_in_components": 757,
+      "old_mod5_dev": 16,
+      "by_corpus": {
+        "late_egyptian": 87,
+        "earlier_egyptian": 20
+      },
+      "attached_original_rows": 108,
+      "distinct_alternatives": 107
+    }
+  },
+  "cross_split_intersections": {
+    "train_dev": {
+      "component": 0,
+      "hx": 0,
+      "hy": 0
+    },
+    "train_test": {
+      "component": 0,
+      "hx": 0,
+      "hy": 0
+    },
+    "dev_test": {
+      "component": 0,
+      "hx": 0,
+      "hy": 0
+    }
+  },
+  "files": {
+    "dev.references.jsonl.gz": "f2b6e1d23d1a918761e3d8b5be8fa4d31750ef7a2fb9789e883536065789a3b0",
+    "dev.sources.jsonl.gz": "0e2cb4969724c731017d343748b186c0e414a46291338d7e48d2f8196a24a3e2",
+    "dev.sources.zip": "6b5bd42c76074910ab825f250a012b6bcb56df255f4663ef0b9e6ff95a517ee9",
+    "sources.extra.ink.gz": "e2a3150a46936c00649b4a05e2e14f9c531a783548a23eaff5b0e20d528db59a",
+    "test.references.jsonl.gz": "05f5bb74a25c4a20d38058b448163124ce3696157576645874d81a1d86c0d94c",
+    "test.sources.jsonl.gz": "901eb9fd4e809bec85c348d4fdf8ce5e1ab14c1ad477778fd804a4aa774ba7c8",
+    "test.sources.zip": "36735a93c0135576192542d55438394021e6a5ed9eb4e52695c6eb4a7eb26f93",
+    "train.ink.gz": "dcb655eb7339ba9e199402c0a09cbfe43e64fe25fb9fd343263c50e53a4f0cf2",
+    "train.jsonl.gz": "5083a0f54acbd2b10654e6feb7cc1748f957a3c73b5f9a4f934ca8eb2419b837",
+    "train.readings.json": "7c29868db0160259425eaa86f4499c848ec5631f424f4da6215f4d987a578efb"
+  }
+}
