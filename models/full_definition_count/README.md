@@ -1,0 +1,19 @@
+# Counted definitions from a headword or word-family page
+
+The ordered writer learns from all 7,754 training requests and their 13,019 WordNet senses. Give it a canonical four-row image or a headword strip alone. In headword mode the joint morphology reader proposes a base and an affix, retrieves the first indexed WordNet sense of that base, and renders the page that the writer reads. An unavailable page produces an explicit abstention. [Head reader](../pictured_head_analysis/README.md) · [Data and source licences](../../references/affix_definition_data_result.md)
+
+Run this training example from the repository root with two empty or new output directories.
+
+```bash
+example=models/pictured_head_analysis/examples/proportional
+python -m scripts.define_counted_word "$example/page.png" --out-dir /tmp/ilm-count-page
+python -m scripts.define_counted_word "$example/head.png" --head-only --out-dir /tmp/ilm-count-head
+```
+
+Each output contains the actual `answer.png` and a JSON record of its text, length, stop, hashes and elapsed time. A successful lookup also writes `page.png`. For *starkly*, the proposed base is *stark* and the affix is *-ly*. The sparse implementation has the same two input forms through `python -m scripts.write_sparse_count_definition IMAGE [--head-only] --out-dir DIR`. [Original example](../pictured_head_analysis/examples/proportional) · [Sparse decoding rule and tie checks](../../references/definition_count_sparse_result.md)
+
+The full fit counted 106,517 output words with 15,377 literal spellings in 16.52 CPU seconds. English Wiktionary via Kaikki supplies the word structures. Princeton WordNet 3.0 supplies the base gloss and alternative target senses. The writer reads their glyph images, pools repeated word and position addresses, and takes at most 48 decisions. The LKT source check found enough directly witnessed English affix clues for only five supplied affixes in the smaller training partition. Its separate comparison failed the preregistered coverage threshold. [Fit receipt](fit.json) · [Book coverage](../../references/derivative_book_affix_dictionary_result.md)
+
+All 96 prospective responses are frozen. The supplied-page panel has 46 natural stops and two capped answers. The headword panel has 42 natural stops, one capped answer and five abstentions. With the dense implementation, the 48 page calls took 1.492 seconds in total. The 48 headword calls took 2.442 seconds including morphology, base lookup and page construction. Count-table restore took a separate 0.801 seconds and morphology restore 0.206 seconds. Of the 48 headwords, 45 have authenticated references eligible for meaning review. The matched three-writer grades remain pending. The 9/32 complete definitions reported on the smaller model belong to its separately trained internal comparison. [Frozen panel and cost](../../references/evidence/full_definition_count/freeze.json) · [Independent input and timing check](../../references/evidence/count_writer_matched_assessment/native_check.json) · [Meaning comparison](../../references/count_writer_matched_assessment_protocol.md)
+
+Across six alternating warm passes, sparse decoding of the same full model took 0.288 seconds on the 48 supplied pages and 0.271 seconds on the 48 headwords. All 96 answers, including abstentions and caps, reproduced the sealed originals. Warm caches include prior lookups of the same bases. Fresh dense CLI processes took 1.84–2.14 seconds for supplied pages and 2.37–2.65 seconds for single headwords. The corresponding project payloads were 1.72 MB and 14.49 MB, before external libraries. [Warm timing and byte parity](../../references/evidence/definition_count_serving/result.json) · [Fresh process measurements and original outputs](../../references/evidence/full_definition_count_cli/README.md)
