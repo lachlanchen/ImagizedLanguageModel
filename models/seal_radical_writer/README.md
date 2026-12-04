@@ -10,6 +10,8 @@ python -m scripts.write_seal_radical \
   --out-dir /tmp/seal-answer
 ```
 
+For the same primary answer with a smaller in-memory candidate table, run `python -m scripts.read_seal_opening IMAGE --out-dir DIR`. The FIT-compiled index keeps 5,916 of the 348,750 possible wordings. All 1,386 original answer strips, probabilities and witnesses reproduced exactly. Median time for a warm batch of 48 crops was 0.325 seconds, compared with 0.474 seconds for exhaustive single-arm inference. [Serving replay](../../references/seal_radical_serving_replay_result.md) · [Pruning proof](../../references/seal_radical_serving_proof.md)
+
 Use `--arm direct` for a probability-weighted vote of the 32 closest optical training examples, `--arm nearest` for the first such example, or `--arm prior` for the most frequent training wording. All four answers are available in Python from `ilm.seal_radical_reading.Reader.load().read(image_bytes)`, which returns a record and a dictionary of PNG bytes keyed by SHA-256. A blank crop produces an abstention.
 
 With two candidate openings available, the following command reports all four likelihoods, the preferred one-to-one assignment and its fraction of the two products. Two zero products give a tie and a null fraction. The system expects original traditional characters and preserves the terminal 也.
