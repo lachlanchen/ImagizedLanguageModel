@@ -7231,6 +7231,118 @@
    "doc": "With valid laws at every prefix, even a strict improvement in mean forced loss can turn a correct greedy translation into an unsupported empty one.",
    "statement": "theorem lower_loss_stops_early : (∀ p, (∀ g, 0 ≤ base p g) ∧ ∑ g, base p g = 1) ∧ (∀ p, (∀ g, 0 ≤ mixed p g) ∧ ∑ g, mixed p g = 1) ∧ (base [] (some ()) + base [()] none) / 2 < (mixed [] (some ()) + mixed [()] none) / 2 ∧ loss mixed < loss base ∧ (∀ ch : List Unit → Option Unit, (∀ p g, base p g ≤ base p (ch p)) → stopped ch [] 1 = some [()]) ∧ (∀ ch : List Unit → Option Unit, (∀ p g, mixed p g ≤ mixed p (ch p)) → stopped ch [] 1 = some [])",
    "audited": true
+  },
+  {
+   "id": "ink_cell",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem ink_cell (t : List G) (i : ℕ) (h : i < t.length) : surface t (i / 4) (slot i) = .glyph t[i]",
+   "audited": true
+  },
+  {
+   "id": "terminal_cell",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem terminal_cell (t : List G) : surface t (t.length / 4) (slot t.length) = .eos",
+   "audited": true
+  },
+  {
+   "id": "padding_cell",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem padding_cell (t : List G) (k : ℕ) (j : Fin 4) (h : t.length < 4*k + j.val) : surface t k j = .pad",
+   "audited": true
+  },
+  {
+   "id": "recoded_prefix",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "Re-encoding all complete visible blocks on a correct prefix gives the same continuous history as the reference diagnostic, even with a joint nonlinear encoder.",
+   "statement": "theorem recoded_prefix (encode : Block (Cell G) → E) (t : List G) (i : ℕ) (hi : i ≤ t.length) : context encode (t.take i) ((t.take i).length / 4) = context encode t (i / 4)",
+   "audited": true
+  },
+  {
+   "id": "motor_lipschitz",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "A shared linear / activation / linear motor has a declared logit variation bound from its operator norms. Additive output biases cancel in differences.",
+   "statement": "theorem motor_lipschitz {U V : Type*} [SeminormedAddCommGroup U] [NormedSpace ℝ U] [SeminormedAddCommGroup V] [NormedSpace ℝ V] (input : U →L[ℝ] V) (bias : V) (act : V → V) {K : ℝ≥0} (ha : LipschitzWith K act) (row : V →L[ℝ] ℝ) (offset : ℝ) : LipschitzWith (‖row‖₊ * (K * ‖input‖₊)) (fun x => row (act (input x + bias)) + offset)",
+   "audited": true
+  },
+  {
+   "id": "lead_of_latent_error",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "A bound on two individual logits gives a bound on their difference.",
+   "statement": "theorem lead_of_latent_error [PseudoMetricSpace E] (motor : E → Option G → ℝ) (a b : Option G) (z ref : E) (ε : ℝ) (La Lb : ℝ≥0) (ha : LipschitzWith La (fun u => motor u a)) (hb : LipschitzWith Lb (fun u => motor u b)) (near : dist z ref ≤ ε) (margin : (La + Lb : ℝ) * ε < motor ref a - motor ref b) : motor z b < motor z a",
+   "audited": true
+  },
+  {
+   "id": "stopped_of_reference_steps",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "Only correct reference prefixes need a unique next choice. At the last prefix the required choice is EOS even when no ink budget remains.",
+   "statement": "theorem stopped_of_reference_steps (choose : List G → Option G) (t : List G) (cap : ℕ) (fits : t.length ≤ cap) (steps : ∀ i ≤ t.length, choose (t.take i) = t[i]?) : RetrievedTranslation.stopped choose [] cap = some t",
+   "audited": true
+  },
+  {
+   "id": "oscillation_le_iff",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "The oscillation is the least uniform upper bound on change of any pairwise margin.",
+   "statement": "theorem oscillation_le_iff {A : Type*} [Fintype A] [Nonempty A] (d : A → ℝ) (r : ℝ) : oscillation d ≤ r ↔ ∀ a b, d b - d a ≤ r",
+   "audited": true
+  },
+  {
+   "id": "oscillation_add_constant",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem oscillation_add_constant {A : Type*} [Fintype A] [Nonempty A] (d : A → ℝ) (c : ℝ) : oscillation (fun a => d a + c) = oscillation d",
+   "audited": true
+  },
+  {
+   "id": "transferred_lead_iff",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "The exact condition against one rival uses the difference of its logit change and the target's. A common shift cancels.",
+   "statement": "theorem transferred_lead_iff {A : Type*} (oracle actual : A → ℝ) (a b : A) : actual b < actual a ↔ (actual b - oracle b) - (actual a - oracle a) < oracle a - oracle b",
+   "audited": true
+  },
+  {
+   "id": "lead_of_oscillation",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "Compare oracle and predicted scores at the same slot.",
+   "statement": "theorem lead_of_oscillation {A : Type*} [Fintype A] [Nonempty A] (oracle actual : A → ℝ) (a b : A) (gap : oscillation (fun g => actual g - oracle g) < oracle a - oracle b) : actual b < actual a",
+   "audited": true
+  },
+  {
+   "id": "exact_of_block_error",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "A norm certificate for an admissible native target. Bound the error once per block and the oracle margin separately against every competitor at every valid cell. The Lipschitz constants apply to the output rows of the dense joint motor.",
+   "statement": "theorem exact_of_block_error [PseudoMetricSpace E] (encode : Block (Cell G) → E) (predict : List E → E) (motor : E → Fin 4 → Option G → ℝ) (choose : List G → Option G) (t : List G) (cap : ℕ) (fits : t.length ≤ cap) (ε : ℕ → ℝ) (L : Fin 4 → Option G → ℝ≥0) (best : ∀ p b, logits encode predict motor p b ≤ logits encode predict motor p (choose p)) (near : ∀ k, 4*k ≤ t.length → dist (predict (context encode t k)) (encode (surface t k)) ≤ ε k) (lip : ∀ i, i ≤ t.length → ∀ a, LipschitzWith (L (slot i) a) (fun z => motor z (slot i) a)) (margin : ∀ i, i ≤ t.length → ∀ b, b ≠ t[i]? → let gold",
+   "audited": true
+  },
+  {
+   "id": "exact_of_observed_oscillation",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "An empirical certificate on observed logits requires no estimated Lipschitz constant. Only a correctly decoded prefix can be replaced by its reference context.",
+   "statement": "theorem exact_of_observed_oscillation [Fintype G] (encode : Block (Cell G) → E) (predict : List E → E) (motor : E → Fin 4 → Option G → ℝ) (choose : List G → Option G) (t : List G) (cap : ℕ) (fits : t.length ≤ cap) (best : ∀ p b, logits encode predict motor p b ≤ logits encode predict motor p (choose p)) (margin : ∀ i, i ≤ t.length → ∀ b, b ≠ t[i]? → let read",
+   "audited": true
+  },
+  {
+   "id": "pooled_margin_loses_order",
+   "module": "OrderedBlock",
+   "kind": "theorem",
+   "doc": "All oracle choices are strictly correct and every actual logit changes by at most one. Even the mean margin on the three *ink* positions can exceed the worst pairwise perturbation (two) by an arbitrary amount. Pooling positions gives identical score sums for every glyph and EOS. The actual unique greedy choices nevertheless exchange the first two glyphs before emitting EOS at the right time.",
+   "statement": "theorem pooled_margin_loses_order (M : ℝ) : ∃ K : ℝ, (∀ j, 0 < height K j) ∧ (∀ j b, b ≠ intended j → rows intended K j (intended j) - rows intended K j b = height K j) ∧ M + 2 < (height K 0 + height K 1 + height K 2) / 3 ∧ (∀ j a, |rows exchanged K j a - rows intended K j a| ≤ 1) ∧ (∀ a, ∑ j, rows exchanged K j a = ∑ j, rows intended K j a) ∧ (∀ j b, b ≠ exchanged j → rows exchanged K j b < rows exchanged K j (exchanged j)) ∧ RetrievedTranslation.stopped (fun p => intended (slot p.length)) [] 3 = some [0,1,2] ∧ RetrievedTranslation.stopped (fun p => exchanged (slot p.length)) [] 3 = some [1,0",
+   "audited": true
   }
  ],
  "edges": [
@@ -9293,9 +9405,29 @@
   {
    "source": "score_sum",
    "target": "lower_loss_stops_early"
+  },
+  {
+   "source": "oscillation_le_iff",
+   "target": "oscillation_add_constant"
+  },
+  {
+   "source": "oscillation_le_iff",
+   "target": "lead_of_oscillation"
+  },
+  {
+   "source": "transferred_lead_iff",
+   "target": "lead_of_oscillation"
+  },
+  {
+   "source": "lead_of_latent_error",
+   "target": "exact_of_block_error"
+  },
+  {
+   "source": "lead_of_oscillation",
+   "target": "exact_of_observed_oscillation"
   }
  ],
- "audited": 904,
+ "audited": 918,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9363,6 +9495,7 @@
   "UsageContrast",
   "WordFrame",
   "GlossTransfer",
-  "RetrievedTranslation"
+  "RetrievedTranslation",
+  "OrderedBlock"
  ]
 }

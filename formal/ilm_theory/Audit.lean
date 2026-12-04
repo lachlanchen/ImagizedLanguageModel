@@ -920,3 +920,17 @@ open IlmTheory
 #print axioms IlmTheory.RetrievedTranslation.stopped_of_margins
 #print axioms IlmTheory.RetrievedTranslation.duplicates_can_win
 #print axioms IlmTheory.RetrievedTranslation.Counterexample.lower_loss_stops_early
+#print axioms IlmTheory.OrderedBlock.ink_cell
+#print axioms IlmTheory.OrderedBlock.terminal_cell
+#print axioms IlmTheory.OrderedBlock.padding_cell
+#print axioms IlmTheory.OrderedBlock.recoded_prefix
+#print axioms IlmTheory.OrderedBlock.motor_lipschitz
+#print axioms IlmTheory.OrderedBlock.lead_of_latent_error
+#print axioms IlmTheory.OrderedBlock.stopped_of_reference_steps
+#print axioms IlmTheory.OrderedBlock.oscillation_le_iff
+#print axioms IlmTheory.OrderedBlock.oscillation_add_constant
+#print axioms IlmTheory.OrderedBlock.transferred_lead_iff
+#print axioms IlmTheory.OrderedBlock.lead_of_oscillation
+#print axioms IlmTheory.OrderedBlock.exact_of_block_error
+#print axioms IlmTheory.OrderedBlock.exact_of_observed_oscillation
+#print axioms IlmTheory.OrderedBlock.Counterexample.pooled_margin_loses_order
