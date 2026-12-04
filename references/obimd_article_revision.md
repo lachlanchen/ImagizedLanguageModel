@@ -1,0 +1,9 @@
+# Oracle-bone sign restoration
+
+Baseline d0ccb7b7. The historical sequence currently moves from pictured forms to quoting several supplied inscriptions. Follow that comparison with restoration of two withheld signs on segmented hand copies. Reassess abstract and limitations only after independent frozen scores.
+
+The editable plate will retain the complete masked input and surviving signs, the writer’s selected training exemplars and the two authentic withheld crops in separately labelled rows. Apply the registered ordering to the first measured gain and loss against the count control. Report the denominators for signs and complete pairs and the reference identity criterion from the actual assessment. Only pre-existing specimens can establish the appearance of the withheld crops.
+
+Check the source rights and exact archive members, byte equality of the restored replies, editable figure, PNG, PDF, typeset page and both public aliases. Move the single prepared baseline archive into versions when publishing, verify the local latest-only PDF and commit paper paths together.
+
+The replication amendment at 3d63382e binds both split rosters before fitting and jointly seals native outputs before either reference join. Report DEV and TEST decisions independently. On each, count the displayed joint winner correct only when both edition labels match in order. Show pooled pair transitions and per-piece differences with 95% piece-bootstrap intervals. The learned writer must have a strictly positive lower bound against optical counts on the full cohort and against exchanged lines on the matched-donor subset. Keep sources without donors in ordinary-arm denominators. Cite both splits' first learned-only and count-only cases, showing the TEST transitions in the plate. Keep contemporary reading, original crop identity and supplemental radical assignments distinct.

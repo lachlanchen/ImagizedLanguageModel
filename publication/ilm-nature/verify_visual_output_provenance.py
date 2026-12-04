@@ -673,10 +673,15 @@ def main():
     plates.insert(-1, (breadth["file"], breadth["details"], breadth["file"] + ".pptx"))
     choice_pixels[breadth["file"]] = breadth_pixels
 
+    from scripts.figure_obimd_restoration import publish as obimd_figure
+    obimd, obimd_pixels = obimd_figure()
+    plates.insert(4, (obimd["file"], obimd["details"], obimd["file"] + ".pptx"))
+    choice_pixels[obimd["file"]] = obimd_pixels
+
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==51, len(paper)
-        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (31,36)),plates,strict=True):
+        assert len(paper)==52, len(paper)
+        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (32,37)),plates,strict=True):
             expected=Counter()
             for i, row in enumerate(items):
                 if filename in choice_pixels:
@@ -765,8 +770,9 @@ def main():
             if filename == inclusive["file"]:
                 index[-1]["typeface_panel"] = dict(file=typeface["file"], hashes=typeface["outputs"],
                                                   original_png_instances=sum(companion.values()))
-        assert '66,987' in paper[36].get_text() and '256 pairs' in ' '.join(paper[36].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=51,
+        assert '66,987' in paper[37].get_text() and '256 pairs' in ' '.join(paper[37].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=52,
+                obimd_restoration=obimd["results"], obimd_radical_comparison=hash_file(EVIDENCE/"obimd_radical_assessment/result.json"),
                 word_image_translation=word_image["score"], word_image_translation_exact=word_image["exact"],
                 word_image_capacity=hash_file(EVIDENCE/"word_image_surface_paths/result.json"),
                 word_translation_qwen=hash_file(EVIDENCE/"word_translation_qwen/result.json"),

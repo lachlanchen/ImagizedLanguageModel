@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-04 | [d0ccb7b7](https://github.com/lachlanchen/ImagizedLanguageModel/commit/d0ccb7b7) | [Whole-word revision in Mandarin translation, 51 pages](2026-12-04-d0ccb7b7/reading.pdf) | [Typesetting source and figures](2026-12-04-d0ccb7b7/source.zip) |
 | 2026-12-04 | [5216176c](https://github.com/lachlanchen/ImagizedLanguageModel/commit/5216176c) | [Ordered English reconstruction and translation, 50 pages](2026-12-04-5216176c/reading.pdf) | [Typesetting source and figures](2026-12-04-5216176c/source.zip) |
 | 2026-12-04 | [6ea92ea8](https://github.com/lachlanchen/ImagizedLanguageModel/commit/6ea92ea8) | [Sentence alignment and supplied English vectors, 49 pages](2026-12-04-6ea92ea8/reading.pdf) | [Typesetting source and figures](2026-12-04-6ea92ea8/source.zip) |
 | 2026-12-04 | [69a6cbec](https://github.com/lachlanchen/ImagizedLanguageModel/commit/69a6cbec) | [Sentence alignment and complete translation, 49 pages](2026-12-04-69a6cbec/reading.pdf) | [Typesetting source and figures](2026-12-04-69a6cbec/source.zip) |
