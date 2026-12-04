@@ -20,6 +20,7 @@ from scripts.reserve_visual_derivative_assessment import (
     compact,
     file_sha,
     read_rows,
+    sha,
 )
 from scripts.score_derivative_heads import verified
 
@@ -53,6 +54,87 @@ def grade(predicted, gold):
     return output
 
 
+def certify_outputs(predictions):
+    """Check the returned decisions and residual upper bounds from frozen CTC masses."""
+    from ilm.derivative_ink import answer
+
+    flags = {}
+    with np.load(NATIVE / "frame_weights.npz", allow_pickle=False) as frames:
+        require(
+            frames.files == [p["source"] for p in predictions], "Different frame order"
+        )
+        for p in predictions:
+            source = p["source"]
+            weights = frames[source]
+            require(
+                weights.dtype == np.dtype("<f8")
+                and weights.shape == (48, 27)
+                and sha(weights.tobytes()) == p["frame_weights_sha256"],
+                "Wrong frame scores",
+            )
+            path = weights.argmax(axis=1).tolist()
+            spelling = "".join(
+                chr(96 + k)
+                for i, k in enumerate(path)
+                if k and (i == 0 or path[i - 1] != k)
+            )
+            arms = p["arms"]
+            require(
+                arms["greedy"]["head"] == spelling,
+                "Greedy path does not collapse to the emitted spelling",
+            )
+            for arm in arms.values():
+                require(
+                    sha(answer(arm["head"])) == arm["canonical_head_png"],
+                    "Canonical optical output changed",
+                )
+            cert = p["certificate"]
+            weights_by_word = {
+                w: int(v) for w, v in cert["spelling_numerators"].items()
+            }
+            gap = int(cert["denominator"]) - sum(weights_by_word.values())
+            require(
+                gap >= 0 and gap == int(cert["residual"]),
+                "Spelling mass does not partition the model output",
+            )
+            words = sorted(weights_by_word, key=lambda w: (-weights_by_word[w], w))
+            head = cert["head_choice"]
+            rival = max([gap] + [weights_by_word[w] for w in words[1:]])
+            require(
+                words[0] == head["value"] == arms["beam"]["head"]
+                and int(head["rival_upper"]) == rival
+                and head["certified"] == (weights_by_word[words[0]] > rival),
+                "Changed spelling winner or bound",
+            )
+            analysis = {
+                w: (tuple(a) if a is not None else None)
+                for w, a in cert["candidate_analyses"].items()
+            }
+            require(set(analysis) == set(words), "Missing candidate analyses")
+            groups = Counter()
+            for w, mass in weights_by_word.items():
+                groups[analysis[w]] += mass
+            ranked = sorted(groups, key=lambda a: (-groups[a], a is None, a or ()))
+            label = ranked[0]
+            base = cert["pair_choice"]
+            winner = tuple(base["value"]) if base["value"] is not None else None
+            rival = gap + max((groups[a] for a in ranked[1:]), default=0)
+            representative = next(w for w in words if analysis[w] == label)
+            pooled = arms["pooled"]
+            actual = (
+                (pooled["base"], pooled["affix"]) if pooled["status"] == "ok" else None
+            )
+            require(
+                actual == winner == label
+                and representative == pooled["head"]
+                and int(base["rival_upper"]) == rival
+                and base["certified"] == (groups[label] > rival),
+                "Changed pooled decision, representative spelling or bound",
+            )
+            flags[source] = dict(head=head["certified"], pair=base["certified"])
+    return flags
+
+
 def enroll(reservation_sha, native_sha):
     receipt = OUT / "reservation.json"
     obs = OUT / "observations.jsonl.gz"
@@ -64,7 +146,12 @@ def enroll(reservation_sha, native_sha):
         "Changed observation ledger",
     )
     manifest = verified(NATIVE / "freeze.json", native_sha)
-    require("emissions.jsonl.gz" in manifest["files"], "Missing predictions binding")
+    require(
+        manifest["reservation_sha256"] == reservation_sha
+        and manifest["preparation_sha256"] == reservation["preparation_sha256"]
+        and {"emissions.jsonl.gz", "frame_weights.npz"} <= set(manifest["files"]),
+        "Missing or changed sources or native files",
+    )
     require(file_sha(CANONICAL) == CANONICAL_SHA, "Changed original canonical grades")
     sources = read_rows(obs)
     canonical = {r["id"]: r for r in read_rows(CANONICAL)}
@@ -83,6 +170,7 @@ def enroll(reservation_sha, native_sha):
             p["arms"]["literal"]["head"] == p["arms"]["greedy"]["head"],
             "Unmatched literal spelling",
         )
+    certificates = certify_outputs(predictions)
     rows = []
     for s in sources:
         gold = canonical[s["id"]]
@@ -112,7 +200,15 @@ def enroll(reservation_sha, native_sha):
                     ),
                     "Equal spelling yielded different morphology",
                 )
-        rows.append(dict(s, base=gold["base"], affix=gold["affix"], arms=arms))
+        rows.append(
+            dict(
+                s,
+                base=gold["base"],
+                affix=gold["affix"],
+                arms=arms,
+                certificate=certificates[s["source"]],
+            )
+        )
     return reservation, rows, predictions
 
 
@@ -168,7 +264,8 @@ def summarize(rows):
             ),
             status=Counter(v["status"] for v in values),
         )
-    return dict(counts=counts, arms=arms)
+    certificates = {k: sum(r["certificate"][k] for r in rows) for k in ("head", "pair")}
+    return dict(counts=counts, arms=arms, certified=certificates)
 
 
 def compare(rows, split):
