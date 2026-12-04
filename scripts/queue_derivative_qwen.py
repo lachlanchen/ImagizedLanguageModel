@@ -175,6 +175,8 @@ def active_work():
                         "build_",
                         "prepare_",
                         "evaluate_",
+                        "replay_",
+                        "publish_native",
                     )
                 ) or re.search(r"(^|_)(train|learner|training)(_|\.|$)", name):
                     busy.append((p.name, name))
@@ -301,7 +303,68 @@ def exit_receipt():
     write(WORK / "exit.json", r)
 
 
+def publish(receipt):
+    """Publish the verified outputs in one scoped commit after the service exits."""
+    if (WORK / "published.json").exists():
+        return
+    data.check(receipt["native_sha256"] == native(), "Native release changed")
+    freeze = data.read(data.QWEN / "freeze.json", receipt["qwen_sha256"])
+    data.check(
+        receipt["cost_sha256"] == freeze["files"]["cost.json"], "Wrong terminal costs"
+    )
+    for name, pin in freeze["files"].items():
+        data.check(data.sha(data.QWEN / name) == pin, "Changed terminal output")
+    start = load(WORK / "launched.json")
+    data.check(
+        start["invocation"] == receipt["INVOCATION_ID"], "Unmatched terminal Qwen owner"
+    )
+    public_exit = data.QWEN / "unit.json"
+    unit = dict(
+        receipt, source_counts=start["counts"], source_requests_sha256=REQUEST_PIN
+    )
+    if public_exit.exists():
+        data.check(load(public_exit) == unit, "Different existing terminal receipt")
+    else:
+        write(public_exit, unit)
+    owned = [
+        str((data.QWEN / n).relative_to(data.ROOT))
+        for n in (*freeze["files"], "freeze.json", "unit.json")
+    ]
+    command("git", "add", "--", *owned)
+    changed = subprocess.run(
+        ["git", "diff", "--cached", "--quiet", "--", *owned]
+    ).returncode
+    data.check(changed in (0, 1), "Git index unavailable")
+    if changed:
+        command(
+            "git",
+            "commit",
+            "--only",
+            "-m",
+            "data(derivatives): release authenticated pictured Qwen responses",
+            "--",
+            *owned,
+        )
+    commit = command(
+        "git", "log", "-1", "--format=%H", "--", str(public_exit.relative_to(data.ROOT))
+    )
+    command("git", "push", "origin", "HEAD:main")
+    write(
+        WORK / "published.json",
+        dict(
+            commit=commit,
+            qwen_sha256=receipt["qwen_sha256"],
+            cost_sha256=receipt["cost_sha256"],
+            unit_sha256=data.sha(public_exit),
+        ),
+    )
+
+
 def admit():
+    if (WORK / "exit.json").exists():
+        receipt = load(WORK / "exit.json")
+        if successful(receipt):
+            publish(receipt)
     if (WORK / "exit.json").exists() or (WORK / "admission_failure.json").exists():
         subprocess.run(["systemctl", "--user", "stop", "--no-block", TIMER], check=True)
         return
