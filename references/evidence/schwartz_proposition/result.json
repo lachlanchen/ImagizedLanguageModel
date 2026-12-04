@@ -5,8 +5,11 @@
   "files": {
     "exact.first.json": "ab405784816c86a2bb5109bbb47a01b7507602013a91bc651cc95c105477e245",
     "exact.corrections.json": "8a59b8e5aac65be18abacabc618a576acab16444cd0bee88bbc1f1873abcac3c",
-    "features.jsonl.gz": "82bd7010decce3d68ea4d2c6cb8922cbd069b117434fe424bcdc175a350c53d4",
-    "contrasts.jsonl.gz": "309bfe275003f9b8239f0e173f78d38cc1c63cc2497075abe8524d7adcb76f90"
+    "expanded.first.json": "ecb8e5bbf1e7938348627a89c67e0187fad08fe879bb0b15bd7a862c8347a936",
+    "expanded.corrections.json": "bbfcdde26b54d231462a97baa5531665faaf1f4aafede2851b89eed9741ce722",
+    "features.jsonl.gz": "d1c11eb65a8d4c22bafbe44eea7bd45dece1558021aa11a119be66174c788a89",
+    "contrasts.jsonl.gz": "f34ea5c745856ebfc1a9c951d518d01f907b383e79ecc5014e698128678839ba",
+    "codebook.json": "4af14073b2975db01144e2ace3b4c217850a7025d2726a48836f12305dc390a8"
   },
   "reports": {
     "exact": {
@@ -689,43 +692,49 @@
         }
       }
     },
-    "combined": {
-      "accounts": 12,
-      "pieces": 9,
+    "expanded": {
+      "accounts": 83,
+      "pieces": 49,
       "questions": {
         "topic": {
-          "answered": 12,
+          "answered": 64,
           "value_counts": {
-            "transfer": 2,
-            "weather": 3,
-            "ritual": 3,
+            "hunting_warfare": 6,
+            "ritual": 24,
+            "communication": 14,
+            "prognosis": 11,
+            "weather": 1,
             "movement": 3,
-            "health": 1
+            "transfer": 3,
+            "health": 2
           },
           "pieces_by_value": {
-            "transfer": 2,
+            "hunting_warfare": 3,
+            "ritual": 17,
+            "communication": 12,
+            "prognosis": 10,
             "weather": 1,
-            "ritual": 2,
             "movement": 3,
-            "health": 1
+            "transfer": 3,
+            "health": 2
           },
           "all": {
-            "pairs": 56,
-            "accounts": 12,
-            "pieces": 9,
-            "max_account_disjoint_pairs": 6
+            "pairs": 1572,
+            "accounts": 64,
+            "pieces": 42,
+            "max_account_disjoint_pairs": 32
           },
           "same_piece": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 14,
+            "accounts": 18,
+            "pieces": 7,
+            "max_account_disjoint_pairs": 8
           },
           "different_piece": {
-            "pairs": 56,
-            "accounts": 12,
-            "pieces": 9,
-            "max_account_disjoint_pairs": 6
+            "pairs": 1558,
+            "accounts": 64,
+            "pieces": 42,
+            "max_account_disjoint_pairs": 32
           },
           "near": {
             "pairs": 0,
@@ -739,7 +748,7 @@
             "pieces": 0,
             "max_account_disjoint_pairs": 0
           },
-          "near_indeterminate_or_short": 0,
+          "near_indeterminate_or_short": 50,
           "isolated": {
             "pairs": 0,
             "accounts": 0,
@@ -755,42 +764,86 @@
           "qualifies": false
         },
         "relation": {
-          "answered": 12,
+          "answered": 68,
           "value_counts": {
-            "contribute": 2,
-            "rain": 3,
-            "located_on": 2,
-            "arrive": 2,
-            "depart": 1,
-            "butcher": 1,
-            "die": 1
+            "pursue": 3,
+            "set_out_trays": 2,
+            "summon": 5,
+            "ally": 1,
+            "libate": 2,
+            "sacrifice": 8,
+            "happy": 6,
+            "shoot": 1,
+            "dance": 1,
+            "behead": 1,
+            "select": 10,
+            "lift": 1,
+            "rain": 1,
+            "favorable": 4,
+            "adverse_event": 1,
+            "arrive": 3,
+            "announce": 3,
+            "trade": 1,
+            "die": 1,
+            "catch": 2,
+            "command": 3,
+            "inspect": 1,
+            "return": 1,
+            "recover": 1,
+            "offer": 1,
+            "contribute": 1,
+            "join": 1,
+            "report": 1,
+            "request": 1
           },
           "pieces_by_value": {
-            "contribute": 2,
+            "pursue": 2,
+            "set_out_trays": 1,
+            "summon": 5,
+            "ally": 1,
+            "libate": 2,
+            "sacrifice": 7,
+            "happy": 6,
+            "shoot": 1,
+            "dance": 1,
+            "behead": 1,
+            "select": 8,
+            "lift": 1,
             "rain": 1,
-            "located_on": 1,
-            "arrive": 2,
-            "depart": 1,
-            "butcher": 1,
-            "die": 1
+            "favorable": 4,
+            "adverse_event": 1,
+            "arrive": 3,
+            "announce": 2,
+            "trade": 1,
+            "die": 1,
+            "catch": 1,
+            "command": 3,
+            "inspect": 1,
+            "return": 1,
+            "recover": 1,
+            "offer": 1,
+            "contribute": 1,
+            "join": 1,
+            "report": 1,
+            "request": 1
           },
           "all": {
-            "pairs": 60,
-            "accounts": 12,
-            "pieces": 9,
-            "max_account_disjoint_pairs": 6
+            "pairs": 2159,
+            "accounts": 68,
+            "pieces": 45,
+            "max_account_disjoint_pairs": 34
           },
           "same_piece": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 27,
+            "accounts": 35,
+            "pieces": 13,
+            "max_account_disjoint_pairs": 15
           },
           "different_piece": {
-            "pairs": 60,
-            "accounts": 12,
-            "pieces": 9,
-            "max_account_disjoint_pairs": 6
+            "pairs": 2132,
+            "accounts": 68,
+            "pieces": 45,
+            "max_account_disjoint_pairs": 34
           },
           "near": {
             "pairs": 0,
@@ -804,7 +857,7 @@
             "pieces": 0,
             "max_account_disjoint_pairs": 0
           },
-          "near_indeterminate_or_short": 0,
+          "near_indeterminate_or_short": 63,
           "isolated": {
             "pairs": 0,
             "accounts": 0,
@@ -820,44 +873,106 @@
           "qualifies": false
         },
         "divination_day": {
-          "answered": 9,
+          "answered": 64,
           "value_counts": {
-            "yiyou": 1,
-            "ding": 2,
-            "yi": 1,
             "xinsi": 1,
+            "jiayin": 2,
+            "xinmao": 4,
+            "yihai": 1,
+            "xinwei": 5,
+            "gengwu": 1,
+            "bing": 2,
+            "bingyin": 2,
+            "guiyou": 1,
+            "dingchou": 1,
+            "ren": 2,
+            "yisi": 3,
+            "xinchou": 4,
+            "gengchen": 2,
+            "dingmao": 1,
+            "wu": 2,
+            "dingwei": 1,
+            "bingwu": 1,
+            "yi": 4,
+            "xin": 2,
+            "geng": 1,
+            "jiashen": 1,
             "wuzi": 1,
-            "wu": 1,
+            "jiachen": 1,
+            "guimao": 3,
+            "gengzi": 1,
+            "jiwei": 1,
+            "ding": 1,
             "xinhai": 1,
-            "guiwei": 1
+            "guihai": 1,
+            "guisi": 2,
+            "yiwei": 1,
+            "jiaxu": 1,
+            "renchen": 1,
+            "wuyin": 1,
+            "jiawu": 1,
+            "yiyou": 1,
+            "ji": 1,
+            "guichou": 1
           },
           "pieces_by_value": {
-            "yiyou": 1,
-            "ding": 1,
-            "yi": 1,
             "xinsi": 1,
+            "jiayin": 2,
+            "xinmao": 2,
+            "yihai": 1,
+            "xinwei": 3,
+            "gengwu": 1,
+            "bing": 2,
+            "bingyin": 2,
+            "guiyou": 1,
+            "dingchou": 1,
+            "ren": 2,
+            "yisi": 3,
+            "xinchou": 1,
+            "gengchen": 1,
+            "dingmao": 1,
+            "wu": 2,
+            "dingwei": 1,
+            "bingwu": 1,
+            "yi": 4,
+            "xin": 1,
+            "geng": 1,
+            "jiashen": 1,
             "wuzi": 1,
-            "wu": 1,
+            "jiachen": 1,
+            "guimao": 2,
+            "gengzi": 1,
+            "jiwei": 1,
+            "ding": 1,
             "xinhai": 1,
-            "guiwei": 1
+            "guihai": 1,
+            "guisi": 2,
+            "yiwei": 1,
+            "jiaxu": 1,
+            "renchen": 1,
+            "wuyin": 1,
+            "jiawu": 1,
+            "yiyou": 1,
+            "ji": 1,
+            "guichou": 1
           },
           "all": {
-            "pairs": 3,
-            "accounts": 5,
-            "pieces": 2,
-            "max_account_disjoint_pairs": 2
+            "pairs": 69,
+            "accounts": 38,
+            "pieces": 30,
+            "max_account_disjoint_pairs": 16
           },
           "same_piece": {
-            "pairs": 3,
-            "accounts": 5,
-            "pieces": 2,
-            "max_account_disjoint_pairs": 2
-          },
-          "different_piece": {
             "pairs": 0,
             "accounts": 0,
             "pieces": 0,
             "max_account_disjoint_pairs": 0
+          },
+          "different_piece": {
+            "pairs": 69,
+            "accounts": 38,
+            "pieces": 30,
+            "max_account_disjoint_pairs": 16
           },
           "near": {
             "pairs": 0,
@@ -871,7 +986,7 @@
             "pieces": 0,
             "max_account_disjoint_pairs": 0
           },
-          "near_indeterminate_or_short": 0,
+          "near_indeterminate_or_short": 2,
           "isolated": {
             "pairs": 0,
             "accounts": 0,
@@ -887,44 +1002,68 @@
           "qualifies": false
         },
         "event_day": {
-          "answered": 2,
+          "answered": 16,
           "value_counts": {
-            "bing": 1,
-            "geng": 1
+            "wushen": 1,
+            "jiyou": 2,
+            "by_tomorrow": 1,
+            "gengzi": 1,
+            "jiayin": 1,
+            "by_jiyou": 1,
+            "today": 1,
+            "guihai": 2,
+            "jiachen": 1,
+            "jiashen": 1,
+            "jia": 1,
+            "in_five_days": 1,
+            "tomorrow": 1,
+            "jisi": 1
           },
           "pieces_by_value": {
-            "bing": 1,
-            "geng": 1
+            "wushen": 1,
+            "jiyou": 2,
+            "by_tomorrow": 1,
+            "gengzi": 1,
+            "jiayin": 1,
+            "by_jiyou": 1,
+            "today": 1,
+            "guihai": 1,
+            "jiachen": 1,
+            "jiashen": 1,
+            "jia": 1,
+            "in_five_days": 1,
+            "tomorrow": 1,
+            "jisi": 1
           },
           "all": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 8,
+            "accounts": 8,
+            "pieces": 5,
+            "max_account_disjoint_pairs": 4
           },
           "same_piece": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 2,
+            "accounts": 4,
+            "pieces": 2,
+            "max_account_disjoint_pairs": 2
           },
           "different_piece": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 6,
+            "accounts": 6,
+            "pieces": 4,
+            "max_account_disjoint_pairs": 3
           },
           "near": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 1,
+            "accounts": 2,
+            "pieces": 1,
+            "max_account_disjoint_pairs": 1
           },
           "same_piece_near": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 1,
+            "accounts": 2,
+            "pieces": 1,
+            "max_account_disjoint_pairs": 1
           },
           "near_indeterminate_or_short": 0,
           "isolated": {
@@ -995,12 +1134,18 @@
           "qualifies": false
         },
         "event_time": {
-          "answered": 1,
+          "answered": 5,
           "value_counts": {
-            "daylight": 1
+            "evening": 1,
+            "by_evening": 1,
+            "afternoon": 2,
+            "late_afternoon": 1
           },
           "pieces_by_value": {
-            "daylight": 1
+            "evening": 1,
+            "by_evening": 1,
+            "afternoon": 2,
+            "late_afternoon": 1
           },
           "all": {
             "pairs": 0,
@@ -1048,32 +1193,32 @@
           "qualifies": false
         },
         "polarity": {
-          "answered": 10,
+          "answered": 68,
           "value_counts": {
-            "affirmative": 6,
-            "negative": 4
+            "affirmative": 55,
+            "negative": 13
           },
           "pieces_by_value": {
-            "affirmative": 6,
-            "negative": 3
+            "affirmative": 37,
+            "negative": 13
           },
           "all": {
-            "pairs": 2,
-            "accounts": 3,
-            "pieces": 1,
-            "max_account_disjoint_pairs": 1
+            "pairs": 14,
+            "accounts": 16,
+            "pieces": 14,
+            "max_account_disjoint_pairs": 5
           },
           "same_piece": {
             "pairs": 2,
-            "accounts": 3,
-            "pieces": 1,
-            "max_account_disjoint_pairs": 1
+            "accounts": 4,
+            "pieces": 2,
+            "max_account_disjoint_pairs": 2
           },
           "different_piece": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 12,
+            "accounts": 13,
+            "pieces": 13,
+            "max_account_disjoint_pairs": 4
           },
           "near": {
             "pairs": 1,
@@ -1087,7 +1232,7 @@
             "pieces": 1,
             "max_account_disjoint_pairs": 1
           },
-          "near_indeterminate_or_short": 0,
+          "near_indeterminate_or_short": 2,
           "isolated": {
             "pairs": 0,
             "accounts": 0,
@@ -1103,9 +1248,9 @@
           "qualifies": false
         },
         "weather": {
-          "answered": 3,
+          "answered": 1,
           "value_counts": {
-            "rain": 3
+            "rain": 1
           },
           "pieces_by_value": {
             "rain": 1
@@ -1156,18 +1301,22 @@
           "qualifies": false
         },
         "actor": {
-          "answered": 1,
+          "answered": 19,
           "value_counts": {
-            "highness": 1
+            "lord": 13,
+            "highness": 5,
+            "traders": 1
           },
           "pieces_by_value": {
-            "highness": 1
+            "lord": 11,
+            "highness": 5,
+            "traders": 1
           },
           "all": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 2,
+            "accounts": 3,
+            "pieces": 3,
+            "max_account_disjoint_pairs": 1
           },
           "same_piece": {
             "pairs": 0,
@@ -1176,10 +1325,10 @@
             "max_account_disjoint_pairs": 0
           },
           "different_piece": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 2,
+            "accounts": 3,
+            "pieces": 3,
+            "max_account_disjoint_pairs": 1
           },
           "near": {
             "pairs": 0,
@@ -1209,32 +1358,92 @@
           "qualifies": false
         },
         "patient": {
-          "answered": 5,
+          "answered": 47,
           "value_counts": {
-            "meat": 2,
-            "cattle": 3
+            "food_offering": 1,
+            "food_trays": 2,
+            "many_traders": 1,
+            "ale": 2,
+            "many_servitors": 1,
+            "dog": 2,
+            "ewe": 2,
+            "qiang_person": 1,
+            "cattle": 3,
+            "jade_circlets": 1,
+            "wolf": 2,
+            "sow": 1,
+            "horse": 5,
+            "cow": 1,
+            "ru_men": 2,
+            "dark_red_antelope": 2,
+            "jimu": 1,
+            "pig": 2,
+            "bull": 2,
+            "dances": 1,
+            "spouse": 1,
+            "zhong_zhou": 1,
+            "harvest_millet": 1,
+            "songs": 1,
+            "hao": 1,
+            "da": 1,
+            "lords_eye": 1,
+            "aromatic_ale": 1,
+            "lord": 1,
+            "highness": 1,
+            "meat": 1,
+            "inspect_guesthouse": 1
           },
           "pieces_by_value": {
-            "meat": 2,
-            "cattle": 2
+            "food_offering": 1,
+            "food_trays": 1,
+            "many_traders": 1,
+            "ale": 2,
+            "many_servitors": 1,
+            "dog": 2,
+            "ewe": 2,
+            "qiang_person": 1,
+            "cattle": 3,
+            "jade_circlets": 1,
+            "wolf": 1,
+            "sow": 1,
+            "horse": 4,
+            "cow": 1,
+            "ru_men": 2,
+            "dark_red_antelope": 2,
+            "jimu": 1,
+            "pig": 1,
+            "bull": 2,
+            "dances": 1,
+            "spouse": 1,
+            "zhong_zhou": 1,
+            "harvest_millet": 1,
+            "songs": 1,
+            "hao": 1,
+            "da": 1,
+            "lords_eye": 1,
+            "aromatic_ale": 1,
+            "lord": 1,
+            "highness": 1,
+            "meat": 1,
+            "inspect_guesthouse": 1
           },
           "all": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 78,
+            "accounts": 29,
+            "pieces": 23,
+            "max_account_disjoint_pairs": 14
           },
           "same_piece": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 3,
+            "accounts": 6,
+            "pieces": 3,
+            "max_account_disjoint_pairs": 3
           },
           "different_piece": {
-            "pairs": 0,
-            "accounts": 0,
-            "pieces": 0,
-            "max_account_disjoint_pairs": 0
+            "pairs": 75,
+            "accounts": 29,
+            "pieces": 23,
+            "max_account_disjoint_pairs": 14
           },
           "near": {
             "pairs": 0,
@@ -1248,7 +1457,7 @@
             "pieces": 0,
             "max_account_disjoint_pairs": 0
           },
-          "near_indeterminate_or_short": 0,
+          "near_indeterminate_or_short": 3,
           "isolated": {
             "pairs": 0,
             "accounts": 0,
@@ -1264,9 +1473,17 @@
           "qualifies": false
         },
         "recipient": {
-          "answered": 0,
-          "value_counts": {},
-          "pieces_by_value": {},
+          "answered": 3,
+          "value_counts": {
+            "gui_day_child": 1,
+            "lady": 1,
+            "ancestor_jia": 1
+          },
+          "pieces_by_value": {
+            "gui_day_child": 1,
+            "lady": 1,
+            "ancestor_jia": 1
+          },
           "all": {
             "pairs": 0,
             "accounts": 0,
@@ -1313,14 +1530,922 @@
           "qualifies": false
         },
         "place": {
+          "answered": 4,
+          "value_counts": {
+            "ru": 4
+          },
+          "pieces_by_value": {
+            "ru": 3
+          },
+          "all": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "different_piece": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near_indeterminate_or_short": 0,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": false
+        }
+      }
+    },
+    "combined": {
+      "accounts": 95,
+      "pieces": 52,
+      "questions": {
+        "topic": {
+          "answered": 76,
+          "value_counts": {
+            "transfer": 5,
+            "weather": 4,
+            "ritual": 27,
+            "movement": 6,
+            "health": 3,
+            "hunting_warfare": 6,
+            "communication": 14,
+            "prognosis": 11
+          },
+          "pieces_by_value": {
+            "transfer": 4,
+            "weather": 2,
+            "ritual": 18,
+            "movement": 5,
+            "health": 3,
+            "hunting_warfare": 3,
+            "communication": 12,
+            "prognosis": 10
+          },
+          "all": {
+            "pairs": 2304,
+            "accounts": 76,
+            "pieces": 45,
+            "max_account_disjoint_pairs": 38
+          },
+          "same_piece": {
+            "pairs": 26,
+            "accounts": 26,
+            "pieces": 9,
+            "max_account_disjoint_pairs": 12
+          },
+          "different_piece": {
+            "pairs": 2278,
+            "accounts": 76,
+            "pieces": 45,
+            "max_account_disjoint_pairs": 38
+          },
+          "near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near_indeterminate_or_short": 62,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": true
+        },
+        "relation": {
+          "answered": 80,
+          "value_counts": {
+            "contribute": 3,
+            "rain": 4,
+            "located_on": 2,
+            "arrive": 5,
+            "depart": 1,
+            "butcher": 1,
+            "die": 2,
+            "pursue": 3,
+            "set_out_trays": 2,
+            "summon": 5,
+            "ally": 1,
+            "libate": 2,
+            "sacrifice": 8,
+            "happy": 6,
+            "shoot": 1,
+            "dance": 1,
+            "behead": 1,
+            "select": 10,
+            "lift": 1,
+            "favorable": 4,
+            "adverse_event": 1,
+            "announce": 3,
+            "trade": 1,
+            "catch": 2,
+            "command": 3,
+            "inspect": 1,
+            "return": 1,
+            "recover": 1,
+            "offer": 1,
+            "join": 1,
+            "report": 1,
+            "request": 1
+          },
+          "pieces_by_value": {
+            "contribute": 2,
+            "rain": 2,
+            "located_on": 1,
+            "arrive": 4,
+            "depart": 1,
+            "butcher": 1,
+            "die": 2,
+            "pursue": 2,
+            "set_out_trays": 1,
+            "summon": 5,
+            "ally": 1,
+            "libate": 2,
+            "sacrifice": 7,
+            "happy": 6,
+            "shoot": 1,
+            "dance": 1,
+            "behead": 1,
+            "select": 8,
+            "lift": 1,
+            "favorable": 4,
+            "adverse_event": 1,
+            "announce": 2,
+            "trade": 1,
+            "catch": 1,
+            "command": 3,
+            "inspect": 1,
+            "return": 1,
+            "recover": 1,
+            "offer": 1,
+            "join": 1,
+            "report": 1,
+            "request": 1
+          },
+          "all": {
+            "pairs": 3023,
+            "accounts": 80,
+            "pieces": 49,
+            "max_account_disjoint_pairs": 40
+          },
+          "same_piece": {
+            "pairs": 38,
+            "accounts": 42,
+            "pieces": 15,
+            "max_account_disjoint_pairs": 19
+          },
+          "different_piece": {
+            "pairs": 2985,
+            "accounts": 80,
+            "pieces": 49,
+            "max_account_disjoint_pairs": 40
+          },
+          "near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near_indeterminate_or_short": 75,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": false
+        },
+        "divination_day": {
+          "answered": 73,
+          "value_counts": {
+            "yiyou": 2,
+            "ding": 3,
+            "yi": 5,
+            "xinsi": 2,
+            "wuzi": 2,
+            "wu": 3,
+            "xinhai": 2,
+            "guiwei": 1,
+            "jiayin": 2,
+            "xinmao": 4,
+            "yihai": 1,
+            "xinwei": 5,
+            "gengwu": 1,
+            "bing": 2,
+            "bingyin": 2,
+            "guiyou": 1,
+            "dingchou": 1,
+            "ren": 2,
+            "yisi": 3,
+            "xinchou": 4,
+            "gengchen": 2,
+            "dingmao": 1,
+            "dingwei": 1,
+            "bingwu": 1,
+            "xin": 2,
+            "geng": 1,
+            "jiashen": 1,
+            "jiachen": 1,
+            "guimao": 3,
+            "gengzi": 1,
+            "jiwei": 1,
+            "guihai": 1,
+            "guisi": 2,
+            "yiwei": 1,
+            "jiaxu": 1,
+            "renchen": 1,
+            "wuyin": 1,
+            "jiawu": 1,
+            "ji": 1,
+            "guichou": 1
+          },
+          "pieces_by_value": {
+            "yiyou": 1,
+            "ding": 2,
+            "yi": 4,
+            "xinsi": 2,
+            "wuzi": 2,
+            "wu": 2,
+            "xinhai": 2,
+            "guiwei": 1,
+            "jiayin": 2,
+            "xinmao": 2,
+            "yihai": 1,
+            "xinwei": 3,
+            "gengwu": 1,
+            "bing": 2,
+            "bingyin": 2,
+            "guiyou": 1,
+            "dingchou": 1,
+            "ren": 2,
+            "yisi": 3,
+            "xinchou": 1,
+            "gengchen": 1,
+            "dingmao": 1,
+            "dingwei": 1,
+            "bingwu": 1,
+            "xin": 1,
+            "geng": 1,
+            "jiashen": 1,
+            "jiachen": 1,
+            "guimao": 2,
+            "gengzi": 1,
+            "jiwei": 1,
+            "guihai": 1,
+            "guisi": 2,
+            "yiwei": 1,
+            "jiaxu": 1,
+            "renchen": 1,
+            "wuyin": 1,
+            "jiawu": 1,
+            "ji": 1,
+            "guichou": 1
+          },
+          "all": {
+            "pairs": 78,
+            "accounts": 47,
+            "pieces": 35,
+            "max_account_disjoint_pairs": 20
+          },
+          "same_piece": {
+            "pairs": 3,
+            "accounts": 5,
+            "pieces": 2,
+            "max_account_disjoint_pairs": 2
+          },
+          "different_piece": {
+            "pairs": 75,
+            "accounts": 45,
+            "pieces": 34,
+            "max_account_disjoint_pairs": 18
+          },
+          "near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near_indeterminate_or_short": 2,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": false
+        },
+        "event_day": {
+          "answered": 18,
+          "value_counts": {
+            "bing": 1,
+            "geng": 1,
+            "wushen": 1,
+            "jiyou": 2,
+            "by_tomorrow": 1,
+            "gengzi": 1,
+            "jiayin": 1,
+            "by_jiyou": 1,
+            "today": 1,
+            "guihai": 2,
+            "jiachen": 1,
+            "jiashen": 1,
+            "jia": 1,
+            "in_five_days": 1,
+            "tomorrow": 1,
+            "jisi": 1
+          },
+          "pieces_by_value": {
+            "bing": 1,
+            "geng": 1,
+            "wushen": 1,
+            "jiyou": 2,
+            "by_tomorrow": 1,
+            "gengzi": 1,
+            "jiayin": 1,
+            "by_jiyou": 1,
+            "today": 1,
+            "guihai": 1,
+            "jiachen": 1,
+            "jiashen": 1,
+            "jia": 1,
+            "in_five_days": 1,
+            "tomorrow": 1,
+            "jisi": 1
+          },
+          "all": {
+            "pairs": 8,
+            "accounts": 8,
+            "pieces": 5,
+            "max_account_disjoint_pairs": 4
+          },
+          "same_piece": {
+            "pairs": 2,
+            "accounts": 4,
+            "pieces": 2,
+            "max_account_disjoint_pairs": 2
+          },
+          "different_piece": {
+            "pairs": 6,
+            "accounts": 6,
+            "pieces": 4,
+            "max_account_disjoint_pairs": 3
+          },
+          "near": {
+            "pairs": 1,
+            "accounts": 2,
+            "pieces": 1,
+            "max_account_disjoint_pairs": 1
+          },
+          "same_piece_near": {
+            "pairs": 1,
+            "accounts": 2,
+            "pieces": 1,
+            "max_account_disjoint_pairs": 1
+          },
+          "near_indeterminate_or_short": 0,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": false
+        },
+        "divination_time": {
           "answered": 2,
           "value_counts": {
+            "evening": 2
+          },
+          "pieces_by_value": {
+            "evening": 2
+          },
+          "all": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "different_piece": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near_indeterminate_or_short": 0,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": false
+        },
+        "event_time": {
+          "answered": 6,
+          "value_counts": {
+            "daylight": 1,
+            "evening": 1,
+            "by_evening": 1,
+            "afternoon": 2,
+            "late_afternoon": 1
+          },
+          "pieces_by_value": {
+            "daylight": 1,
+            "evening": 1,
+            "by_evening": 1,
+            "afternoon": 2,
+            "late_afternoon": 1
+          },
+          "all": {
+            "pairs": 1,
+            "accounts": 2,
+            "pieces": 2,
+            "max_account_disjoint_pairs": 1
+          },
+          "same_piece": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "different_piece": {
+            "pairs": 1,
+            "accounts": 2,
+            "pieces": 2,
+            "max_account_disjoint_pairs": 1
+          },
+          "near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near_indeterminate_or_short": 0,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": false
+        },
+        "polarity": {
+          "answered": 78,
+          "value_counts": {
+            "affirmative": 61,
+            "negative": 17
+          },
+          "pieces_by_value": {
+            "affirmative": 39,
+            "negative": 15
+          },
+          "all": {
+            "pairs": 24,
+            "accounts": 27,
+            "pieces": 22,
+            "max_account_disjoint_pairs": 9
+          },
+          "same_piece": {
+            "pairs": 5,
+            "accounts": 9,
+            "pieces": 4,
+            "max_account_disjoint_pairs": 4
+          },
+          "different_piece": {
+            "pairs": 19,
+            "accounts": 22,
+            "pieces": 21,
+            "max_account_disjoint_pairs": 8
+          },
+          "near": {
+            "pairs": 2,
+            "accounts": 4,
+            "pieces": 2,
+            "max_account_disjoint_pairs": 2
+          },
+          "same_piece_near": {
+            "pairs": 2,
+            "accounts": 4,
+            "pieces": 2,
+            "max_account_disjoint_pairs": 2
+          },
+          "near_indeterminate_or_short": 2,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": false
+        },
+        "weather": {
+          "answered": 4,
+          "value_counts": {
+            "rain": 4
+          },
+          "pieces_by_value": {
+            "rain": 2
+          },
+          "all": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "different_piece": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near_indeterminate_or_short": 0,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": false
+        },
+        "actor": {
+          "answered": 20,
+          "value_counts": {
+            "highness": 6,
+            "lord": 13,
+            "traders": 1
+          },
+          "pieces_by_value": {
+            "highness": 6,
+            "lord": 11,
+            "traders": 1
+          },
+          "all": {
+            "pairs": 2,
+            "accounts": 3,
+            "pieces": 3,
+            "max_account_disjoint_pairs": 1
+          },
+          "same_piece": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "different_piece": {
+            "pairs": 2,
+            "accounts": 3,
+            "pieces": 3,
+            "max_account_disjoint_pairs": 1
+          },
+          "near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near_indeterminate_or_short": 0,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": false
+        },
+        "patient": {
+          "answered": 52,
+          "value_counts": {
+            "meat": 3,
+            "cattle": 6,
+            "food_offering": 1,
+            "food_trays": 2,
+            "many_traders": 1,
+            "ale": 2,
+            "many_servitors": 1,
+            "dog": 2,
+            "ewe": 2,
+            "qiang_person": 1,
+            "jade_circlets": 1,
+            "wolf": 2,
+            "sow": 1,
+            "horse": 5,
+            "cow": 1,
+            "ru_men": 2,
+            "dark_red_antelope": 2,
+            "jimu": 1,
+            "pig": 2,
+            "bull": 2,
+            "dances": 1,
+            "spouse": 1,
+            "zhong_zhou": 1,
+            "harvest_millet": 1,
+            "songs": 1,
+            "hao": 1,
+            "da": 1,
+            "lords_eye": 1,
+            "aromatic_ale": 1,
+            "lord": 1,
+            "highness": 1,
+            "inspect_guesthouse": 1
+          },
+          "pieces_by_value": {
+            "meat": 2,
+            "cattle": 5,
+            "food_offering": 1,
+            "food_trays": 1,
+            "many_traders": 1,
+            "ale": 2,
+            "many_servitors": 1,
+            "dog": 2,
+            "ewe": 2,
+            "qiang_person": 1,
+            "jade_circlets": 1,
+            "wolf": 1,
+            "sow": 1,
+            "horse": 4,
+            "cow": 1,
+            "ru_men": 2,
+            "dark_red_antelope": 2,
+            "jimu": 1,
+            "pig": 1,
+            "bull": 2,
+            "dances": 1,
+            "spouse": 1,
+            "zhong_zhou": 1,
+            "harvest_millet": 1,
+            "songs": 1,
+            "hao": 1,
+            "da": 1,
+            "lords_eye": 1,
+            "aromatic_ale": 1,
+            "lord": 1,
+            "highness": 1,
+            "inspect_guesthouse": 1
+          },
+          "all": {
+            "pairs": 78,
+            "accounts": 29,
+            "pieces": 23,
+            "max_account_disjoint_pairs": 14
+          },
+          "same_piece": {
+            "pairs": 3,
+            "accounts": 6,
+            "pieces": 3,
+            "max_account_disjoint_pairs": 3
+          },
+          "different_piece": {
+            "pairs": 75,
+            "accounts": 29,
+            "pieces": 23,
+            "max_account_disjoint_pairs": 14
+          },
+          "near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near_indeterminate_or_short": 3,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": false
+        },
+        "recipient": {
+          "answered": 3,
+          "value_counts": {
+            "gui_day_child": 1,
+            "lady": 1,
+            "ancestor_jia": 1
+          },
+          "pieces_by_value": {
+            "gui_day_child": 1,
+            "lady": 1,
+            "ancestor_jia": 1
+          },
+          "all": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "different_piece": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_near": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "near_indeterminate_or_short": 0,
+          "isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "same_piece_isolated": {
+            "pairs": 0,
+            "accounts": 0,
+            "pieces": 0,
+            "max_account_disjoint_pairs": 0
+          },
+          "qualifies": false
+        },
+        "place": {
+          "answered": 6,
+          "value_counts": {
             "viand_trays": 1,
-            "altar": 1
+            "altar": 1,
+            "ru": 4
           },
           "pieces_by_value": {
             "viand_trays": 1,
-            "altar": 1
+            "altar": 1,
+            "ru": 3
           },
           "all": {
             "pairs": 1,
@@ -1369,5 +2494,6 @@
         }
       }
     }
-  }
+  },
+  "expanded_preparation_sha256": "0d4f240942e14e6300f05533b2ee9b64ba9eeb669a3080b48d82d28d2a280f58"
 }

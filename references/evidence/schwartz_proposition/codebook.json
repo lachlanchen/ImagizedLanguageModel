@@ -1,0 +1,237 @@
+{
+  "authority": "Categorical annotations of Schwartz (2019), Huayuanzhuang East.",
+  "missing": "A missing feature key means the printed rendering gives no unique strict answer. Tentative values do not enter the answer vocabulary.",
+  "topics": {
+    "communication": "Giving or requesting information or issuing instructions.",
+    "health": "Health, recovery or death.",
+    "hunting_warfare": "Hunting, capture or military activity.",
+    "movement": "Departure, arrival or return.",
+    "prognosis": "A favorable or adverse prospect or disposition.",
+    "ritual": "Ritual, sacrifice or preparation of an offering.",
+    "transfer": "Contribution, acquisition, exchange or transfer of goods.",
+    "weather": "An atmospheric event."
+  },
+  "slots": {
+    "topic": {
+      "question": "What is the main subject of this account?",
+      "values": [
+        "communication",
+        "health",
+        "hunting_warfare",
+        "movement",
+        "prognosis",
+        "ritual",
+        "transfer",
+        "weather"
+      ]
+    },
+    "relation": {
+      "question": "What action, condition or relation does the charge concern?",
+      "values": [
+        "adverse_event",
+        "ally",
+        "announce",
+        "arrive",
+        "behead",
+        "butcher",
+        "catch",
+        "command",
+        "contribute",
+        "dance",
+        "depart",
+        "die",
+        "favorable",
+        "happy",
+        "inspect",
+        "join",
+        "libate",
+        "lift",
+        "located_on",
+        "offer",
+        "pursue",
+        "rain",
+        "recover",
+        "report",
+        "request",
+        "return",
+        "sacrifice",
+        "select",
+        "set_out_trays",
+        "shoot",
+        "summon",
+        "trade"
+      ]
+    },
+    "divination_day": {
+      "question": "On which named day was the divination performed?",
+      "values": [
+        "bing",
+        "bingwu",
+        "bingyin",
+        "ding",
+        "dingchou",
+        "dingmao",
+        "dingwei",
+        "geng",
+        "gengchen",
+        "gengwu",
+        "gengzi",
+        "guichou",
+        "guihai",
+        "guimao",
+        "guisi",
+        "guiwei",
+        "guiyou",
+        "ji",
+        "jiachen",
+        "jiashen",
+        "jiawu",
+        "jiaxu",
+        "jiayin",
+        "jiwei",
+        "ren",
+        "renchen",
+        "wu",
+        "wuyin",
+        "wuzi",
+        "xin",
+        "xinchou",
+        "xinhai",
+        "xinmao",
+        "xinsi",
+        "xinwei",
+        "yi",
+        "yihai",
+        "yisi",
+        "yiwei",
+        "yiyou"
+      ]
+    },
+    "event_day": {
+      "question": "For which day is the event proposed or expected?",
+      "values": [
+        "bing",
+        "by_jiyou",
+        "by_tomorrow",
+        "geng",
+        "gengzi",
+        "guihai",
+        "in_five_days",
+        "jia",
+        "jiachen",
+        "jiashen",
+        "jiayin",
+        "jisi",
+        "jiyou",
+        "today",
+        "tomorrow",
+        "wushen"
+      ]
+    },
+    "divination_time": {
+      "question": "At what time of day was the divination performed?",
+      "values": [
+        "evening"
+      ]
+    },
+    "event_time": {
+      "question": "At what time of day is the event proposed or expected?",
+      "values": [
+        "afternoon",
+        "by_evening",
+        "daylight",
+        "evening",
+        "late_afternoon"
+      ]
+    },
+    "polarity": {
+      "question": "Is the principal event affirmed or negated in the rendering?",
+      "values": [
+        "affirmative",
+        "negative"
+      ]
+    },
+    "weather": {
+      "question": "Which weather phenomenon is at issue?",
+      "values": [
+        "rain"
+      ]
+    },
+    "actor": {
+      "question": "Who performs the principal action?",
+      "values": [
+        "highness",
+        "lord",
+        "traders"
+      ]
+    },
+    "patient": {
+      "question": "Who or what is affected, moved or placed?",
+      "values": [
+        "ale",
+        "aromatic_ale",
+        "bull",
+        "cattle",
+        "cow",
+        "da",
+        "dances",
+        "dark_red_antelope",
+        "dog",
+        "ewe",
+        "food_offering",
+        "food_trays",
+        "hao",
+        "harvest_millet",
+        "highness",
+        "horse",
+        "inspect_guesthouse",
+        "jade_circlets",
+        "jimu",
+        "lord",
+        "lords_eye",
+        "many_servitors",
+        "many_traders",
+        "meat",
+        "pig",
+        "qiang_person",
+        "ru_men",
+        "songs",
+        "sow",
+        "spouse",
+        "wolf",
+        "zhong_zhou"
+      ]
+    },
+    "recipient": {
+      "question": "Who receives the action, object or communication?",
+      "values": [
+        "ancestor_jia",
+        "gui_day_child",
+        "lady"
+      ]
+    },
+    "place": {
+      "question": "Where does the rendering place the event or its theme?",
+      "values": [
+        "altar",
+        "ru",
+        "viand_trays"
+      ]
+    }
+  },
+  "scope": {
+    "divination_day": "The named day in the divination formula, retaining a stem alone when that is all the edition supplies.",
+    "event_day": "Named or relative day of the event. A deadline and a point in time retain different codes.",
+    "polarity": "The scope is the principal predicate in the account, including prohibitions and negative expectations. Use and nonuse annotations describe adoption.",
+    "patient": "The affected participant, theme or content of the principal relation. Includes the thing placed, summoned or announced.",
+    "frame": "Descriptive metadata for the form of the charge. Excluded from the twelve questions."
+  },
+  "frame_values": [
+    "directive",
+    "nominal",
+    "prediction",
+    "proposal",
+    "report"
+  ],
+  "reader_abstention": "unavailable"
+}

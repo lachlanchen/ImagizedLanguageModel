@@ -16,6 +16,8 @@ ROOT = original.ROOT
 PRIVATE = ROOT / "artifacts/schwartz_proposition"
 PUBLIC = ROOT / "references/evidence/schwartz_proposition"
 PROTOCOL = ROOT / "references/schwartz_proposition_protocol.md"
+EXPANDED_PREPARATION = ROOT / "references/evidence/hyz_accounts/preparation.json"
+EXPANDED_SHA = "0d4f240942e14e6300f05533b2ee9b64ba9eeb669a3080b48d82d28d2a280f58"
 FIELDS = (
     "topic",
     "relation",
@@ -81,6 +83,40 @@ def order(case):
     return sha(("schwartz-proposition-v1|" + case["account"]).encode()), case["account"]
 
 
+QUESTIONS = {
+    "topic": "What is the main subject of this account?",
+    "relation": "What action, condition or relation does the charge concern?",
+    "divination_day": "On which named day was the divination performed?",
+    "event_day": "For which day is the event proposed or expected?",
+    "divination_time": "At what time of day was the divination performed?",
+    "event_time": "At what time of day is the event proposed or expected?",
+    "polarity": "Is the principal event affirmed or negated in the rendering?",
+    "weather": "Which weather phenomenon is at issue?",
+    "actor": "Who performs the principal action?",
+    "patient": "Who or what is affected, moved or placed?",
+    "recipient": "Who receives the action, object or communication?",
+    "place": "Where does the rendering place the event or its theme?",
+}
+
+
+def features():
+    """Public reference features and addresses only. Missing keys denote no strict answer."""
+    result = load(PUBLIC / "result.json")
+    path = PUBLIC / "features.jsonl.gz"
+    need(sha(path.read_bytes()) == result["files"][path.name], "Changed feature ledger")
+    with gzip.open(path, "rb") as stream:
+        yield from map(json.loads, stream)
+
+
+def questions(record):
+    """Edition-derived categorical answers to fixed English prompts, excluding uncertain slots."""
+    return [
+        {"slot": k, "question": prompt, "answer": record["features"][k]}
+        for k, prompt in QUESTIONS.items()
+        if k in record["features"]
+    ]
+
+
 def cases(tier):
     if tier == "exact":
         ledger = original.PUBLIC / "strict_lines.jsonl.gz"
@@ -105,6 +141,7 @@ def cases(tier):
     else:
         from scripts.etym import hyz_accounts as new
 
+        need(sha(EXPANDED_PREPARATION.read_bytes()) == EXPANDED_SHA, "Changed expanded tier")
         items = list(new.cases())
     return sorted(items, key=order)
 
@@ -319,9 +356,38 @@ def measure(tiers):
     reports["combined"], details = census(all_rows, all_signs)
     dump_lines(PUBLIC / "features.jsonl.gz", all_rows)
     dump_lines(PUBLIC / "contrasts.jsonl.gz", details)
+    codebook = {
+        "authority": "Categorical annotations of Schwartz (2019), Huayuanzhuang East.",
+        "missing": "A missing feature key means the printed rendering gives no unique strict answer. Tentative values do not enter the answer vocabulary.",
+        "topics": {
+            "communication": "Giving or requesting information or issuing instructions.",
+            "health": "Health, recovery or death.",
+            "hunting_warfare": "Hunting, capture or military activity.",
+            "movement": "Departure, arrival or return.",
+            "prognosis": "A favorable or adverse prospect or disposition.",
+            "ritual": "Ritual, sacrifice or preparation of an offering.",
+            "transfer": "Contribution, acquisition, exchange or transfer of goods.",
+            "weather": "An atmospheric event.",
+        },
+        "slots": {
+            slot: {"question": question, "values": sorted(reports["combined"]["questions"][slot]["value_counts"])}
+            for slot, question in QUESTIONS.items()
+        },
+        "scope": {
+            "divination_day": "The named day in the divination formula, retaining a stem alone when that is all the edition supplies.",
+            "event_day": "Named or relative day of the event. A deadline and a point in time retain different codes.",
+            "polarity": "The scope is the principal predicate in the account, including prohibitions and negative expectations. Use and nonuse annotations describe adoption.",
+            "patient": "The affected participant, theme or content of the principal relation. Includes the thing placed, summoned or announced.",
+            "frame": "Descriptive metadata for the form of the charge. Excluded from the twelve questions.",
+        },
+        "frame_values": sorted({r["features"]["frame"] for r in all_rows if "frame" in r["features"]}),
+        "reader_abstention": "unavailable",
+    }
+    (PUBLIC / "codebook.json").write_text(json.dumps(codebook, indent=2) + "\n")
     names = [f"{t}.{name}.json" for t in tiers for name in ("first", "corrections")] + [
         "features.jsonl.gz",
         "contrasts.jsonl.gz",
+        "codebook.json",
     ]
     result = dict(
         protocol_sha256=sha(PROTOCOL.read_bytes()),
@@ -331,9 +397,7 @@ def measure(tiers):
         reports=reports,
     )
     if "expanded" in tiers:
-        result["expanded_preparation_sha256"] = sha(
-            (ROOT / "references/evidence/hyz_accounts/preparation.json").read_bytes()
-        )
+        result["expanded_preparation_sha256"] = EXPANDED_SHA
     (PUBLIC / "result.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     )
