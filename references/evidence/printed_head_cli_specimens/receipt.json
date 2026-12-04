@@ -1,0 +1,269 @@
+{
+  "native_sha256": "e556ae933c78a7ada0fe27161356b7949ab9a936449c082292a4b6cec468862c",
+  "assessment_sha256": "50dfe7e48b9a35425966514c1661c0c063e7cc053ca513405c452c00f6598e83",
+  "script_sha256": "8ef117e8a8688ceaf24bd17eb8e6d97fa7511d753d8686ca84a58f7a5da454ff",
+  "cases": [
+    {
+      "split": "dev",
+      "selection": "first_correct",
+      "id": "1b189280c8002515a93bdae8ea34cf11281de680ddd6e793462ae55e9f3ce450",
+      "source": "89da8d94aadf8df4b3653318456876fd91601e63223d1b850e7b6da1d843c09e",
+      "book": "ayto",
+      "page": 239,
+      "expected": {
+        "head": "founder",
+        "base": "found",
+        "affix": "-er"
+      },
+      "returned": {
+        "head": "founder",
+        "base": "found",
+        "affix": "-er",
+        "arm": "joint",
+        "status": "ok",
+        "rule": {
+          "orientation": "suffix",
+          "key": "ounder",
+          "key_length": 6,
+          "remove": "er",
+          "add": "",
+          "affix": "-er",
+          "family_support": 4,
+          "global_family_support": 316,
+          "literal": true
+        },
+        "witness": {
+          "id": "4987ff600d9dd918be420d533a2b5054d284fe79ef8080d38b0d47521fab2831",
+          "group": "7a3254bf95660957fa21bca7d192da6b836ec9cae8ebdc7f9acf5a62b6779f50",
+          "source": "1f68f979cfc859c1d3d0a49b7e1fc88376273429b8210c8516d67e231091aeb1"
+        }
+      },
+      "files": {
+        "dev/first_correct/head.png": "7e5458b6bddf0ea8a78e34b5d8a8dee81229f39c253f7783956b90431aeaba10",
+        "dev/first_correct/base.png": "ded2c9998dfc8c3ecd66016cc449d6a4a9e11b9ba5841bc4d3edeaf17f7f2ef9",
+        "dev/first_correct/affix.png": "15b3749f0bc1069e5cc7d10fcc8e8a923ec5ed123b2163e00c6c5103ba85862f",
+        "dev/first_correct/analysis.json": "a8bec8acd5d78acc7c85c4c672d58632deabf28ff773756621964d82ebaeb66e"
+      }
+    },
+    {
+      "split": "dev",
+      "selection": "first_failure",
+      "id": "0214aed1fb633c119cd901fc2eab29d28da9beedaed4de916ee2a45df382d820",
+      "source": "4ed39af3625fdbff28eec61066e1a4fc08b082d9244ff6f6ca4f664bd733798e",
+      "book": "ayto",
+      "page": 368,
+      "expected": {
+        "head": "once",
+        "base": "one",
+        "affix": "-s"
+      },
+      "returned": {
+        "head": "once",
+        "base": "ce",
+        "affix": "on-",
+        "arm": "joint",
+        "status": "ok",
+        "rule": {
+          "orientation": "prefix",
+          "key": "cno",
+          "key_length": 3,
+          "remove": "no",
+          "add": "",
+          "affix": "on-",
+          "family_support": 1,
+          "global_family_support": 1,
+          "literal": true
+        },
+        "witness": {
+          "id": "8d5cbb0143349c6baf35d17a123dbecb14b88dd6af66663633d5524bfdd56eaf",
+          "group": "40786e8cc00d7346adb015a0869c62218798d5ace89e104f505e5bd4812f01d0",
+          "source": "05dfc177768d9ba8e1320d27b16fadcbae6cd0b1075e58c7ed0e07dc26af808f"
+        }
+      },
+      "files": {
+        "dev/first_failure/head.png": "e8878a9e654c6223a55598ea51df7935bfe08eee5845d6f15bd01c1031973a44",
+        "dev/first_failure/base.png": "340bd43e74f18dea044a2628f2aeba25320a681adac83c72352fe213ff0570ee",
+        "dev/first_failure/affix.png": "df8b15d2b621721b2dac79956101186e2feda3cb9dff8d317f3b86b4190031e1",
+        "dev/first_failure/analysis.json": "638ea63e5d0aca91e1cde6db51132c6c063724e30c2d66248590436e55673eab"
+      }
+    },
+    {
+      "split": "dev",
+      "selection": "first_gain_vs_literal",
+      "id": "220c83eb09404b9924f45c1058587861c8283e70cf9d374da353ee9cff636d25",
+      "source": "545c638bc224f36bd7a7777409da588272a8e201b9cde83a77ba0de825a2e25e",
+      "book": "jin-root",
+      "page": 461,
+      "expected": {
+        "head": "analgesic",
+        "base": "analgesia",
+        "affix": "-ic"
+      },
+      "returned": {
+        "head": "analgesic",
+        "base": "analgesia",
+        "affix": "-ic",
+        "arm": "joint",
+        "status": "ok",
+        "rule": {
+          "orientation": "suffix",
+          "key": "ic",
+          "key_length": 2,
+          "remove": "c",
+          "add": "a",
+          "affix": "-ic",
+          "family_support": 24,
+          "global_family_support": 24,
+          "literal": false
+        },
+        "witness": {
+          "id": "0aea61579f0af29842280f1a810ecfdb7a21304b5ab93a064b86f77826751019",
+          "group": "15da13805eb20838a3583d3c3751e987dd39c162b9f6c7a5deac99b69abe5525",
+          "source": "d42fe529434d34dc74f10e4cbea288bb2e2e3b216d215866f3808920d9a452eb"
+        }
+      },
+      "files": {
+        "dev/first_gain_vs_literal/head.png": "d4007861a1342f18a4e349dbd0f4238bbe2a8960f2c38a4257d4b38575cbb4c5",
+        "dev/first_gain_vs_literal/base.png": "e41c5b789d45fe6cc90d6fecb84538de0688d7346a0375a32629a6a9e12b8569",
+        "dev/first_gain_vs_literal/affix.png": "84d8f52fc759cac15965853fdd5e27ba6f9226b720d8f3f4cfe5e7134bafb159",
+        "dev/first_gain_vs_literal/analysis.json": "588b216cb391b44b4d9927c1881ac6f72c72c42eaa643cea8144f9f3f2609b4a"
+      }
+    },
+    {
+      "split": "test",
+      "selection": "first_correct",
+      "id": "03f891a912e60f566434e0ffd57711d115b5553396066d943a7ea01357ec8195",
+      "source": "5d13244e7ca83d8ef360526e6fffc9832ee9f158cdbf98e91ce703c87f8f8d7c",
+      "book": "ayto",
+      "page": 68,
+      "expected": {
+        "head": "belong",
+        "base": "long",
+        "affix": "be-"
+      },
+      "returned": {
+        "head": "belong",
+        "base": "long",
+        "affix": "be-",
+        "arm": "joint",
+        "status": "ok",
+        "rule": {
+          "orientation": "prefix",
+          "key": "oleb",
+          "key_length": 4,
+          "remove": "eb",
+          "add": "",
+          "affix": "be-",
+          "family_support": 1,
+          "global_family_support": 37,
+          "literal": true
+        },
+        "witness": {
+          "id": "8854579f6026e71f2eddf86cdf82e8db32af1bfbbd91a51fc787752d96e46060",
+          "group": "ae7729dcfe84ae2aee2b88ebc4a01e7986f9aa39194f15702cdafbd4ec94d8dd",
+          "source": "e53af546ea036a7f5082d22768452478e49aa8360e573d85e76c0ebb03810b0e"
+        }
+      },
+      "files": {
+        "test/first_correct/head.png": "8fd1a287dd9b991833cd70167429a3bcab9add2a9d4ccf376df41824702bcbac",
+        "test/first_correct/base.png": "e834f23fee6534a669495e0b1e7823109f822d0dc2d982dd6d156bf4037b99f8",
+        "test/first_correct/affix.png": "cd46ec731496d857fe063387c11207df8a589c1e66bc213ac1cfb5b28d92c496",
+        "test/first_correct/analysis.json": "75674e9b9177f1007f8b2b12f55eb635cf085dda79218933261147250022a264"
+      }
+    },
+    {
+      "split": "test",
+      "selection": "first_failure",
+      "id": "1161cd7ad720f7d5eadd9b7e81fe981f2adbf2a49215a15656cac005ddf904e4",
+      "source": "a78f88dfb9f67942a59220e55bf849d0fab43f21af2a1e031e2c8011c09ccaec",
+      "book": "ayto",
+      "page": 319,
+      "expected": {
+        "head": "length",
+        "base": "long",
+        "affix": "-th"
+      },
+      "returned": {
+        "head": "length",
+        "base": null,
+        "affix": null,
+        "arm": "joint",
+        "status": "abstain",
+        "rule": null,
+        "witness": null
+      },
+      "files": {
+        "test/first_failure/head.png": "99acbf66c9b60d4a0848c12f1da224b9b85ce15dbd86d12c54f79b64af3d7447",
+        "test/first_failure/analysis.json": "1675ecf84d03c7c4acb78f020c2316d8030256db27042da8c1518588124810cf"
+      }
+    },
+    {
+      "split": "test",
+      "selection": "first_spelling_error",
+      "id": "9f8ca1644d8b8469f66ae9b26d1713b0f3b3b9255fb0984bb3c146621f97a2d7",
+      "source": "83152da78ae75a80131e202c76592697dc2636d794483ea0a4c047452e2d92c0",
+      "book": "ayto",
+      "page": 360,
+      "expected": {
+        "head": "newel",
+        "base": "new",
+        "affix": "-el"
+      },
+      "returned": {
+        "head": "newvel",
+        "base": null,
+        "affix": null,
+        "arm": "joint",
+        "status": "abstain",
+        "rule": null,
+        "witness": null
+      },
+      "files": {
+        "test/first_spelling_error/head.png": "eb4150f34e738c990e8b58c116ad139805e4c6096bb04bd96a069dc84f925e51",
+        "test/first_spelling_error/analysis.json": "d9dfa4ef784835e27db44a99fc7965af37089bd6889dc0d444c442709eedbbf8"
+      }
+    },
+    {
+      "split": "test",
+      "selection": "first_gain_vs_literal",
+      "id": "2b0d91d7d295805fcd6742a0e69511a74f83aaeb02b6767229d5fc5bb46ce87d",
+      "source": "dac61cc4b85d0ad8141a1e716ea9e042ed5ff32821d827dfdb37caaac93310fe",
+      "book": "ayto",
+      "page": 470,
+      "expected": {
+        "head": "skipper",
+        "base": "skip",
+        "affix": "-er"
+      },
+      "returned": {
+        "head": "skipper",
+        "base": "skip",
+        "affix": "-er",
+        "arm": "joint",
+        "status": "ok",
+        "rule": {
+          "orientation": "suffix",
+          "key": "ipper",
+          "key_length": 5,
+          "remove": "per",
+          "add": "",
+          "affix": "-er",
+          "family_support": 6,
+          "global_family_support": 14,
+          "literal": false
+        },
+        "witness": {
+          "id": "1ab08e5ad509000dfaca00e52580e0c2d0951a9ff1c5125d2e29bcb258c75ef2",
+          "group": "88d48c6bf02d52f38ab6a8cba4e1bde50b574547515d653f1e58c59850633cc3",
+          "source": "c7cce4aec13e5b4687b2b6bc7558291540e0e7ffe1fe8f00765af27cf090c42f"
+        }
+      },
+      "files": {
+        "test/first_gain_vs_literal/head.png": "a40e17bab15f2bc34d6f83d8579a87768633d1e418b4e109b804c953656d474c",
+        "test/first_gain_vs_literal/base.png": "2ad4a141f76b8d755c30893d02c2e62781349164b3b47999bfe2393b64cb2641",
+        "test/first_gain_vs_literal/affix.png": "15b3749f0bc1069e5cc7d10fcc8e8a923ec5ed123b2163e00c6c5103ba85862f",
+        "test/first_gain_vs_literal/analysis.json": "e562e9b9ea29d1a5a1718ef071931828e98ae4f90def567fbf426519e414b957"
+      }
+    }
+  ]
+}
