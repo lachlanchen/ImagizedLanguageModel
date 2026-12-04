@@ -109,3 +109,70 @@ def test_partial_and_ties_and_deduplication():
         for c in cards
     )
     assert set(key).isdisjoint(score.mask_cards(rows, images, b"2" * 32)[1])
+
+
+def test_ballot_recount_preserves_same_reply_with_different_stops(
+    tmp_path, monkeypatch
+):
+    # Equal visible words receive one grade; a capped arm still cannot earn stopped whole.
+    from scripts import assess_visual_usage as audit
+    from scripts.review_tla_translation import zip_bytes
+
+    monkeypatch.setattr(review, "PRIVATE", tmp_path)
+    raw = b"source fixture"
+    digest = sha256(raw).hexdigest()
+    row = dict(
+        id="a",
+        split="dev",
+        component="c",
+        source=digest,
+        references=[dict(text="Er kommt.")],
+        arms={
+            arm: dict(
+                text="Er kommt.",
+                png="example",
+                stop="cap" if arm == "focal" else "eos",
+                stored_fit_wording=False,
+            )
+            for arm in reserve.ARMS
+        },
+    )
+    cards, key, members = score.mask_cards([row], {digest: raw}, b"3" * 32)
+    assert len(cards) == 1
+    folder = tmp_path / "primary"
+    audit.save(folder / "images.zip", zip_bytes(members))
+    images_digest = audit.hashfile(folder / "images.zip")
+    audit.save(
+        folder / "packet.json",
+        audit.encode(dict(cards=cards, images_sha256=images_digest)),
+    )
+    packet_digest = audit.hashfile(folder / "packet.json")
+    keypath = tmp_path / "keys/primary.json"
+    audit.save(keypath, audit.encode(key))
+    vote = dict(
+        id=cards[0]["id"],
+        fidelity="whole",
+        intelligible=True,
+        uncertain=False,
+        reason="Das Kommen ist wiedergegeben.",
+    )
+    ballot = dict(
+        reviewer="fixture",
+        familiarity="fixture",
+        packet_sha256=packet_digest,
+        votes=[vote],
+    )
+    audit.save(folder / "ballot.json", audit.encode(ballot))
+    ballot_digest = audit.hashfile(folder / "ballot.json")
+    meta = dict(
+        packet=packet_digest, key=audit.hashfile(keypath), images=images_digest, cards=1
+    )
+    seal = dict(packets=dict(primary=meta))
+    votes, _, _ = review.score_ballot("primary", ballot_digest, seal, [row])
+    assert (
+        len(votes) == 5
+        and votes["a", "context"]["stopped_whole"]
+        and not votes["a", "focal"]["stopped_whole"]
+    )
+    with pytest.raises(ValueError):
+        review.score_ballot("primary", "0" * 64, seal, [row])
