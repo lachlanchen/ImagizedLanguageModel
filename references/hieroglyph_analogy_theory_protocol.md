@@ -1,0 +1,10 @@
+# Identifying a German substitution from pictured hieroglyph changes
+
+Fix the training inscriptions and their German replies, a new pictured source, and the writer's actual retrieval, directional rule and fallback conventions. The formal study concerns which edits these observations determine, when the resulting pixels agree with an acceptable reply, and how to check the decision on a frozen trace.
+
+1. Define the possible placements and German output surfaces consistent with the available edit evidence. Characterize agreement across these possibilities. Distinguish uniqueness of the complete emitted surface from uniqueness of a rule or its occurrence address. Test a repeated-slot example.
+2. State a sufficient transfer condition relating the retrieved source and its German rendering to the new source in the relevant context. Construct two translation functions that agree on every training analogy and give different replies to the same query. Include a case in which editing loses a correct copy.
+3. Compare the chosen directional edit with retaining the donor reply on the same acceptance predicate. Account separately for edits after a correct and an incorrect source identification, and for rows where the writer keeps its donor. Derive a usable threshold or bound for improvement and an exact finite gain/loss identity.
+4. Bind a replay to the writer's registered trace fields. On synthetic or training-only inputs, check actual decision direction, addresses, unchanged parts, edited/fallback surface and relevant ambiguity or abstention counts. Use original output bytes or native surface identities where available. A later outcome owner can join independently frozen judgments to the same rows to check paired gains and losses. Report a missing trace prerequisite explicitly.
+
+The proof and its numerical check use no held German meanings, candidate answers or assessment results. Semantic acceptance is supplied by a specified translation relation or a separate assessment. The mathematical results describe exact implications under those hypotheses and the limits of what finite training observations identify.
