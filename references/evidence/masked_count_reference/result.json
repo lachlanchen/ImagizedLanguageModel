@@ -1,0 +1,148 @@
+{
+  "native_sha256": "217c8a40f053681c26e9b6ed170772fec67d93840244e096915ce8014eb38362",
+  "availability_sha256": "d666ad89c76747b37ce3c4beadb94960ee865aeaeba40b18b5562487745e8d96",
+  "source_sha256": "3979222cb310f16dda86ef182960a04246f830b8a6947c1c38759e8661658f1f",
+  "reservation_sha256": "d16160b394fa70f6cfc15a0dffeeaab82883cde57db3c4cef59ac700da398308",
+  "private_references_sha256": "5862b772ccf97ceb975c7a631c30974d238546bb3651662b03f0117a129643df",
+  "protocol_sha256": "e198f68db5fd095f50ae6ef97487053160e81c2a2f16154d849be7885a5fd37f",
+  "fit_sha256": "e40e724e6c20a3bfff71883178d36e477d502172f1d47dec480ebba9147418f5",
+  "autoregressive_fit_sha256": "27333c69e90fbd255051ef68635556e4069557063692df02825ca2a9c91bc9b1",
+  "score_code_sha256": "23dcddbbcbc2cb8721fe5e05d06359e1495555ae4bf4228a335d4d5b3cecc260",
+  "rows_sha256": "f7cb7fbe39601a8b7bed9c2e7bb26e6ee2a70d3d987ad2dfd01c675ff2ef628d",
+  "splits": {
+    "dev": {
+      "enrolled": 24,
+      "reference_available": 22,
+      "senses": 23,
+      "chosen_length_matches_any_sense": 2,
+      "outside_length_range": 0,
+      "in_range_zero_length_probability": 0,
+      "senses_with_missing_words": 21,
+      "missing_word_positions": 51,
+      "distinct_missing_word_types": 44,
+      "common_senses": 2,
+      "common_cells_including_stop": 49,
+      "common_families": 2,
+      "arms": {
+        "infill": {
+          "finite_senses": 2,
+          "zero_probability_senses": 21,
+          "families_with_finite_sense": 2,
+          "finite_cells_including_stop": 49,
+          "common_bits": 75.4038425717844,
+          "common_bits_per_cell": 1.5388539300364161
+        },
+        "left": {
+          "finite_senses": 2,
+          "zero_probability_senses": 21,
+          "families_with_finite_sense": 2,
+          "finite_cells_including_stop": 49,
+          "common_bits": 75.4038425717844,
+          "common_bits_per_cell": 1.5388539300364161
+        },
+        "autoregressive": {
+          "finite_senses": 23,
+          "zero_probability_senses": 0,
+          "families_with_finite_sense": 22,
+          "finite_cells_including_stop": 1120,
+          "common_bits": 60.69081740357771,
+          "common_bits_per_cell": 1.2385881102770961
+        }
+      }
+    },
+    "test": {
+      "enrolled": 24,
+      "reference_available": 22,
+      "senses": 23,
+      "chosen_length_matches_any_sense": 8,
+      "outside_length_range": 0,
+      "in_range_zero_length_probability": 0,
+      "senses_with_missing_words": 23,
+      "missing_word_positions": 48,
+      "distinct_missing_word_types": 39,
+      "common_senses": 0,
+      "common_cells_including_stop": 0,
+      "common_families": 0,
+      "arms": {
+        "infill": {
+          "finite_senses": 0,
+          "zero_probability_senses": 23,
+          "families_with_finite_sense": 0,
+          "finite_cells_including_stop": 0,
+          "common_bits": 0,
+          "common_bits_per_cell": null
+        },
+        "left": {
+          "finite_senses": 0,
+          "zero_probability_senses": 23,
+          "families_with_finite_sense": 0,
+          "finite_cells_including_stop": 0,
+          "common_bits": 0,
+          "common_bits_per_cell": null
+        },
+        "autoregressive": {
+          "finite_senses": 23,
+          "zero_probability_senses": 0,
+          "families_with_finite_sense": 22,
+          "finite_cells_including_stop": 786,
+          "common_bits": 0,
+          "common_bits_per_cell": null
+        }
+      }
+    }
+  },
+  "combined": {
+    "enrolled": 48,
+    "reference_available": 44,
+    "senses": 46,
+    "chosen_length_matches_any_sense": 10,
+    "outside_length_range": 0,
+    "in_range_zero_length_probability": 0,
+    "senses_with_missing_words": 44,
+    "missing_word_positions": 99,
+    "distinct_missing_word_types": 79,
+    "common_senses": 2,
+    "common_cells_including_stop": 49,
+    "common_families": 2,
+    "arms": {
+      "infill": {
+        "finite_senses": 2,
+        "zero_probability_senses": 44,
+        "families_with_finite_sense": 2,
+        "finite_cells_including_stop": 49,
+        "common_bits": 75.4038425717844,
+        "common_bits_per_cell": 1.5388539300364161
+      },
+      "left": {
+        "finite_senses": 2,
+        "zero_probability_senses": 44,
+        "families_with_finite_sense": 2,
+        "finite_cells_including_stop": 49,
+        "common_bits": 75.4038425717844,
+        "common_bits_per_cell": 1.5388539300364161
+      },
+      "autoregressive": {
+        "finite_senses": 46,
+        "zero_probability_senses": 0,
+        "families_with_finite_sense": 44,
+        "finite_cells_including_stop": 1906,
+        "common_bits": 60.69081740357771,
+        "common_bits_per_cell": 1.2385881102770961
+      }
+    }
+  },
+  "resources": {
+    "affinity": [
+      4
+    ],
+    "elapsed_seconds": 3.6744004832580686,
+    "cpu_seconds": 3.641563637,
+    "peak_rss_kib": 572384,
+    "cgroup": {
+      "memory.max": "2147483648",
+      "memory.peak": "567508992",
+      "memory.swap.max": "0",
+      "memory.swap.peak": "0"
+    }
+  }
+}
