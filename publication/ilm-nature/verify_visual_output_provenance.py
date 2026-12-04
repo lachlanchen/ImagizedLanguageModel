@@ -693,10 +693,15 @@ def main():
     plates.insert(7, (glossary["file"], glossary["details"], glossary["file"] + ".pptx"))
     choice_pixels[glossary["file"]] = glossary_pixels
 
+    from scripts.figure_tla_phrases import publish as phrase_figure
+    phrases, phrase_pixels = phrase_figure()
+    plates.insert(8, (phrases["file"], phrases["details"], phrases["file"] + ".pptx"))
+    choice_pixels[phrases["file"]] = phrase_pixels
+
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==55, len(paper)
-        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (35,40)),plates,strict=True):
+        assert len(paper)==56, len(paper)
+        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (36,41)),plates,strict=True):
             expected=Counter()
             for i, row in enumerate(items):
                 if filename in choice_pixels:
@@ -785,8 +790,10 @@ def main():
             if filename == inclusive["file"]:
                 index[-1]["typeface_panel"] = dict(file=typeface["file"], hashes=typeface["outputs"],
                                                   original_png_instances=sum(companion.values()))
-        assert '66,987' in paper[40].get_text() and '256 pairs' in ' '.join(paper[40].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=55,
+        assert '66,987' in paper[41].get_text() and '256 pairs' in ' '.join(paper[41].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=56,
+                tla_phrases=phrases["score"], tla_phrase_capacity=hash_file(EVIDENCE/"tla_phrase_held_capacity/result.json"),
+                tla_phrase_costs=hash_file(EVIDENCE/"tla_phrase_accounting/result.json"),
                 tla_glossary=glossary["score"], tla_glossary_image_removal=glossary["supplement"],
                 tla_word_reading=tla_words["score"],
                 tla_word_information=hash_file(EVIDENCE/"tla_word_reading_information/result.json"),
