@@ -4,6 +4,7 @@ files. Rerun after any result lands; the article picks up the new values.
 Writes numbers.tex and figures/fig_{learning,shape,eras,dataset}.tex.
 """
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -1289,6 +1290,31 @@ def main():
 
     from make_like_text_figure import write as write_like_text
     write_like_text(num)  # E66b, setting A: trained alone, joined afterwards, trained beside, on held-out lines
+    # E79e measures two different thresholds on the prefix using the same early neural checkpoints.
+    directory = EV / "e79_learner_over_like_text"
+    small_bytes = (directory / "result_24_only.json").read_bytes()
+    small = json.loads(small_bytes)
+    early = json.loads((directory / "qualified_early_crossings.json").read_bytes())
+    if hashlib.sha256(small_bytes).hexdigest() != early["partial_sha256"]:
+        raise ValueError("The early crossing receipt binds a different E79 result")
+    for setting, tag in (("A", "Prefix"), ("B", "Full")):
+        target = small["against_the_network"][setting]["learner_bits_per_character"]
+        crossing = early[setting]["counting_learner"]
+        if target != crossing["target_bpc"]:
+            raise ValueError("E79 and E79e use different loss thresholds")
+        num("Cross" + tag + "Loss", target)
+        lo, hi = crossing["network_to_learner_operations"]
+        num("Cross" + tag + "Lo", lo, "{:.1f}")
+        num("Cross" + tag + "Hi", hi, "{:.1f}")
+    num("CrossFullTokens", small["train_tokens"] / 1e6, "{:.1f}")
+    memory = early["A"]["frozen_memory"]
+    num("CrossMemoryViews", early["frozen_memory_accounting"]["views"], "{:d}")
+    num("CrossMemoryLoss", memory["target_bpc"], "{:.4f}")
+    for edge, point, ratio in zip(("Lo", "Hi"), memory["checkpoints"],
+                                  memory["network_to_learner_operations"], strict=True):
+        num("CrossMemorySeconds" + edge, point["trained_seconds"], "{:.1f}")
+        num("CrossMemoryNetLoss" + edge, point["test_bpc"], "{:.4f}")
+        num("CrossMemoryOps" + edge, ratio, "{:,.0f}")
     from make_blur_figure import write as write_blur
     write_blur(num)  # counted views in which the farthest sign is known by a few bits (development, and E89 when it has a result)
     from make_price_figure import write as write_price
