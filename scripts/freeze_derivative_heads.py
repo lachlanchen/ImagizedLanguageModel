@@ -54,6 +54,10 @@ def pins(old_code_sha, joint_fit_sha):
     bind(OLD / "weights.json.gz", older["weights"])
     bind(data.ROOT / "ilm/visual_lm/word_derivation.py", older["bindings"]["model"])
     bind(data.ROOT / "ilm/derivative_head_reader.py", old_code_sha)
+    bind(data.ROOT / "models/derivative_head_reader/ascii32.ink.gz",
+         "6945acba1b6b998dbc8a077df5068d88215b38e42276cbcd8f61831febcdf3b1")
+    optics = data.ROOT / "ilm/derivative_source_adapter.py"
+    bind(optics, data.sha(optics))
     bind(MODEL / "fit.json", joint_fit_sha)
     fitted = json.loads((MODEL / "fit.json").read_bytes())
     for name, pin in fitted["files"].items():
