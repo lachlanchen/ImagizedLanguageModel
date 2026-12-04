@@ -18,3 +18,14 @@ def test_strips_use_native_ink_and_require_the_fixed_final_cell():
     assert candidate_cells(b.getvalue(), ending) == [body]
     with pytest.raises(ValueError):
         candidate_cells(b.getvalue(), body)
+
+
+def test_typed_quote_uses_the_same_physical_mask_and_cells():
+    from scripts.paint_seal_quote import load_cells, paint
+    from scripts.etym.shuowen_usage_data import MASK_KEY, read_context
+    cells = load_cells()
+    png = paint("山□山", cells)
+    k = sha256(cells["山"]).hexdigest()
+    assert read_context(png) == (k, MASK_KEY, k)
+    with pytest.raises(ValueError):
+        paint("山山", cells)
