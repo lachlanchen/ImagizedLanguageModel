@@ -28,14 +28,16 @@ def summarize(rows):
     n = len(usable)
     cells = sum(len(r["keys"]) for r in usable)
     inv = sum(r["unseen_cells"] for r in usable)
+    tail = sum(r["tail_cells"] for r in usable)
     out = dict(available=n, enrolled=len(rows), body_cells=cells, unseen_cells=inv,
                unique_unseen=len({k for r in usable for k in r["unseen_keys"]}),
-               unknown_tile_bits=8202 * inv, exact_context_from_fit=sum(r["fit_context"] for r in rows),
+               unknown_tile_bits=8202 * inv, universal_only_cells=tail, universal_only_bits=8202*tail,
+               exact_context_from_fit=sum(r["fit_context"] for r in rows),
                modes={})
     for mode in MODES:
         total = sum(r["scores"][mode]["bits"] for r in usable)
         out["modes"][mode] = dict(total_bits=total, bits_per_cell=total/cells, bits_per_family=total/n,
-                                  known_tiles_plus_length_bits=total - 8202*inv,
+                                  empirical_support_plus_length_bits=total - 8202*tail,
                                   physical_exact=sum(r["scores"][mode]["physical"] for r in usable),
                                   literal_exact=sum(r["scores"][mode]["literal"] for r in usable),
                                   free_wordings_unseen=sum(r["scores"][mode]["free_unseen"] for r in usable))
@@ -64,6 +66,11 @@ def main(pin):
     old_rows = list(old.train())
     fit_words = {r["gloss"] for r in old_rows}
     observed = {ink.keys[c] for g in fit_words for c in g[:-1]}
+    buckets = [set() for _ in range(4)]
+    for word in fit_words:
+        for i,ch in enumerate(word[:-1]):
+            buckets[min(i,3)].add(ink.keys[ch])
+    buckets = [bucket or observed for bucket in buckets]
     fit_contexts = {r["context"] for r in data.train()}
     all_rows, report = [], {}
     for split in ("dev","test"):
@@ -88,7 +95,9 @@ def main(pin):
                     if sha256(target).hexdigest() != g["target_png"] or candidate_cells(target,ink.keys["也"]) != body:
                         raise ValueError("Different physical target")
                     unseen = [k for k in body if k not in observed]
-                    result.update(keys=body, unseen_keys=sorted(set(unseen)), unseen_cells=len(unseen))
+                    off_support = [k not in buckets[min(i,3)] for i,k in enumerate(body)]
+                    result.update(keys=body, unseen_keys=sorted(set(unseen)), unseen_cells=len(unseen),
+                                  tail_cells=sum(off_support))
                     for mode in MODES:
                         arm = row["arms"][mode]
                         visible = archive.read(arm["png"]+".png")
@@ -100,8 +109,8 @@ def main(pin):
                         if not np.isclose(sum(details["glyph_bits"])+details["length_bits"], details["bits"],
                                           rtol=1e-13, atol=1e-10):
                             raise ValueError("Inconsistent word and whole loss")
-                        for k,b in zip(body,details["glyph_bits"],strict=True):
-                            if k not in observed and b != 8202:
+                        for tail_only,b in zip(off_support,details["glyph_bits"],strict=True):
+                            if tail_only != (b == 8202):
                                 raise ValueError("Incorrect universal ink cost")
                         result["scores"][mode] = dict(bits=details["bits"], glyph_bits=details["glyph_bits"],
                                                       length_bits=details["length_bits"],
