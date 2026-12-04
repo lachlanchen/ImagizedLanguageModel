@@ -17,8 +17,11 @@ import numpy as np
 import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parents[2] / "datasets/ilm_etym"
-LICENCE = [("pictured_parts/en.jsonl.gz", "CC BY-SA 4.0 (English Wiktionary via Wiktextract)"), ("pictured_parts/zh.jsonl.gz", "Apache-2.0 (shuowen.org data); classical text public domain"), ("zh/unihan", "Unicode License v3"), ("zh/ids", "GPL-2.0 (cjkvi-ids, from CHISE)"), ("zh/makemeahanzi", "LGPL-3.0-or-later"),
-           ("zh/wiktionary", "CC BY-SA 4.0 (Wiktionary via Wiktextract)"), ("zh/shuowen", "Apache-2.0 (shuowen.org data); the text itself is public domain"),
+LICENCE = [("origin_reasons/", "CC BY-SA 4.0 (Wiktionary and project annotations)"),
+           ("origin_sentences/", "CC BY-SA 4.0 (Wiktionary and project annotations)"),
+           ("origin_revisions/", "CC BY-SA 4.0 (Wikipedia via WikiSplit, project annotations)"),
+           ("pictured_parts/en.jsonl.gz", "CC BY-SA 4.0 (English Wiktionary via Wiktextract)"), ("pictured_parts/zh.jsonl.gz", "Apache-2.0 (shuowen.org data); classical text public domain"), ("zh/unihan", "Unicode License v3"), ("zh/ids", "GPL-2.0 (cjkvi-ids, from CHISE)"), ("zh/makemeahanzi", "LGPL-3.0-or-later"),
+           ("zh/usage_lexicon_extra", "CC BY-SA 4.0 (English Wiktionary via Kaikki/Wiktextract)"), ("zh/wiktionary", "CC BY-SA 4.0 (Wiktionary via Wiktextract)"), ("zh/shuowen", "Apache-2.0 (shuowen.org data); the text itself is public domain"),
            ("zh/oracle_corpus", "CC BY 4.0 (OBIMD)"), ("zh/", "CC BY 4.0 (derived statistics, this project)"),
            ("glyphs/evobc", "CC BY-NC-SA 4.0 (EVOBC)"), ("glyphs/obimd", "CC BY 4.0 (OBIMD)"), ("glyphs/regular_strokes", "Arphic Public License"),
            ("glyphs/", "CC BY 4.0 (this project)"), ("en/", "CC BY-SA 4.0 (Wiktionary via Wiktextract)"), ("egy/", "CC BY-SA 4.0 (Thesaurus Linguae Aegyptiae)"),
@@ -84,7 +87,7 @@ def main():
         files[rel] = dict(bytes=path.stat().st_size, sha256=sha(path), records=n, licence=next(v for k, v in LICENCE if rel.startswith(k)))
     chars = {c for c, _, _ in lineage}
     per_char = Counter(c for c, _, _ in {(c, s) + ("",) for c, s, _ in lineage})
-    manifest = dict(name="ILM-Etym", version="0.2.0", built="2026-12-02", files=files, total_bytes=sum(v["bytes"] for v in files.values()),
+    manifest = dict(name="ILM-Etym", version="0.2.1", built="2026-12-04", files=files, total_bytes=sum(v["bytes"] for v in files.values()),
                     glyph_checks=ink, characters_with_historical_images=len(chars),
                     characters_by_number_of_stages=dict(sorted(Counter(per_char.values()).items())), problems=problems)
     (ROOT / "MANIFEST.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")

@@ -1,6 +1,6 @@
 # ILM-Etym: writing and its history, as data for an imagized language model
 
-Version 0.2.0 · 2 December 2026. The pictured dictionary-part release contains 58,456 English headwords and 3,284 Chinese characters. Its companion shelf records cover all eleven supplied book paths, including two duplicate editions or files. [Training files, licences and book-by-book coverage](pictured_parts/README.md)
+Version 0.2.1 · 4 December 2026. The pictured dictionary-part release contains 58,456 English headwords and 3,284 Chinese characters. Its companion shelf records cover all eleven supplied book paths, including two duplicate editions or files. [Training files, licences and book-by-book coverage](pictured_parts/README.md)
 
 ILM-Etym joins what is known about where written forms come from with the forms themselves:
 
@@ -44,6 +44,10 @@ Each source keeps its own file and its own licence. The joined record of a chara
 | `oracle_corpus.jsonl.gz` | 10,077 | oracle-bone pieces: groups of signs in reading order, each with its label, modern character where deciphered, and glyph id | CC BY 4.0 (OBIMD) |
 
 Formation types, where at least one source gives one (15,652 characters): 13,217 phono-semantic compounds, 1,466 ideogrammic compounds, 327 pictograms, 7 ideograms; 634 where the sources disagree. Where Xu Shen and a modern source both name a phonetic component, they name the same one for 88 % of characters.
+
+### Pictured Chinese headwords with English definitions
+
+The [Chinese dictionary supplement](zh/usage_lexicon_extra.jsonl.gz) provides 130,590 additional English definitions for 101,000 Chinese headwords in the model’s training families. Together with the [earlier training inventory](../../references/evidence/kaikki_chinese_senses/train.senses.jsonl.gz), it covers 158,173 distinct headword–definition pairs on 110,520 pictured headwords. Each additional row records the Chinese headword, English gloss, family used for splitting and a source location. Line numbers in the pinned Kaikki edition begin at one and sense indices begin at zero. Definitions are adapted from English Wiktionary contributors via Kaikki/Wiktextract under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Source edition and attribution](../../references/evidence/visual_usage_lexicon/preparation.json) · [Image lookup and coverage](../../references/visual_usage_lexicon_result.md)
 
 ### `glyphs/` historical forms
 
