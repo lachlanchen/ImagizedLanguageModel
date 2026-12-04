@@ -1,0 +1,174 @@
+{
+  "comparison_sha256": "b2acd2eb53e8569e73cab927e440881ccc6c9c84afbc20ea42cee51dfb283e95",
+  "fit_index_sha256": "bcbd263335c71dd13e036af71bca25c1e59e8fce976858485753b113d58a2136",
+  "partition_sha256": "8a4607bbca31370e74cb2432198a1a64da6b5bcb0e807f49af6d8e5d47d91ff0",
+  "implementation_sha256": "19e445991fc2d3ce168b48f9f5fc3ddd73d68ca2abb668a6e90c467c1fc4bc3c",
+  "schedule_sha256": "3720d9f66a36c81a2d17c36780661b8730e3362977a8d84d4baa78ab36a2ef85",
+  "parameters": 6901113,
+  "ordered_true_vector_sha256": "15f0e818eb8fa6f29302b8ddba0cf0eb5afe60bbb34873725019a037e5f6ce63",
+  "fit_rows": 59898,
+  "distinct_teacher_indices": 45040,
+  "fixed_rows": 3,
+  "same_teacher": 7,
+  "identical_weighted_label_marginals": true,
+  "arms": {
+    "genuine": {
+      "steps": 7488,
+      "epochs": 8,
+      "presentations": 479184,
+      "sum_float32_row_weights": 445368.00012275577,
+      "target_events_including_eos": 15400160,
+      "full_batch_pairs": 30664992,
+      "positive_positions": 479436,
+      "extra_duplicate_positive_positions": 252,
+      "max_logged_objective_drift": 4.76837158203125e-07,
+      "probe": {
+        "initial": {
+          "cpu": {
+            "rows": 128,
+            "weighted_nll": 5.625265810062667,
+            "assigned_cosine": -0.006664634990550521,
+            "true_cosine": -0.006664634990550521
+          },
+          "absolute_drift": {
+            "weighted_nll": 4.6043309732901605e-05,
+            "assigned_cosine": 6.547395522285906e-07,
+            "true_cosine": 6.547395522285906e-07
+          }
+        },
+        "final": {
+          "cpu": {
+            "rows": 128,
+            "weighted_nll": 0.6967305595437331,
+            "assigned_cosine": 0.7782231514474788,
+            "true_cosine": 0.7782231514474788
+          },
+          "absolute_drift": {
+            "weighted_nll": 4.156108862618524e-06,
+            "assigned_cosine": 3.846574355448329e-05,
+            "true_cosine": 3.846574355448329e-05
+          }
+        }
+      },
+      "full_batch_cpu_replays": [
+        {
+          "rows": 64,
+          "first_row": 32909,
+          "positive_positions": 66,
+          "scalar_nll": 0.6809114760063906,
+          "scalar_cosine_loss": 0.23667808778971364,
+          "scalar_contrast": 0.5317611628296353,
+          "max_term_drift": 1.1260533105961201e-07
+        },
+        {
+          "rows": 58,
+          "first_row": 54991,
+          "positive_positions": 58,
+          "scalar_nll": 0.752114214715745,
+          "scalar_cosine_loss": 0.24848099891152212,
+          "scalar_contrast": 0.5068472412054846,
+          "max_term_drift": 2.1639082858904146e-08
+        }
+      ],
+      "initial_sha256": "724c6aa905052876f0be35c3e0d78ed9403fd0fa447632f82f1e27b5fac354ac",
+      "terminal_sha256": "ae8f636f39efef406eabf51d18e089649a236966683b9e5ed71bf2768957ac16",
+      "safetensors_sha256": "fb83647a851642e2af2e872c12e8b3037f6bd57cb3cb6cfb413549aed562b91f",
+      "training_ledger_sha256": "94701a9116db5e8031b4bab62c9e5c20dbee53cdc6ad7fb1880022a1b762065f",
+      "cgroup": {
+        "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-visual-translation-writer.service",
+        "memory.peak": "2117017600",
+        "memory.max": "7516192768",
+        "cpu.max": "200000 100000"
+      },
+      "cpu_affinity": [
+        4,
+        5
+      ],
+      "seconds": 135.09899968467653,
+      "gpu_peak": {
+        "allocated": 777762816,
+        "reserved": 947912704
+      },
+      "resumed_from": null
+    },
+    "permuted": {
+      "steps": 7488,
+      "epochs": 8,
+      "presentations": 479184,
+      "sum_float32_row_weights": 445368.00012275577,
+      "target_events_including_eos": 15400160,
+      "full_batch_pairs": 30664992,
+      "positive_positions": 479486,
+      "extra_duplicate_positive_positions": 302,
+      "max_logged_objective_drift": 4.76837158203125e-07,
+      "probe": {
+        "initial": {
+          "cpu": {
+            "rows": 128,
+            "weighted_nll": 5.625265810062667,
+            "assigned_cosine": -0.005612040525687122,
+            "true_cosine": -0.006664634990550521
+          },
+          "absolute_drift": {
+            "weighted_nll": 4.6043309732901605e-05,
+            "assigned_cosine": 9.115903282872623e-07,
+            "true_cosine": 6.547395522285906e-07
+          }
+        },
+        "final": {
+          "cpu": {
+            "rows": 128,
+            "weighted_nll": 0.8334058751011946,
+            "assigned_cosine": 0.6429563783805777,
+            "true_cosine": 0.6305622067202906
+          },
+          "absolute_drift": {
+            "weighted_nll": 1.566398546859471e-05,
+            "assigned_cosine": 1.9084219573861638e-05,
+            "true_cosine": 2.8625986285835125e-05
+          }
+        }
+      },
+      "full_batch_cpu_replays": [
+        {
+          "rows": 64,
+          "first_row": 50449,
+          "positive_positions": 66,
+          "scalar_nll": 0.8698161888394415,
+          "scalar_cosine_loss": 0.37256517996146765,
+          "scalar_contrast": 3.8804530020256585,
+          "max_term_drift": 1.3070302662399058e-07
+        },
+        {
+          "rows": 58,
+          "first_row": 54991,
+          "positive_positions": 58,
+          "scalar_nll": 0.8934619616136023,
+          "scalar_cosine_loss": 0.3609366414839095,
+          "scalar_contrast": 3.9204157664234343,
+          "max_term_drift": 3.5029104328287985e-07
+        }
+      ],
+      "initial_sha256": "724c6aa905052876f0be35c3e0d78ed9403fd0fa447632f82f1e27b5fac354ac",
+      "terminal_sha256": "dda0ec61f26752fc8dab52781dcbd936a7cdc5b8afe539a0ca2abf28d97593a3",
+      "safetensors_sha256": "5aad99e9ac049885563fdccbbe6f765e5293ccbcbc8bd85edcee15c9c99f891f",
+      "training_ledger_sha256": "6b1abca1d59112c328601a2e8bb90cc74ae386c20cabb644e8ed5310e3029a6a",
+      "cgroup": {
+        "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-visual-translation-writer.service",
+        "memory.peak": "2117017600",
+        "memory.max": "7516192768",
+        "cpu.max": "200000 100000"
+      },
+      "cpu_affinity": [
+        4,
+        5
+      ],
+      "seconds": 135.68442871887237,
+      "gpu_peak": {
+        "allocated": 775436288,
+        "reserved": 1021313024
+      },
+      "resumed_from": null
+    }
+  }
+}
