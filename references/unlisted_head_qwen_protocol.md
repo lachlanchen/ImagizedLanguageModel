@@ -1,0 +1,17 @@
+# Defining an unlisted head from its image and recovered reading aids
+
+Use the 48 original headword PNGs from the independently reserved Wiktionary families, 24 per cohort. A meaning comparison requires at least 16 families with a verified reference on each split. Once both cohorts qualify, retain all 48 cases, including missing references and failed analyses. The writing and assessment protocols govern the meaning endpoints. [Writing comparison](unlisted_head_writing_protocol.md) · [Family and reference selection](unlisted_head_cohort_protocol.md)
+
+The head-only system instruction is fixed, including punctuation.
+
+> The image shows an English word. Give a brief, complete English dictionary definition of the word. Give only the definition.
+
+Use a second request for each page recovered by the native joint reader. Its only image is the exact four-field PNG sealed for native inference. Use the original four-field system instruction.
+
+> The image shows four rows: a derived English word, its base word, its affix, and a definition of the base. Give a brief, complete English dictionary definition of the derived word. Give only the definition.
+
+Each user message has empty text and one original base64-encoded PNG. Reset conversation history for every request. Use the same authenticated local Qwen3-VL 8B Instruct Q4_K_M, weights, projector, template, runtime, zero temperature, seed 20261212, 32,768-token context, two CPU threads and 256-token generation cap as the four-field comparator. Preserve the original HTTP request and return, raw UTF-8, decoded answer image, stop and resource measurements. Normalized printable ASCII uses the native one-row codec. Retain Unicode responses in full with their separate display rendering. [Backend and original request convention](visual_derivative_qwen_protocol.md)
+
+Seal the 48 head-only wire requests from the source projection. After authentication of the independent recovered-page release, seal a second plan binding the exact PNGs, wire bytes, physical request IDs and both logical conditions. Process DEV then TEST in source order, head first within case. When the recovered page is missing, both conditions use that case’s actual head-only response, including its status, stop and failure, and incur one physical call. Count an identical wire request once even if it recurs, recording the first physical request on every affected row. Missing references do not alter the call plan. No attested-analysis page, Wiktionary sense or publisher availability string enters a request.
+
+The serial GPU0 service requires the completed original primary runs including their separate GPU-serving measurement, the native unlisted definition freeze, the qualified external cohort receipt, the sealed request plan and explicit launch clearance. Use the existing courtesy lock, private server, 14 GiB host limit, zero swap, two CPU threads, 120-second per-request timeout and 20-minute service limit. Preserve the first attempt for every physical request, including a timeout or interruption. A transport failure earns a failure record and receives no second call. Release a denominator of 96 logical responses and at most 96 physical requests; a partial service exit must retain its actual attempts and distinguish unattempted rows. Measure physical request wall time, tokens, timing counters, cold load, residency, whole-board energy and service costs including and excluding the first call. Charge shared replies once in physical totals. Possible prior exposure of the 8B model to public Wiktionary is unknown.
