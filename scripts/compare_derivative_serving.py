@@ -2,7 +2,6 @@
 import argparse
 import gzip
 import json
-from pathlib import Path
 
 from scripts.etym import affix_definition_data as data
 
@@ -19,8 +18,20 @@ def lines(path):
 def summarize(rows):
     http = [row["http_seconds"] for row in rows if row["http_seconds"] is not None]
     native = sum(row["masked_seconds"] for row in rows)
+    http_total = sum(http)
+    all_timed = len(http) == len(rows)
+    costs = {}
+    for reader in ("primary", "secondary"):
+        native_hits = sum(row[reader]["masked"] for row in rows)
+        qwen_hits = sum(row[reader]["qwen"] for row in rows)
+        costs[reader] = dict(
+            native_stopped_whole=native_hits, qwen_stopped_whole=qwen_hits,
+            native_seconds_per_stopped_whole=native / native_hits if native_hits else None,
+            http_seconds_per_stopped_whole=http_total / qwen_hits if qwen_hits and all_timed else None,
+        )
     return dict(n=len(rows), masked_seconds=native, http_timed=len(http),
-                http_seconds=sum(http), http_to_native=sum(http) / native if len(http) == len(rows) and native else None)
+                http_seconds=http_total, http_to_native=http_total / native if all_timed and native else None,
+                cost_per_credited_answer=costs)
 
 
 def compare(native_sha, qwen_sha, assessment_sha):
@@ -32,13 +43,17 @@ def compare(native_sha, qwen_sha, assessment_sha):
     by_key = {(r["id"], r["reviewer"], r["arm"]): r for r in lines(votes_path)}
     native_rows = {r["id"]: r for s in data.SPLITS for r in lines(data.NATIVE / (s + ".emissions.jsonl.gz"))}
     answers = json.loads((data.QWEN / "responses.json").read_bytes())["cases"]
-    costs = json.loads((data.QWEN / "cost.json").read_bytes())["cases"]
+    cost_receipt = json.loads((data.QWEN / "cost.json").read_bytes())
+    costs = cost_receipt["cases"]
+    native_seal = data.read(data.NATIVE / "freeze.json", native_sha)
+    restore = native_seal["restore_seconds"]["masked"]
     enrollment = json.loads(data.RESERVATION.read_bytes())["cases"]
     rows = []
     for slot, answer, cost in zip((r for s in data.SPLITS for r in enrollment[s]), answers, costs, strict=True):
         sid = slot["id"]
         src = native_rows[sid]
-        if not (cost["id"] == answer["id"] == sid and answer["source"] == src["source"] == slot["source"]):
+        if not (cost["id"] == answer["id"] == sid and answer["source"] == src["source"] == slot["source"]
+                and cost["http_seconds"] == answer["http_seconds"] and cost["stop"] == answer["stop"]):
             raise ValueError("Changed cost or reply address")
         row = dict(id=sid, source=src["source"], split=slot["split"], group=slot["group"],
                    masked_seconds=src["masked_seconds"], http_seconds=cost["http_seconds"])
@@ -61,6 +76,11 @@ def compare(native_sha, qwen_sha, assessment_sha):
             results[split][reader] = dict(both=pairs.count((True, True)), masked_only=pairs.count((True, False)),
                                           qwen_only=pairs.count((False, True)), neither=pairs.count((False, False)))
     result = dict(native=native_sha, qwen=qwen_sha, assessment=assessment_sha, judges=outcome["files"][votes_path.name],
+                  native_model_restore_seconds=restore,
+                  native_restore_plus_selected_calls_seconds=restore + sum(r["masked_seconds"] for r in rows),
+                  qwen_server_seconds=cost_receipt["resources"]["server_seconds"],
+                  native_timing="Calls include optical decoding and answer PNG rendering on one CPU with a restored model.",
+                  qwen_timing="Recorded HTTP calls include server-side loading, prompt evaluation and generation.",
                   all=summarize(rows), after_first_qwen_request=summarize(rows[1:]), splits=results, cases=rows)
     PUBLIC.mkdir(exist_ok=True)
     with (PUBLIC / "result.json").open("x") as stream:
