@@ -1,0 +1,47 @@
+{
+  "seed": 20261204,
+  "updates": 1200,
+  "train_heads": 5626,
+  "paired_atlas_heads": 4306,
+  "train_examples_per_update": 96,
+  "gallery_images": 13371,
+  "gallery_heads": 6837,
+  "excluded_training_atlas": [],
+  "rows_sha256": "2cb29f2573eae2426ec1ebef935a08e166fa8b0c0564ab8f25ce0c9e827eb5c8",
+  "bindings": {
+    "references/evidence/shuowen_codh_source/preparation.json": "bb1f75e66f813e444f5bdd25231608e96e5639184f6a20a59a2a1a7fd128f039",
+    "datasets/ilm_etym/zh/shuowen.jsonl.gz": "862a8878b3af0247e29403c21030c121582e738d875b759048ed5c8bfd2ba944",
+    "datasets/ilm_etym/glyphs/evobc_seal.parquet": "b9a8cc539ce66eb6a7834d7ab592de32667555a581b1ca27ccb5e24c27273151",
+    "references/evidence/shuowen_seal_gloss_data/preparation.json": "aa7e28df0116954bf88f29388a341d28d67b039d26ebded413efb1244f0431b5",
+    "references/evidence/seal_gloss_qwen/reservation.json": "a452c33368392d8b4a04c3666acec38e975696642b12d064642e1b113ab81a0e",
+    "references/evidence/shuowen_codh_source/page_audit.json": "e6d75cad5f956c27ab054680a31556019c38c340260206ca49866dd0257a1a82",
+    "references/evidence/shuowen_seal_gloss_data/fit.jsonl.gz": "64404290766cda0857614a108c01ad17e152a4f9f8ceb5cfd213463a5c4b67e3",
+    "references/evidence/shuowen_seal_gloss_data/dev.sources.jsonl.gz": "626f1999fe823b40f918a434b0925ddfe50816fd6162f22d53de323e8687d2c3",
+    "references/evidence/shuowen_seal_gloss_data/test.sources.jsonl.gz": "727b239a84b0c9d41609e8a61b7b30896b0ffcc60c8adb6e4af4623330fd4cd7",
+    "references/seal_gloss_reader_protocol.md": "3636f9a21df15496565cf0597e66b8a750a76cd516befce524cc5de2ee776f11",
+    "ilm/seal_gloss.py": "848a17db1f6a8837459fbaaeeb2e2904ab5dcb001eeeddb171d71d242fe5d591",
+    "ilm/seal_gloss_reader.py": "55f0f9d0f6c83af835d463825829fbcaa96b7d8e631e7128bc725c18f9882875",
+    "scripts/train_seal_gloss.py": "9cb5c0b277cb7296305f18c08e4aa053890a1dc7b78271facf7f7364cdec7c1f",
+    "scripts/read_seal_gloss.py": "2365117d5107d01d4651f174b83d6ebb3421d3aafebc604bc00ddd1751976db1",
+    "scripts/etym/shuowen_codh_source.py": "4fea0c86a55c2bc1f1c23d5ef9b8236a1004031df2e6bb24e53aba9bf5b41e24"
+  },
+  "files": {
+    "gallery.npz": "5bc8a0367f2ba4a0e95241987eaddfd4aad8ec73aae72a75154d119b4913f2fd",
+    "dictionary.json.gz": "9742c78a5a5d317303a5ab530b15fed4dd02a9a64dd96baa3e2fd6453c24f7c7",
+    "encoder.safetensors": "fa196d0aa0b2fb506f7c397d65d9c226eb31f4223ba4453ba56d86e3cc856b63"
+  },
+  "trainable": 114664,
+  "times_seconds": {
+    "preparation": 5.50358338560909,
+    "optimization": 7.212906465865672,
+    "index": 10.121456198394299
+  },
+  "peak_cuda_allocated": 259796480,
+  "device": "NVIDIA GeForce RTX 4090 D",
+  "process_peak_rss_bytes": 1668325376,
+  "cpu_affinity": [
+    4,
+    5
+  ],
+  "torch_threads": 2
+}
