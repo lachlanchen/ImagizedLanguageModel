@@ -363,11 +363,25 @@ def join(task, primary, secondary):
                     )
         counts[role] = dict(splits=folds, familiarity=ballot["familiarity"], ballot=pin)
         judgments.extend(scores.values())
-        for f in ("ballot.json", "packet.json", "images.zip"):
-            save(dest / role / f, (where / f).read_bytes())
+        if task == "four_field":
+            for f in ("ballot.json", "packet.json", "images.zip"):
+                save(dest / role / f, (where / f).read_bytes())
         save(dest / role / "mapping.json", keyfile.read_bytes())
+    if task == "unlisted":
+        # The individually acquired senses and explanations quoting them stay
+        # in the authenticated private packets. Preserve the public vote linkage.
+        judgments = [
+            {k: val for k, val in v.items() if k != "reason"}
+            | {"reason_sha256": sha(v["reason"].encode())}
+            for v in judgments
+        ]
+        rows = [
+            {k: val for k, val in r.items() if k != "references"}
+            | {"reference_sha256": [sha(t.encode()) for t in r["references"]]}
+            for r in rows
+        ]
     save(dest / "judgments.jsonl.gz", zipped_rows(judgments))
-    save(dest / "cases.jsonl.gz", (folder / "keys/rows.jsonl.gz").read_bytes())
+    save(dest / "cases.jsonl.gz", zipped_rows(rows))
     require(
         unique["primary"].keys() == unique["secondary"].keys(),
         "Different masked responses between readers",
