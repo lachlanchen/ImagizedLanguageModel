@@ -1,0 +1,173 @@
+{
+  "freeze_sha256": "49c238ced660013b0b7682eeccb01eb31a4fd27b358be1b75d0762a69eed16d7",
+  "binding_count": 37,
+  "files": {
+    "emissions.json": "b765e57d496ac02f630bea73bc128f91a8d0266e4cdaac4dfc2288d6dba6f89e",
+    "pixels.zip": "3d4e0f02a7a7a99b9c48cc4f6e4f90f7d7c7a0edda412d0f2dde4fb865aa9483",
+    "test_emissions.json": "45c5f1222407e9c056b92e908a08251b1f5dce35d37c72b2ee855eebef3af429",
+    "test_pixels.zip": "4af0068e540d45018fac163cc67a8fbe9058f96dd4f4264b15d835901669a95b"
+  },
+  "python": "3.10.13 (main, Sep 11 2023, 13:21:10) [GCC 11.2.0]",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "Pillow": "10.4.0"
+  },
+  "affinity": [
+    4
+  ],
+  "modes": {
+    "context": {
+      "bytes": 13031495,
+      "files": {
+        "scripts/write_tla_phrases.py": 1011,
+        "ilm/__init__.py": 14,
+        "ilm/tla_phrase_writer.py": 11340,
+        "ilm/tla_contextual_reader.py": 10276,
+        "ilm/visual_lm/tla_analogical_writer.py": 14553,
+        "models/tla_phrase_writer/fit.json": 5967,
+        "models/tla_analogical_writer/fit.json": 3666,
+        "models/tla_analogical_writer/source_index.npz": 4259410,
+        "models/tla_analogical_writer/german_ink.bin.gz": 9296,
+        "models/tla_analogical_writer/bank.json.gz": 1194570,
+        "models/tla_phrase_writer/shared.json.gz": 2122588,
+        "models/tla_phrase_writer/context.json.gz": 812986,
+        "models/tla_contextual_reader/reader.json.gz": 4581384,
+        "models/tla_contextual_reader/fit.json": 4434
+      },
+      "model_bytes": 12994301,
+      "fresh_restore_seconds": 1.5038117952644825,
+      "probes": [
+        {
+          "split": "dev",
+          "id": "tla:earlier_egyptian:1408",
+          "source_sha256": "8fdcf59f804002d2d19d3984e8bd029bcae68da6693e7af38f4dfe6ccd1fa1e0",
+          "png_sha256": "a9ebaab1980f60084c531405e050aa6d69a1d18fb2523e6bb8542bad7aa86601",
+          "cli_json_sha256": "6a06c59725f93f7a0d8554a79682b48c4d9440269003104cd22a491d800dac83",
+          "length": 22,
+          "stop": "eos",
+          "status": "fallback_nearest",
+          "cli_wall_seconds": 1.5636379243806005
+        },
+        {
+          "split": "test",
+          "id": "tla:earlier_egyptian:1752",
+          "source_sha256": "59393a179e57db88d1a970c3a0641171d5bc512820e383238c2abb4d1bb118f8",
+          "png_sha256": "0cd1a8e9face3de6cddcbb5c61f65231cc3b6959ded4c13b5039073da739b303",
+          "cli_json_sha256": "25982eebb7933186c35c49533f6927d7fc5043abed03881b6f903faf4f4cd79b",
+          "length": 4,
+          "stop": "eos",
+          "status": "fallback_nearest",
+          "cli_wall_seconds": 1.6541278352960944
+        }
+      ]
+    },
+    "ink": {
+      "bytes": 8946541,
+      "files": {
+        "scripts/write_tla_phrases.py": 1011,
+        "ilm/__init__.py": 14,
+        "ilm/tla_phrase_writer.py": 11340,
+        "ilm/tla_contextual_reader.py": 10276,
+        "ilm/visual_lm/tla_analogical_writer.py": 14553,
+        "models/tla_phrase_writer/fit.json": 5967,
+        "models/tla_analogical_writer/fit.json": 3666,
+        "models/tla_analogical_writer/source_index.npz": 4259410,
+        "models/tla_analogical_writer/german_ink.bin.gz": 9296,
+        "models/tla_analogical_writer/bank.json.gz": 1194570,
+        "models/tla_phrase_writer/shared.json.gz": 2122588,
+        "models/tla_phrase_writer/ink.json.gz": 1313850
+      },
+      "model_bytes": 8909347,
+      "fresh_restore_seconds": 0.9450821271166205,
+      "probes": [
+        {
+          "split": "dev",
+          "id": "tla:earlier_egyptian:1408",
+          "source_sha256": "8fdcf59f804002d2d19d3984e8bd029bcae68da6693e7af38f4dfe6ccd1fa1e0",
+          "png_sha256": "a9ebaab1980f60084c531405e050aa6d69a1d18fb2523e6bb8542bad7aa86601",
+          "cli_json_sha256": "e589dd7a4a2e94bc45d8b82dcdd35b75372787b928780f29568395b92ade6405",
+          "length": 22,
+          "stop": "eos",
+          "status": "fallback_nearest",
+          "cli_wall_seconds": 1.0615862989798188
+        },
+        {
+          "split": "test",
+          "id": "tla:earlier_egyptian:1752",
+          "source_sha256": "59393a179e57db88d1a970c3a0641171d5bc512820e383238c2abb4d1bb118f8",
+          "png_sha256": "0cd1a8e9face3de6cddcbb5c61f65231cc3b6959ded4c13b5039073da739b303",
+          "cli_json_sha256": "25982eebb7933186c35c49533f6927d7fc5043abed03881b6f903faf4f4cd79b",
+          "length": 4,
+          "stop": "eos",
+          "status": "fallback_nearest",
+          "cli_wall_seconds": 1.4230798156931996
+        }
+      ]
+    },
+    "nearest": {
+      "bytes": 5510103,
+      "files": {
+        "scripts/write_tla_phrases.py": 1011,
+        "ilm/__init__.py": 14,
+        "ilm/tla_phrase_writer.py": 11340,
+        "ilm/tla_contextual_reader.py": 10276,
+        "ilm/visual_lm/tla_analogical_writer.py": 14553,
+        "models/tla_phrase_writer/fit.json": 5967,
+        "models/tla_analogical_writer/fit.json": 3666,
+        "models/tla_analogical_writer/source_index.npz": 4259410,
+        "models/tla_analogical_writer/german_ink.bin.gz": 9296,
+        "models/tla_analogical_writer/bank.json.gz": 1194570
+      },
+      "model_bytes": 5472909,
+      "fresh_restore_seconds": 0.6737689767032862,
+      "probes": [
+        {
+          "split": "dev",
+          "id": "tla:earlier_egyptian:1408",
+          "source_sha256": "8fdcf59f804002d2d19d3984e8bd029bcae68da6693e7af38f4dfe6ccd1fa1e0",
+          "png_sha256": "a9ebaab1980f60084c531405e050aa6d69a1d18fb2523e6bb8542bad7aa86601",
+          "cli_json_sha256": "b0b2462075c03b5ea299ec5d51233f062fe48b15547d17364c45cfc958913be8",
+          "length": 22,
+          "stop": "eos",
+          "status": "nearest",
+          "cli_wall_seconds": 0.7182690547779202
+        },
+        {
+          "split": "test",
+          "id": "tla:earlier_egyptian:1752",
+          "source_sha256": "59393a179e57db88d1a970c3a0641171d5bc512820e383238c2abb4d1bb118f8",
+          "png_sha256": "0cd1a8e9face3de6cddcbb5c61f65231cc3b6959ded4c13b5039073da739b303",
+          "cli_json_sha256": "02fbf0c5b66a3a700f77753f1bd5c63d35043556882d5685eb1d24891abe7040",
+          "length": 4,
+          "stop": "eos",
+          "status": "nearest",
+          "cli_wall_seconds": 0.7494030743837357
+        }
+      ]
+    },
+    "all": {
+      "bytes": 14345345,
+      "files": {
+        "scripts/write_tla_phrases.py": 1011,
+        "ilm/__init__.py": 14,
+        "ilm/tla_phrase_writer.py": 11340,
+        "ilm/tla_contextual_reader.py": 10276,
+        "ilm/visual_lm/tla_analogical_writer.py": 14553,
+        "models/tla_phrase_writer/fit.json": 5967,
+        "models/tla_analogical_writer/fit.json": 3666,
+        "models/tla_analogical_writer/source_index.npz": 4259410,
+        "models/tla_analogical_writer/german_ink.bin.gz": 9296,
+        "models/tla_analogical_writer/bank.json.gz": 1194570,
+        "models/tla_phrase_writer/shared.json.gz": 2122588,
+        "models/tla_phrase_writer/context.json.gz": 812986,
+        "models/tla_phrase_writer/ink.json.gz": 1313850,
+        "models/tla_contextual_reader/reader.json.gz": 4581384,
+        "models/tla_contextual_reader/fit.json": 4434
+      },
+      "model_bytes": 14308151,
+      "fresh_restore_seconds": 2.068558579310775,
+      "probes": []
+    }
+  }
+}

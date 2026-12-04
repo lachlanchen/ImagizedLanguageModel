@@ -34,4 +34,17 @@ Both tables used the same 12,712 FIT lines from 87 components, containing 65,657
 
 The 2,122,588-byte shared file contains the ordered German inventory, training sentences used to recover transition counts, and row provenance. The contextual table adds 812,986 bytes and the ink table adds 1,313,850 bytes. All modes load the earlier optical retrieval bank, native German tiles, index and authenticity receipt. The contextual mode also loads the frozen reader. Sizes in the table count each required model file once per mode, including this release's fit receipt. Interpreter, libraries and source code are additional. Times reflect one workstation, the first 16 FIT strips in release order, and warm filesystem caches. Each fresh CLI reproduced both the original probe PNG bytes and the complete trace. [Shared state](shared.json.gz) · [Contextual table](context.json.gz) · [Exact-ink table](ink.json.gz) · [Optical retrieval assets](../tla_analogical_writer/README.md)
 
+## Isolated deployment and first-source replay
+
+Each single-mode bundle below restored in a fresh Python process with local access to only the listed project files. The contextual bundle includes the intact-template retrieval fallback. Loading both phrase arms together adds the exact-ink table once. The totals include the CLI and its four local Python modules. The Python installation, Pillow, NumPy and SciPy are shared environment dependencies. Filesystem caches were warm. [Per-file byte counts, package versions and timings](../../references/evidence/tla_phrase_cli_replay/replay.json)
+
+| Deployment | Project files, bytes | Fresh restore, s |
+|---|---:|---:|
+| Context with fallback | 13,031,495 | 1.50 |
+| Ink with fallback | 8,946,541 | 0.95 |
+| Nearest alone | 5,510,103 | 0.67 |
+| Context, ink and nearest together | 14,345,345 | 2.07 |
+
+All six fresh CLI invocations reproduced the archived PNG bytes, word slots, stop, training membership and entire trace on the first source of each split. On both sources the two phrase arms fell back to the nearest intact translation. These replays exercise that path on 22-cell and 4-cell German outputs. The synthetic tests also exercise joined spans, native whitespace and witnessed deletions. [Replay script](../../scripts/replay_tla_phrase_cli.py) · [Decoder tests](../../tests/test_tla_phrase_writer.py)
+
 The independent assessment measures complete German meanings on 24 reserved components in each of two cohorts and retains all eligible cases for numerical comparisons. Training replay alone supplies no held translation score. [Assessment protocol](../../references/tla_phrase_assessment_protocol.md)
