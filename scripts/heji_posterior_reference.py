@@ -50,7 +50,7 @@ def dense_trace(transition, prior, evidence):
     return DenseTrace(left, right, scales, posterior)
 
 
-def pair_checks(transition, evidence, trace, cut, block=128):
+def pair_checks(transition, evidence, trace, cut, block=128, *, site_target=None):
     """Recount every adjacent-state pair at one cut without a second full square array."""
     k = transition.shape[0]
     rows, cols = np.zeros(k), np.zeros(k)
@@ -60,9 +60,10 @@ def pair_checks(transition, evidence, trace, cut, block=128):
         pairs = transition[start:end] * trace.forward[cut, start:end, None] * exit_weight
         rows[start:end] = pairs.sum(axis=1)
         cols += pairs.sum(axis=0)
+    target = trace.posterior if site_target is None else site_target
     return dict(
-        row_max_error=float(np.max(np.abs(rows - trace.posterior[cut]))),
-        column_max_error=float(np.max(np.abs(cols - trace.posterior[cut + 1]))),
+        row_max_error=float(np.max(np.abs(rows - target[cut]))),
+        column_max_error=float(np.max(np.abs(cols - target[cut + 1]))),
         total_error=float(abs(rows.sum() - 1)),
     )
 
@@ -87,3 +88,31 @@ def enumerate_paths(transition, prior, evidence):
             if i:
                 pairs[i - 1, path[i - 1], a] += w
     return z, sites / z, pairs / z
+
+
+def dense_from_edges(prior, row, col, counts):
+    """Build the dense transition in one square allocation from unique raw edges."""
+    totals = np.bincount(row, weights=counts, minlength=len(prior))
+    transition = np.empty((len(prior), len(prior)), dtype=np.float64)
+    transition[:] = 8 * prior
+    transition[row, col] += counts
+    transition /= (totals + 8)[:, None]
+    return transition
+
+
+def dense_posterior(transition, prior, optical):
+    """Dense timed path. Retain the forward table, overwrite it on the return sweep."""
+    e = optical / prior
+    out = np.empty_like(e)
+    for i in range(len(e)):
+        incoming = prior if i == 0 else out[i - 1] @ transition
+        out[i] = incoming * e[i]
+        out[i] /= out[i].sum()
+    right = np.ones_like(prior)
+    for i in reversed(range(len(e))):
+        out[i] *= right
+        out[i] /= out[i].sum()
+        if i:
+            right = transition @ (e[i] * right)
+            right /= right.sum()
+    return out

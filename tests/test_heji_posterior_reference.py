@@ -36,3 +36,28 @@ def test_reversal_and_neutral_observations_measure_different_properties():
     assert abs(neutral.log_partition) < 1e-14
     assert not np.allclose(neutral.posterior, neutral.posterior[::-1])
     assert np.argmax(neutral.posterior[0]) == 0
+
+
+def test_actual_scipy_reader_agrees_with_enumerated_paths_and_dense_timed_kernel():
+    from scipy.sparse import csr_matrix
+
+    from ilm.oracle_account_reader import Language
+    from scripts.heji_posterior_reference import dense_from_edges, dense_posterior
+
+    freq = np.array([2, 3, 5])
+    raw = np.array([[0, 9, 0], [0, 0, 4], [0, 0, 0]])
+    coo = csr_matrix(raw).tocoo()
+    reader = Language(freq, coo.tocsr())
+    p = freq / freq.sum()
+    t = dense_from_edges(p, coo.row, coo.col, coo.data)
+    assert np.array_equal(t, transition_from_counts(p, raw))
+    q = np.array([[.6, .3, .1], p, [.1, .2, .7], [.15, .8, .05]])
+    for seq in (q, q[::-1], q[:1], np.tile(p, (3, 1))):
+        _, wanted, _ = enumerate_paths(t, p, seq / p)
+        for actual in (reader.posterior(seq), dense_posterior(t, p, seq)):
+            assert np.allclose(actual, wanted, rtol=0, atol=2e-14)
+            assert np.array_equal(actual.argmax(axis=1), wanted.argmax(axis=1))
+    tied = Language(np.ones(2), csr_matrix((2, 2), dtype=np.int64))
+    all_equal = tied.posterior(np.full((3, 2), .5))
+    assert np.array_equal(all_equal, np.full((3, 2), .5))
+    assert all_equal.argmax(axis=1).tolist() == [0, 0, 0]
