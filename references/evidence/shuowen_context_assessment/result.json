@@ -1,0 +1,431 @@
+{
+  "agreement": {
+    "all": {
+      "agreement": 0.9759036144578314,
+      "equal": 81,
+      "kappa": 0.8779411764705882,
+      "n": 83,
+      "whole_agree": 83
+    },
+    "dev": {
+      "agreement": 0.9772727272727273,
+      "equal": 43,
+      "kappa": 0.7914691943127962,
+      "n": 44,
+      "whole_agree": 44
+    },
+    "test": {
+      "agreement": 0.9743589743589743,
+      "equal": 38,
+      "kappa": 0.9101382488479263,
+      "n": 39,
+      "whole_agree": 39
+    }
+  },
+  "files": {
+    "exact.jsonl.gz": "c8e3a6a808d05d004f9718c074c21f006317e0d438595adda61bbd99d56f217f",
+    "examples.json": "2140de0beda7640797bf4f2b8e0fbc56dfa3e7232f24144ff4459ac0bdb382ba",
+    "judgments.jsonl.gz": "366c62e876517f942ef9c0d32a7602069bdee157659ff13ea9a65d0c9494d8c6",
+    "numerical.json": "bcd817e9663a556c3ec1f2c15c6a129f4b7a1501a4db239971a6db8fc7dce8e8",
+    "numerical_specimens.json": "5b9742bbafc6964675ea30c30cf0cd12a4b818a992e62507dad6e71f51e30a47",
+    "packet_seal.json": "41291e74e4d2c8b0877bf28e27c836d6601be167ad88dd4d1831e2fc4c323d35",
+    "pairs.jsonl.gz": "57620334a3dfd88245639b27724254ea4130098fb46c024930ca1a7f9ebe7442",
+    "primary.ballot.json": "e914604ffb7b966ef4b313e25faa36dcc2f2bf87699939225977bc716c32dd6f",
+    "recount.json": "40f6327606502321bce683747b02d8205f17b128db8447dd3c41b0ccd1580f11",
+    "reservation.json": "3bd23b70efda1ca920851125e733281cdc5913b514feb5d6ab8de466178ed38d",
+    "secondary.ballot.json": "3444ff16446d2f433043953f835cbe7a2ff15b21c21f31f4546b8c2b0cc021e5",
+    "specimens/099cafc8c17d9e214450d932d4f611193838e15789507205d394ca0bf111371f.png": "099cafc8c17d9e214450d932d4f611193838e15789507205d394ca0bf111371f",
+    "specimens/125f9a6ec2188d0de195b95b921d46f5d483e1756b3ad4dd29bc2eeb1698e50b.png": "125f9a6ec2188d0de195b95b921d46f5d483e1756b3ad4dd29bc2eeb1698e50b",
+    "specimens/14e41e8361faed658eb1a4c6262c0640527e879998156460eda4d71c82cd71bb.jpg": "14e41e8361faed658eb1a4c6262c0640527e879998156460eda4d71c82cd71bb",
+    "specimens/1845e250fcfe5855a8bee8a6af9984f394ac3292ab6650371c694a4e183c01d0.png": "1845e250fcfe5855a8bee8a6af9984f394ac3292ab6650371c694a4e183c01d0",
+    "specimens/1af09627cc0af4951ffa19110c3a28ccbe4f3de49ef38c7bb7abc556b3728866.jpg": "1af09627cc0af4951ffa19110c3a28ccbe4f3de49ef38c7bb7abc556b3728866",
+    "specimens/305e84b6d25be11bb8cc597cca063a2e099d4a78a4bfeaa445c27e74dbb8da10.png": "305e84b6d25be11bb8cc597cca063a2e099d4a78a4bfeaa445c27e74dbb8da10",
+    "specimens/330241221adcf9d2ca9cdc614f31ed06c220faa1dc9db696edb8a84fa521f3b3.jpg": "330241221adcf9d2ca9cdc614f31ed06c220faa1dc9db696edb8a84fa521f3b3",
+    "specimens/35a30429a86af3c0f5bd903568892d869c20f4f7aca0f5f887c627a1c8817cce.png": "35a30429a86af3c0f5bd903568892d869c20f4f7aca0f5f887c627a1c8817cce",
+    "specimens/39dcef11f417d13b51201ca6591e7510e0581fa58529f2e2bca8e29bc07553a4.jpg": "39dcef11f417d13b51201ca6591e7510e0581fa58529f2e2bca8e29bc07553a4",
+    "specimens/401487b3ada2b4ce5da74328254ceed7d9dbe580dea0b96e3fc2d55538a65e9e.png": "401487b3ada2b4ce5da74328254ceed7d9dbe580dea0b96e3fc2d55538a65e9e",
+    "specimens/4711685f27c7f6bc335cdc4f4035224cd25919791e0150e296a86d5ebecfa7e0.png": "4711685f27c7f6bc335cdc4f4035224cd25919791e0150e296a86d5ebecfa7e0",
+    "specimens/4885e8aec939e4ccf85ee63d24dc310f93e2ed0c416c7c48fe95a2de4b11e5bb.png": "4885e8aec939e4ccf85ee63d24dc310f93e2ed0c416c7c48fe95a2de4b11e5bb",
+    "specimens/4a4058a6f986b857c7cd78210180794e9a9a140dec943ec81ac61629ce6ef260.jpg": "4a4058a6f986b857c7cd78210180794e9a9a140dec943ec81ac61629ce6ef260",
+    "specimens/4dbb4c7c7924d245413c20a2f23cb99e1d2207472293ec56543c25e718cc2e2a.png": "4dbb4c7c7924d245413c20a2f23cb99e1d2207472293ec56543c25e718cc2e2a",
+    "specimens/4f15cce1484925d6d8566d8e7046d95f6bc23d71bbf6ff86d24fce00c4a3ebd5.png": "4f15cce1484925d6d8566d8e7046d95f6bc23d71bbf6ff86d24fce00c4a3ebd5",
+    "specimens/57a821b14fcd4d0ab44fcf4b73eab81bed50afa1b06a96c7323cdf067a486ae9.jpg": "57a821b14fcd4d0ab44fcf4b73eab81bed50afa1b06a96c7323cdf067a486ae9",
+    "specimens/5827e1c1e8997b573b0e6651018cda5b2a851212f09cbf5bfb34e2964b8b1470.jpg": "5827e1c1e8997b573b0e6651018cda5b2a851212f09cbf5bfb34e2964b8b1470",
+    "specimens/5d493619d5c032c7182006eba117aad6ed8425a415dbac60701df7f624dcf282.jpg": "5d493619d5c032c7182006eba117aad6ed8425a415dbac60701df7f624dcf282",
+    "specimens/6599136a91e727564f1ae5fb23dbced9dff74ed89441c5c566a88dabe817e281.png": "6599136a91e727564f1ae5fb23dbced9dff74ed89441c5c566a88dabe817e281",
+    "specimens/730db9b0278e56b29badb10108927560c1acf7378de719b3f3a787c5de4d051f.png": "730db9b0278e56b29badb10108927560c1acf7378de719b3f3a787c5de4d051f",
+    "specimens/73abb4f8d4881b9f2a71be0cb71123bc6c39e997fe9b18967a08e7227a0df1f0.png": "73abb4f8d4881b9f2a71be0cb71123bc6c39e997fe9b18967a08e7227a0df1f0",
+    "specimens/7cf60a3fb74682a6fd2bd3aaa41a68f716ce45b9fccf53428b9d2a60b24f9d0a.jpg": "7cf60a3fb74682a6fd2bd3aaa41a68f716ce45b9fccf53428b9d2a60b24f9d0a",
+    "specimens/7ffcceabc8f64907378a7d5ccc801268706d26f1c1f95fcc2edfc470cbe4f99a.png": "7ffcceabc8f64907378a7d5ccc801268706d26f1c1f95fcc2edfc470cbe4f99a",
+    "specimens/8069072acb9f8be014f23b9ff6abb9e333ee4d0917d63c45250862eddc882454.png": "8069072acb9f8be014f23b9ff6abb9e333ee4d0917d63c45250862eddc882454",
+    "specimens/818869748bd96e9e0e96f7fd98575f5e26eabcf807f4fd9f2d027de626d4e12c.png": "818869748bd96e9e0e96f7fd98575f5e26eabcf807f4fd9f2d027de626d4e12c",
+    "specimens/8f2635852b5a12ce069adf6ddd75c7dcdf6e6567cc5ed755456c4e408bce4b84.png": "8f2635852b5a12ce069adf6ddd75c7dcdf6e6567cc5ed755456c4e408bce4b84",
+    "specimens/9e50de7678b31a5d01fa32f3894f5d6eef6f369230d3963caf6e4f340c49eb98.png": "9e50de7678b31a5d01fa32f3894f5d6eef6f369230d3963caf6e4f340c49eb98",
+    "specimens/adb84327dcf6be9a5e0917c3adabfca78ecd69eaeba2bae8c335b2f6b2bb9e8d.png": "adb84327dcf6be9a5e0917c3adabfca78ecd69eaeba2bae8c335b2f6b2bb9e8d",
+    "specimens/b31dbb26d22c7c198633b0386f60e5e02206838a6ccfb7e01157d4b0734ce8ef.jpg": "b31dbb26d22c7c198633b0386f60e5e02206838a6ccfb7e01157d4b0734ce8ef",
+    "specimens/bcc468b692d0543853d894cdc984b610f23da9ca11d40e97b9199a86f9748b8a.jpg": "bcc468b692d0543853d894cdc984b610f23da9ca11d40e97b9199a86f9748b8a",
+    "specimens/c0c19d2fc7acb68480d4b09932249b270676ce55889fd35899a1b4f7b5b7e9d5.png": "c0c19d2fc7acb68480d4b09932249b270676ce55889fd35899a1b4f7b5b7e9d5",
+    "specimens/c39818df616d5910fade28b93a7d721762ced0b3ee990866f55cce0417ba053e.png": "c39818df616d5910fade28b93a7d721762ced0b3ee990866f55cce0417ba053e",
+    "specimens/c4514c3e4d3c1ac99e263245312e57dc876c234e93567b09dd41696428b11695.jpg": "c4514c3e4d3c1ac99e263245312e57dc876c234e93567b09dd41696428b11695",
+    "specimens/c66b6cfa1c71af33db7c35386b635c58b7e5cd14c872c408845dcc3484d1d520.png": "c66b6cfa1c71af33db7c35386b635c58b7e5cd14c872c408845dcc3484d1d520",
+    "specimens/d052caaa34112ad0f193f9b30f2ce3d04c7a9ed86aad9cf6c3e3a5e610bea5c9.png": "d052caaa34112ad0f193f9b30f2ce3d04c7a9ed86aad9cf6c3e3a5e610bea5c9",
+    "specimens/d36b9a2f9b8c95311301e23d292a4e6afef7722cbf87d649112b093c004e67b2.png": "d36b9a2f9b8c95311301e23d292a4e6afef7722cbf87d649112b093c004e67b2",
+    "specimens/d79ffa3837815bfba2bd376f9a4241f1a4c829ea9fd411bc466fdb98ee9ae3f3.png": "d79ffa3837815bfba2bd376f9a4241f1a4c829ea9fd411bc466fdb98ee9ae3f3",
+    "specimens/dc91ee8327694127ae70b59e64c7a218b270352239cac34d416c168ce84b0143.png": "dc91ee8327694127ae70b59e64c7a218b270352239cac34d416c168ce84b0143",
+    "specimens/e1c3560138db426bf7250cdcd1aa30a0038b256200c5630047cf45a29f6be7d7.png": "e1c3560138db426bf7250cdcd1aa30a0038b256200c5630047cf45a29f6be7d7",
+    "specimens/e1d47afaa0c1dec77b84b48ef67931be7b4f8bb5fbf46b399e57f0502140f7a7.png": "e1d47afaa0c1dec77b84b48ef67931be7b4f8bb5fbf46b399e57f0502140f7a7",
+    "specimens/e5795e86ad8a6543f8d879261b28418fba6af4364715f9c2e36fe3d208536850.png": "e5795e86ad8a6543f8d879261b28418fba6af4364715f9c2e36fe3d208536850",
+    "specimens/e6efd9f1e6b7da3c364ceb555f703412ee90d50f5ebcf86c6bf4121b69a467d2.png": "e6efd9f1e6b7da3c364ceb555f703412ee90d50f5ebcf86c6bf4121b69a467d2",
+    "specimens/e75640f5dd497cb5b2bb011ebd9350830fa5634aa8a1c441c2acea914e5ca730.png": "e75640f5dd497cb5b2bb011ebd9350830fa5634aa8a1c441c2acea914e5ca730",
+    "specimens/e8e2548fc4b33d179a5c6d832e2d9f48cd20c57b3d2e77144cfb47615212fb43.png": "e8e2548fc4b33d179a5c6d832e2d9f48cd20c57b3d2e77144cfb47615212fb43",
+    "specimens/ef2e6d9b2926adfb576eea7099b68a4928ca1df6b0df04bf0198365e68b23370.png": "ef2e6d9b2926adfb576eea7099b68a4928ca1df6b0df04bf0198365e68b23370",
+    "specimens/efe1af31cd3458df05bc00f298f9a56a270653422d0a50ad9142342ce9d7c8ee.png": "efe1af31cd3458df05bc00f298f9a56a270653422d0a50ad9142342ce9d7c8ee",
+    "specimens/fb4e08010452a38f50c8930abeac8bdae1ca55b4697e86d02cd421484398aa9b.png": "fb4e08010452a38f50c8930abeac8bdae1ca55b4697e86d02cd421484398aa9b"
+  },
+  "native": "6f81ace255cc2816d432b3b8028d2a4fb7d9c9a5aae14f94851f55f1aba10b45",
+  "primary_paired_gate": false,
+  "reviewers": {
+    "primary": {
+      "ballot": "e914604ffb7b966ef4b313e25faa36dcc2f2bf87699939225977bc716c32dd6f",
+      "familiarity": "I can read Classical Chinese lexicographic prose and compare glosses with the supplied seal-form photographs and quotations. I am a model reader with general learned familiarity with Chinese texts. Before receiving this packet I had only the supplied project background, no prior role in the review, and no case-level access to answers or ballots. This assessment used only the assigned packet and image archive.",
+      "splits": {
+        "dev": {
+          "contrasts": {
+            "exchanged__archived": {
+              "both": 0,
+              "gain": 0,
+              "loss": 1,
+              "neither": 15
+            },
+            "image__archived": {
+              "both": 1,
+              "gain": 0,
+              "loss": 0,
+              "neither": 15
+            },
+            "image__exchanged": {
+              "both": 0,
+              "gain": 1,
+              "loss": 0,
+              "neither": 15
+            },
+            "ordered__archived": {
+              "both": 0,
+              "gain": 0,
+              "loss": 1,
+              "neither": 15
+            },
+            "ordered__exchanged": {
+              "both": 0,
+              "gain": 0,
+              "loss": 0,
+              "neither": 16
+            },
+            "ordered__image": {
+              "both": 0,
+              "gain": 0,
+              "loss": 1,
+              "neither": 15
+            }
+          },
+          "totals": {
+            "archived": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 0,
+              "visible": {
+                "none": 15,
+                "whole": 1
+              }
+            },
+            "exchanged": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 2,
+              "visible": {
+                "none": 15,
+                "partial": 1
+              }
+            },
+            "image": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 1,
+              "visible": {
+                "none": 15,
+                "whole": 1
+              }
+            },
+            "ordered": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 0,
+              "visible": {
+                "none": 16
+              }
+            }
+          }
+        },
+        "test": {
+          "contrasts": {
+            "exchanged__archived": {
+              "both": 0,
+              "gain": 1,
+              "loss": 0,
+              "neither": 15
+            },
+            "image__archived": {
+              "both": 0,
+              "gain": 1,
+              "loss": 0,
+              "neither": 15
+            },
+            "image__exchanged": {
+              "both": 1,
+              "gain": 0,
+              "loss": 0,
+              "neither": 15
+            },
+            "ordered__archived": {
+              "both": 0,
+              "gain": 0,
+              "loss": 0,
+              "neither": 16
+            },
+            "ordered__exchanged": {
+              "both": 0,
+              "gain": 0,
+              "loss": 1,
+              "neither": 15
+            },
+            "ordered__image": {
+              "both": 0,
+              "gain": 0,
+              "loss": 1,
+              "neither": 15
+            }
+          },
+          "totals": {
+            "archived": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 2,
+              "visible": {
+                "none": 11,
+                "partial": 5
+              }
+            },
+            "exchanged": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 3,
+              "visible": {
+                "none": 12,
+                "partial": 3,
+                "whole": 1
+              }
+            },
+            "image": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 3,
+              "visible": {
+                "none": 11,
+                "partial": 4,
+                "whole": 1
+              }
+            },
+            "ordered": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 2,
+              "visible": {
+                "none": 13,
+                "partial": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "secondary": {
+      "ballot": "3444ff16446d2f433043953f835cbe7a2ff15b21c21f31f4546b8c2b0cc021e5",
+      "familiarity": "I can read traditional Chinese and assess historical lexical glosses in their supplied contexts. I am a model reader. I saw the project instructions and their research summaries before assignment. I had no prior role in this review and had not seen these cases, answers or another ballot before receiving this packet. Pretraining exposure to published lexical texts is unknown. For this ballot I consulted the assigned packet and photographs, masked quotations and strips in its archive.",
+      "splits": {
+        "dev": {
+          "contrasts": {
+            "exchanged__archived": {
+              "both": 0,
+              "gain": 0,
+              "loss": 1,
+              "neither": 15
+            },
+            "image__archived": {
+              "both": 1,
+              "gain": 0,
+              "loss": 0,
+              "neither": 15
+            },
+            "image__exchanged": {
+              "both": 0,
+              "gain": 1,
+              "loss": 0,
+              "neither": 15
+            },
+            "ordered__archived": {
+              "both": 0,
+              "gain": 0,
+              "loss": 1,
+              "neither": 15
+            },
+            "ordered__exchanged": {
+              "both": 0,
+              "gain": 0,
+              "loss": 0,
+              "neither": 16
+            },
+            "ordered__image": {
+              "both": 0,
+              "gain": 0,
+              "loss": 1,
+              "neither": 15
+            }
+          },
+          "totals": {
+            "archived": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 0,
+              "visible": {
+                "none": 15,
+                "whole": 1
+              }
+            },
+            "exchanged": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 3,
+              "visible": {
+                "none": 14,
+                "partial": 2
+              }
+            },
+            "image": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 1,
+              "visible": {
+                "none": 15,
+                "whole": 1
+              }
+            },
+            "ordered": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 0,
+              "visible": {
+                "none": 16
+              }
+            }
+          }
+        },
+        "test": {
+          "contrasts": {
+            "exchanged__archived": {
+              "both": 0,
+              "gain": 1,
+              "loss": 0,
+              "neither": 15
+            },
+            "image__archived": {
+              "both": 0,
+              "gain": 1,
+              "loss": 0,
+              "neither": 15
+            },
+            "image__exchanged": {
+              "both": 1,
+              "gain": 0,
+              "loss": 0,
+              "neither": 15
+            },
+            "ordered__archived": {
+              "both": 0,
+              "gain": 0,
+              "loss": 0,
+              "neither": 16
+            },
+            "ordered__exchanged": {
+              "both": 0,
+              "gain": 0,
+              "loss": 1,
+              "neither": 15
+            },
+            "ordered__image": {
+              "both": 0,
+              "gain": 0,
+              "loss": 1,
+              "neither": 15
+            }
+          },
+          "totals": {
+            "archived": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 3,
+              "visible": {
+                "none": 12,
+                "partial": 4
+              }
+            },
+            "exchanged": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 1,
+              "visible": {
+                "none": 13,
+                "partial": 2,
+                "whole": 1
+              }
+            },
+            "image": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 1,
+              "visible": {
+                "none": 12,
+                "partial": 3,
+                "whole": 1
+              }
+            },
+            "ordered": {
+              "n": 16,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 1,
+              "visible": {
+                "none": 14,
+                "partial": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
