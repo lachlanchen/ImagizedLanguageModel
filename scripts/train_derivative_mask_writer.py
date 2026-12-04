@@ -178,7 +178,10 @@ def run(args):
     save_file({k:v.cpu().contiguous() for k,v in net.state_dict().items()},str(stage/"writer.safetensors"))
     np.save(stage/"optics.npy",features,allow_pickle=False)
     (stage/"words.json.gz").write_bytes(gzip.compress(json.dumps(dict(lexical=vocab,output_count=len(generated))).encode(),mtime=0))
-    receipt=dict(bindings=binding,files={name:digest(stage/name) for name in ("writer.safetensors","optics.npy","words.json.gz")},
+    license_bytes = verified_license(data)
+    (stage/"WORDNET-LICENSE.txt").write_bytes(license_bytes)
+    receipt=dict(bindings=binding,files={name:digest(stage/name) for name in ("writer.safetensors","optics.npy","words.json.gz","WORDNET-LICENSE.txt")},
+                 sources="English Wiktionary contributors via Kaikki/Wiktextract (CC BY-SA 4.0), Princeton WordNet 3.0",
                  counts=counts,train_rows=len(ids),eligible_definitions=len(ylen),source_and_target_forms=len(vocab),
                  generated_forms=len(generated),parameters=sum(p.numel() for p in net.parameters()),sweeps=ledger,
                  train_seconds=sum(row["optimization_seconds"] for row in ledger),session_seconds=time.perf_counter()-start,
@@ -190,6 +193,13 @@ def run(args):
     if ink.read_answer(sample["png"])!=sample["text"]: raise ValueError("Release replay failed")
     stage.rename(MODEL)
     print(digest(MODEL/"fit.json"),flush=True)
+
+
+def verified_license(data):
+    name = "WORDNET-LICENSE.txt"
+    path = data.RECEIPT.parent/name
+    verified(path, data.manifest()["files"][name])
+    return path.read_bytes()
 
 
 if __name__=="__main__":
