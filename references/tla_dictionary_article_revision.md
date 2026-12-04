@@ -1,0 +1,5 @@
+# Retrospective dictionary reading of unfamiliar Egyptian spellings
+
+Preserve the 57-page release at 5cfe5dc6. Follow Figure 8 with a retrospective comparison on the same 522 lines and 661 unfamiliar word occurrences. Contrast nearest training spelling, exact dictionary matches, strictly closer dictionary matches and reassigned dictionary IDs. Distinguish new-to-training IDs from novel sign shapes and agreement with edition labels from grammatical or semantic judgments.
+
+Show each split's first gain and loss against the frozen nearest reader. Display the original complete line, focal word, nearest dictionary spelling and all three relevant IDs alongside the available entry wording. Use the carrier census for the independent assessment's denominator and qualification outcome. Verify the frozen counts, returned records, all native pixels, restored prior edition, figure exports, final pages, current PDF aliases and the single local Nutstore latest. Limit publication to the article and its figures, receipts and archive.
