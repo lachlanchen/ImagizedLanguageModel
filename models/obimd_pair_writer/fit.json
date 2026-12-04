@@ -1,0 +1,67 @@
+{
+  "pins": {
+    "references/obimd_pair_writer_protocol.md": "c3e6345be7c5bebea98a2b074ce4aca2cd59c4d0e88cd860f37eba500047d4d2",
+    "references/evidence/obimd_gap_data/preparation.json": "60e98f256138a52949c900bf17e2bb1c65cc4a1468e086cfd3b47d118c4bcd25",
+    "scripts/etym/obimd_gap_data.py": "4a68630333e952898ef1b7aeb14c9ab9293ea4fcc10ec7ae820155d424eb5b67",
+    "references/obimd_gap_data_protocol.md": "11935792364a4b5edf7685c57ac7b9b358a4ea6464a63677d48fbedf4434bba4",
+    "references/evidence/obimd_sign_pair_assessment/reservation.json": "40d510fdf6ca4d8f0fd910b92c0bf8f1c4eadcfdae8157ae5ce4e0ec03942863",
+    "references/evidence/obimd_sign_pair_assessment/test_reservation.json": "46e9c130d1fbfc2f53fb13fac10aa8eefd6a765081f530387605beb5d7606809",
+    "scripts/train_obimd_pair.py": "1bd0bd68884c069082494282565859e524507d492046652173d013d0641690f3",
+    "ilm/visual_lm/obimd_pair_writer.py": "ac7987eaaaf40181ff42c2efcafc9886cd6ea1f12a77847f53e4a243291b37e5",
+    "scripts/write_obimd_pair.py": "bee6522e2928a4552046d028d7f0d88f162e8c84cf98997a2d36a7fe738d5cfe",
+    "scripts/train_visual_block_translation.py": "b40175d18275c03eb2adfdecf64256cd1be7a30b8928711da8d13fb3a68704d7",
+    "scripts/train_visual_cue_writer.py": "7508273708767d2cd14512b88cb70fe0b982a4e4ce5604546acf46b508b40271",
+    "scripts/train_visual_translation_writer.py": "1bbeef1d807a221d39daff47c61cd8b5cc1a6f1bf549f628c4879a1696ac848b"
+  },
+  "schedule_sha256": "cfffff010eff8dc56120e44acb6bdff0263d94f60ae31fe317c5dfc52cb499b2",
+  "group_ids_sha256": "35bde34818110fc25090c380ec29fab931ce8c36d363e02f55b753ad2c5f3ea7",
+  "initial_sha256": "d855f6701cb7411a317837adb18c0a8578dc7218d253b0e22c977f30d2c8d118",
+  "resumed_at_step": 0,
+  "seconds_charged": 15.043458404950798,
+  "preparation_seconds": 1.5270977038890123,
+  "files": {
+    "writer.safetensors": "dce340adde032de9a18f2de98c6ea1f99550d4522831b1c0c65bbaf46660af1b",
+    "labels.json": "df81d87599323f4089cc653369fe4983d4b879b3962849620e291e84c07aa4c2",
+    "exemplars.bin.gz": "828fb820cf6baf8169fc2094f9ddc46c833ea661b4eaa8cd80ee83a06046cb31",
+    "counts.json.gz": "8ea5db4f877cb31291ac99d1dbdeb8f87f8c7cedb1bcdc35d5bd6e9f64858165",
+    "training.jsonl.gz": "808200a69e51b8c345e06a624b4739d5936b7ec74717e9dfbd7d3062b1340839"
+  },
+  "classes": 1327,
+  "groups": 5733,
+  "positions": 51300,
+  "distinct_training_crops": 48715,
+  "legal_pairs": 25756,
+  "epochs": 8,
+  "optimizer_steps": 1440,
+  "group_presentations": 45864,
+  "visible_label_events": 263672,
+  "seed": 20261205,
+  "parameters": 696589,
+  "terminal_sha256": "638325b501490a2b41a0b404e47c3eb2cf574dd45a617da2d908af2f7b9bc512",
+  "resources": {
+    "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-obimd-pair-fit-v1.service",
+    "memory.peak": "1474662400",
+    "memory.max": "5368709120",
+    "cpu.max": "200000 100000"
+  },
+  "peak_cuda_allocated": 92517888,
+  "peak_cuda_reserved": 111149056,
+  "fit_replay": {
+    "source_id": "og-fe8f505480da43d4e564d0494ced7717c10a8353031c2b78107ce267a439d6fd",
+    "mask": 8,
+    "files": {
+      "learned.json": "2c55b5727d093f3c1944ec0026d8f4f5331146ab711b27d22aab45c063a15746",
+      "learned.png": "079af8e6573ba8c6f516e2563475b038dec33e6ade5443e8f4e7528b9c8c7a8d",
+      "optical_count.json": "247b2792b4364be8bd7b8b319b8f92ca0bd8d3255fbe70ee29abc97d8558dbbd",
+      "optical_count.png": "5197ff4c3e73db68188cfdbb5fbcfaeb93dcc10eb7909f44c5b78bb533127cb4",
+      "position_frequency.json": "8ea34506fc7c02714db7fa09033267bd06ba3880080a434a7e4ef2eabcb4bb1a",
+      "position_frequency.png": "c098bbef6c1adb5b3d0cfdc0318110af92f645706a02d876fb6f1c57606ef769",
+      "source.png": "47f2967093261f0cbc10fb362bd25ff0801e62f9c7f20566b3bd7204d544bfe1"
+    },
+    "cpu_seconds_per_call": {
+      "learned": 0.01937597431242466,
+      "optical_count": 0.06595888081938028,
+      "position_frequency": 0.022619660943746567
+    }
+  }
+}
