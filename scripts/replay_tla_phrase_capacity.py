@@ -5,6 +5,7 @@ from collections import Counter
 from itertools import islice
 import json
 from pathlib import Path
+import runpy
 
 from scripts.audit_tla_phrase_capacity import certificates
 from scripts.etym import tla_translation_data as data
@@ -19,6 +20,8 @@ def groups(report):
 
 
 def check_witnesses(writer, reports, rows, palette):
+    from ilm.tla_phrase_writer import source_words
+
     needed = {
         edge["witness"]["id"]
         for report in reports
@@ -26,9 +29,17 @@ def check_witnesses(writer, reports, rows, palette):
         for edge in group["witness"]
     }
     training = {row.id: row for row in data.train() if row.id in needed}
+    keys = {}
+
+    def context_keys(line):
+        if line.id not in keys:
+            png = data.pack(line.source, palette)
+            keys[line.id] = tuple(w["key"] for w in source_words(png, writer.reader))
+        return keys[line.id]
+
     checked = 0
     for report, row in zip(reports, rows, strict=True):
-        source_words = tuple(filter(bool, row.source))
+        query_words = tuple(filter(bool, row.source))
         for mode, group in groups(report):
             replay = []
             cursor = 0
@@ -46,13 +57,15 @@ def check_witnesses(writer, reports, rows, palette):
                 )
                 segment = writer.expand(edge["target_ids"])
                 assert tuple(donor.target[target_start:target_end]) == segment
-                ink_match = donor_words[i:j] == source_words[start:end]
+                ink_match = donor_words[i:j] == query_words[start:end]
                 if mode == "ink":
                     assert ink_match
+                else:
+                    assert context_keys(donor)[i:j] == context_keys(row)[start:end]
                 edge["witness_same_source_ink"] = ink_match
                 replay.extend(donor.target[target_start:target_end])
                 cursor = end
-            assert cursor == len(source_words)
+            assert cursor == len(query_words)
             assert data.H(data.pack(replay, palette)) == report["target_png_sha256"]
             checked += 1
     return checked
@@ -66,6 +79,11 @@ def replay(directory):
     rows = list(islice(data.train(), 32))
     assert len(rows) == len({r.id for r in rows}) == 32
     reports = []
+    # This standalone stdlib module also works without its package's Torch initializer.
+    admits = runpy.run_path(str(data.ROOT / "ilm/visual_lm/phrase_lattice.py"))[
+        "admits"
+    ]
+    old_dp_checks = 0
     totals = {mode: Counter() for mode in ("context", "ink")}
     for r in rows:
         source, target = (data.pack(words, palette) for words in (r.source, r.target))
@@ -77,8 +95,16 @@ def replay(directory):
             source_png_sha256=data.H(source),
             target_png_sha256=data.H(target),
         )
+        graphs = []
         for mode, counts in totals.items():
             arm = result[mode]
+            graph = [
+                {(e["end"], writer.expand(e["target_ids"]), 0) for e in layer}
+                for layer in writer.lattice(source, mode)["edges"]
+            ]
+            assert admits(graph, r.target) == bool(arm["phrases"]["matching_paths"])
+            old_dp_checks += 1
+            graphs.append(graph)
             beam = writer.predict(source, mode=mode)
             beam_exact = data.read(beam["png"]) == data.read(target)
             arm.update(
@@ -101,6 +127,11 @@ def replay(directory):
             counts["multiple_emitting_steps"] += any(
                 g["emitting_steps_capped_at_two"] == 2 for g in arm["phrases"]["groups"]
             )
+        common = [left & right for left, right in zip(*graphs, strict=True)]
+        assert admits(common, r.target) == bool(
+            result["common_phrases"]["matching_paths"]
+        )
+        old_dp_checks += 1
         reports.append(result)
     checked = check_witnesses(writer, reports, rows, palette)
     return dict(
@@ -111,6 +142,7 @@ def replay(directory):
         ),
         selection="first 32 rows in authenticated FIT file order",
         checked_native_witnesses=checked,
+        independent_word_lattice_checks=old_dp_checks,
         totals=totals,
         equal_nearest=sum(r["target_equals_nearest"] for r in reports),
         shared_cover=sum(bool(r["common_phrases"]["matching_paths"]) for r in reports),

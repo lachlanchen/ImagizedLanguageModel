@@ -2,6 +2,22 @@
 
 The writer assigns each nonempty Egyptian word either its exact ink key or a key derived from the frozen reader's predicted lemma, part of speech and grammatical gloss. Each key mode retains its own source-conditioned German phrases. The oracle asks whether any complete covering can paint a supplied German strip, including its whitespace. It also returns a representative covering and the first native cell at which every complete output has diverged. [Registration](tla_phrase_capacity_protocol.md) · [Writer](tla_phrase_writer_protocol.md) · [Certificate implementation](../scripts/audit_tla_phrase_capacity.py)
 
+### The first 32 FIT sources
+
+| Exact original German PNG | Contextual keys | Ink keys |
+|---|---:|---:|
+| Reachable through a complete phrase covering | 19 | 19 |
+| Produced by the width-32 beam | 14 | 17 |
+| Reachable but missed by the beam | 5 | 2 |
+| Reachable through one full-source phrase | 8 | 8 |
+| Reachable through at least two emitting phrases | 12 | 13 |
+
+Seventeen targets were reachable in both graphs. Fourteen had a shared covering. For the other three, the two graphs reached the same pixels through different source spans or emissions. Two further targets were reachable only with contextual keys and two only with ink keys. Nine of the contextual targets and eleven of the ink targets had more than one exact covering. Among the representative contextual coverings, one source used a witness with a different original Egyptian spelling and the same contextual keys.
+
+All 32 sources had a complete phrase covering in both modes, so the nearest fallback never ran. The separately queried nearest template reproduced all 32 original FIT targets. Each mode missed 13 targets structurally. In each such case the first impossible event was a native cell. This FIT replay measures representability and selection on previously seen pairs. Generalization and whole-meaning accuracy require separate evidence.
+
+All 61 representative coverings reconstructed the exact target PNG from the recorded FIT intervals. The source ink or predicted key sequence also matched at every checked interval in its corresponding mode. The earlier word-slot lattice decision agreed on all 96 checks across the two graphs and their intersection. The verified replay took 5.13 CPU seconds on one pinned core with peak resident memory of 405 MiB. The compressed receipt includes every checked source, prefix offset, path count and witness. [FIT replay receipt](evidence/tla_phrase_capacity/fit_replay.json.gz)
+
 ### The decision and its certificate
 
 Number the source boundaries from 0 to *n*. Each retained edge advances from *i* to *k* and appends an ordered list of German word slots. A witnessed deletion appends no slots. Compute the number of completions at each boundary backwards, giving the terminal boundary one completion and summing the counts of all outgoing destinations. A nonempty source with zero complete covers admits only its nearest template's surface. A blank source admits only the white sentinel.
