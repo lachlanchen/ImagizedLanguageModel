@@ -12,6 +12,10 @@ Use `--arm joint|literal|program|nearest` to select the head analysis. The outpu
 
 Both joint and literal reproduced the authentic *starkly* evidence page. Two fresh joint runs, including startup, inference, WordNet lookup and file output on one pinned CPU, took 0.28–0.33 s and peaked at 84 MiB RSS. Loading the earlier visual package first and running the identical joint analysis took 2.03–2.55 s and 645 MiB. The original program CLI on the same input took 2.25 s and 660 MiB in this run. The joint and literal commands completed without importing Torch. These are single-word measurements with a warm filesystem. [Paired runtime and output checks](../../references/evidence/headword_page_cli/replay.json)
 
+## Recovery on held lexical families
+
+After excluding whole families whose head or base occurred in the earlier word graph, the joint reader recovered the supplied base and signed affix on **280/349 DEV** and **310/384 TEST** requests. Literal stripping recovered 203 and 227, the older program 96 and 126, and nearest zero on both. For all 2,694 exact method–request results across the full cohorts, looking up the base’s first sense reproduced the original four-field page byte for byte. This assessment measured recovery of the writing inputs. Complete definition meaning requires separate scoring of the writer’s own answer. [Independent assessment](../../references/derivative_head_assessment_result.md)
+
 ## A FIT example
 
 ![Original headword, starkly](examples/starkly/head.png)
