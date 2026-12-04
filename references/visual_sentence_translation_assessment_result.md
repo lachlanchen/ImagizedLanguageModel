@@ -1,0 +1,28 @@
+# Ranking an English translation and writing one from pictured Chinese
+
+The genuine Chinese image encoder ranked the attached English translation group first for **207 of 256** sources. The encoder trained with permuted labels did so for **3 of 256**. On the 32 sources reserved for meaning review, both masked readers credited **one complete translation from semantic nearest-neighbour retrieval and zero from either the genuine free writer or the hybrid writer**. The hybrid therefore missed its registered requirement to gain complete translations against each of three controls. [Protocol](visual_sentence_translation_assessment_protocol.md) · [Ballots and paired results](evidence/visual_sentence_translation_assessment/result.json)
+
+## Reading the source
+
+Each pictured source competed with 127 other English translation groups in its own domain. A group's score was the largest cosine over its attested translations. All 271 translations entered the ranking. Ties counted against the authentic group. The genuine encoder ranked first on 126/128 Tatoeba sentences and 81/128 Kaikki examples. The permuted encoder ranked first on 2/128 and 1/128, respectively. Across domains, 204 sources improved to first place and none lost first place. The two encoders placed the authentic group in the top eight on 234 and 19 sources. An independent scalar calculation reproduced all 512 ranks. [Full scores](evidence/visual_sentence_translation_assessment/scores.json) · [Rank recount](evidence/visual_sentence_translation_assessment/rank_recount.json)
+
+## Writing the translation
+
+The exact comparison used every attached English alternative. All 1,536 native answers were nonempty. The masked columns count sources out of 32. “Some content” records the reader's separate judgment that the reply conveyed substantive source content, including replies that omitted or contradicted other details.
+
+| Response | Exact out of 256 (Tatoeba, Kaikki) | Termination | Verbatim fit translations out of 256 | Stopped whole, primary / second | Some content, primary / second |
+|---|---:|---|---:|---:|---:|
+| Genuine free | 3 (2, 1) | 248 EOS, 8 capped | 7 | 0 / 0 | 23 / 19 |
+| Shuffled-label free | 1 (1, 0) | 249 EOS, 7 capped | 4 | 0 / 0 | 15 / 12 |
+| Hybrid | 2 (2, 0) | 256 EOS | 120 | 0 / 0 | 22 / 19 |
+| Semantic nearest retrieval | 0 (0, 0) | 256 copied ends | 256 | 1 / 1 | 21 / 18 |
+| Lexical retrieval | 0 (0, 0) | 256 copied ends | 256 | 0 / 0 | 25 / 25 |
+| Exchanged hybrid input | 0 (0, 0) | 256 EOS | 120 | 0 / 0 | 1 / 1 |
+
+Against nearest retrieval, the hybrid gained zero complete translations, lost one and missed jointly on 31. The paired difference was −3.125 percentage points (domain-stratified 95% bootstrap interval −9.375 to 0). Against lexical retrieval and against exchanged input, all 32 were joint misses. Genuine versus shuffled free writing also had 32 joint misses. Both readers agreed on whole meaning on all 176 distinct source–answer cards (κ = 1.00, one positive card). They agreed on the finer fidelity rating on 146/176 (κ = 0.57). Each ballot accounts for all 192 arm instances after restoring within-source duplicates. [Per-source ledger](evidence/visual_sentence_translation_assessment/scores.jsonl.gz) · [Paired counts and domain breakdown](evidence/visual_sentence_translation_assessment/result.json)
+
+On the reviewed sample, the genuine encoder ranked the authentic translation first for 27 sources. Neither the free writer nor the hybrid earned a complete translation on those 27 or on the other five. Counting a success whenever **any** of genuine free, hybrid, nearest or lexical retrieval succeeded gives 1/32 for each reader. The free writer earned 0/1 on wording present verbatim in training and 0/31 on other wording. The hybrid earned 0/14 and 0/18, respectively. These counts describe the four frozen responses available to a selector on this sample. [Rank, wording and meaning cross-tabulation](evidence/visual_sentence_translation_rank_meaning.json)
+
+The first and only paired loss in release order was the Tatoeba sentence **人无法长生不死。** The hybrid emitted “No one wone is not death.” and stopped at EOS. Nearest retrieval copied “Nobody can avoid death.” Both readers credited the latter. The pictured source is Tatoeba sentence 1839150 by sadhen. The retrieved translation came from training pair 15441, which credits sentences 8534265 (Adelpa) and 1313819 (vicch). Both pairs carry CC BY 2.0 France attribution. Readings use ordinary English spellings for visually identical Latin and Cyrillic glyphs. [Seven original PNGs](evidence/visual_sentence_translation_assessment/specimens.zip) · [Source attribution](evidence/visual_translation_partition/ATTRIBUTION.md)
+
+The source-only reservation selected 16 components per domain before fitting. Scorer fixtures finished after fit authorization and before the emission freeze and reference join. These development sources came from training releases. Exact source and target ink were disjoint from this fit, while one selected English translation overlapped after text normalization. External pretraining exposure remains unknown. The two independent model reviewers had assessed four and two previous Kaikki gloss panels, respectively. They saw Chinese sources and anonymous English answers without English references, and both disclosed uncertainty about the isolated term 荼首. Their judgments provide a paired model assessment of this fixed sample. [Source partition and exposure](visual_translation_partition_result.md) · [Primary ballot](evidence/visual_sentence_translation_assessment/review/primary/ballot.json) · [Secondary ballot](evidence/visual_sentence_translation_assessment/review/secondary/ballot.json)

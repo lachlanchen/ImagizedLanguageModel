@@ -34,6 +34,17 @@ def tabulate(result_sha):
                 either=len(free | hybrid),
                 both=len(free & hybrid),
             )
+        modes = ("genuine_free", "hybrid", "nearest", "lexical")
+        counts["any_of_four"] = sum(any(whole[i, mode] for mode in modes) for i in ids)
+        counts["all_four_missed"] = len(ids) - counts["any_of_four"]
+        membership = {}
+        for mode in ("genuine_free", "hybrid"):
+            by_wording = {}
+            for name, present in (("FIT_verbatim", True), ("outside_FIT", False)):
+                rows = [i for i in ids if scores[i]["arms"][mode]["verbatim_fit"] == present]
+                by_wording[name] = dict(outputs=len(rows), whole=sum(whole[i, mode] for i in rows))
+            membership[mode] = by_wording
+        counts["training_wording"] = membership
         out[role] = counts
     receipt = dict(
         result_sha256=result_sha,
