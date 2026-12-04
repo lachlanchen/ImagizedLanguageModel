@@ -1,0 +1,171 @@
+{
+  "scope": "Postfreeze count using nonempty, non-placeholder publisher Label; multiplicity retained.",
+  "inputs": {
+    "artifacts/oracle_semantic_sources/data.json": "b504b0d4e7a0126d494c161f5445c5ee4225659ff5e94182685fce35d261aa19",
+    "datasets/ilm_etym/zh/oracle_corpus.jsonl.gz": "082404fb3c51efb72dae82c23563cc84bf1d5238d19964a42e9bccdfad8e1cc8",
+    "references/evidence/schwartz_proposition/features.jsonl.gz": "d1c11eb65a8d4c22bafbe44eea7bd45dece1558021aa11a119be66174c788a89",
+    "references/evidence/hyz_pictured_facts/freeze.json": "573b6ee6b6b34f30f0fe4a633651c27bd80b8802848f92f311cbb3f1d6ddd177",
+    "models/hyz_factual_reader/fit.json": "c4b9d6d72affe9b063ffa10196c452ae03e5fb6fabea7aacf41242f7d39b5349"
+  },
+  "script_sha256": "d908288eb5a1d17bdcbc08ba0be8e32a782e73e04f362fb71dee1e775b6e2516",
+  "accounts": 95,
+  "tiers": {
+    "exact": 12,
+    "expanded": 83
+  },
+  "pieces": 52,
+  "positions": 805,
+  "full_ids": 94,
+  "unavailable_positions": [
+    {
+      "account": "401.12",
+      "id": "HD401/11",
+      "position": 9,
+      "publisher_order": 9,
+      "label": null
+    }
+  ],
+  "private_use_reading": {
+    "sites": 16,
+    "accounts": 16
+  },
+  "full_without_private_use": 78,
+  "pairs": {
+    "unavailable": {
+      "same_piece": 0,
+      "different_piece": 94
+    },
+    "identical_sequence": {
+      "same_piece": 0,
+      "different_piece": 0
+    },
+    "reordered_same_multiset": {
+      "same_piece": 0,
+      "different_piece": 0
+    },
+    "different_multiset": {
+      "same_piece": 71,
+      "different_piece": 4300
+    }
+  },
+  "same_set_with_different_multiplicity": {
+    "same_piece": 0,
+    "different_piece": 0
+  },
+  "strict_different_answers": {
+    "all": {
+      "topic": {
+        "same_piece": 26,
+        "different_piece": 2278
+      },
+      "polarity": {
+        "same_piece": 5,
+        "different_piece": 19
+      },
+      "actor": {
+        "same_piece": 0,
+        "different_piece": 2
+      },
+      "patient": {
+        "same_piece": 3,
+        "different_piece": 75
+      },
+      "recipient": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "place": {
+        "same_piece": 1,
+        "different_piece": 0
+      }
+    },
+    "fully_identified": {
+      "topic": {
+        "same_piece": 26,
+        "different_piece": 2216
+      },
+      "polarity": {
+        "same_piece": 5,
+        "different_piece": 17
+      },
+      "actor": {
+        "same_piece": 0,
+        "different_piece": 2
+      },
+      "patient": {
+        "same_piece": 3,
+        "different_piece": 72
+      },
+      "recipient": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "place": {
+        "same_piece": 1,
+        "different_piece": 0
+      }
+    },
+    "identical_sequence": {
+      "topic": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "polarity": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "actor": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "patient": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "recipient": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "place": {
+        "same_piece": 0,
+        "different_piece": 0
+      }
+    },
+    "reordered_same_multiset": {
+      "topic": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "polarity": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "actor": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "patient": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "recipient": {
+        "same_piece": 0,
+        "different_piece": 0
+      },
+      "place": {
+        "same_piece": 0,
+        "different_piece": 0
+      }
+    }
+  },
+  "exact_multiset_buckets": 94,
+  "largest_bucket": 1,
+  "factual_outer_fold_transcript_overlap": {
+    "complete_queries": 94,
+    "matching_training_transcript": 0,
+    "complete_strict_topic_queries": 75,
+    "matching_strict_topic_training_transcript": 0
+  },
+  "reordered_topic_pairs": 0,
+  "paired_topic_both_correct": null
+}
