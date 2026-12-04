@@ -24,6 +24,35 @@ def recount(pin):
     elig = read(ROOT / "availability.json")
     pool = {c["id"] for c in elig["cases"] if c["available"]}
     summaries = {}
+    visible_grades = {}
+    reveal_order = {}
+    for split in SPLITS:
+        reveal_order[split] = {}
+        for scope in ("enrolled", "verified"):
+            cases = [
+                c
+                for c in raw
+                if c["split"] == split and (scope == "enrolled" or c["id"] in pool)
+            ]
+            changed_order = 0
+            changed_answer = 0
+            for case in cases:
+                adaptive = case["arms"]["infill"]
+                left = case["arms"]["left"]
+                different = [s["position"] for s in adaptive["trace"]] != [
+                    s["position"] for s in left["trace"]
+                ]
+                changed_order += different
+                changed_answer += adaptive["png"] != left["png"]
+                require(
+                    different or adaptive["png"] == left["png"],
+                    "Identical reveal order produced different answers",
+                )
+            reveal_order[split][scope] = dict(
+                families=len(cases),
+                changed_order=changed_order,
+                changed_answer=changed_answer,
+            )
     unassessed = len(raw) - len(pool)
     for role in ROLES:
         folder = PRIVATE / role
@@ -44,6 +73,7 @@ def recount(pin):
         )
         seen = set()
         summaries[role] = {}
+        visible_grades[role] = {}
         for s in SPLITS:
             subset = sorted(
                 (c for c in raw if c["split"] == s and c["id"] in pool),
@@ -53,12 +83,14 @@ def recount(pin):
             expected = summary["verified"]
             require(len(subset) == expected, "Wrong denominator")
             matrix = []
+            categories = {a: Counter() for a in ARMS}
             for c in subset:
                 row = []
                 for a in ARMS:
                     o = c["arms"][a]
                     key = (c["source"], o["png"])
                     seen.add(key)
+                    categories[a][labels[key]] += 1
                     row.append(
                         int(
                             bool(o["text"])
@@ -80,6 +112,11 @@ def recount(pin):
                 "Whole counts disagree",
             )
             summaries[role][s] = counts
+            require(
+                all(categories[a] == summary["arms"][a]["visible"] for a in ARMS),
+                "Visible categories disagree",
+            )
+            visible_grades[role][s] = categories
             ix = np.random.Generator(np.random.PCG64(20261216)).integers(
                 len(subset), size=(10000, len(subset))
             )
@@ -102,6 +139,8 @@ def recount(pin):
         unassessed=unassessed,
         judgments=len(pool) * len(ARMS) * 2,
         whole=summaries,
+        visible=visible_grades,
+        reveal_order=reveal_order,
         code_sha256=file_sha(Path(__file__)),
     )
     save(OUT / "recount.json", encode(rec))
