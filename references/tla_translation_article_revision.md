@@ -1,0 +1,9 @@
+# German translation from segmented hieroglyphs
+
+Baseline 3d05bb50. Place the comparison after the OBIMD restoration study so readers can distinguish predicting two sign identities from writing an entire German translation. Prepare a single baseline archive outside the canonical release until promotion.
+
+Use the registered assessment and actual source-only freeze. Bind the complete hieroglyph input and model answers to their original pixels. Identify the German editorial reference explicitly, credit each specimen and verify reproduction terms. Show the registered first paired gain and loss against the specified control. If a transition is absent, record that outcome and identify the selection rule for a real informative failure.
+
+Report each evaluation denominator, source partition and residual overlaps, source segmentation, reference access and grader familiarity. Distinguish exact wording, judged complete meaning, output composition and the ability to draw an attached wording. Give fitted or timed costs only for the actual released methods. Reassess the abstract and limitations. Verify native PPTX, exported PNG and PDF, inclusion, page sequence, both repository PDF names, single local Nutstore latest and pushed commit.
+
+The amendment at 3ed6f583 retains the first 64 of each original 107-source DEV and TEST roster. Each representative meaning panel contains 24 distinct components drawn independently by split. Keep the changed-output diagnostic separate, at most 12 components and at least eight needed for its descriptive repair claim. Contrast the learned edit with intact nearest, shuffled edit and exchanged input. The two arm-masked model readers see authentic German alternatives for adjudication; the writer receives only the release inputs. The separate Qwen assessment uses its own frozen outputs.

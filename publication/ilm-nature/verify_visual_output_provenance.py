@@ -678,10 +678,15 @@ def main():
     plates.insert(4, (obimd["file"], obimd["details"], obimd["file"] + ".pptx"))
     choice_pixels[obimd["file"]] = obimd_pixels
 
+    from scripts.figure_tla_translation import publish as tla_figure
+    tla, tla_pixels = tla_figure()
+    plates.insert(5, (tla["file"], tla["details"], tla["file"] + ".pptx"))
+    choice_pixels[tla["file"]] = tla_pixels
+
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==52, len(paper)
-        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (32,37)),plates,strict=True):
+        assert len(paper)==53, len(paper)
+        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (33,38)),plates,strict=True):
             expected=Counter()
             for i, row in enumerate(items):
                 if filename in choice_pixels:
@@ -770,8 +775,12 @@ def main():
             if filename == inclusive["file"]:
                 index[-1]["typeface_panel"] = dict(file=typeface["file"], hashes=typeface["outputs"],
                                                   original_png_instances=sum(companion.values()))
-        assert '66,987' in paper[37].get_text() and '256 pairs' in ' '.join(paper[37].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=52,
+        assert '66,987' in paper[38].get_text() and '256 pairs' in ' '.join(paper[38].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=53,
+                tla_translation=tla["score"], tla_exact=tla["exact"],
+                tla_routing=hash_file(EVIDENCE/"tla_translation_routing/result.json"),
+                tla_all_templates=hash_file(EVIDENCE/"tla_all_templates/result.json"),
+                tla_inverse=hash_file(EVIDENCE/"tla_inverse_templates/verification.json"),
                 obimd_restoration=obimd["results"], obimd_radical_comparison=hash_file(EVIDENCE/"obimd_radical_assessment/result.json"),
                 word_image_translation=word_image["score"], word_image_translation_exact=word_image["exact"],
                 word_image_capacity=hash_file(EVIDENCE/"word_image_surface_paths/result.json"),
