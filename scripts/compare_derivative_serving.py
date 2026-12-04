@@ -4,6 +4,7 @@ import gzip
 import json
 
 from scripts.etym import affix_definition_data as data
+from scripts.write_tla_glossary import immutable
 
 
 ASSESS = data.RESERVATION.parent
@@ -56,12 +57,15 @@ def compare(native_sha, qwen_sha, assessment_sha):
                 and cost["http_seconds"] == answer["http_seconds"] and cost["stop"] == answer["stop"]):
             raise ValueError("Changed cost or reply address")
         row = dict(id=sid, source=src["source"], split=slot["split"], group=slot["group"],
+                   masked_png=src["arms"]["masked"]["png"], masked_stop=src["arms"]["masked"]["stop"],
                    masked_seconds=src["masked_seconds"], http_seconds=cost["http_seconds"])
         for reader in ("primary", "secondary"):
             row[reader] = {}
             for arm, original in (("masked", src["arms"]["masked"]), ("qwen", answer)):
                 vote = by_key[sid, reader, arm]
-                if (vote["png"], vote["stop"]) != (original["png"], original["stop"]):
+                if (vote["png"], vote["stop"], vote["split"], vote["group"]) != (
+                    original["png"], original["stop"], slot["split"], slot["group"]
+                ):
                     raise ValueError("Wrong graded output")
                 row[reader][arm] = vote["stopped_whole"]
         rows.append(row)
@@ -82,10 +86,9 @@ def compare(native_sha, qwen_sha, assessment_sha):
                   native_timing="Calls include optical decoding and answer PNG rendering on one CPU with a restored model.",
                   qwen_timing="Recorded HTTP calls include server-side loading, prompt evaluation and generation.",
                   all=summarize(rows), after_first_qwen_request=summarize(rows[1:]), splits=results, cases=rows)
-    PUBLIC.mkdir(exist_ok=True)
-    with (PUBLIC / "result.json").open("x") as stream:
-        json.dump(result, stream, indent=2, allow_nan=False)
-        stream.write("\n")
+    path = PUBLIC / "result.json"
+    immutable(path, (json.dumps(result, indent=2, allow_nan=False) + "\n").encode())
+    return data.sha(path)
 
 
 if __name__ == "__main__":
@@ -93,4 +96,4 @@ if __name__ == "__main__":
     for name in ("native", "qwen", "assessment"):
         parser.add_argument("--" + name + "-sha", required=True)
     a = parser.parse_args()
-    compare(a.native_sha, a.qwen_sha, a.assessment_sha)
+    print(compare(a.native_sha, a.qwen_sha, a.assessment_sha))
