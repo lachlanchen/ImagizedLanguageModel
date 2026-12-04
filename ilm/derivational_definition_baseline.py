@@ -116,6 +116,21 @@ def surface(source, atom):
     return raw
 
 
+def input_span(source, atom):
+    """Locate the original pictured input cells used by the operation."""
+    field, operation, _ = atom
+    if field == "literal":
+        return None
+    text = source[field]
+    if field != "base_gloss":
+        return [0, len(text)]
+    raw = _gloss(text, operation)
+    start = text.rfind(raw) if operation.startswith("suffix_") else text.find(raw)
+    if start < 0:
+        raise ValueError("Copy span cannot be located on its pictured source")
+    return [start, start + len(raw)]
+
+
 def candidates(source):
     """Prefer stable field/edit priority when two rules reproduce the same donor cells."""
     unique = {}
@@ -412,6 +427,8 @@ class Baseline:
                     operation=atom[1],
                     case=atom[2],
                     donor_span=[old_at, old_at + len(old)],
+                    input_span=input_span(src, atom),
+                    donor_input_span=input_span(donor, atom),
                     output_span=[new_at, new_at + len(new)],
                 )
             )
