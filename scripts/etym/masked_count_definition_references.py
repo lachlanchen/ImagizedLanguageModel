@@ -75,7 +75,8 @@ def authenticate(external_sha256):
         NATIVE / "emissions.jsonl.gz", native["files"]["emissions.jsonl.gz"]
     )
     with ZipFile(NATIVE / "pixels.zip") as images:
-        verify_outputs(sources, eligibility["cases"], ledger, images)
+        ordered = sorted(eligibility["cases"], key=lambda r: (r["split"], r["ordinal"]))
+        verify_outputs(sources, ordered, ledger, images)
     return eligibility
 
 
