@@ -126,3 +126,15 @@ def test_partial_and_null_changed_panel_do_not_pass():
     assert stats["paired"]["nearest"]["counts"]["gains"] == 1
     r.update(changed_sample=True)
     assert not review.reduce_panel([r], votes)["changed_repairs_qualified"]
+
+
+def test_clipped_glyph_chrf_and_edit_matches():
+    from scripts.measure_tla_wording import chrf2, match_span
+
+    assert chrf2("abc", "abc") == 1
+    assert chrf2("", "a") == 0
+    assert chrf2("a", "aa") == 5 / 9
+    assert chrf2("aaa", "abb") == (1 / 9)
+    assert match_span(("a", "b"), ("x", "a", "b"))
+    assert not match_span(("b", "a"), ("a", "b"))
+    assert match_span((), ("x",)) is None
