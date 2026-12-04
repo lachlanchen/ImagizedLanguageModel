@@ -1,0 +1,1123 @@
+{
+  "agreement": {
+    "all": {
+      "agreement": 0.9855072463768116,
+      "equal": 136,
+      "kappa": 0.9349976448422044,
+      "n": 138,
+      "whole_agree": 138
+    },
+    "dev": {
+      "agreement": 0.9705882352941176,
+      "equal": 66,
+      "kappa": 0.9034090909090909,
+      "n": 68,
+      "whole_agree": 68
+    },
+    "test": {
+      "agreement": 1.0,
+      "equal": 70,
+      "kappa": 1.0,
+      "n": 70,
+      "whole_agree": 70
+    }
+  },
+  "files": {
+    "exact.jsonl.gz": "19bc4469b46331213c23252c7f7740d665907fe1b4597d9cc9194bf2b5f18120",
+    "judgments.jsonl.gz": "3b8fecc793598b7d767fea28aff0805f167729be5e186536205d95afb9ee0483",
+    "numerical.json": "53bec1f6d550c02572a0e87fc5152b3a964317b91e8163066b214ef179eb7b1d",
+    "packet_seal.json": "4f50a4ce921fdf33321a084cfe11e37a6eae0e1c270ec72f8b93cad39278be71",
+    "primary.ballot.json": "ceaaf6d1e85bbda9d8326e002ad4859853353260468aedb67a8e3c0140497461",
+    "reservation.json": "a507f4883d0a7fd728a6bbdc372a5b91f05f34ea0e0868f587f57d2707cf7f98",
+    "secondary.ballot.json": "01396f1dca20803128144800a10efca2020552f51a623ea886ce00bcc38e245e",
+    "specimens/305e84b6d25be11bb8cc597cca063a2e099d4a78a4bfeaa445c27e74dbb8da10.png": "305e84b6d25be11bb8cc597cca063a2e099d4a78a4bfeaa445c27e74dbb8da10",
+    "specimens/33ebc1b6696e0f1685fa352682c7533b9e7a58826f803f3f2df634661fd89b2f.jpg": "33ebc1b6696e0f1685fa352682c7533b9e7a58826f803f3f2df634661fd89b2f",
+    "specimens/6525747a2322d7fce71154d008f30c9853701ecd2194a7f1109db2b8752a03ac.png": "6525747a2322d7fce71154d008f30c9853701ecd2194a7f1109db2b8752a03ac",
+    "specimens/86998ef6a43066e5a8e271be19f9a63f646187b98cff21d3c5d8bf2b1a234d24.png": "86998ef6a43066e5a8e271be19f9a63f646187b98cff21d3c5d8bf2b1a234d24",
+    "specimens/c0c19d2fc7acb68480d4b09932249b270676ce55889fd35899a1b4f7b5b7e9d5.png": "c0c19d2fc7acb68480d4b09932249b270676ce55889fd35899a1b4f7b5b7e9d5",
+    "specimens/e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9.jpg": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+    "specimens/efe1af31cd3458df05bc00f298f9a56a270653422d0a50ad9142342ce9d7c8ee.png": "efe1af31cd3458df05bc00f298f9a56a270653422d0a50ad9142342ce9d7c8ee"
+  },
+  "native": "f112242cd93ca622669e0827ac53f446d1eb0d4784cc883467350a01840c494c",
+  "passes": false,
+  "reviewers": {
+    "primary": {
+      "ballot": "ceaaf6d1e85bbda9d8326e002ad4859853353260468aedb67a8e3c0140497461",
+      "familiarity": "I can read Classical Chinese and have general familiarity with the Shuowen Jiezi. I cannot identify specific editions or entries in my pretraining. My startup instructions included a project summary with historical experiment results. I had no prior role in preparing, producing, or assessing this ballot and did not consult earlier grades, other readers, candidate identities, or external lexical references. I used the supplied catalogue heads and Xu texts and inspected the hash-addressed original seal crops and answer strips. I am a model reader and relied on my own lexical judgment, including for rare graphs. The catalogue heads were supplied, so this is not an independent identification of the seals.",
+      "passes": false,
+      "splits": {
+        "dev": {
+          "arms": {
+            "direct": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 2,
+              "visible": {
+                "none": 16,
+                "partial": 7,
+                "whole": 1
+              }
+            },
+            "nearest": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 2,
+              "visible": {
+                "none": 19,
+                "partial": 4,
+                "whole": 1
+              }
+            },
+            "prior": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 0,
+              "visible": {
+                "none": 24
+              }
+            },
+            "radical": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 3,
+              "uncertain": 3,
+              "visible": {
+                "none": 18,
+                "partial": 3,
+                "whole": 3
+              }
+            }
+          },
+          "examples": {
+            "gain_vs_direct": [
+              {
+                "answer": "斷也",
+                "arm": "radical",
+                "card": "80948f57818c814b324ed2e9",
+                "exact": false,
+                "fidelity": "whole",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "305e84b6d25be11bb8cc597cca063a2e099d4a78a4bfeaa445c27e74dbb8da10",
+                "radical_top1": "刀",
+                "reason": "斷取截斷之義，表達了切的動作。",
+                "reviewer": "primary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": true,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              },
+              {
+                "answer": "斷耳也",
+                "arm": "direct",
+                "card": "b5c6162b18978cb47cd60dc1",
+                "exact": false,
+                "fidelity": "partial",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "86998ef6a43066e5a8e271be19f9a63f646187b98cff21d3c5d8bf2b1a234d24",
+                "radical_top1": "刀",
+                "reason": "斷耳含截切的動作，卻把所切之物無據地限於耳。",
+                "reviewer": "primary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": false,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              }
+            ],
+            "gain_vs_nearest": [
+              {
+                "answer": "斷也",
+                "arm": "radical",
+                "card": "80948f57818c814b324ed2e9",
+                "exact": false,
+                "fidelity": "whole",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "305e84b6d25be11bb8cc597cca063a2e099d4a78a4bfeaa445c27e74dbb8da10",
+                "radical_top1": "刀",
+                "reason": "斷取截斷之義，表達了切的動作。",
+                "reviewer": "primary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": true,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              },
+              {
+                "answer": "斷耳也",
+                "arm": "nearest",
+                "card": "b5c6162b18978cb47cd60dc1",
+                "exact": false,
+                "fidelity": "partial",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "86998ef6a43066e5a8e271be19f9a63f646187b98cff21d3c5d8bf2b1a234d24",
+                "radical_top1": "刀",
+                "reason": "斷耳含截切的動作，卻把所切之物無據地限於耳。",
+                "reviewer": "primary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": false,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              }
+            ],
+            "gain_vs_prior": [
+              {
+                "answer": "斷也",
+                "arm": "radical",
+                "card": "80948f57818c814b324ed2e9",
+                "exact": false,
+                "fidelity": "whole",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "305e84b6d25be11bb8cc597cca063a2e099d4a78a4bfeaa445c27e74dbb8da10",
+                "radical_top1": "刀",
+                "reason": "斷取截斷之義，表達了切的動作。",
+                "reviewer": "primary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": true,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              },
+              {
+                "answer": "艸也",
+                "arm": "prior",
+                "card": "f75d82e5683bf7a131216e24",
+                "exact": false,
+                "fidelity": "none",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "c0c19d2fc7acb68480d4b09932249b270676ce55889fd35899a1b4f7b5b7e9d5",
+                "radical_top1": "刀",
+                "reason": "艸沒有切割義。",
+                "reviewer": "primary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": false,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              }
+            ],
+            "loss_vs_direct": null,
+            "loss_vs_nearest": null,
+            "loss_vs_prior": null
+          },
+          "paired": {
+            "direct__nearest": {
+              "both": 1,
+              "difference": 0.0,
+              "first": "direct",
+              "gain": 0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "loss": 0,
+              "neither": 23,
+              "second": "nearest"
+            },
+            "direct__prior": {
+              "both": 0,
+              "difference": 0.041666666666666664,
+              "first": "direct",
+              "gain": 1,
+              "interval": [
+                0.0,
+                0.125
+              ],
+              "loss": 0,
+              "neither": 23,
+              "second": "prior"
+            },
+            "nearest__prior": {
+              "both": 0,
+              "difference": 0.041666666666666664,
+              "first": "nearest",
+              "gain": 1,
+              "interval": [
+                0.0,
+                0.125
+              ],
+              "loss": 0,
+              "neither": 23,
+              "second": "prior"
+            },
+            "radical__direct": {
+              "both": 1,
+              "difference": 0.08333333333333333,
+              "first": "radical",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 21,
+              "second": "direct"
+            },
+            "radical__nearest": {
+              "both": 1,
+              "difference": 0.08333333333333333,
+              "first": "radical",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 21,
+              "second": "nearest"
+            },
+            "radical__prior": {
+              "both": 0,
+              "difference": 0.125,
+              "first": "radical",
+              "gain": 3,
+              "interval": [
+                0.0,
+                0.25
+              ],
+              "loss": 0,
+              "neither": 21,
+              "second": "prior"
+            }
+          },
+          "passes": false
+        },
+        "test": {
+          "arms": {
+            "direct": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 2,
+              "uncertain": 3,
+              "visible": {
+                "none": 20,
+                "partial": 2,
+                "whole": 2
+              }
+            },
+            "nearest": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 2,
+              "visible": {
+                "none": 23,
+                "partial": 1
+              }
+            },
+            "prior": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 0,
+              "visible": {
+                "none": 24
+              }
+            },
+            "radical": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 2,
+              "uncertain": 1,
+              "visible": {
+                "none": 20,
+                "partial": 2,
+                "whole": 2
+              }
+            }
+          },
+          "examples": {
+            "gain_vs_direct": null,
+            "gain_vs_nearest": [
+              {
+                "answer": "木也",
+                "arm": "radical",
+                "card": "bd45d8896ee12e6f60fb9feb",
+                "exact": true,
+                "fidelity": "whole",
+                "gold_radical": "木",
+                "group": "fee2d37328caf19d7ca043522a0ce7e19b645deac386f0d96995978f9c6f719b",
+                "head": "櫅",
+                "id": "TE00039/characters/U+6AC5/U+6AC5_TE00039_0225_1_X0848_Y0802.jpg",
+                "opening": "木也",
+                "ordinal": 0,
+                "png": "efe1af31cd3458df05bc00f298f9a56a270653422d0a50ad9142342ce9d7c8ee",
+                "radical_top1": "木",
+                "reason": "木也就是所給首訓。可作車軸是下文補充。",
+                "reviewer": "primary",
+                "source": "33ebc1b6696e0f1685fa352682c7533b9e7a58826f803f3f2df634661fd89b2f",
+                "split": "test",
+                "stop": "complete",
+                "stopped_whole": true,
+                "target_seen_in_fit": true,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 3473
+              },
+              {
+                "answer": "穫刈也",
+                "arm": "nearest",
+                "card": "202743ff67530d31f98ad62d",
+                "exact": false,
+                "fidelity": "none",
+                "gold_radical": "木",
+                "group": "fee2d37328caf19d7ca043522a0ce7e19b645deac386f0d96995978f9c6f719b",
+                "head": "櫅",
+                "id": "TE00039/characters/U+6AC5/U+6AC5_TE00039_0225_1_X0848_Y0802.jpg",
+                "opening": "木也",
+                "ordinal": 0,
+                "png": "6525747a2322d7fce71154d008f30c9853701ecd2194a7f1109db2b8752a03ac",
+                "radical_top1": "木",
+                "reason": "穫刈指收割，櫅是可作車軸的樹木。",
+                "reviewer": "primary",
+                "source": "33ebc1b6696e0f1685fa352682c7533b9e7a58826f803f3f2df634661fd89b2f",
+                "split": "test",
+                "stop": "complete",
+                "stopped_whole": false,
+                "target_seen_in_fit": true,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 3473
+              }
+            ],
+            "gain_vs_prior": [
+              {
+                "answer": "木也",
+                "arm": "radical",
+                "card": "bd45d8896ee12e6f60fb9feb",
+                "exact": true,
+                "fidelity": "whole",
+                "gold_radical": "木",
+                "group": "fee2d37328caf19d7ca043522a0ce7e19b645deac386f0d96995978f9c6f719b",
+                "head": "櫅",
+                "id": "TE00039/characters/U+6AC5/U+6AC5_TE00039_0225_1_X0848_Y0802.jpg",
+                "opening": "木也",
+                "ordinal": 0,
+                "png": "efe1af31cd3458df05bc00f298f9a56a270653422d0a50ad9142342ce9d7c8ee",
+                "radical_top1": "木",
+                "reason": "木也就是所給首訓。可作車軸是下文補充。",
+                "reviewer": "primary",
+                "source": "33ebc1b6696e0f1685fa352682c7533b9e7a58826f803f3f2df634661fd89b2f",
+                "split": "test",
+                "stop": "complete",
+                "stopped_whole": true,
+                "target_seen_in_fit": true,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 3473
+              },
+              {
+                "answer": "艸也",
+                "arm": "prior",
+                "card": "35b67cfca91f6329fd10baab",
+                "exact": false,
+                "fidelity": "none",
+                "gold_radical": "木",
+                "group": "fee2d37328caf19d7ca043522a0ce7e19b645deac386f0d96995978f9c6f719b",
+                "head": "櫅",
+                "id": "TE00039/characters/U+6AC5/U+6AC5_TE00039_0225_1_X0848_Y0802.jpg",
+                "opening": "木也",
+                "ordinal": 0,
+                "png": "c0c19d2fc7acb68480d4b09932249b270676ce55889fd35899a1b4f7b5b7e9d5",
+                "radical_top1": "木",
+                "reason": "艸指草類，與此處的木本不同。",
+                "reviewer": "primary",
+                "source": "33ebc1b6696e0f1685fa352682c7533b9e7a58826f803f3f2df634661fd89b2f",
+                "split": "test",
+                "stop": "complete",
+                "stopped_whole": false,
+                "target_seen_in_fit": true,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 3473
+              }
+            ],
+            "loss_vs_direct": null,
+            "loss_vs_nearest": null,
+            "loss_vs_prior": null
+          },
+          "paired": {
+            "direct__nearest": {
+              "both": 0,
+              "difference": 0.08333333333333333,
+              "first": "direct",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 22,
+              "second": "nearest"
+            },
+            "direct__prior": {
+              "both": 0,
+              "difference": 0.08333333333333333,
+              "first": "direct",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 22,
+              "second": "prior"
+            },
+            "nearest__prior": {
+              "both": 0,
+              "difference": 0.0,
+              "first": "nearest",
+              "gain": 0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "loss": 0,
+              "neither": 24,
+              "second": "prior"
+            },
+            "radical__direct": {
+              "both": 2,
+              "difference": 0.0,
+              "first": "radical",
+              "gain": 0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "loss": 0,
+              "neither": 22,
+              "second": "direct"
+            },
+            "radical__nearest": {
+              "both": 0,
+              "difference": 0.08333333333333333,
+              "first": "radical",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 22,
+              "second": "nearest"
+            },
+            "radical__prior": {
+              "both": 0,
+              "difference": 0.08333333333333333,
+              "first": "radical",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 22,
+              "second": "prior"
+            }
+          },
+          "passes": false
+        }
+      }
+    },
+    "secondary": {
+      "ballot": "01396f1dca20803128144800a10efca2020552f51a623ea886ce00bcc38e245e",
+      "familiarity": "I am a language model able to read Classical Chinese, with general familiarity with the Shuowen Jiezi and its glossing conventions. I had no prior role in this assessment. The supplied workspace instructions contained brief summaries of other experiments. I have no way to identify which editions, if any, were in my training. I used only this packet, its supplied catalogue heads and Xu text, and its hash-addressed image pairs. My judgments are model readings, with limited certainty about some rare glosses and semantic boundaries. I did not independently authenticate editions or consult other readers, scores or production identities.",
+      "passes": false,
+      "splits": {
+        "dev": {
+          "arms": {
+            "direct": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 3,
+              "visible": {
+                "none": 17,
+                "partial": 6,
+                "whole": 1
+              }
+            },
+            "nearest": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 1,
+              "uncertain": 2,
+              "visible": {
+                "none": 20,
+                "partial": 3,
+                "whole": 1
+              }
+            },
+            "prior": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 0,
+              "visible": {
+                "none": 24
+              }
+            },
+            "radical": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 3,
+              "uncertain": 4,
+              "visible": {
+                "none": 17,
+                "partial": 4,
+                "whole": 3
+              }
+            }
+          },
+          "examples": {
+            "gain_vs_direct": [
+              {
+                "answer": "斷也",
+                "arm": "radical",
+                "card": "eaffd2d7b6fe4b3b6fb3b5db",
+                "exact": false,
+                "fidelity": "whole",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "305e84b6d25be11bb8cc597cca063a2e099d4a78a4bfeaa445c27e74dbb8da10",
+                "radical_top1": "刀",
+                "reason": "In the cutting sense, 斷 expresses severing or cutting through and supplies a defensible gloss for 切.",
+                "reviewer": "secondary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": true,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              },
+              {
+                "answer": "斷耳也",
+                "arm": "direct",
+                "card": "d7a86924db7f75130f1bf66e",
+                "exact": false,
+                "fidelity": "partial",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "86998ef6a43066e5a8e271be19f9a63f646187b98cff21d3c5d8bf2b1a234d24",
+                "radical_top1": "刀",
+                "reason": "斷耳 retains the idea of cutting or severing, but adds an ear as the object. The opening 切 is general.",
+                "reviewer": "secondary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": false,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              }
+            ],
+            "gain_vs_nearest": [
+              {
+                "answer": "斷也",
+                "arm": "radical",
+                "card": "eaffd2d7b6fe4b3b6fb3b5db",
+                "exact": false,
+                "fidelity": "whole",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "305e84b6d25be11bb8cc597cca063a2e099d4a78a4bfeaa445c27e74dbb8da10",
+                "radical_top1": "刀",
+                "reason": "In the cutting sense, 斷 expresses severing or cutting through and supplies a defensible gloss for 切.",
+                "reviewer": "secondary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": true,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              },
+              {
+                "answer": "斷耳也",
+                "arm": "nearest",
+                "card": "d7a86924db7f75130f1bf66e",
+                "exact": false,
+                "fidelity": "partial",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "86998ef6a43066e5a8e271be19f9a63f646187b98cff21d3c5d8bf2b1a234d24",
+                "radical_top1": "刀",
+                "reason": "斷耳 retains the idea of cutting or severing, but adds an ear as the object. The opening 切 is general.",
+                "reviewer": "secondary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": false,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              }
+            ],
+            "gain_vs_prior": [
+              {
+                "answer": "斷也",
+                "arm": "radical",
+                "card": "eaffd2d7b6fe4b3b6fb3b5db",
+                "exact": false,
+                "fidelity": "whole",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "305e84b6d25be11bb8cc597cca063a2e099d4a78a4bfeaa445c27e74dbb8da10",
+                "radical_top1": "刀",
+                "reason": "In the cutting sense, 斷 expresses severing or cutting through and supplies a defensible gloss for 切.",
+                "reviewer": "secondary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": true,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              },
+              {
+                "answer": "艸也",
+                "arm": "prior",
+                "card": "f8156057a714c921ca60a36a",
+                "exact": false,
+                "fidelity": "none",
+                "gold_radical": "刀",
+                "group": "b3890518151ed770b9db672eb5d42718c8d661545a35533a22dcf92f0bb5b3d4",
+                "head": "刌",
+                "id": "TE00039/characters/U+520C/U+520C_TE00039_0174_1_X1047_Y0834.jpg",
+                "opening": "切也",
+                "ordinal": 1,
+                "png": "c0c19d2fc7acb68480d4b09932249b270676ce55889fd35899a1b4f7b5b7e9d5",
+                "radical_top1": "刀",
+                "reason": "Grass supplies no action of cutting.",
+                "reviewer": "secondary",
+                "source": "e26eeaea4833e6aae4ef92acd6fcd76e1ed2a2224c1a6bb8d24acb7cd2913fd9",
+                "split": "dev",
+                "stop": "complete",
+                "stopped_whole": false,
+                "target_seen_in_fit": false,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 2749
+              }
+            ],
+            "loss_vs_direct": null,
+            "loss_vs_nearest": null,
+            "loss_vs_prior": null
+          },
+          "paired": {
+            "direct__nearest": {
+              "both": 1,
+              "difference": 0.0,
+              "first": "direct",
+              "gain": 0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "loss": 0,
+              "neither": 23,
+              "second": "nearest"
+            },
+            "direct__prior": {
+              "both": 0,
+              "difference": 0.041666666666666664,
+              "first": "direct",
+              "gain": 1,
+              "interval": [
+                0.0,
+                0.125
+              ],
+              "loss": 0,
+              "neither": 23,
+              "second": "prior"
+            },
+            "nearest__prior": {
+              "both": 0,
+              "difference": 0.041666666666666664,
+              "first": "nearest",
+              "gain": 1,
+              "interval": [
+                0.0,
+                0.125
+              ],
+              "loss": 0,
+              "neither": 23,
+              "second": "prior"
+            },
+            "radical__direct": {
+              "both": 1,
+              "difference": 0.08333333333333333,
+              "first": "radical",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 21,
+              "second": "direct"
+            },
+            "radical__nearest": {
+              "both": 1,
+              "difference": 0.08333333333333333,
+              "first": "radical",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 21,
+              "second": "nearest"
+            },
+            "radical__prior": {
+              "both": 0,
+              "difference": 0.125,
+              "first": "radical",
+              "gain": 3,
+              "interval": [
+                0.0,
+                0.25
+              ],
+              "loss": 0,
+              "neither": 21,
+              "second": "prior"
+            }
+          },
+          "passes": false
+        },
+        "test": {
+          "arms": {
+            "direct": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 2,
+              "uncertain": 3,
+              "visible": {
+                "none": 20,
+                "partial": 2,
+                "whole": 2
+              }
+            },
+            "nearest": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 2,
+              "visible": {
+                "none": 23,
+                "partial": 1
+              }
+            },
+            "prior": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 0,
+              "uncertain": 0,
+              "visible": {
+                "none": 24
+              }
+            },
+            "radical": {
+              "n": 24,
+              "novel_outputs": 0,
+              "novel_whole": 0,
+              "stopped_whole": 2,
+              "uncertain": 1,
+              "visible": {
+                "none": 20,
+                "partial": 2,
+                "whole": 2
+              }
+            }
+          },
+          "examples": {
+            "gain_vs_direct": null,
+            "gain_vs_nearest": [
+              {
+                "answer": "木也",
+                "arm": "radical",
+                "card": "8daf88600c0d917be15a0ed6",
+                "exact": true,
+                "fidelity": "whole",
+                "gold_radical": "木",
+                "group": "fee2d37328caf19d7ca043522a0ce7e19b645deac386f0d96995978f9c6f719b",
+                "head": "櫅",
+                "id": "TE00039/characters/U+6AC5/U+6AC5_TE00039_0225_1_X0848_Y0802.jpg",
+                "opening": "木也",
+                "ordinal": 0,
+                "png": "efe1af31cd3458df05bc00f298f9a56a270653422d0a50ad9142342ce9d7c8ee",
+                "radical_top1": "木",
+                "reason": "木 gives exactly the botanical classification in the opening. The axle use belongs to the following sentence.",
+                "reviewer": "secondary",
+                "source": "33ebc1b6696e0f1685fa352682c7533b9e7a58826f803f3f2df634661fd89b2f",
+                "split": "test",
+                "stop": "complete",
+                "stopped_whole": true,
+                "target_seen_in_fit": true,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 3473
+              },
+              {
+                "answer": "穫刈也",
+                "arm": "nearest",
+                "card": "67e467b3e14f5dd003b6db6b",
+                "exact": false,
+                "fidelity": "none",
+                "gold_radical": "木",
+                "group": "fee2d37328caf19d7ca043522a0ce7e19b645deac386f0d96995978f9c6f719b",
+                "head": "櫅",
+                "id": "TE00039/characters/U+6AC5/U+6AC5_TE00039_0225_1_X0848_Y0802.jpg",
+                "opening": "木也",
+                "ordinal": 0,
+                "png": "6525747a2322d7fce71154d008f30c9853701ecd2194a7f1109db2b8752a03ac",
+                "radical_top1": "木",
+                "reason": "穫刈 denotes reaping. The opening classifies 櫅 as a tree.",
+                "reviewer": "secondary",
+                "source": "33ebc1b6696e0f1685fa352682c7533b9e7a58826f803f3f2df634661fd89b2f",
+                "split": "test",
+                "stop": "complete",
+                "stopped_whole": false,
+                "target_seen_in_fit": true,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 3473
+              }
+            ],
+            "gain_vs_prior": [
+              {
+                "answer": "木也",
+                "arm": "radical",
+                "card": "8daf88600c0d917be15a0ed6",
+                "exact": true,
+                "fidelity": "whole",
+                "gold_radical": "木",
+                "group": "fee2d37328caf19d7ca043522a0ce7e19b645deac386f0d96995978f9c6f719b",
+                "head": "櫅",
+                "id": "TE00039/characters/U+6AC5/U+6AC5_TE00039_0225_1_X0848_Y0802.jpg",
+                "opening": "木也",
+                "ordinal": 0,
+                "png": "efe1af31cd3458df05bc00f298f9a56a270653422d0a50ad9142342ce9d7c8ee",
+                "radical_top1": "木",
+                "reason": "木 gives exactly the botanical classification in the opening. The axle use belongs to the following sentence.",
+                "reviewer": "secondary",
+                "source": "33ebc1b6696e0f1685fa352682c7533b9e7a58826f803f3f2df634661fd89b2f",
+                "split": "test",
+                "stop": "complete",
+                "stopped_whole": true,
+                "target_seen_in_fit": true,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 3473
+              },
+              {
+                "answer": "艸也",
+                "arm": "prior",
+                "card": "7df5f984f66caedfb79dfa06",
+                "exact": false,
+                "fidelity": "none",
+                "gold_radical": "木",
+                "group": "fee2d37328caf19d7ca043522a0ce7e19b645deac386f0d96995978f9c6f719b",
+                "head": "櫅",
+                "id": "TE00039/characters/U+6AC5/U+6AC5_TE00039_0225_1_X0848_Y0802.jpg",
+                "opening": "木也",
+                "ordinal": 0,
+                "png": "c0c19d2fc7acb68480d4b09932249b270676ce55889fd35899a1b4f7b5b7e9d5",
+                "radical_top1": "木",
+                "reason": "Grass does not express the tree named in this entry.",
+                "reviewer": "secondary",
+                "source": "33ebc1b6696e0f1685fa352682c7533b9e7a58826f803f3f2df634661fd89b2f",
+                "split": "test",
+                "stop": "complete",
+                "stopped_whole": false,
+                "target_seen_in_fit": true,
+                "uncertain": false,
+                "wording_seen_in_fit": true,
+                "xu_id": 3473
+              }
+            ],
+            "loss_vs_direct": null,
+            "loss_vs_nearest": null,
+            "loss_vs_prior": null
+          },
+          "paired": {
+            "direct__nearest": {
+              "both": 0,
+              "difference": 0.08333333333333333,
+              "first": "direct",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 22,
+              "second": "nearest"
+            },
+            "direct__prior": {
+              "both": 0,
+              "difference": 0.08333333333333333,
+              "first": "direct",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 22,
+              "second": "prior"
+            },
+            "nearest__prior": {
+              "both": 0,
+              "difference": 0.0,
+              "first": "nearest",
+              "gain": 0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "loss": 0,
+              "neither": 24,
+              "second": "prior"
+            },
+            "radical__direct": {
+              "both": 2,
+              "difference": 0.0,
+              "first": "radical",
+              "gain": 0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "loss": 0,
+              "neither": 22,
+              "second": "direct"
+            },
+            "radical__nearest": {
+              "both": 0,
+              "difference": 0.08333333333333333,
+              "first": "radical",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 22,
+              "second": "nearest"
+            },
+            "radical__prior": {
+              "both": 0,
+              "difference": 0.08333333333333333,
+              "first": "radical",
+              "gain": 2,
+              "interval": [
+                0.0,
+                0.20833333333333334
+              ],
+              "loss": 0,
+              "neither": 22,
+              "second": "prior"
+            }
+          },
+          "passes": false
+        }
+      }
+    }
+  }
+}
