@@ -1,0 +1,204 @@
+{
+  "comparison_sha256": "56c4cc646f8eb1c4501f67b29b8bc8468a5e6ad81e9c7f91b19c22d4eae162ea",
+  "code_sha256": "46192529953818e9432515b26aedb5ca573b6028e3281b5b5cd3587549486e83",
+  "fit_sha256": {
+    "broad": "78660ea022777005894655d262af892ceae1937e4ec6aedd949fdfadbfa258cb",
+    "repeated": "c5fcc57070ae8cc6762dfecf0a7f7ff93988a8ac295d86200be0c9d7ebc03175"
+  },
+  "weights_sha256": {
+    "broad": "739ebcb6ecc0b9304787f0e2c94cbc3bba657249ccfb0b24b9869bef34517ec0",
+    "repeated": "68a6a18761cf0e43ca60f576f5ce924f8ef822960e4dd599529a10ad588f705c"
+  },
+  "train_population": {
+    "old": {
+      "rows": 27583,
+      "unique_heads": 9520,
+      "unique_inputs": 9520,
+      "unique_gloss_images": 24463,
+      "unknown_head_or_usage_tiles": 0,
+      "affected_inputs": 0,
+      "unsupported_target_tiles": 41,
+      "affected_targets": 26,
+      "native_target_tiles": 812928
+    },
+    "all_dictionary": {
+      "rows": 158173,
+      "unique_heads": 110520,
+      "unique_inputs": 110520,
+      "unique_gloss_images": 124431,
+      "unknown_head_or_usage_tiles": 872,
+      "affected_inputs": 849,
+      "unsupported_target_tiles": 206,
+      "affected_targets": 152,
+      "native_target_tiles": 5003704
+    },
+    "usage": {
+      "rows": 36808,
+      "unique_heads": 9520,
+      "unique_inputs": 36808,
+      "unique_gloss_images": 13324,
+      "unknown_head_or_usage_tiles": 0,
+      "affected_inputs": 0,
+      "unsupported_target_tiles": 0,
+      "affected_targets": 0,
+      "native_target_tiles": 1182148
+    },
+    "extra_distinct_unsupported_target_ink": 29
+  },
+  "initial_sha256": "04b681f39a2ad6e0fcb5987ab5bd511a25b4d53af30e647e346bffe79dfb5e66",
+  "cpu_initial_gloss_nats": {
+    "dictionary": 1.891237391301852,
+    "usage": 1.9329037604742663
+  },
+  "arms": {
+    "broad": {
+      "steps": {
+        "dictionary": 3296,
+        "usage": 824
+      },
+      "totals": {
+        "dictionary": {
+          "rows": 158173,
+          "source_events": 688635,
+          "target_events": 5161877,
+          "new_source_cells": 872,
+          "new_source_rows": 849,
+          "escape_target_cells": 206,
+          "escape_target_rows": 152,
+          "padded_source": 1170030,
+          "padded_target": 18103796,
+          "encoder_pairs": 8958900,
+          "decoder_pairs": 2192609104,
+          "cross_pairs": 134249928
+        },
+        "usage": {
+          "rows": 39552,
+          "source_events": 401301,
+          "target_events": 1307510,
+          "new_source_cells": 0,
+          "new_source_rows": 0,
+          "escape_target_cells": 0,
+          "escape_target_rows": 0,
+          "padded_source": 1256352,
+          "padded_target": 4450608,
+          "encoder_pairs": 45359808,
+          "decoder_pairs": 529222032,
+          "cross_pairs": 141997632
+        }
+      },
+      "ordered_presentations_sha256": {
+        "dictionary": "392eaa13507572fa6e1f9e566fed30faeea022ab6be512b7380cd457826ceb73",
+        "usage": "87d824425a12cd9cb111071f9f5215bbe40551e70d098690209bf76fa66b98ab"
+      },
+      "native_unknown_teacher_forced_prefix_cells": {
+        "dictionary": 180,
+        "usage": 0
+      },
+      "dictionary_cycles_and_residual": [
+        1,
+        0
+      ],
+      "unique_dictionary_indices": 158173,
+      "unique_usage_indices": 36808,
+      "schedule_sha256": "29778551cd11a24a840415f4094a6a6f9248e069ccbcbfd8190e7122f6d6d038",
+      "seconds": 66.71568675898015,
+      "cuda_seconds": 56.973770224571226,
+      "peak_gpu_reserved_bytes": 603979776,
+      "host_cgroup": {
+        "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-visual-dictionary-writer.service",
+        "memory.peak": "1613918208",
+        "memory.max": "7516192768",
+        "cpu.max": "200000 100000"
+      },
+      "cpu_final_gloss_nats": {
+        "dictionary": 1.7005471620353871,
+        "usage": 1.734604012242403
+      },
+      "cpu_minus_gpu_probe": {
+        "initial": {
+          "dictionary": -8.193865928429744e-06,
+          "usage": -6.760115756065943e-07
+        },
+        "final": {
+          "dictionary": -7.983472291250848e-06,
+          "usage": 1.666273806266716e-06
+        }
+      }
+    },
+    "repeated": {
+      "steps": {
+        "dictionary": 3296,
+        "usage": 824
+      },
+      "totals": {
+        "dictionary": {
+          "rows": 158173,
+          "source_events": 565474,
+          "target_events": 4818821,
+          "new_source_cells": 0,
+          "new_source_rows": 0,
+          "escape_target_cells": 239,
+          "escape_target_rows": 151,
+          "padded_source": 914548,
+          "padded_target": 16805963,
+          "encoder_pairs": 5412784,
+          "decoder_pairs": 1906132525,
+          "cross_pairs": 97298348
+        },
+        "usage": {
+          "rows": 39552,
+          "source_events": 401301,
+          "target_events": 1307510,
+          "new_source_cells": 0,
+          "new_source_rows": 0,
+          "escape_target_cells": 0,
+          "escape_target_rows": 0,
+          "padded_source": 1256352,
+          "padded_target": 4450608,
+          "encoder_pairs": 45359808,
+          "decoder_pairs": 529222032,
+          "cross_pairs": 141997632
+        }
+      },
+      "ordered_presentations_sha256": {
+        "dictionary": "9c492693c32f9e603c03fdae7953300fed198fa4054a2a046bb3a92cf111cf01",
+        "usage": "87d824425a12cd9cb111071f9f5215bbe40551e70d098690209bf76fa66b98ab"
+      },
+      "native_unknown_teacher_forced_prefix_cells": {
+        "dictionary": 233,
+        "usage": 0
+      },
+      "dictionary_cycles_and_residual": [
+        5,
+        20258
+      ],
+      "unique_dictionary_indices": 27583,
+      "unique_usage_indices": 36808,
+      "schedule_sha256": "f5bb75d789d13ff76c07f5055ea59711b911c765a025ddd701b97c70a54e5329",
+      "seconds": 60.7185981227085,
+      "cuda_seconds": 54.2133722743988,
+      "peak_gpu_reserved_bytes": 593494016,
+      "host_cgroup": {
+        "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-visual-dictionary-writer.service",
+        "memory.peak": "1646256128",
+        "memory.max": "7516192768",
+        "cpu.max": "200000 100000"
+      },
+      "cpu_final_gloss_nats": {
+        "dictionary": 1.644171368117917,
+        "usage": 1.6982843103460998
+      },
+      "cpu_minus_gpu_probe": {
+        "initial": {
+          "dictionary": -8.193865928429744e-06,
+          "usage": -6.760115756065943e-07
+        },
+        "final": {
+          "dictionary": -6.446594830844532e-06,
+          "usage": -8.474337772179652e-06
+        }
+      }
+    }
+  },
+  "scope": "Original TRAIN targets, opaque source rows, release pins and device ledger. The held reservation was checked by published SHA only."
+}

@@ -1,0 +1,30 @@
+{
+  "service": "ilm-visual-dictionary-writer",
+  "properties": {
+    "ExecMainPID": "4172827",
+    "CPUQuotaPerSecUSec": "2s",
+    "MemoryMax": "7516192768",
+    "MemorySwapMax": "0",
+    "ActiveState": "active",
+    "InvocationID": "4a3b49c21fe6453a9fdc0422b304a241"
+  },
+  "affinity": [
+    0,
+    1
+  ],
+  "priority_marker_pid": 4172827,
+  "locks": {
+    "artifacts/visual_dictionary_writer/owner.lock": [
+      [
+        "ADVISORY",
+        "WRITE"
+      ]
+    ],
+    "artifacts/ilm_gpu0.lock": [
+      [
+        "ADVISORY",
+        "WRITE"
+      ]
+    ]
+  }
+}
