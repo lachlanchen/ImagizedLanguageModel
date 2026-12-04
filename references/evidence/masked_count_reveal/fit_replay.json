@@ -1,0 +1,115 @@
+{
+  "fit_sha256": "e40e724e6c20a3bfff71883178d36e477d502172f1d47dec480ebba9147418f5",
+  "counts_sha256": "0985b346a5b4bffb7417344c84bbdd51d20492f98133e16f675b14f01a1fe549",
+  "runtime_sha256": "5754fef1a608bbd89b4eac5652730e169fe8840e472708e7c90366815f352965",
+  "fit_bank_sha256": "3a6cb8144579c9f9ae662101a8a837c89b9b5c636279357a53a1bd0664810788",
+  "audit_sha256": "3480f8b3d174d5734f93867fc30909de1a03794a104054d7827cff7af574b2e8",
+  "sources": [
+    "092b224965982f45856f22c9df2e876f32e89b13afa1072f9749af78e8bfc16c",
+    "97dac7b51f98ab62341eb6abe1e33b8c9f27e12b65e3554814452429917330ad",
+    "4812a2a7d5d7ecd6178fd9de292f7f62cc31877861f8c88690f1a6ca8e16929b",
+    "c67a42538ba54ff1fbfe42c106f0d338316ddd7d917c0a6ea72e536132755316",
+    "b8ee5bc66477c9981cc80faceeb35aeb100f05fa50c46fe9f102dba908f73c2c",
+    "4b58b037402fab039e72bebb926a28ec0a1093975d218a8e5f8f9e40d589d057",
+    "9f999a58475b009ad8cc35bd21cec1e828325cdc9df5adee0d5c2834a235a07c",
+    "1b3c74a5cf563cef703604b7a18940e7cb01d763cf15f52b42536e9d0f9f9394",
+    "4b6930f50ecccabd0deb527c853b876a6cce9f3aa1a6c7618cce133ba7fc7eb2",
+    "25dccacf7dd64b9255b0d538349f34e4bdebd8fa4b0a40605989f09bf0e2faea",
+    "00fed849159b186f439927ba021d43ffd3d612c5e064b5b0a41c5c3dc290d462",
+    "3108d8d84c8d13247277a2cebb21d5d0cd4a4644770fc7be55c02cf73ff0106d",
+    "7b695fea7e00297240d0c7b8cc683f77fce30671c7472d40a341d7d4fc0b1aef",
+    "4ac8af0ad67aa2362fa73c00943f11a6318d3f0d431eabd6abba08149235aed0",
+    "abbffb66c3807752a777f1a1cde09d03a836daafee3831ff7cc0b1a1625a4031",
+    "33bdb30195405ee700989068cf22716dce852b0e0b9102cadecc026761e0d52a"
+  ],
+  "fixture": {
+    "exhaustive": {
+      "infill": {
+        "orders": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        "point_masses": {
+          "aaa": "9/25",
+          "aab": "9/50",
+          "aba": "1/50",
+          "abb": "1/25",
+          "baa": "36/125",
+          "bba": "9/125",
+          "bab": "1/125",
+          "bbb": "4/125"
+        }
+      },
+      "left": {
+        "orders": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "point_masses": {
+          "aaa": "9/25",
+          "aab": "9/50",
+          "aba": "1/50",
+          "abb": "1/25",
+          "baa": "11/75",
+          "bab": "11/150",
+          "bba": "3/50",
+          "bbb": "3/25"
+        }
+      }
+    },
+    "greedy_complete_mass": "9/25",
+    "alternative_complete_mass": "19/50"
+  },
+  "fresh_cli": {
+    "infill": {
+      "answer_sha256": "61eaaf12e1ba911bd77162730f8db31a52f6abc42d078491d5d72393817a1c6a",
+      "source_sha256": "092b224965982f45856f22c9df2e876f32e89b13afa1072f9749af78e8bfc16c",
+      "complete_trace_matched": true,
+      "wall_seconds": 4.129551644437015
+    },
+    "left": {
+      "answer_sha256": "61eaaf12e1ba911bd77162730f8db31a52f6abc42d078491d5d72393817a1c6a",
+      "source_sha256": "092b224965982f45856f22c9df2e876f32e89b13afa1072f9749af78e8bfc16c",
+      "complete_trace_matched": true,
+      "wall_seconds": 4.307967158034444
+    }
+  },
+  "counts": {
+    "slots_checked": 842,
+    "surface_masses": 12077685,
+    "infill_clamped_decisions": 289,
+    "infill_senses": 34,
+    "infill_free_decisions": 89,
+    "infill_matching_free_records": 16,
+    "left_clamped_decisions": 289,
+    "left_senses": 34,
+    "left_free_decisions": 89,
+    "left_matching_free_records": 16
+  },
+  "max_abs_difference": {
+    "length_mass": 3.3306690738754696e-16,
+    "slot_mass": 1.1102230246251565e-16,
+    "unit_mass": 4.440892098500626e-16,
+    "infill_same_path_bits": 3.552713678800501e-15,
+    "infill_stopped_bits": 3.552713678800501e-15,
+    "free_modal_probability": 1.1102230246251565e-16,
+    "predicted_length_probability": 0,
+    "left_same_path_bits": 1.4210854715202004e-14,
+    "left_stopped_bits": 1.4210854715202004e-14
+  },
+  "seconds": 18.627039191313088,
+  "cpu_seconds": 9.414636527999999,
+  "memory_peak_bytes": 1045004288,
+  "swap_peak_bytes": 0
+}

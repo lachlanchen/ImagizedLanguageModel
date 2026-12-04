@@ -10,6 +10,9 @@ import math
 import os
 from pathlib import Path
 from time import perf_counter, process_time
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
@@ -269,6 +272,31 @@ def compare_page(model,tables,row,codes,counts,errors):
     return row["source"]
 
 
+def fresh_cli(model,row):
+    page = ink.source(*(row[k] for k in ink.FIELDS))
+    assert sha256(page).hexdigest()==row["source"]
+    records = {}
+    with TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        source = folder/"source.png"
+        source.write_bytes(page)
+        for mode in ("infill","left"):
+            expected = model.predict(page,mode)
+            native = expected.pop("png")
+            out = folder/mode
+            start = perf_counter()
+            stdout = subprocess.check_output([sys.executable,"-m","scripts.write_masked_count_definition",
+                                               str(source),"--mode",mode,"--out-dir",str(out)])
+            elapsed = perf_counter()-start
+            receipt = json.loads((out/"answer.json").read_bytes())
+            assert receipt==json.loads(stdout) and receipt["image_sha256"]==row["source"]
+            assert (out/"answer.png").read_bytes()==native and receipt["answer_sha256"]==sha256(native).hexdigest()
+            assert all(receipt[k]==v for k,v in expected.items())
+            records[mode] = dict(answer_sha256=receipt["answer_sha256"],source_sha256=row["source"],
+                                 complete_trace_matched=True,wall_seconds=elapsed)
+    return records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fit-sha256",required=True)
@@ -293,11 +321,14 @@ def main():
     atlas = ink.atlas("primary")
     codes = {ch:i for i,ch in enumerate(sorted(ink.ALPHABET[1:],key=lambda ch:atlas[ord(ch)-32].tobytes()))}
     counts,errors = Counter(),Counter()
-    source_hashes = [compare_page(model,tables,row,codes,counts,errors) for row in islice(data.train(),16)]
+    rows = list(islice(data.train(),16))
+    source_hashes = [compare_page(model,tables,row,codes,counts,errors) for row in rows]
+    del tables
+    cli = fresh_cli(model,rows[0])
     assert len(set(source_hashes))==16
     group=Path("/sys/fs/cgroup")/Path("/proc/self/cgroup").read_text().split("0::")[-1].strip().lstrip("/")
     report = dict(fit_sha256=args.fit_sha256, counts_sha256=fit["files"]["counts.json.gz"],runtime_sha256=runtime,
-                  fit_bank_sha256=bank,audit_sha256=pin(__file__),sources=source_hashes,fixture=fixture(),
+                  fit_bank_sha256=bank,audit_sha256=pin(__file__),sources=source_hashes,fixture=fixture(),fresh_cli=cli,
                   counts=dict(counts),max_abs_difference=dict(errors),seconds=perf_counter()-start,cpu_seconds=process_time()-cpu,
                   memory_peak_bytes=int((group/"memory.peak").read_text()),swap_peak_bytes=int((group/"memory.swap.peak").read_text()))
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
