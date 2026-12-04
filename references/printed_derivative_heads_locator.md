@@ -1,0 +1,5 @@
+# Locating the physical Ayto heading
+
+The first source-only traversal found 47 exact indexed headwords but rejected every block at its first extracted span. At entry `aardvark` (PDF page 12, block 2), the first span paints the headword in white Courier at 1.92 points. The next span paints it in dark Helvetica-Bold at 9.48 points at the same horizontal origin. The PDF supplies two text addresses for one visible head. The first traversal's preparation SHA-256 is `5f2701224eb91a3e83661371c9558dad661a05c304a601e1b7fe8e792a30683c`.
+
+For a block that starts with this index, accept the immediately following dark Helvetica-Bold span only when both stripped spellings equal the exact indexed head, the Courier span is pure white and at most 2 points, and the spans have the same left edge within 0.1 PDF point and overlapping vertical extents. Retain both addresses. The existing first-visible-span rule also admits a dark bold heading at the very start. Any other preceding text leaves the address unresolved. The original split, book order and selection stay fixed. This locator correction precedes model use and assessment.
