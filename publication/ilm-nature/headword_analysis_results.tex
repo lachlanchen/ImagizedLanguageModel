@@ -1,0 +1,16 @@
+\pageheading{Recovering a base and affix from a headword alone}
+\begin{multicols}{2}
+\section*{Which edit does the word call for?}
+The preceding experiment supplied a relation such as \emph{base} or \emph{suffix}. Here the reader saw only the printed derivative. From 7,754 training requests, it counted how many lexical families supported each change to a word edge together with its position-marked affix. It tried the longest matching contexts first and required the proposed base to occur in Princeton WordNet 3.0. A matched control could only strip a literal prefix or suffix. The older program selected its base and affix separately. Fitting the rules, recounting them and checking four command-line outputs took 12.65 seconds on one CPU core.
+\columnbreak
+\section*{Excluding prior family exposure}
+English Wiktionary supplied the analyses through Kaikki. We excluded a whole family if any of its heads or bases occurred as a head or lexical target in the older word graph's training or development data, matching spelling or glyph images. This left 349 of 699 development requests and 384 of 811 test requests. All 1,510 held requests had bases outside the 5,329 distinct training bases of the joint reader. The headwords themselves were indexed in WordNet.
+\end{multicols}
+\displayfigure{Reading_the_base_and_affix_from_one_pictured_word.pdf}{Learned spelling changes recover bases that literal stripping misses}{\textbf{a}, Exact agreement with both recorded fields. Nearest returns an older training answer. \textbf{b,c}, First gain and loss over stripping in each split after family exclusion. Each head is the original input strip. Each returned pair shows the native base and affix images, with a hyphen marking which end of the word takes the affix. The joint edit restores the final \emph{y} in \emph{drippy} and the final \emph{e} in \emph{educate}. Stripping returned no base on either request.}
+\begin{multicols}{2}
+\section*{When the analyses disagree}
+The joint reader gained 85 cases and lost eight against stripping on development, then gained 89 and lost six on test. Giving each family equal weight, the advantages were 23.2 percentage points (95\% interval 17.8--28.9) and 22.1 points (17.1--27.1). For \emph{radiobiologist}, both \emph{radiobiology} with \emph{-ist} and \emph{biologist} with \emph{radio-} offer plausible analyses. The catalogue records the prefix analysis and the joint reader chose the suffix.
+\columnbreak
+\section*{From a spelling to a dictionary clue}
+The joint reader recovered 590 of the 733 eligible analyses, compared with 430 for stripping and 222 for the older program. For all 2,694 exact method--request results across the full splits, looking up the first indexed sense of the recovered base reproduced the original four-field input image byte for byte. That fourth field defines the base. A definition of the derivative requires a separate writing assessment. \repo{references/derivative_head_assessment_result.md}{Scores, sense addresses and original images}.
+\end{multicols}

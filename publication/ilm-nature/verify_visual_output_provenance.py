@@ -725,10 +725,16 @@ def main():
     following = next(i for i, (name, _, _) in enumerate(plates) if name == "Book_order_learning") + 1
     plates.insert(following, (crossing_figure, [], crossing_figure + ".pptx"))
 
+    from scripts.figure_headword_analysis import publish as headword_figure
+    headword, headword_pixels = headword_figure()
+    following = next(i for i, (name, _, _) in enumerate(plates) if name == "Writing_a_related_word_from_its_headword") + 1
+    plates.insert(following, (headword["file"], headword["details"], headword["file"] + ".pptx"))
+    choice_pixels[headword["file"]] = headword_pixels
+
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==62, len(paper)
-        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (41,47)),plates,strict=True):
+        assert len(paper)==63, len(paper)
+        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (42,48)),plates,strict=True):
             expected=Counter()
             for i, row in enumerate(items):
                 if filename in choice_pixels:
@@ -819,8 +825,8 @@ def main():
             if filename == inclusive["file"]:
                 index[-1]["typeface_panel"] = dict(file=typeface["file"], hashes=typeface["outputs"],
                                                   original_png_instances=sum(companion.values()))
-        assert '66,987' in paper[47].get_text() and '256 pairs' in ' '.join(paper[47].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=62, e79_early_checkpoints=hash_file(crossing_receipt), oracle_account=signs["score"], hyz_topics=topics["score"], seal_gloss=seals["score"], tla_dictionary=dictionary["score"], tla_open_spelling=open_spelling["score"],
+        assert '66,987' in paper[48].get_text() and '256 pairs' in ' '.join(paper[48].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=63, headword_analysis=headword["score"], headword_strips=headword["replay"], e79_early_checkpoints=hash_file(crossing_receipt), oracle_account=signs["score"], hyz_topics=topics["score"], seal_gloss=seals["score"], tla_dictionary=dictionary["score"], tla_open_spelling=open_spelling["score"],
                 tla_phrases=phrases["score"], tla_phrase_capacity=hash_file(EVIDENCE/"tla_phrase_held_capacity/result.json"),
                 tla_phrase_costs=hash_file(EVIDENCE/"tla_phrase_accounting/result.json"),
                 tla_glossary=glossary["score"], tla_glossary_image_removal=glossary["supplement"],

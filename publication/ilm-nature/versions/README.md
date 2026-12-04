@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-04 | [610f449d](https://github.com/lachlanchen/ImagizedLanguageModel/commit/610f449d) | [Training arithmetic at matched prediction loss, 62 pages](2026-12-04-610f449d/reading.pdf) | [Typesetting source and figures](2026-12-04-610f449d/source.zip) |
 | 2026-12-04 | [67518543](https://github.com/lachlanchen/ImagizedLanguageModel/commit/67518543) | [Sign and topic reading on Huayuanzhuang accounts, 61 pages](2026-12-04-67518543/reading.pdf) | [Typesetting source and figures](2026-12-04-67518543/source.zip) |
 | 2026-12-04 | [87716973](https://github.com/lachlanchen/ImagizedLanguageModel/commit/87716973) | [Visual lookup of Xu Shen’s seal glosses, 59 pages](2026-12-04-87716973/reading.pdf) | [Typesetting source and figures](2026-12-04-87716973/source.zip) |
 | 2026-12-04 | [2f0c7f61](https://github.com/lachlanchen/ImagizedLanguageModel/commit/2f0c7f61) | [Retrospective Egyptian dictionary reading, 58 pages](2026-12-04-2f0c7f61/reading.pdf) | [Typesetting source and figures](2026-12-04-2f0c7f61/source.zip) |
