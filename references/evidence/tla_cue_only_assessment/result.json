@@ -1,0 +1,133 @@
+{
+  "ballot_sha256": "fabe0d26dbfa436f7aea018f20cfed98ab2c7044581510af4b1df674963072ce",
+  "files": {
+    "judgments.jsonl.gz": "a175a4a0f824e4a9994a30692061d282a5f007ba203693aad55f92a0728043bd",
+    "packet_seal.json": "33dab351550901602fa0f44e2e2dd16ffb1146d11d3948245503fb637e42732f",
+    "specimens.json": "eba25d0c60178e3c409fe6bf7fe572cb91b8979b56ece09db479bcb75609d49c",
+    "specimens.zip": "871085454c130e85b5856cb3099eca176a99709b8b43635749c36122a468b454"
+  },
+  "pooled_delta": 0.03125,
+  "splits": {
+    "dev": {
+      "arms": {
+        "full": {
+          "partial_or_whole": 5,
+          "stops": {
+            "eos": 16
+          },
+          "uncertain": 1,
+          "visible": {
+            "none": 11,
+            "partial": 5
+          },
+          "whole": 0
+        },
+        "relay": {
+          "partial_or_whole": 6,
+          "stops": {
+            "eos": 16
+          },
+          "uncertain": 0,
+          "visible": {
+            "none": 10,
+            "partial": 5,
+            "whole": 1
+          },
+          "whole": 1
+        }
+      },
+      "delta": 0.0625,
+      "first": {
+        "first_gain": "tla:earlier_egyptian:1715",
+        "first_loss": null
+      },
+      "identical_replies": 0,
+      "interval": [
+        0.0,
+        0.1875
+      ],
+      "n": 16,
+      "pairs": {
+        "common": 0,
+        "gains": 1,
+        "losses": 0,
+        "neither": 15
+      },
+      "repeat_agreement": {
+        "fidelity": {
+          "agreement": 0.9375,
+          "equal": 15,
+          "kappa": 0.8620689655172413,
+          "n": 16
+        },
+        "stopped_whole": {
+          "agreement": 1.0,
+          "equal": 16,
+          "kappa": null,
+          "n": 16
+        }
+      }
+    },
+    "test": {
+      "arms": {
+        "full": {
+          "partial_or_whole": 6,
+          "stops": {
+            "cap": 1,
+            "eos": 15
+          },
+          "uncertain": 0,
+          "visible": {
+            "none": 10,
+            "partial": 6
+          },
+          "whole": 0
+        },
+        "relay": {
+          "partial_or_whole": 5,
+          "stops": {
+            "cap": 1,
+            "eos": 15
+          },
+          "uncertain": 1,
+          "visible": {
+            "none": 11,
+            "partial": 5
+          },
+          "whole": 0
+        }
+      },
+      "delta": 0.0,
+      "first": {
+        "first_gain": null,
+        "first_loss": null
+      },
+      "identical_replies": 0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "n": 16,
+      "pairs": {
+        "common": 0,
+        "gains": 0,
+        "losses": 0,
+        "neither": 16
+      },
+      "repeat_agreement": {
+        "fidelity": {
+          "agreement": 1.0,
+          "equal": 16,
+          "kappa": 1.0,
+          "n": 16
+        },
+        "stopped_whole": {
+          "agreement": 1.0,
+          "equal": 16,
+          "kappa": null,
+          "n": 16
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "dev": {
+    "first_gain": {
+      "case": {
+        "arms": {
+          "full": {
+            "http_member": "dev/15/context.http",
+            "png": "c4adf0e5f38f156193a680704dd34ad4e6ca984ebf6889475099fbe671b8b6e7",
+            "request_member": "dev/15/context.request.json",
+            "stop": "eos",
+            "stored_fit_wording": false,
+            "text": "Tausend Brote, Tausend Bier, Tausend Rinder, Tausend Graugänse, Alabastergefäß, Tausend Kleider, Tausend Vögel, Tausend Vögel, Tausend Vögel, Tausend Vögel, Tausend Vögel.",
+            "utf8_sha256": "390932f13e1733c66ed64a2a27988e4cf4be264bc34ce4c09477899ebeead2b3"
+          },
+          "relay": {
+            "http_member": "dev/15/relay.http",
+            "png": "c4007047c9cf0bac109315dc8d24ba440c252f96bcf138731cb14e7ca2a2c61c",
+            "request_member": "dev/15/relay.request.json",
+            "stop": "eos",
+            "text": "Tausend Brote, Tausend Bier, Tausend Rinder, Tausend Graugänse, Tausend Alabastergefäße, Tausend Kleider, Tausend Vögel, Tausend Vögel, Tausend Vögel, Tausend Vögel, Tausend Vögel."
+          }
+        },
+        "component": "tla:earlier_egyptian:1712",
+        "corpus": "earlier_egyptian",
+        "id": "tla:earlier_egyptian:1715",
+        "references": [
+          {
+            "corpus": "earlier_egyptian",
+            "id": "tla:earlier_egyptian:1715",
+            "row": 1715,
+            "text": "Tausend an Brot, tausend an Bier, tausend an Rind, tausend an Graugans, tausend an Alabaster, tausend an Kleidung, fünftausend an Geflügel."
+          }
+        ],
+        "row": 1715,
+        "source": "1c5588094c269de56b57c0aa7dfd6ac6d6582d528cea620516e0bbfab3889d0a",
+        "split": "dev"
+      },
+      "members": {
+        "full": "dev/first_gain/full.png",
+        "relay": "dev/first_gain/relay.png",
+        "source": "dev/first_gain/source.png"
+      },
+      "votes": {
+        "full": {
+          "arm": "full",
+          "card": "b4aa80aa21dbdc17a136e168",
+          "component": "tla:earlier_egyptian:1712",
+          "fidelity": "partial",
+          "id": "tla:earlier_egyptian:1715",
+          "intelligible": true,
+          "png": "c4adf0e5f38f156193a680704dd34ad4e6ca984ebf6889475099fbe671b8b6e7",
+          "reason": "The bread, beer, cattle, geese and clothes have their thousands, and the five bird entries add to five thousand. The alabaster vessel lacks its thousand.",
+          "split": "dev",
+          "stop": "eos",
+          "stopped_whole": false,
+          "uncertain": false
+        },
+        "relay": {
+          "arm": "relay",
+          "card": "8bda419475ace9aaa87224ad",
+          "component": "tla:earlier_egyptian:1712",
+          "fidelity": "whole",
+          "id": "tla:earlier_egyptian:1715",
+          "intelligible": true,
+          "png": "c4007047c9cf0bac109315dc8d24ba440c252f96bcf138731cb14e7ca2a2c61c",
+          "reason": "It enumerates the six thousand-unit categories, including greylag geese and alabaster goods. The last five thousands of birds together give the required five thousand fowl.",
+          "split": "dev",
+          "stop": "eos",
+          "stopped_whole": true,
+          "uncertain": false
+        }
+      }
+    },
+    "first_loss": null
+  },
+  "test": {
+    "first_gain": null,
+    "first_loss": null
+  }
+}
