@@ -7343,6 +7343,166 @@
    "doc": "All oracle choices are strictly correct and every actual logit changes by at most one. Even the mean margin on the three *ink* positions can exceed the worst pairwise perturbation (two) by an arbitrary amount. Pooling positions gives identical score sums for every glyph and EOS. The actual unique greedy choices nevertheless exchange the first two glyphs before emitting EOS at the right time.",
    "statement": "theorem pooled_margin_loses_order (M : ℝ) : ∃ K : ℝ, (∀ j, 0 < height K j) ∧ (∀ j b, b ≠ intended j → rows intended K j (intended j) - rows intended K j b = height K j) ∧ M + 2 < (height K 0 + height K 1 + height K 2) / 3 ∧ (∀ j a, |rows exchanged K j a - rows intended K j a| ≤ 1) ∧ (∀ a, ∑ j, rows exchanged K j a = ∑ j, rows intended K j a) ∧ (∀ j b, b ≠ exchanged j → rows exchanged K j b < rows exchanged K j (exchanged j)) ∧ RetrievedTranslation.stopped (fun p => intended (slot p.length)) [] 3 = some [0,1,2] ∧ RetrievedTranslation.stopped (fun p => exchanged (slot p.length)) [] 3 = some [1,0",
    "audited": true
+  },
+  {
+   "id": "batch_size",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "The number selected is the active count less the registered mask quota, with natural subtraction also covering a canvas already below that quota.",
+   "statement": "theorem batch_size (w : Writer n A) (r : ℕ) (s : Canvas n A) : let m",
+   "audited": true
+  },
+  {
+   "id": "fourth_pass_full",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem fourth_pass_full (w : Writer n A) (i : Fin n) : state w 4 i = some (finalChoice w i)",
+   "audited": true
+  },
+  {
+   "id": "commitment_persists",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "Every previously committed pair, including its physical gap, is immutable.",
+   "statement": "theorem commitment_persists (w : Writer n A) {k r : ℕ} (h : k ≤ r) {i : Fin n} {a : A} (fixed : state w k i = some a) : state w r i = some a",
+   "audited": true
+  },
+  {
+   "id": "selected_slots_iff",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "Agreement on any chosen set of slots through the final pass is equivalent to agreement at the instant each of those slots is first committed.",
+   "statement": "theorem selected_slots_iff (w : Writer n A) (needed : Fin n → Prop) (ref : Fin n → A) : (∀ i, needed i → finalChoice w i = ref i) ↔ ∀ r < 4, ∀ i, needed i → state w r i = none → (3 ≤ r ∨ i ∈ batch w r (state w r)) → w.propose r (state w r) i = ref i",
+   "audited": true
+  },
+  {
+   "id": "exact_of_commit_margins",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "Strict margins are sufficient under any first-max tie convention. Winners are required only for newly committed, observable slots on the actual canvas.",
+   "statement": "theorem exact_of_commit_margins (w : Writer n A) (needed : Fin n → Prop) (ref : Fin n → A) (accept : (Fin n → A) → Prop) (enough : ∀ x, (∀ i, needed i → x i = ref i) → accept x) (score : ℕ → Canvas n A → Fin n → A → ℝ) (best : ∀ r s i a, score r s i a ≤ score r s i (w.propose r s i)) (lead : ∀ r < 4, ∀ i, needed i → state w r i = none → (3 ≤ r ∨ i ∈ batch w r (state w r)) → ∀ b ≠ ref i, score r (state w r) i b < score r (state w r) i (ref i)) : accept (finalChoice w)",
+   "audited": true
+  },
+  {
+   "id": "word_gap_lead",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "Strict leads in the two heads imply a strict lead for their summed score, even against a rival that shares one of the two components.",
+   "statement": "theorem word_gap_lead {W G : Type*} (u : W → ℝ) (v : G → ℝ) (a : W) (b : G) (hu : ∀ x ≠ a, u x < u a) (hv : ∀ y ≠ b, v y < v b) (p : W × G) (h : p ≠ (a,b)) : u p.1 + v p.2 < u a + v b",
+   "audited": true
+  },
+  {
+   "id": "word_gap_majorities",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "A separately normalized majority in each head is one measurable way to certify the two strict component winners; it is stronger than necessary.",
+   "statement": "theorem word_gap_majorities {W G : Type*} [Fintype W] [Fintype G] [DecidableEq W] [DecidableEq G] (u : W → ℝ) (v : G → ℝ) (hu : ∀ x, 0 ≤ u x) (hv : ∀ y, 0 ≤ v y) (su : ∑ x, u x = 1) (sv : ∑ y, v y = 1) (a : W) (b : G) (ma : 1 / 2 < u a) (mb : 1 / 2 < v b) : (∀ x ≠ a, u x < u a) ∧ (∀ y ≠ b, v y < v b)",
+   "audited": true
+  },
+  {
+   "id": "viable_antitone",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem viable_antitone (w : Writer n A) (accept : (Fin n → A) → Prop) {k r : ℕ} (h : k ≤ r) : Viable accept (state w r) → Viable accept (state w k)",
+   "audited": true
+  },
+  {
+   "id": "viable_empty",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem viable_empty (w : Writer n A) (accept : (Fin n → A) → Prop) : Viable accept (state w 0) ↔ ∃ x, accept x",
+   "audited": true
+  },
+  {
+   "id": "viable_full",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem viable_full (w : Writer n A) (accept : (Fin n → A) → Prop) : Viable accept (state w 4) ↔ accept (finalChoice w)",
+   "audited": true
+  },
+  {
+   "id": "incompatible_commit_prevents_repair",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "An observed commitment rules out the whole image if every rendering of it requires a different pair at that slot. A disagreement with just one chosen segmentation does not meet this hypothesis.",
+   "statement": "theorem incompatible_commit_prevents_repair (w : Writer n A) (accept : (Fin n → A) → Prop) {r : ℕ} (hr : r ≤ 4) {i : Fin n} {a : A} (committed : state w r i = some a) (excluded : ∀ x, accept x → x i ≠ a) : ¬accept (finalChoice w)",
+   "audited": true
+  },
+  {
+   "id": "first_loss_iff",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem first_loss_iff (w : Writer n A) (accept : (Fin n → A) → Prop) : (∃ x, accept x) ∧ ¬ accept (finalChoice w) ↔ ∃! r, FirstLoss w accept r",
+   "audited": true
+  },
+  {
+   "id": "stopped_image_iff",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem stopped_image_iff (word : W → List X) (gap : G → List X) (cap : ℕ) (slots : List (Action W G)) (t : List X) : stoppedImage word gap cap slots = some t ↔ draw word gap slots = some t ∧ t.length ≤ cap",
+   "audited": true
+  },
+  {
+   "id": "draw_through_eos",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "Once the target word/gap pairs and its EOS gap are right, any slots allocated after that EOS are invisible, including independently wrong pairs.",
+   "statement": "theorem draw_through_eos (word : W → List X) (gap : G → List X) (words : List (W × G)) (endGap : G) (suffix : List (Action W G)) : draw word gap (words.map (fun p => (some p.1,p.2)) ++ (none,endGap) :: suffix) = some (targetInk word gap words endGap)",
+   "audited": true
+  },
+  {
+   "id": "native_exact_of_margins",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "Concrete reference certificate at the actual predicted width. When the length head is exact, the reference consists of all word slots and one EOS. The same proof works with extra allocated slots following that EOS.",
+   "statement": "theorem native_exact_of_margins (w : Writer n (Action W G)) (word : W → List X) (gap : G → List X) (cap : ℕ) (words : List (W × G)) (endGap : G) (fits : (targetInk word gap words endGap).length ≤ cap) (ref : Fin n → Action W G) (suffix : List (Action W G)) (layout : List.ofFn ref = words.map (fun p => (some p.1,p.2)) ++ (none,endGap) :: suffix) (score : ℕ → Canvas n (Action W G) → Fin n → Action W G → ℝ) (best : ∀ r s i a, score r s i a ≤ score r s i (w.propose r s i)) (lead : ∀ r < 4, ∀ i : Fin n, i.val ≤ words.length → state w r i = none → (3 ≤ r ∨ i ∈ batch w r (state w r)) → ∀ b ≠ ref i, s",
+   "audited": true
+  },
+  {
+   "id": "commitment_ceilings",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "Count distinct row indices. Bound stopped successes by completions consistent with each observed commitment batch, then by unrestricted assignments at the predicted length, then by the same finite vocabulary across allowable lengths. Acceptance can test the actual stopped physical image, including its cap.",
+   "statement": "theorem commitment_ceilings {I : Type*} (rows : Finset I) (widths : Finset ℕ) (width observed : I → ℕ) (w : ∀ i, Writer (width i) A) (accept : ∀ (_ : I) (k : ℕ), (Fin k → A) → Prop) (hw : ∀ i ∈ rows, width i ∈ widths) (hr : ∀ i ∈ rows, observed i ≤ 4) : let pred",
+   "audited": true
+  },
+  {
+   "id": "decomposition_step",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "Native decomposition oracle, one remaining slot at a time. A fixed slot may use only its logged pair. EOS must paint exactly the remaining target with its gap. A word consumes its gap and whole run, possibly with zero gap, then the same test recurs on the suffix. With zero slots, draw [] fails. Apply the cell cap once to the total target via stopped_image_iff.",
+   "statement": "theorem decomposition_step (word : W → List X) (gap : G → List X) (s : Canvas (n+1) (Action W G)) (t : List X) : Viable (fun x => draw word gap (List.ofFn x) = some t) s ↔ ∃ a : Action W G, (∀ b, s 0 = some b → a = b) ∧ match a.1 with | none => gap a.2 = t | some w => ∃ rest, gap a.2 ++ word w ++ rest = t ∧ Viable (fun x => draw word gap (List.ofFn x) = some rest) (fun i => s i.succ)",
+   "audited": true
+  },
+  {
+   "id": "decomposition_exhausted",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "With no remaining slot, even an empty unread suffix cannot obtain an EOS.",
+   "statement": "theorem decomposition_exhausted (word : W → List X) (gap : G → List X) (s : Canvas 0 (Action W G)) (t : List X) : ¬Viable (fun x => draw word gap (List.ofFn x) = some t) s",
+   "audited": true
+  },
+  {
+   "id": "fused_prototypes_stop_exactly",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "Two one-cell prototypes with zero intervening gap paint a two-cell word unavailable as a single prototype. An extra post-EOS slot is harmless and the one-cell EOS gap is part of the target, which lands exactly at the cap.",
+   "statement": "theorem fused_prototypes_stop_exactly : let word : Bool → List ℕ",
+   "audited": true
+  },
+  {
+   "id": "deferred_stop_repairs",
+   "module": "MaskedWord",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem deferred_stop_repairs : let ink",
+   "audited": true
   }
  ],
  "edges": [
@@ -9425,9 +9585,81 @@
   {
    "source": "lead_of_oscillation",
    "target": "exact_of_observed_oscillation"
+  },
+  {
+   "source": "commitment_persists",
+   "target": "selected_slots_iff"
+  },
+  {
+   "source": "fourth_pass_full",
+   "target": "selected_slots_iff"
+  },
+  {
+   "source": "selected_slots_iff",
+   "target": "exact_of_commit_margins"
+  },
+  {
+   "source": "minority_lt",
+   "target": "word_gap_majorities"
+  },
+  {
+   "source": "commitment_persists",
+   "target": "viable_antitone"
+  },
+  {
+   "source": "fourth_pass_full",
+   "target": "viable_full"
+  },
+  {
+   "source": "viable_antitone",
+   "target": "incompatible_commit_prevents_repair"
+  },
+  {
+   "source": "viable_full",
+   "target": "incompatible_commit_prevents_repair"
+  },
+  {
+   "source": "viable_antitone",
+   "target": "first_loss_iff"
+  },
+  {
+   "source": "viable_empty",
+   "target": "first_loss_iff"
+  },
+  {
+   "source": "viable_full",
+   "target": "first_loss_iff"
+  },
+  {
+   "source": "draw_through_eos",
+   "target": "native_exact_of_margins"
+  },
+  {
+   "source": "exact_of_commit_margins",
+   "target": "native_exact_of_margins"
+  },
+  {
+   "source": "stopped_image_iff",
+   "target": "native_exact_of_margins"
+  },
+  {
+   "source": "viable_antitone",
+   "target": "commitment_ceilings"
+  },
+  {
+   "source": "viable_full",
+   "target": "commitment_ceilings"
+  },
+  {
+   "source": "commitment_persists",
+   "target": "deferred_stop_repairs"
+  },
+  {
+   "source": "fourth_pass_full",
+   "target": "deferred_stop_repairs"
   }
  ],
- "audited": 918,
+ "audited": 938,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -9496,6 +9728,7 @@
   "WordFrame",
   "GlossTransfer",
   "RetrievedTranslation",
-  "OrderedBlock"
+  "OrderedBlock",
+  "MaskedWord"
  ]
 }
