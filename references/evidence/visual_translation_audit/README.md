@@ -7,3 +7,16 @@ The registered loss compares each predicted sentence vector with every assigned 
 The fixed 128-row fit probe gave mean true-translation cosine 0.7782 for the genuine student and 0.6306 for the permuted student on CPU. Their mean native glyph NLLs were 0.6967 and 0.8334. The comparison uses the terminal parameters. The same CPU replay also reproduced the seeded initial state and its probe. These values describe fit behavior; assessing translation requires the reserved sources. [Per-arm measurements and numerical drift](training.json)
 
 The packaged retrieval memory had exactly the same 59,898 source IDs, Chinese ink sequences and English ink sequences as the fit API, in the same order. Each of its 45,040 distinct English images retained the original ID of its first fit occurrence. Every packaged float16 vector equalled that row’s sealed float32 teacher vector after conversion to float16. Both students used the original float32 vectors during training. [Memory receipt](memory.json) · [Memory recount](../../../scripts/audit_visual_translation_memory.py)
+
+## Source-PNG inference replay
+
+Twelve fresh CPU CLI processes reproduced the archived PNG bytes, lengths, stops and complete traces for all six arms on the first source of each domain. The exchanged arm used the next source in the same domain through the ordinary hybrid CLI. The table gives drawn glyph counts. EOS denotes a model stop. The two whole-image retrievals end at the copied image boundary. This checks the two fixed cases against the complete 256-source emission freeze. [Per-output hashes and traces](cli.json) · [Replay code](../../../scripts/replay_visual_sentence_translation.py) · [Frozen generation](../visual_sentence_translation/freeze.json)
+
+| Arm | First Tatoeba source | First Kaikki source | Stop on both |
+|---|---:|---:|---|
+| Genuine free | 32 | 19 | EOS |
+| Permuted free | 42 | 27 | EOS |
+| Hybrid | 47 | 27 | EOS |
+| Lexical retrieval | 36 | 12 | Copied end |
+| Nearest vector retrieval | 40 | 34 | Copied end |
+| Exchanged source | 23 | 59 | EOS |
