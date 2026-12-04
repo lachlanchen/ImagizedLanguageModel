@@ -1,0 +1,662 @@
+{
+  "agreement": {
+    "all": {
+      "agreement": 0.9935897435897436,
+      "equal": 155,
+      "kappa": 0.9835164835164835,
+      "n": 156,
+      "whole_equal": 156
+    },
+    "dev": {
+      "agreement": 1.0,
+      "equal": 79,
+      "kappa": 1.0,
+      "n": 79,
+      "whole_equal": 79
+    },
+    "test": {
+      "agreement": 0.987012987012987,
+      "equal": 76,
+      "kappa": 0.9599375650364204,
+      "n": 77,
+      "whole_equal": 77
+    }
+  },
+  "cohort": 48,
+  "files": {
+    "judgments.jsonl.gz": "51c39ebb67d284d3cd1a80968e564bf8c299cae0d053bd8ed86a046a421ace90",
+    "packet_seal.json": "d8800101eed7d60d5b88c3f728e5249e9b18c4f0d9fc82a19d32a7e559f1d7af",
+    "primary.ballot.json": "24b7d16bd67a352b9f7f48e77cccc7ee8eeddd44bb02dc4bef5912c47012eada",
+    "secondary.ballot.json": "ffb2481e5a0aa2c4a8028104dccdae49b61896717ffb61b411c2e962a4749312"
+  },
+  "inputs": {
+    "references/evidence/seal_gloss_cost/pairs.jsonl.gz": "6bff51116d432b061b6b7ca4b56bb46169d681a7341aadbabf2c3398b731b611",
+    "references/evidence/seal_gloss_cost/result.json": "d17e1530123a01ac671f72db107b3a78e7b290da228e8765058fcbd8f66119e2",
+    "references/evidence/seal_gloss_qwen/freeze.json": "6602b5f759a304686b74e752857821ad47ac533b6c5a26499cfb5c1c516c1b9f",
+    "references/evidence/seal_gloss_qwen/reservation.json": "a452c33368392d8b4a04c3666acec38e975696642b12d064642e1b113ab81a0e",
+    "references/evidence/shuowen_seal_gloss/freeze.json": "abc5c21b05a3fc0a554ac1d015837fa31f7bab682fac1c4a51c8203cf439162d",
+    "references/evidence/shuowen_seal_gloss_assessment/result.json": "146c1c54608b3033a44b77a053c7a886bfbd19c32030316958eb16b706c27f13",
+    "references/seal_gloss_meaning_assessment_protocol.md": "59ac36ef1e210a28b1e0a56a3727c086f8273e854ac70be93d73e9a2ab2ae137"
+  },
+  "judgments": 384,
+  "reviewers": {
+    "primary": {
+      "ballot": "24b7d16bd67a352b9f7f48e77cccc7ee8eeddd44bb02dc4bef5912c47012eada",
+      "familiarity": "I am a language model with reading knowledge of Classical Chinese and general familiarity with Shuowen jiezi glossing conventions. I have no prior role in this assessment. Before receiving the packet I had seen general project instructions, and had not reviewed these cases, replies, other readers' ballots, or scores. I used the supplied entries, catalogue heads, rubric and original seal crops. I have no verified familiarity with this particular edition or scan set and cannot rule out exposure to individual entries during model training. Rare technical terms, species names and independent paleographic identification are limits of my judgment. I used the supplied catalogue identifications.",
+      "splits": {
+        "dev": {
+          "arms": {
+            "closed_learned": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 0,
+              "n": 24,
+              "stopped_whole": 0,
+              "uncertain": 2,
+              "upgrades": 0,
+              "visible": {
+                "none": 22,
+                "partial": 2
+              }
+            },
+            "open_learned": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 16,
+              "n": 24,
+              "stopped_whole": 16,
+              "uncertain": 1,
+              "upgrades": 0,
+              "visible": {
+                "none": 7,
+                "partial": 1,
+                "whole": 16
+              }
+            },
+            "open_optical": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": [
+                  "TE00039/characters/U+798E/U+798E_TE00039_0003_1_X3254_Y0794.jpg"
+                ]
+              },
+              "downgrades": 0,
+              "literal": 5,
+              "n": 24,
+              "stopped_whole": 6,
+              "uncertain": 2,
+              "upgrades": 1,
+              "visible": {
+                "none": 17,
+                "partial": 1,
+                "whole": 6
+              }
+            },
+            "qwen": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 0,
+              "n": 24,
+              "stopped_whole": 0,
+              "uncertain": 3,
+              "upgrades": 0,
+              "visible": {
+                "none": 21,
+                "partial": 3
+              }
+            }
+          },
+          "paired": {
+            "closed_learned__qwen": {
+              "both": 0,
+              "difference": 0.0,
+              "first": "closed_learned",
+              "first_only": 0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "neither": 24,
+              "second": "qwen",
+              "second_only": 0
+            },
+            "open_learned__closed_learned": {
+              "both": 0,
+              "difference": 0.6666666666666666,
+              "first": "open_learned",
+              "first_only": 16,
+              "interval": [
+                0.4583333333333333,
+                0.8333333333333334
+              ],
+              "neither": 8,
+              "second": "closed_learned",
+              "second_only": 0
+            },
+            "open_learned__open_optical": {
+              "both": 6,
+              "difference": 0.4166666666666667,
+              "first": "open_learned",
+              "first_only": 10,
+              "interval": [
+                0.20833333333333334,
+                0.625
+              ],
+              "neither": 8,
+              "second": "open_optical",
+              "second_only": 0
+            },
+            "open_learned__qwen": {
+              "both": 0,
+              "difference": 0.6666666666666666,
+              "first": "open_learned",
+              "first_only": 16,
+              "interval": [
+                0.4583333333333333,
+                0.8333333333333334
+              ],
+              "neither": 8,
+              "second": "qwen",
+              "second_only": 0
+            },
+            "open_optical__closed_learned": {
+              "both": 0,
+              "difference": 0.25,
+              "first": "open_optical",
+              "first_only": 6,
+              "interval": [
+                0.08333333333333333,
+                0.4166666666666667
+              ],
+              "neither": 18,
+              "second": "closed_learned",
+              "second_only": 0
+            },
+            "open_optical__qwen": {
+              "both": 0,
+              "difference": 0.25,
+              "first": "open_optical",
+              "first_only": 6,
+              "interval": [
+                0.08333333333333333,
+                0.4166666666666667
+              ],
+              "neither": 18,
+              "second": "qwen",
+              "second_only": 0
+            }
+          }
+        },
+        "test": {
+          "arms": {
+            "closed_learned": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 0,
+              "n": 24,
+              "stopped_whole": 0,
+              "uncertain": 1,
+              "upgrades": 0,
+              "visible": {
+                "none": 24
+              }
+            },
+            "open_learned": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 13,
+              "n": 24,
+              "stopped_whole": 13,
+              "uncertain": 1,
+              "upgrades": 0,
+              "visible": {
+                "none": 11,
+                "whole": 13
+              }
+            },
+            "open_optical": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 5,
+              "n": 24,
+              "stopped_whole": 5,
+              "uncertain": 2,
+              "upgrades": 0,
+              "visible": {
+                "none": 19,
+                "whole": 5
+              }
+            },
+            "qwen": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": [
+                  "TE00039/characters/U+89AA/U+89AA_TE00039_0344_1_X0895_Y0801.jpg",
+                  "TE00039/characters/U+79A0/U+79A0_TE00039_0003_1_X3414_Y0805.jpg"
+                ]
+              },
+              "downgrades": 0,
+              "literal": 0,
+              "n": 24,
+              "stopped_whole": 2,
+              "uncertain": 2,
+              "upgrades": 2,
+              "visible": {
+                "none": 22,
+                "whole": 2
+              }
+            }
+          },
+          "paired": {
+            "closed_learned__qwen": {
+              "both": 0,
+              "difference": -0.08333333333333333,
+              "first": "closed_learned",
+              "first_only": 0,
+              "interval": [
+                -0.20833333333333334,
+                0.0
+              ],
+              "neither": 22,
+              "second": "qwen",
+              "second_only": 2
+            },
+            "open_learned__closed_learned": {
+              "both": 0,
+              "difference": 0.5416666666666666,
+              "first": "open_learned",
+              "first_only": 13,
+              "interval": [
+                0.3333333333333333,
+                0.75
+              ],
+              "neither": 11,
+              "second": "closed_learned",
+              "second_only": 0
+            },
+            "open_learned__open_optical": {
+              "both": 5,
+              "difference": 0.3333333333333333,
+              "first": "open_learned",
+              "first_only": 8,
+              "interval": [
+                0.16666666666666666,
+                0.5416666666666666
+              ],
+              "neither": 11,
+              "second": "open_optical",
+              "second_only": 0
+            },
+            "open_learned__qwen": {
+              "both": 2,
+              "difference": 0.4583333333333333,
+              "first": "open_learned",
+              "first_only": 11,
+              "interval": [
+                0.25,
+                0.6666666666666666
+              ],
+              "neither": 11,
+              "second": "qwen",
+              "second_only": 0
+            },
+            "open_optical__closed_learned": {
+              "both": 0,
+              "difference": 0.20833333333333334,
+              "first": "open_optical",
+              "first_only": 5,
+              "interval": [
+                0.041666666666666664,
+                0.375
+              ],
+              "neither": 19,
+              "second": "closed_learned",
+              "second_only": 0
+            },
+            "open_optical__qwen": {
+              "both": 1,
+              "difference": 0.125,
+              "first": "open_optical",
+              "first_only": 4,
+              "interval": [
+                -0.041666666666666664,
+                0.2916666666666667
+              ],
+              "neither": 18,
+              "second": "qwen",
+              "second_only": 1
+            }
+          }
+        }
+      }
+    },
+    "secondary": {
+      "ballot": "ffb2481e5a0aa2c4a8028104dccdae49b61896717ffb61b411c2e962a4749312",
+      "familiarity": "I am a language model able to read Classical Chinese and familiar with the general entry conventions of Xu Shen’s Shuowen jiezi. I have no known earlier study or grading role and no known prior access to these particular cases. I saw general project instructions before receiving the packet. I used only my assigned packet and its original JPEG crops for these judgments. I had no access during the assessment to other ballots, scores or identification of the anonymous replies. I cannot establish whether particular entries or the Xu Xuan recension occurred in pretraining. My familiarity with uncommon graphs and technical senses is uneven, and I relied on the provided catalogue heads and transcription for identification. This is a model assessment, without specialist human palaeographic verification.",
+      "splits": {
+        "dev": {
+          "arms": {
+            "closed_learned": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 0,
+              "n": 24,
+              "stopped_whole": 0,
+              "uncertain": 1,
+              "upgrades": 0,
+              "visible": {
+                "none": 22,
+                "partial": 2
+              }
+            },
+            "open_learned": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 16,
+              "n": 24,
+              "stopped_whole": 16,
+              "uncertain": 0,
+              "upgrades": 0,
+              "visible": {
+                "none": 7,
+                "partial": 1,
+                "whole": 16
+              }
+            },
+            "open_optical": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": [
+                  "TE00039/characters/U+798E/U+798E_TE00039_0003_1_X3254_Y0794.jpg"
+                ]
+              },
+              "downgrades": 0,
+              "literal": 5,
+              "n": 24,
+              "stopped_whole": 6,
+              "uncertain": 2,
+              "upgrades": 1,
+              "visible": {
+                "none": 17,
+                "partial": 1,
+                "whole": 6
+              }
+            },
+            "qwen": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 0,
+              "n": 24,
+              "stopped_whole": 0,
+              "uncertain": 2,
+              "upgrades": 0,
+              "visible": {
+                "none": 21,
+                "partial": 3
+              }
+            }
+          },
+          "paired": {
+            "closed_learned__qwen": {
+              "both": 0,
+              "difference": 0.0,
+              "first": "closed_learned",
+              "first_only": 0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "neither": 24,
+              "second": "qwen",
+              "second_only": 0
+            },
+            "open_learned__closed_learned": {
+              "both": 0,
+              "difference": 0.6666666666666666,
+              "first": "open_learned",
+              "first_only": 16,
+              "interval": [
+                0.4583333333333333,
+                0.8333333333333334
+              ],
+              "neither": 8,
+              "second": "closed_learned",
+              "second_only": 0
+            },
+            "open_learned__open_optical": {
+              "both": 6,
+              "difference": 0.4166666666666667,
+              "first": "open_learned",
+              "first_only": 10,
+              "interval": [
+                0.20833333333333334,
+                0.625
+              ],
+              "neither": 8,
+              "second": "open_optical",
+              "second_only": 0
+            },
+            "open_learned__qwen": {
+              "both": 0,
+              "difference": 0.6666666666666666,
+              "first": "open_learned",
+              "first_only": 16,
+              "interval": [
+                0.4583333333333333,
+                0.8333333333333334
+              ],
+              "neither": 8,
+              "second": "qwen",
+              "second_only": 0
+            },
+            "open_optical__closed_learned": {
+              "both": 0,
+              "difference": 0.25,
+              "first": "open_optical",
+              "first_only": 6,
+              "interval": [
+                0.08333333333333333,
+                0.4166666666666667
+              ],
+              "neither": 18,
+              "second": "closed_learned",
+              "second_only": 0
+            },
+            "open_optical__qwen": {
+              "both": 0,
+              "difference": 0.25,
+              "first": "open_optical",
+              "first_only": 6,
+              "interval": [
+                0.08333333333333333,
+                0.4166666666666667
+              ],
+              "neither": 18,
+              "second": "qwen",
+              "second_only": 0
+            }
+          }
+        },
+        "test": {
+          "arms": {
+            "closed_learned": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 0,
+              "n": 24,
+              "stopped_whole": 0,
+              "uncertain": 1,
+              "upgrades": 0,
+              "visible": {
+                "none": 24
+              }
+            },
+            "open_learned": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 13,
+              "n": 24,
+              "stopped_whole": 13,
+              "uncertain": 0,
+              "upgrades": 0,
+              "visible": {
+                "none": 11,
+                "whole": 13
+              }
+            },
+            "open_optical": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": []
+              },
+              "downgrades": 0,
+              "literal": 5,
+              "n": 24,
+              "stopped_whole": 5,
+              "uncertain": 2,
+              "upgrades": 0,
+              "visible": {
+                "none": 19,
+                "whole": 5
+              }
+            },
+            "qwen": {
+              "changed_ids": {
+                "downgrade": [],
+                "upgrade": [
+                  "TE00039/characters/U+89AA/U+89AA_TE00039_0344_1_X0895_Y0801.jpg",
+                  "TE00039/characters/U+79A0/U+79A0_TE00039_0003_1_X3414_Y0805.jpg"
+                ]
+              },
+              "downgrades": 0,
+              "literal": 0,
+              "n": 24,
+              "stopped_whole": 2,
+              "uncertain": 3,
+              "upgrades": 2,
+              "visible": {
+                "none": 21,
+                "partial": 1,
+                "whole": 2
+              }
+            }
+          },
+          "paired": {
+            "closed_learned__qwen": {
+              "both": 0,
+              "difference": -0.08333333333333333,
+              "first": "closed_learned",
+              "first_only": 0,
+              "interval": [
+                -0.20833333333333334,
+                0.0
+              ],
+              "neither": 22,
+              "second": "qwen",
+              "second_only": 2
+            },
+            "open_learned__closed_learned": {
+              "both": 0,
+              "difference": 0.5416666666666666,
+              "first": "open_learned",
+              "first_only": 13,
+              "interval": [
+                0.3333333333333333,
+                0.75
+              ],
+              "neither": 11,
+              "second": "closed_learned",
+              "second_only": 0
+            },
+            "open_learned__open_optical": {
+              "both": 5,
+              "difference": 0.3333333333333333,
+              "first": "open_learned",
+              "first_only": 8,
+              "interval": [
+                0.16666666666666666,
+                0.5416666666666666
+              ],
+              "neither": 11,
+              "second": "open_optical",
+              "second_only": 0
+            },
+            "open_learned__qwen": {
+              "both": 2,
+              "difference": 0.4583333333333333,
+              "first": "open_learned",
+              "first_only": 11,
+              "interval": [
+                0.25,
+                0.6666666666666666
+              ],
+              "neither": 11,
+              "second": "qwen",
+              "second_only": 0
+            },
+            "open_optical__closed_learned": {
+              "both": 0,
+              "difference": 0.20833333333333334,
+              "first": "open_optical",
+              "first_only": 5,
+              "interval": [
+                0.041666666666666664,
+                0.375
+              ],
+              "neither": 19,
+              "second": "closed_learned",
+              "second_only": 0
+            },
+            "open_optical__qwen": {
+              "both": 1,
+              "difference": 0.125,
+              "first": "open_optical",
+              "first_only": 4,
+              "interval": [
+                -0.041666666666666664,
+                0.2916666666666667
+              ],
+              "neither": 18,
+              "second": "qwen",
+              "second_only": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "scope": "Retrospective reference-assisted semantic grading on the original 24 + 24 cost-panel families."
+}
