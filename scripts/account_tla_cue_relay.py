@@ -60,11 +60,14 @@ def score(relay_sha, assessment_sha):
             QWEN / "freeze.json",
             relay["bindings"][str((QWEN / "freeze.json").relative_to(data.ROOT))],
         )
-        for mode, folder, seal in (("context", QWEN, primary), ("relay", RELAY, relay)):
+        for mode, ballot_arm, folder, seal in (
+            ("context", "full", QWEN, primary),
+            ("relay", "relay", RELAY, relay),
+        ):
             name = prefix + "emissions.json"
             rows = load(folder / name, seal["files"][name])["cases"]
             for row in rows:
-                v = votes.pop((row["id"], mode))
+                v = votes.pop((row["id"], ballot_arm))
                 if (v["png"], v["stop"], v["component"], v["split"]) != (
                     row["arms"][mode]["png"],
                     row["arms"][mode]["stop"],
