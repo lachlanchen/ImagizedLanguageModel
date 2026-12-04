@@ -12,6 +12,7 @@ from zipfile import ZipFile
 from ilm import derivative_ink as ink
 from scripts import compare_seal_gloss_qwen as previous
 from scripts import reserve_derivative_qwen as panel
+from scripts.observe_derivative_board_energy import observe
 
 data, wire = panel.data, panel.wire
 PUBLIC, WORK = panel.PUBLIC, panel.WORK
@@ -68,27 +69,31 @@ def collect(cases, bodies, core):
         return json.loads(resources.read_bytes())
     start = monotonic()
     software = wire.software(core)
-    before_server = monotonic()
+    asset_seconds = monotonic() - start
     obs = []
-    with wire.private_server(core, WORK / "runtime") as (url, version):
-        ready = monotonic()
-        for i, (r, body) in enumerate(zip(cases, bodies, strict=True), 1):
-            rec = wire.collect(WORK / f"{i:03d}", url, body, post=previous.post_once)
-            obs.append(
-                dict(
-                    id=r["id"],
-                    seconds=monotonic() - before_server,
-                    model_vram_bytes=previous.observation(url),
+    with observe(WORK / "board_energy.json"):
+        before_server = monotonic()
+        with wire.private_server(core, WORK / "runtime") as (url, version):
+            ready = monotonic()
+            for i, (r, body) in enumerate(zip(cases, bodies, strict=True), 1):
+                rec = wire.collect(
+                    WORK / f"{i:03d}", url, body, post=previous.post_once
                 )
-            )
-            print(i, r["split"], rec["status"], flush=True)
-    ended = monotonic()
+                obs.append(
+                    dict(
+                        id=r["id"],
+                        seconds=monotonic() - before_server,
+                        model_vram_bytes=previous.observation(url),
+                    )
+                )
+                print(i, r["split"], rec["status"], flush=True)
+        ended = monotonic()
     loaded = [r["seconds"] for r in obs if r["model_vram_bytes"]]
     result = dict(
         software=software,
         version=version,
         residency=obs,
-        asset_verification_seconds=before_server - start,
+        asset_verification_seconds=asset_seconds,
         server_seconds=ended - before_server,
         admission_to_server_exit_seconds=ended - start,
         launch_to_ready_seconds=ready - before_server,

@@ -322,13 +322,35 @@ def publish(receipt):
     unit = dict(
         receipt, source_counts=start["counts"], source_requests_sha256=REQUEST_PIN
     )
+    energy_path = data.QWEN / "board_energy.json"
+    observation = WORK / "board_energy.json"
+    if observation.is_file():
+        energy = load(observation)
+    else:
+        energy = dict(joules=None, reason="Optional energy record unavailable")
+    energy.update(
+        qwen_sha256=receipt["qwen_sha256"],
+        cost_sha256=receipt["cost_sha256"],
+        requests_sha256=REQUEST_PIN,
+        invocation=start["invocation"],
+        observer_sha256=data.sha(
+            data.ROOT / "scripts/observe_derivative_board_energy.py"
+        ),
+        reader_sha256=data.sha(data.ROOT / "scripts/measure_writer_energy.py"),
+        driver_wrapper_sha256=data.sha(data.ROOT / "scripts/with_ilm_gpu"),
+    )
+    if energy_path.exists():
+        data.check(load(energy_path) == energy, "Different board energy receipt")
+    else:
+        write(energy_path, energy)
+    unit["board_energy_sha256"] = data.sha(energy_path)
     if public_exit.exists():
         data.check(load(public_exit) == unit, "Different existing terminal receipt")
     else:
         write(public_exit, unit)
     owned = [
         str((data.QWEN / n).relative_to(data.ROOT))
-        for n in (*freeze["files"], "freeze.json", "unit.json")
+        for n in (*freeze["files"], "freeze.json", "unit.json", "board_energy.json")
     ]
     command("git", "add", "--", *owned)
     changed = subprocess.run(
