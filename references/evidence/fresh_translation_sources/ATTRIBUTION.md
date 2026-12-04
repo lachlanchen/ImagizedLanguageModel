@@ -1,0 +1,5 @@
+# Mandarin source credits
+
+These 128 Mandarin sentences were contributed to Tatoeba. The per-source credit file identifies the original sentence number, linked Tatoeba page and account named in the official detailed export. Tatoeba distributes these text files under Creative Commons Attribution 2.0 France. The adaptations here select sentences, normalize Unicode to NFC and whitespace to a single space, and render the results as grayscale strips using Noto Sans CJK TC. The source and image rosters use opaque query IDs. [Per-source credits](source_credits.jsonl) · [Tatoeba download terms](https://tatoeba.org/en/downloads) · [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/)
+
+The official weekly export used here is dated 28 November 2026. The source readings and original PNGs accompany the preparation receipt. English reference text, original English sentence IDs, contributor credits and native reference images are maintained separately for assessment after the joint model-output freeze. [Source readings and image addresses](sources.jsonl) · [PNG archive](sources.zip) · [Edition and file digests](preparation.json)
