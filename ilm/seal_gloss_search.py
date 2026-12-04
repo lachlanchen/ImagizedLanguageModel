@@ -75,7 +75,7 @@ class SealSearch:
         self.reader = reader
         _fixed_layout(reader.fixed, 324)
         _fixed_layout(reader.embeddings, 96)
-        if np.any(reader.fixed < 0):
+        if np.signbit(reader.fixed).any():
             raise ValueError("Optical occupancy/orientation must be nonnegative")
         if reader.fixed.ndim != 2 or reader.embeddings.shape != (len(reader.rows), 96):
             raise ValueError("Invalid gallery descriptor shape")
@@ -90,7 +90,7 @@ class SealSearch:
         """
         _fixed_layout(fixed, 324)
         _fixed_layout(embedding, 96)
-        if fixed.shape != (324,) or embedding.shape != (96,) or np.any(fixed < 0):
+        if fixed.shape != (324,) or embedding.shape != (96,) or np.signbit(fixed).any():
             raise ValueError("Invalid normalized query")
         r = self.reader
         if allowed.dtype != bool or allowed.shape != (len(r.rows),):

@@ -81,3 +81,16 @@ def test_enclosures_keep_dense_ties_over_signed_embeddings_and_scope_masks():
                 top = max(dense[keep])
                 assert result.scores[name] == top
                 assert np.array_equal(result.winners[name], np.flatnonzero(keep & (dense == top)))
+
+
+def test_certified_winner_can_still_require_the_full_unrounded_score():
+    r, _, q, v = fixture()
+    q[1] = 2**-60
+    r.fixed[2] = q
+    allow = np.array([0, 0, 1, 0, 0, 1], dtype=bool)
+    index = SealSearch(r)
+    strict = index.search(q, v, allow)
+    compact = index.search(q, v, allow, strict=False)
+    assert strict.winners["open"].tolist() == compact.winners["open"].tolist() == [2]
+    assert strict.dense_reason == "unrounded_score" and compact.dense_reason is None
+    assert strict.scores["open"] == float(dots(r.fixed, q)[2]) * 0.5
