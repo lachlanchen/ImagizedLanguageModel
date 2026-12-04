@@ -1,0 +1,197 @@
+{
+  "authentication": {
+    "bindings": 20,
+    "freeze_sha256": "abc5c21b05a3fc0a554ac1d015837fa31f7bab682fac1c4a51c8203cf439162d",
+    "preparation_sha256": "aa7e28df0116954bf88f29388a341d28d67b039d26ebded413efb1244f0431b5",
+    "splits": {
+      "dev": {
+        "arm_instances": 6111,
+        "cases": 679,
+        "distinct_witnesses": 1993,
+        "members": 2672
+      },
+      "test": {
+        "arm_instances": 6363,
+        "cases": 707,
+        "distinct_witnesses": 2058,
+        "members": 2765
+      }
+    }
+  },
+  "ledgers_sha256": "ecc42b189919df91863f77b12149fb8b737e6fd55aea336b54dd75f244c22743",
+  "native_sha256": "abc5c21b05a3fc0a554ac1d015837fa31f7bab682fac1c4a51c8203cf439162d",
+  "passed": true,
+  "qwen_sha256": "6602b5f759a304686b74e752857821ad47ac533b6c5a26499cfb5c1c516c1b9f",
+  "splits": {
+    "dev": {
+      "counts": {
+        "closed_learned": {
+          "both": 0,
+          "different_head_gloss": 7,
+          "gloss": 7,
+          "head": 0
+        },
+        "closed_optical": {
+          "both": 0,
+          "different_head_gloss": 6,
+          "gloss": 6,
+          "head": 0
+        },
+        "closed_pixel": {
+          "both": 0,
+          "different_head_gloss": 3,
+          "gloss": 3,
+          "head": 0
+        },
+        "closed_shuffled": {
+          "both": 0,
+          "different_head_gloss": 0,
+          "gloss": 0,
+          "head": 0
+        },
+        "frequency": {
+          "both": 0,
+          "different_head_gloss": 5,
+          "gloss": 5,
+          "head": 0
+        },
+        "open_learned": {
+          "both": 426,
+          "different_head_gloss": 4,
+          "gloss": 430,
+          "head": 426
+        },
+        "open_optical": {
+          "both": 184,
+          "different_head_gloss": 6,
+          "gloss": 190,
+          "head": 184
+        },
+        "open_pixel": {
+          "both": 35,
+          "different_head_gloss": 3,
+          "gloss": 38,
+          "head": 35
+        },
+        "open_shuffled": {
+          "both": 0,
+          "different_head_gloss": 0,
+          "gloss": 0,
+          "head": 0
+        }
+      },
+      "coverage": {
+        "closed_gloss": 202,
+        "closed_head": 0,
+        "excluded_images": 0,
+        "fit_gloss": 202,
+        "open_gloss": 576,
+        "open_head": 524,
+        "queries_with_exclusion": 0
+      },
+      "families": 679,
+      "family_mean": 0.35346097201767307,
+      "interval": [
+        0.3166421207658321,
+        0.390279823269514
+      ],
+      "n": 679,
+      "positive_lower": true,
+      "specimens": {
+        "gain": "references/evidence/shuowen_seal_gloss_assessment/specimens/dev/gain",
+        "loss": "references/evidence/shuowen_seal_gloss_assessment/specimens/dev/loss"
+      },
+      "transitions": {
+        "both": 188,
+        "gain": 242,
+        "loss": 2,
+        "neither": 247
+      }
+    },
+    "test": {
+      "counts": {
+        "closed_learned": {
+          "both": 0,
+          "different_head_gloss": 8,
+          "gloss": 8,
+          "head": 0
+        },
+        "closed_optical": {
+          "both": 0,
+          "different_head_gloss": 4,
+          "gloss": 4,
+          "head": 0
+        },
+        "closed_pixel": {
+          "both": 0,
+          "different_head_gloss": 4,
+          "gloss": 4,
+          "head": 0
+        },
+        "closed_shuffled": {
+          "both": 0,
+          "different_head_gloss": 0,
+          "gloss": 0,
+          "head": 0
+        },
+        "frequency": {
+          "both": 0,
+          "different_head_gloss": 5,
+          "gloss": 5,
+          "head": 0
+        },
+        "open_learned": {
+          "both": 461,
+          "different_head_gloss": 2,
+          "gloss": 463,
+          "head": 461
+        },
+        "open_optical": {
+          "both": 189,
+          "different_head_gloss": 3,
+          "gloss": 192,
+          "head": 189
+        },
+        "open_pixel": {
+          "both": 35,
+          "different_head_gloss": 4,
+          "gloss": 39,
+          "head": 35
+        },
+        "open_shuffled": {
+          "both": 0,
+          "different_head_gloss": 0,
+          "gloss": 0,
+          "head": 0
+        }
+      },
+      "coverage": {
+        "closed_gloss": 233,
+        "closed_head": 0,
+        "excluded_images": 0,
+        "fit_gloss": 233,
+        "open_gloss": 598,
+        "open_head": 547,
+        "queries_with_exclusion": 0
+      },
+      "families": 707,
+      "family_mean": 0.38330975954738333,
+      "interval": [
+        0.347949080622348,
+        0.4200848656294201
+      ],
+      "n": 707,
+      "positive_lower": true,
+      "specimens": {
+        "gain": "references/evidence/shuowen_seal_gloss_assessment/specimens/test/gain",
+        "loss": "references/evidence/shuowen_seal_gloss_assessment/specimens/test/loss"
+      },
+      "transitions": {
+        "both": 190,
+        "gain": 273,
+        "loss": 2,
+        "neither": 242
+      }
+    }
+  }
+}
