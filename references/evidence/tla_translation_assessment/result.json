@@ -1,0 +1,644 @@
+{
+  "agreement": {
+    "dev": {
+      "fidelity": {
+        "agreement": 0.9444444444444444,
+        "equal": 68,
+        "kappa": 0.8040816326530612,
+        "n": 72
+      },
+      "intelligible": {
+        "agreement": 0.9861111111111112,
+        "equal": 71,
+        "kappa": 0.0,
+        "n": 72
+      },
+      "whole": {
+        "agreement": 1.0,
+        "equal": 72,
+        "kappa": 1.0,
+        "n": 72
+      }
+    },
+    "test": {
+      "fidelity": {
+        "agreement": 0.9861111111111112,
+        "equal": 71,
+        "kappa": 0.9402489626556016,
+        "n": 72
+      },
+      "intelligible": {
+        "agreement": 1.0,
+        "equal": 72,
+        "kappa": 1.0,
+        "n": 72
+      },
+      "whole": {
+        "agreement": 1.0,
+        "equal": 72,
+        "kappa": 1.0,
+        "n": 72
+      }
+    }
+  },
+  "ballots": {
+    "primary": "3914f9e1c47a5f35e4079ec4d2aadf0dff6c7d6be8d5a60a57f35986599b71af",
+    "secondary": "b8cb27aa3437b07de0e2625311956adc9bfad521a4ee58e37d9cd74ba1ff187f"
+  },
+  "changed_improvement": {
+    "dev": false,
+    "test": false
+  },
+  "exact_sha256": "64026d3bd3534380d9943e4df80565b43a8927fcb21825f639441d544aa84901",
+  "ledger_sha256": "a0afa35df70b81e6d3bd33feb28ad050f6c46e60050318f560c42045e0ec7151",
+  "reviewers": {
+    "primary": {
+      "dev": {
+        "arms": {
+          "exchanged": {
+            "n": 24,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 2,
+            "unclear": 0
+          },
+          "learned": {
+            "n": 24,
+            "partial_or_whole": 13,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 3,
+            "unclear": 0
+          },
+          "nearest": {
+            "n": 24,
+            "partial_or_whole": 13,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 3,
+            "unclear": 0
+          },
+          "qwen": {
+            "n": 24,
+            "partial_or_whole": 1,
+            "stopped_whole": 0,
+            "stops": {
+              "cap": 1,
+              "eos": 23
+            },
+            "uncertain": 2,
+            "unclear": 0
+          },
+          "shuffled": {
+            "n": 24,
+            "partial_or_whole": 13,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 3,
+            "unclear": 0
+          }
+        },
+        "changed": {
+          "counts": {
+            "common": 0,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0
+          },
+          "delta": null,
+          "interval": null,
+          "n": 0
+        },
+        "changed_adjudicated": 0,
+        "changed_repairs_qualified": false,
+        "first": {
+          "first_gain": null,
+          "first_loss": null
+        },
+        "formula": {
+          "match": {
+            "learned": 1,
+            "n": 2,
+            "nearest": 1
+          },
+          "no_match": {
+            "learned": 0,
+            "n": 22,
+            "nearest": 0
+          }
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 1,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.041666666666666664,
+            "interval": [
+              0.0,
+              0.125
+            ],
+            "n": 24
+          },
+          "nearest": {
+            "counts": {
+              "common": 1,
+              "gains": 0,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          },
+          "qwen": {
+            "counts": {
+              "common": 0,
+              "gains": 1,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.041666666666666664,
+            "interval": [
+              0.0,
+              0.125
+            ],
+            "n": 24
+          },
+          "shuffled": {
+            "counts": {
+              "common": 1,
+              "gains": 0,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          }
+        },
+        "passes": false
+      },
+      "test": {
+        "arms": {
+          "exchanged": {
+            "n": 24,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 2,
+            "unclear": 0
+          },
+          "learned": {
+            "n": 24,
+            "partial_or_whole": 10,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 7,
+            "unclear": 0
+          },
+          "nearest": {
+            "n": 24,
+            "partial_or_whole": 10,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 7,
+            "unclear": 0
+          },
+          "qwen": {
+            "n": 24,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stops": {
+              "cap": 1,
+              "eos": 22,
+              "failed": 1
+            },
+            "uncertain": 2,
+            "unclear": 0
+          },
+          "shuffled": {
+            "n": 24,
+            "partial_or_whole": 10,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 7,
+            "unclear": 0
+          }
+        },
+        "changed": {
+          "counts": {
+            "common": 0,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0
+          },
+          "delta": null,
+          "interval": null,
+          "n": 0
+        },
+        "changed_adjudicated": 0,
+        "changed_repairs_qualified": false,
+        "first": {
+          "first_gain": null,
+          "first_loss": null
+        },
+        "formula": {
+          "all_short": {
+            "learned": 0,
+            "n": 1,
+            "nearest": 0
+          },
+          "match": {
+            "learned": 0,
+            "n": 3,
+            "nearest": 0
+          },
+          "no_match": {
+            "learned": 1,
+            "n": 20,
+            "nearest": 1
+          }
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 1,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.041666666666666664,
+            "interval": [
+              0.0,
+              0.125
+            ],
+            "n": 24
+          },
+          "nearest": {
+            "counts": {
+              "common": 1,
+              "gains": 0,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          },
+          "qwen": {
+            "counts": {
+              "common": 0,
+              "gains": 1,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.041666666666666664,
+            "interval": [
+              0.0,
+              0.125
+            ],
+            "n": 24
+          },
+          "shuffled": {
+            "counts": {
+              "common": 1,
+              "gains": 0,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          }
+        },
+        "passes": false
+      }
+    },
+    "secondary": {
+      "dev": {
+        "arms": {
+          "exchanged": {
+            "n": 24,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 1,
+            "unclear": 0
+          },
+          "learned": {
+            "n": 24,
+            "partial_or_whole": 10,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 6,
+            "unclear": 0
+          },
+          "nearest": {
+            "n": 24,
+            "partial_or_whole": 10,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 6,
+            "unclear": 0
+          },
+          "qwen": {
+            "n": 24,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stops": {
+              "cap": 1,
+              "eos": 23
+            },
+            "uncertain": 0,
+            "unclear": 0
+          },
+          "shuffled": {
+            "n": 24,
+            "partial_or_whole": 10,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 6,
+            "unclear": 0
+          }
+        },
+        "changed": {
+          "counts": {
+            "common": 0,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0
+          },
+          "delta": null,
+          "interval": null,
+          "n": 0
+        },
+        "changed_adjudicated": 0,
+        "changed_repairs_qualified": false,
+        "first": {
+          "first_gain": null,
+          "first_loss": null
+        },
+        "formula": {
+          "match": {
+            "learned": 1,
+            "n": 2,
+            "nearest": 1
+          },
+          "no_match": {
+            "learned": 0,
+            "n": 22,
+            "nearest": 0
+          }
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 1,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.041666666666666664,
+            "interval": [
+              0.0,
+              0.125
+            ],
+            "n": 24
+          },
+          "nearest": {
+            "counts": {
+              "common": 1,
+              "gains": 0,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          },
+          "qwen": {
+            "counts": {
+              "common": 0,
+              "gains": 1,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.041666666666666664,
+            "interval": [
+              0.0,
+              0.125
+            ],
+            "n": 24
+          },
+          "shuffled": {
+            "counts": {
+              "common": 1,
+              "gains": 0,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          }
+        },
+        "passes": false
+      },
+      "test": {
+        "arms": {
+          "exchanged": {
+            "n": 24,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 0,
+            "unclear": 0
+          },
+          "learned": {
+            "n": 24,
+            "partial_or_whole": 9,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 4,
+            "unclear": 0
+          },
+          "nearest": {
+            "n": 24,
+            "partial_or_whole": 9,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 4,
+            "unclear": 0
+          },
+          "qwen": {
+            "n": 24,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stops": {
+              "cap": 1,
+              "eos": 22,
+              "failed": 1
+            },
+            "uncertain": 0,
+            "unclear": 0
+          },
+          "shuffled": {
+            "n": 24,
+            "partial_or_whole": 9,
+            "stopped_whole": 1,
+            "stops": {
+              "end_of_template": 24
+            },
+            "uncertain": 4,
+            "unclear": 0
+          }
+        },
+        "changed": {
+          "counts": {
+            "common": 0,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0
+          },
+          "delta": null,
+          "interval": null,
+          "n": 0
+        },
+        "changed_adjudicated": 0,
+        "changed_repairs_qualified": false,
+        "first": {
+          "first_gain": null,
+          "first_loss": null
+        },
+        "formula": {
+          "all_short": {
+            "learned": 0,
+            "n": 1,
+            "nearest": 0
+          },
+          "match": {
+            "learned": 0,
+            "n": 3,
+            "nearest": 0
+          },
+          "no_match": {
+            "learned": 1,
+            "n": 20,
+            "nearest": 1
+          }
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 1,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.041666666666666664,
+            "interval": [
+              0.0,
+              0.125
+            ],
+            "n": 24
+          },
+          "nearest": {
+            "counts": {
+              "common": 1,
+              "gains": 0,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          },
+          "qwen": {
+            "counts": {
+              "common": 0,
+              "gains": 1,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.041666666666666664,
+            "interval": [
+              0.0,
+              0.125
+            ],
+            "n": 24
+          },
+          "shuffled": {
+            "counts": {
+              "common": 1,
+              "gains": 0,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          }
+        },
+        "passes": false
+      }
+    }
+  }
+}
