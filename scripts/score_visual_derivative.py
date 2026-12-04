@@ -60,12 +60,52 @@ def verified_archive(path):
     return images
 
 
+def verify_commitments(value, terms, generated, lookup):
+    """Read the emitted words and terminal event back from all four sealed passes."""
+    trace = value["trace"]
+    extra = list(dict.fromkeys(t for t in terms[:96] if t not in lookup))
+    require(extra == trace["inserted_source_surfaces"], "Wrong optical-copy vocabulary")
+    count = trace["count"]
+    slots = [None] * count
+    require(1 <= count <= 48 and len(trace["stages"]) == 4, "Invalid word canvas")
+    for step, stage in enumerate(trace["stages"], 1):
+        for slot, address, prob in zip(
+            stage["committed"], stage["addresses"], stage["p"], strict=True
+        ):
+            require(
+                0 <= slot < count and slots[slot] is None and 0 <= prob <= 1,
+                "Duplicate or invalid commitment",
+            )
+            require(
+                0 <= address <= len(generated) + len(extra), "Invalid surface address"
+            )
+            slots[slot] = address
+        require(
+            sum(x is not None for x in slots) == (count * step + 3) // 4,
+            "Wrong pass coverage",
+        )
+    end = slots.index(0) if 0 in slots else count
+    text = " ".join(
+        generated[x - 1] if x <= len(generated) else extra[x - len(generated) - 1]
+        for x in slots[:end]
+    )
+    require(
+        text == value["text"] and value["stop"] == ("eos" if end < count else "no_eos"),
+        "Wrong weighted-surface output or termination",
+    )
+
+
 def authenticate(native_pin, qwen_pin, fit):
     require(file_sha(RESERVATION) == RESERVATION_SHA, "Panel changed")
     data.authenticate(native_pin, qwen_pin)
     reservation = read(RESERVATION)
     panel_ids = {r["id"] for split in SPLITS for r in reservation["cases"][split]}
     train_by_id = {r["id"]: r for r in fit}
+    with gzip.open(TRAIN_MODEL / "words.json.gz", "rt") as handle:
+        vocabulary = json.load(handle)
+    generated = vocabulary["lexical"][: vocabulary["output_count"]]
+    lookup = set(generated)
+    fit_texts = {t for r in fit for t in r["definitions"]}
     native, originals = {}, {}
     for split in SPLITS:
         sources = list(data.inputs(split))
@@ -86,6 +126,18 @@ def authenticate(native_pin, qwen_pin, fit):
                 "Source field readback failed",
             )
             arms = row["arms"]
+            verify_commitments(
+                arms["masked"],
+                " ".join(source[k] for k in FIELDS).split(),
+                generated,
+                lookup,
+            )
+            for name in ("edit", "nearest", "base"):
+                value = arms[name]
+                require(
+                    value["stop"] == ("eos" if value["text"] else "empty"),
+                    "Wrong intact closure",
+                )
             require(set(arms) == set(ARMS), "Condition missing")
             donor = by_id[row["donor_id"]]["arms"]["masked"]
             require(all(arms["exchanged"][k] == donor[k] for k in donor), "Wrong donor")
@@ -101,6 +153,10 @@ def authenticate(native_pin, qwen_pin, fit):
             for arm, value in arms.items():
                 text = value["text"]
                 require(value["length"] == len(text.split()), "Wrong native word count")
+                require(
+                    value["verbatim_train"] == (text in fit_texts),
+                    "Wrong training membership",
+                )
                 png = images[value["png"]]
                 require(
                     ink.read_answer(png) == text and ink.answer(text) == png,
