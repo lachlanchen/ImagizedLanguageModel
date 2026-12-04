@@ -1,0 +1,13 @@
+# Serving the same Shuowen opening from a smaller index
+
+On all 679 development and 707 test photographs, each of the three readers reproduced every field of the archived answer and the exact PNG bytes. The top five radical probabilities, selected wording probability, contributing route mass, training witness, stop and optical coverage all agreed. Each backend read the original TE00039 JPEG. The compact index retained 5,916 of 348,750 candidate wordings and 3,660 of 346,494 variable routes. The registered conditions for serving the highest-probability opening passed. [Protocol](seal_radical_serving_protocol.md) · [Independent receipt and per-crop ledgers](evidence/seal_radical_serving_replay/result.json)
+
+| Serving path | Project package, bytes | Peak CLI RSS, KiB (DEV / TEST) | Cold CLI, seconds (DEV / TEST) | Median warm 48-crop pass, ms |
+|---|---:|---:|---:|---:|
+| Compact, single arm | 6,253,767 | 161,476 / 161,420 | 1.233 / 0.591 | 324.7 |
+| Exhaustive, single arm | 6,243,365 | 232,936 / 232,952 | 1.133 / 1.654 | 474.4 |
+| Original, four arms computed | 6,243,365 | 232,936 / 233,140 | 1.457 / 1.609 | 433.9 |
+
+Each cold measurement ran the public CLI in a fresh process on the first source in its split, from launch through writing the answer files. Six separate fresh API processes measured model restoration after import. DEV / TEST restore times in seconds were 0.804 / 1.092 for compact, 1.211 / 1.403 for single-arm exhaustive and 1.614 / 1.018 for the original. Package sizes count loaded project model files, project reader code, CLI and font notices. Python and third-party runtime libraries are additional deployment dependencies. [Cold measurements and package inventory](evidence/seal_radical_serving_replay/cold.json)
+
+The warm measurements used the same 48 reserved photographs, one warm-up crop per backend and five passes in alternating backend order. Timing included decoding the JPEG, predicting the radical and wording and rendering the answer PNG. Output checks ran outside the timer. Median single-crop times were 5.92, 8.79 and 9.12 ms respectively. On this workstation the compact path used about 70 MiB less peak process memory and took less time on each paired warm pass. The index added 10,402 bytes to the package. Cold wall time varied across the two examples. All phases ran on one pinned CPU with a 2 GiB memory limit, zero permitted swap and a 180-second limit. Earlier lexical grades carry over because the answers are identical. [Five passes and all 720 timings](evidence/seal_radical_serving_replay/warm.json) · [Original lexical assessment](seal_radical_assessment_result.md)

@@ -68,6 +68,11 @@ def inputs(args):
     )
     index = args.index_receipt
     check(digest(index) == args.index_sha, "Index does not match external fit pin")
+    index_record = json.loads(index.read_bytes())
+    check(
+        digest(index.parent / "routes.json.gz") == index_record["routes_sha256"],
+        "Changed compiled routes",
+    )
     check(
         digest(Path("ilm/compact_seal_writer.py")) == args.runtime_sha,
         "Changed compact runtime",
