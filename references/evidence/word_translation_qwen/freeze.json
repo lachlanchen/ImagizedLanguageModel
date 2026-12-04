@@ -1,0 +1,43 @@
+{
+  "files": {
+    "outputs.json": "444bd07951ae1fd807dfe78e928bb2ad0d812605878bf18f42b8c233e5a6a1b4",
+    "pixels.zip": "8e27779e38584437f2cd1276333671212e52e25a01f079f77170464ede54230a",
+    "raw.zip": "9824a7a0783421c9f52fa9a27ae880e9b5db719fbb4f2b3badf533b6f8ba0708",
+    "plan.json": "bd78caf767dd4fa966c3088f0a06b6fca5e9a1e71ec7890647f471d2d6e1fd72"
+  },
+  "requests": 32,
+  "resources": {
+    "memory.max": "10737418240",
+    "memory.peak": "10737418240",
+    "memory.swap.peak": "0",
+    "cpu.max": "200000 100000",
+    "cpu.stat": "usage_usec 36820050\nuser_usec 27468512\nsystem_usec 9351538\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 404\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "elapsed_server_seconds": 30.624632007442415,
+    "cpu_affinity": [
+      4,
+      5
+    ]
+  },
+  "server_version": "0.32.6",
+  "resident": [
+    {
+      "name": "qwen3-vl:8b-instruct-q4_K_M",
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "size": 10210393456,
+      "digest": "0533d74300e4f9bc367d675d4e64ffd073d50ff16a2b4096cc2e8a1cf8c96319",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3vl",
+        "families": [
+          "qwen3vl"
+        ],
+        "parameter_size": "8.8B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-04T11:17:16.409191862+08:00",
+      "size_vram": 10210393456,
+      "context_length": 32768
+    }
+  ]
+}
