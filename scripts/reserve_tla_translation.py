@@ -13,9 +13,10 @@ from scripts import assess_visual_usage as audit
 from scripts.reserve_visual_sentence_translation import ROOT, checked
 
 PUB = ROOT / "references/evidence/tla_translation_assessment"
-DATA = ROOT / "references/evidence/tla_translation_data"
+ORIGINAL = ROOT / "references/evidence/tla_translation_data"
+DATA = ROOT / "references/evidence/tla_translation_data_64"
 PROTOCOL = ROOT / "references/tla_translation_assessment_protocol.md"
-PROTOCOL_SHA = "02998ee3a8c962211df89455b1b8d0c7491345d0388a02f93c18f6aefdbb72ff"
+PROTOCOL_SHA = "02b51deea56721fe977c2fe7d2d57b47166f31558174e76c40debaf3f54a4717"
 SPLITS = {"dev": "", "test": "test_"}
 BLANK = sha256(bytes(1024)).hexdigest()
 
@@ -66,6 +67,12 @@ def reserve(prep_sha):
 
     checked(PROTOCOL, PROTOCOL_SHA)
     prep = json.loads(checked(DATA / "preparation.json", prep_sha))
+    original = json.loads(
+        checked(
+            ORIGINAL / "preparation.json",
+            "26aaaa9412c443d13acf0ef9511a4afe02b7a1d6560059cf0786480aa7298b56",
+        )
+    )
     receipts = {}
     for split, prefix in SPLITS.items():
         manifest, archive = (
@@ -74,6 +81,18 @@ def reserve(prep_sha):
         roster_sha, zip_sha = (prep["files"][p.name] for p in (manifest, archive))
         rows = list(
             map(json.loads, gzip.decompress(checked(manifest, roster_sha)).splitlines())
+        )
+        earlier = list(
+            map(
+                json.loads,
+                gzip.decompress(
+                    checked(ORIGINAL / manifest.name, original["files"][manifest.name])
+                ).splitlines(),
+            )
+        )
+        audit.require(
+            len(earlier) == 107 and rows == earlier[:64],
+            "Not the amended prefix of original enrollment",
         )
         cases = []
         with ZipFile(BytesIO(checked(archive, zip_sha))) as z:
@@ -98,8 +117,10 @@ def reserve(prep_sha):
                     )
                 )
         audit.require(
-            len(cases) == 128
-            and all(len({r[k] for r in cases}) == 128 for k in ("id", "source")),
+            len(cases) == 64
+            and all(
+                len({r[k] for r in cases}) == 64 for k in ("id", "source", "component")
+            ),
             "Incomplete or duplicate cohort",
         )
         for i, r in enumerate(cases):
