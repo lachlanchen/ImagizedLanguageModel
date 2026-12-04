@@ -1,0 +1,76 @@
+{
+  "fit_sha256": "b1f06fca61145d8e3994048078e514c2c4033066aa6aa0e2a872ed1dbecb6eb5",
+  "assets": {
+    "rules.json.gz": "4c815dee9394d4ee8de9da464fa5b28951d10798efdeeebc3ed495e7d590aea5"
+  },
+  "checks": {
+    "authenticated_original_pages": 7754,
+    "recounted_global_rules": 1181,
+    "recounted_local_rules_and_witnesses": 27933,
+    "fresh_cli_replays": 4
+  },
+  "examples": {
+    "suffix": {
+      "id": "001a3bb95cf44ced10dbda157648b94dbb9dbe8ecd3a98c701eb9fe95097a5b3",
+      "group": "75bc63ba9e4a0793df134f5439cb7c8558ac849fc9323c29225025dc8c38514e",
+      "full_page_sha256": "092b224965982f45856f22c9df2e876f32e89b13afa1072f9749af78e8bfc16c",
+      "head_png_sha256": "00778894572049ad98cb0bd55adace290cc2588c1999ee4e538092b258336b18",
+      "arms": {
+        "joint": {
+          "cli_wall_seconds": 0.4108455143868923,
+          "status": "ok",
+          "answer_sha256": "9bce604cdf74efe3a349b9414718c80b90bb965aec9f05ade749f31a6f0fe3af"
+        },
+        "literal": {
+          "cli_wall_seconds": 0.4026737976819277,
+          "status": "ok",
+          "answer_sha256": "017ffafa8b17c4b4d9b98c09c0788e925e9a4ff41b3d4bb4b24202f6de104843"
+        }
+      }
+    },
+    "prefix": {
+      "id": "001ca63e12fe8da78a7740c497797c7369d43c87e8dc4af2eac0bb12c1051361",
+      "group": "6a137dff5074f8cc5c09dd0a698cdbcfc1343094c4abb5857787513883febc0b",
+      "full_page_sha256": "4812a2a7d5d7ecd6178fd9de292f7f62cc31877861f8c88690f1a6ca8e16929b",
+      "head_png_sha256": "4c46ecd629c1504aa476099e9b22e29c9eefc2c86aebb656b44340cd2113d194",
+      "arms": {
+        "joint": {
+          "cli_wall_seconds": 0.39022330567240715,
+          "status": "ok",
+          "answer_sha256": "bbeec038eb8e09c068f6c46b57a6a307744edc9a3da50d105842c92b1e93dcae"
+        },
+        "literal": {
+          "cli_wall_seconds": 0.383338276296854,
+          "status": "ok",
+          "answer_sha256": "1953be5b63b81bd7da3637111e63a7640874cd18987607d2568fa9696097af6f"
+        }
+      }
+    }
+  },
+  "affinity": [
+    23
+  ],
+  "memory_peak_bytes": 140615680,
+  "swap_peak_bytes": 0,
+  "elapsed_seconds": 12.50424257107079,
+  "cgroup_cpu_usage": [
+    "usage_usec 12596288",
+    "user_usec 12297589",
+    "system_usec 298698",
+    "nice_usec 12310000",
+    "core_sched.force_idle_usec 0",
+    "nr_periods 126",
+    "nr_throttled 0",
+    "throttled_usec 0",
+    "nr_bursts 0",
+    "burst_usec 0"
+  ],
+  "examples_files": {
+    "prefix_head.png": "4c46ecd629c1504aa476099e9b22e29c9eefc2c86aebb656b44340cd2113d194",
+    "prefix_joint.json": "693842968dbca8db168fc3f8f14a4e18a4dde793289ea577bda74c4e53d3edbe",
+    "prefix_literal.json": "d223233664874462d570b16e062c23592655e6271f10d48ab1aaa69562e3055b",
+    "suffix_head.png": "00778894572049ad98cb0bd55adace290cc2588c1999ee4e538092b258336b18",
+    "suffix_joint.json": "30b011b9a581af19503e87924bfd5170efb2d1617063281648b0031fff6006e8",
+    "suffix_literal.json": "df8347e3e277fd110768577c03833869f3c5d69dc11f1acf53d9048c4c1515f6"
+  }
+}
