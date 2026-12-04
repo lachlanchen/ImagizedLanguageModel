@@ -95,3 +95,17 @@ def test_one_card_for_equal_visible_native_and_relay_responses():
         and c["answer_png"] + ".png" in images
         for c in cards
     )
+
+
+def test_physical_recount_retains_empty_slots_and_drawn_separators():
+    from hashlib import sha256
+
+    from scripts.etym import tla_translation_data as native
+    from scripts.recount_tla_phrase_surfaces import from_png, from_slots
+
+    tile = bytes([2]) * 1024
+    key = sha256(tile).hexdigest()
+    palette = {key: tile}
+    for words in ((), ((key,),), ((), (key,), (), (), (key,), ())):
+        assert from_png(native.pack(words, palette)) == from_slots(words)
+    assert from_slots(((key,), (), (key,))) != from_slots(((key,), (key,)))
