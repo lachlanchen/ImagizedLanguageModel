@@ -18,6 +18,8 @@ from scripts.etym import tla_translation_data as data
 ROOT = data.ROOT
 PUBLIC = ROOT / "references/evidence/tla_qwen_translation"
 WORK = ROOT / "artifacts/tla_qwen_translation"
+PRIMARY = ROOT / "references/evidence/tla_translation/freeze.json"
+PRIMARY_SHA = "a25bc3794fd8f5c3b805c2267706f669fe1b634693a560978b47a071ce47e9fe"
 ASSESS = ROOT / "references/evidence/tla_translation_assessment"
 PREP_SHA = "2883f3371338c789ce30497181e3f1f7035085493c9ab197177e2de2acf9d109"
 PROTOCOL = ROOT / "references/tla_qwen_translation_protocol.md"
@@ -45,6 +47,11 @@ def runtime():
 
 
 def selected(reservations):
+    old.validate(PRIMARY, PRIMARY_SHA)
+    primary = old.read(PRIMARY)
+    assert {PREP_SHA, *reservations} <= set(primary["bindings"].values())
+    for file, expected in primary["files"].items():
+        old.validate(PRIMARY.parent / file, expected)
     old.validate(data.RECEIPT, PREP_SHA)
     old.validate(
         PROTOCOL, "771da7865d59dcb7d4b5abbf4fa11134a7f796895c4483b80fe14c2e98ee1ae1"
@@ -83,6 +90,7 @@ def pins(reservations, panel):
         text=True,
     ).strip()
     return dict(
+        primary_sha256=PRIMARY_SHA,
         protocol_sha256=data.file_hash(PROTOCOL),
         preparation_sha256=PREP_SHA,
         reservations=dict(zip(SPLITS, reservations)),
