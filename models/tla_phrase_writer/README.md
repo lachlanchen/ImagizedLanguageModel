@@ -1,0 +1,37 @@
+# Egyptian–German native phrase writer
+
+Translate a horizontal strip of typeset Egyptian hieroglyphs into a German word-image strip. The default writer groups Egyptian word images by their predicted lemma, part of speech and grammatical gloss. The `ink` control learns a separate phrase table keyed by exact pictured spelling. Both write German by joining words from aligned training examples. The returned trace identifies the original bilingual row and word positions supporting each selected phrase. [Training protocol](../../references/tla_phrase_writer_protocol.md) · [Fit receipt](fit.json)
+
+## Run on a native image
+
+From the repository root with Python, Pillow, NumPy and SciPy, run the following command on the first published training strip.
+
+```sh
+python -m scripts.write_tla_phrases \
+  --source models/tla_analogical_writer/fit_replay/source.png \
+  --mode context --output german.png --trace german.json
+```
+
+The source must be a 32-pixel-high grayscale PNG of square native cells, with a white cell between word slots. Multiple white cells preserve the original offsets. Use `--mode ink` for the exact-spelling comparison or `--mode nearest` for the intact optical template. All three run locally on CPU. [Original example input](../tla_analogical_writer/fit_replay/source.png) · [CPU CLI](../../scripts/write_tla_phrases.py)
+
+In Python, call `PhraseWriter.load(directory, modes=("context",))` from `ilm.tla_phrase_writer`, then `predict(png_bytes, "context")`. The result contains the PNG bytes, ordered native word slots, physical cell length, stop, status, complete training-surface membership and selected path. Loading without a modes argument enables all three modes. The public `lattice(png_bytes, mode)` returns every retained edge before beam pruning. [Runtime](../../ilm/tla_phrase_writer.py)
+
+## What the trace establishes
+
+Each selected edge consumes one to three consecutive nonempty Egyptian words and emits up to six German slots. Source intervals in `segments` and witnesses use zero-based nonempty word ranks. The separate `words` list gives the original word slot and half-open physical cell offsets. Witness target and output intervals use zero-based German word slots, including empty slots for additional spaces. `witness.links` lists the fitted anchor for each emitted training slot. These are estimated alignments. The original bilingual row supplies the wording. [FIT data provenance](../../references/tla_translation_data_amendment.md)
+
+A witnessed unaligned Egyptian word can emit zero German slots. Its edge remains in the path and introduces no space. The graph preserves the order of Egyptian spans, while a German phrase preserves its own original internal order. German transition counts score the possible joins. When no path covers the source, the writer returns an intact retrieved translation with status `fallback_nearest` and its `trace.training_id`. Blank input and a winning all-deletion path both return a white 1 × 32 PNG and an `empty` stop, distinguished by `empty_source` and `all_deleted`. A nonempty reply ends with `eos`. A complete path establishes coverage of the input positions. Translation fidelity requires separate evaluation.
+
+## Fit and serving costs
+
+Both tables used the same 12,712 FIT lines from 87 components, containing 65,657 nonempty Egyptian words and 104,823 German slots. The output inventory contains 16,940 distinct native word slots. The contextual reader processed every FIT source before alignment, taking 20.79 seconds including admission and projection. It had previously trained on 63 of the 87 components. Each phrase arm scored 869,105 within-line position pairs in four lexical sweeps per direction. The terminal fit and replay took 31.74 seconds on one pinned CPU. The fit receipt recorded a cgroup peak of 684,515,328 bytes and zero swap. [Reader release](../tla_contextual_reader/README.md) · [Counts and original timings](fit.json)
+
+| Mode | Source phrase keys | Retained edges (deletions) | Model files and receipts, bytes | Restore, s | 16 FIT predictions, ms | First fresh CLI, s |
+|---|---:|---:|---:|---:|---:|---:|
+| Context | 31,869 | 62,716 (1,506) | 12,994,301 | 1.55 | 55.4 | 1.64 |
+| Ink | 36,756 | 69,220 (1,544) | 8,909,347 | 0.95 | 57.1 | 1.56 |
+| Nearest | — | — | 5,472,909 | 0.86 | 38.2 | 1.13 |
+
+The 2,122,588-byte shared file contains the ordered German inventory, training sentences used to recover transition counts, and row provenance. The contextual table adds 812,986 bytes and the ink table adds 1,313,850 bytes. All modes load the earlier optical retrieval bank, native German tiles, index and authenticity receipt. The contextual mode also loads the frozen reader. Sizes in the table count each required model file once per mode, including this release's fit receipt. Interpreter, libraries and source code are additional. Times reflect one workstation, the first 16 FIT strips in release order, and warm filesystem caches. Each fresh CLI reproduced both the original probe PNG bytes and the complete trace. [Shared state](shared.json.gz) · [Contextual table](context.json.gz) · [Exact-ink table](ink.json.gz) · [Optical retrieval assets](../tla_analogical_writer/README.md)
+
+The independent assessment measures complete German meanings on 24 reserved components in each of two cohorts and retains all eligible cases for numerical comparisons. Training replay alone supplies no held translation score. [Assessment protocol](../../references/tla_phrase_assessment_protocol.md)

@@ -1,0 +1,122 @@
+{
+  "bindings": {
+    "references/evidence/tla_phrase_translation_data/preparation.json": "10c1f8ad74ec8c10029d66bec8c6c35358dde12caf49b104393d732a9eac1a4d",
+    "references/evidence/tla_phrase_assessment/reservation.json": "8f616e411fbb09edf5c31847367fde725c77fab685e5f427c559493378f37a63",
+    "references/tla_phrase_assessment_protocol.md": "ffd61c267476c3e24a56da38469bdd539cd68f8e860782d2f93944dbc0f26c9e",
+    "references/tla_phrase_writer_protocol.md": "cbdbb401b2e2de1ab00a1dde685bb43d71378b5f335d2f2f165a1f77f167b8fc",
+    "scripts/etym/tla_phrase_translation_data.py": "984709303c1a33601871d5ecb4a21cfd7519cca30679f895b2356cfd8de2c85a",
+    "references/tla_phrase_translation_data_protocol.md": "a4c1c3941aa9d38a4aa451cd14bdeccb3e16e839494fe8e515c4a8e31e423cb2",
+    "references/evidence/tla_translation_data_64/preparation.json": "2883f3371338c789ce30497181e3f1f7035085493c9ab197177e2de2acf9d109",
+    "references/evidence/tla_translation_data_64/train.jsonl.gz": "e678e35fd523b54ba532f5ec406942e74fe56c0f06a412d1c0e3ebd75b29fbba",
+    "references/evidence/tla_translation_data_64/train.ink.gz": "61743bdd89665cdfa6cce91f0e4e739c4139cbb8d2f10ad9ddebf003209f2823",
+    "scripts/etym/tla_translation_data.py": "e88a735525a65faead742f44a0d762b1c96fc0abe4bc2aeb9c021dba7484d088",
+    "models/tla_contextual_reader/fit.json": "7e435e4be1ff6fb000996fbe4e3bcdd15ff540f5ed1e95d86afc6d71127bc1fb",
+    "models/tla_contextual_reader/reader.json.gz": "472d8c70693bb65c527b208eb2c560c196bd320e6df49e8835e2b5781288a9c2",
+    "models/tla_analogical_writer/fit.json": "0a0bafd1587dc2076e6ee7980bb81c35f3c97009ea920fed9284b518fa2d76c6",
+    "models/tla_analogical_writer/source_index.npz": "b60c60a9f82081624a509c09b452ef87b1773fd644633eacbe508d4cd604dc22",
+    "models/tla_analogical_writer/bank.json.gz": "858ee4f7232ee63b708bba8d9ec074a279d20a7c0209dde2e3ec67ecee8ce47f",
+    "models/tla_analogical_writer/german_ink.bin.gz": "13a944b9cde75a9284cb23f7c51380260a2619f4bf27ac5422ca4d7aa3fceff4",
+    "ilm/tla_contextual_reader.py": "8dca556645db2a835990b254578b05bd8c03ebb7c1eedf24a0b38a920275c404",
+    "ilm/tla_phrase_writer.py": "5e99c2c66e17988e2af09960d52ba453a211b6867a14be7b362cc835823b0545",
+    "ilm/visual_lm/tla_analogical_writer.py": "9ccae7025f7bf36af2add38c634282fdcf40057bd45c972486e6cf1b70158ae3",
+    "scripts/train_tla_phrases.py": "d17f96bde844d3d00d96ff196a9a24a6c373b50cdb0dc855635951050ec80b84",
+    "scripts/train_tla_contextual_reader.py": "355152a99e8aaebc2fb82c1dc893d3be5ca690aa86bc395ba96ac3df1dab5ad1",
+    "scripts/write_tla_phrases.py": "cf5b24336116b21071006405bce95b8c9159122bb272085e8b7927a2eb443359"
+  },
+  "files": {
+    "context.json.gz": "a619a6e9b334321608a6ebbbaacb03840367083e05ce86c29991e6cec58342d3",
+    "ink.json.gz": "caeefeb21ea65f2833fead64bdc3a6042ba93b68b17b6906eca86ad4d68943d0",
+    "shared.json.gz": "61ae8bc050eefde65334f134a936cac5bc9a171583162d97b1f6169c3f03faa5"
+  },
+  "rows": 12712,
+  "components": 87,
+  "source_projection_seconds": 20.785880783572793,
+  "source_words": 65657,
+  "target_slots": 104823,
+  "target_types": 16940,
+  "arms": {
+    "context": {
+      "position_pairs": 869105,
+      "cooccurring_types": 377559,
+      "sweeps_per_direction": 4,
+      "words": 65657,
+      "types": 10107,
+      "phrase_keys": 31869,
+      "phrase_occurrences": 163809,
+      "null_occurrences": 8606,
+      "retained_edges": 62716,
+      "retained_null_edges": 1506,
+      "fit_and_save_seconds": 1.2536482997238636
+    },
+    "ink": {
+      "position_pairs": 869105,
+      "cooccurring_types": 383524,
+      "sweeps_per_direction": 4,
+      "words": 65657,
+      "types": 13367,
+      "phrase_keys": 36756,
+      "phrase_occurrences": 162904,
+      "null_occurrences": 9107,
+      "retained_edges": 69220,
+      "retained_null_edges": 1544,
+      "fit_and_save_seconds": 1.4344260348007083
+    }
+  },
+  "fit_replay": {
+    "context": {
+      "load_seconds": 1.5514478934928775,
+      "calls": 16,
+      "predict_seconds": 0.055365110747516155,
+      "cli_wall_seconds": 1.6449056882411242,
+      "first_png_sha256": "06d8894799fc680b3871fb7a319c87a148f94f928331a55827ae93a9418c2181",
+      "first_trace_sha256": "792d8bcdb2dbcc5f701b8687d51eb1473ef6872c157aa4e4cfc0a7b41957a283"
+    },
+    "ink": {
+      "load_seconds": 0.9469257481396198,
+      "calls": 16,
+      "predict_seconds": 0.05707839224487543,
+      "cli_wall_seconds": 1.5594025328755379,
+      "first_png_sha256": "77f5aa7f7efed8566c9d2bb136755ef29afef4036f37e479d66ace3f1ba23cab",
+      "first_trace_sha256": "d78c3b3b6ce9bf2d750e74b78b5c5235c504d8a5eab244ff7e58870c1a5f6bc2"
+    },
+    "nearest": {
+      "load_seconds": 0.8646483235061169,
+      "calls": 16,
+      "predict_seconds": 0.038224789313971996,
+      "cli_wall_seconds": 1.1347116706892848,
+      "first_png_sha256": "fc083399c9b043e7f63589eaefdac407f86035704793391642245f2fb88ef8f5",
+      "first_trace_sha256": "ba820f694ffec609721458cb9b8f0b8c17b97d046e8da236e3cb4ae2614c9848"
+    }
+  },
+  "probe_ids": [
+    "tla:earlier_egyptian:0",
+    "tla:earlier_egyptian:1",
+    "tla:earlier_egyptian:3",
+    "tla:earlier_egyptian:4",
+    "tla:earlier_egyptian:5",
+    "tla:earlier_egyptian:6",
+    "tla:earlier_egyptian:7",
+    "tla:earlier_egyptian:8",
+    "tla:earlier_egyptian:9",
+    "tla:earlier_egyptian:10",
+    "tla:earlier_egyptian:11",
+    "tla:earlier_egyptian:12",
+    "tla:earlier_egyptian:13",
+    "tla:earlier_egyptian:14",
+    "tla:earlier_egyptian:15",
+    "tla:earlier_egyptian:16"
+  ],
+  "elapsed_seconds": 31.736831716261804,
+  "process_cpu_seconds": 27.382158337,
+  "affinity": [
+    4
+  ],
+  "cgroup": {
+    "memory.max": "4294967296",
+    "memory.peak": "684515328",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 31798932\nuser_usec 30518256\nsystem_usec 1280675\nnice_usec 30526000\ncore_sched.force_idle_usec 0\nnr_periods 318\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+  }
+}
