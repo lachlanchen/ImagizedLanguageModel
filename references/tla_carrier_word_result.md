@@ -1,0 +1,22 @@
+# Carrier-level coverage of pictured Egyptian word readings
+
+The January 2018 TLA excerpt **falls short of the registered minimum on both splits**. Eighteen eligible carrier groups remain. Nine were assigned to each split, against a minimum of twelve. Development supplies four independently counted word positions whose recorded lemma ID was absent from the fixed FIT inventory. Test supplies thirteen. Each split required 24 such positions across at least six groups. The census ended at qualification without a model fit, prediction or performance join. [Preregistered criteria](tla_carrier_word_protocol.md) · [Qualification receipt](evidence/tla_carrier_words/preparation.json)
+
+| Component-clean population | DEV | TEST | Required per split |
+|---|---:|---:|---:|
+| Independent carrier groups | 9 | 9 | 12 |
+| Complete source lines | 14 | 21 | |
+| Keyed word positions | 49 | 110 | |
+| Word positions with non-FIT lemma ID | 4 | 13 | 24 |
+| Distinct non-FIT lemma IDs | 4 | 12 | |
+| Groups contributing non-FIT IDs | 4 | 5 | 6 |
+| Unseen spelling with a FIT lemma ID | 7 | 27 | |
+| Unseen spelling with a non-FIT lemma ID | 3 | 12 | |
+
+**Word conservation and line conservation give different denominators.** The 12,440 active published texts contain 90,545 active sentences and 679,135 direct word occurrences. Of these words, 73,647 have a fully renderable sequence of direct signs with increasing recorded order inside the word, and 72,572 also have a recorded lemma key. A partially recoverable sentence cannot establish whether its entire pictured source repeats a premium line. Requiring every word to render and every sign order to increase across word boundaries leaves 371 lines with 1,020 keyed positions and 184 distinct complete source images. Although the census used no translation field for selection, those 371 source addresses also appear in the independently verified German and English conversion. Every address, complete native sequence and premium match list agreed. [Archive conversion and attribution](tla_document_source_result.md) · [Qualification code](../scripts/qualify_tla_carrier_words.py)
+
+Among the 371 lines, 75 shared a complete source with the 16,379-row premium corpus and 86 lacked complete unambiguous carrier ancestry. The two checks together left 231 lines individually clean, representing 85 distinct source images. The prospective rule joined all fully pictured lines sharing a text, a resolved carrier or a complete native source **before** applying the exclusions. Of 45 connected groups, 27 groups containing 336 lines were excluded. The 35 lines in the remaining 18 groups all have different source images. The splits share no carrier, text record, complete native sequence or PNG. The Egyptian signs are standardized renderings of editorial encodings. Carrier identity comes from the 2018 catalogue’s explicit parent paths. The premium files permit exact source comparison but do not identify every ancient object. [Full component assignments](evidence/tla_carrier_words/groups.jsonl.gz) · [Excluded source addresses](evidence/tla_carrier_words/excluded.sources.jsonl.gz)
+
+The frozen FIT inventory comprises 13,144 spellings and 6,265 lemma IDs. The cross-edition comparison uses the recorded identifier literally. A shared identifier or a dictionary entry produced by a related editorial team cannot independently establish agreement about a historical sense. The adequacy decision uses distinct native line/slot positions with an agreed recorded ID. No conflicting duplicate position entered either split. [FIT preparation](evidence/tla_word_reading_data/preparation.json) · [2018 edition](https://edoc.bbaw.de/frontdoor/index/index/docId/2919)
+
+The source-only interface is `scripts.etym.tla_carrier_word_data.inputs("dev"|"test")`. Each item retains its text, carrier and sentence IDs, ZIP member and zero-based record/sentence address, nested sign keys, word slots and native PNG bytes. The rosters also preserve each publisher word ID, original sign codes and orders, native offsets and record-owner credit. The separate reference accessor refuses a performance join because the registered qualification failed. Corpus and derived records carry CC BY-SA 4.0 attribution. [DEV source roster](evidence/tla_carrier_words/dev.sources.jsonl.gz) · [TEST source roster](evidence/tla_carrier_words/test.sources.jsonl.gz) · [Source loader](../scripts/etym/tla_carrier_word_data.py) · [License](https://creativecommons.org/licenses/by-sa/4.0/)
