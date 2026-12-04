@@ -101,7 +101,7 @@ def run(args):
     pins={Path(p).resolve():h for p,h in args.pin}
     for path,expected in pins.items(): verified(path,expected)
     required=["references/evidence/affix_definition_data/preparation.json","references/evidence/visual_derivative_assessment/reservation.json",
-              "references/evidence/visual_derivative_qwen/reservation.json"]
+              "references/evidence/visual_derivative_qwen/requests.json"]
     if any(ROOT/p not in pins for p in required): raise ValueError("Missing prospective source or panel seal")
     if MODEL.exists(): raise FileExistsError(MODEL)
     torch.manual_seed(SEED)
