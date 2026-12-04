@@ -1,0 +1,101 @@
+{
+  "files": {
+    "reader.json.gz": "472d8c70693bb65c527b208eb2c560c196bd320e6df49e8835e2b5781288a9c2"
+  },
+  "bindings": {
+    "references/tla_contextual_reading_protocol.md": "9ff3d43dc2115dd84235e4d0241dc3b6744838c4498141ade0d47c86d2e631ce",
+    "references/evidence/tla_word_reading_assessment/reservation.json": "87682d5921f91e1caa76048b6218aa8b86c1ed4c528640a39090bf0ce1627f95",
+    "references/evidence/tla_word_reading_data/preparation.json": "9466bbdb227b04f5994ee58ad0483ec57300a173a04bdb953e3d880e5942e7e6",
+    "references/tla_word_reading_assessment_protocol.md": "2d9e5d933a81c229ba061b15ab4abc659552516ca52c335564c34d883c4b9cb0",
+    "references/evidence/tla_word_reading_assessment/fit.ids.jsonl.gz": "f981f4ac0a9201612b0399a1972dd84b7a4ee75bcb7aa87c36d8d5b44f487661",
+    "scripts/etym/tla_word_reading_data.py": "7bc6d3296248577585921172fcd0226365885b2247d27f31eef984721f38c49c",
+    "references/tla_word_reading_data_protocol.md": "96dadc1d82d4161326f8bd38d6775d1c4efcc52590b2403bb8c971e44cdb22d0",
+    "scripts/etym/tla_translation_data.py": "e88a735525a65faead742f44a0d762b1c96fc0abe4bc2aeb9c021dba7484d088",
+    "references/evidence/tla_word_reading_data/fit.jsonl.gz": "6be47b137ac8a54a4db587ab2bf62fa9b06d8de14a4f586e078a2b2ec5b72187",
+    "references/evidence/tla_word_reading_data/fit.dictionary.json.gz": "fd4b8a6ea04db54bead4ed2dcb84dc7957552e6f58a5010488b3c5334f7c9a91",
+    "references/evidence/tla_word_reading_data/fit.ink.gz": "4501dd1a93cb746cd8892b03e7440427947d7b821f7a06aa0ec32cf656a184c3",
+    "scripts/train_tla_contextual_reader.py": "355152a99e8aaebc2fb82c1dc893d3be5ca690aa86bc395ba96ac3df1dab5ad1",
+    "ilm/tla_contextual_reader.py": "8dca556645db2a835990b254578b05bd8c03ebb7c1eedf24a0b38a920275c404",
+    "scripts/read_tla_words.py": "bc174a301ad8228dbcfa1085f3251c8f60215e31fe1c47706d4c871cdcb90fed",
+    "ilm/visual_lm/tla_contextual_reader.py": "408ca7d9a39b3489ea251307ac39da0d6bb2ffc5302026631a0fdb74d08e89e6"
+  },
+  "model_bytes": 4581384,
+  "rows": 12549,
+  "components": 63,
+  "words": 64522,
+  "lemma_ids": 6265,
+  "forms": 13144,
+  "analyses": 12896,
+  "features": 51124,
+  "format": "tla-contextual-reading-v1",
+  "fit_passes": 1,
+  "probe_ids": [
+    "tla:earlier_egyptian:0",
+    "tla:earlier_egyptian:1",
+    "tla:earlier_egyptian:3",
+    "tla:earlier_egyptian:4",
+    "tla:earlier_egyptian:5",
+    "tla:earlier_egyptian:6",
+    "tla:earlier_egyptian:7",
+    "tla:earlier_egyptian:8",
+    "tla:earlier_egyptian:9",
+    "tla:earlier_egyptian:10",
+    "tla:earlier_egyptian:11",
+    "tla:earlier_egyptian:12",
+    "tla:earlier_egyptian:13",
+    "tla:earlier_egyptian:14",
+    "tla:earlier_egyptian:15",
+    "tla:earlier_egyptian:16",
+    "tla:earlier_egyptian:17",
+    "tla:earlier_egyptian:18",
+    "tla:earlier_egyptian:19",
+    "tla:earlier_egyptian:20",
+    "tla:earlier_egyptian:21",
+    "tla:earlier_egyptian:22",
+    "tla:earlier_egyptian:23",
+    "tla:earlier_egyptian:24",
+    "tla:earlier_egyptian:25",
+    "tla:earlier_egyptian:26",
+    "tla:earlier_egyptian:27",
+    "tla:earlier_egyptian:28",
+    "tla:earlier_egyptian:29",
+    "tla:earlier_egyptian:30",
+    "tla:earlier_egyptian:31",
+    "tla:earlier_egyptian:32"
+  ],
+  "benchmark": {
+    "context": {
+      "seconds": 0.03215227648615837,
+      "words": 184,
+      "candidate_evaluations": 1858,
+      "predictions_sha256": "8e9ca15c30d2c6d0170369f87ad1bad937acadeb39b9d6f8f441178a5aa4db6d"
+    },
+    "focal": {
+      "seconds": 0.019412845373153687,
+      "words": 184,
+      "candidate_evaluations": 1858,
+      "predictions_sha256": "dbeeef7950b926caf9dac990603cc00152eec9a2a716716c987a2ea770ed0238"
+    },
+    "majority": {
+      "seconds": 0.013777961023151875,
+      "words": 184,
+      "candidate_evaluations": 1858,
+      "predictions_sha256": "46d4f9b6313cc5e76ed657c8d98029609b68e1af954dde3bf887dda7dc7a6994"
+    }
+  },
+  "build_wall_seconds": 16.69358214829117,
+  "cold_model_load_seconds": 0.30341274943202734,
+  "process_cpu_seconds": 17.869276954,
+  "elapsed_seconds": 19.12405623588711,
+  "cgroup": {
+    "memory.max": "4294967296",
+    "memory.peak": "352862208",
+    "memory.swap.peak": "0",
+    "memory.swap.max": "0",
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 19198295\nuser_usec 18799309\nsystem_usec 398985\nnice_usec 18800000\ncore_sched.force_idle_usec 0\nnr_periods 193\nnr_throttled 1\nthrottled_usec 83\nnr_bursts 0\nburst_usec 0"
+  },
+  "affinity": [
+    4
+  ]
+}
