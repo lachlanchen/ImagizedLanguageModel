@@ -1,0 +1,236 @@
+{
+  "cgroup": {
+    "memory.max": "2147483648",
+    "memory.peak": "303357952",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0"
+  },
+  "code_sha256": "993b64797bc6f4e77051ba5d570b2179d4309958b5651f9299f663123ca098dd",
+  "cpu_affinity": [
+    4
+  ],
+  "fit_openings": 4416,
+  "fit_rows": 5626,
+  "fit_rows_sha256": "64404290766cda0857614a108c01ad17e152a4f9f8ceb5cfd213463a5c4b67e3",
+  "fit_sha256": "af2b4d10d64bf4df46ff68de31f169893a96286cffcdb50f45c71af30592ed0b",
+  "generated_only_openings": 344334,
+  "historical_native_sha256": "abc5c21b05a3fc0a554ac1d015837fa31f7bab682fac1c4a51c8203cf439162d",
+  "historical_qwen_sha256": "6602b5f759a304686b74e752857821ad47ac533b6c5a26499cfb5c1c516c1b9f",
+  "native_sha256": "f112242cd93ca622669e0827ac53f446d1eb0d4784cc883467350a01840c494c",
+  "peak_rss_kib": 257312,
+  "possible_openings": 348750,
+  "radicals": 474,
+  "rows_sha256": "ea5eb4917ed11da8790b795818aefd43bfd591c5ad4aba674cdce52f85085713",
+  "seconds": 6.45061753410846,
+  "split": {
+    "dev": {
+      "common": {
+        "actual+direct": {
+          "mean_bits": {
+            "actual": 5.950220031404936,
+            "direct": 4.3758481173153525
+          },
+          "n": 34
+        },
+        "actual+oracle": {
+          "mean_bits": {
+            "actual": 10.65657726304474,
+            "oracle": 9.976361432900491
+          },
+          "n": 214
+        },
+        "actual+oracle+direct+prior": {
+          "mean_bits": {
+            "actual": 5.950220031404936,
+            "direct": 4.3758481173153525,
+            "oracle": 4.950944329130604,
+            "prior": 9.816254168265571
+          },
+          "n": 34
+        },
+        "actual+prior": {
+          "mean_bits": {
+            "actual": 9.994243734180756,
+            "prior": 11.053694036372404
+          },
+          "n": 202
+        },
+        "direct+prior": {
+          "mean_bits": {
+            "direct": 4.3758481173153525,
+            "prior": 9.816254168265571
+          },
+          "n": 34
+        },
+        "oracle+direct": {
+          "mean_bits": {
+            "direct": 4.3758481173153525,
+            "oracle": 4.950944329130604
+          },
+          "n": 34
+        },
+        "oracle+prior": {
+          "mean_bits": {
+            "oracle": 9.561059779516324,
+            "prior": 11.032747266237887
+          },
+          "n": 194
+        }
+      },
+      "emitted_novel": 0,
+      "frozen_exact": {
+        "direct": 13,
+        "nearest": 6,
+        "prior": 5,
+        "radical": 22
+      },
+      "gold_seen_in_fit": 202,
+      "laws": {
+        "actual": {
+          "available": 679,
+          "exact": 22,
+          "finite": 242,
+          "own_finite_mean_bits": 11.868474493979438,
+          "zero": 437
+        },
+        "direct": {
+          "available": 679,
+          "exact": 13,
+          "finite": 34,
+          "own_finite_mean_bits": 4.3758481173153525,
+          "zero": 645
+        },
+        "oracle": {
+          "available": 663,
+          "exact": 32,
+          "finite": 214,
+          "own_finite_mean_bits": 9.976361432900491,
+          "zero": 449
+        },
+        "prior": {
+          "available": 679,
+          "exact": 5,
+          "finite": 202,
+          "own_finite_mean_bits": 11.053694036372404,
+          "zero": 477
+        }
+      },
+      "max_norm_error": 9.992007221626409e-16,
+      "max_released_mode_gap": 0.0,
+      "mean_novel_probability": 0.030541535282767224,
+      "missing_radical": 16,
+      "modal_string_differences": 0,
+      "n": 679,
+      "novel_supported_gold": 40,
+      "oracle_novel": 0,
+      "radical_top1": 398,
+      "support": 242,
+      "unreachable_gold": 437
+    },
+    "test": {
+      "common": {
+        "actual+direct": {
+          "mean_bits": {
+            "actual": 5.768894654761764,
+            "direct": 4.414858058929762
+          },
+          "n": 41
+        },
+        "actual+oracle": {
+          "mean_bits": {
+            "actual": 10.313188203249858,
+            "oracle": 9.364857599342827
+          },
+          "n": 253
+        },
+        "actual+oracle+direct+prior": {
+          "mean_bits": {
+            "actual": 5.768894654761764,
+            "direct": 4.414858058929762,
+            "oracle": 4.364115197319464,
+            "prior": 9.762023079682404
+          },
+          "n": 41
+        },
+        "actual+prior": {
+          "mean_bits": {
+            "actual": 9.635230363305551,
+            "prior": 10.911839535661564
+          },
+          "n": 233
+        },
+        "direct+prior": {
+          "mean_bits": {
+            "direct": 4.414858058929762,
+            "prior": 9.762023079682404
+          },
+          "n": 41
+        },
+        "oracle+direct": {
+          "mean_bits": {
+            "direct": 4.414858058929762,
+            "oracle": 4.364115197319464
+          },
+          "n": 41
+        },
+        "oracle+prior": {
+          "mean_bits": {
+            "oracle": 8.970846936892189,
+            "prior": 10.905175508499266
+          },
+          "n": 232
+        }
+      },
+      "emitted_novel": 0,
+      "frozen_exact": {
+        "direct": 15,
+        "nearest": 4,
+        "prior": 5,
+        "radical": 33
+      },
+      "gold_seen_in_fit": 233,
+      "laws": {
+        "actual": {
+          "available": 707,
+          "exact": 33,
+          "finite": 266,
+          "own_finite_mean_bits": 10.938329623103582,
+          "zero": 441
+        },
+        "direct": {
+          "available": 707,
+          "exact": 15,
+          "finite": 41,
+          "own_finite_mean_bits": 4.414858058929762,
+          "zero": 666
+        },
+        "oracle": {
+          "available": 691,
+          "exact": 46,
+          "finite": 253,
+          "own_finite_mean_bits": 9.364857599342827,
+          "zero": 438
+        },
+        "prior": {
+          "available": 707,
+          "exact": 5,
+          "finite": 233,
+          "own_finite_mean_bits": 10.911839535661564,
+          "zero": 474
+        }
+      },
+      "max_norm_error": 8.881784197001252e-16,
+      "max_released_mode_gap": 0.0,
+      "mean_novel_probability": 0.02955129718021158,
+      "missing_radical": 16,
+      "modal_string_differences": 0,
+      "n": 707,
+      "novel_supported_gold": 33,
+      "oracle_novel": 0,
+      "radical_top1": 405,
+      "support": 266,
+      "unreachable_gold": 441
+    }
+  },
+  "xu_sha256": "862a8878b3af0247e29403c21030c121582e738d875b759048ed5c8bfd2ba944"
+}
