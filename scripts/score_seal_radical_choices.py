@@ -37,7 +37,7 @@ def score_pair(left, right, group, scorer, prior):
         elif name == "nearest":
             mat = [[int(r["arms"][name]["gloss"] == g) for g in words] for r in rows]
         else:
-            mat = [[prior[g] for g in words]] * 2
+            mat = [[prior.get(g, 0.) for g in words]] * 2
         arms[name] = dict(matrix=mat, **assignment(mat))
     return dict(split=left["split"], selection=group, ids=[r["id"] for r in rows],
                 sources=[r["source"] for r in rows], heads=[r["gold"]["head"] for r in rows],
