@@ -1,0 +1,264 @@
+{
+  "files": {
+    "geometry.json.gz": "ed15213138acff792c100c89bead722aab5cb8da31e10f18c387d5aa861c8e89",
+    "classifier.npz": "f144d83585a3b5d0bbf91c915840b78dd5203dd35bd7a2be05a485b748ebc855"
+  },
+  "bindings": {
+    "references/evidence/shuowen_seal_gloss_data/fit.jsonl.gz": "64404290766cda0857614a108c01ad17e152a4f9f8ceb5cfd213463a5c4b67e3",
+    "references/evidence/seal_radical_assessment/reservation.json": "a507f4883d0a7fd728a6bbdc372a5b91f05f34ea0e0868f587f57d2707cf7f98",
+    "models/seal_gloss_reader/encoder.safetensors": "fa196d0aa0b2fb506f7c397d65d9c226eb31f4223ba4453ba56d86e3cc856b63",
+    "ilm/seal_gloss.py": "848a17db1f6a8837459fbaaeeb2e2904ab5dcb001eeeddb171d71d242fe5d591",
+    "ilm/seal_gloss_numpy.py": "8af25a6147e69919830a80354d5622c11b658b1481307e12984cd539a38acd75",
+    "ilm/seal_radical_posterior.py": "75681589799d3d4300d69ce7961610a98983800fab6834535070162161dfb907",
+    "scripts/fit_seal_radical_eye.py": "2466458dad4ff944befd349aa451da571b03e652fe50caeb6eb875da16fa32fb",
+    "references/seal_radical_eye_protocol.md": "861f9b4686331cafad7ffdc1f31ea02337aaf6e112407f2a3c043345af7768b3",
+    "references/seal_radical_writer_protocol.md": "49e0b0675e09231f70411ecf817efd4a18550fb6c2614ad2203d280603fa1095"
+  },
+  "source_zip_sha256": "d6226629d7b46613a0838a1c4b9866767433012bb01080d16d2e915c851e0ede",
+  "shared_encoder_sha256": "fa196d0aa0b2fb506f7c397d65d9c226eb31f4223ba4453ba56d86e3cc856b63",
+  "calibration": {
+    "temperature": 0.0625,
+    "fraction": 0.5,
+    "nll": 2.494425766483782,
+    "grid": [
+      {
+        "temperature": 0.015625,
+        "fraction": 0,
+        "nll": 3.8362921133273153
+      },
+      {
+        "temperature": 0.015625,
+        "fraction": 0.25,
+        "nll": 2.8893335675967236
+      },
+      {
+        "temperature": 0.015625,
+        "fraction": 0.5,
+        "nll": 2.888473782113548
+      },
+      {
+        "temperature": 0.015625,
+        "fraction": 0.75,
+        "nll": 3.0065825383258264
+      },
+      {
+        "temperature": 0.015625,
+        "fraction": 1,
+        "nll": 3.469143999332505
+      },
+      {
+        "temperature": 0.03125,
+        "fraction": 0,
+        "nll": 2.959880969284232
+      },
+      {
+        "temperature": 0.03125,
+        "fraction": 0.25,
+        "nll": 2.5159677023565434
+      },
+      {
+        "temperature": 0.03125,
+        "fraction": 0.5,
+        "nll": 2.5366980865774815
+      },
+      {
+        "temperature": 0.03125,
+        "fraction": 0.75,
+        "nll": 2.6782955045436694
+      },
+      {
+        "temperature": 0.03125,
+        "fraction": 1,
+        "nll": 3.469143999332505
+      },
+      {
+        "temperature": 0.0625,
+        "fraction": 0,
+        "nll": 2.8729531326551347
+      },
+      {
+        "temperature": 0.0625,
+        "fraction": 0.25,
+        "nll": 2.523101482011406
+      },
+      {
+        "temperature": 0.0625,
+        "fraction": 0.5,
+        "nll": 2.494425766483782
+      },
+      {
+        "temperature": 0.0625,
+        "fraction": 0.75,
+        "nll": 2.5804430377180485
+      },
+      {
+        "temperature": 0.0625,
+        "fraction": 1,
+        "nll": 3.469143999332505
+      },
+      {
+        "temperature": 0.125,
+        "fraction": 0,
+        "nll": 3.365737761830476
+      },
+      {
+        "temperature": 0.125,
+        "fraction": 0.25,
+        "nll": 2.8232652453707328
+      },
+      {
+        "temperature": 0.125,
+        "fraction": 0.5,
+        "nll": 2.6769748273492726
+      },
+      {
+        "temperature": 0.125,
+        "fraction": 0.75,
+        "nll": 2.657474511413285
+      },
+      {
+        "temperature": 0.125,
+        "fraction": 1,
+        "nll": 3.469143999332505
+      },
+      {
+        "temperature": 0.25,
+        "fraction": 0,
+        "nll": 3.9717113961533554
+      },
+      {
+        "temperature": 0.25,
+        "fraction": 0.25,
+        "nll": 3.1355347342701267
+      },
+      {
+        "temperature": 0.25,
+        "fraction": 0.5,
+        "nll": 2.8603035672159156
+      },
+      {
+        "temperature": 0.25,
+        "fraction": 0.75,
+        "nll": 2.7435435191597954
+      },
+      {
+        "temperature": 0.25,
+        "fraction": 1,
+        "nll": 3.469143999332505
+      },
+      {
+        "temperature": 0.5,
+        "fraction": 0,
+        "nll": 4.375559921119606
+      },
+      {
+        "temperature": 0.5,
+        "fraction": 0.25,
+        "nll": 3.2867279644783367
+      },
+      {
+        "temperature": 0.5,
+        "fraction": 0.5,
+        "nll": 2.9364298898668912
+      },
+      {
+        "temperature": 0.5,
+        "fraction": 0.75,
+        "nll": 2.777002299423154
+      },
+      {
+        "temperature": 0.5,
+        "fraction": 1,
+        "nll": 3.469143999332505
+      },
+      {
+        "temperature": 1,
+        "fraction": 0,
+        "nll": 4.592974860966041
+      },
+      {
+        "temperature": 1,
+        "fraction": 0.25,
+        "nll": 3.346310084193101
+      },
+      {
+        "temperature": 1,
+        "fraction": 0.5,
+        "nll": 2.96413887858882
+      },
+      {
+        "temperature": 1,
+        "fraction": 0.75,
+        "nll": 2.7894022725423775
+      },
+      {
+        "temperature": 1,
+        "fraction": 1,
+        "nll": 3.469143999332505
+      }
+    ],
+    "train": 4516,
+    "calibration": 1110,
+    "represented": 1070,
+    "absent": 40,
+    "absent_radicals": [
+      "㕯",
+      "㠭",
+      "丩",
+      "亢",
+      "兮",
+      "共",
+      "凵",
+      "垚",
+      "堇",
+      "多",
+      "奢",
+      "屾",
+      "巜",
+      "左",
+      "朩",
+      "死",
+      "殺",
+      "比",
+      "灥",
+      "燕",
+      "珡",
+      "瓠",
+      "甾",
+      "畫",
+      "竝",
+      "舁",
+      "舜",
+      "裘",
+      "豐",
+      "隶",
+      "雈",
+      "鹵",
+      "齊",
+      "𠂢",
+      "𧮫"
+    ],
+    "train_families": 4515,
+    "calibration_families": 1110,
+    "classes": 439,
+    "prior_nll": 4.817307104711391,
+    "best_classifier_nll": 2.8729531326551347,
+    "neighbors_nll": 3.469143999332505,
+    "top_one": 589,
+    "top_five": 791
+  },
+  "rows": 5626,
+  "families": 5625,
+  "radicals": 474,
+  "singletons": 132,
+  "min_prior": 0.0002558417192563534,
+  "feature_width": 1068,
+  "affinity": [
+    5
+  ],
+  "memory_max": 2147483648,
+  "swap_max": 0,
+  "rss_kib": 282636,
+  "seconds": 13.452961378730834,
+  "cpu_seconds": 13.444628514
+}
