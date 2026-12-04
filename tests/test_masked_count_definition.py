@@ -61,3 +61,18 @@ def test_confident_right_slot_can_be_committed_first():
     assert session.select(canvas,"left")[0] == 0
     with pytest.raises(ValueError):
         session.select(canvas,"unregistered")
+
+
+def test_seeded_surface_draw_and_raster_reveal():
+    from PIL import Image
+    from io import BytesIO
+    from scripts.sample_count_canvas import frames, sample
+
+    model, raw = fitted()
+    result = sample(model,raw,"infill",427)
+    assert result == sample(model,raw,"infill",427)
+    images = list(frames(result["png"],result["trace"]))
+    assert len(images) == result["length"]+1
+    assert images[-1] == result["png"]
+    assert Image.open(BytesIO(images[0])).getextrema() == (255,255)
+    assert model.score(raw,native.target_words(result["png"]),"infill") == pytest.approx(result["bits"])
