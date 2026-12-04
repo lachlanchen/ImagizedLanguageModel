@@ -2,6 +2,20 @@
 
 This CPU reader takes a 32-pixel-high grayscale strip of word-spaced Egyptian signs and returns a ranked analysis for each word in sentence order. Each analysis gives an edition lemma ID, transliteration, UPOS and grammatical gloss. The marginal lemma winner also addresses a dictionary record with German lexical wording when available. Multiple German senses can share one ID. [Reader protocol](../../references/tla_contextual_reading_protocol.md) · [Qualified word and dictionary data](../../references/tla_word_reading_data_protocol.md)
 
+## Does context distinguish competing readings?
+
+**The reader recovered the edition's lemma ID on 433 of 550 matched ambiguous word occurrences.** Each pictured form had multiple lemma IDs in FIT and occurred in another reserved line, allowing the same focal ink to be scored with exchanged neighbors. The 550 occurrences spanned 148 lines and all 24 reserved components. All three comparisons passed the registered criterion. The counts below weight occurrences equally. The paired gains and 95% bootstrap intervals weight each source line equally. [Assessment rule](../../references/tla_word_reading_assessment_protocol.md) · [Scores and paired comparisons](../../references/evidence/tla_word_reading_assessment/result.json)
+
+| Control | Correct lemma IDs out of 550 | Gain from context, percentage points (95% interval) |
+| --- | ---: | ---: |
+| Learned focal-word reader | 369 | +11.30 (+6.70 to +15.86) |
+| Most frequent FIT lemma for that form | 370 | +10.54 (+5.87 to +15.11) |
+| Same focal word with exchanged neighbors | 349 | +15.72 (+10.03 to +21.34) |
+
+On 127 pairs with identical focal ink and different edition lemma IDs, context recovered **both readings on 44 pairs**. Both isolated-word controls scored zero pairs, and swapping the two contexts scored two. All 44 successes used readings already seen for that spelling during fitting. Across the full internal cohort the reader recovered 750 of 1,135 lemma IDs, including every lemma in 25 of 163 lines. It abstained at all 224 occurrences of unseen spellings. These scores measure recovery of the edition's annotations on components reserved from the historical training bank. [Independent recount](../../references/evidence/tla_word_reading_assessment/recount.json) · [Original gain and loss examples](../../references/evidence/tla_word_reading_assessment/specimens.zip)
+
+## Run the reader
+
 ```sh
 python -m scripts.read_tla_words --model models/tla_contextual_reader \
     --source egyptian.png --mode context --output readings.json
