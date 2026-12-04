@@ -1,0 +1,34 @@
+{
+  "unit": "ilm-tla-open-qwen.service",
+  "invocation_id": "037fc861eac04a66bf9eef3ff7e0bd36",
+  "exit_code": 0,
+  "manager_journal": [
+    {
+      "__MONOTONIC_TIMESTAMP": "7693251442300",
+      "MESSAGE": "Started ilm-tla-open-qwen.service - /usr/bin/env CUDA_VISIBLE_DEVICES=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 taskset -c 4,5 /home/lachlan/miniconda3/bin/python -u -m scripts.freeze_tla_open_form_qwen run --native-sha256 fc389dc2794ae7b5c43eab3d8b4748dfc2c0e6e3ffe05d2f87ee96cbd4e9cab6 --plan-sha256 9b866e994a5da4bd9cfa3fae34017c59c48e2e596e87062fd969f0e2a0c71763.",
+      "USER_INVOCATION_ID": "037fc861eac04a66bf9eef3ff7e0bd36",
+      "USER_UNIT": "ilm-tla-open-qwen.service"
+    },
+    {
+      "__MONOTONIC_TIMESTAMP": "7693349574245",
+      "MESSAGE": "ilm-tla-open-qwen.service: Consumed 1min 32.964s CPU time, 14.0G memory peak, 0B memory swap peak.",
+      "USER_INVOCATION_ID": "037fc861eac04a66bf9eef3ff7e0bd36",
+      "USER_UNIT": "ilm-tla-open-qwen.service",
+      "CPU_USAGE_NSEC": "92964815000",
+      "MEMORY_PEAK": "15032385536",
+      "MEMORY_SWAP_PEAK": "0"
+    }
+  ],
+  "journal_elapsed_seconds": 98.131945,
+  "cpu_seconds": 92.964815,
+  "peak_host_bytes": 15032385536,
+  "peak_swap_bytes": 0,
+  "freeze_sha256": "7f943eb355799b1392a132a85fb610e6846abf984657cbfd61ac3c51aefad858",
+  "cost_sha256": "b3ff9f6d7b58bee98ed515cbd059e11002aff3f22592347ce154ad73e4b83d24",
+  "observed_after_exit": {
+    "gpu0_mib": 19,
+    "gpu0_utilization_percent": 0,
+    "service": "inactive",
+    "courtesy_marker_exists": false
+  }
+}
