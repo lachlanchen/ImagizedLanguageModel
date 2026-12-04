@@ -49,3 +49,27 @@ def test_open_arm_abstention_is_visible():
     arms["nearest"] = deepcopy(old)
     with pytest.raises(ValueError, match="no lemma"):
         validate_record(word, old, arms)
+
+
+def test_paired_cost_counts_include_unranked_and_failed_words():
+    from scripts.account_tla_open_form_qwen import summarize
+
+    base = dict(native_seconds=1.0, combined_seconds=5.0)
+    rows = [
+        dict(base, gold="a", rank=1, native_exact=True, qwen_exact=False, choice="b"),
+        dict(
+            base, gold="z", rank=None, native_exact=False, qwen_exact=False, choice=None
+        ),
+        dict(
+            base, gold=None, rank=None, native_exact=False, qwen_exact=False, choice="c"
+        ),
+    ]
+    result = summarize(rows)
+    counts = result["counts"]
+    assert (counts["words"], counts["gold_in_shortlist"], counts["neither"]) == (
+        3,
+        1,
+        2,
+    )
+    assert counts["native_only"] == 1 and counts["qwen_only"] == 0
+    assert counts["parsed"] == 2 and result["summed_ratio"] == 5
