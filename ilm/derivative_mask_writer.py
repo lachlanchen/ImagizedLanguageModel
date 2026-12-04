@@ -76,12 +76,26 @@ class Network(nn.Module):
         pooled=state.masked_fill(pad[:,:,None],0).sum(1)/denom
         return state,self.length(pooled)
 
-    def decode(self,state,src_pad,draft,masked,draft_pad):
+    def decode_features(self,state,src_pad,draft,masked,draft_pad):
         x=torch.where(masked[:,:,None],self.mask,draft)
         x=x+self.output_position(torch.arange(x.shape[1],device=x.device))
         out=self.decoder(x,state,tgt_key_padding_mask=draft_pad,memory_key_padding_mask=src_pad)
         pointer=self.query(out) @ self.key(state).transpose(1,2) / math.sqrt(out.shape[-1])
-        return self.generate(out),pointer,self.gate(out).squeeze(-1)
+        return out,pointer,self.gate(out).squeeze(-1)
+
+    def decode(self,state,src_pad,draft,masked,draft_pad):
+        out, pointer, gate = self.decode_features(state, src_pad, draft, masked, draft_pad)
+        return self.generate(out), pointer, gate
+
+    def supervised_mass(self, state, src_pad, draft, masked, draft_pad, source_ids, targets):
+        """Project exactly the rows of the full decoder state that enter the word loss."""
+        out, pointer, gate = self.decode_features(state, src_pad, draft, masked, draft_pad)
+        batch, slot = masked.nonzero(as_tuple=True)
+        logits = self.generate(out[batch, slot]).unsqueeze(1)
+        return attached_mass(
+            logits, pointer[batch, slot].unsqueeze(1), gate[batch, slot].unsqueeze(1),
+            source_ids[batch], src_pad[batch], targets[batch, slot].unsqueeze(1),
+        ).squeeze(1)
 
 
 def source_addresses(terms,lex,output):

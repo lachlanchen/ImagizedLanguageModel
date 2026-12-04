@@ -15,8 +15,9 @@ import torch
 from torch.nn import functional as F
 
 from ilm import derivative_ink as ink
-from ilm.derivative_mask_writer import (MAX_SOURCE, MAX_TARGET, Network, Writer, attached_mass,
+from ilm.derivative_mask_writer import (MAX_SOURCE, MAX_TARGET, Network, Writer,
                                         source_addresses, source_words)
+from scripts.observe_derivative_board_energy import difference, snapshot
 
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -108,6 +109,7 @@ def run(args):
     torch.set_num_threads(2)
     rng=np.random.default_rng(SEED)
     start=time.perf_counter()
+    board_start = snapshot()
     table=prepare(data.train())
     vocab,generated,features,arrays,xlen,ylen,offsets,sense_counts,ids,counts,first=table
     tensors={k:torch.as_tensor(v,device="cuda") for k,v in arrays.items()}
@@ -120,7 +122,10 @@ def run(args):
     binding={str(p.relative_to(ROOT)):h for p,h in pins.items()}
     for p in [Path(__file__).resolve(),ROOT/"ilm/derivative_mask_writer.py",ROOT/"ilm/derivative_ink.py",
               ROOT/"references/derivative_mask_writer_protocol.md",ROOT/"scripts/write_masked_definition.py",
-              Path(data.__file__).resolve(),ROOT/"references/evidence/affix_definition_data/fit.jsonl.gz"]:
+              Path(data.__file__).resolve(),ROOT/"references/evidence/affix_definition_data/fit.jsonl.gz",
+              ROOT/"references/evidence/derivative_mask_projection/result.json",
+              ROOT/"scripts/observe_derivative_board_energy.py", ROOT/"scripts/measure_writer_energy.py",
+              ROOT/"scripts/with_ilm_gpu"]:
         binding[str(p.relative_to(ROOT))]=digest(p)
     if ck.exists():
         if not args.resume: raise FileExistsError("Checkpoint exists; explicitly resume verified sweep")
@@ -131,12 +136,13 @@ def run(args):
         rng.bit_generator.state=prev["rng"]
         torch.set_rng_state(prev["cpu_rng"]);torch.cuda.set_rng_state(prev["cuda_rng"])
         ledger=prev["ledger"]
-    fit_start=time.perf_counter()
+    first_sweep = len(ledger)
     for sweep in range(len(ledger),40):
         order=rng.permutation(len(ids))
         selected=offsets+sweep%sense_counts
         address_sha=sha256(np.column_stack((order,selected[order])).astype("<i8").tobytes()).hexdigest()
         losses=torch.zeros(3,device="cuda",dtype=torch.float64)
+        dense_slots = 0
         sweep_start=time.perf_counter()
         for lo in range(0,len(order),64):
             rows=order[lo:lo+64]
@@ -153,10 +159,9 @@ def run(args):
             full=torch.rand((len(rows),1),device="cuda")<.25
             mask=((torch.rand(t.shape,device="cuda")<rate)|full)&~tp
             mask[:,0]|=~mask.any(1)
-            g,c,h=net.decode(state,sp,net.embed(t+1),mask,tp)
-            probs=attached_mass(g,c,h,tensors["address"][ix,:m],sp,t)
-            nll=-probs.clamp_min(1e-30).log()
-            term=(nll*mask).sum()
+            probs=net.supervised_mass(state,sp,net.embed(t+1),mask,tp,tensors["address"][ix,:m],t)
+            term=-probs.clamp_min(1e-30).log().sum()
+            dense_slots += t.numel()
             loss=term/mask.sum()+.3*F.cross_entropy(ls,lengths-1)
             opt.zero_grad(set_to_none=True)
             loss.backward()
@@ -166,6 +171,7 @@ def run(args):
         nll,slots,total=losses.cpu().tolist()
         if not np.isfinite(total): raise ValueError("Nonfinite training loss")
         ledger.append(dict(sweep=sweep+1,presentations=len(ids),updates=(len(ids)+63)//64,masked=int(slots),
+                           padded_target_slots=dense_slots, vocabulary_logits=int(slots)*(len(generated)+1),
                            word_nll=nll/slots,objective=total/len(ids),schedule_sha256=address_sha,
                            optimization_seconds=time.perf_counter()-sweep_start))
         print(json.dumps(ledger[-1]),flush=True)
@@ -180,10 +186,17 @@ def run(args):
     (stage/"words.json.gz").write_bytes(gzip.compress(json.dumps(dict(lexical=vocab,output_count=len(generated))).encode(),mtime=0))
     license_bytes = verified_license(data)
     (stage/"WORDNET-LICENSE.txt").write_bytes(license_bytes)
+    board_end = snapshot()
+    board_energy = dict(
+        start=board_start, end=board_end, **difference(board_start, board_end),
+        first_sweep=first_sweep, completed_sweeps=len(ledger)-first_sweep,
+        scope="Physical GPU0 during this service's training preparation, optimization and asset writing",
+    )
     receipt=dict(bindings=binding,files={name:digest(stage/name) for name in ("writer.safetensors","optics.npy","words.json.gz","WORDNET-LICENSE.txt")},
                  sources="English Wiktionary contributors via Kaikki/Wiktextract (CC BY-SA 4.0), Princeton WordNet 3.0",
                  counts=counts,train_rows=len(ids),eligible_definitions=len(ylen),source_and_target_forms=len(vocab),
                  generated_forms=len(generated),parameters=sum(p.numel() for p in net.parameters()),sweeps=ledger,
+                 board_energy=board_energy,
                  train_seconds=sum(row["optimization_seconds"] for row in ledger),session_seconds=time.perf_counter()-start,
                  gpu_peak=torch.cuda.max_memory_allocated(),checkpoint_sha256=digest(ck))
     (stage/"fit.json").write_text(json.dumps(receipt,indent=2)+"\n")

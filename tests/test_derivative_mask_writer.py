@@ -39,3 +39,24 @@ class MaskedDefinitionTest(unittest.TestCase):
         all_sites=[i for s in r["trace"]["stages"] for i in s["committed"]]
         self.assertEqual(sorted(all_sites),list(range(r["trace"]["count"])))
         self.assertEqual(ink.read_answer(r["png"]),r["text"])
+
+    def test_supervised_projection_keeps_copy_only_targets_and_eos(self):
+        torch.manual_seed(17)
+        net = Network(np.zeros((8,ink.FEATURES)), 3, width=8).double().eval()
+        src = torch.tensor([[2,2,4], [3,0,0]])
+        addresses = torch.tensor([[1,1,3], [2,0,0]])
+        src_pad = src == 0
+        state, _ = net.encode(src, torch.zeros_like(src), src_pad)
+        targets = torch.tensor([[3,1,0], [2,0,0]])
+        pad = torch.tensor([[False,False,False], [False,False,True]])
+        selected = torch.tensor([[True,False,True], [False,True,False]])
+        draft = net.embed(targets+1)
+        dense = attached_mass(*net.decode(state,src_pad,draft,selected,pad),
+                              addresses,src_pad,targets)[selected]
+        active = net.supervised_mass(state,src_pad,draft,selected,pad,addresses,targets)
+        torch.testing.assert_close(dense,active)
+        weights = [p for name,p in net.named_parameters() if not name.startswith("length.")]
+        reference = torch.autograd.grad(-dense.log().sum(),weights,retain_graph=True)
+        actual = torch.autograd.grad(-active.log().sum(),weights)
+        for a,b in zip(reference,actual,strict=True):
+            torch.testing.assert_close(a,b)

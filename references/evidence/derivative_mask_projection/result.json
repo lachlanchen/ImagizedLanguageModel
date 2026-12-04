@@ -1,0 +1,77 @@
+{
+  "preparation": "0d3ab9c2bd81e13a13923ebc5ea8a5dbd58639430601f89d956fe5d7019f1dc6",
+  "fit": "3a6cb8144579c9f9ae662101a8a837c89b9b5c636279357a53a1bd0664810788",
+  "implementation": {
+    "scripts/audit_derivative_projection.py": "3e972fdfd42234b6b5afa59d89b6581c160c1260d6d88d2977df5e6c3ee4ca33",
+    "ilm/derivative_mask_writer.py": "061fd2d2ca6a9ec0bd139180b4990cc3bdc7846986f23d5b9f9e3fc0c0cde88f",
+    "references/derivative_mask_projection_protocol.md": "1a2f5d6feb395264fae99a5fe40144cf1b2a3aacd279b2539376acdc5dcf8528"
+  },
+  "fit_ids": [
+    "001a3bb95cf44ced10dbda157648b94dbb9dbe8ecd3a98c701eb9fe95097a5b3",
+    "001c2e745c49027d0bde21eb26226061eff6ac64a3f3d64df96ca8ff0143d724",
+    "001ca63e12fe8da78a7740c497797c7369d43c87e8dc4af2eac0bb12c1051361",
+    "00233fde20bfaf6d7dd881ffd91ac2bc2d75d0d68e4e8a0b2c188fbaa9f1a1bc",
+    "004caad104e834e29ad042298c18496c3bdf1272d93957084b66d7adc6894341",
+    "00505722f30fd7bc22a7665258a482e94d30d719c1d41ac7b49f5a39223ebc39",
+    "00619ed04377762ec26e8c3c78df1c8fcc229b2de0ab9c6a366439d968a69365",
+    "006329e05395fb6aba65709db2af20acef3deec361daadec67816f3f84fd5567"
+  ],
+  "small": {
+    "parameters": 74,
+    "loss": 2.609934002244991,
+    "candidate_loss": 2.609934002244991,
+    "probability_max_abs": 0.0,
+    "gradient_max_abs": 2.7755575615628914e-17
+  },
+  "batch": {
+    "parameters": 74,
+    "loss": 10.429927825927734,
+    "candidate_loss": 10.429926872253418,
+    "probability_max_abs": 0.0,
+    "gradient_max_abs": 1.1175870895385742e-08
+  },
+  "sites": {
+    "dense": 112,
+    "active": 41
+  },
+  "word_classes": 15374,
+  "logit_bytes": {
+    "dense": 6887552,
+    "active": 2521336
+  },
+  "rss_bytes": {
+    "dense": 614137856,
+    "active": 611373056
+  },
+  "cpu": [
+    5
+  ],
+  "times": {
+    "active": [
+      0.029697490856051445,
+      0.029327774420380592,
+      0.03388048242777586,
+      0.03296902682632208,
+      0.030422799289226532,
+      0.032545387744903564
+    ],
+    "dense": [
+      0.03604482486844063,
+      0.03742397390305996,
+      0.03861869312822819,
+      0.03907107841223478,
+      0.04183454904705286,
+      0.038013048470020294
+    ]
+  },
+  "median_seconds": {
+    "active": 0.03148409351706505,
+    "dense": 0.03831587079912424
+  },
+  "faster": true,
+  "full_schedule": {
+    "dense": 8333835,
+    "valid": 2789902,
+    "expected_masked": 1910602.6364447954
+  }
+}
