@@ -1,0 +1,91 @@
+{
+  "freeze_sha256": "23c703cf823d61a9a5d75176045b7c997afabad6f64fc0ac984c657270852822",
+  "fit_sha256": "32b683d572b6c5bb488426f9d7b82fe7a1106feb88e905b024ef1c3e899fcc16",
+  "preparation_sha256": "60e98f256138a52949c900bf17e2bb1c65cc4a1468e086cfd3b47d118c4bcd25",
+  "replay_code_sha256": "de528f3db16e3cfefcd3c9203f97e90e3d8eaf322d4a2646536fe933a02509e6",
+  "cli_sha256": "bee6522e2928a4552046d028d7f0d88f162e8c84cf98997a2d36a7fe738d5cfe",
+  "cases": {
+    "dev": {
+      "id": "og-96567368049c18fd4a30028c9f2e7de93b511038a54c379ca215b81186abff06",
+      "piece": "H10152",
+      "group": 0,
+      "line": 2668,
+      "component": "H10152",
+      "positions": 7,
+      "mask_start": 4,
+      "source_png_sha256": "a91cb5185c6b9f069366dfd8723b25617652361070f5cc3f1b47cc28d5ca3b61",
+      "arms": {
+        "learned": {
+          "png_sha256": "93a1940fb7972dbe0bb9d976179eac6e4180e4fc9930f08923acb40ed76be875",
+          "trace_sha256": "6080d0f832da6f1999b694b8643bcb990ccaaf3c55ade5311a057958196e159d",
+          "joint_ranks": 5,
+          "marginal_ranks": [
+            5,
+            5
+          ]
+        },
+        "optical_count": {
+          "png_sha256": "b9bf27a7f73b1d05bad5c7cbe1171a6ac8b06f09b123c2a53695e4a1f5601b31",
+          "trace_sha256": "53b1f566759c48ea3581a54291be925713a02101176b35a2a9be7044135bf7ba",
+          "joint_ranks": 5,
+          "marginal_ranks": [
+            5,
+            5
+          ]
+        },
+        "position_frequency": {
+          "png_sha256": "c098bbef6c1adb5b3d0cfdc0318110af92f645706a02d876fb6f1c57606ef769",
+          "trace_sha256": "ce94bec5abef609f7b39479b4daa458160dc4f43def3621e87ee7d262575040b",
+          "joint_ranks": 5,
+          "marginal_ranks": [
+            5,
+            5
+          ]
+        }
+      }
+    },
+    "test": {
+      "id": "og-926d858eafd48f49ca6ccfb7ce8f7c538a384839e188dd6ad127331c4f50bcae",
+      "piece": "H10030",
+      "group": 0,
+      "line": 2645,
+      "component": "H10030",
+      "positions": 10,
+      "mask_start": 5,
+      "source_png_sha256": "c6bbee8500b94e9e98fb8d1c0caca0783c1f5ef4be7a90dd4adf8a10cbaf8107",
+      "arms": {
+        "learned": {
+          "png_sha256": "4a9140140bf881ec7056a865db80258a425ae3157c12450d55480871c9c9218f",
+          "trace_sha256": "76df86920b61bbdd9ff72c51abd4d330af6f1087e7b5179adb5851d6875654f4",
+          "joint_ranks": 5,
+          "marginal_ranks": [
+            5,
+            5
+          ]
+        },
+        "optical_count": {
+          "png_sha256": "88358ff092d2a4c4114acbe74b7a3f17d790105189c82cc850380c0c751a495f",
+          "trace_sha256": "8e19ba7b3452a2358332f84fc2d0f30c03aa7b17f7cc23e8974f139f310ca16d",
+          "joint_ranks": 5,
+          "marginal_ranks": [
+            5,
+            5
+          ]
+        },
+        "position_frequency": {
+          "png_sha256": "e15e0519160d861a84fc366feae120ddee9b5e9b82ec601bc00ad1f4c3a24de7",
+          "trace_sha256": "dd01fda3095297e777d42cdfc1df4530c9984e86ee7170ccb8da32d7b2e8c081",
+          "joint_ranks": 5,
+          "marginal_ranks": [
+            5,
+            5
+          ]
+        }
+      }
+    }
+  },
+  "cpu_cli_processes": 6,
+  "matching_output_pngs": 6,
+  "matching_full_traces": 6,
+  "algorithm": "First source in each source-only roster, one fresh CPU CLI process per native mode. PNG bytes and all fields of the parsed trace must match the joint release exactly."
+}

@@ -19,3 +19,18 @@ Training supplies 1,327 distinct editorial sign IDs with 1,327 distinct exemplar
 Use `scripts.etym.obimd_gap_data.inputs("dev")` or `inputs("test")` for ordered source-only records. Each contains the stable ID, piece, component, corpus line and group ordinal, position count, zero-based mask start and original masked PNG bytes. The ready-made PNG archives are indexed by the SHA-256 in each split's source manifest. `train_sequences()` yields position-aligned edition IDs, optional readings and packed crops. `exemplars()` returns each training sign's first pictured occurrence in release order. Development and test answers reside in separate local archives. The assessment joins them after authenticating the joint two-cohort emission release. [Loader and codec](../scripts/etym/obimd_gap_data.py) · [Native images and manifests](evidence/obimd_gap_data/) · [Assessment protocol](obimd_sign_pair_assessment_protocol.md)
 
 The inscription annotations, character table and hand-drawn facsimiles come from the Oracle Bone Inscriptions Multi-modal Dataset, KLOBIP/OBIMD, under CC BY 4.0. The repository extracted each addressed crop, normalized it to 64 × 64 binary pixels, assembled strips in the supplied reading order and replaced two positions with gray. The source manifest identifies the three upstream files by URL and SHA-256. [Upstream dataset](https://huggingface.co/datasets/KLOBIP/OBIMD) · [License](https://creativecommons.org/licenses/by/4.0/) · [Upstream file hashes](../datasets/ilm_etym/sources.json) · [Crop preparation](../scripts/etym/build_glyphs.py)
+
+## Restored-model CLI replay
+
+Six new single-threaded CPU processes reproduced the joint release exactly on the first source of each held roster, using the learned writer, optical counts and position frequencies. Every answer PNG matched byte for byte. Every predicted label, top-five joint pair, top-five marginal sign and reported log probability matched its published trace. Each drawn sign also matched its addressed training exemplar pixel for pixel. This verifies inference for the six selected outputs. Reference accuracy belongs to the separate held assessment. The replay consumed 13.368 CPU seconds and peaked at 440.8 MiB of cgroup memory. [Replay receipt](evidence/obimd_pair_cli_replay/receipt.json) · [Replay code](../scripts/replay_obimd_pair_cli.py)
+
+| First piece | Positions | Zero-based mask start | Source and three original-scale answers |
+|---|---:|---:|---|
+| Development H10152 | 7 | 4 | [Masked source](evidence/obimd_pair_cli_replay/dev/source.png) · [Learned](evidence/obimd_pair_cli_replay/dev/learned.png) · [Optical count](evidence/obimd_pair_cli_replay/dev/optical_count.png) · [Position frequency](evidence/obimd_pair_cli_replay/dev/position_frequency.png) |
+| Test H10030 | 10 | 5 | [Masked source](evidence/obimd_pair_cli_replay/test/source.png) · [Learned](evidence/obimd_pair_cli_replay/test/learned.png) · [Optical count](evidence/obimd_pair_cli_replay/test/optical_count.png) · [Position frequency](evidence/obimd_pair_cli_replay/test/position_frequency.png) |
+
+Repeat all six calls from the repository root with the published checksum.
+
+```sh
+python -m scripts.replay_obimd_pair_cli --freeze-sha256 23c703cf823d61a9a5d75176045b7c997afabad6f64fc0ac984c657270852822
+```
