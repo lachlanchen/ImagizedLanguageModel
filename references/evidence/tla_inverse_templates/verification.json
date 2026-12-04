@@ -1,0 +1,55 @@
+{
+  "pins": {
+    "references/evidence/tla_translation/freeze.json": "a25bc3794fd8f5c3b805c2267706f669fe1b634693a560978b47a071ce47e9fe",
+    "models/tla_analogical_writer/fit.json": "0a0bafd1587dc2076e6ee7980bb81c35f3c97009ea920fed9284b518fa2d76c6",
+    "references/evidence/tla_translation_data_64/preparation.json": "2883f3371338c789ce30497181e3f1f7035085493c9ab197177e2de2acf9d109",
+    "scripts/check_tla_analogy_trace.py": "dea5ccc867c395726b077f1084a240d64f8aebd0db91f9862801ce46f45319aa",
+    "references/tla_all_templates_protocol.md": "1a1e5aceedf10f9e3d8d89496d2772a05d3d9bd1e47454b49bdee81ff8598f61"
+  },
+  "code_sha256": "2fea5b200ce40fcb372cdc073c7b099eff233d9cf125f240d24cb728ff896333",
+  "queries_sha256": "8cabe26134aeddc38ce5e887979cedbe3b7c93dad660e1ee9fb1de039c6a0322",
+  "train_rows": 12712,
+  "distinct_sources": 9762,
+  "directed_source_rules": 19082,
+  "summary": {
+    "dev": {
+      "queries": 64,
+      "query_template_pairs": 813568,
+      "any_supported": 0,
+      "any_top32": 0,
+      "inverse_candidates": 0,
+      "eligible_source_changes": 7808,
+      "reasons": {
+        "exact_source": 0,
+        "outside_source_edit_class": 805760,
+        "no_independent_witness": 7808,
+        "old_span_absent": 0,
+        "tied_distinct_outputs": 0,
+        "supported": 0
+      }
+    },
+    "test": {
+      "queries": 64,
+      "query_template_pairs": 813568,
+      "any_supported": 0,
+      "any_top32": 0,
+      "inverse_candidates": 0,
+      "eligible_source_changes": 7659,
+      "reasons": {
+        "exact_source": 0,
+        "outside_source_edit_class": 805909,
+        "no_independent_witness": 7659,
+        "old_span_absent": 0,
+        "tied_distinct_outputs": 0,
+        "supported": 0
+      }
+    }
+  },
+  "seconds": 4.285894427448511,
+  "resource": {
+    "memory.peak": "547840000",
+    "memory.max": "4294967296",
+    "memory.swap.peak": "0",
+    "cpu.max": "100000 100000"
+  }
+}
