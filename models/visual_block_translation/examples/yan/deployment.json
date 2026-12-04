@@ -1,0 +1,77 @@
+{
+  "model_fit_sha256": "9b9423b66f1365f753add90e38d1b3d1b4353227ff4853b8a88371d76484688e",
+  "model_files_bytes": 28535806,
+  "project_code_bytes": 31269,
+  "files": {
+    "models/visual_block_translation/architecture.json": {
+      "sha256": "1a62294e254be852d40cd162dbe355b9405f1e6b5bc5c9483541e7b2c2c36cbf",
+      "bytes": 192
+    },
+    "models/visual_block_translation/codec.safetensors": {
+      "sha256": "69f2908d38175716f3ba88d7815e6bcdb11f0feaae5bd3c3e4447e58567e0984",
+      "bytes": 1156784
+    },
+    "models/visual_block_translation/predictor.safetensors": {
+      "sha256": "175f49b7f5e8e954b05422ff58a55f9eaf6b504c5b33a5c881fdcc9e22386ea5",
+      "bytes": 25832896
+    },
+    "models/visual_block_translation/output.json": {
+      "sha256": "587ff0714f6dedb4c5a1fbb8c2ed11d516087d33588862d22e318656342c32c5",
+      "bytes": 700
+    },
+    "models/visual_block_translation/ink.bin.gz": {
+      "sha256": "0300836126ce456e53dc1e50202f35ab8bde430fd16ec7513d941107eba8a33e",
+      "bytes": 1545234
+    },
+    "ilm/visual_lm/ordered_block_translation.py": {
+      "sha256": "8af4b0f45464f178add4b52533b8d91bff0010520331153069d25305feb6230e",
+      "bytes": 9754
+    },
+    "ilm/visual_lm/translation_writer.py": {
+      "sha256": "c57491cf9606f7172f46c69fb6fe1bef33321e5249c5c92d189b7aa9b17052ee",
+      "bytes": 3750
+    },
+    "ilm/visual_lm/usage_writer.py": {
+      "sha256": "5dee2d6fdb5de6cae983f8ef41c8dc7054e35be4409e0a59fc0f37af99753a68",
+      "bytes": 10975
+    },
+    "scripts/write_visual_usage.py": {
+      "sha256": "86fd3d68c29d30bc41f2c77df40e61e690efa45e630eec560a85244e31bda3c0",
+      "bytes": 5659
+    },
+    "scripts/write_visual_block_translation.py": {
+      "sha256": "62001c9e58a87d1acc5d3735ababe8ce263441cec75b499d5be44d3e4cbd1492",
+      "bytes": 1131
+    }
+  },
+  "checks": [
+    {
+      "source": "models/visual_translation_writer/examples/yan/utterance/source.png",
+      "source_sha256": "8c01d49cd532096cc1aee143363376f5447c65717c5cd89b98b7d6e8bb8fb134",
+      "outputs": {
+        "answer.png": "66e46f05fddadf63aad68c32b92a1fd0a0ca43f6e372627095ccae0c23283c3f",
+        "trace.json": "76066311e96dd5988daee0ff0a2fafc1ff8bf1f8b2e8887799d212f2cae1e534",
+        "blocks.npy": "b547c21b8d1affec0b8c8ed6d5bab1e9567de319f084ee109934d73861fd44f7"
+      },
+      "stop": "eos",
+      "length": 52,
+      "blocks": 14
+    },
+    {
+      "source": "models/visual_translation_writer/examples/yan/speaking/source.png",
+      "source_sha256": "798190cd7b864419771b37c61a5e75a2daa17be1cd25df5ac012a3d5ed9a00e5",
+      "outputs": {
+        "answer.png": "27f747348f257491f580e47d2aefa5cd3df4a9b083c14ac3aa40dc34c9fbc7b4",
+        "trace.json": "07d508e8758d922d436fbd4e0b767ce62ca207d9d80d4cc3513bb609ecdde872",
+        "blocks.npy": "11753ab009f65518b830f6c997dbb8f8133c73930f32c29cb88e8742e8d589c9"
+      },
+      "stop": "eos",
+      "length": 68,
+      "blocks": 18
+    }
+  ],
+  "network_namespace": "isolated",
+  "gpu_devices": "none",
+  "torch_threads": 1,
+  "platform": "Linux bubblewrap, installed Python environment and system libraries"
+}

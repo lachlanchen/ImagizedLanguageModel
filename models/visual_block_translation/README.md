@@ -10,6 +10,8 @@ python -m scripts.write_visual_block_translation \
 
 The input is one 32-pixel-high, unpadded, 8-bit grayscale PNG with up to 256 cells, written with dark ink on white. The trace lists events in emitted order. Index zero is EOS. If the motor chooses another glyph after 192 drawn cells, the trace records that decision and reports `cap`. An empty answer is a white 1×32 PNG. The NumPy file stores the original predicted vectors in order. [First FIT source](fit_replay/source.png) · [Actual CPU output](fit_replay/answer.png) · [Event trace](fit_replay/trace.json)
 
+The author-selected 言 examples show the complete native outputs for two further pictured sentences and an isolated CPU deployment check. [Original pictures, optical readbacks and deployment receipt](examples/yan/README.md)
+
 ## What each stage learns
 
 The English-only codec maps four ordered optical features, including explicit EOS and terminal filler, through a joint bottleneck. A shared motor reads the whole vector and scores every position. The Chinese predictor initializes its source encoder from the genuine translation student. A new causal decoder learns the English block sequence from Chinese pixels, with both native glyph cross-entropy and distance to the authentic English block vectors. The original sentence-vector teacher and English candidate lists are absent from this model. [Training protocol](../../references/visual_block_translation_protocol.md) · [FIT cohort](../../references/visual_translation_partition_result.md)
