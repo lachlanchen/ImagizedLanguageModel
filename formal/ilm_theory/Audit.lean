@@ -1012,3 +1012,12 @@ open IlmTheory
 #print axioms IlmTheory.PhraseCapacity.accepts_iff_native_phrase_strip
 #print axioms IlmTheory.PhraseCapacity.phrase_table_iff_actual_strip
 #print axioms IlmTheory.PhraseCapacity.nonblank_phrase_dispatch
+#print axioms IlmTheory.OpenSpelling.smoothed_count_affine
+#print axioms IlmTheory.OpenSpelling.spelling_chain_affine
+#print axioms IlmTheory.OpenSpelling.surplus_zero_off_postings
+#print axioms IlmTheory.OpenSpelling.geometric_join_increment
+#print axioms IlmTheory.OpenSpelling.joined_score_ge_prior_floor
+#print axioms IlmTheory.OpenSpelling.unposted_join_exact
+#print axioms IlmTheory.OpenSpelling.lemma_mass_sparse
+#print axioms IlmTheory.OpenSpelling.omitted_prior_winner_certificate
+#print axioms IlmTheory.OpenSpelling.rounded_unposted_class

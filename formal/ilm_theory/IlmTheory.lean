@@ -72,3 +72,4 @@ import IlmTheory.ErasedPair
 import IlmTheory.HieroglyphAnalogy
 import IlmTheory.ContextReading
 import IlmTheory.PhraseCapacity
+import IlmTheory.OpenSpelling

@@ -7951,6 +7951,78 @@
    "doc": "Exact nonblank dispatch. A feasible graph suppresses fallback even when its nearest template would exactly match a target that the phrase table misses.",
    "statement": "theorem nonblank_phrase_dispatch [DecidableEq α] (g : Graph α) {n : Nat} (hn : n ≠ 0) (nearest target : List α) : motorAccepts g n nearest target = true ↔ (∃ p, Cover g n p ∧ p.bind Prod.snd = target) ∨ ((¬ ∃ p, Cover g n p) ∧ target = nearest)",
    "audited": true
+  },
+  {
+   "id": "smoothed_count_affine",
+   "module": "OpenSpelling",
+   "kind": "theorem",
+   "doc": "Expansion of the normalized mixture with pseudocount k and unnormalized query weights w. The empty-view case in the estimator skips this update.",
+   "statement": "theorem smoothed_count_affine (views : Finset V) (w n c : V → ℝ) (k p : ℝ) : (∑ v ∈ views, w v * ((c v + k * p) / (n v + k))) / (∑ v ∈ views, w v) = ((∑ v ∈ views, w v * (k / (n v + k))) / (∑ v ∈ views, w v)) * p + (∑ v ∈ views, w v * (c v / (n v + k))) / (∑ v ∈ views, w v)",
+   "audited": true
+  },
+  {
+   "id": "spelling_chain_affine",
+   "module": "OpenSpelling",
+   "kind": "theorem",
+   "doc": "All recursive pseudocount backoffs compile to one prior coefficient and one sparse posting sum, even when the levels have different total counts.",
+   "statement": "theorem spelling_chain_affine (p : A → ℝ) (ss : List (Stage A)) (a : A) : chain p ss a = retention ss * p a + surplus ss a",
+   "audited": true
+  },
+  {
+   "id": "surplus_zero_off_postings",
+   "module": "OpenSpelling",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem surplus_zero_off_postings (ss : List (Stage A)) (a : A) (absent : ∀ s ∈ ss, s.extra a = 0) : surplus ss a = 0",
+   "audited": true
+  },
+  {
+   "id": "geometric_join_increment",
+   "module": "OpenSpelling",
+   "kind": "theorem",
+   "doc": "The square-root context join has a cancellation-free positive increment. Here p is the tuple prior, k and m are the two retained prior coefficients, and b,d are the spelling and context posting surpluses.",
+   "statement": "theorem geometric_join_increment (p k m b d : ℝ) (hp : 0 < p) (hm : 0 < m) (hd : 0 ≤ d) : (k*p + b) * Real.sqrt (m + d / p) = k * Real.sqrt m * p + b * Real.sqrt (m + d / p) + k * d / (Real.sqrt (m + d / p) + Real.sqrt m)",
+   "audited": true
+  },
+  {
+   "id": "joined_score_ge_prior_floor",
+   "module": "OpenSpelling",
+   "kind": "theorem",
+   "doc": "The increment never penalizes a tuple. This justifies adding only positive mass to precomputed prior totals of partially touched lemma fibers.",
+   "statement": "theorem joined_score_ge_prior_floor (p k m b d : ℝ) (hp : 0 < p) (hk : 0 ≤ k) (hm : 0 < m) (hb : 0 ≤ b) (hd : 0 ≤ d) : k * Real.sqrt m * p ≤ (k*p+b) * Real.sqrt (m + d/p)",
+   "audited": true
+  },
+  {
+   "id": "unposted_join_exact",
+   "module": "OpenSpelling",
+   "kind": "theorem",
+   "doc": "When all postings miss an analysis its unnormalized score is exactly a common positive scale times its prior.",
+   "statement": "theorem unposted_join_exact (p : A → ℝ) (ss : List (Stage A)) (a : A) (m d : ℝ) (absent : ∀ s ∈ ss, s.extra a = 0) (ctx : d = 0) : chain p ss a * Real.sqrt (m + d / p a) = (retention ss * Real.sqrt m) * p a",
+   "audited": true
+  },
+  {
+   "id": "lemma_mass_sparse",
+   "module": "OpenSpelling",
+   "kind": "theorem",
+   "doc": "Every tuple of a partly touched lemma contributes its prior. Only the sparse increments have to be visited after the lemma priors have been tabulated.",
+   "statement": "theorem lemma_mass_sparse [DecidableEq A] (fiber touched : Finset A) (prior delta : A → ℝ) (base : ℝ) (off : ∀ a ∉ touched, delta a = 0) : (∑ a ∈ fiber, (base * prior a + delta a)) = base * (∑ a ∈ fiber, prior a) + ∑ a ∈ fiber ∩ touched, delta a",
+   "audited": true
+  },
+  {
+   "id": "omitted_prior_winner_certificate",
+   "module": "OpenSpelling",
+   "kind": "theorem",
+   "doc": "The best omitted prior is an *attained* envelope. Testing that one label and the touched labels suffices even for deterministic lexicographic ties. Apply this once to tuples and separately to lemmas after sparse marginalization.",
+   "statement": "theorem omitted_prior_winner_certificate [LinearOrder A] (touched : Set A) (p q : A → ℝ) (base : ℝ) (hb : 0 < base) (off : ∀ a ∉ touched, q a = base * p a) (m w : A) (hm : m ∉ touched) (top : ∀ a ∉ touched, ahead p m a) : (∀ a, ahead q w a) ↔ (∀ a ∈ touched, ahead q w a) ∧ ahead q w m",
+   "audited": true
+  },
+  {
+   "id": "rounded_unposted_class",
+   "module": "OpenSpelling",
+   "kind": "theorem",
+   "doc": "Rounding-safe specialization. At any unposted label each level executes the same unary operation on the preceding floating value. Equal initial values therefore remain exactly equal with arbitrary deterministic rounding.",
+   "statement": "theorem rounded_unposted_class {A B : Type} (ss : List (A → B → B)) (a b : A) (same : ∀ step ∈ ss, ∀ v, step a v = step b v) (v : B) : ss.foldl (fun x step => step a x) v = ss.foldl (fun x step => step b x) v",
+   "audited": true
   }
  ],
  "edges": [
@@ -10273,9 +10345,21 @@
   {
    "source": "phrase_accepts_iff",
    "target": "nonblank_phrase_dispatch"
+  },
+  {
+   "source": "geometric_join_increment",
+   "target": "joined_score_ge_prior_floor"
+  },
+  {
+   "source": "spelling_chain_affine",
+   "target": "unposted_join_exact"
+  },
+  {
+   "source": "surplus_zero_off_postings",
+   "target": "unposted_join_exact"
   }
  ],
- "audited": 994,
+ "audited": 1003,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -10350,6 +10434,7 @@
   "ErasedPair",
   "HieroglyphAnalogy",
   "ContextReading",
-  "PhraseCapacity"
+  "PhraseCapacity",
+  "OpenSpelling"
  ]
 }
