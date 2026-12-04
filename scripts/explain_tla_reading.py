@@ -45,6 +45,8 @@ def reading_page(raw, reading):
                 edition = record["edition"]
                 rows = record.get("entries", {}).get(edition, [])
                 citation = ", ".join(str(row["row"]) for row in rows)
+                if record.get("status") == "ambiguous":
+                    gloss += "<small>Multiple or ambiguous dictionary readings</small>"
                 gloss += (
                     "<small>"
                     + escape(str(edition))
@@ -60,7 +62,7 @@ def reading_page(raw, reading):
                 or "Unseen word image"
             )
             table.append(
-                f'<tr><td><img src="{data_uri(png.getvalue())}" alt="Word {w["position"]+1}, cells {w["start"]} to {w["end"]}"></td>'
+                f'<tr id="word-{w["word"]}"><td><img src="{data_uri(png.getvalue())}" alt="Word {w["position"]+1}, cells {w["start"]} to {w["end"]}"></td>'
                 f'<td>{escape(spelling)}<small>Lemma {identity}</small></td><td>{morph}</td><td>{gloss}</td><td>{candidates}</td></tr>'
             )
     return (
@@ -68,7 +70,7 @@ def reading_page(raw, reading):
 <style>body{font:16px/1.55 'Source Sans 3',system-ui,sans-serif;color:#24231f;background:#faf9f5;margin:2.5rem auto;padding:0 1.2rem;max-width:70rem}
 h1{font:normal 2.5rem Georgia,serif}figure{margin:1rem 0;background:white;padding:1rem;overflow:auto}.results{overflow:auto}
 table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;vertical-align:top;padding:.7rem;border-bottom:1px solid #d8d4cb}
-th{font-size:.88rem}small{display:block;color:#585648}img{display:block}footer{margin-top:1rem;font-size:.9rem}</style>
+tr:target{background:#ffefbf}th{font-size:.88rem}small{display:block;color:#585648}img{display:block}footer{margin-top:1rem;font-size:.9rem}</style>
 <h1>Egyptian word readings</h1><figure><img alt="Complete pictured source" src='"""
         + data_uri(raw)
         + """'></figure>
