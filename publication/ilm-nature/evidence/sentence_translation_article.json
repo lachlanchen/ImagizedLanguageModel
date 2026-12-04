@@ -1,34 +1,22 @@
 {
-  "edition": "Chinese sentence alignment and complete free translation",
+  "edition": "Training translation recall with supplied sentence vectors",
   "pages": 49,
   "figures": 47,
-  "baseline": "b2150a1da4a84e67c6e21e52be83ccd1febe268e",
-  "archived_pdf": "dde64e37bd61303b6c30ac56bffc9139f197f60dc6b97fc8fb7cd31ab068ae29",
-  "archived_source": "9a4e6ee65b917500a868529124dd2f63516db9af2b8da6306ffa9d0586ef8b76",
-  "previous_edition_rebuilt_identical_pages": 48,
-  "reading_sha256": "9b6fe4c2c8fedd22404c74f3dc0ecacd1931c18d677a8f7f1528d23511139b67",
-  "index": "7cff31a868e4492aeba563142c213f0e2c5a97e3dac764d8f7b06a9b049f37c2",
+  "baseline": "69a6cbec94d0b007894cb91c378a571d9ce57c84",
+  "archived_pdf": "9b6fe4c2c8fedd22404c74f3dc0ecacd1931c18d677a8f7f1528d23511139b67",
+  "archived_source": "01b247b7642f66c082c66bf01e804d7d28ddecc67b0d8eecc9a539579a49b9b6",
+  "previous_edition_rebuilt_identical_pages": 49,
+  "reading_sha256": "72f4f8fdff63b369c1f24c2e1b1d2c1254e4f37096e8eaa100322a49e2537f35",
+  "index": "66b29640169be4f406df60324d2294716c2a5982cf997f4b7bf18cd73bdd6670",
   "layout": {
-    "overview_pages": 49,
     "focus_pages": [
-      1,
-      36,
-      37,
-      38,
-      39,
-      49
+      38
     ],
-    "footer_clearance_points": {
-      "1": 23.95,
-      "36": 17.42,
-      "37": 54.39,
-      "38": 34.11,
-      "39": 80.39,
-      "49": 38.28
-    },
     "identical_page_pixels": [
+      1,
       2,
       3,
+      4,
       5,
       6,
       7,
@@ -60,10 +48,8 @@
       33,
       34,
       35,
-      37
-    ],
-    "only_page_figure_and_reference_numbers_changed": [
-      4,
+      36,
+      37,
       39,
       40,
       41,
@@ -73,9 +59,13 @@
       45,
       46,
       47,
-      48
+      48,
+      49
     ],
-    "baseline_figure_entries_verified": 46
+    "baseline_figure_entries_verified": 47,
+    "footer_clearance_points": {
+      "38": 32.11
+    }
   },
   "translation": {
     "page": 38,
@@ -106,7 +96,9 @@
       "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/evidence/visual_translation_partition/source_credits.jsonl",
       "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/evidence/visual_sentence_translation_assessment/specimens.zip",
       "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/visual_sentence_translation_assessment_result.md",
+      "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/visual_translation_slot_access_result.md",
       "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/models/visual_translation_writer/examples/yan/README.md",
+      "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/models/visual_translation_writer/portable.md",
       "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/qwen_pictured_translation_result.md",
       "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/visual_translation_cross_font_result.md"
     ]
@@ -129,8 +121,39 @@
     "vector_freeze": "df80b62b978529cccdc7c3c34d324e8000190e0a61c8e163229081639f8b1c4d",
     "assessment_commit": "16b8f0c9"
   },
+  "slot": {
+    "score": "dfddc519c26ed12d5e48f35f8e68d37155b80fb9b7e218408edb50d18fde195a",
+    "commit": "f0111b32",
+    "protocol": "68f566e7448c0a2bafb604ca99959bceae103c4779f73164a529b76b15b14526",
+    "roster": "86f84b4605e6ad6ad6d1b54cf5091bdbf52770e8158fbc8d32b04e7f8a19c002",
+    "files": {
+      "specimens.zip": "180c9b10e4a2901f9c2eaa5a0d0dc96a75a0e9b3cc29d27864fb465c3b66ea1e",
+      "rows.json": "583828c51fc2d47b2df04c1676ac3ee85d1ed20d9a09aba56880161fd0c4306f",
+      "pixels.zip": "4922bf92e9a71b301614315a205d426015b54056cca24325818f80e2e12a0cf2"
+    },
+    "endpoint": "Stopped exact training translation",
+    "cases": 64,
+    "paired_source_own_vs_donor": {
+      "changed": 33,
+      "gains": 0,
+      "losses": 1,
+      "both": 4,
+      "neither": 59,
+      "mean_row_nats_difference": -0.014581932354277884,
+      "pooled_nats_difference": -0.01617921156034552,
+      "lower_loss_rows": 45,
+      "equal_loss_rows": 0
+    },
+    "exact": {
+      "source_predicted": 2,
+      "source_own": 4,
+      "source_wrong": 5,
+      "own_only": 0,
+      "wrong_only": 0
+    }
+  },
   "local_delivery": {
     "file": "Projects/ILM/ILM_Manuscript_LATEST.pdf",
-    "sha256": "9b6fe4c2c8fedd22404c74f3dc0ecacd1931c18d677a8f7f1528d23511139b67"
+    "sha256": "72f4f8fdff63b369c1f24c2e1b1d2c1254e4f37096e8eaa100322a49e2537f35"
   }
 }

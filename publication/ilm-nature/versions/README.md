@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-04 | [69a6cbec](https://github.com/lachlanchen/ImagizedLanguageModel/commit/69a6cbec) | [Sentence alignment and complete translation, 49 pages](2026-12-04-69a6cbec/reading.pdf) | [Typesetting source and figures](2026-12-04-69a6cbec/source.zip) |
 | 2026-12-04 | [b2150a1d](https://github.com/lachlanchen/ImagizedLanguageModel/commit/b2150a1d) | [Dictionary breadth and free usage meanings, 48 pages](2026-12-04-b2150a1d/reading.pdf) | [Typesetting source and figures](2026-12-04-b2150a1d/source.zip) |
 | 2026-12-04 | [086a8905](https://github.com/lachlanchen/ImagizedLanguageModel/commit/086a8905) | [Reference-assisted free writing, 47 pages](2026-12-04-086a8905/reading.pdf) | [Typesetting source and figures](2026-12-04-086a8905/source.zip) |
 | 2026-12-04 | [1cf2c73d](https://github.com/lachlanchen/ImagizedLanguageModel/commit/1cf2c73d) | [Matched cue labels and free definitions, 47 pages](2026-12-04-1cf2c73d/reading.pdf) | [Typesetting source and figures](2026-12-04-1cf2c73d/source.zip) |
