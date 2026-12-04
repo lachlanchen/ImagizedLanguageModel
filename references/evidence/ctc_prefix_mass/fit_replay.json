@@ -1,0 +1,63 @@
+{
+  "crops": "Two fixed primary 24px FIT head rows, normalized by the frozen optical front end",
+  "sha256": {
+    "scripts/check_wordstrip_ctc_fit.py": "0ccf1c338b4c5d76b50fae7a06ab33534e10ee2e0f75d29ec7c5bf6af9793206",
+    "ilm/ctc_mass_certificate.py": "9f09343e58520b0cce096847c6e82978bfff69ac4b247743b0c872bc84aea592",
+    "ilm/printed_derivative.py": "f604080317c60529c2eb9ed85b960c3e575db1e69820c7091ca5499a5378063e",
+    "ilm/visual_lm/word_strip.py": "8ea61bb533fd6fcfcdafb74eb27f1c5546bca12adbcf8d8c6d60e9fd6b4a5b78",
+    "models/dictionary_parts/scan_front.safetensors": "4ad108daa8fdfd62ad9e1598eff02cdafd3f3e035d7cb79579ed0b037848fefb",
+    "models/pictured_head_analysis/fit.json": "b1f06fca61145d8e3994048078e514c2c4033066aa6aa0e2a872ed1dbecb6eb5"
+  },
+  "sources": {
+    "prefix": {
+      "source_png_sha256": "4c46ecd629c1504aa476099e9b22e29c9eefc2c86aebb656b44340cd2113d194",
+      "frame_weights_sha256": "345f9454dbd0503c8bbd3a89b8e87321f8079909cb5d7ae69ee4ed254fb385ac",
+      "shape": [
+        48,
+        27
+      ],
+      "nominees": 16,
+      "groups": 5,
+      "greedy_equals_rescored_winner": true,
+      "spelling_mass": 0.6976836565287765,
+      "residual": 0.0025556852253761715,
+      "pair_lower": 0.6976836565287765,
+      "pair_upper": 0.7002393417541527,
+      "majority_shortcut": true,
+      "complete_fast_records_matched": 2,
+      "two_fast_decisions_and_check_seconds": 0.008171468041837215,
+      "head_certified": true,
+      "pair_certified": true,
+      "reference_beam_first_drop_mass": 0.00269413400609261,
+      "reference_terminal_sets_equal": true,
+      "denominator_digits": 1312,
+      "full_decision_seconds": 0.039787265472114086,
+      "independent_recount_seconds": 0.015107457526028156
+    },
+    "suffix": {
+      "source_png_sha256": "00778894572049ad98cb0bd55adace290cc2588c1999ee4e538092b258336b18",
+      "frame_weights_sha256": "540220e62be9330764a9a34fe8da86914a214b534aa2f3548adf0208df8bfcaf",
+      "shape": [
+        48,
+        27
+      ],
+      "nominees": 16,
+      "groups": 8,
+      "greedy_equals_rescored_winner": true,
+      "spelling_mass": 0.9688385419303303,
+      "residual": 0.0003613163039991158,
+      "pair_lower": 0.9688385419303303,
+      "pair_upper": 0.9691998582343293,
+      "majority_shortcut": true,
+      "complete_fast_records_matched": 2,
+      "two_fast_decisions_and_check_seconds": 0.007712028920650482,
+      "head_certified": true,
+      "pair_certified": true,
+      "reference_beam_first_drop_mass": 0.0003940853925923408,
+      "reference_terminal_sets_equal": true,
+      "denominator_digits": 1304,
+      "full_decision_seconds": 0.02506022248417139,
+      "independent_recount_seconds": 0.015434014610946178
+    }
+  }
+}
