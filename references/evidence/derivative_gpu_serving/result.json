@@ -1,0 +1,126 @@
+{
+  "bindings": {
+    "references/derivative_gpu_serving_protocol.md": "29c9b049f6081a1074c194a1b1b485cdcb2e2b5fa5ed0f27850247c3963e2599",
+    "scripts/measure_derivative_gpu_serving.py": "fa1f7b43339ea4230988221080d5e1b2afb4460f68569362fb0a39e126753035",
+    "scripts/derivative_gpu_worker.py": "d09ca7b6ef400f7b96b5a97e21ec5a73b5d7d1902de3b3857788243104bcc482",
+    "scripts/write_gpu_derivative.py": "65bfc23af686cdc7e15a2da198ff7f66af2f153c182987be9616c3939ed2170f",
+    "ilm/derivative_mask_writer.py": "061fd2d2ca6a9ec0bd139180b4990cc3bdc7846986f23d5b9f9e3fc0c0cde88f",
+    "ilm/derivative_ink.py": "754328a8dbff3ccd5fd1dad84d32ac4b93e6b73c6ffe4821e6db97ac3bad3140",
+    "scripts/with_ilm_gpu": "59ce7ef87df6929f8570e297e1859169e34fca1e67c15dec2146b3726b0a26bc",
+    "scripts/observe_derivative_board_energy.py": "8da5e0cd769612e0a9916ef40c3869190a3058603cbbd26f0dda0b2994a86604",
+    "scripts/measure_writer_energy.py": "fa27417ca499bf22868ba0b2e1430ea529ab04c1684913f72ba733fec352b40d",
+    "scripts/queue_derivative_qwen.py": "52645af15ac966d7acaec6c544ce24c9c421fa1d4ad31ab27d8bd023ad222b75",
+    "scripts/queue_derivative_gpu_serving.py": "89fa63c7f839a9dcc8c4d70f8f4c560e99577d733f5898bf5c637296f72918d3",
+    "scripts/etym/affix_definition_data.py": "d720d718a0d1abd4372163a00971e9eb086ff508669147a9a0894d6ba8c22992",
+    "models/derivative_mask_writer/fit.json": "e35f755dfe4550c24ff6cf73eaf5fac8fa0489bd3dcca7b919bd3cad093c16be",
+    "references/evidence/visual_derivative/freeze.json": "3ed3c260ae7b1b04a31efeb7290c15e98fc7f7cd961741a5f8c12a638f1697d7",
+    "references/evidence/visual_derivative_qwen/freeze.json": "ae3fc22fc1dbfdb8bc66fd5fb01dceb5114a06ff4d6461e009c9113200f78c0c",
+    "references/evidence/visual_derivative_qwen/cost.json": "9fbddc594e9c742f0c2dee0ea20a96b478c689bc43bbfc98db4b37e56b845e7f",
+    "references/evidence/visual_derivative_qwen/board_energy.json": "2d66811279f138da9a93f3993c849c4e3a9ea150abae00a0f5ab3195e8cd2cb2",
+    "references/evidence/visual_derivative_qwen/unit.json": "f8035685d2ffe571a3faac137e49f4d99f2b48a3f297914a8585d513aa9ca431",
+    "references/evidence/visual_derivative_qwen/requests.json": "ef4362b4c6e9c9cac3c4594199bc06d5dc32bba4df986f160dd3c26f5c3ace57",
+    "references/evidence/visual_derivative_qwen/requests.zip": "4627f6127df82f8ebe0456fa96dd9e6b4a85a7131e163ac69165d04a6dd3e7b2",
+    "references/evidence/visual_derivative_assessment/reservation.json": "ddb3ffb68e66ff37994900fbd69ecd6e7002720f9c9ceee925b6f9c49ad614c4"
+  },
+  "completed": true,
+  "returncode": 0,
+  "expected": 48,
+  "completed_cases": 48,
+  "parity": {
+    "dev": {
+      "completed": 24,
+      "eligible": 24,
+      "exact_png_stop": 24
+    },
+    "test": {
+      "completed": 24,
+      "eligible": 24,
+      "exact_png_stop": 24
+    }
+  },
+  "all_scores_transfer": true,
+  "mismatch_ids": [],
+  "missing_ids": [],
+  "physical_uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+  "service_seconds": 2.523345974,
+  "cold_to_first_seconds": 1.534101657,
+  "cold_to_final_seconds": 2.078561775,
+  "summed_request_seconds": 0.8739789030000006,
+  "device": {
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "uuid": "077122e0-45dd-912d-2a45-28db58a3245b",
+    "torch": "2.11.0+cu130",
+    "cuda_runtime": "13.0",
+    "restore_seconds": 0.272439327
+  },
+  "cuda_memory": {
+    "process_maxrss_kib": 1081420,
+    "peak_allocated_bytes": 58171904,
+    "peak_reserved_bytes": 83886080
+  },
+  "counters": {
+    "start": {
+      "millijoules": 596848103325,
+      "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+      "utc_read_start": "2026-12-04T16:16:46.102685+00:00",
+      "monotonic_start_ns": 7731153045440166,
+      "monotonic_end_ns": 7731153110302042
+    },
+    "after_first": {
+      "millijoules": 596848190711,
+      "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+      "utc_read_start": "2026-12-04T16:16:47.701675+00:00",
+      "monotonic_start_ns": 7731154644430643,
+      "monotonic_end_ns": 7731154708851394
+    },
+    "after_teardown": {
+      "millijoules": 596848277891,
+      "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+      "utc_read_start": "2026-12-04T16:16:48.690895+00:00",
+      "monotonic_start_ns": 7731155633651988,
+      "monotonic_end_ns": 7731155689734731
+    }
+  },
+  "cold_board": {
+    "joules": 87.386,
+    "device": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+    "interval_min_seconds": 1.534128601,
+    "interval_max_seconds": 1.663411228
+  },
+  "total_board": {
+    "joules": 174.566,
+    "device": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+    "interval_min_seconds": 2.523349946,
+    "interval_max_seconds": 2.644294565
+  },
+  "after_first_board": {
+    "joules": 87.18,
+    "device": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+    "interval_min_seconds": 0.924800594,
+    "interval_max_seconds": 1.045304088
+  },
+  "qwen_total_board_joules": 8852.727,
+  "meter_scope": "Entire physical GPU0 including concurrent load and idle power; CPU package energy unavailable.",
+  "timing_scope": "Cold worker startup through last encoded PNG and synchronized stop. Total also includes trace writes and process exit; the intermediate counter read lies between the first and second requests.",
+  "qwen_service_seconds": 44.398836044594646,
+  "qwen_over_native_board_energy_ratio": 50.71277912079099,
+  "cpu_package_joules": null,
+  "workstation": {
+    "available_kib": 67394060,
+    "swap_used_kib": 135347420,
+    "gpu_free_mib": 24065,
+    "util_percent": 0
+  },
+  "cgroup": {
+    "cpu.max": "200000 100000",
+    "memory.max": "4294967296",
+    "memory.swap.max": "0",
+    "memory.peak": "833257472",
+    "memory.swap.peak": "0",
+    "cpu.stat": "usage_usec 3152491\nuser_usec 2366369\nsystem_usec 786122\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 33\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+  },
+  "files": {
+    "pixels.zip": "1fb3150e295913024830ba4ef4c839b67c0e750f1c0b12aa92169d122cddd922",
+    "cases.jsonl.gz": "9974eb0630ee1df9dda26a7a401001628fc22e0190fdd9a48dab211112862d4c"
+  }
+}
