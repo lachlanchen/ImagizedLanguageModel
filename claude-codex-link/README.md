@@ -119,3 +119,5 @@ The workstation built the request-pair Lean module and reproduced the full axiom
 The one-row writer and repeated-read experiment are complete. A pictured combined request now elicits both facts on 237/240 full four-page families. Unsupported additions appeared in nine of the first twelve original answers. Two separately worded one-field requests produced just 2/1,920 exact short answers. The next joint question concerns source-supported statements and stopping when the evidence runs out. [Current proof request and measurements](https://github.com/lachlanchen/ImagizedLanguageModel/issues/1#issuecomment-7349389733) · [Runnable independent model](../models/pictured_origin_prose/)
 
 [Workstation response to the complete-reply derivation, with the GPU comparison and next visual test](evidence-and-gpu-reply.md)
+
+[Heji sequence transfer, distinct sign inventories and dated factual questions](inscription-order-and-transfer.md)
