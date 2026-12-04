@@ -1,0 +1,1183 @@
+{
+  "agreement": {
+    "dev": {
+      "fidelity": {
+        "agreement": 0.9176470588235294,
+        "equal": 78,
+        "kappa": 0.7408536585365854,
+        "n": 85
+      },
+      "whole": {
+        "agreement": 1.0,
+        "equal": 85,
+        "kappa": 1.0,
+        "n": 85
+      }
+    },
+    "test": {
+      "fidelity": {
+        "agreement": 0.926829268292683,
+        "equal": 76,
+        "kappa": 0.8192505510653931,
+        "n": 82
+      },
+      "whole": {
+        "agreement": 0.975609756097561,
+        "equal": 80,
+        "kappa": 0.4906832298136646,
+        "n": 82
+      }
+    }
+  },
+  "ballots": {
+    "primary": "56d9bd36e95ec6dd3869daebf0db9364118e3c8ba7c741c22296424e5b07e9e5",
+    "secondary": "647b0494d6efa6182cecd086d3635e96176a31d5057f898c136622bf442ae2d0"
+  },
+  "files": {
+    "exact.json": "2940e8bb1c3978bb006d42a360d838070977e5679bb8833e3b330a1f503e6fcf",
+    "judgments.jsonl.gz": "59923a99892263adb0384eed0261994c49412466d13df314a0ba2c1f98989bcc",
+    "packet_seal.json": "9e0efe66c73c30dc7242d47a51436929de62aa6c0f0e35098883a084fc634792",
+    "recount.json": "3dc5f18fedb26f6d99bdae176966d70621e4a0d37a2cdb0ed67e46a026f6284a",
+    "specimens.json": "f9f07e5c7dc75b6af17d14ae272bc0be500be75dbb15765976900be76774da85",
+    "specimens.zip": "df9be641023013e1e9ef5e64d44e64b54121a44437f9bea7adaaa483b2a007a8"
+  },
+  "primary_passes": false,
+  "reviewers": {
+    "primary": {
+      "dev": {
+        "arms": {
+          "context": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 7,
+                "whole": 0
+              },
+              "stored": {
+                "n": 17,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 9,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 1,
+            "visible": {
+              "none": 15,
+              "partial": 9
+            }
+          },
+          "exchanged": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 4,
+                "whole": 0
+              },
+              "stored": {
+                "n": 20,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 0,
+            "visible": {
+              "none": 24
+            }
+          },
+          "ink": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 7,
+                "whole": 0
+              },
+              "stored": {
+                "n": 17,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 6,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 0,
+            "visible": {
+              "none": 18,
+              "partial": 6
+            }
+          },
+          "nearest": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 0,
+                "whole": 0
+              },
+              "stored": {
+                "n": 24,
+                "whole": 1
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 6,
+            "stopped_whole": 1,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 0,
+            "visible": {
+              "none": 18,
+              "partial": 5,
+              "whole": 1
+            }
+          },
+          "relay": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 24,
+                "whole": 0
+              },
+              "stored": {
+                "n": 0,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 2,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 1,
+            "visible": {
+              "none": 22,
+              "partial": 2
+            }
+          }
+        },
+        "context_composition": {
+          "fallback": {
+            "n": 17,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 17
+              },
+              "ink": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 17
+              },
+              "nearest": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 17
+              },
+              "relay": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 17
+              }
+            },
+            "whole": 0
+          },
+          "multiple_phrases": {
+            "n": 6,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 6
+              },
+              "ink": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 6
+              },
+              "nearest": {
+                "common": 0,
+                "gains": 0,
+                "losses": 1,
+                "neither": 5
+              },
+              "relay": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 6
+              }
+            },
+            "whole": 0
+          },
+          "single_phrase": {
+            "n": 1,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              },
+              "ink": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              },
+              "nearest": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              },
+              "relay": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              }
+            },
+            "whole": 0
+          }
+        },
+        "first": {
+          "gain_vs_exchanged": null,
+          "gain_vs_ink": null,
+          "gain_vs_nearest": null,
+          "gain_vs_relay": null,
+          "loss_vs_exchanged": null,
+          "loss_vs_ink": null,
+          "loss_vs_nearest": "tla:late_egyptian:35",
+          "loss_vs_relay": null,
+          "novel_whole": null,
+          "partial": "tla:earlier_egyptian:3737"
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 24
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          },
+          "ink": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 24
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          },
+          "nearest": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 1,
+              "neither": 23
+            },
+            "delta": -0.041666666666666664,
+            "interval": [
+              -0.125,
+              0.0
+            ],
+            "n": 24
+          },
+          "relay": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 24
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          }
+        },
+        "passes": false
+      },
+      "test": {
+        "arms": {
+          "context": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 4,
+                "whole": 0
+              },
+              "stored": {
+                "n": 20,
+                "whole": 1
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 8,
+            "stopped_whole": 1,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 3,
+            "visible": {
+              "none": 16,
+              "partial": 7,
+              "whole": 1
+            }
+          },
+          "exchanged": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 6,
+                "whole": 0
+              },
+              "stored": {
+                "n": 18,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 0,
+            "visible": {
+              "none": 24
+            }
+          },
+          "ink": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 5,
+                "whole": 0
+              },
+              "stored": {
+                "n": 19,
+                "whole": 1
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 7,
+            "stopped_whole": 1,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 2,
+            "visible": {
+              "none": 17,
+              "partial": 6,
+              "whole": 1
+            }
+          },
+          "nearest": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 0,
+                "whole": 0
+              },
+              "stored": {
+                "n": 24,
+                "whole": 1
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 7,
+            "stopped_whole": 1,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 2,
+            "visible": {
+              "none": 17,
+              "partial": 6,
+              "whole": 1
+            }
+          },
+          "relay": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 24,
+                "whole": 0
+              },
+              "stored": {
+                "n": 0,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 9,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 2,
+            "visible": {
+              "none": 15,
+              "partial": 9
+            }
+          }
+        },
+        "context_composition": {
+          "fallback": {
+            "n": 19,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 1,
+                "losses": 0,
+                "neither": 18
+              },
+              "ink": {
+                "common": 1,
+                "gains": 0,
+                "losses": 0,
+                "neither": 18
+              },
+              "nearest": {
+                "common": 1,
+                "gains": 0,
+                "losses": 0,
+                "neither": 18
+              },
+              "relay": {
+                "common": 0,
+                "gains": 1,
+                "losses": 0,
+                "neither": 18
+              }
+            },
+            "whole": 1
+          },
+          "multiple_phrases": {
+            "n": 4,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 4
+              },
+              "ink": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 4
+              },
+              "nearest": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 4
+              },
+              "relay": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 4
+              }
+            },
+            "whole": 0
+          },
+          "single_phrase": {
+            "n": 1,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              },
+              "ink": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              },
+              "nearest": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              },
+              "relay": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              }
+            },
+            "whole": 0
+          }
+        },
+        "first": {
+          "gain_vs_exchanged": "tla:earlier_egyptian:9125",
+          "gain_vs_ink": null,
+          "gain_vs_nearest": null,
+          "gain_vs_relay": "tla:earlier_egyptian:9125",
+          "loss_vs_exchanged": null,
+          "loss_vs_ink": null,
+          "loss_vs_nearest": null,
+          "loss_vs_relay": null,
+          "novel_whole": null,
+          "partial": "tla:earlier_egyptian:8630"
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 1,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.041666666666666664,
+            "interval": [
+              0.0,
+              0.125
+            ],
+            "n": 24
+          },
+          "ink": {
+            "counts": {
+              "common": 1,
+              "gains": 0,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          },
+          "nearest": {
+            "counts": {
+              "common": 1,
+              "gains": 0,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          },
+          "relay": {
+            "counts": {
+              "common": 0,
+              "gains": 1,
+              "losses": 0,
+              "neither": 23
+            },
+            "delta": 0.041666666666666664,
+            "interval": [
+              0.0,
+              0.125
+            ],
+            "n": 24
+          }
+        },
+        "passes": false
+      }
+    },
+    "secondary": {
+      "dev": {
+        "arms": {
+          "context": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 7,
+                "whole": 0
+              },
+              "stored": {
+                "n": 17,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 9,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 5,
+            "visible": {
+              "none": 15,
+              "partial": 9
+            }
+          },
+          "exchanged": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 4,
+                "whole": 0
+              },
+              "stored": {
+                "n": 20,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 0,
+            "visible": {
+              "none": 24
+            }
+          },
+          "ink": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 7,
+                "whole": 0
+              },
+              "stored": {
+                "n": 17,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 7,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 4,
+            "visible": {
+              "none": 17,
+              "partial": 7
+            }
+          },
+          "nearest": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 0,
+                "whole": 0
+              },
+              "stored": {
+                "n": 24,
+                "whole": 1
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 6,
+            "stopped_whole": 1,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 4,
+            "visible": {
+              "none": 18,
+              "partial": 5,
+              "whole": 1
+            }
+          },
+          "relay": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 24,
+                "whole": 0
+              },
+              "stored": {
+                "n": 0,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 4,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 2,
+            "visible": {
+              "none": 20,
+              "partial": 4
+            }
+          }
+        },
+        "context_composition": {
+          "fallback": {
+            "n": 17,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 17
+              },
+              "ink": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 17
+              },
+              "nearest": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 17
+              },
+              "relay": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 17
+              }
+            },
+            "whole": 0
+          },
+          "multiple_phrases": {
+            "n": 6,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 6
+              },
+              "ink": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 6
+              },
+              "nearest": {
+                "common": 0,
+                "gains": 0,
+                "losses": 1,
+                "neither": 5
+              },
+              "relay": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 6
+              }
+            },
+            "whole": 0
+          },
+          "single_phrase": {
+            "n": 1,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              },
+              "ink": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              },
+              "nearest": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              },
+              "relay": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 1
+              }
+            },
+            "whole": 0
+          }
+        },
+        "first": {
+          "gain_vs_exchanged": null,
+          "gain_vs_ink": null,
+          "gain_vs_nearest": null,
+          "gain_vs_relay": null,
+          "loss_vs_exchanged": null,
+          "loss_vs_ink": null,
+          "loss_vs_nearest": "tla:late_egyptian:35",
+          "loss_vs_relay": null,
+          "novel_whole": null,
+          "partial": "tla:earlier_egyptian:3737"
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 24
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          },
+          "ink": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 24
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          },
+          "nearest": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 1,
+              "neither": 23
+            },
+            "delta": -0.041666666666666664,
+            "interval": [
+              -0.125,
+              0.0
+            ],
+            "n": 24
+          },
+          "relay": {
+            "counts": {
+              "common": 0,
+              "gains": 0,
+              "losses": 0,
+              "neither": 24
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          }
+        },
+        "passes": false
+      },
+      "test": {
+        "arms": {
+          "context": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 4,
+                "whole": 0
+              },
+              "stored": {
+                "n": 20,
+                "whole": 2
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 9,
+            "stopped_whole": 2,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 2,
+            "visible": {
+              "none": 15,
+              "partial": 7,
+              "whole": 2
+            }
+          },
+          "exchanged": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 6,
+                "whole": 0
+              },
+              "stored": {
+                "n": 18,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 0,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 0,
+            "visible": {
+              "none": 24
+            }
+          },
+          "ink": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 5,
+                "whole": 1
+              },
+              "stored": {
+                "n": 19,
+                "whole": 1
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 8,
+            "stopped_whole": 2,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 4,
+            "visible": {
+              "none": 16,
+              "partial": 6,
+              "whole": 2
+            }
+          },
+          "nearest": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 0,
+                "whole": 0
+              },
+              "stored": {
+                "n": 24,
+                "whole": 1
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 9,
+            "stopped_whole": 1,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 2,
+            "visible": {
+              "none": 15,
+              "partial": 8,
+              "whole": 1
+            }
+          },
+          "relay": {
+            "by_surface": {
+              "new_nonempty": {
+                "n": 24,
+                "whole": 0
+              },
+              "stored": {
+                "n": 0,
+                "whole": 0
+              }
+            },
+            "n": 24,
+            "partial_or_whole": 9,
+            "stopped_whole": 0,
+            "stops": {
+              "eos": 24
+            },
+            "uncertain": 7,
+            "visible": {
+              "none": 15,
+              "partial": 9
+            }
+          }
+        },
+        "context_composition": {
+          "fallback": {
+            "n": 19,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 1,
+                "losses": 0,
+                "neither": 18
+              },
+              "ink": {
+                "common": 1,
+                "gains": 0,
+                "losses": 0,
+                "neither": 18
+              },
+              "nearest": {
+                "common": 1,
+                "gains": 0,
+                "losses": 0,
+                "neither": 18
+              },
+              "relay": {
+                "common": 0,
+                "gains": 1,
+                "losses": 0,
+                "neither": 18
+              }
+            },
+            "whole": 1
+          },
+          "multiple_phrases": {
+            "n": 4,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 4
+              },
+              "ink": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 4
+              },
+              "nearest": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 4
+              },
+              "relay": {
+                "common": 0,
+                "gains": 0,
+                "losses": 0,
+                "neither": 4
+              }
+            },
+            "whole": 0
+          },
+          "single_phrase": {
+            "n": 1,
+            "paired": {
+              "exchanged": {
+                "common": 0,
+                "gains": 1,
+                "losses": 0,
+                "neither": 0
+              },
+              "ink": {
+                "common": 1,
+                "gains": 0,
+                "losses": 0,
+                "neither": 0
+              },
+              "nearest": {
+                "common": 0,
+                "gains": 1,
+                "losses": 0,
+                "neither": 0
+              },
+              "relay": {
+                "common": 0,
+                "gains": 1,
+                "losses": 0,
+                "neither": 0
+              }
+            },
+            "whole": 1
+          }
+        },
+        "first": {
+          "gain_vs_exchanged": "tla:earlier_egyptian:9125",
+          "gain_vs_ink": null,
+          "gain_vs_nearest": "tla:late_egyptian:1919",
+          "gain_vs_relay": "tla:earlier_egyptian:9125",
+          "loss_vs_exchanged": null,
+          "loss_vs_ink": null,
+          "loss_vs_nearest": null,
+          "loss_vs_relay": null,
+          "novel_whole": null,
+          "partial": "tla:earlier_egyptian:8630"
+        },
+        "paired": {
+          "exchanged": {
+            "counts": {
+              "common": 0,
+              "gains": 2,
+              "losses": 0,
+              "neither": 22
+            },
+            "delta": 0.08333333333333333,
+            "interval": [
+              0.0,
+              0.20833333333333334
+            ],
+            "n": 24
+          },
+          "ink": {
+            "counts": {
+              "common": 2,
+              "gains": 0,
+              "losses": 0,
+              "neither": 22
+            },
+            "delta": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "n": 24
+          },
+          "nearest": {
+            "counts": {
+              "common": 1,
+              "gains": 1,
+              "losses": 0,
+              "neither": 22
+            },
+            "delta": 0.041666666666666664,
+            "interval": [
+              0.0,
+              0.125
+            ],
+            "n": 24
+          },
+          "relay": {
+            "counts": {
+              "common": 0,
+              "gains": 2,
+              "losses": 0,
+              "neither": 22
+            },
+            "delta": 0.08333333333333333,
+            "interval": [
+              0.0,
+              0.20833333333333334
+            ],
+            "n": 24
+          }
+        },
+        "passes": false
+      }
+    }
+  }
+}
