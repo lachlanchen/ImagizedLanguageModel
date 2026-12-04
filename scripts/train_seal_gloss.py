@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import resource
 import tempfile
 import time
 
@@ -191,7 +192,9 @@ def run(args):
                        files={p.name:digest(p) for p in stage.iterdir()}, trainable=sum(p.numel() for p in model.parameters()),
                        times_seconds=dict(preparation=preparation_seconds, optimization=fit_seconds,
                                           index=time.perf_counter()-build_start),
-                       peak_cuda_allocated=peak, device=torch.cuda.get_device_name(0))
+                       peak_cuda_allocated=peak, device=torch.cuda.get_device_name(0),
+                       process_peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+                       cpu_affinity=sorted(os.sched_getaffinity(0)), torch_threads=torch.get_num_threads())
         (stage / "fit.json").write_text(json.dumps(release, indent=2) + "\n")
         with data.crop_archive() as load:
             img = load(roster[0]["id"])
