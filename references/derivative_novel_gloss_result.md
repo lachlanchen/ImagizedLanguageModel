@@ -1,0 +1,18 @@
+# Definitions for derivatives outside WordNet
+
+The compact English Wiktionary release supplies **51,291 qualifying formations across 51,272 headwords and 17,426 families** after exposure exclusions. It retains **zero headword sense definitions** for these formations. A separately verified publisher entry supplies one genuine response for the single word selected before lookup. Corpus-wide availability of responses remains unmeasured. [Registered rules](derivative_novel_gloss_protocol.md) · [Local census](evidence/derivative_novel_gloss/local.json)
+
+| Successive requirement | Formation triples | Headwords | Families |
+|---|---:|---:|---:|
+| Explicit base with a prefix or suffix | 184,120 | 183,731 | 47,020 |
+| Head absent from all four WordNet 3.0 lemma indexes | 172,313 | 171,983 | 46,425 |
+| Base has a printable first indexed sense | 127,854 | 127,707 | 25,904 |
+| Entire family passes both prior-exposure checks | 51,291 | 51,272 | 17,426 |
+
+The 51,291 triples have 51,351 original Wiktionary attestations. The family check included every member connected through a typed formation before WordNet filtering. It excluded families containing a head or base from the previous 9,264-row derivative cohort or a complete textual head or target in either split of the 41,996-row word graph. Exact spellings and 32-pixel surfaces were checked. This defines novelty relative to the four WordNet indexes and the two specified exposure populations. [Exposure counts](evidence/derivative_novel_gloss/local.json) · [WordNet selection and family rule](affix_definition_data_protocol.md)
+
+The compact release has 384,249 ordinary word records. Its extractor kept etymology structure, POS lists and component addresses. The 37,333 word records carrying a cited ancestor's gloss place it under the ancestor. The separate 384,181 prose records contain etymologies. Another table retains glosses for 4,292 affix entries, and none of the eligible heads matches one of those forms. The source manifest records a 3,431,211,190-byte English Kaikki acquisition. Its file was absent at the recorded local path. [Extractor](../scripts/etym/build_en.py) · [Acquisition manifest](../datasets/ilm_etym/sources.json)
+
+The fixed hash selected *termagantly*. Local word row 332,281 gives *termagant* and *-ly*, etymology 1, adverb. The first indexed WordNet sense of the base is noun offset 10594147. The single-word Kaikki record contains the same English head, POS and suffix template, and supplies one complete gloss at `/senses/0/glosses/0`. The publisher dates this extraction to 30 October 2026 from the 1 October English Wiktionary dump. The record uses the original extractor's default of 1 for an unnumbered etymology. Its bytes and the gloss digest were verified independently of the local morphology table. The correspondence is specific to this entry. The full dump used for the compact release was unavailable for byte comparison. [Publisher entry](https://kaikki.org/dictionary/English/meaning/t/te/termagantly.html) · [Word and sense addresses](evidence/derivative_novel_gloss/witness.json)
+
+A subsequent data preparation can recover same-entry sense fields from an authenticated, versioned English source. It should count verified joins across distinct families and preserve ambiguous or missing cases before selecting a writing assessment. This qualification provides one externally verified sense and no estimate of writing performance. Wiktionary contributors supplied the entries through Kaikki and Wiktextract under CC BY-SA 4.0 and GFDL. [Census code](../scripts/etym/qualify_derivative_novel_gloss.py) · [Single-entry replay](../scripts/etym/verify_derivative_novel_gloss_witness.py)

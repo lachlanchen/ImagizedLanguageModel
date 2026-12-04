@@ -1,0 +1,180 @@
+{
+  "bindings": {
+    "artifacts/word_graph_v1/corpus.json": "4eb88f23769c3bca470027dc6bf55525d8e7bae785a80a7257b845d7134936ba",
+    "artifacts/word_graph_v1/historic.npz": "19def70b75194b4980aa913b2620c008fcc6958f2f2e412dd9f33c15ebc1740f",
+    "data/raw/visual_action_semantics/wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+    "datasets/ilm_etym/MANIFEST.json": "3ac8f250ca717c7e14f593b72d75da6cc7c6c13d92feea80e714966163a09f65",
+    "datasets/ilm_etym/en/affixes.jsonl.gz": "50453a671b6bfc28449e567c0d448b2ad2d148793827a9897e8014080a846fca",
+    "datasets/ilm_etym/en/etymology_text_00.jsonl.gz": "86aa4cfe5b478a2025b958a9c8b7de19dacf43da32ac25e5e716e11349dbbb9e",
+    "datasets/ilm_etym/en/morphemes.tsv": "e9085ca871f713edaac6445c08c95213efd74a09da1e9489ea1dbb3b4917fc8f",
+    "datasets/ilm_etym/en/words.jsonl.gz": "cf77f51a5bd9f6d8bc87402c99c4bcc1afc9540f83eb4b01ece78807892ec0d6",
+    "datasets/ilm_etym/sources.json": "011c540a801b87385e01bae0a4e666581732102bcf0f4581717f67c0ad4aca80",
+    "references/derivative_novel_gloss_protocol.md": "7db3399c2899ef24d1a38552b9f009c2d18efcdf82a818ff5ac906d91e0ab268",
+    "references/evidence/affix_definition_data/preparation.json": "0d3ab9c2bd81e13a13923ebc5ea8a5dbd58639430601f89d956fe5d7019f1dc6",
+    "references/evidence/derivative_head_exposure/result.json": "7d508d2fb465209999e9a7197f6c84baf749d6ef2493da738a865a802f5ada5d",
+    "scripts/audit_derivative_head_exposure.py": "6d903514501d6a2bb77fd7e4b9e4d62cd5a3fff6c17502fa7761b6ccf4174b0f",
+    "scripts/etym/build_en.py": "d7655278379043d6c6e6b8f38c0225e2ff93e8bb3be5897fad0bc71ecc6cdae6",
+    "scripts/etym/prepare_affix_definitions.py": "102cb3835a3065a4488ac620f733972d88b41e663a118df1c5c71e34f03f9b53",
+    "scripts/etym/qualify_derivative_novel_gloss.py": "74a64433a1d94685caceba1a317bfc29c9490d8a1a8177685ca934afbbfa17cd"
+  },
+  "counts": {
+    "absent_from_four_head_indexes": {
+      "attestations": 172886,
+      "components": 46425,
+      "heads": 171983,
+      "triples": 172313
+    },
+    "also_base_definition_usable": {
+      "attestations": 128368,
+      "components": 25904,
+      "heads": 127707,
+      "triples": 127854
+    },
+    "also_base_indexed": {
+      "attestations": 128368,
+      "components": 25904,
+      "heads": 127707,
+      "triples": 127854
+    },
+    "exposure/clean": {
+      "attestations": 51351,
+      "components": 17426,
+      "heads": 51272,
+      "triples": 51291
+    },
+    "exposure/current_9264": {
+      "attestations": 20479,
+      "components": 2568,
+      "heads": 20408,
+      "triples": 20423
+    },
+    "exposure/current_9264+development": {
+      "attestations": 3747,
+      "components": 286,
+      "heads": 3715,
+      "triples": 3725
+    },
+    "exposure/current_9264+development+train": {
+      "attestations": 7877,
+      "components": 344,
+      "heads": 7770,
+      "triples": 7787
+    },
+    "exposure/current_9264+train": {
+      "attestations": 26449,
+      "components": 1794,
+      "heads": 26193,
+      "triples": 26253
+    },
+    "exposure/development": {
+      "attestations": 2987,
+      "components": 595,
+      "heads": 2975,
+      "triples": 2978
+    },
+    "exposure/development+train": {
+      "attestations": 1097,
+      "components": 125,
+      "heads": 1087,
+      "triples": 1091
+    },
+    "exposure/train": {
+      "attestations": 14381,
+      "components": 2766,
+      "heads": 14287,
+      "triples": 14306
+    },
+    "typed_formation": {
+      "attestations": 184994,
+      "components": 47020,
+      "heads": 183731,
+      "triples": 184120
+    }
+  },
+  "eligible_head_matches_to_affix_only_gloss_records": 0,
+  "historical_pointer_matching_components": 0,
+  "local_schema": {
+    "affixes.jsonl.gz": {
+      "field_counts": {
+        "ancestry": 1674,
+        "etymology_text": 3147,
+        "form": 4305,
+        "glosses": 4292,
+        "kind": 4305,
+        "roots": 131
+      },
+      "records": 4305,
+      "rows_with_ancestor_gloss": 982
+    },
+    "etymology_text_00.jsonl.gz": {
+      "field_counts": {
+        "etymology_number": 384181,
+        "text": 384181,
+        "word": 384181
+      },
+      "records": 384181,
+      "rows_with_ancestor_gloss": 0
+    },
+    "morphemes.tsv": {
+      "fields": [
+        "form",
+        "kind",
+        "words",
+        "gloss",
+        "examples"
+      ],
+      "records": 25722
+    },
+    "words.jsonl.gz": {
+      "field_counts": {
+        "ancestry": 121978,
+        "cognates": 14635,
+        "doublets": 8811,
+        "etymology_number": 384249,
+        "first_attested": 773,
+        "formation": 278248,
+        "formed_from": 3310,
+        "morphemes": 274628,
+        "origin_uncertain": 1079,
+        "pos": 384249,
+        "roots": 8979,
+        "word": 384249
+      },
+      "records": 384249,
+      "rows_with_ancestor_gloss": 37333
+    }
+  },
+  "original_acquisition": {
+    "bytes": 3431211190,
+    "description": "English entries with etymology templates",
+    "group": "wiktionary_en",
+    "licence": "CC BY-SA 4.0 and GFDL (Wiktionary via Wiktextract)",
+    "retrieved": "2026-11-30",
+    "sha256": "ce2b80e5ad1132f14cedd2f531a606e1f0c6aeab422d50515e88db13a16a59a7",
+    "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl"
+  },
+  "raw_at_recorded_path": false,
+  "scope": "Exact four-POS head-index absence, before WordNet morphological detachment. Denylists cover all pre-filter family members, the prior derivative cohort and both previous word-graph splits.",
+  "selected_original_entry": {
+    "affix": "-ly",
+    "base": "termagant",
+    "group": "65c915f957b789e7b2cf6dd32e795922e15fdd8448556fbaf7d2bac4a7170fb5",
+    "head": "termagantly",
+    "selection_sha256": "00001ad7f63cd1f15b8cdde251ca27d3e5a8d39f6460510039c1e30cb80e8fd3",
+    "word_rows": [
+      {
+        "etymology_number": 1,
+        "pos": [
+          "adv"
+        ],
+        "row": 332281
+      }
+    ],
+    "wordnet_base_first": [
+      "noun",
+      "10594147"
+    ]
+  },
+  "strict_local_head_sense_heads": 0,
+  "strict_local_head_sense_triples": 0
+}
