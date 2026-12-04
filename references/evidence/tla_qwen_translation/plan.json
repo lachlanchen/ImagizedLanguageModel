@@ -1,0 +1,347 @@
+{
+  "primary_sha256": "a25bc3794fd8f5c3b805c2267706f669fe1b634693a560978b47a071ce47e9fe",
+  "protocol_sha256": "771da7865d59dcb7d4b5abbf4fa11134a7f796895c4483b80fe14c2e98ee1ae1",
+  "preparation_sha256": "2883f3371338c789ce30497181e3f1f7035085493c9ab197177e2de2acf9d109",
+  "reservations": {
+    "dev": "2568965030d5a0b651654ee376cb52d372f6798e33f10456dabc02e34f0367df",
+    "test": "477390d1e97a1f78e8616f2e4dcec6aa357fce33f77dd6430c9cb8fee50f78e7"
+  },
+  "code_sha256": "27f95128793dc26ce569e2b5d69c97787a4a97e7134733b25f1bd544b829740c",
+  "collector_sha256": "b3ac638a3f4a7378cf39a898e0b7b62d6a1547e5fc7b98ecb7fe0069f21ae9d2",
+  "renderer_sha256": "88affe193f11e2c17bc53223b217b8128d795e4efd10ad25223b7c254a76dd2f",
+  "font_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+  "binary_sha256": "a094ad449d3cc4352af89802cf1fc076c6fdd15a5e0f0bbe37f2f1563b0e1882",
+  "model_manifest_sha256": "0533d74300e4f9bc367d675d4e64ffd073d50ff16a2b4096cc2e8a1cf8c96319",
+  "manifest": {
+    "schemaVersion": 2,
+    "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+    "config": {
+      "mediaType": "application/vnd.docker.container.image.v1+json",
+      "digest": "sha256:35dd26e0fdc8e15cb5a05bc93a8e22d1bd8966a5c82d79ba3ff6be173f1053ea",
+      "size": 551
+    },
+    "layers": [
+      {
+        "mediaType": "application/vnd.ollama.image.model",
+        "digest": "sha256:1329cd5ab37e5ef6faef37cd8ff8660ffc96ed5b47b34fddf8eb0912e6c82466",
+        "size": 6140392672
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.license",
+        "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+        "size": 11355,
+        "from": "qwen3-vl:8b-instruct-bf16"
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.license",
+        "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+        "size": 11355
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.params",
+        "digest": "sha256:f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2",
+        "size": 42
+      }
+    ]
+  },
+  "model": "qwen3-vl:8b-instruct-q4_K_M",
+  "options": {
+    "temperature": 0,
+    "seed": 20261212,
+    "num_ctx": 32768,
+    "num_predict": 256,
+    "num_thread": 2
+  },
+  "prompt": "Translate the pictured ancient Egyptian hieroglyphic sentence into German. Give only the complete German translation.",
+  "hardware": "NVIDIA GeForce RTX 4090 D, GPU-077122e0-45dd-912d-2a45-28db58a3245b, 24564",
+  "sources": [
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:408",
+      "source": "e7c305accaf7ac99a79ff07a6efe72a0b1abadfb492bff6e42134ebbe40e2754",
+      "request_sha256": "81b23c447ddbdcc87f930599b3f5af88c870d37a22619259eedba7bc731a500c"
+    },
+    {
+      "split": "dev",
+      "id": "tla:earlier_egyptian:1280",
+      "source": "e9a282ae40149151277bab620111e4ebf3a7624afb429f35c33d90fd96c7cae8",
+      "request_sha256": "5ab37ff92d8a6e56a3956bdc018c5f396c8561d3d8bab9eb40d0961ad095a9a8"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:887",
+      "source": "5035f6ecd7d2add348b97fc10e24f3c504857022a59f6bd5c1249f765ed04bb5",
+      "request_sha256": "6cdbcb696f057c29f2d4211d93d869cb508de29fc56bd78cfc24b7c6d4f6a22d"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:771",
+      "source": "e0c9a3c96a79dfff8457e6d1b6a64e954c3d6f40a613333de3febe321dfc73c0",
+      "request_sha256": "5570d10dba49c7de5661d052d2668d528dd3a2a0d27e8fa34ba33d62064577e5"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:3089",
+      "source": "11e63a7b6346376ced9a6ef91ed8d37c890f0636f8d98eea36c204787eec69d4",
+      "request_sha256": "7252a2d7f22cba2eaf4a19e8e19a05ec29fc4accde8193276ecc27120449d694"
+    },
+    {
+      "split": "dev",
+      "id": "tla:earlier_egyptian:1039",
+      "source": "de54078a8933d90c20c13c451a26f73329a9615af143a942e487b4f88844e917",
+      "request_sha256": "d7ef152bf3216a6d6319028dba2d7cca72aea1a0ebc1ba430fca4bc1942fb2d4"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:273",
+      "source": "2595974e0483d48f44eef06a8f91b7078904790bd289d8ead8125fc5df1c10ad",
+      "request_sha256": "f206ae995824ff0e944c2217fae671e9972666042b9c8a3802d8cffbea837263"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:2957",
+      "source": "50537dc6f30bf9365f7db3d34068f3dba68b44600981b755425b7fb1d27e8ee6",
+      "request_sha256": "aa5b3c3bba11058a256796ffafd106f8e8692735a28fb74d4fb2b74d2b69c86f"
+    },
+    {
+      "split": "dev",
+      "id": "tla:earlier_egyptian:5176",
+      "source": "523f9343eff01b529c0b2dc9d5503fdfacabbf2564388e292ab07cc88c928ce0",
+      "request_sha256": "ed4ad830b8b5048d6e169a3ebbfc3da3860a792830b2ccbaeb7483daf5ac9fce"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:2942",
+      "source": "0c2136339ab3353f716f31c64d4b4f4c19a3261109e16dbf687a4f35cd9e1206",
+      "request_sha256": "28f254a44f8f6cbbf685d59d255fba184e5d5fc935cd57703121b17308836c4b"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:1082",
+      "source": "ac1b08ccd5f6f8a139b94fd688919cfadf6c6199b8c53a1e0e8ed1d9edc4dbaa",
+      "request_sha256": "5d3fb0fcd4b2ce9c921a6500420e32de557d0344ab4ff5b492eed168866b4513"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:928",
+      "source": "d99bdc115c86585261d4b220d90a32147ed1b3d679891acb221a9887cc0ae4f6",
+      "request_sha256": "83348c3af471e3a22c039d47bc2ce5b51e86abf8751a6b7086232f748eee67b7"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:919",
+      "source": "37a382ce50f573ac7ac9e51580aa69e09fc6f4bdfcbf6b7a9a8517c4d6970361",
+      "request_sha256": "be453bf896bdd1c912364cc2ea1bc53cefd03752f2e2dd4759fb61cc53c980cd"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:2391",
+      "source": "9ea91b6d7a0d974c3b232ac85395857563030b487c162781e4f10a67e84a4957",
+      "request_sha256": "a27df31cbef66861ea16f1cc0ce60364c46f736751992e59df02c92aa3158a08"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:728",
+      "source": "bfc9ce98843ff9b2012b3e45fd013205745a36d900132b10c5703a6cf211a3c0",
+      "request_sha256": "1a737c442d3880a961c692c04191ad65c2005d7e73796ecfe7822aa063d06082"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:3560",
+      "source": "e7c968c62aea2e12e2cc91f687ef9542ac244495708d7cfc649ae4c480f88055",
+      "request_sha256": "12a56e56bcca8f280c8d9f58dd5fbc99a567f860e3e4799f40596beb4058ce27"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:639",
+      "source": "c5b9d1456bc4f3aa79852888adeef6188b5860410e0997a9867dc6594c89b010",
+      "request_sha256": "8cb60cdcc58a4d5ac34d610ca89e5f01ed9eaedd3d9e78c6e55896d427e8c3d4"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:3507",
+      "source": "fa942c2e401d98da7ab9c9fad79f81d888095a1a3ab52a6313614c00b3b6c629",
+      "request_sha256": "ddd778b7152d97b16a6fce461220ad4b2fdcab5e115313b1cad8a56187616064"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:2135",
+      "source": "055303e22cd854f87a7c148ea2915235026bdef422927757272dcdb653939a98",
+      "request_sha256": "17673f08bdf4c8d12b1be4395578f6a09793d5307f158f4d9a62d99ec2f259ca"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:388",
+      "source": "0221219aaffbd3bcc31ed7fd9ae2061ed54fe5d4bf1eaadce50f3a69a085cb07",
+      "request_sha256": "8704831ab77a6003e6f6ffc0ce31444f56f24c5b3fe854be96c3176dcd1a3254"
+    },
+    {
+      "split": "dev",
+      "id": "tla:earlier_egyptian:10102",
+      "source": "4cc07d0a05ba53e1bf673f4f18ab2a69c9f9646f8c218e75074b26ca041298db",
+      "request_sha256": "e62d5d894d22b2b850eed25a4c466b3bbae123bc6526a4dc4dc2ec237c4d5e9f"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:2091",
+      "source": "4b50ac456a8d31245828bdfd9fd028eac46aa684542a014fccff27fc90d48976",
+      "request_sha256": "7a69d9fd2bcfa12e4c5f6013a6398eae0610786f6fdf25e56e36f86fd06dac7b"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:1585",
+      "source": "576f5fd240704ebe34926a3b23adadca419c86ba6edb6301ec27b8f5630c5cd1",
+      "request_sha256": "f39652a5512b5e5eaeb39c4feee3ee37841119c8fe6c2873333b29985b1405d5"
+    },
+    {
+      "split": "dev",
+      "id": "tla:late_egyptian:3351",
+      "source": "3b620f06fef9f79422071ded9664cc1e80b64e60862875be0479f72aa6e8b756",
+      "request_sha256": "3bcfcd74f421f9be9b1fcbc5b1e49f6164b1ce7935b5928357a4dc0b34b758c0"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:1097",
+      "source": "e9d37a39ebe95ba3ae71a7b255384fb2b3e721512e188bcd3bd5a2af48e26c39",
+      "request_sha256": "fa4d3bdba00187f2f2d8f1d875969d7e810548565003817a199b143cce3fbad7"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:1487",
+      "source": "c2143925d876fd9208d51c9aed2614fa349642a56b84dbb7c6e108ada68f0d70",
+      "request_sha256": "f5c3b67dd50778a5c0f6c014e6e9f661d4fb1e9c2b332c8b9a7da295d97a4a22"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:866",
+      "source": "1fd37bf650173aa975bacb6a67cb2687ffaefb024f6b31b678de5d00070b5648",
+      "request_sha256": "90cff95ec3086f92e163553020b4ae075e4c9c9d090431cf19d2cd5ad4ac59ef"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:1951",
+      "source": "701edf2a171e224a04d11a8ed5e2c35e36a01e72eeea860c8bd12ecaded35e2c",
+      "request_sha256": "85a809673dc9d9a5b93edbbbabd0e60a474a7544bbd550b6cb7e2021448ddffe"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:96",
+      "source": "190f9c2f0a527fd4027b696c85e18faf0ef7852cb6ff007b23d0443c2be822a5",
+      "request_sha256": "c8396927f39a76c36a925b988ef939bb7a229047e6372876194f5dea95f53b76"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:1498",
+      "source": "d46c511c1a17c3721ac392e51cd53465f1d21badc5df4afba2f4c66ee6baebd3",
+      "request_sha256": "1ae127bc1de8dfea545c247e0ca05232d75e79fdc8cb5bd0f80ad11cd5e1a921"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:2125",
+      "source": "a39fc26ce6ea6851813f5cbf6d802f474ae6cbea9a1ebc1259f59e812b9f6bd8",
+      "request_sha256": "ea624cff964d464be45664ed7eacf8ec1778733249dd57d92c1f208fb091458d"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:2379",
+      "source": "de02d13948facadff51239db2a321f4445c8bb1a4dd499b802cd1fbef67b30ee",
+      "request_sha256": "2241ce9ab2cc5fa3d14391d0f1cad39f56fce0aee36fcf95636fc08cdcfc9d0b"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:1351",
+      "source": "26da0e777ae3810015bd928e1883fdf648085aef9d6a59164b544d46bb55c329",
+      "request_sha256": "57c742b17a40dea94bac2e067fa40d455944007e0434029e03c0e4fd7c45777e"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:3589",
+      "source": "7476b8334468e748efd53c5d97fc8835a23e44216e48ff31f58d73579ecac364",
+      "request_sha256": "c3df12fffb98d1cec4244f288b0d2f5fe501b5373ebb9e4cf486b17e79629748"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:862",
+      "source": "9933b828d42668c17f7de16b1a0e0fa9f31891159ebb15ac45e13bcdb8844232",
+      "request_sha256": "a15079a19b26ab8f366933af262f60e5354e8c467f9319125170f179e6fe47b7"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:1380",
+      "source": "5850c14ed6e7da97e318d97678676d962293a0936b2fbcda358e68be0e37a0bb",
+      "request_sha256": "66a575a6f9b7b374c889afc06f5f68378d3fb979c0e79047a0bab2e961271d32"
+    },
+    {
+      "split": "test",
+      "id": "tla:earlier_egyptian:5758",
+      "source": "d4b8685644d0649037525ef222cc9caae6c6b6360c6b373bb6fd96ba7d557b78",
+      "request_sha256": "3db41347865873b498fb2ab817b07e2453621cda6e3b14b43a3b01ac02d088c7"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:3278",
+      "source": "df64f319a4727b0aa03530fc3f266dc08a64e09b366301e6b4df9b6a708cbf11",
+      "request_sha256": "0fb4354824f619dead4cead8f2633e89f2b880f006745d23b49529dcd9fd055b"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:3219",
+      "source": "6744f795db42dc5bfe6825b448da0131b35c3dd7eff0a2084e51b3c0b37feafc",
+      "request_sha256": "291093ff2bce0e1601c9267304a7d34f02a99e60c0027c889c13b66f76e2178b"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:2930",
+      "source": "4a77c9b5d18844f9708e9d06dc7d70097785d6be7b814b82acffe07d330fb465",
+      "request_sha256": "ec02acbd25191fec39107cccbe1688a785d72f1dd23e975816ddeb605e60dbae"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:1576",
+      "source": "e344d5f3eb90110eca9cb3a97734450a71ccb79cf5a98ea069d76637e363c3ff",
+      "request_sha256": "ed4137e42c878bcd251fc6e7f3cffde494d80694f10434969347410b3dfe89e0"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:1813",
+      "source": "bceddd406dd3d8dfdb79a858a3a51cb423d98da491502d26aa1d5e719ddc9157",
+      "request_sha256": "4f6d38c43b4d19d4314192409cc0b17cf47c60e10358287db3ba1dd660c9bb44"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:1294",
+      "source": "84305de96e5e9df4a0c710a5aa6b11cda8c430d51dffd191e0122e9465acaab6",
+      "request_sha256": "a4355c6ffaf60c212fd0cd9ce213fbe14e46012035f0d2e20342993b7c688645"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:1653",
+      "source": "1a64dc9849a5cb344de53fdc289337ff325fa01149fcaddc3056c0a5767c9079",
+      "request_sha256": "b8d3a8e4d52c5fab6592bc85ca91e0eabd8d05f6fba7fb3a611dcee00bf3a372"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:2366",
+      "source": "d9ea32253b9c80b1aa09440fc55008de1d990c7f82e29e047762bcc5c706f2ce",
+      "request_sha256": "1f2d4a6a2b37843ee2407cf4211ce1039b9e4ab4ebd6434d4bfb107a20edd627"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:2994",
+      "source": "4c2e14b3de9a8b5f2468e6ba8429d17bd00b4776237ce966abecdf4c487d2933",
+      "request_sha256": "088e50dffc78a2478ba5e256d4365c0063587a461df3dac04bd48a1ba5a828d7"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:1737",
+      "source": "404ecb26ca12122ac894c9baea3fc129762ca66c1c230542d9c6c03c11d83c48",
+      "request_sha256": "1728c3c1bc2774ac0a7ede057852b5998d8f568d038b5c5397ce9007da5977ff"
+    },
+    {
+      "split": "test",
+      "id": "tla:late_egyptian:8",
+      "source": "80108f669310418d6bf574d069127313e9be78d2df90beb6de5361251249af5b",
+      "request_sha256": "6c16fb7f4402f7b57e66c549548e92e458122021a40b34d6a855ffff8b9005c6"
+    }
+  ]
+}

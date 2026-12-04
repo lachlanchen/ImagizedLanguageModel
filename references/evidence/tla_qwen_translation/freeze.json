@@ -1,0 +1,53 @@
+{
+  "files": {
+    "plan.json": "a0f42685d204adb9240bce8d680393736db97c99db9515dd5fd128e6055cc2db",
+    "responses.json": "6600f2847b0a3ae14f701863dc20f8dea6dd34c82b6948650f24a88a00db2eb4",
+    "pixels.zip": "25912a8d2c6759c87a6b7051af7bf687b2a04ef61783922a88006f515c602ae3",
+    "raw.zip": "e9c26f42744afe6cb8348b96a8025e6a88e2a348950f691752f5574c8264b1cb"
+  },
+  "primary_sha256": "a25bc3794fd8f5c3b805c2267706f669fe1b634693a560978b47a071ce47e9fe",
+  "preparation_sha256": "2883f3371338c789ce30497181e3f1f7035085493c9ab197177e2de2acf9d109",
+  "reservations": {
+    "dev": "2568965030d5a0b651654ee376cb52d372f6798e33f10456dabc02e34f0367df",
+    "test": "477390d1e97a1f78e8616f2e4dcec6aa357fce33f77dd6430c9cb8fee50f78e7"
+  },
+  "resources": {
+    "cpu_limit_cores": 2,
+    "affinity": [
+      4,
+      5
+    ],
+    "host_limit_bytes": 10737418240,
+    "cpu_seconds": 61.599906,
+    "host_peak_bytes": 10737418240,
+    "swap_peak_bytes": 0,
+    "service_seconds": 64.805084,
+    "server_listen_to_last_error_seconds": 54.101,
+    "post_requests": 48,
+    "completion_bodies": 47,
+    "gpu_layer_offload": "37/37",
+    "terminal_gpu_resident_bytes": null,
+    "runner_cuda_model_buffer_mib": 4453.28,
+    "runner_log_sha256": "cd7547ef0006399028c2abf0aeff290ff4cff130435e479d682380729c1355e6",
+    "service_journal_sha256": "fb61139ca54e85fdd57873a655807712212312adde696af53ce50d055a670860",
+    "last_request_server_http": 500,
+    "failure": "oom-kill",
+    "gpu0_mib_after_service_exit": 19
+  },
+  "recovery_code_sha256": "4d512330a67a99faf5bed3227c7e4f50af7746b8161b53c83d03e72e5d943f60",
+  "stops": {
+    "eos": 45,
+    "cap": 2,
+    "failed": 1
+  },
+  "token_counts": {
+    "prompt_eval_count": 53057,
+    "eval_count": 2177
+  },
+  "duration_seconds": {
+    "total_duration": 49.384866584,
+    "load_duration": 9.946467285,
+    "prompt_eval_duration": 19.11487,
+    "eval_duration": 15.956074998
+  }
+}
