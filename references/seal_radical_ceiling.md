@@ -1,0 +1,19 @@
+# How many exact openings can a gold radical determine?
+
+Even with the dictionary's gold radical and the best possible opening chosen separately for each radical on the evaluation rows themselves, a deterministic lookup can recover at most **200 of 679 development openings** and **206 of 707 test openings**. At least 479 development and 501 test rows must miss under exact wording. The calculation uses only anonymous counts of radical and opening pairs. [Count table](evidence/seal_radical_ceiling/counts.json) · [Certificate](evidence/seal_radical_ceiling/certificate.json)
+
+| Rows used to choose and score the rule | Best constant | Best radical lookup | Accuracy ceiling | H(G), bits | H(G given R), bits | I(R;G), bits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Development | 6/679 | 200/679 | 29.46% | 9.2856 | 2.7861 | 6.4994 |
+| Test | 6/707 | 206/707 | 29.14% | 9.2613 | 2.8875 | 6.3738 |
+| Both splits, one shared rule | 12/1,386 | 311/1,386 | 22.44% | 10.1621 | 3.6261 | 6.5360 |
+
+Let C(r,g) count occurrences of gold radical r with exact opening g. A fixed decoder f receives exactly Σᵣ C(r,f(r)) hits, so choosing any maximum in every row attains the upper bound Σᵣ max₍g₎ C(r,g). The verifier chose the least anonymous wording ID in each tied row and counted its hits directly. Development had 74 radical rows with a tie for first place and test had 66. The IDs are consistent across splits. Requiring one lookup table for both therefore costs 95 hits relative to the 406 hits attained by two independently chosen tables. This is the singleton-answer case of the existing finite ceiling and attainment theorems. [Graph.lean](../formal/ilm_theory/IlmTheory/Graph.lean) · [Cell-wise hit count](../formal/ilm_theory/IlmTheory/ContextReading.lean)
+
+For a probabilistic decoder, let pᵣ(g)=C(r,g)/nᵣ on each observed radical row of size nᵣ, and let qᵣ be the proposed distribution. Its empirical log loss in bits per observation is H(G given R) plus Σᵣ (nᵣ/N) KL₂(pᵣ ∥ qᵣ). The excess is nonnegative and vanishes at the empirical row distributions. Assigning zero probability to an observed wording gives infinite loss. The corresponding optimum without the radical is H(G). The difference is the empirical mean of log₂[N C(r,g)/(nᵣ n_g)], the mutual information between the gold radical and the opening. This instantiates the finite-distribution Gibbs and mean-fit results, with natural logarithms converted to bits. [Information.lean](../formal/ilm_theory/IlmTheory/Information.lean) · [Layers.lean](../formal/ilm_theory/IlmTheory/Layers.lean)
+
+A scoped Lean 4.12 check of seven existing declarations reproduced their shipped axiom records. All seven use only `propext`, `Classical.choice` and `Quot.sound`. [Shipped audit](evidence/ilm_theory_axioms.txt)
+
+The verifier independently averages the observed log ratios and checks the entropy identity with integer arithmetic before rounding. Specifically, 2 raised to N·H(G given R) is the ratio of the product of nᵣ raised to nᵣ over all radicals to the product of C(r,g) raised to C(r,g) over positive cells. Multiplying that ratio by the analogous mutual-information ratio gives exactly 2 raised to N·H(G). Run `python -m scripts.certify_seal_radical_ceiling` to reproduce all three rows. [Verifier](../scripts/certify_seal_radical_ceiling.py)
+
+These maxima and losses describe the empirical distribution used to choose the lookup. Of the observed radicals, 104 of 185 occurred just once on development and 92 of 176 occurred once on test. Selecting a separate mode on those singleton rows guarantees a hit there. Performance on future crops requires a separate measurement. **The image-conditioned writer lies outside this ceiling** whenever its soft radical distribution varies between images sharing a gold radical. Such a writer can produce different openings within one row of the count table. Semantic credit for an alternative wording also requires its own assessment.
