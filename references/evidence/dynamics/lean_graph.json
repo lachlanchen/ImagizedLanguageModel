@@ -8127,6 +8127,174 @@
    "doc": "The gloss of every possible deterministic winner is fixed exactly when every feasible winning address maps to that gloss. Several heads may qualify.",
    "statement": "theorem gloss_certificate_iff {K : Type*} [LinearOrder K] [DecidableEq I] (key : I → K) (lo hi : I → ℝ) (valid : ∀ i, lo i ≤ hi i) (gloss : I → G) (target : G) : (∀ (s : I → ℝ), (∀ j, lo j ≤ s j ∧ s j ≤ hi j) → ∀ i, wins key s i → gloss i = target) ↔ ∀ i, (∀ j, lo j ≤ hi i ∧ (key j < key i → lo j < hi i)) → gloss i = target",
    "audited": true
+  },
+  {
+   "id": "smoothed_row",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "The smoothing mass has one shared target distribution even when a row has no counts. Its row factor depends only on the departure sign.",
+   "statement": "theorem smoothed_row (p : Weight S) (c : Transition S) (a b : S) : (c a b + 8 * p b) / ((∑ j, c a j) + 8) = (8 / ((∑ j, c a j) + 8)) * p b + c a b / ((∑ j, c a j) + 8)",
+   "audited": true
+  },
+  {
+   "id": "smoothed_stochastic",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "This smoothing is stochastic even when a departure sign had no successors.",
+   "statement": "theorem smoothed_stochastic (p : Weight S) (hp : (∑ b, p b) = 1) (c : Transition S) (hc : ∀ a b, 0 ≤ c a b) (a : S) : (∑ b, (c a b + 8 * p b) / ((∑ j, c a j) + 8)) = 1",
+   "audited": true
+  },
+  {
+   "id": "initial_ratio",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "On a one-site pictured line the likelihood ratio restores the optical distribution after multiplication by the initial empirical prior.",
+   "statement": "theorem initial_ratio (p q : Weight S) (hp : ∀ a, p a ≠ 0) (hq : (∑ a, q a) = 1) (i : S) : p i * (q i / p i) / (∑ a, p a * (q a / p a)) = q i",
+   "audited": true
+  },
+  {
+   "id": "forward_sparse",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem forward_sparse (p s v e : Weight S) (r : Transition S) (b : S) : forward (trans p s r) v e b = e b * (p b * (∑ a, v a * s a) + ∑ a, v a * r a b)",
+   "audited": true
+  },
+  {
+   "id": "backward_sparse",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem backward_sparse (p s v e : Weight S) (r : Transition S) (a : S) : backward (trans p s r) e v a = s a * (∑ b, p b * (e b * v b)) + ∑ b, r a b * (e b * v b)",
+   "audited": true
+  },
+  {
+   "id": "step_adjoint",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem step_adjoint (t : Transition S) (v e w : Weight S) : mass (forward t v e) w = mass v (backward t e w)",
+   "audited": true
+  },
+  {
+   "id": "cut_mass",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "The same whole-path sum can be split at any observed site.",
+   "statement": "theorem cut_mass (t : Transition S) (v w : Weight S) (es : List (Weight S)) : mass (leftMsg t v es) w = mass v (suffix t es w)",
+   "audited": true
+  },
+  {
+   "id": "suffix_enumerates",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "The right message equals the sum of products over all individual paths. The terminal vector can clamp a final state or assign unit stopping weight.",
+   "statement": "theorem suffix_enumerates (t : Transition S) (w : Weight S) (a : S) (es : List (Weight S)) : suffix t es w a = ∑ route : Tail S es.length, pathWeight t w a es route",
+   "audited": true
+  },
+  {
+   "id": "clamped_site_mass",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "Weight of all paths whose state at the cut is i, with arbitrary right continuation. Initial mass for the first pictured site is p times its evidence.",
+   "statement": "theorem clamped_site_mass [DecidableEq S] (t : Transition S) (v w : Weight S) (pre post : List (Weight S)) (i : S) : mass v (suffix t pre (fun j => if j = i then suffix t post w j else 0)) = leftMsg t v pre i * suffix t post w i",
+   "audited": true
+  },
+  {
+   "id": "full_partition",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem full_partition (t : Transition S) (v : Weight S) (pre post : List (Weight S)) : mass (leftMsg t v pre) (suffix t post (fun _ => 1)) = mass v (suffix t (pre ++ post) (fun _ => 1))",
+   "audited": true
+  },
+  {
+   "id": "sparse_site_posterior",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "Running both contractions on an arbitrary prefix and suffix gives the normalized probability of all complete paths clamped to i at their cut.",
+   "statement": "theorem sparse_site_posterior [DecidableEq S] (p s v : Weight S) (r : Transition S) (pre post : List (Weight S)) (i : S) : let f",
+   "audited": true
+  },
+  {
+   "id": "clamped_pair_posterior",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "Clamping adjacent states in the complete prefix/path sum gives exactly the stated pair table, including its shared whole-line normalizer.",
+   "statement": "theorem clamped_pair_posterior [DecidableEq S] (t : Transition S) (v e : Weight S) (pre post : List (Weight S)) (a b : S) (z : ℝ) : mass v (suffix t pre (fun i => if i = a then backward t (fun j => if j = b then e j else 0) (suffix t post (fun _ => 1)) i else 0)) / z = pair t (leftMsg t v pre) e (suffix t post (fun _ => 1)) z a b",
+   "audited": true
+  },
+  {
+   "id": "pair_marginals",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "The normalized adjacent pair table marginalizes to both adjacent site posteriors under the same partition, including unpictured sites.",
+   "statement": "theorem pair_marginals (t : Transition S) (left e right : Weight S) (z : ℝ) (i : S) : (∑ b, pair t left e right z i b) = left i * backward t e right i / z ∧ (∑ a, pair t left e right z a i) = forward t left e i * right i / z",
+   "audited": true
+  },
+  {
+   "id": "pair_normalized",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem pair_normalized (t : Transition S) (left e right : Weight S) (nz : mass left (backward t e right) ≠ 0) : (∑ a, ∑ b, pair t left e right (mass left (backward t e right)) a b) = 1",
+   "audited": true
+  },
+  {
+   "id": "scaled_site",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "Positive per-message scalings cancel at each normalized site, even when left and right messages used different scale factors.",
+   "statement": "theorem scaled_site (f b : Weight S) (x y : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) (i : S) : (x * f i) * (y * b i) / mass (fun a => x * f a) (fun a => y * b a) = f i * b i / mass f b",
+   "audited": true
+  },
+  {
+   "id": "forward_scale",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem forward_scale (t : Transition S) (v e : Weight S) (k : ℝ) (i : S) : forward t (fun a => k * v a) e i = k * forward t v e i",
+   "audited": true
+  },
+  {
+   "id": "prefix_scale",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "",
+   "statement": "theorem prefix_scale (t : Transition S) (v : Weight S) (es : List (Weight S)) (k : ℝ) (i : S) : leftMsg t (fun a => k * v a) es i = k * leftMsg t v es i",
+   "audited": true
+  },
+  {
+   "id": "scale_product",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "Multiplying back the recorded nonzero scales reconstructs every component of the unnormalized forward vector. If the final vector sums to one, the product (also including any initial normalization) recovers the partition.",
+   "statement": "theorem scale_product (t : Transition S) (v : Weight S) (steps : List (Weight S × ℝ)) (h : ∀ step ∈ steps, step.2 ≠ 0) (i : S) : leftMsg t v (steps.map Prod.fst) i = (steps.map Prod.snd).prod * scaledLeft t v steps i",
+   "audited": true
+  },
+  {
+   "id": "missing_suffix",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "With only missing images the backward likelihood and the corresponding likelihood factor of a row-stochastic chain are one in either orientation.",
+   "statement": "theorem missing_suffix (t : Transition S) (stoch : ∀ a, (∑ b, t a b) = 1) (n : Nat) (a : S) : suffix t (List.replicate n (fun _ => 1)) (fun _ => 1) a = 1",
+   "audited": true
+  },
+  {
+   "id": "reversible_path",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "Detailed balance makes the prior times every directed path product invariant to reversal. Reattaching the same evidence to each state multiplies both directions by the same product.",
+   "statement": "theorem reversible_path (p : Weight S) (t : Transition S) (db : ∀ a b, p a * t a b = p b * t b a) (a : S) (rest : List S) : p a * along t a rest = p (endpoint a rest) * along (Function.swap t) a rest",
+   "audited": true
+  },
+  {
+   "id": "two_site_probes_iff",
+   "module": "SignPosterior",
+   "kind": "theorem",
+   "doc": "Two point-mass evidence factors expose exactly the directed pair flow. Equality of all such forward and reversed probes characterizes detailed balance.",
+   "statement": "theorem two_site_probes_iff [DecidableEq S] (p : Weight S) (t : Transition S) : (∀ a b : S, mass (fun i => if i = a then p i else 0) (backward t (fun j => if j = b then 1 else 0) (fun _ => 1)) = mass (fun i => if i = b then p i else 0) (backward t (fun j => if j = a then 1 else 0) (fun _ => 1))) ↔ ∀ a b, p a * t a b = p b * t b a",
+   "audited": true
   }
  ],
  "edges": [
@@ -10485,9 +10653,53 @@
   {
    "source": "possible_winner_iff",
    "target": "gloss_certificate_iff"
+  },
+  {
+   "source": "step_adjoint",
+   "target": "cut_mass"
+  },
+  {
+   "source": "cut_mass",
+   "target": "clamped_site_mass"
+  },
+  {
+   "source": "cut_mass",
+   "target": "full_partition"
+  },
+  {
+   "source": "backward_sparse",
+   "target": "sparse_site_posterior"
+  },
+  {
+   "source": "clamped_site_mass",
+   "target": "sparse_site_posterior"
+  },
+  {
+   "source": "forward_sparse",
+   "target": "sparse_site_posterior"
+  },
+  {
+   "source": "full_partition",
+   "target": "sparse_site_posterior"
+  },
+  {
+   "source": "cut_mass",
+   "target": "clamped_pair_posterior"
+  },
+  {
+   "source": "pair_marginals",
+   "target": "pair_normalized"
+  },
+  {
+   "source": "forward_scale",
+   "target": "prefix_scale"
+  },
+  {
+   "source": "prefix_scale",
+   "target": "scale_product"
   }
  ],
- "audited": 1016,
+ "audited": 1037,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -10565,6 +10777,7 @@
   "PhraseCapacity",
   "OpenSpelling",
   "DictionaryThreshold",
-  "SealRetrieval"
+  "SealRetrieval",
+  "SignPosterior"
  ]
 }

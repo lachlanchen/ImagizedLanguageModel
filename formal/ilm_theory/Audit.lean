@@ -1036,3 +1036,25 @@ open IlmTheory
 #print axioms IlmTheory.SealRetrieval.ranked_witnesses_preserved
 #print axioms IlmTheory.SealRetrieval.possible_winner_iff
 #print axioms IlmTheory.SealRetrieval.gloss_certificate_iff
+
+#print axioms IlmTheory.SignPosterior.smoothed_row
+#print axioms IlmTheory.SignPosterior.smoothed_stochastic
+#print axioms IlmTheory.SignPosterior.initial_ratio
+#print axioms IlmTheory.SignPosterior.forward_sparse
+#print axioms IlmTheory.SignPosterior.backward_sparse
+#print axioms IlmTheory.SignPosterior.step_adjoint
+#print axioms IlmTheory.SignPosterior.cut_mass
+#print axioms IlmTheory.SignPosterior.suffix_enumerates
+#print axioms IlmTheory.SignPosterior.clamped_site_mass
+#print axioms IlmTheory.SignPosterior.full_partition
+#print axioms IlmTheory.SignPosterior.sparse_site_posterior
+#print axioms IlmTheory.SignPosterior.clamped_pair_posterior
+#print axioms IlmTheory.SignPosterior.pair_marginals
+#print axioms IlmTheory.SignPosterior.pair_normalized
+#print axioms IlmTheory.SignPosterior.scaled_site
+#print axioms IlmTheory.SignPosterior.forward_scale
+#print axioms IlmTheory.SignPosterior.prefix_scale
+#print axioms IlmTheory.SignPosterior.scale_product
+#print axioms IlmTheory.SignPosterior.missing_suffix
+#print axioms IlmTheory.SignPosterior.reversible_path
+#print axioms IlmTheory.SignPosterior.two_site_probes_iff
