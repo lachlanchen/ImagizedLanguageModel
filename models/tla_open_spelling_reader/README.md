@@ -23,3 +23,18 @@ The fit used 64,522 word occurrences, 13,144 pictured spellings and 6,265 lemma 
 The fitted backoff state adds 5,768,917 bytes and 81,697 feature tables. With both model states and their fit receipts, the required model files total 10,361,127 bytes. Runtime code and Python dependencies are additional. Fitting took 17.42 seconds. The single-core job finished in 26.36 seconds including six fresh CLI checks, with 696,025,088 bytes peak cgroup memory and zero swap. Restore took 0.949 seconds on this workstation with warm filesystem caches. The warm ordered mode took 14.14 ms total on the first 16 original FIT lines and 1.12 ms on the one-word constructed probe. The shared six-mode call took 4.86 ms on that probe. Every single-mode CLI reproduced its expected complete JSON record, and the 16 known-input line results matched the old reader in every mode. [Fit receipt and per-mode timings](fit.json) · [Fitted counts](counts.json.gz)
 
 The independent comparison uses an enrollment fixed before fitting. It measures lemma and analysis recovery on previously unseen word images, with separate counts for known forms and for unattested gold labels. [Assessment protocol](../../references/tla_open_form_assessment_protocol.md)
+
+## Isolated CPU replay
+
+Twelve fresh CLI processes reproduced all 48 frozen word records across the six modes on the first full line containing an unseen spelling in each cohort. The development line has five known and two new spellings; the first qualifying test line has just one word, an unseen spelling. Candidate probabilities, dictionary records, winners, confidence, source addresses and witnesses all matched. Each input was the original complete line PNG. Selection and verification used only source images and the sealed predictions. [Per-call receipt, original PNG addresses and hashes](../../references/evidence/tla_open_spelling_cli/replay.json)
+
+The isolated project bundle contains 10,384,999 bytes of runtime code, model states and receipts. Its Python 3.10 environment uses NumPy 2.2.6, Pillow 10.4.0 and RapidFuzz 3.14.5; their installed distributions occupy a further 93,728,806 bytes including package data. An initial isolated launch omitted the user-site RapidFuzz installation and exited during import. The verified bundle exposes precisely these three distributions and checks the versions before the CLI runs. Fresh model restore took 1.594 seconds. The following medians use five warm calls after one warmup per mode, with one pinned CPU and warm filesystem caches. Fresh CLI times include startup, model restoration, PNG input and complete JSON serialization. [Replayer and exact file list](../../scripts/replay_tla_open_spelling.py)
+
+| Mode | Warm development line, ms | Warm test line, ms | Fresh CLI development / test, s |
+|---|---:|---:|---:|
+| Ordered | 5.019 | 2.296 | 1.859 / 1.674 |
+| Nearest spelling | 9.267 | 4.340 | 1.501 / 1.459 |
+| Bag | 4.984 | 2.061 | 1.572 / 1.632 |
+| Context only | 5.024 | 1.589 | 1.640 / 1.823 |
+| Frequency | 4.536 | 1.523 | 1.549 / 1.570 |
+| Original abstention | 2.065 | 0.204 | 1.564 / 1.544 |
