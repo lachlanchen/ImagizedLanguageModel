@@ -65,6 +65,21 @@ def sense_status(value):
     return "lexical"
 
 
+def remaining_wording(value):
+    """Remove nested editorial brackets, keeping the original field in the ledger."""
+    outer = []
+    stack = []
+    for c in value:
+        if c in "[(":
+            stack.append(c)
+        elif c in "])":
+            if not stack or stack.pop() != {"]": "[", ")": "("}[c]:
+                return ""
+        elif not stack:
+            outer.append(c)
+    return "" if stack else "".join(outer)
+
+
 def dictionary(wanted):
     index = defaultdict(lambda: defaultdict(list))
     inventory = Counter()
@@ -118,18 +133,26 @@ def dictionary(wanted):
     result = {}
     for lemma in sorted(wanted):
         rec = {e: index[lemma].get(e, []) for e in EDITIONS}
+        broad = []
         passed = []
         for e, entries in rec.items():
             for entry in entries:
                 entry["sense_status"] = [sense_status(s) for s in entry["senses"]]
+                entry["lexical_wording"] = [
+                    sense_status(s) == "lexical"
+                    and sense_status(remaining_wording(s)) == "lexical"
+                    for s in entry["senses"]
+                ]
             if (
                 len(entries) == 1
                 and "lexical" in entries[0]["sense_status"]
                 and (e != "snapshot2018" or entries[0]["state"] == "published")
             ):
-                passed.append(e)
+                broad.append(e)
+                if any(entries[0]["lexical_wording"]):
+                    passed.append(e)
         result[lemma] = dict(
-            entries=rec, qualified=passed, chosen=next(iter(passed), None)
+            entries=rec, broad=broad, qualified=passed, chosen=next(iter(passed), None)
         )
     return result, inventory
 
@@ -268,20 +291,21 @@ def audit():
         row_occ = byrow[r["id"]]
         c["strong_positions"] += len(row_occ)
         for o in row_occ:
-            l = o["lemma_id"]
-            match = lex[l]
+            lemma = o["lemma_id"]
+            match = lex[lemma]
             group = "multi_id_form" if len(forms[o["form"]]) > 1 else "single_id_form"
             ambiguous[group]["positions"] += 1
             ambiguous[group]["qualified"] += bool(match["chosen"])
             poscounts[o["upos"]]["positions"] += 1
             poscounts[o["upos"]]["qualified"] += bool(match["chosen"])
             o["dictionary"] = match["chosen"]
+            o["field_dictionary"] = next(iter(match["broad"]), None)
             o["form_id_count"] = len(forms[o["form"]])
             for e in (*EDITIONS, "either"):
                 ok = bool(match["chosen"]) if e == "either" else e in match["qualified"]
                 c[e + "_positions"] += ok
                 if ok:
-                    types[e].add(l)
+                    types[e].add(lemma)
         for e in (*EDITIONS, "either"):
             c[e + "_complete_rows"] += all(
                 bool(lex[o["lemma_id"]]["chosen"])
@@ -325,8 +349,19 @@ def audit():
             (r for r in rows if any(o["form_id_count"] > 1 for o in byrow[r["id"]])),
             None,
         )
+    missing_entry = next(
+        (
+            r
+            for r in rows
+            if any(
+                not any(lex[o["lemma_id"]]["entries"].values()) for o in byrow[r["id"]]
+            )
+        ),
+        None,
+    )
+    specimens = (("positive", pos), ("failure", fail), ("absent_id", missing_entry))
     bank = d.train_palette()
-    for tag, r in (("positive", pos), ("failure", fail)):
+    for tag, r in specimens:
         if r is None:
             continue
         image = d.pack(d.encode(r["source_text"], "source"), bank)
@@ -338,7 +373,10 @@ def audit():
                 row=r,
                 occurrences=anchors,
                 png_sha256=d.H(image),
-                lexicon={l: lex[l] for l in sorted({o["lemma_id"] for o in anchors})},
+                lexicon={
+                    lemma: lex[lemma]
+                    for lemma in sorted({o["lemma_id"] for o in anchors})
+                },
             ),
         )
     paired = [r for r in lex.values() if len(r["qualified"]) == 2]
@@ -358,7 +396,14 @@ def audit():
         },
         snapshot_member=MEMBER,
         snapshot_member_sha256="62c4103b0887c0b039a3bb691a9b052348fcc473f8aff08d25d4eccf0ba2da16",
+        gloss_screen_sha256=d.file_hash(
+            d.ROOT / "references/tla_lexical_gloss_screen.md"
+        ),
         inventory=inventory,
+        content_pos=sum(
+            (poscounts[k] for k in ("NOUN", "PROPN", "VERB", "ADJ", "ADV", "NUM")),
+            Counter(),
+        ),
         by_corpus=metrics,
         totals=totals,
         within_row=within,
@@ -387,9 +432,7 @@ def audit():
             )
             for e in EDITIONS
         },
-        examples={
-            k: r["id"] if r else None for k, r in (("positive", pos), ("failure", fail))
-        },
+        examples={k: r["id"] if r else None for k, r in specimens},
         files=files,
     )
     write(OUT / "receipt.json", info)
