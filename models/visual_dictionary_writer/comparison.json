@@ -1,0 +1,68 @@
+{
+  "pins": {
+    "references/visual_dictionary_writer_protocol.md": "145e7d89d3fa6f84957effdc36b849c5d953ef132cee4344a8c90b0c3a91ca2f",
+    "references/visual_dictionary_writer_assessment_protocol.md": "741d34a4ecd9b4058c5e75468c5aa0fc3ea1ff92f218cf6aa245508573965175",
+    "references/evidence/visual_dictionary_assessment/reservation.json": "c79c40baa9ab78bad4269e706efc5b7e8e9c00987d0eb63afced6e655a50100a",
+    "references/evidence/visual_usage_lexicon/preparation.json": "becc6375fcfcd72ca46a350fa9fc18ff1c9ec80e27db0db8f80e5b7f9be07609",
+    "references/evidence/kaikki_chinese_senses/preparation.json": "a11b077d573da40ebf6fd09eabcf87b5a4466a64c59fe074902b0233bd5d06b0",
+    "datasets/ilm_etym/zh/usage_lexicon_extra.jsonl.gz": "52bb74b4f335f0e04c7b95adfe17723504951461d9654b16be735e0cd1c6d1b4",
+    "scripts/etym/visual_usage_lexicon.py": "8927092ffee4a7f7de1d94156e8e56d9c6db6f92cf573484fdd481987445758a",
+    "models/visual_usage_writer/fit.json": "dfd2fb838a013b3a520aa0fc7c6e78e6ed95fbe2fd31ccc29fe705f889b03401",
+    "references/visual_usage_writer_protocol.md": "94e8811f3f2b503bf8ff787daba027037894d5c446524183ef343a01a69b3a37",
+    "scripts/train_visual_usage.py": "49d7ab46f9e32a3e40f74e5a566939fb0c4f08f7638b52781dcdbd905da83e3a",
+    "ilm/visual_lm/usage_writer.py": "5dee2d6fdb5de6cae983f8ef41c8dc7054e35be4409e0a59fc0f37af99753a68",
+    "models/visual_usage_writer/ink.bin.gz": "c4929965e48433723df7a79997dd66132b5780e81a79e46946dd4951d49f9693",
+    "models/visual_usage_writer/output.json": "d44989c23e0d2fcbf6f7a5b581b4e11a50d1ca3f9f52e764d9eb082fa0e0d774",
+    "models/visual_usage_writer/training.jsonl.gz": "8725622356e301b0e8288f9d7be8212e5453e9c5b8792493dbecb4a1139be955",
+    "models/visual_usage_writer/writer.safetensors": "98d9e6a09f338416f0dbf23a5e746963714c7b2808c72cb0b3d0022c6bd628fa",
+    "models/visual_usage_writer/architecture.json": "7a41f0dc689e9c492c7f803810a295da1b7c9c5f0f900e9118712a0604356a47",
+    "references/evidence/kaikki_chinese_senses/train.jsonl.gz": "17c6a5068707a04870137c09f3097a1762eaf7a026fc24add31d515239dae173",
+    "references/evidence/kaikki_chinese_senses/train.senses.jsonl.gz": "485b406df2d53a0dbf80b01e55569c66c1f45b7a6fac5520d6380e8c94bea104",
+    "references/evidence/kaikki_chinese_senses/characters.json": "e46d07c9bc87743494d9c0ab88e6ea0ac66e81bbb12e268a44981603b08a124e",
+    "references/evidence/kaikki_chinese_senses/tiles.bin.gz": "a66c10eb963d277f3054f818272c2e46e47c6d2c7744fee724b7c27ff6e81db3",
+    "scripts/train_visual_dictionary_writer.py": "db098d01708510ae09f64a2c2bdf5f5179b708b5a1b6e996ff4ef213e0636142",
+    "scripts/etym/prepare_kaikki_chinese_senses.py": "bd52112075112d2ba6b793c39b405d5955d50a58d40b277cf90d5d2c86674b84",
+    "scripts/etym/prepare_duan_commentary.py": "67fe0a351f136c16a7e95362eea9431d60422265eabdcfb8948c75d45cfb73a2",
+    "scripts/train_visual_cue_writer.py": "7508273708767d2cd14512b88cb70fe0b982a4e4ce5604546acf46b508b40271",
+    "scripts/write_visual_usage.py": "86fd3d68c29d30bc41f2c77df40e61e690efa45e630eec560a85244e31bda3c0"
+  },
+  "fit_sha256": {
+    "broad": "78660ea022777005894655d262af892ceae1937e4ec6aedd949fdfadbfa258cb",
+    "repeated": "c5fcc57070ae8cc6762dfecf0a7f7ff93988a8ac295d86200be0c9d7ebc03175"
+  },
+  "weights_sha256": {
+    "broad": "739ebcb6ecc0b9304787f0e2c94cbc3bba657249ccfb0b24b9869bef34517ec0",
+    "repeated": "68a6a18761cf0e43ca60f576f5ce924f8ef822960e4dd599529a10ad588f705c"
+  },
+  "steps_per_arm": 4120,
+  "usage_schedule_sha256": "990654575d982690b6b4d66d5b2ef330f3e28dfbfe7adbc279b0ed7e031ca695",
+  "initial_sha256": "04b681f39a2ad6e0fcb5987ab5bd511a25b4d53af30e647e346bffe79dfb5e66",
+  "dictionary_presentations_per_arm": 158173,
+  "usage_presentations_per_arm": 39552,
+  "dictionary_cycles_and_remainder": {
+    "broad": [
+      1,
+      0
+    ],
+    "repeated": [
+      5,
+      20258
+    ]
+  },
+  "dictionary_broad_minus_repeated": {
+    "source_events": 123161,
+    "target_events": 343056,
+    "new_source_cells": 872,
+    "new_source_rows": 849,
+    "escape_target_cells": -33,
+    "escape_target_rows": 1,
+    "rows": 0,
+    "padded_source": 255482,
+    "padded_target": 1297833,
+    "encoder_pairs": 3546116,
+    "decoder_pairs": 286476579,
+    "cross_pairs": 36951580
+  },
+  "cuda_seconds_difference": 2.7603979501724254,
+  "seconds_total": 127.43428488168865
+}
