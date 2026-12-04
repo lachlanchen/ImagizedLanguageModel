@@ -213,7 +213,18 @@ def main():
     args = parser.parse_args()
     with (ROOT / "artifacts/ilm_gpu0.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        run(args)
+        if os.environ.get("CUDA_VISIBLE_DEVICES") != "0":
+            raise RuntimeError("Select the registered physical GPU 0")
+        marker = ROOT / "artifacts/e66b_like_text/visual_priority.json"
+        marker.parent.mkdir(exist_ok=True)
+        with marker.open("x") as claim:
+            claim.write(json.dumps({"pid":os.getpid(), "reason":"Shuowen seal gloss reader"}))
+            claim.flush()
+            try:
+                run(args)
+            finally:
+                if marker.exists() and marker.stat().st_ino == os.fstat(claim.fileno()).st_ino:
+                    marker.unlink()
 
 
 if __name__ == "__main__":
