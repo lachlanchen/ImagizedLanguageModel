@@ -9,6 +9,8 @@ python -m scripts.write_visual_word_run_translation \
 
 Use a PNG 32 pixels high with 32 pixels per source cell, dark ink on white. The trace retains the proposed word and gap at every position, which positions were masked, their log confidences and which positions became fixed on each pass. The first-pass proposals are available even if the four-pass answer ultimately ends early. [Training and inference protocol](../../references/visual_word_run_translation_protocol.md) · [CPU interface](../../scripts/write_visual_word_run_translation.py)
 
+The two author-selected 言 examples show the original source strips and all six answers with their complete traces. Both checkpoints reproduced the images and traces in isolated CPU deployments. [Original examples and deployment sizes](examples/yan/README.md)
+
 ## What the word images represent
 
 A prototype stores the entire original nonwhite run of English glyphs, including punctuation and case. The model scores it using both a trainable word vector and a shared projection of its spelling image. The shared features encode the first and last glyph, two means that weight glyphs by position, adjacent pairs of optical tile identities and run length. The model restores and continues training the Chinese encoder of the genuine bilingual student. Both the word decoder and the English spelling projection start from newly initialized parameters. [Runtime](../../ilm/visual_lm/word_run_translation.py) · [Chinese encoder](../visual_translation_writer/README.md)

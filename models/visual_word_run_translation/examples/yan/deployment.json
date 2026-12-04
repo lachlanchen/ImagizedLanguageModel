@@ -1,0 +1,135 @@
+{
+  "files": {
+    "ilm/visual_lm/word_run_translation.py": {
+      "sha256": "9bbfd3e8c2b793f0bd42f9b5d182318edd5550eb77a0b148c9dd9274009a1b8c",
+      "bytes": 12054
+    },
+    "ilm/visual_lm/translation_writer.py": {
+      "sha256": "c57491cf9606f7172f46c69fb6fe1bef33321e5249c5c92d189b7aa9b17052ee",
+      "bytes": 3750
+    },
+    "ilm/visual_lm/usage_writer.py": {
+      "sha256": "5dee2d6fdb5de6cae983f8ef41c8dc7054e35be4409e0a59fc0f37af99753a68",
+      "bytes": 10975
+    },
+    "scripts/write_visual_usage.py": {
+      "sha256": "86fd3d68c29d30bc41f2c77df40e61e690efa45e630eec560a85244e31bda3c0",
+      "bytes": 5659
+    },
+    "scripts/write_visual_word_run_translation.py": {
+      "sha256": "9dd4571f4cd0584df43c0a986b10db89021e3fffb5f096ee46be540ee8faf21d",
+      "bytes": 1022
+    },
+    "models/visual_word_run_translation/architecture.json": {
+      "sha256": "5e550aa55b05c7c3b6bbe2a086ce78feb79301db11329dda44d5c408423fe8f8",
+      "bytes": 295
+    },
+    "models/visual_word_run_translation/writer.safetensors": {
+      "sha256": "14f2183fdd4641374e0df6ea7124a617303b32652cb15d86ad9685bddcae3c3f",
+      "bytes": 39242732
+    },
+    "models/visual_word_run_translation/runs.json": {
+      "sha256": "1ba298320a2264d3bb598a27a53dfaafc59a654f025d9df868ac53a729c4899d",
+      "bytes": 956859
+    },
+    "models/visual_word_run_translation/ink.bin.gz": {
+      "sha256": "0300836126ce456e53dc1e50202f35ab8bde430fd16ec7513d941107eba8a33e",
+      "bytes": 1545234
+    },
+    "models/visual_word_run_translation/output.json": {
+      "sha256": "587ff0714f6dedb4c5a1fbb8c2ed11d516087d33588862d22e318656342c32c5",
+      "bytes": 700
+    },
+    "models/visual_word_run_translation_permuted/architecture.json": {
+      "sha256": "b972b4dff0a4a18146ecc25d1d74c15a29ba29f727d11c9813ad8417bbde3148",
+      "bytes": 296
+    },
+    "models/visual_word_run_translation_permuted/writer.safetensors": {
+      "sha256": "d8a9634b85bb4ea6f72c821ba2f84ca1529c6ebf1ccc7211e6c7efb49524a15d",
+      "bytes": 39242732
+    },
+    "models/visual_word_run_translation_permuted/runs.json": {
+      "sha256": "1ba298320a2264d3bb598a27a53dfaafc59a654f025d9df868ac53a729c4899d",
+      "bytes": 956859
+    },
+    "models/visual_word_run_translation_permuted/ink.bin.gz": {
+      "sha256": "0300836126ce456e53dc1e50202f35ab8bde430fd16ec7513d941107eba8a33e",
+      "bytes": 1545234
+    },
+    "models/visual_word_run_translation_permuted/output.json": {
+      "sha256": "587ff0714f6dedb4c5a1fbb8c2ed11d516087d33588862d22e318656342c32c5",
+      "bytes": 700
+    }
+  },
+  "model_bytes": {
+    "visual_word_run_translation": 41745820,
+    "visual_word_run_translation_permuted": 41745821
+  },
+  "project_code_bytes": 33460,
+  "checks": [
+    {
+      "source": "models/visual_translation_writer/examples/yan/utterance/source.png",
+      "source_sha256": "8c01d49cd532096cc1aee143363376f5447c65717c5cd89b98b7d6e8bb8fb134",
+      "model": "visual_word_run_translation",
+      "passes": 1,
+      "png_sha256": "4574382701b3a0605b86075bcadb424d7a8fcb45e6f81abbd7ccb6cbfc38413d",
+      "trace_sha256": "695d5fd3a5d20f8c6dfe6e926e98aa91add7d2f24ef1e35472cab8614034937e",
+      "stop": "eos",
+      "length": 48
+    },
+    {
+      "source": "models/visual_translation_writer/examples/yan/speaking/source.png",
+      "source_sha256": "798190cd7b864419771b37c61a5e75a2daa17be1cd25df5ac012a3d5ed9a00e5",
+      "model": "visual_word_run_translation",
+      "passes": 1,
+      "png_sha256": "38af5e34f76e1a0f35025ca220b1f190dea4471f470cc226b1c703f388cd5f2d",
+      "trace_sha256": "f391932e8d1fea19dec9b2fcf1ad19132d692743b1f21374378473a2814850f3",
+      "stop": "eos",
+      "length": 39
+    },
+    {
+      "source": "models/visual_translation_writer/examples/yan/utterance/source.png",
+      "source_sha256": "8c01d49cd532096cc1aee143363376f5447c65717c5cd89b98b7d6e8bb8fb134",
+      "model": "visual_word_run_translation",
+      "passes": 4,
+      "png_sha256": "9eb3ef456987da8a8b826c2370a4307fdc8903ee175561c55e2c109547324ce7",
+      "trace_sha256": "1c1b08e5a05279a6c52e305954de4757d89648eb3fe228643b71d8ed828d1a46",
+      "stop": "eos",
+      "length": 41
+    },
+    {
+      "source": "models/visual_translation_writer/examples/yan/speaking/source.png",
+      "source_sha256": "798190cd7b864419771b37c61a5e75a2daa17be1cd25df5ac012a3d5ed9a00e5",
+      "model": "visual_word_run_translation",
+      "passes": 4,
+      "png_sha256": "38af5e34f76e1a0f35025ca220b1f190dea4471f470cc226b1c703f388cd5f2d",
+      "trace_sha256": "517107088a16c93a296ee44555364e51471c877d86254c1ed548c238ef72259e",
+      "stop": "eos",
+      "length": 39
+    },
+    {
+      "source": "models/visual_translation_writer/examples/yan/utterance/source.png",
+      "source_sha256": "8c01d49cd532096cc1aee143363376f5447c65717c5cd89b98b7d6e8bb8fb134",
+      "model": "visual_word_run_translation_permuted",
+      "passes": 4,
+      "png_sha256": "3a72b3a323483461709ec69357ddb8a9c7c6d10fafd7e27b6f30b4c913a0d037",
+      "trace_sha256": "cbd40ab918c61e0fbda8481fd143959e2f3450b5814d0e945f6aad9078efeb57",
+      "stop": "eos",
+      "length": 35
+    },
+    {
+      "source": "models/visual_translation_writer/examples/yan/speaking/source.png",
+      "source_sha256": "798190cd7b864419771b37c61a5e75a2daa17be1cd25df5ac012a3d5ed9a00e5",
+      "model": "visual_word_run_translation_permuted",
+      "passes": 4,
+      "png_sha256": "2b07c83b04dc9fac154a933dd3d58b20c4223b7bdd1157ffaf003669db56ef59",
+      "trace_sha256": "05551c59242f4524492290c46c436159865d72bf23b0e692fb13a960af116b83",
+      "stop": "eos",
+      "length": 42
+    }
+  ],
+  "network_namespace": "isolated",
+  "gpu_devices": "none",
+  "torch_threads": 1,
+  "dependencies": "Installed Python environment and system libraries mounted read-only"
+}
