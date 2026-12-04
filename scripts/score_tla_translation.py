@@ -13,6 +13,7 @@ from PIL import Image
 
 from scripts import assess_visual_usage as a
 from scripts.reserve_tla_translation import (
+    DATA,
     PROTOCOL,
     PROTOCOL_SHA,
     PUB,
@@ -115,6 +116,18 @@ def check_native(split, prefix, cases, roster, train, stored, data):
         for arm in ARMS:
             v = c["arms"][arm]
             words = decode(pixels[v["png"]])
+            require(
+                v["mode"]
+                == {
+                    "learned": "edited",
+                    "exchanged": "edited",
+                    "nearest": "retrieval",
+                    "shuffled": "shuffled",
+                }[arm]
+                and v["stop"] == "end_of_template"
+                and v["status"] in ("edited", "retrieved", "fallback"),
+                "Unknown termination or action",
+            )
             require(
                 v["length"] == sum(map(len, words)) + max(0, len(words) - 1)
                 and v["verbatim_train"] == (words in stored),
@@ -232,6 +245,13 @@ def evaluate(native_sha, qwen_sha):
             and a.hashfile(rp) in native["bindings"].values(),
             "Release lacks signed panel",
         )
+        require(
+            qwen["reservations"][split] == a.hashfile(rp)
+            and qwen["preparation_sha256"]
+            == rosters[split]["preparation_sha256"]
+            == a.hashfile(DATA / "preparation.json"),
+            "Comparator and student use different source rosters",
+        )
         cases[split] = a.read(NATIVE / (prefix + "emissions.json"))["cases"]
         pixels[split] = check_native(
             split, prefix, cases[split], rosters[split], train, stored, data
@@ -250,6 +270,7 @@ def evaluate(native_sha, qwen_sha):
         for addr, v in qrows.items():
             require(
                 v["source"] == expected_panel[addr]
+                and qbank[v["source"]] == pixels[addr[0]][v["source"]]
                 and v["png"] in qbank
                 and v["stop"] in ("eos", "cap", "failed"),
                 "Comparator reply/source missing",
