@@ -113,6 +113,14 @@ On 88 previously verified source-edit families, the intact writer earned both me
 At the first divergent reference glyph we supplied the common correct output prefix and held the phrase draft fixed. Changing the source shifted the two glyphs' odds in the appropriate direction under both drafts for 74/88 intact cases, 75 shuffled and 74 control. Both glyph choices were correct on 34, 36 and 34 families, respectively. On 118 English-to-Chinese role groups requiring four exact answers, book fitting reduced the count from 88 to 35 (intact) and 40 (shuffled).
 \end{multicols}
 
+\begin{multicols}{2}
+\section*{Training against English sentence vectors}
+A separate comparison trained two 6.90-million-parameter students from scratch on 59,898 pictured Chinese--English pairs for eight epochs. Both learned the same English glyph targets. One learned BGE-M3 vectors for the attached English sentences, the other vectors permuted within each domain. This cross-language alignment follows the sentence distillation of \href{https://aclanthology.org/2020.emnlp-main.365/}{Reimers and Gurevych}. Training took 135.10 and 135.68 active seconds on one RTX 4090 D, excluding the teacher cache. The test in Fig.~\ref{fig:sentencealignment} reserves 256 separate components within the training corpora. The fit and reservation shared no identical source or target strips. Both corpora had appeared in earlier work. \repo{references/visual_translation_partition_result.md}{Partition}. \repo{models/visual_translation_writer/README.md}{Fits}.
+\columnbreak
+\section*{Writing with stored sentences}
+Each student can generate a translation directly from the source image. An additional decoder retrieves eight of 45,040 distinct training translations with the genuine student's sentence vector. A matching suffix of up to eight emitted glyphs lets the retrieved sentences vote on the next glyph or end, alongside the student's own prediction. This hybrid uses a 95.9-MB sentence index. By comparison, \href{https://openreview.net/forum?id=7wCBOfJ8hJM}{Khandelwal et al.} retrieve with the decoder state at each target position. The optical hybrid retrieves its sentences once per source. \repo{references/visual_translation_memory_protocol.md}{Decoder and controls}.
+\end{multicols}
+
 \newpage
 \pageheading{Separating spelling, grammatical choice and context}
 \begin{multicols}{2}
@@ -148,6 +156,8 @@ The news panel excludes surface matches to the reviewed adaptation data, earlier
 \end{multicols}
 
 \newpage
+\input{visual_sentence_translation_results}
+\newpage
 \input{duan_commentary_results}
 \newpage
 \input{duan_writer_results}
@@ -180,7 +190,7 @@ The reader returned all four answers on each of 152 held entries (145 families).
 \section*{Limits of the present system}
 “The band was left” matched the reference and reversed agency. Paired training improved exact Wikipedia replies even with ungrammatical references. On 24 fresh dictionary entries a detached mark restored stopping. None yielded a complete explanation. All seven credited plans reused training glosses. Broader dictionary training improved stopping, but both fits missed every masked usage meaning (Fig.~\ref{fig:dictionarybreadth}).
 
-The independent bilingual writer consumes aligned cells and draws from a finite repertoire. On four held books it conveyed 5/192 whole meanings, compared with 45/192 for a writer retaining pretrained translation layers and 167/192 for quantized Qwen. These books and models differ from the news comparison.
+The independent bilingual writer consumes aligned cells and draws from a finite repertoire. On four held books it conveyed 5/192 whole meanings, compared with 45/192 for a writer retaining pretrained translation layers and 167/192 for quantized Qwen. The sentence-vector student ranked 207/256 attached groups first but conveyed 0/32 masked whole meanings (Fig.~\ref{fig:sentencealignment}).
 \columnbreak
 \section*{Data and code availability}
 \raggedright The \repo{models/dictionary_stream}{causal dictionary writer} includes the visual interface and weights. Its \repo{references/dictionary_stream_result.md}{evaluation} provides archived answers, rewording controls and replay. The \repo{references/dictionary_parts_result.md}{dictionary experiments} include public records, raw answer images and a runnable scan reader. The \repo{references/optical_field_result.md}{ink-field study} includes held book identifiers, \repo{models/optical_field}{independent weights}, raw output pixels and the premise and repetition audits. The \repo{references/causal_book_words_result.md}{consecutive-word study} provides training and evaluation code, split definitions, count comparators, exclusions and numerical audits. The \repo{models/causal_book_words}{released weights} accept pictured or typed passages. The \repo{formal/span_list/CausalBookSupervision.lean}{Lean derivation} covers causal prefixes, target coverage and paired choice. The repository also preserves the \repo{references/book_order_prior_result.md}{book-order and translation study}, \repo{publication/ilm-nature/evidence}{original output archives} and \repo{publication/ilm-nature/versions}{earlier articles}.
