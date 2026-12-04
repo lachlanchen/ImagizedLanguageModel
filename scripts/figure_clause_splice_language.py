@@ -368,10 +368,14 @@ def check(
                 for v in images
                 if max(abs(a - c) for a, c in zip(rect, v["bbox"])) < 0.2
             ]
-            require(
-                pixels(doc.extract_image(info["xref"])["image"]) == pixels(b),
-                "Figure PDF changed native ink",
-            )
+            extracted = doc.extract_image(info["xref"])["image"]
+            if d.get("content_type") == "image/jpeg":
+                with Image.open(BytesIO(extracted)) as shown, Image.open(BytesIO(b)) as original:
+                    require(original.format == "JPEG" and shown.size == original.size and
+                            shown.convert("RGB").tobytes() == original.convert("RGB").tobytes(),
+                            "Figure PDF changed original JPEG pixels")
+            else:
+                require(pixels(extracted) == pixels(b), "Figure PDF changed native ink")
         # Read the printed numbers in each column in their vertical row order.
         words = page.get_text("words")
         x = left

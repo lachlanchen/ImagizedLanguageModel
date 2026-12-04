@@ -26,11 +26,11 @@ if (r.trainingCurve) {
   });
   applyPresentationChartFont(plot, {fontFamily:face});
 }
-for (const [value, x, y, w, h, size, style] of labels) {
+for (const [value, x, y, w, h, size, style, font = face] of labels) {
   const box = slide.shapes.add({geometry:"textbox", position:{left:x, top:y, width:w, height:h},
     fill:"none", line:{fill:"none", width:0}});
   box.text = value;
-  box.text.style = {typeface:face, fontSize:size, bold:style !== "note", color:style === "axis" ? teal : ink,
+  box.text.style = {typeface:font, fontSize:size, bold:style !== "note", color:style === "axis" ? teal : ink,
     autoFit:"none", wrap:"none", insets:{top:0, bottom:0, left:0, right:0}};
 }
 const native = slide.tables.add({rows:r.table.length, columns:table.columns.length, left:table.x, top:table.y,
@@ -46,7 +46,7 @@ for (let i=0; i<r.table.length; i++) {
 }
 for (const [i, d] of r.details.entries()) {
   const [left, top, width, height] = d.box_css;
-  slide.images.add({blob:await fs.readFile(path.join(dir,i+".png")),contentType:"image/png",fit:"contain",
+  slide.images.add({blob:await fs.readFile(path.join(dir,i+".png")),contentType:d.content_type ?? "image/png",fit:"contain",
     alt:d.case+" / "+d.label+" / "+d.member,position:{left,top,width,height}});
 }
 slide.speakerNotes.textFrame.setText(r.notes);
