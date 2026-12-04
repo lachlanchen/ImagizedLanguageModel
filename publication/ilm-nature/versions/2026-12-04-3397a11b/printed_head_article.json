@@ -1,0 +1,78 @@
+{
+  "pages": 64,
+  "figure_number": 41,
+  "figure_page": 41,
+  "reading_sha256": "35e91f5257632ba6c3c26884b512069424a2a460c2afb336dee771168a9e2795",
+  "previous": {
+    "commit": "813324dac15f49b9f4deaf13e6430cdbefbdfde4",
+    "reading_sha256": "c076dfcfb1e48dcc271b2443803e3050a3a3910a5cf0305885c9196d02fcfdb7",
+    "source_zip_sha256": "3af02b866af1625c0900e2155fd6890476c9aa18599da3580b8a7367fc76ed44",
+    "source_files": 125,
+    "pages_reproduced_from_archive": 63
+  },
+  "figure_files": {
+    "figures/Reading_a_headword_in_proportional_print.pdf": "30c08ebeea329a31d8c3c5c983162e25ba55dd0574592871faf11b4fd7b76226",
+    "figures/Reading_a_headword_in_proportional_print.png": "e43b6d0499720061c6b991fadd3e7d03f14e0b1ae7b0d4d4a6f5e77ede6ba6df",
+    "figures/Reading_a_headword_in_proportional_print.pptx": "85b56f35f6b5df5afbd427e46c8b8d9bbb9d2fbd196d4b115dba840c8696a3f7"
+  },
+  "measured_evidence": {
+    "references/evidence/printed_head_assessment/result.json": "50dfe7e48b9a35425966514c1661c0c063e7cc053ca513405c452c00f6598e83",
+    "references/evidence/printed_head_assessment/recount.json": "eb286aa1e2798d0c8ab42a404a1dec4c9ac2b5c4ebf4aeeb5e5982921c2a1d80",
+    "references/evidence/printed_head_assessment/rows.jsonl.gz": "1593cbd98380e3b37425fa48644881a467fa9088d62099d33945f2e38f7e7189",
+    "references/evidence/printed_head_assessment/specimens.json": "0fd3afe62705bb7935b66759f26439e11a6844c1e04698fa026ad8f312870eab",
+    "references/evidence/printed_head_cli_specimens/receipt.json": "2c7cd4e3ee6a6e7d284ab2e2291b6b485d8c5f71fa0384e83d7aa6a115c7d2f7",
+    "references/evidence/printed_head_reading/freeze.json": "e556ae933c78a7ada0fe27161356b7949ab9a936449c082292a4b6cec468862c",
+    "references/evidence/printed_head_fast_path/result.json": "3b596e2f2e6ac67f70c0a81319a59612d1c5ca46c30862e422f3c12c7aac7526",
+    "references/evidence/printed_head_fast_path/greedy_clock.json": "f76e76acd8de4d7448970d1f0a4786a2486f9e8a805d98a8df4cd55b309a4954",
+    "references/evidence/printed_head_pages/result.json": "56f5d05c2a0b3fccbc3786fea090dd43b3ea4f5835cfa4863ccb9740702c7e92",
+    "references/evidence/printed_derivative_heads/preparation.json": "888552b0bc18bea82e31a6bf4a02c625ce725de1eb76a8ea16d2cfa5b8db4e43"
+  },
+  "primary_counts": {
+    "dev": {
+      "covered": [
+        53,
+        72
+      ],
+      "optically_unseen": [
+        18,
+        26
+      ],
+      "also_outside_previous_scan_tests": [
+        5,
+        13
+      ]
+    },
+    "test": {
+      "covered": [
+        62,
+        100
+      ],
+      "optically_unseen": [
+        22,
+        43
+      ],
+      "also_outside_previous_scan_tests": [
+        6,
+        19
+      ]
+    }
+  },
+  "original_image_instances": 14,
+  "links": [
+    "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/evidence/printed_head_pages/result.json",
+    "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/printed_derivative_heads_result.md",
+    "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/printed_head_assessment_result.md",
+    "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/printed_head_reading_result.md"
+  ],
+  "checks": [
+    "Compared each original manuscript page for body text, figure renumbering and embedded pixel digests; among the first 40 pages only the updated figure citation on page 4 changed.",
+    "All 14 source-ordered answer strips verified in the printed page, figure PDF and editable slide. All slide media matched public CLI output bytes.",
+    "Checked editable table, PNG rendering, page and figure numbering, publisher locations, format and final references."
+  ],
+  "figures": 62,
+  "previous_figure_assets_verified": 61,
+  "local_delivery": {
+    "file": "Projects/ILM/ILM_Manuscript_LATEST.pdf",
+    "sha256": "35e91f5257632ba6c3c26884b512069424a2a460c2afb336dee771168a9e2795"
+  }
+}

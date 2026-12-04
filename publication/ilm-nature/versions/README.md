@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-04 | [3397a11b](https://github.com/lachlanchen/ImagizedLanguageModel/commit/3397a11b) | [Reading English derivatives in proportional print, 64 pages](2026-12-04-3397a11b/reading.pdf) | [Typesetting source and figures](2026-12-04-3397a11b/source.zip) |
 | 2026-12-04 | [813324da](https://github.com/lachlanchen/ImagizedLanguageModel/commit/813324da) | [Headwords outside the WordNet index, 63 pages](2026-12-04-813324da/reading.pdf) | [Typesetting source and figures](2026-12-04-813324da/source.zip) |
 | 2026-12-04 | [df84f896](https://github.com/lachlanchen/ImagizedLanguageModel/commit/df84f896) | [Reading a derivative from its pictured headword, 63 pages](2026-12-04-df84f896/reading.pdf) | [Typesetting source and figures](2026-12-04-df84f896/source.zip) |
 | 2026-12-04 | [610f449d](https://github.com/lachlanchen/ImagizedLanguageModel/commit/610f449d) | [Training arithmetic at matched prediction loss, 62 pages](2026-12-04-610f449d/reading.pdf) | [Typesetting source and figures](2026-12-04-610f449d/source.zip) |
