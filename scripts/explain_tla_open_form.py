@@ -28,6 +28,12 @@ def main():
     parser.add_argument(
         "--model", type=Path, default=ROOT / "models/tla_open_spelling_reader"
     )
+    parser.add_argument(
+        "--mode",
+        choices=("ordered", "nearest", "bag"),
+        default="ordered",
+        help="How to read unseen spellings. The published example pages use ordered.",
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.source is None:
@@ -39,7 +45,7 @@ def main():
         if args.source.resolve() == args.output.resolve():
             parser.error("Supply different source and output paths")
         raw = args.source.read_bytes()
-    reading = OpenReader.load(args.model).predict(raw, mode="ordered")
+    reading = OpenReader.load(args.model).predict(raw, mode=args.mode)
     args.output.write_text(open_page(raw, reading), encoding="utf-8")
 
 
