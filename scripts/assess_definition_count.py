@@ -356,6 +356,67 @@ def summarize(rows, votes):
     )
 
 
+def specimens(rows, votes):
+    selected = {}
+    for split in SPLITS:
+        cases = sorted(
+            (r for r in rows if r["split"] == split), key=lambda r: r["ordinal"]
+        )
+        examples = {}
+
+        def pack(row, arms):
+            if row is None:
+                return None
+            result = {
+                k: row[k]
+                for k in (
+                    "id",
+                    "split",
+                    "ordinal",
+                    "group",
+                    "fields",
+                    "source",
+                    "references",
+                    "donor_id",
+                    "donor_gloss",
+                )
+            }
+            result["arms"] = {
+                a: dict(output=row["arms"][a], vote=votes[row["id"], a]) for a in arms
+            }
+            return result
+
+        for label in ("whole", "partial", "failure"):
+
+            def eligible(r):
+                v = votes[r["id"], "ordered"]
+                if label == "failure":
+                    return not v["stopped_whole"]
+                return (
+                    v["stopped_whole"]
+                    if label == "whole"
+                    else v["fidelity"] == "partial"
+                )
+
+            examples["first_ordered_" + label] = pack(
+                next((r for r in cases if eligible(r)), None), ["ordered"]
+            )
+        for a in ("bag", "exchanged", "plain", "base"):
+            for direction, x, y in (("gain", True, False), ("loss", False, True)):
+                row = next(
+                    (
+                        r
+                        for r in cases
+                        if votes[r["id"], "ordered"]["stopped_whole"] == x
+                        and votes[r["id"], a]["stopped_whole"] == y
+                    ),
+                    None,
+                )
+                examples["first_" + direction + "_vs_" + a] = pack(row, ("ordered", a))
+        selected[split] = examples
+    return selected
+
+
 def join(primary, secondary):
     require(primary != secondary, "Repeated ballot")
     bind = read(OUT / "packet_seal.json")
@@ -375,6 +436,10 @@ def join(primary, secondary):
             splits=folds,
             passes=all(v["passes"] for v in folds.values()),
         )
+    save(
+        OUT / "specimens.json",
+        encode({role: specimens(rows, votes[role]) for role in ROLES}),
+    )
     save(OUT / "scores.jsonl.gz", rowpath.read_bytes())
     for role in ROLES:
         save(OUT / role / "ballot.json", (PRIVATE / role / "ballot.json").read_bytes())
