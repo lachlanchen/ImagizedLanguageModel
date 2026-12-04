@@ -998,3 +998,17 @@ open IlmTheory
 #print axioms IlmTheory.ContextReading.exchanged_drop_with_zero_lexical_gain
 #print axioms IlmTheory.ContextReading.damaged_hits_budget
 #print axioms IlmTheory.ContextReading.damaged_hits_budget_attained
+#print axioms IlmTheory.PhraseCapacity.phrase_row_iff
+#print axioms IlmTheory.PhraseCapacity.phrase_accepts_iff
+#print axioms IlmTheory.PhraseCapacity.shared_phrase_cover_iff
+#print axioms IlmTheory.PhraseCapacity.distinct_phrase_covers_same_slots
+#print axioms IlmTheory.PhraseCapacity.phrase_can_finish_iff
+#print axioms IlmTheory.PhraseCapacity.nearest_enabled_iff_no_cover
+#print axioms IlmTheory.PhraseCapacity.discard_dead_phrase_edges
+#print axioms IlmTheory.PhraseCapacity.exclusive_phrase_derivation
+#print axioms IlmTheory.PhraseCapacity.slot_code_injective
+#print axioms IlmTheory.PhraseCapacity.slot_code_of_phrase_path
+#print axioms IlmTheory.PhraseCapacity.native_phrase_strip_injective
+#print axioms IlmTheory.PhraseCapacity.accepts_iff_native_phrase_strip
+#print axioms IlmTheory.PhraseCapacity.phrase_table_iff_actual_strip
+#print axioms IlmTheory.PhraseCapacity.nonblank_phrase_dispatch

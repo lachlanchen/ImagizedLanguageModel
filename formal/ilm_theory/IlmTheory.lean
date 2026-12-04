@@ -71,3 +71,4 @@ import IlmTheory.WordPrototype
 import IlmTheory.ErasedPair
 import IlmTheory.HieroglyphAnalogy
 import IlmTheory.ContextReading
+import IlmTheory.PhraseCapacity

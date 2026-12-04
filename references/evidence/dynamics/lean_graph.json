@@ -7839,6 +7839,118 @@
    "doc": "Sharp for independent per-row corruptions: choose up to k vulnerable occurrences and preserve every other observation. This loses exactly that many hits and repairs none. A preassigned exchange can impose extra constraints.",
    "statement": "theorem damaged_hits_budget_attained (k : ℕ) : ∃ donor : I → C, (∀ i ∈ rows, donor i ≠ ctx i → donor i ∈ allowed i) ∧ (rows.filter fun i => donor i ≠ ctx i).card ≤ k ∧ (harmed rows ctx A read donor).card = min k (vulnerable rows ctx A read allowed).card ∧ ∀ i ∈ rows, read (ctx i) ∉ A i → donor i = ctx i",
    "audited": true
+  },
+  {
+   "id": "phrase_row_iff",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Every table entry has a complete source derivation and every such derivation whose output is the queried suffix contributes an entry.",
+   "statement": "theorem phrase_row_iff [DecidableEq β] (g : Graph α) (paint : Edge α → List β) (ys : List β) (n i : Nat) (hi : i ≤ n) (s : List β) (hs : s ∈ ys.tails) : s ∈ rows g paint ys n i ↔ ∃ p, Cover g i p ∧ p.bind paint = s",
+   "audited": true
+  },
+  {
+   "id": "phrase_accepts_iff",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Whole-source whole-target decision, allowing arbitrary alternative coverings.",
+   "statement": "theorem phrase_accepts_iff [DecidableEq β] (g : Graph α) (paint : Edge α → List β) (n : Nat) (ys : List β) : accepts g paint n ys = true ↔ ∃ p, Cover g n p ∧ p.bind paint = ys",
+   "audited": true
+  },
+  {
+   "id": "shared_phrase_cover_iff",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Pointwise intersection recognizes precisely the *same* complete action path in both modes, even if the two retained FIT addresses differ.",
+   "statement": "theorem shared_phrase_cover_iff [DecidableEq α] (g h : Graph α) (n : Nat) (p : List (Edge α)) : Cover (shared g h) n p ↔ Cover g n p ∧ Cover h n p",
+   "audited": true
+  },
+  {
+   "id": "distinct_phrase_covers_same_slots",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Coinciding pixels with different derivations cannot substitute for a common witness. A one-span action and two singleton actions both emit 4,5.",
+   "statement": "theorem distinct_phrase_covers_same_slots : let g : Graph Nat",
+   "audited": true
+  },
+  {
+   "id": "phrase_can_finish_iff",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Compiling every edge to a silent action decides source coverage alone.",
+   "statement": "theorem phrase_can_finish_iff (g : Graph α) (n : Nat) : canFinish g n = true ↔ ∃ p, Cover g n p",
+   "audited": true
+  },
+  {
+   "id": "nearest_enabled_iff_no_cover",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Erasing all German actions reuses the same verified decision as a source coverage gate. Nearest is available exactly for nonblank, uncovered input.",
+   "statement": "theorem nearest_enabled_iff_no_cover (g : Graph α) (n : Nat) : nearestEnabled g n = true ↔ n ≠ 0 ∧ ¬ ∃ p, Cover g n p",
+   "audited": true
+  },
+  {
+   "id": "discard_dead_phrase_edges",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Removing every edge whose destination cannot finish preserves exactly the same complete paths, including all deletion-only continuations.",
+   "statement": "theorem discard_dead_phrase_edges (g : Graph α) (n : Nat) (p : List (Edge α)) : Cover (fun i => (g i).filter fun e => canFinish g e.1) n p ↔ Cover g n p",
+   "audited": true
+  },
+  {
+   "id": "exclusive_phrase_derivation",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Any witness for a target missed by the shared graph must use a step that the other arm cannot follow along that very derivation.",
+   "statement": "theorem exclusive_phrase_derivation [DecidableEq α] {g h : Graph α} {n : Nat} {p : List (Edge α)} (hg : Cover g n p) (miss : accepts (shared g h) Prod.snd n (p.bind Prod.snd) = false) : ¬ Cover h n p",
+   "audited": true
+  },
+  {
+   "id": "slot_code_injective",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Slot lists can be used as targets instead of raster cells: the framed serialization has a left inverse. The caller authenticates the tile alphabet.",
+   "statement": "theorem slot_code_injective : Function.Injective (@slotCode α)",
+   "audited": true
+  },
+  {
+   "id": "slot_code_of_phrase_path",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "The compiled slot transition also agrees with per-edge cell emission.",
+   "statement": "theorem slot_code_of_phrase_path (p : List (Edge (List α))) : slotCode (p.bind Prod.snd) = p.bind (fun e => slotCode e.2)",
+   "audited": true
+  },
+  {
+   "id": "native_phrase_strip_injective",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Equality of these native strips is equivalent to equality of the slot lists, including repeated whites, on the motor domain of empty or ink-bearing paths.",
+   "statement": "theorem native_phrase_strip_injective : Function.Injective (@nativeStrip α)",
+   "audited": true
+  },
+  {
+   "id": "accepts_iff_native_phrase_strip",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Compiler rewrite: the slot-level table decides equality to the native strip without painting every candidate covering. Silent edges remain legal.",
+   "statement": "theorem accepts_iff_native_phrase_strip [DecidableEq α] (g : Graph (List α)) (n : Nat) (target : List (List α)) : accepts g Prod.snd n target = true ↔ ∃ p, Cover g n p ∧ nativeStrip (p.bind Prod.snd) = nativeStrip target",
+   "audited": true
+  },
+  {
+   "id": "phrase_table_iff_actual_strip",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Exact compiler law for the motor that collapses all-white output to its one-pixel sentinel. Edge admission and target canonicalization are explicit.",
+   "statement": "theorem phrase_table_iff_actual_strip [DecidableEq α] (g : Graph (List α)) (hg : ∀ i e, e ∈ g i → InkOrNull e.2) (n : Nat) (target : List (List α)) (ht : InkOrNull target) : accepts g Prod.snd n target = true ↔ ∃ p, Cover g n p ∧ emittedStrip (p.bind Prod.snd) = emittedStrip target",
+   "audited": true
+  },
+  {
+   "id": "nonblank_phrase_dispatch",
+   "module": "PhraseCapacity",
+   "kind": "theorem",
+   "doc": "Exact nonblank dispatch. A feasible graph suppresses fallback even when its nearest template would exactly match a target that the phrase table misses.",
+   "statement": "theorem nonblank_phrase_dispatch [DecidableEq α] (g : Graph α) {n : Nat} (hn : n ≠ 0) (nearest target : List α) : motorAccepts g n nearest target = true ↔ (∃ p, Cover g n p ∧ p.bind Prod.snd = target) ∨ ((¬ ∃ p, Cover g n p) ∧ target = nearest)",
+   "audited": true
   }
  ],
  "edges": [
@@ -10109,9 +10221,61 @@
   {
    "source": "successes_le_ceiling",
    "target": "measured_gain_from_cell_deficits"
+  },
+  {
+   "source": "mem_tails",
+   "target": "phrase_row_iff"
+  },
+  {
+   "source": "mem_tails",
+   "target": "phrase_accepts_iff"
+  },
+  {
+   "source": "phrase_row_iff",
+   "target": "phrase_accepts_iff"
+  },
+  {
+   "source": "phrase_accepts_iff",
+   "target": "phrase_can_finish_iff"
+  },
+  {
+   "source": "phrase_can_finish_iff",
+   "target": "nearest_enabled_iff_no_cover"
+  },
+  {
+   "source": "phrase_can_finish_iff",
+   "target": "discard_dead_phrase_edges"
+  },
+  {
+   "source": "phrase_accepts_iff",
+   "target": "exclusive_phrase_derivation"
+  },
+  {
+   "source": "shared_phrase_cover_iff",
+   "target": "exclusive_phrase_derivation"
+  },
+  {
+   "source": "slot_code_injective",
+   "target": "native_phrase_strip_injective"
+  },
+  {
+   "source": "phrase_accepts_iff",
+   "target": "accepts_iff_native_phrase_strip"
+  },
+  {
+   "source": "accepts_iff_native_phrase_strip",
+   "target": "phrase_table_iff_actual_strip"
+  },
+  {
+   "source": "nearest_enabled_iff_no_cover",
+   "target": "nonblank_phrase_dispatch"
+  },
+  {
+   "source": "phrase_accepts_iff",
+   "target": "nonblank_phrase_dispatch"
   }
  ],
- "audited": 980,
+ "audited": 994,
  "sorry_free": true,
  "modules": [
   "Information",
@@ -10185,6 +10349,7 @@
   "WordPrototype",
   "ErasedPair",
   "HieroglyphAnalogy",
-  "ContextReading"
+  "ContextReading",
+  "PhraseCapacity"
  ]
 }
