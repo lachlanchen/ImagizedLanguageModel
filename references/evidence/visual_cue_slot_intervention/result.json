@@ -1,0 +1,221 @@
+{
+  "heads": 204,
+  "usages": 408,
+  "individually_eligible": 333,
+  "heads_by_eligible_sides": {
+    "0": 12,
+    "1": 51,
+    "2": 141
+  },
+  "analyzed_usages": 282,
+  "arms": {
+    "native": {
+      "own_word": 0,
+      "mate_word": 1,
+      "own_exact": 0,
+      "mate_exact": 0,
+      "own_unclosed": 0,
+      "eos": 254,
+      "cap": 28,
+      "both_word_heads": 0,
+      "both_exact_heads": 0,
+      "own_cost_nll": 1.936385333443071,
+      "own_cost_word_nll": 2.4027169510953534,
+      "mate_cost_nll": 1.9393144143573133,
+      "mate_cost_word_nll": 2.417460607117996
+    },
+    "own": {
+      "own_word": 1,
+      "mate_word": 0,
+      "own_exact": 0,
+      "mate_exact": 0,
+      "own_unclosed": 0,
+      "eos": 212,
+      "cap": 70,
+      "both_word_heads": 0,
+      "both_exact_heads": 0,
+      "own_cost_nll": 1.8442919153361532,
+      "own_cost_word_nll": 2.089524547295074,
+      "mate_cost_nll": 1.9398161266723386,
+      "mate_cost_word_nll": 2.4004366051061394
+    },
+    "mate": {
+      "own_word": 0,
+      "mate_word": 5,
+      "own_exact": 0,
+      "mate_exact": 0,
+      "own_unclosed": 0,
+      "eos": 222,
+      "cap": 60,
+      "both_word_heads": 0,
+      "both_exact_heads": 0,
+      "own_cost_nll": 1.9293146025247991,
+      "own_cost_word_nll": 2.3890734446667365,
+      "mate_cost_nll": 1.855325373245598,
+      "mate_cost_word_nll": 2.10541292261908
+    },
+    "absent": {
+      "own_word": 0,
+      "mate_word": 1,
+      "own_exact": 0,
+      "mate_exact": 0,
+      "own_unclosed": 0,
+      "eos": 255,
+      "cap": 27,
+      "both_word_heads": 0,
+      "both_exact_heads": 0,
+      "own_cost_nll": 1.936805475078704,
+      "own_cost_word_nll": 2.403518240180795,
+      "mate_cost_nll": 1.9394584982287895,
+      "mate_cost_word_nll": 2.4175580933185308
+    }
+  },
+  "effects": {
+    "mate": {
+      "complete": {
+        "mean_nll_reduction": 0.08502268718864599,
+        "improved": 192,
+        "worse": 90,
+        "tie": 0
+      },
+      "word": {
+        "mean_nll_reduction": 0.29954889737166246,
+        "improved": 242,
+        "worse": 40,
+        "tie": 0
+      },
+      "mate_complete": {
+        "mean_nll_reduction": -0.08449075342674049,
+        "improved": 88,
+        "worse": 194,
+        "tie": 0
+      },
+      "own_minus_mate": {
+        "mean_nll_reduction": 0.16951344061538648,
+        "improved": 216,
+        "worse": 66,
+        "tie": 0
+      },
+      "own_word": {
+        "gains": 1,
+        "losses": 0
+      },
+      "own_exact": {
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "absent": {
+      "complete": {
+        "mean_nll_reduction": 0.09251355974255095,
+        "improved": 188,
+        "worse": 94,
+        "tie": 0
+      },
+      "word": {
+        "mean_nll_reduction": 0.3139936928857209,
+        "improved": 242,
+        "worse": 40,
+        "tie": 0
+      },
+      "mate_complete": {
+        "mean_nll_reduction": -0.000357628443549199,
+        "improved": 139,
+        "worse": 143,
+        "tie": 0
+      },
+      "own_minus_mate": {
+        "mean_nll_reduction": 0.09287118818610016,
+        "improved": 184,
+        "worse": 98,
+        "tie": 0
+      },
+      "own_word": {
+        "gains": 1,
+        "losses": 0
+      },
+      "own_exact": {
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "native": {
+      "complete": {
+        "mean_nll_reduction": 0.09209341810691779,
+        "improved": 188,
+        "worse": 94,
+        "tie": 0
+      },
+      "word": {
+        "mean_nll_reduction": 0.31319240380027935,
+        "improved": 242,
+        "worse": 40,
+        "tie": 0
+      },
+      "mate_complete": {
+        "mean_nll_reduction": -0.0005017123150252707,
+        "improved": 139,
+        "worse": 143,
+        "tie": 0
+      },
+      "own_minus_mate": {
+        "mean_nll_reduction": 0.09259513042194306,
+        "improved": 184,
+        "worse": 98,
+        "tie": 0
+      },
+      "own_word": {
+        "gains": 1,
+        "losses": 0
+      },
+      "own_exact": {
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "specimens": {
+    "first_exact_success": null,
+    "first_exact_failure": "9a49039fc6850d33cc153767b67a8e054ee2835e41ed80a77d73358aedec32c9",
+    "first_word_success": "48c26a3fe29a49b3be639ab560af38343d3b59c49eb81759f57d1becdf7a4c88",
+    "first_word_failure": "9a49039fc6850d33cc153767b67a8e054ee2835e41ed80a77d73358aedec32c9"
+  },
+  "pins": {
+    "references/evidence/visual_cue_writer/freeze.json": "a8ecde646c81e37d418b24d7214d06a307b112271809e74ec9b4368df2225eb5",
+    "references/evidence/visual_usage_writer/freeze.json": "e25703cde260c864e5fd7e162758f3d99967d3bc755ea7ae65dc1849ac5ba7b7",
+    "references/evidence/visual_cue_assessment/exact.jsonl.gz": "9848a8559dd9bd9261c433a51be32fbb54a240621e5bdcad3306b354921e9a20",
+    "references/evidence/visual_cue_word_trace/rows.jsonl.gz": "cab86b21aa0ca48ad7b6d7b3c49edf0cdd4052feb0d4b67f7cf07276ca13ac20",
+    "models/visual_cue_writer/genuine/fit.json": "daef8152b71bff28d6661f82c5cb88cd6370e34a71e1e3c4304d46b84e390d2a",
+    "references/evidence/kaikki_chinese_senses/preparation.json": "a11b077d573da40ebf6fd09eabcf87b5a4466a64c59fe074902b0233bd5d06b0",
+    "references/kaikki_translation_cues_protocol.md": "d354d1c8bac2dc0b5d0be4bf9a45ae907a98015759217d4076d27ff926fd4603",
+    "references/evidence/visual_cue_writer/emissions.json": "bf6b1a1a3850c25fa7306e41a3a7094114453d4ee44029bc848397ff9228cf06",
+    "references/evidence/visual_cue_writer/pixels.zip": "1e04018b711a4e2754919ad61f734c8da66349bd6dee836a6c4eec2fa07b86b0",
+    "references/evidence/visual_usage_writer/emissions.json": "4c3b59c59b4c620bc85b2c8ecffd7cdc718f6c0121565ee806c35b71ebbce063",
+    "references/evidence/visual_usage_writer/pixels.zip": "ad55aecc54513f1d860a544738ee67d711f015cd123cf3d524f4aa3dc2b2a04b",
+    "models/visual_cue_writer/genuine/ink.bin.gz": "c4929965e48433723df7a79997dd66132b5780e81a79e46946dd4951d49f9693",
+    "models/visual_cue_writer/genuine/output.json": "d44989c23e0d2fcbf6f7a5b581b4e11a50d1ca3f9f52e764d9eb082fa0e0d774",
+    "models/visual_cue_writer/genuine/training.jsonl.gz": "a2948510959b175327a64a7dd7deeacf4561b89f9e11aeb688e79cb71b234975",
+    "models/visual_cue_writer/genuine/writer.safetensors": "929850a5ebff049ef7169eca086e15b17601036ddbe438ec01ccfc332fdac921",
+    "models/visual_cue_writer/genuine/architecture.json": "7a41f0dc689e9c492c7f803810a295da1b7c9c5f0f900e9118712a0604356a47",
+    "models/visual_cue_writer/genuine/cue_words.json": "f62ededdbae0f6a764cc326e05556cbdd968ad1b92821926e5eac5d0b47f9297",
+    "ilm/visual_lm/usage_writer.py": "5dee2d6fdb5de6cae983f8ef41c8dc7054e35be4409e0a59fc0f37af99753a68",
+    "ilm/visual_lm/visual_cue_writer.py": "b2c3ec98b2d92c1564ca17f5f273569005f5cbe97f044dfa8c55710480d4d97d",
+    "scripts/write_visual_usage.py": "86fd3d68c29d30bc41f2c77df40e61e690efa45e630eec560a85244e31bda3c0",
+    "references/visual_cue_slot_intervention_protocol.md": "589ecbf9cf994be11b8e34a7ef31fdb21d8f4c312f84b78fb139dfc4ea22d1fc",
+    "scripts/intervene_visual_cue_slot.py": "f30ba7f75b9ebe059679bf26d82f854c6d8a8eb6050de6ad7f615144dad40b1f",
+    "scripts/audit_visual_cue_words.py": "85ffc52079043c0aaf485b628da05decb64f2e7a4c4da96d5fe1d8cfbfd1bd01"
+  },
+  "files": {
+    "pixels.zip": "efd8b835e353896f14852099232a88a0727e9a66275a5095407a88625656a3ae",
+    "rows.jsonl.gz": "140971f539de9d45b22b925326ac2403cf3d5ed73a4497fa856bf5f9a8c0583a",
+    "specimens.zip": "18647fc911feb3b17b4b3e8bca324f3bc3e7bdc4cc943eccd1f675331aa98554"
+  },
+  "seconds": 390.87694939691573,
+  "threads": 1,
+  "cpu_affinity": [
+    0
+  ],
+  "peak_rss_kib": 711756,
+  "native_archive": "Archived ordinary free control from original genuine writer",
+  "batch": "Three interventions per single source in own, mate, absent order"
+}
