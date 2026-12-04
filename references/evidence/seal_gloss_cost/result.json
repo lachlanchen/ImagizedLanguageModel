@@ -1,0 +1,197 @@
+{
+  "bindings": {
+    "native": "abc5c21b05a3fc0a554ac1d015837fa31f7bab682fac1c4a51c8203cf439162d",
+    "qwen": "6602b5f759a304686b74e752857821ad47ac533b6c5a26499cfb5c1c516c1b9f",
+    "scores": "ecc42b189919df91863f77b12149fb8b737e6fd55aea336b54dd75f244c22743"
+  },
+  "scope": "Exact edition opening, repeated across different apparatus; no semantic equivalence grading",
+  "cohorts": {
+    "dev": {
+      "n": 24,
+      "qwen": 0,
+      "stops": {
+        "eos": 24
+      },
+      "comparisons": {
+        "open_learned": {
+          "correct": 16,
+          "native_only": 16,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 8,
+          "difference": 0.6666666666666666,
+          "interval": [
+            0.4583333333333333,
+            0.8333333333333334
+          ]
+        },
+        "open_optical": {
+          "correct": 5,
+          "native_only": 5,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 19,
+          "difference": 0.20833333333333334,
+          "interval": [
+            0.041666666666666664,
+            0.375
+          ]
+        },
+        "open_pixel": {
+          "correct": 1,
+          "native_only": 1,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 23,
+          "difference": 0.041666666666666664,
+          "interval": [
+            0.0,
+            0.125
+          ]
+        },
+        "closed_learned": {
+          "correct": 0,
+          "native_only": 0,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 24,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "test": {
+      "n": 24,
+      "qwen": 0,
+      "stops": {
+        "eos": 24
+      },
+      "comparisons": {
+        "open_learned": {
+          "correct": 13,
+          "native_only": 13,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 11,
+          "difference": 0.5416666666666666,
+          "interval": [
+            0.3333333333333333,
+            0.75
+          ]
+        },
+        "open_optical": {
+          "correct": 5,
+          "native_only": 5,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 19,
+          "difference": 0.20833333333333334,
+          "interval": [
+            0.041666666666666664,
+            0.375
+          ]
+        },
+        "open_pixel": {
+          "correct": 0,
+          "native_only": 0,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 24,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "closed_learned": {
+          "correct": 0,
+          "native_only": 0,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 24,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "pooled": {
+      "n": 48,
+      "qwen": 0,
+      "stops": {
+        "eos": 48
+      },
+      "comparisons": {
+        "open_learned": {
+          "correct": 29,
+          "native_only": 29,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 19,
+          "difference": 0.6041666666666666,
+          "interval": [
+            0.4583333333333333,
+            0.75
+          ]
+        },
+        "open_optical": {
+          "correct": 10,
+          "native_only": 10,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 38,
+          "difference": 0.20833333333333334,
+          "interval": [
+            0.10416666666666667,
+            0.3333333333333333
+          ]
+        },
+        "open_pixel": {
+          "correct": 1,
+          "native_only": 1,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 47,
+          "difference": 0.020833333333333332,
+          "interval": [
+            0.0,
+            0.0625
+          ]
+        },
+        "closed_learned": {
+          "correct": 0,
+          "native_only": 0,
+          "qwen_only": 0,
+          "both": 0,
+          "neither": 48,
+          "difference": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "times": {
+    "all": {
+      "n": 48,
+      "http_observed": 48,
+      "http": 35.5746515262872,
+      "native": 0.6208264604210854
+    },
+    "after_first": {
+      "n": 47,
+      "http_observed": 47,
+      "http": 31.722015059553087,
+      "native": 0.6097295545041561
+    }
+  },
+  "reader_restore_seconds": 0.34821091033518314,
+  "pairs_sha256": "6bff51116d432b061b6b7ca4b56bb46169d681a7341aadbabf2c3398b731b611"
+}

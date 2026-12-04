@@ -1,5 +1,7 @@
 # Reading seal-script headwords in the Shuowen Jiezi
 
+On 1,386 unseen headwords, trained matching against the reference dictionary recovered 893 exact short definitions, compared with 382 for fixed optical features. Restricting lookup to the training entries recovered 15. The first test gain returned 福也 for 禠. The first loss returned 幢也 for 暆, whose recorded opening is 日行暆暆也. [Results](../../references/seal_gloss_reader_result.md) · [Successful reading](examples/si.html) · [Incorrect reading](examples/yi.html)
+
 Give the reader a cropped image of one seal character. It returns the visually selected reference, its catalogue headword, Xu Shen’s complete entry text and the compact opening clause. The optional HTML card displays the original input and the normalized reference ink side by side.
 
 ```bash
