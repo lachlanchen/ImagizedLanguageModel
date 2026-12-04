@@ -1,0 +1,163 @@
+{
+  "admitted_rows": 360,
+  "direct_ancestry_fault_rows": 86,
+  "direct_fault_types": {
+    "missing": 86
+  },
+  "direct_rows_multiple_carriers": 0,
+  "exclusions": {
+    "ancestry": {
+      "components": 10,
+      "rows": 285
+    },
+    "premium_german": {
+      "components": 22,
+      "rows": 317
+    },
+    "premium_source": {
+      "components": 20,
+      "rows": 314
+    }
+  },
+  "hierarchy_nodes": 32336,
+  "hierarchy_sha256": "c2d50c2ef40046e0bf18ae3bb27cd00371b4fbd797f9a11806b8cde9e9b6c3e2",
+  "intersections": {
+    "dev_test": {
+      "carrier": 0,
+      "native_target": 0,
+      "source": 0,
+      "target": 0,
+      "text": 0
+    },
+    "train_dev": {
+      "carrier": 0,
+      "native_target": 0,
+      "source": 0,
+      "target": 0,
+      "text": 0
+    },
+    "train_test": {
+      "carrier": 0,
+      "native_target": 0,
+      "source": 0,
+      "target": 0,
+      "text": 0
+    }
+  },
+  "largest_component": {
+    "carriers": 6,
+    "component": "99c3e13485853888fda4092d3e8208116db0962c85d0c81bd4babb2b335864ea",
+    "member_rows": {
+      "aaew_corpus_sawlit.json": 4,
+      "aaew_corpus_sawmedizin.json": 254
+    },
+    "rows": 258,
+    "texts": 56
+  },
+  "mutually_exclusive_component_flags": {
+    "ancestry": {
+      "components": 5,
+      "rows": 22
+    },
+    "ancestry+premium_source+premium_german": {
+      "components": 5,
+      "rows": 263
+    },
+    "eligible": {
+      "components": 8,
+      "rows": 21
+    },
+    "premium_german": {
+      "components": 2,
+      "rows": 3
+    },
+    "premium_source+premium_german": {
+      "components": 15,
+      "rows": 51
+    }
+  },
+  "premium": {
+    "checked_sides": 720,
+    "direct_rows": 80,
+    "direct_rows_by_test": {
+      "source_native": 74,
+      "source_normalized": 74,
+      "target_native": 72,
+      "target_normalized": 75
+    },
+    "premium_rows": 16379
+  },
+  "primary_sha256": "aeca4675bd61bfb853cdc791328637159678ae8f68b87a2cd1ce35f45dbe18fe",
+  "protocol_sha256": "3cf53adf37b6edd74e0f465ba3f3c7b184de6e3c5fa2b5d56a3dfb7ef94eb7ca",
+  "replication_eligible": false,
+  "reversed_input_match": true,
+  "row_identity_and_membership_match": true,
+  "rows_with_resolved_and_incomplete_paths": 0,
+  "script_sha256": "21ccb146d0e83e2e2812bbefe69d7b4a5fb5f4d3a35c5dd2bfe01b0804d56e6c",
+  "source_sha256": "78eac4c6876c0adb2e2f98f8d098ce707915f778746b151e98cd14857b0feb30",
+  "splits": {
+    "dev": {
+      "alternatives": 10,
+      "carrier": 2,
+      "components": 2,
+      "largest": 9,
+      "member_rows": {
+        "aaew_corpus_bbawhistbiospzt.json": 9,
+        "aaew_corpus_sawlit.json": 1
+      },
+      "native_target": 9,
+      "rows": 10,
+      "source": 10,
+      "target": 9,
+      "text": 2
+    },
+    "excluded": {
+      "alternatives": 339,
+      "carrier": 25,
+      "components": 27,
+      "largest": 258,
+      "member_rows": {
+        "aaew_corpus_bbawhistbiospzt.json": 19,
+        "aaew_corpus_sawlit.json": 52,
+        "aaew_corpus_sawmedizin.json": 265,
+        "aaew_corpus_smaek.json": 3
+      },
+      "native_target": 167,
+      "rows": 339,
+      "source": 152,
+      "target": 167,
+      "text": 88
+    },
+    "test": {
+      "alternatives": 4,
+      "carrier": 2,
+      "components": 2,
+      "largest": 3,
+      "member_rows": {
+        "aaew_corpus_sawlit.json": 1,
+        "aaew_corpus_sawmedizin.json": 3
+      },
+      "native_target": 4,
+      "rows": 4,
+      "source": 4,
+      "target": 4,
+      "text": 2
+    },
+    "train": {
+      "alternatives": 7,
+      "carrier": 4,
+      "components": 4,
+      "largest": 4,
+      "member_rows": {
+        "aaew_corpus_sawlit.json": 7
+      },
+      "native_target": 7,
+      "rows": 7,
+      "source": 7,
+      "target": 7,
+      "text": 4
+    }
+  },
+  "verified_components": 35,
+  "verified_groups_sha256": "6c354771b4f33d3f02ae9ea229aaed01197bcdc2df598acd5131e49dfb0f73be"
+}
