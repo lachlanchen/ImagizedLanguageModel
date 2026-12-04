@@ -18,7 +18,7 @@ Against retrieval, the broad writer had **0 gains, 7 losses and 57 joint failure
 
 ## First paired loss in release order
 
-For **戀** in **留恋**, the broad writer produced “to state; to stake a state.” Retrieval returned “to be reluctant to part ways.” Both readers credited the latter for conveying the attachment expressed in 留恋. On the other usage, **戀愛**, they credited the retrieved “to love; to be in love; to date.” This was the only head on which both usages earned complete credit. The quoted English uses the Latin reading where printed Latin and Cyrillic letters share a tile. The archive contains both original Chinese usages and all ten answers. The first usage is `first_loss_vs_retrieval/usage_0.png`. No gain over retrieval or transition in either direction against repeated training occurred. [Original PNG specimens](evidence/visual_dictionary_assessment/specimens.zip)
+For **戀** in **留恋**, the broad writer produced *to state; to stake a state*. Retrieval returned *to be reluctant to part ways*. Both readers credited the latter for conveying the attachment expressed in 留恋. On the other usage, **戀愛**, they credited the retrieved *to love; to be in love; to date*. This was the only head on which both usages earned complete credit. The quoted English uses the Latin reading where printed Latin and Cyrillic letters share a tile. The archive contains both original Chinese usages and all ten answers. The first usage is `first_loss_vs_retrieval/usage_0.png`. No gain over retrieval or transition in either direction against repeated training occurred. [Original PNG specimens](evidence/visual_dictionary_assessment/specimens.zip)
 
 ## Wording and stopping across the full development population
 
