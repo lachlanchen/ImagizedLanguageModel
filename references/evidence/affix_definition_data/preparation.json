@@ -1,0 +1,95 @@
+{
+  "bindings": {
+    "data/raw/visual_action_semantics/wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+    "datasets/ilm_etym/en/words.jsonl.gz": "cf77f51a5bd9f6d8bc87402c99c4bcc1afc9540f83eb4b01ece78807892ec0d6",
+    "ilm/derivative_ink.py": "754328a8dbff3ccd5fd1dad84d32ac4b93e6b73c6ffe4821e6db97ac3bad3140",
+    "references/affix_definition_data_protocol.md": "34bd3cef7db6174e26603ba53dc44959e0b2351c15ee383989bb9b2533097e7e",
+    "scripts/etym/prepare_affix_definitions.py": "102cb3835a3065a4488ac620f733972d88b41e663a118df1c5c71e34f03f9b53"
+  },
+  "checks": {
+    "all_sources_png_roundtripped": true,
+    "cross_fold_head_or_base_overlap": 0,
+    "cross_fold_source_png_overlap": 0,
+    "cross_fold_whole_target_or_cue_collisions": 0
+  },
+  "counts": {
+    "dev": {
+      "affixes": 185,
+      "alternatives": 1020,
+      "distinct_normalized_definitions": 987,
+      "groups": 454,
+      "heads": 697,
+      "morphology": {
+        "wiktionary": 699
+      },
+      "multiple_senses": 182,
+      "rows": 699
+    },
+    "fit": {
+      "affixes": 577,
+      "alternatives": 13019,
+      "distinct_normalized_definitions": 11597,
+      "groups": 4488,
+      "heads": 7732,
+      "morphology": {
+        "wiktionary": 7754
+      },
+      "multiple_senses": 2692,
+      "rows": 7754
+    },
+    "test": {
+      "affixes": 204,
+      "alternatives": 1245,
+      "distinct_normalized_definitions": 1178,
+      "groups": 480,
+      "heads": 806,
+      "morphology": {
+        "wiktionary": 811
+      },
+      "multiple_senses": 216,
+      "rows": 811
+    }
+  },
+  "credit": "English Wiktionary contributors via Kaikki/Wiktextract, CC BY-SA 4.0 (morphology); WordNet 3.0, Princeton University, original licence included; LKT accepted book-backed factual links only.",
+  "eligibility_by_attestation": {
+    "wiktionary": {
+      "admitted_dev": 699,
+      "admitted_fit": 7754,
+      "admitted_test": 811,
+      "cross_fold_gloss": 1572,
+      "cue_leak": 378,
+      "missing_base": 593,
+      "missing_head": 127854,
+      "missing_head_and_base": 44459,
+      "triples": 184120
+    }
+  },
+  "files": {
+    "WORDNET-LICENSE.txt": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f",
+    "dev.sources.jsonl.gz": "30b615bb76f4e0b088e4e8fa1b36ed61e224b8fce0f2106dd37ee0d052e7bbb9",
+    "fit.jsonl.gz": "3a6cb8144579c9f9ae662101a8a837c89b9b5c636279357a53a1bd0664810788",
+    "test.sources.jsonl.gz": "676a4152e5054203ea2612c4697c58a144e2003e7da1fa2f22baadec16b9d2f0"
+  },
+  "font_sha256": "c805f9436dbc268644c1d9584f01a601a653e028e08fd74b9b949f6cf8304d88",
+  "lkt": {
+    "archive": "knowledge-graph.sqlite3",
+    "licence": "Private working graph. No grant of book redistribution.",
+    "receipt_sha256": "a1123890c148645ed88e2fdca7e949b7003fa454bf06e33ed5a6843c029a28e2",
+    "sha256": "e2cd516905f2aaccba4b7890fefce98c43752c9afbf357c79bcbdd9d6adaac20",
+    "view": "training_edges"
+  },
+  "morphology_rows": {
+    "lkt": {
+      "without_unique_typed_pair": 1837
+    },
+    "wiktionary": {
+      "invalid_surface": 24581,
+      "qualified": 184994,
+      "without_two_ordered_roles": 174674
+    }
+  },
+  "private": {
+    "dev.references.jsonl.gz": "68f7728735c38f77fd366ae0d50ff45d6dd1a9842b12b07e0ee1e9e27fff954e",
+    "test.references.jsonl.gz": "5e2a0ced8488fd1e566cdfa95b5f6ca3738d0836b254e32a299dedf81a97edd8"
+  }
+}
