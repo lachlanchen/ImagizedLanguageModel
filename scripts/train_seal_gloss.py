@@ -147,6 +147,9 @@ def run(args):
     torch.backends.cuda.matmul.allow_tf32 = False
     if digest(data.RECEIPT) != args.data_sha or digest(args.reservation) != args.reservation_sha:
         raise ValueError("Source or evaluation reservation hash mismatch")
+    supplement = ROOT / "references/evidence/seal_gloss_qwen/reservation.json"
+    if digest(supplement) != args.supplement_sha:
+        raise ValueError("Supplementary source panel mismatch")
     admission = json.loads(args.reservation.read_text())
     paths = [args.training, *args.held]
     if any(admission["files"].get(p.name) != digest(p) for p in paths):
@@ -180,7 +183,7 @@ def run(args):
         payload = dict(rows=rows, entries=entries, frequency=frequency)
         (stage / "dictionary.json.gz").write_bytes(gzip.compress(json_bytes(payload), mtime=0))
         save_file(model.state_dict(), stage / "encoder.safetensors")
-        pins = [data.RECEIPT, data.XU, ATLAS, args.reservation, *paths, ROOT / "references/seal_gloss_reader_protocol.md",
+        pins = [data.RECEIPT, data.XU, ATLAS, args.reservation, supplement, data.PUBLIC/"page_audit.json", *paths, ROOT / "references/seal_gloss_reader_protocol.md",
                 ROOT / "ilm/seal_gloss.py", ROOT / "ilm/seal_gloss_reader.py", Path(__file__).resolve(),
                 ROOT / "scripts/read_seal_gloss.py", Path(data.__file__).resolve()]
         release = dict(seed=SEED, updates=len(ledger), train_heads=len(book),
@@ -211,6 +214,7 @@ def main():
     parser.add_argument("--data-sha", required=True)
     parser.add_argument("--reservation", type=Path, required=True)
     parser.add_argument("--reservation-sha", required=True)
+    parser.add_argument("--supplement-sha", required=True)
     parser.add_argument("--training", type=Path, required=True)
     parser.add_argument("--held", type=Path, required=True, nargs=2)
     args = parser.parse_args()
