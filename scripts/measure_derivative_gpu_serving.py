@@ -229,7 +229,10 @@ def run(native_sha, qwen_sha):
         write(stage / "inputs.json", cases)
         for key, png in pages.items():
             (stage / (key + ".png")).write_bytes(png)
-        env = os.environ | {"CUDA_DEVICE_ORDER": "PCI_BUS_ID"}
+        env = os.environ | {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": physical_uuid,
+        }
         # Resolve device and load torch only in the cold child.
         cmd = [
             str(ROOT / "scripts/with_ilm_gpu"),
