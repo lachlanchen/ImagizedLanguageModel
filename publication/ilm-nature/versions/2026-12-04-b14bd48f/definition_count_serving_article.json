@@ -1,0 +1,94 @@
+{
+  "pages": 65,
+  "figures": 63,
+  "figure_number": 52,
+  "figure_page": 54,
+  "reading_sha256": "aa1d2d52542b2d8673b04eeeac24a95166629e1eee62e34f72b9aac52a22ecae",
+  "previous": {
+    "commit": "f87ffc334bd262a155fdb1894073e8b2c5bc63a3",
+    "reading_sha256": "1ae0e5dacd1ba3ae4cd7043fea5b1ca1cbad94492557da165a9bf7a1673b2bbc",
+    "source_zip_sha256": "ccadb0eabd1aa6b256130a668ff0197f1234b66242b9376200b639a3f1759ca0",
+    "source_files": 129,
+    "pages_reproduced_from_archive": 65
+  },
+  "figure_files": {
+    "figures/Writing_an_English_definition_from_a_pictured_derivative.pdf": "b146284636f5de83f75377ceda029b005dd29357b7a654be4931d1d371116da1",
+    "figures/Writing_an_English_definition_from_a_pictured_derivative.png": "c901d8ec7a2d3f83cafd90fc2d2aaf8534a9891ec441b33d57642e159a210da9",
+    "figures/Writing_an_English_definition_from_a_pictured_derivative.pptx": "cb7fcb48487f413948b1a3ee80f86581162a6d163863762f20b22f77376fa9f1"
+  },
+  "measured_evidence": {
+    "references/evidence/definition_count_assessment/result.json": "a6670666735fafb0c1308076ed6b2cb7ac0617c424ca6dd531f6706f09111086",
+    "references/evidence/definition_count_assessment/recount.json": "ca4adb1cf4fdc50aea2de6d7a7ed58c2fb1fcbbf588996ce85adb15703945332",
+    "references/evidence/definition_count_assessment/specimens.json": "52818e8a34843395f32083dbc18dd873f6452f0be896d34be46a94201293db4e",
+    "references/evidence/definition_count_assessment/scores.jsonl.gz": "3c0a835d3b55e19bd2294bf9e58a2fe75a3643d8eb7fa07042e8c42abbdcb69d",
+    "references/evidence/definition_count_assessment/judgments.jsonl.gz": "b5d792ca1eebc7615a0eb28d3f9c8d0f3d9fdcaf688230b082bf27aee50f6d36",
+    "references/evidence/definition_count_writer/freeze.json": "7bdd4afd0c5eab766ed27f679e669ed440912a966348326329e37e88bd82d2dd",
+    "references/evidence/definition_count_writer/dev.pixels.zip": "7f10b3049cc8ed9634e0640290c0c3be1fa8799636da11c43dc45ae14d49583c",
+    "references/evidence/definition_count_writer/test.pixels.zip": "3799430e1f213381404cb1ab8dd66bebf334050af2737f55d72c51bd2d37798d",
+    "references/evidence/definition_count_loss/result.json": "9f7f3e96dbe618fbbdb06d3b0b6e75fecb46c245828994a5a8e767c62c026c1a",
+    "references/evidence/definition_count_pairs/result.json": "61f1f242f6b8756b35819887614260cc810496ad81d3fc19d07949b0816a8a02",
+    "references/evidence/definition_count_data/preparation.json": "fae4324199ace8bfaf238057e0b5dfc7343f52cb589947fa01e6c1dcdb117523",
+    "models/definition_count_writer/fit.json": "e60b0ef915067f88914d6967d842f886116324cb5d815074616cede5e553650d",
+    "references/evidence/definition_count_serving/result.json": "b6279a1aa543d15a4c2163cbce958d628b23537b91c5ebb9d349e989ac2fd170",
+    "references/evidence/definition_count_same_base/result.json": "95c8b8886ead55077fe91852eca6bf5786e0e233a8dcc26b2e0ec4ef189453f3",
+    "references/evidence/definition_count_same_base/pairs.jsonl.gz": "cf257874d593c488838ed9086a2adc3d631ff2a006f6d2d7ffabf770a2e09fda",
+    "references/evidence/definition_count_loss_recount/same_base.json": "e213d9026a98da0a22e5c72e2ed95e236bb21d6f33ae1be43326df93ea5d6f73"
+  },
+  "links": [
+    "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/definition_count_assessment_result.md",
+    "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/evidence/definition_count_loss/result.json",
+    "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/evidence/definition_count_pairs/result.json",
+    "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/evidence/definition_count_same_base/result.json",
+    "https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/evidence/definition_count_serving/result.json"
+  ],
+  "original_image_instances": 9,
+  "warm_batch_seconds": {
+    "internal": {
+      "dense": 1.0824849703349173,
+      "sparse": 0.1731376899406314,
+      "speedup": 6.252162488168229
+    },
+    "four_field": {
+      "dense": 1.6303121475502849,
+      "sparse": 0.28828288661316037,
+      "speedup": 5.6552512245999536
+    },
+    "unlisted": {
+      "dense": 1.737260973546654,
+      "sparse": 0.2711519217118621,
+      "speedup": 6.406965374166677
+    }
+  },
+  "cohort_sizes": {
+    "internal": 32,
+    "four_field": 48,
+    "unlisted": 48
+  },
+  "same_base_assignment": {
+    "families": 234,
+    "ambiguous_exclusions": 22,
+    "retained": 212,
+    "correct_by_split": [
+      91,
+      81
+    ],
+    "overlap_tied": 200,
+    "ordered_correct_on_overlap_ties": 166,
+    "correct_on_affix_exchange": 36,
+    "correct_on_head_exchange": 173,
+    "correct_without_gloss": 171
+  },
+  "alternating_measured_passes": 6,
+  "unlisted_abstentions": 5,
+  "parity_mismatches": 0,
+  "identical_other_rendered_pages": 64,
+  "checks": [
+    "Verified both frozen response archives, the benchmark bindings and all request IDs. Recomputed each batch total and all three median time ratios.",
+    "Verified the original output pixels, editable Figure 52 and all 63 figure records against the preceding release.",
+    "Inspected page 54 at reading size, including both definitions sections, the nine original strips and the timing paragraph above the footer."
+  ],
+  "local_delivery": {
+    "file": "Projects/ILM/ILM_Manuscript_LATEST.pdf",
+    "sha256": "aa1d2d52542b2d8673b04eeeac24a95166629e1eee62e34f72b9aac52a22ecae"
+  }
+}

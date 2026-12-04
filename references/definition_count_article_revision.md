@@ -11,3 +11,7 @@ Verify the table against both frozen ballots and the images against original emi
 Archive f87ffc33 and its typesetting sources. Add the registered CPU serving benchmark beside Figure 52 on page 54. Check the dense and sparse batch medians for all three cohorts, the six alternating measured passes, response parity, cached base-definition lookups and the five abstentions. Retain the figure and its semantic and likelihood results. Rebuild the two public PDF names, compare the new page and surrounding pages with the archive, verify the output media and deliver the single local latest PDF.
 
 Include the separately registered same-base assignment after verifying the frozen result. Report the enrolled families, supplied senses and affix exchange on their own denominators.
+
+## Filling definitions in a learned order
+
+Preserve the 65-page edition at b14bd48f. Place the 48-family comparison directly after Figure 52. Show complete native replies at the first paired gain over autoregressive writing and loss to leftmost filling, the supplied clue pages, and an actual reveal with visible right context. Use both masked reviewers' complete-definition counts on the verified families. Report the supply of reference wordings, the retrospective open-spelling comparison and one-core rank lookup costs on their respective denominators. Keep publisher sense text private.
