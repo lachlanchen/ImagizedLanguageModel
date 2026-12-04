@@ -1,0 +1,75 @@
+{
+  "protocol_sha256": "a4c1c3941aa9d38a4aa451cd14bdeccb3e16e839494fe8e515c4a8e31e423cb2",
+  "api_sha256": "984709303c1a33601871d5ecb4a21cfd7519cca30679f895b2356cfd8de2c85a",
+  "builder_sha256": "8867900aea97df6eb9fb662ce4e9cc89e1e35ce99b96e602e0497c80f10ec951",
+  "bindings": {
+    "references/evidence/tla_glossary_assessment/reservation.json": "b849c69aa0a5cadb4c19893c79e24b006f914121665eafa524b17d7633000515",
+    "references/evidence/tla_glossary_translation_data/preparation.json": "50abeeb4d3af7043cdb97671475fc079c3ce1ee7df93378505794a31f58abeef",
+    "references/evidence/tla_translation_data_64/preparation.json": "2883f3371338c789ce30497181e3f1f7035085493c9ab197177e2de2acf9d109",
+    "references/evidence/tla_translation_data_64/train.jsonl.gz": "e678e35fd523b54ba532f5ec406942e74fe56c0f06a412d1c0e3ebd75b29fbba",
+    "references/tla_phrase_translation_data_protocol.md": "a4c1c3941aa9d38a4aa451cd14bdeccb3e16e839494fe8e515c4a8e31e423cb2"
+  },
+  "archive_sha256": {
+    "dev": "ea0871367efbe98aaa9ca1555846f897c0a6e521057533350f00304dcef79e53",
+    "test": "9d71d6d16d8332ea29013a3fccccd9c978a8a751265ca02211df75af885921e6"
+  },
+  "source_originals": {
+    "earlier_egyptian": "13d4f6e17e5348c4a1dcf1c02795c8401367e187eaf903da325a1cf83a998f99",
+    "late_egyptian": "dfded75c7d34bc1f2f12e18af6936394dc0c5cadacd1229dc28d46751d6389df"
+  },
+  "fit_rows": 12712,
+  "splits": {
+    "dev": {
+      "original_lines": 359,
+      "original_components": 63,
+      "excluded_components": 16,
+      "excluded_lines": 106,
+      "full": {
+        "lines": 253,
+        "components": 47,
+        "corpus": {
+          "earlier_egyptian": 35,
+          "late_egyptian": 218
+        },
+        "prior_structural_dev": 55
+      },
+      "panel": {
+        "lines": 24,
+        "components": 24,
+        "corpus": {
+          "earlier_egyptian": 2,
+          "late_egyptian": 22
+        },
+        "prior_structural_dev": 7
+      }
+    },
+    "test": {
+      "original_lines": 371,
+      "original_components": 64,
+      "excluded_components": 16,
+      "excluded_lines": 102,
+      "full": {
+        "lines": 269,
+        "components": 48,
+        "corpus": {
+          "earlier_egyptian": 51,
+          "late_egyptian": 218
+        },
+        "prior_structural_dev": 51
+      },
+      "panel": {
+        "lines": 24,
+        "components": 24,
+        "corpus": {
+          "earlier_egyptian": 4,
+          "late_egyptian": 20
+        },
+        "prior_structural_dev": 4
+      }
+    }
+  },
+  "files": {
+    "dev.sources.jsonl.gz": "ad6b2b8f6680962a176be3b804cbcade903ae8dc433289fac577f315be4d52a6",
+    "test.sources.jsonl.gz": "b01964cac2ff4d7a61e7520fa5b6d790ca0d13728b64e7e2ec7401bde6333b9a"
+  }
+}
