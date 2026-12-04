@@ -65,7 +65,14 @@ def recount(freeze_sha):
     )
     # Original JSONL line + group ordinal -> exact positional metadata.
     sources = {s: read_lines(DATA / (s + ".sources.jsonl.gz")) for s in ("dev", "test")}
+    train_sources = read_lines(DATA / "train.sources.jsonl.gz")
+    training_ids = {g["id"] for g in train_sources}
+    inventories = {2: set(), 4: set()}
+    neighborhoods = {}
+    missing = {"", "?", "？", "□", "〓", "�", "未識", "未知", "unknown", "null", "n/a"}
     wanted = defaultdict(list)
+    for r in train_sources:
+        wanted[r["line"]].append(r)
     for srcs in sources.values():
         for r in srcs:
             wanted[r["line"]].append(r)
@@ -84,6 +91,22 @@ def recount(freeze_sha):
                     "Original group differs",
                 )
                 k = r["mask_start"]
+                sequence = tuple(
+                    v["label"]
+                    if isinstance(v["label"], str)
+                    and v["label"].strip().casefold() not in missing
+                    else None
+                    for v in g["signs"]
+                )
+                if r["id"] in training_ids:
+                    for n, inventory in inventories.items():
+                        inventory.update(
+                            run
+                            for run in zip(*(sequence[i:] for i in range(n)))
+                            if all(run)
+                        )
+                    continue
+                neighborhoods[r["id"]] = sequence[k - 1 : k + 3]
                 hidden = g["signs"][k : k + 2]
                 gold[r["id"]] = [v["label"] for v in hidden]
                 addresses[r["id"]] = [
@@ -135,6 +158,19 @@ def recount(freeze_sha):
                     and r["target_bits_sha256"]
                     == [sha256(b).hexdigest() for b in bits],
                     "Reference mismatch",
+                )
+                window = neighborhoods[ident]
+                require(
+                    r["pair_seen"] == (tuple(true) in inventories[2])
+                    and r["local_phrase"]
+                    == (
+                        "unclassifiable"
+                        if None in window
+                        else "seen"
+                        if window in inventories[4]
+                        else "unseen"
+                    ),
+                    "Positional training phrase differs",
                 )
                 wins = {}
                 for arm in ARMS:
