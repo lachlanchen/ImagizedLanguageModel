@@ -84,11 +84,15 @@ def main():
         pins[name] = pin
     verify(pins)
     fit = json.loads(FIT.read_bytes())
-    for name, pin in fit.get("files", {}).items():
+    for name, pin in fit["bindings"].items():
+        if name in pins and pin != pins[name]:
+            raise ValueError(f"Conflicting fitted dependency {name}")
+        pins[name] = pin
+    for name, pin in fit["files"].items():
         pins[str(FIT.parent / name)] = pin
     for name in ("references/shuowen_context_reader_protocol.md", "ilm/shuowen_context_reader.py",
                  "scripts/read_seal_in_context.py", "scripts/freeze_shuowen_context.py"):
-        pins[name] = digest(name)
+        pins.setdefault(name, digest(name))
     verify(pins)
     from ilm.shuowen_context_reader import Model
 
@@ -102,6 +106,7 @@ def main():
         cost = dict(restore_seconds=restore, cases_seconds=timings, cpu_seconds=process_time()-cpu,
                     wall_seconds=perf_counter()-clock, peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
         (root / "cost.json").write_bytes(encoded(cost)+b"\n")
+        verify(pins)
         receipt = dict(bindings=pins, files={p.name:digest(p) for p in root.iterdir()},
                        counts={s:len(ts) for s,ts in timings.items()}, radicals=list(model.radicals))
         (root / "freeze.json").write_bytes(encoded(receipt)+b"\n")
