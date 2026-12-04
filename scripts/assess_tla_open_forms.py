@@ -1,6 +1,7 @@
 """Score frozen Egyptian reader outputs against addressed premium edition readings."""
 
 import argparse
+import base64
 from collections import Counter, defaultdict
 from io import BytesIO
 import gzip
@@ -290,6 +291,7 @@ def authenticate_shortlist(native_seal, qwen_seal):
         )
     required = {
         "plan.json",
+        "requests.zip",
         "dev.emissions.json",
         "test.emissions.json",
         "pixels.zip",
@@ -311,12 +313,77 @@ def authenticate_shortlist(native_seal, qwen_seal):
                 name == native.H(pictures.read(name)) + ".png",
                 "Changed shortlist picture",
             )
+    dictionary = data.dictionary()
     for split in SPLITS:
-        response = json.loads((directory / (split + ".emissions.json")).read_bytes())
-        check(
-            [r["id"] for r in response["cases"]] == [r["id"] for r in selected[split]],
-            "Incomplete shortlist responses",
-        )
+        responses = json.loads((directory / (split + ".emissions.json")).read_bytes())[
+            "cases"
+        ]
+        chosen = {w["id"] for w in selected[split]}
+        ranked = {}
+        for case in native.records(
+            data.FREEZE.parent / (split + ".emissions.jsonl.gz")
+        ):
+            for w in case["words"]:
+                if w["id"] in chosen:
+                    ranked[w["id"]] = [
+                        v[0] for v in w["arms"]["backoff"]["marginals"]["lemma_id"][:8]
+                    ]
+        with ZipFile(directory / "raw.zip") as raw, ZipFile(
+            directory / "pixels.zip"
+        ) as pictures:
+            for item, expected in zip(responses, selected[split], strict=True):
+                check(
+                    all(item[k] == v for k, v in expected.items()),
+                    "Wrong shortlist word",
+                )
+                word_id = item["id"]
+                order = sorted(
+                    ranked[word_id],
+                    key=lambda lid: (
+                        native.H(
+                            native.dump(
+                                ["tla-open-form-qwen-letter-v1", split, word_id, lid]
+                            )
+                        ),
+                        lid,
+                    ),
+                )
+                check(
+                    item["native_top1"] == ranked[word_id][0] and len(set(order)) == 8,
+                    "Native top eight",
+                )
+                choices = item["choices"]
+                for lid, letter, option in zip(order, "ABCDEFGH", choices, strict=True):
+                    check(
+                        (lid, letter, dictionary.get(lid))
+                        == (option["lemma_id"], option["letter"], option["record"]),
+                        "Wrong candidate",
+                    )
+                req = raw.read(item["request_member"])
+                check(native.H(req) == item["request_sha256"], "Wrong request bytes")
+                user = json.loads(req)["messages"][-1]
+                check(
+                    [
+                        native.H(base64.b64decode(img, validate=True))
+                        for img in user["images"]
+                    ]
+                    == [item["source"], item["focal_png"]],
+                    "Wrong input pixels",
+                )
+                check(
+                    raw.read(item["utf8_member"]).decode() == item["text"]
+                    and native.H(pictures.read(item["png"] + ".png")) == item["png"],
+                    "Response mismatch",
+                )
+                vote = item["text"].strip()
+                letter = (
+                    vote if item["stop"] == "eos" and vote in list("ABCDEFGH") else None
+                )
+                predicted = order[ord(letter) - ord("A")] if letter else None
+                check(
+                    (letter, predicted) == (item["letter"], item["predicted_lemma_id"]),
+                    "Letter readback",
+                )
 
 
 def evaluate(seal, qwen_seal):
