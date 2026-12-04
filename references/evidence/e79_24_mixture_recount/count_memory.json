@@ -1,0 +1,123 @@
+{
+  "bindings": {
+    "artifacts/e66_workstation/tok/tokenizer.json": "d98595c6aef70d95f72748582fb9b4f53d76dd58c1ae1dd702ad7c84e1caf5e4",
+    "artifacts/e66b_like_text/A/manifest.json": "296e506dca1b9b903c81cd8ab5312f6264151a75eab827dee028a6ca045f60ff",
+    "artifacts/e66b_like_text/A/memory.json": "62a7dc72ba1a98e0e97ffb56b94c7bf45b7205aea5f310458b4f04824e187a42",
+    "artifacts/e66b_like_text/A/memory.npz": "34d7199bc28ba48464e7e3cf0d545d46da5acafbc9dbcf501420beafbb25a5eb",
+    "artifacts/e66b_like_text/setting_A/plain_early/activation.json": "62ecad1c490a3f6179eb1c33d7d13421139e78383829dffdf301bc6975f98929",
+    "artifacts/e66b_like_text/setting_A/plain_early/evals/step_00000000.npz": "c06576172d0dc9566c7cf3e3c6ea8fd81c20bf89c779f45703c8b539d5af9883",
+    "artifacts/e66b_like_text/setting_A/plain_early/evals/step_00000227.npz": "733638611a9e215a47752d3de2a37a3ca15c25daf03202a943a77d961248110a",
+    "artifacts/e66b_like_text/setting_A/plain_early/evals/step_00000456.npz": "f86d7fda2650dc7d52ce957b1d313c7e0500eb1f187cce6237df0c31de1b0de2",
+    "artifacts/e66b_like_text/setting_A/plain_early/evals/step_00000685.npz": "a32df44359a92e47043348bec7c65fc899f88a9ad1bf20020a8106b83511d57f",
+    "artifacts/e66b_like_text/setting_A/plain_early/log.jsonl": "7f4ede49f7cdc614cb72bed111720a79909351f0fe31e0a002405ec8b8e4855b",
+    "artifacts/e66b_like_text/setting_A/plain_early/qualification.json": "de11a741ffcd4b32c90e61358359ed4e6cd5f3359192e425a86bcd7b99193f0e",
+    "artifacts/e79_station/table_24/states/at_1048576/progress.json": "f90d0328775677dafd61b824d13bbea424cca58bbcc8e539829679d9efdeaa5e",
+    "artifacts/e79_station/table_24/states/at_1048576/shape.npz": "9758253c3a8b048b45472df375d8b05a516b381a6c1ce6a09a7b3e7a34653968",
+    "ilm/mixer.py": "e2550fd49776e32faee1ec08d9325f15bb9feef3ba1ede2025bb2f99ce8be63a",
+    "references/evidence/e66b_like_text/setting_A/verification.json": "1876a0e6f72c9ee0d481758b50a9bd775109b726cec59397bcbeb9a4ba9ddc04",
+    "references/evidence/e79_24_mixture_recount/early_crossings.json": "1f57bdeaed28ecff4ca64dba3062da1c56c42ae606bc59701f16e7227027126b",
+    "references/evidence/minimind_baseline/operations_per_token.json": "a29e0117ac990f8d3bf71d20aebdd94f4099dcbe2a3aa431d9cb44613d5dfc3f",
+    "references/learner_over_like_text_early_curve_protocol.md": "07182d413310b00c8bfb3db8363770821e67db4eb834527f59c0aac845adc70c",
+    "scripts/e64_token_join.py": "1b6262bc361ced1d67b8e429d7b3b8b8228811aaf7cb8d2178412ad77753d9e2",
+    "scripts/e64_view_mixer.py": "c45db061e9ffc0016fcf2aad1f8c7c40ed465b145b87426cb57fe8de899cbb96",
+    "scripts/gpu/train_beside_like_text.py": "e82a236efdca388a446991da40a442f391b237c35ecf81947fd1eb276b784a59",
+    "scripts/operations_per_token.py": "91aa8463defc7af368ecd0c8fc670cfb998579e364799a9ef343244b17176e4a",
+    "scripts/recount_e79e_count_memory.py": "5f1f397d567527ba43785b28e2995506b5f6a0b317350dcb74e5e8230b5c3300"
+  },
+  "calibration": {
+    "absolute_difference_bpc": 0.0016421854444019779,
+    "early_bpc": 2.9988230631203714,
+    "early_seconds": 300.5,
+    "early_step": 4570,
+    "registered_bpc": 2.9971808776759694,
+    "registered_seconds": 300.0,
+    "registered_step": 4546,
+    "within_005": true
+  },
+  "constructor": {
+    "model_options": {
+      "bits": 24,
+      "high": 2,
+      "match_min": 4,
+      "stretch_len": 4096
+    },
+    "page_sign": 201,
+    "verified_tree_fields": [
+      "bit",
+      "child",
+      "length",
+      "node",
+      "nodes",
+      "root"
+    ],
+    "verified_view_fields": [
+      "auxc",
+      "chain",
+      "offs",
+      "pref",
+      "wordk"
+    ],
+    "vocabulary": 6400
+  },
+  "curve_through_first_crossing": [
+    {
+      "operations": 0,
+      "ratio_to_memory": 0.0,
+      "step": 0,
+      "test_bpc": 9.963211209509021,
+      "tokens": 0,
+      "trained_seconds": 0.0
+    },
+    {
+      "operations": 623192121016320,
+      "ratio_to_memory": 1380.310216549231,
+      "step": 227,
+      "test_bpc": 6.429255557863117,
+      "tokens": 3719168,
+      "trained_seconds": 15.0
+    },
+    {
+      "operations": 1251874921512960,
+      "ratio_to_memory": 2772.781756592288,
+      "step": 456,
+      "test_bpc": 4.855629989919153,
+      "tokens": 7471104,
+      "trained_seconds": 30.1
+    },
+    {
+      "operations": 1880557722009600,
+      "ratio_to_memory": 4165.253296635345,
+      "step": 685,
+      "test_bpc": 4.214871965575971,
+      "tokens": 11223040,
+      "trained_seconds": 45.1
+    }
+  ],
+  "frozen_memory_bpc": 4.344930610422844,
+  "full_stream_sensitivity": {
+    "operations_per_token": 9120.36077536,
+    "path_questions": 532707216
+  },
+  "memory_cost": {
+    "context_operations_per_token": 352,
+    "inputs": 34,
+    "operations_per_question": 823,
+    "operations_per_token": 9029.740032994863,
+    "prefix_ids_sha256": "0c9e95026b63e5872882ae2a06fcf9f6eae0d58dd497805efef328592f23fd87",
+    "prefix_path_questions": 68297631,
+    "prefix_tokens": 6477372,
+    "prefix_weighted_pass_operations": 451487001649.74316,
+    "questions_per_token": 10.544034061962167,
+    "train_ids_sha256": "b16b4c8b377bf65a5a5bb1639cdb635614e1f24c01d605d5e44dc89d9cf2861b",
+    "train_tokens": 50000000,
+    "views": 31
+  },
+  "memory_pass_seconds": 2229.1,
+  "network_operations_per_token": 167562240,
+  "registered_item": 4,
+  "scope": "Single setting-A early curve and the weaker frozen E66b memory. Registered accounting weights tree paths by initialization-prefix frequency and charges the online count over the full pass. The sensitivity weights the same tree by full-stream token frequency. Count units include table reads, comparisons, hashes and multiply-adds. Initialization is outside the arithmetic tally and inside the measured memory pass. Energy was unmeasured.",
+  "scored_next_tokens": 65535,
+  "setting": "A",
+  "test_characters": 84120,
+  "test_tokens": 65536
+}
