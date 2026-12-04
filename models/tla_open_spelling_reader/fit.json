@@ -1,0 +1,132 @@
+{
+  "bindings": {
+    "references/evidence/tla_open_form_data/preparation.json": "cd393c229a1e52a17036e8acdc2c1ca931c0ecedd5f4a39b6acb5f403e14dc24",
+    "references/evidence/tla_open_form_assessment/reservation.json": "c3cc75436cd1a465150d302e292885260d7414fd1c373df291683a3549977a0d",
+    "references/evidence/tla_open_form_assessment/shortlist_reservation.json": "7843e56f7b541ffdf79744d0c9ffb96779f339eeb706e258d6cabdf2598d062b",
+    "references/evidence/tla_open_form_qwen/reservation.json": "6e643ad791cee2f020540bb51b552743c98542bd15243cdaa440f8b4835765cb",
+    "references/evidence/tla_open_spelling/qualification.json": "94cd73021da1c55f48145b66ec8bef883a896d729c2b9d8c09ec7957a5d23d43",
+    "references/tla_open_spelling_protocol.md": "82546e35f1513b232cba82c1ac6d40d296c077849d2e6adf3a3978890b62e7db",
+    "references/tla_open_form_assessment_protocol.md": "748b18c6581200799f46720017572252a9e4326b9d87be76648180a74c184d9a",
+    "scripts/etym/tla_open_form_data.py": "792e8f3f89d9c79de837350072cd327cad84c36c2aac567e9660b37fa515bb55",
+    "references/tla_open_form_data_protocol.md": "a131bff0491bd5825d8101fa169cda1101a247f9023c6d6b70f5677cdaddefb1",
+    "references/evidence/tla_word_reading_data/preparation.json": "9466bbdb227b04f5994ee58ad0483ec57300a173a04bdb953e3d880e5942e7e6",
+    "scripts/etym/tla_word_reading_data.py": "7bc6d3296248577585921172fcd0226365885b2247d27f31eef984721f38c49c",
+    "scripts/etym/tla_translation_data.py": "e88a735525a65faead742f44a0d762b1c96fc0abe4bc2aeb9c021dba7484d088",
+    "references/evidence/tla_word_reading_data/fit.jsonl.gz": "6be47b137ac8a54a4db587ab2bf62fa9b06d8de14a4f586e078a2b2ec5b72187",
+    "references/evidence/tla_word_reading_data/fit.ink.gz": "4501dd1a93cb746cd8892b03e7440427947d7b821f7a06aa0ec32cf656a184c3",
+    "references/evidence/tla_word_reading_data/fit.dictionary.json.gz": "fd4b8a6ea04db54bead4ed2dcb84dc7957552e6f58a5010488b3c5334f7c9a91",
+    "models/tla_contextual_reader/fit.json": "7e435e4be1ff6fb000996fbe4e3bcdd15ff540f5ed1e95d86afc6d71127bc1fb",
+    "models/tla_contextual_reader/reader.json.gz": "472d8c70693bb65c527b208eb2c560c196bd320e6df49e8835e2b5781288a9c2",
+    "ilm/tla_contextual_reader.py": "8dca556645db2a835990b254578b05bd8c03ebb7c1eedf24a0b38a920275c404",
+    "scripts/train_tla_open_spelling.py": "9e82014c26efd2d92e7edfa1824aa6ce61964a03ae8ab00973b9a47fe2b953e0",
+    "ilm/tla_open_spelling.py": "1340ebc2c80386ca9338f0994392f6f1aefe50545193271a2d20f7f09d511959",
+    "scripts/read_tla_open_spelling.py": "4d80a8e700f596a91ba39f4fbe9430ee1cfcefd4c2860ca0229cbcc07d4d374c",
+    "scripts/qualify_tla_open_spelling.py": "207551656ce43773cd1f15eaa0a88e6212c208ad33d57b7962d72c9b9fb39480",
+    "scripts/train_tla_contextual_reader.py": "355152a99e8aaebc2fb82c1dc893d3be5ca690aa86bc395ba96ac3df1dab5ad1"
+  },
+  "rows": 12549,
+  "components": 63,
+  "occurrences": 64522,
+  "modes": [
+    "ordered",
+    "nearest",
+    "bag",
+    "context_only",
+    "frequency",
+    "abstain"
+  ],
+  "maximum_analyses": 16384,
+  "analyses": 12896,
+  "forms": 13144,
+  "views": 81697,
+  "printed_top": 8,
+  "probe_ids": [
+    "tla:earlier_egyptian:0",
+    "tla:earlier_egyptian:1",
+    "tla:earlier_egyptian:3",
+    "tla:earlier_egyptian:4",
+    "tla:earlier_egyptian:5",
+    "tla:earlier_egyptian:6",
+    "tla:earlier_egyptian:7",
+    "tla:earlier_egyptian:8",
+    "tla:earlier_egyptian:9",
+    "tla:earlier_egyptian:10",
+    "tla:earlier_egyptian:11",
+    "tla:earlier_egyptian:12",
+    "tla:earlier_egyptian:13",
+    "tla:earlier_egyptian:14",
+    "tla:earlier_egyptian:15",
+    "tla:earlier_egyptian:16"
+  ],
+  "fixture_source_sha256": "74de74aca100ee5ed6034d5625f19550f3617546ff2a334e4a4b847c38f3f4d9",
+  "packages": {
+    "rapidfuzz": "3.14.5",
+    "Pillow": "10.4.0",
+    "numpy": "2.2.6"
+  },
+  "fit_wall_seconds": 17.418673502281308,
+  "files": {
+    "counts.json.gz": "c20e114589d77cb4499e669f66a1d30d9bd779964fc137dd1eaba0c530978bb6"
+  },
+  "additional_model_bytes": 5768917,
+  "benchmark": {
+    "load_seconds": 0.9485268341377378,
+    "fixture_predict_all_seconds": 0.004862160421907902,
+    "modes": {
+      "ordered": {
+        "warm_fit_seconds": 0.014135899022221565,
+        "native_fit_count": 16,
+        "fixture_open_seconds": 0.0011193202808499336,
+        "fixture_sha256": "afc133bb640cd9d0c493890a29c0e20368f7dffc6db751ac4fcf978cbeb8bba2",
+        "fresh_cli_seconds": 0.9512043800204992
+      },
+      "nearest": {
+        "warm_fit_seconds": 0.01550098042935133,
+        "native_fit_count": 16,
+        "fixture_open_seconds": 0.0028665168210864067,
+        "fixture_sha256": "5fb2394e878e3ffb9603c16046b97f6acb9967236f9aed3b021363a9fe03bd10",
+        "fresh_cli_seconds": 1.0092273689806461
+      },
+      "bag": {
+        "warm_fit_seconds": 0.014259649440646172,
+        "native_fit_count": 16,
+        "fixture_open_seconds": 0.001117016188800335,
+        "fixture_sha256": "f4913aaa0a2cace4789ddd62df09be6a63d7a201d8108edfb8ba5c8086c3bb9f",
+        "fresh_cli_seconds": 1.4603712409734726
+      },
+      "context_only": {
+        "warm_fit_seconds": 0.01753812935203314,
+        "native_fit_count": 16,
+        "fixture_open_seconds": 0.0012236284092068672,
+        "fixture_sha256": "36762d47d3d2e26e5156a91d5679270063ff3b0dabb6de0961c48677de44c12f",
+        "fresh_cli_seconds": 1.245801093056798
+      },
+      "frequency": {
+        "warm_fit_seconds": 0.01580403931438923,
+        "native_fit_count": 16,
+        "fixture_open_seconds": 0.0009980536997318268,
+        "fixture_sha256": "1db56151583dd266ec002497c83408f27143d45179e72c5dd37b870cd390586c",
+        "fresh_cli_seconds": 1.0157560175284743
+      },
+      "abstain": {
+        "warm_fit_seconds": 0.020603636279702187,
+        "native_fit_count": 16,
+        "fixture_open_seconds": 0.00042671337723731995,
+        "fixture_sha256": "9ea1e78cec50419395afacd5b6141c12ce1c43773ae43538efa8e87d0a0056bd",
+        "fresh_cli_seconds": 1.148668578825891
+      }
+    }
+  },
+  "elapsed_seconds": 26.361640736460686,
+  "affinity": [
+    4
+  ],
+  "cgroup": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 26453136\nuser_usec 25026290\nsystem_usec 1426845\nnice_usec 25029000\ncore_sched.force_idle_usec 0\nnr_periods 265\nnr_throttled 2\nthrottled_usec 1028\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "4294967296",
+    "memory.peak": "696025088",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0"
+  }
+}
