@@ -286,12 +286,29 @@ def join(seal_pin, primary, secondary):
         "primary.ballot.json",
         "secondary.ballot.json",
     )
+    bound = {f: file_sha(OUT / f) for f in names}
+    for split in SPLITS:
+        examples = reviewers["primary"]["splits"][split]["examples"]
+        with ZipFile(NATIVE / (split + ".pixels.zip")) as original:
+            for pair in examples.values():
+                for vote in pair or ():
+                    members = [vote["source"] + ".jpg"]
+                    if vote["png"] is not None:
+                        members.append(vote["png"] + ".png")
+                    for member in members:
+                        key = "specimens/" + member
+                        if key in bound:
+                            continue
+                        blob = original.read(member)
+                        require(sha(blob) == member.split(".")[0], "Wrong example bytes")
+                        save(OUT / key, blob)
+                        bound[key] = sha(blob)
     result = dict(
         passes=reviewers["primary"]["passes"],
         native=seal["native"],
         agreement=agree,
         reviewers=reviewers,
-        files={f: file_sha(OUT / f) for f in names},
+        files=bound,
     )
     save(OUT / "result.json", encode(result))
     print(file_sha(OUT / "result.json"), result["passes"])
