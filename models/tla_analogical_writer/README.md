@@ -8,6 +8,10 @@ This CPU writer retrieves a parallel training sentence from the Egyptian sign im
 
 None of the four arms reproduced a complete attached German wording on either split. Mean native chrF2, a measure of character-sequence overlap, was 0.228 on development and 0.248 on test for the intact retrieved answers, versus 0.119 and 0.112 after exchanging the Egyptian inputs. [Wording scores](../../references/evidence/tla_translation_assessment/wording.json)
 
+Two masked readers each credited one complete proposition among 24 independently selected sources per split. The writer, intact retrieval and shuffled replacement received credit on the same source in each panel. Each reader credited zero complete answers after source exchange. Both improvement criteria failed. The readers agreed on whole meaning across all 144 distinct cards. Neither reported Egyptological certification. [Independent assessment](../../references/tla_translation_assessment_result.md) · [Original examples](../../references/evidence/tla_translation_assessment/specimens.zip)
+
+Searching every training template left the same limit. Across 1,627,136 query–template comparisons, 15,467 admitted a change to the Egyptian source. None matched a directed Egyptian substitution in the learned bank, even before checking the independence of its witnesses or the placement of German words. [Exhaustive search and independent inverse lookup](../../references/tla_all_templates_result.md)
+
 ## Use the writer
 
 Supply a horizontal 32-pixel-high grayscale PNG containing the Egyptian sign cells. The command saves the German answer, the retrieved translation before editing and a JSON record of the decision. [CPU CLI](../../scripts/write_tla_analogy.py)
