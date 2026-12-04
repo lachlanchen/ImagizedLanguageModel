@@ -59,8 +59,10 @@ def bind(preparation, roster, fit):
         if Path(name).name != name:
             raise ValueError("Unexpected model filename")
         add(MODEL / name, h)
-    for name, h in fitted.get("pins", {}).items():
+    for name, h in fitted["bindings"].items():
         add(ROOT / name, h)
+    if pins_missing := {preparation, roster} - set(fitted["bindings"].values()):
+        raise ValueError(f"Fit omitted signed enrollments: {len(pins_missing)}")
     for path in (
         Path(__file__),
         Path(data.__file__),
