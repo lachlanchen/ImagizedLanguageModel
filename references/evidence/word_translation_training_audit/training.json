@@ -1,0 +1,99 @@
+{
+  "comparison_sha256": "0477e2cb434c05a9dae0bbc40ced24d7644182aaacf828e65ded95d19a5b8141",
+  "implementation_sha256": "5095fc5fe4076c699d84596879e5521dbeaa04895f996e6de3d16f8478d5f94c",
+  "cohort": {
+    "rows": 59898,
+    "lexical_prototypes": 25871,
+    "max_lexical_length": 36,
+    "max_white_gap": 1,
+    "slots_per_epoch": 414072,
+    "native_roundtrips": 59898,
+    "fit_surfaces_sha256": "69144c32748eae7e5016490f57adf3656b2d4526bb5b3708e266a62752e68a88",
+    "fit_order_sha256": "dc4cd1b23f3c9fbd4ffa60495324c1c2c9fe11a7d52d17051c99f3b4988cb7ea",
+    "first_id": "tatoeba/0"
+  },
+  "batches": {
+    "steps_per_arm": 11232,
+    "presentations_per_arm": 718776,
+    "weight_sum_per_epoch": 55671.00001534447,
+    "slot_count": 4968864,
+    "masked_positions": 3846539,
+    "masked_eos": 560579,
+    "masked_tatoeba": 2060619,
+    "masked_kaikki": 1785920
+  },
+  "arms": {
+    "genuine": {
+      "assignment": "genuine",
+      "max_optical_float64_drift": 1.4957542227023168e-07,
+      "same_non_eos_feature_rows": 25871,
+      "permuted_non_eos_addresses": 0,
+      "initial_trainables_sha256": "cc5122c660c2b2bdf0f9fed40841305c97fe974945367c62b1b2890c2772f31d",
+      "terminal_sha256": "c2e08916f0f5641dd09a4ef9b4fa03d7b7d79d544da5fe85801e75857d2c5e76",
+      "optimizer_tensors": 112,
+      "optimizer_checkpoint_sha256": "80acd7abe884ee77a52e12460718e364ef6e063f0726d5347fbc12ebd534ee51",
+      "first_fit_cli": {
+        "pass1.json": "9a88d7b2a5d776cfbc7fe870a514d0051da356df2fe5c68bee27b466ba0c6aef",
+        "pass1.png": "29be5ce133ca20684afb0cb5456ccc636a1479253f1c2df24a8ddac81ff62b35",
+        "pass4.json": "91d6b9c5cd7f9e6549f8d1c62b9e374e9e9d004080a27222678534a6743c1d34",
+        "pass4.png": "dc2978817ef63bcdf430202d1b3f2cc4896b9aaa24d606e3b2db3b9183cc67f5",
+        "source.png": "e6877ad41bfcba0aa62fbebdd904962bddba4dced1b8853defa76e1213c46dd0"
+      },
+      "training_seconds": 214.9341333899647,
+      "resources": {
+        "threads": 2,
+        "cpu_affinity": [
+          4,
+          5
+        ],
+        "cgroup": {
+          "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-visual-word-run-matched.service",
+          "memory.peak": "1657851904",
+          "memory.max": "7516192768",
+          "cpu.max": "200000 100000"
+        },
+        "device": "NVIDIA GeForce RTX 4090 D",
+        "peak_gpu_bytes": {
+          "allocated": 591087104,
+          "reserved": 1184890880
+        }
+      }
+    },
+    "permuted": {
+      "assignment": "permuted",
+      "max_optical_float64_drift": 1.4957542227023168e-07,
+      "same_non_eos_feature_rows": 0,
+      "permuted_non_eos_addresses": 25871,
+      "initial_trainables_sha256": "cc5122c660c2b2bdf0f9fed40841305c97fe974945367c62b1b2890c2772f31d",
+      "terminal_sha256": "4680e016042d4f7b2d002211fd082eead6013b3d00b18fc6516e86622018ad3e",
+      "optimizer_tensors": 112,
+      "optimizer_checkpoint_sha256": "d02127020618bc18b61a1564c5af54755f68fb1081133060bbc638f8cc333a52",
+      "first_fit_cli": {
+        "pass1.json": "908caa8bf1c33462dc6f92485dd1e224fec4fa04622df20a19ef8bf87ddac379",
+        "pass1.png": "ab8da6bfc33f1a3ead5f255a79a7bae2e425cd67f59a49ea0cbfcbf6c2b31f60",
+        "pass4.json": "f9037a370d643dd62457603c849ff42da90e2c0889eb356a7df49047222d58b5",
+        "pass4.png": "ab8da6bfc33f1a3ead5f255a79a7bae2e425cd67f59a49ea0cbfcbf6c2b31f60",
+        "source.png": "e6877ad41bfcba0aa62fbebdd904962bddba4dced1b8853defa76e1213c46dd0"
+      },
+      "training_seconds": 199.15097529813647,
+      "resources": {
+        "threads": 2,
+        "cpu_affinity": [
+          4,
+          5
+        ],
+        "cgroup": {
+          "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-visual-word-run-matched.service",
+          "memory.peak": "2153451520",
+          "memory.max": "7516192768",
+          "cpu.max": "200000 100000"
+        },
+        "device": "NVIDIA GeForce RTX 4090 D",
+        "peak_gpu_bytes": {
+          "allocated": 591354880,
+          "reserved": 1159725056
+        }
+      }
+    }
+  }
+}
