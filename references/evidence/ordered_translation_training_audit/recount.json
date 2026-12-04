@@ -1,0 +1,81 @@
+{
+  "fit_sha256": "9b9423b66f1365f753add90e38d1b3d1b4353227ff4853b8a88371d76484688e",
+  "codec_fit_sha256": "c62d9c2d7e49b7a75df31458f3256e1f6b9d64dad1875adbdb723e34bdb54c27",
+  "implementation_sha256": "dc73e28dcbaa1788f41a6e6346badd141a15aab48eb9e181da9a796eca70e853",
+  "cohort": {
+    "rows": 59898,
+    "domains": {
+      "tatoeba": 31181,
+      "kaikki": 28717
+    },
+    "events_per_epoch": 1925020,
+    "blocks_per_epoch": 503432,
+    "fit_order_sha256": "dc4cd1b23f3c9fbd4ffa60495324c1c2c9fe11a7d52d17051c99f3b4988cb7ea",
+    "distinct_english_glyphs": 120,
+    "classes_including_eos": 121
+  },
+  "pinned_files_checked": 20,
+  "stages": {
+    "codec": {
+      "steps": 3744,
+      "epochs": 8,
+      "presentations": 479184,
+      "target_events": 15400160,
+      "blocks": 4027456,
+      "eligible_predecessors": 0,
+      "replaced_predecessors": 0,
+      "weight_sum_per_pass": 55671.00001534447,
+      "max_objective_decomposition_drift": 4.76837158203125e-07,
+      "optimizer_parameter_states": 10,
+      "terminal_tensor_sha256": "40ff776dc689951716bb3b642e46db9ba3bc21f92ca7c68d0dbe0f9202643415",
+      "checkpoint_sha256": "901b2669a96ba0b24687ebd95ddd286667397e0505d046353aed2ff4419d8eb3",
+      "training_cgroup": {
+        "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-visual-block-translation.service",
+        "memory.peak": "1105551360",
+        "memory.max": "7516192768",
+        "cpu.max": "200000 100000"
+      },
+      "training_gpu_bytes": {
+        "allocated": 115904512,
+        "reserved": 182452224
+      },
+      "training_seconds": 23.522199648432434
+    },
+    "predictor": {
+      "steps": 7488,
+      "epochs": 8,
+      "presentations": 479184,
+      "target_events": 15400160,
+      "blocks": 4027456,
+      "eligible_predecessors": 3104738,
+      "replaced_predecessors": 775399,
+      "weight_sum_per_pass": 55671.00001534447,
+      "max_objective_decomposition_drift": 2.384185791015625e-07,
+      "optimizer_parameter_states": 105,
+      "terminal_tensor_sha256": "7ed1a1789ffe7ffb1dd70f49c0a225eaaeb128a8d5f0a2cf57019e4cab9cd82b",
+      "checkpoint_sha256": "728e1ded66dee991d8e3288722e5cbdec526b96e2faaa7c5f84d442c68a4bd9c",
+      "training_cgroup": {
+        "path": "/user.slice/user-1000.slice/user@1000.service/app.slice/ilm-visual-block-translation.service",
+        "memory.peak": "1662799872",
+        "memory.max": "7516192768",
+        "cpu.max": "200000 100000"
+      },
+      "training_gpu_bytes": {
+        "allocated": 405160960,
+        "reserved": 473956352
+      },
+      "training_seconds": 125.34866432007402
+    }
+  },
+  "cpu_first_fit_replay": {
+    "files": {
+      "answer.png": "8a10ca948babbb6fa9a80c8d7f3d2dfe9cf1e84a2044834cde60d7f811893c25",
+      "blocks.npy": "5c2a57d5f8895adbb700909603ff5f439f0844e9c2a4fc19d29f4e576909a0aa",
+      "source.png": "e6877ad41bfcba0aa62fbebdd904962bddba4dced1b8853defa76e1213c46dd0",
+      "trace.json": "4c59188ac35d6c068f5de3f69b47c25cf7215b381f4f43829c48c4a591834630"
+    },
+    "stop": "eos",
+    "length": 60,
+    "blocks": 16
+  }
+}
