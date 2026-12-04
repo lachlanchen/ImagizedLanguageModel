@@ -2,6 +2,24 @@
 
 Given a line of OBIMD facsimile hand copies with two consecutive signs erased, the writer predicts an ordered pair of edition sign IDs. It draws each predicted ID using its first available training exemplar. These are predictions of the annotated sign identities. The pictured strokes belong to the exemplars; the missing signs' original strokes and pronunciations cannot be reconstructed from these predictions alone. [Training protocol](../../references/obimd_pair_writer_protocol.md) · [Source and crop conventions](../../references/obimd_gap_data_protocol.md)
 
+## Held-out restoration
+
+The learned writer recovered both erased edition labels on **76 of 803 development groups and 50 of 679 test groups**. The optical count control recovered 103 and 51, respectively. Neither split met the registered requirement for a positive lower confidence bound against both optical counts and exchanged context. [Development results](../../references/evidence/obimd_sign_pair_assessment/dev.result.json) · [Test results](../../references/evidence/obimd_sign_pair_assessment/test.result.json)
+
+| Exact ordered pair | Development | Test |
+| --- | ---: | ---: |
+| Learned joint winner | 76/803 | 50/679 |
+| Optical count control | 103/803 | 51/679 |
+| Position and frequency control | 54/803 | 36/679 |
+| Learned, on groups with a matched donor | 76/763 | 49/654 |
+| Exchanged context, on the same groups | 51/763 | 37/654 |
+
+Giving each inscription piece equal weight, the learned writer's advantage over optical counts was −3.41 percentage points on development (95% interval −6.02 to −0.86) and −0.21 on test (−2.75 to +2.27). Its advantage over exchanged context was +2.29 points on development (+0.51 to +4.15) and +1.95 on test (−0.09 to +3.99). The original images show the first gain and loss against optical counts in release order for each split. [Development specimens](../../references/evidence/obimd_sign_pair_assessment/dev.specimens.zip) · [Test specimens](../../references/evidence/obimd_sign_pair_assessment/test.specimens.zip)
+
+Across individual signs in the drawn pairs, the learned writer recovered 361/1,606 development signs and 261/1,358 test signs. Optical counts recovered 343 and 214, respectively. [Independent assessment](../../references/obimd_sign_pair_assessment_result.md) · [Recount from original inscription addresses](../../references/evidence/obimd_sign_pair_assessment/recount.json)
+
+Choosing the most probable ordered pair from the learned distribution recovered more pairs than combining its two marginal winners. The joint decision gained 32 pairs and lost one on development (76 exact versus 45), and gained 16 and lost one on test (50 versus 35). Although the writer can emit any pair of addressed sign IDs, it recovered zero exact pairs among the 150 development and 130 test groups whose target pair never appeared in training. [Assessment protocol](../../references/obimd_sign_pair_assessment_protocol.md)
+
 ## CPU inference
 
 Supply a grayscale PNG 64 pixels high with one 64 × 64 cell per original position. Visible crops contain black ink on white. Preserve missing cells as solid white and paint the two adjacent erased positions solid gray (127). Pass the zero-based position of the first erased cell. The command below replays the first training example. [Command](../../scripts/write_obimd_pair.py) · [Training example](fit_replay/source.png) · [Fit receipt](fit.json)
