@@ -1,5 +1,7 @@
 # Imagized Language Model: Engineering Goal
 
+A CPU writer trained on 12,712 paired Egyptian and German sentences returned an intact training translation for all 128 held-out pictured sources. Two masked readers using the scholarly German references credited one of 24 development and one of 24 test replies. The pictured Qwen3-VL comparison earned zero in each panel. A fixed selective rule used the small model for four of the 48 requests and retained only the development success. An exhaustive search of all 1,627,136 source–template combinations found zero applicable learned sign substitutions. Changing the retriever cannot give this edit rule an applicable substitution on these queries. The next comparison will learn attested lexical readings from pictured Egyptian words in their sentence contexts, with an isolated-word reader and a same-spelling context exchange. Preserve the translation results and the single host-memory failure of the larger model. Comparable whole-language quality and a tenfold or greater efficiency gain remain open. [Translation assessment](../references/tla_translation_assessment_result.md) · [Template coverage](../references/tla_all_templates_result.md) · [Routing and costs](../references/tla_translation_routing_result.md)
+
 ## Current visual-language comparison
 
 The target is a writer that reads the pictured prompt, identifies what the reader is asking, and produces a supported answer in ink. Source-conditioned loss, readable glyphs, quotation and an explanation of the requested sense each have their own measurement.
