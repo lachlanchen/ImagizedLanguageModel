@@ -79,6 +79,10 @@ def fit(source_sha, panel_sha):
             (SOURCE, source_sha),
             (RESERVE, panel_sha),
             (
+                ROOT / "references/evidence/visual_derivative_qwen/requests.json",
+                "ef4362b4c6e9c9cac3c4594199bc06d5dc32bba4df986f160dd3c26f5c3ace57",
+            ),
+            (
                 PROTOCOL,
                 "012ce388edaa2fc8e64b939f86071264054125c730d6f150f0f44e686c372d2f",
             ),
@@ -216,7 +220,15 @@ def fit(source_sha, panel_sha):
                 "cpu.stat",
             )
         }
-        files = {"model.json.gz": writer.sha(state)}
+        license_path = SOURCE.parent / "WORDNET-LICENSE.txt"
+        license_bytes = license_path.read_bytes()
+        if writer.sha(license_bytes) != prep["files"][license_path.name]:
+            raise ValueError("Changed WordNet licence")
+        (model / license_path.name).write_bytes(license_bytes)
+        files = {
+            "model.json.gz": writer.sha(state),
+            license_path.name: writer.sha(license_bytes),
+        }
         receipt = dict(
             bindings=bindings,
             files=files,
