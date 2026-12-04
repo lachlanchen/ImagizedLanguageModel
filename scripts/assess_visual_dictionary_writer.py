@@ -334,6 +334,9 @@ def semantic(panel, votes, pixels, banks):
 
 
 def join(cases, pixels, roster, banks, seal, hashes):
+    exact_result = audit.read(PUBLIC / "exact.json")
+    audit.require(exact_result["freeze"] == seal, "Exact score belongs to a different release")
+    planner.pin(PUBLIC / "exact.jsonl.gz", exact_result["ledger_sha256"])
     selected = {r["id"] for r in roster["panel"]}
     panel = [c for c in cases if c["id"] in selected]
     expected = {(c["id"], q["id"], arm) for c in panel for q in c["examples"] for arm in ARMS}
@@ -361,7 +364,10 @@ def join(cases, pixels, roster, banks, seal, hashes):
         field: agreement([(v[field], w[field]) for v, w in pairs]) for field in FIELDS
     }
     agreement_by_field["visible_whole"] = agreement(
-        [(planner.visible_whole(v), planner.visible_whole(w)) for v, w in pairs]
+        [
+            (bool(surface) and planner.visible_whole(v), bool(surface) and planner.visible_whole(w))
+            for (_, _, surface), (v, w) in zip(unique, pairs, strict=True)
+        ]
     )
     members = {}
     by_head = {c["id"]: c for c in panel}
