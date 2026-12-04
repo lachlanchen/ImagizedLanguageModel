@@ -1,0 +1,812 @@
+{
+  "bindings": {
+    "datasets/ilm_etym/zh/oracle_corpus.jsonl.gz": "082404fb3c51efb72dae82c23563cc84bf1d5238d19964a42e9bccdfad8e1cc8",
+    "references/evidence/obimd_gap_data/dev.sources.jsonl.gz": "58c9ef5b7c214e6559558faa01825b1654c6a6fe7bf7ca91d2848c25b4b29b7e",
+    "references/evidence/obimd_gap_data/test.sources.jsonl.gz": "60d46de99f556c4d146e3b347d19a51bd45c744bb80869f98debf113d628f2ac",
+    "references/evidence/obimd_gap_data/train.sources.jsonl.gz": "4e1eb8e81e8c6780d8e01722b82989c091f6e5fa52a845306ede72975e854f8e",
+    "references/evidence/oracle_semantic_sources/pieces.jsonl.gz": "b1660907a26423b54ebb5d4ff6f27a0ef23486fe197ea8826bb55ec688e23a36",
+    "references/evidence/oracle_semantic_sources/strict_lines.jsonl.gz": "168e62e85b076bef2816acf0ad0778089a6ffe30d75765238a68a525378be7aa",
+    "scripts/etym/audit_cambridge_oracle_sources.py": "a814004f6ef16f7a919a87761c4f1165d362651ae14d9deb90cd7d07450d8003"
+  },
+  "bronze": {
+    "accession": "S1987.329",
+    "bbox": [
+      391.8222961425781,
+      532.231201171875,
+      525.4210205078125,
+      733.4984130859375
+    ],
+    "dimensions": [
+      167,
+      252
+    ],
+    "extracted": "0e3ddcd9f7fd03c460c908dd93d230451ccc2a8c1f7ca2adb220fff1a877e474",
+    "pdf_page": 43,
+    "printed_page": 38,
+    "xref": 639
+  },
+  "catalogue_sha256": "4bd80b7ecd20047f6b0b742646de0981b5de820993c495966572b5cc940f278a",
+  "counts": {
+    "adjacent_same_literal_theme": 61,
+    "any_heji": 231,
+    "canvases": 394,
+    "has_english_blocks": 100,
+    "has_one_marker_one_english": 9,
+    "numbered_english_blocks": 300,
+    "physical_metadata": 181,
+    "single_literal": 218,
+    "tables": 492,
+    "themes": {
+      "Agriculture": 3,
+      "Ancestors": 41,
+      "Animal husbandry": 1,
+      "Architecture": 6,
+      "Astronomy and Calendar": 1,
+      "Astronomy and calendar": 3,
+      "Diviners and names": 14,
+      "Dreams and portents": 18,
+      "Geography": 5,
+      "Gods, Ancestors and Spirits": 1,
+      "Gods, ancestors and spirits": 6,
+      "Hou and po": 2,
+      "Hunting": 21,
+      "Meteorology": 5,
+      "Offices and punishments": 6,
+      "Other": 1,
+      "Royal activities": 4,
+      "Sacrifices": 20,
+      "Tribute": 1,
+      "Unknown": 1,
+      "Warfare": 21
+    },
+    "with_theme": 181
+  },
+  "hyz_prior": {
+    "all_hd": {
+      "dev": {
+        "pieces": 11,
+        "rows": 11
+      },
+      "outside_all": {
+        "pieces": 25,
+        "rows": 25
+      },
+      "test": {
+        "pieces": 12,
+        "rows": 12
+      },
+      "train": {
+        "pieces": 116,
+        "rows": 116
+      }
+    },
+    "strict": {
+      "dev": {
+        "pieces": 1,
+        "rows": 3
+      },
+      "outside_all": {
+        "pieces": 1,
+        "rows": 1
+      },
+      "test": {
+        "pieces": 0,
+        "rows": 0
+      },
+      "train": {
+        "pieces": 7,
+        "rows": 8
+      }
+    }
+  },
+  "maa": [
+    {
+      "encoded": "2789b2b541acdefe749f1bcbecd86ee69b4c66d47ded4579ee9f477341488858",
+      "size": [
+        900,
+        1200
+      ],
+      "url": "https://collections.maa.cam.ac.uk/media/library_images/web/581509_1927.835_A_001.jpg"
+    },
+    {
+      "encoded": "63e6cdc607238a70a99a342770e145bae7b5bcb420d8c91aa783d02ba034f19a",
+      "size": [
+        900,
+        1200
+      ],
+      "url": "https://collections.maa.cam.ac.uk/media/library_images/web/581511_1927.835_A_002.jpg"
+    },
+    {
+      "encoded": "aae7a1d47b192767a0c42314c994a98bf1c5e13096f4c28c3234c6b49e4ee732",
+      "size": [
+        283,
+        229
+      ],
+      "url": "https://collections.maa.cam.ac.uk/media/library_images/web/776746_cat.1927.835.CT.825.jpg"
+    }
+  ],
+  "poppler": "pdftotext version 24.02.0",
+  "scope": "Accession-labelled tables in chapter four, with explicit catalogue cross-references",
+  "source_pdf": {
+    "freer.pdf": {
+      "sha256": "5aa5a17dbca8bc378320c3d27a31cc9643dcdb45c274b7211e25638b232dcaf7",
+      "url": "https://asia-archive.si.edu/wp-content/uploads/2020/05/Art-and-Archaeology-of-Ancient-China.pdf"
+    },
+    "primer.pdf": {
+      "sha256": "f7c09b190eccc6c1dd7bc28d0a22b19d519f1eced69bdba0116cdf5e18f2f175",
+      "url": "https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/878d1381-140f-4697-8888-960705250eb8/content"
+    },
+    "qin.pdf": {
+      "sha256": "90e51386feafe263e8c8efa9ede88926bf09f62aef9f2d8e4e9dbb8e1212af09",
+      "url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/77521265-c18e-462b-b53b-f4e1932be3f3/content"
+    }
+  },
+  "verified_photos": {
+    "13": {
+      "english_lines": [
+        {
+          "bbox": [
+            79.23500061035156,
+            631.8721313476562,
+            501.875244140625,
+            645.7042846679688
+          ],
+          "utf8_sha256": "42c32935d3adcb90892020d53ac4c8d22f9c20cc172aef593ea22f94bec78ce8"
+        },
+        {
+          "bbox": [
+            79.23500061035156,
+            649.7991333007812,
+            114.8973617553711,
+            663.6312866210938
+          ],
+          "utf8_sha256": "00c71550052b9e5f136d1ec5665e59d34a9740defd548a3f98e1a4359df7444d"
+        }
+      ],
+      "english_pdf_page": 237,
+      "photographs": [
+        {
+          "encoded": "e31204fc4df7435478ee5b952acbecece2196701d982167289a840a0a02cf79a",
+          "pixel_rgb_sha256": "64ce460748cc223f806ffb7afb1313a09575a88407219a785f8e15e67109e9b2",
+          "size": [
+            1000,
+            1229
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00013-000-00001.jp2/full/1000,/0/default.jpg"
+        },
+        {
+          "encoded": "2009788cefa71ca1d0aff5491a9e5f34e16284fd073a92c3ed7d333aa1153be7",
+          "pixel_rgb_sha256": "c9ee043eb0ea7ff6a25dff731faecaf940e2cc4c04b8acade406ea0bb31beb2e",
+          "size": [
+            1000,
+            1227
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00013-000-00002.jp2/full/1000,/0/default.jpg"
+        }
+      ],
+      "row": {
+        "cul": 13,
+        "english_blocks": [
+          {
+            "answer_digest": "dbc953f110ee2e7431e74ea5178f5d23ad3a5b1f2f1ed8b093d4b8f8396b763f",
+            "editorial_gap": false,
+            "editorial_square_bracket": false,
+            "pdf_page": 237,
+            "source_order": 0,
+            "unit": "1"
+          }
+        ],
+        "excluded_catalog_issue": false,
+        "iiif": {
+          "canvases": [
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00013-000-00001.jp2",
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00013-000-00002.jp2"
+          ],
+          "sha256": "831fb2fa80bd8ed28efda297345b542353a6f7e95aedbfac584fbb555e083dcb",
+          "themes": [
+            "Ancestors"
+          ],
+          "url": "https://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00013"
+        },
+        "literal": [
+          39554
+        ],
+        "pdf_page": 237,
+        "printed_heji": [
+          39554
+        ],
+        "reported_joint": false,
+        "unit_markers": 1
+      },
+      "source_reading_status": "readable"
+    },
+    "22": {
+      "english_lines": [
+        {
+          "bbox": [
+            79.23500061035156,
+            83.9301528930664,
+            501.8753356933594,
+            97.76232147216797
+          ],
+          "utf8_sha256": "311654e919387daa2c80fad4f85fe6dcebcd03c59b99b620cd24ffd499e4ba85"
+        },
+        {
+          "bbox": [
+            79.23500061035156,
+            101.858154296875,
+            416.2282409667969,
+            115.69032287597656
+          ],
+          "utf8_sha256": "2134a3daf1f6ec72adf4aa79f94d9e2a8dfaae81bba8eb9e66af396e36d8b678"
+        }
+      ],
+      "english_pdf_page": 255,
+      "photographs": [
+        {
+          "encoded": "3ba73e05d44afafd01e00c88df69534f24d3eb0440f5a8efd61d0c4c080c4027",
+          "pixel_rgb_sha256": "d4eca602cf3fccf39ce6d3b3a0589d235919322dc7ed8af67b6c2ca9df013825",
+          "size": [
+            1000,
+            1265
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00022-000-00001.jp2/full/1000,/0/default.jpg"
+        },
+        {
+          "encoded": "bd11e3d6622c8eb81dafa32ad7a55de0294f180d66f6861a5cb675e4160da28f",
+          "pixel_rgb_sha256": "4f7da74926a2896aa7ab310a15f24c9f7850314fd22c09700e4ee724223e83b1",
+          "size": [
+            1000,
+            1265
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00022-000-00002.jp2/full/1000,/0/default.jpg"
+        }
+      ],
+      "row": {
+        "cul": 22,
+        "english_blocks": [
+          {
+            "answer_digest": "94bf1c2b75155118acfc7b3317ffc639048a45471e16ca644823e409dbf8f76d",
+            "editorial_gap": true,
+            "editorial_square_bracket": false,
+            "pdf_page": 254,
+            "source_order": 0,
+            "unit": "1"
+          }
+        ],
+        "excluded_catalog_issue": false,
+        "iiif": {
+          "canvases": [
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00022-000-00001.jp2",
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00022-000-00002.jp2"
+          ],
+          "sha256": "757a91062dc48c5a1e24b0cc64dcd9900a756099b67ad41819463dd202692ce1",
+          "themes": [
+            "Sacrifices"
+          ],
+          "url": "https://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00022"
+        },
+        "literal": [
+          40525
+        ],
+        "pdf_page": 254,
+        "printed_heji": [
+          40525
+        ],
+        "reported_joint": false,
+        "unit_markers": 1
+      },
+      "source_reading_status": "fragment"
+    },
+    "60": {
+      "english_lines": [
+        {
+          "bbox": [
+            79.23501586914062,
+            730.9231567382812,
+            501.88726806640625,
+            744.7553100585938
+          ],
+          "utf8_sha256": "bb7cf46cc07a197a65d8040ee25e1d54b2396c14a425e9a324e608d6374fe09b"
+        },
+        {
+          "bbox": [
+            79.23501586914062,
+            748.8511352539062,
+            148.61105346679688,
+            762.6832885742188
+          ],
+          "utf8_sha256": "d0fb8cb4960ff91e72df24705933cebfb555d6949df60dca393b62344f5762ae"
+        }
+      ],
+      "english_pdf_page": 326,
+      "photographs": [
+        {
+          "encoded": "aad2fe2ae3639a8f32c1b9e74fb31079544f972a475ad71ed236179a6fd20387",
+          "pixel_rgb_sha256": "d62cfce907b704276233a1a8db8a906e53a8f02052a966ba911de0a6ad90b603",
+          "size": [
+            1000,
+            1772
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00060-000-00001.jp2/full/1000,/0/default.jpg"
+        },
+        {
+          "encoded": "1615cb9cdb581cff146900a70ae26e6dd50c454b980b670edf16659ef1d8b823",
+          "pixel_rgb_sha256": "5b12803259a619dcdfc12c0020d85892f53854663427dee20465a315aadf4fcc",
+          "size": [
+            1000,
+            1772
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00060-000-00002.jp2/full/1000,/0/default.jpg"
+        }
+      ],
+      "row": {
+        "cul": 60,
+        "english_blocks": [
+          {
+            "answer_digest": "ec0330ed96ea0f660c6d5a15a81dcf19448acd5bd17d2eec044bb528600a0bd7",
+            "editorial_gap": false,
+            "editorial_square_bracket": false,
+            "pdf_page": 326,
+            "source_order": 0,
+            "unit": "1"
+          }
+        ],
+        "excluded_catalog_issue": false,
+        "iiif": {
+          "canvases": [
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00060-000-00001.jp2",
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00060-000-00002.jp2"
+          ],
+          "sha256": "bb67e958e9d3a8dbf067f78a4e058f8dfcae2cdc00c8543a027c535c6670031a",
+          "themes": [
+            "Ancestors"
+          ],
+          "url": "https://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00060"
+        },
+        "literal": [
+          40853
+        ],
+        "pdf_page": 326,
+        "printed_heji": [
+          40853
+        ],
+        "reported_joint": false,
+        "unit_markers": 1
+      },
+      "source_reading_status": "readable"
+    },
+    "61": {
+      "english_lines": [
+        {
+          "bbox": [
+            79.23500061035156,
+            163.77529907226562,
+            485.87750244140625,
+            182.0380096435547
+          ],
+          "utf8_sha256": "2dbfeb17f202f3ce862b321d1b2288401773efe1b1970009d82a15ded6310d80"
+        }
+      ],
+      "english_pdf_page": 329,
+      "photographs": [
+        {
+          "encoded": "668196787e911b88b6269c960916b2457b8e449c85071e6d4f0df5c7c1b6f719",
+          "pixel_rgb_sha256": "25bb1eef853740670e40f5e6c56a41cbe3ea836b67691d528fc12f8457abd97e",
+          "size": [
+            905,
+            2000
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00061-000-00001.jp2/full/1000,/0/default.jpg"
+        },
+        {
+          "encoded": "40f1fa775d29116cbbe836f6dd43093d17512c891e9f1511bcd9c9fabb4a3e8f",
+          "pixel_rgb_sha256": "505e854ae537f210bfe05f220ee3241074f9a761c59f7519384e6c67d9a455e4",
+          "size": [
+            905,
+            2000
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00061-000-00002.jp2/full/1000,/0/default.jpg"
+        }
+      ],
+      "row": {
+        "cul": 61,
+        "english_blocks": [
+          {
+            "answer_digest": "2dbfeb17f202f3ce862b321d1b2288401773efe1b1970009d82a15ded6310d80",
+            "editorial_gap": true,
+            "editorial_square_bracket": false,
+            "pdf_page": 329,
+            "source_order": 0,
+            "unit": "1"
+          }
+        ],
+        "excluded_catalog_issue": false,
+        "iiif": {
+          "canvases": [
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00061-000-00001.jp2",
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00061-000-00002.jp2"
+          ],
+          "sha256": "fa36dcd9ae40cee4fd8e71535335a803bada8d0a00e379fea4696df77a7afa3b",
+          "themes": [
+            "Sacrifices"
+          ],
+          "url": "https://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00061"
+        },
+        "literal": [
+          40451
+        ],
+        "pdf_page": 328,
+        "printed_heji": [
+          40451
+        ],
+        "reported_joint": false,
+        "unit_markers": 1
+      },
+      "source_reading_status": "fragment"
+    },
+    "74": {
+      "english_lines": [
+        {
+          "bbox": [
+            79.2350082397461,
+            742.4471435546875,
+            282.0908203125,
+            756.279296875
+          ],
+          "utf8_sha256": "f64090733d42c990201b307a94cd3e4cfb7c084d0fd8b72db850908863965f2a"
+        }
+      ],
+      "english_pdf_page": 357,
+      "photographs": [
+        {
+          "encoded": "c4b08d48ed026990945a3fc31f73739e1abb18073e64f1e8faef6e7691ea5fc1",
+          "pixel_rgb_sha256": "cbfccc46ddd6947bb8d1675f868e0c6f45e036d4f3a7c3b1d3ae0177bfc8740b",
+          "size": [
+            1000,
+            1879
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00074-000-00001.jp2/full/1000,/0/default.jpg"
+        },
+        {
+          "encoded": "09e1fa0ffa088448650696fb075b9f7b1c2b95dae723a8abdb6d8dde32c99cf1",
+          "pixel_rgb_sha256": "e28ec661f4bc8f0febd027e31bd35261a208345c6f717981993087760c2918b2",
+          "size": [
+            1000,
+            1921
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00074-000-00002.jp2/full/1000,/0/default.jpg"
+        }
+      ],
+      "row": {
+        "cul": 74,
+        "english_blocks": [
+          {
+            "answer_digest": "f64090733d42c990201b307a94cd3e4cfb7c084d0fd8b72db850908863965f2a",
+            "editorial_gap": false,
+            "editorial_square_bracket": false,
+            "pdf_page": 357,
+            "source_order": 0,
+            "unit": "1"
+          }
+        ],
+        "excluded_catalog_issue": false,
+        "iiif": {
+          "canvases": [
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00074-000-00001.jp2",
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00074-000-00002.jp2"
+          ],
+          "sha256": "008ec7f5692408c1dd4abda9b60506762f091f90bb95af41a0972205a3db25af",
+          "themes": [
+            "Gods, ancestors and spirits"
+          ],
+          "url": "https://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00074"
+        },
+        "literal": [
+          41656
+        ],
+        "pdf_page": 357,
+        "printed_heji": [
+          41656
+        ],
+        "reported_joint": false,
+        "unit_markers": 1
+      },
+      "source_reading_status": "readable"
+    },
+    "81": {
+      "english_lines": [
+        {
+          "bbox": [
+            79.23500061035156,
+            692.826416015625,
+            501.8738708496094,
+            709.4249877929688
+          ],
+          "utf8_sha256": "ec481574bd67f0c243112081ea9d4d7aa711668916f4c52f5b51e76e2431c810"
+        },
+        {
+          "bbox": [
+            79.23500061035156,
+            715.0804443359375,
+            136.0889892578125,
+            731.6790161132812
+          ],
+          "utf8_sha256": "ded09af5ed3fc97e4a900d74724e1d97ddd54b9c6f4eb8712fd9a6950b771163"
+        }
+      ],
+      "english_pdf_page": 374,
+      "photographs": [
+        {
+          "encoded": "8f73a7334fafa5b1b57e911f5ee9d66ed7e9b9534bb396dc23689bad4a63bbfe",
+          "pixel_rgb_sha256": "65aa2e071d0fca8c243629824883532b150fcb7897d67b92a079869f6b869020",
+          "size": [
+            1000,
+            1445
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00081-000-00001.jp2/full/1000,/0/default.jpg"
+        },
+        {
+          "encoded": "99f3ce906521aae75235ea530d2977ed9cb5b0df3c24f67dd4444e5f4a6100ef",
+          "pixel_rgb_sha256": "d0deb8d2ff0b06561065cd4083255c8eb187e927c48b2fc39b8d0fcaa0554b67",
+          "size": [
+            1000,
+            1445
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00081-000-00002.jp2/full/1000,/0/default.jpg"
+        }
+      ],
+      "row": {
+        "cul": 81,
+        "english_blocks": [
+          {
+            "answer_digest": "6117ca2e3df614a345f5de24298a4035a67a6dfc4adf840b30c7c433f9a8d9bf",
+            "editorial_gap": true,
+            "editorial_square_bracket": true,
+            "pdf_page": 374,
+            "source_order": 0,
+            "unit": "1"
+          }
+        ],
+        "excluded_catalog_issue": false,
+        "iiif": {
+          "canvases": [
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00081-000-00001.jp2",
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00081-000-00002.jp2"
+          ],
+          "sha256": "822ea9a2ac9b8ec58697e8bb5fa3cf629197276243311c5b6b87b5293ea7a519",
+          "themes": [
+            "Sacrifices"
+          ],
+          "url": "https://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00081"
+        },
+        "literal": [
+          40452
+        ],
+        "pdf_page": 374,
+        "printed_heji": [
+          40452
+        ],
+        "reported_joint": false,
+        "unit_markers": 1
+      },
+      "source_reading_status": "fragment"
+    },
+    "152": {
+      "english_lines": [
+        {
+          "bbox": [
+            79.23500061035156,
+            525.4864501953125,
+            421.93048095703125,
+            539.3903198242188
+          ],
+          "utf8_sha256": "af2b03d38c50b349036631399b4d80b97b4904abafbee535991c8a8a52ffb5f0"
+        }
+      ],
+      "english_pdf_page": 513,
+      "photographs": [
+        {
+          "encoded": "782481a8b416913f8efaa03817f53a6ae954a7da53b1e044f70aa2a4e5daab84",
+          "pixel_rgb_sha256": "2b7f987548799911dea697ac13ecb467fb07c76aba5be1d459cdceb72beeb023",
+          "size": [
+            1000,
+            996
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00152-000-00001.jp2/full/1000,/0/default.jpg"
+        },
+        {
+          "encoded": "3de6f2cc59cc7b95d9e7acf7d90f4afa6be464423644b2eaac425593c4213417",
+          "pixel_rgb_sha256": "193355cbd71bbf525c9fc10f35dd0bc52b5219e5651e98509a85c6c3871d4f9f",
+          "size": [
+            1000,
+            996
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00152-000-00002.jp2/full/1000,/0/default.jpg"
+        }
+      ],
+      "row": {
+        "cul": 152,
+        "english_blocks": [
+          {
+            "answer_digest": "af2b03d38c50b349036631399b4d80b97b4904abafbee535991c8a8a52ffb5f0",
+            "editorial_gap": true,
+            "editorial_square_bracket": false,
+            "pdf_page": 513,
+            "source_order": 0,
+            "unit": "1"
+          }
+        ],
+        "excluded_catalog_issue": false,
+        "iiif": {
+          "canvases": [
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00152-000-00001.jp2",
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00152-000-00002.jp2"
+          ],
+          "sha256": "0fcbb053e7566a5ecd9dd8554c7e32428663f26c131f3ff375e537f92b8cc48c",
+          "themes": [
+            "Dreams and portents"
+          ],
+          "url": "https://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00152"
+        },
+        "literal": [
+          40354
+        ],
+        "pdf_page": 513,
+        "printed_heji": [
+          40354
+        ],
+        "reported_joint": false,
+        "unit_markers": 1
+      },
+      "source_reading_status": "fragment"
+    },
+    "161": {
+      "english_lines": [
+        {
+          "bbox": [
+            79.23500061035156,
+            718.9313354492188,
+            501.8719177246094,
+            737.1940307617188
+          ],
+          "utf8_sha256": "43c23af099838bc5567f2f1ec7fe9dff1d34754c2255aa56d525da99b0e4577c"
+        },
+        {
+          "bbox": [
+            79.2349853515625,
+            742.4334716796875,
+            122.35966491699219,
+            759.0320434570312
+          ],
+          "utf8_sha256": "a82c7ea3bc3f1b5ad86efdcc002506102f928fe8fc49a351cac7b64ecf4593df"
+        }
+      ],
+      "english_pdf_page": 529,
+      "photographs": [
+        {
+          "encoded": "19ae08c9b21d1d43412f20391ff7e443affc2d0e9442184994b8336fd82c4da2",
+          "pixel_rgb_sha256": "8dccc2bbc97dbd8bbe4b5d6e2394aec46de67d5007c48fa38a3cc2df947a77be",
+          "size": [
+            1000,
+            1574
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00161-000-00001.jp2/full/1000,/0/default.jpg"
+        },
+        {
+          "encoded": "581e86ab7c3ccf91037664a0c8c846f3a23c5c2015abf2d82f1ba8ae9acdf0ec",
+          "pixel_rgb_sha256": "2778316dfe5cf929ba77e9c749aed210d98683929462777d82e8996ebe660a11",
+          "size": [
+            1000,
+            1574
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00161-000-00002.jp2/full/1000,/0/default.jpg"
+        }
+      ],
+      "row": {
+        "cul": 161,
+        "english_blocks": [
+          {
+            "answer_digest": "d2991d704936de48ce9a41ce3200d1de24027e1f3f9369ec760efbfb49e066ef",
+            "editorial_gap": true,
+            "editorial_square_bracket": true,
+            "pdf_page": 529,
+            "source_order": 0,
+            "unit": "1"
+          }
+        ],
+        "excluded_catalog_issue": false,
+        "iiif": {
+          "canvases": [
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00161-000-00001.jp2",
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00161-000-00002.jp2"
+          ],
+          "sha256": "495a751f67a16cfe36e689a632c4d0347b8f7b3ffe4b6f5fd6405f0539c00296",
+          "themes": [
+            "Offices and punishments"
+          ],
+          "url": "https://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00161"
+        },
+        "literal": [
+          41340
+        ],
+        "pdf_page": 529,
+        "printed_heji": [
+          41340
+        ],
+        "reported_joint": false,
+        "unit_markers": 1
+      },
+      "source_reading_status": "fragment"
+    },
+    "563": {
+      "english_lines": [
+        {
+          "bbox": [
+            79.23500061035156,
+            664.735107421875,
+            292.1810302734375,
+            678.5672607421875
+          ],
+          "utf8_sha256": "e7c085452add9e80826a8b8ea1f6948b7b442c9a1b5d5a37a218fef609ab4a7b"
+        }
+      ],
+      "english_pdf_page": 1014,
+      "photographs": [
+        {
+          "encoded": "8e8cf9d9e36f5ea50b156df3a92a4e6f0678b8473d45b42b57ad46e8b3cb4b42",
+          "pixel_rgb_sha256": "f3896c5d07bc1c58991a0bd887c9bf5026fe63198889e2b264b93194058c021c",
+          "size": [
+            1000,
+            1310
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00563-000-00001.jp2/full/1000,/0/default.jpg"
+        },
+        {
+          "encoded": "bbe497f9791b4ec20adbcc9aadd8395feedf809811e043fab3daedcc984b74ce",
+          "pixel_rgb_sha256": "5b57be516fadbae8c23e756f0dcd48552b5b6e83a7932fc83e0c7e7238ceaebd",
+          "size": [
+            1000,
+            1310
+          ],
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00563-000-00002.jp2/full/1000,/0/default.jpg"
+        }
+      ],
+      "row": {
+        "cul": 563,
+        "english_blocks": [
+          {
+            "answer_digest": "e7c085452add9e80826a8b8ea1f6948b7b442c9a1b5d5a37a218fef609ab4a7b",
+            "editorial_gap": false,
+            "editorial_square_bracket": true,
+            "pdf_page": 1014,
+            "source_order": 0,
+            "unit": "1"
+          }
+        ],
+        "excluded_catalog_issue": false,
+        "iiif": {
+          "canvases": [
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00563-000-00001.jp2",
+            "https://images.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00563-000-00002.jp2"
+          ],
+          "sha256": "eb023bdbeafba22fad6f3fc1ad4eb909360d5646734c9624c3b635c005c1947f",
+          "themes": [
+            "Meteorology"
+          ],
+          "url": "https://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00563"
+        },
+        "literal": [
+          40308
+        ],
+        "pdf_page": 1014,
+        "printed_heji": [
+          40308
+        ],
+        "reported_joint": false,
+        "unit_markers": 1
+      },
+      "source_reading_status": "restored_final_graph"
+    }
+  }
+}
