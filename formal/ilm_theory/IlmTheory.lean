@@ -76,3 +76,4 @@ import IlmTheory.OpenSpelling
 import IlmTheory.DictionaryThreshold
 import IlmTheory.SealRetrieval
 import IlmTheory.SignPosterior
+import IlmTheory.DefinitionSurface

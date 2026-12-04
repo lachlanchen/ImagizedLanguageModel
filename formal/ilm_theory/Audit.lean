@@ -1058,3 +1058,12 @@ open IlmTheory
 #print axioms IlmTheory.SignPosterior.missing_suffix
 #print axioms IlmTheory.SignPosterior.reversible_path
 #print axioms IlmTheory.SignPosterior.two_site_probes_iff
+#print axioms IlmTheory.DefinitionSurface.gated_surface
+#print axioms IlmTheory.DefinitionSurface.softmax_address_tilt
+#print axioms IlmTheory.DefinitionSurface.branch_coordinate_derivative
+#print axioms IlmTheory.DefinitionSurface.surface_loss_address_derivative
+#print axioms IlmTheory.DefinitionSurface.surface_loss_gate_derivative
+#print axioms IlmTheory.DefinitionSurface.winner_in_shortlist
+#print axioms IlmTheory.DefinitionSurface.arbitrarily_deep_address_failure
+#print axioms IlmTheory.DefinitionSurface.supported_edit_floor
+#print axioms IlmTheory.DefinitionSurface.supported_edit_attained
