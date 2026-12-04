@@ -1,0 +1,499 @@
+{
+  "affinity": [
+    5
+  ],
+  "cases": {
+    "dev": {
+      "arms": {
+        "bag": {
+          "length": 5,
+          "png": "8f09b4824b9dbdd95bc2953dab58facf9003d2ae3970d51a8cb7ec855352d2d7",
+          "stop": "eos",
+          "text": "the quality of being bellicose"
+        },
+        "ordered": {
+          "length": 5,
+          "png": "8f09b4824b9dbdd95bc2953dab58facf9003d2ae3970d51a8cb7ec855352d2d7",
+          "stop": "eos",
+          "text": "the quality of being bellicose"
+        },
+        "plain": {
+          "length": 5,
+          "png": "8f09b4824b9dbdd95bc2953dab58facf9003d2ae3970d51a8cb7ec855352d2d7",
+          "stop": "eos",
+          "text": "the quality of being bellicose"
+        }
+      },
+      "group": "aaca9037701e2a079fe28d06306f40b953af33d67af863eb27776082d2cc962b",
+      "head": "bellicoseness",
+      "id": "f2f890b342c93a4726d35f633c6d594e8a89cb313d7e75df1796109cf67f020e",
+      "ordinal": 668,
+      "source": "58b9d5e455f61da4e781411b6c8b940b1a5218e67d7562b09d461b1542bf0394"
+    },
+    "test": {
+      "arms": {
+        "bag": {
+          "length": 48,
+          "png": "844ab65cbd3d0ec7a6a6942085db02ce312f877ef5aff37443d7c2122f20b47a",
+          "stop": "cap",
+          "text": "a or relating to or characteristic of or relating to or characteristic of or relating to or characteristic of or relating to or characteristic of or relating to or characteristic of or relating to or characteristic of or relating to or characteristic of or relating to or characteristic"
+        },
+        "ordered": {
+          "length": 2,
+          "png": "e822fc37d5de7b39a1ede7861703ca82cbcc61c58e39411a0a584301aefa8d17",
+          "stop": "eos",
+          "text": "a agon"
+        },
+        "plain": {
+          "length": 48,
+          "png": "b5b2a40aa9fcf71af001597f8a30331e91d24e9947d777f5f6a1a66354e5e596",
+          "stop": "cap",
+          "text": "of or relating to or characteristic of or relating to or characteristic of or relating to or characteristic of or relating to or characteristic of or relating to or characteristic of or relating to or characteristic of or relating to or characteristic of or relating to or characteristic"
+        }
+      },
+      "group": "dc3225b33ea74df4f7738234bd41703218819f3e1825d9f084adade4314f3ea7",
+      "head": "agonal",
+      "id": "6e3a335da58d59e37693af46afe8ab61c9b785fa4d71ef039dd97b0e98e7b1d0",
+      "ordinal": 294,
+      "source": "2489948de933b21ebd4ce207dfb1d7123c85d787fc39bdcf8a8675063fcb28ec"
+    }
+  },
+  "code": {
+    "ilm/__init__.py": {
+      "bytes": 14,
+      "sha256": "f030efab43de6fffe519572eae197852f8ab29b3a583095ea198ade243a961de"
+    },
+    "ilm/definition_count.py": {
+      "bytes": 11052,
+      "sha256": "f37d02b8d1537a987c3419864271f3ff32c68785962cb9e49edcf23260d3f33f"
+    },
+    "ilm/derivative_ink.py": {
+      "bytes": 3549,
+      "sha256": "754328a8dbff3ccd5fd1dad84d32ac4b93e6b73c6ffe4821e6db97ac3bad3140"
+    },
+    "scripts/etym/affix_definition_data.py": {
+      "bytes": 4991,
+      "sha256": "d720d718a0d1abd4372163a00971e9eb086ff508669147a9a0894d6ba8c22992"
+    },
+    "scripts/etym/definition_count_data.py": {
+      "bytes": 5432,
+      "sha256": "81d4fbcd963af3cc51e621c285c4145d14fb78f7d6a2d68bccc4bf915ac1e505"
+    },
+    "scripts/train_definition_count.py": {
+      "bytes": 3337,
+      "sha256": "a5634e7a2ade83c7935d86ac468bd26a99b6c8d967f392aa9e766dd8c05a9a2c"
+    },
+    "scripts/write_count_definition.py": {
+      "bytes": 1593,
+      "sha256": "e0db0c0f2d915492b8c09110283144217bc122e72cc0ca6f2bab747f5ac7fe8a"
+    }
+  },
+  "elapsed_s": 11.328047475777566,
+  "fit_bindings": 9,
+  "fit_files": 3,
+  "fit_sha256": "e60b0ef915067f88914d6967d842f886116324cb5d815074616cede5e553650d",
+  "freeze_sha256": "7bdd4afd0c5eab766ed27f679e669ed440912a966348326329e37e88bd82d2dd",
+  "memory_max": 2147483648,
+  "per_mode": {
+    "bag": {
+      "assets": {
+        "models/definition_count_writer/bag.json.gz": {
+          "bytes": 1339501,
+          "sha256": "a6976f885a8cd811fe4e5def4263dbf1bd79cdb260cecfd3812ae4d0d83eb654"
+        },
+        "models/definition_count_writer/fit.json": {
+          "bytes": 1556,
+          "sha256": "e60b0ef915067f88914d6967d842f886116324cb5d815074616cede5e553650d"
+        }
+      },
+      "project_bytes": 1371025
+    },
+    "ordered": {
+      "assets": {
+        "models/definition_count_writer/fit.json": {
+          "bytes": 1556,
+          "sha256": "e60b0ef915067f88914d6967d842f886116324cb5d815074616cede5e553650d"
+        },
+        "models/definition_count_writer/ordered.json.gz": {
+          "bytes": 1321701,
+          "sha256": "f4ef3df56782e0782b0380f496ea205c115bd44e26280c0a299dfccbba39702a"
+        }
+      },
+      "project_bytes": 1353225
+    },
+    "plain": {
+      "assets": {
+        "models/definition_count_writer/fit.json": {
+          "bytes": 1556,
+          "sha256": "e60b0ef915067f88914d6967d842f886116324cb5d815074616cede5e553650d"
+        },
+        "models/definition_count_writer/plain.json.gz": {
+          "bytes": 1256419,
+          "sha256": "d686b375ccc9e5636427e75ae1c4a94fb1f04733b0c9a5aca4c122554c4420db"
+        }
+      },
+      "project_bytes": 1287943
+    }
+  },
+  "release_bindings": 18,
+  "release_files": 4,
+  "reproducer_sha256": "b1ee941ad0ff4826ce0db24c996e2adf64d0992a4679cf605a032741a420c69d",
+  "sample_files": {
+    "WORDNET-LICENSE.txt": {
+      "bytes": 1625,
+      "sha256": "7731175a77952e259390b496fab905e57118b8d19ad3a8383c67eee724ff443f"
+    },
+    "dev/bag/answer.json": {
+      "bytes": 349,
+      "sha256": "b85227bd0b3d3dc80abf41abf91c260d740e3c0aa754ce3b3e43a7f4a6c84fb6"
+    },
+    "dev/bag/answer.png": {
+      "bytes": 1541,
+      "sha256": "8f09b4824b9dbdd95bc2953dab58facf9003d2ae3970d51a8cb7ec855352d2d7"
+    },
+    "dev/ordered/answer.json": {
+      "bytes": 353,
+      "sha256": "ef225f0f9dad96794d704ac411e81febc8cb2d3674b48b39de1ff4a34f8d37ad"
+    },
+    "dev/ordered/answer.png": {
+      "bytes": 1541,
+      "sha256": "8f09b4824b9dbdd95bc2953dab58facf9003d2ae3970d51a8cb7ec855352d2d7"
+    },
+    "dev/plain/answer.json": {
+      "bytes": 351,
+      "sha256": "98b9e6b54c7c71a88e324efe7daff8414eaba104f13a07d3f520846d22caec7c"
+    },
+    "dev/plain/answer.png": {
+      "bytes": 1541,
+      "sha256": "8f09b4824b9dbdd95bc2953dab58facf9003d2ae3970d51a8cb7ec855352d2d7"
+    },
+    "dev/source.png": {
+      "bytes": 3103,
+      "sha256": "58b9d5e455f61da4e781411b6c8b940b1a5218e67d7562b09d461b1542bf0394"
+    },
+    "test/bag/answer.json": {
+      "bytes": 606,
+      "sha256": "c5f071bd11386c7dd9690ce5e7ddc18288b57b6789c52fb828da53b1abce54e5"
+    },
+    "test/bag/answer.png": {
+      "bytes": 2461,
+      "sha256": "844ab65cbd3d0ec7a6a6942085db02ce312f877ef5aff37443d7c2122f20b47a"
+    },
+    "test/ordered/answer.json": {
+      "bytes": 330,
+      "sha256": "ef283cc3d2c74d46919b7780b8e3d092ed900596f988ed184f75b342d4bd028e"
+    },
+    "test/ordered/answer.png": {
+      "bytes": 535,
+      "sha256": "e822fc37d5de7b39a1ede7861703ca82cbcc61c58e39411a0a584301aefa8d17"
+    },
+    "test/plain/answer.json": {
+      "bytes": 607,
+      "sha256": "b220e92c332300230a558c377d91f13bcf11dd93b650884fe7db0a903d22e7ff"
+    },
+    "test/plain/answer.png": {
+      "bytes": 2456,
+      "sha256": "b5b2a40aa9fcf71af001597f8a30331e91d24e9947d777f5f6a1a66354e5e596"
+    },
+    "test/source.png": {
+      "bytes": 3485,
+      "sha256": "2489948de933b21ebd4ce207dfb1d7123c85d787fc39bdcf8a8675063fcb28ec"
+    }
+  },
+  "swap_max": 0,
+  "system": {
+    "font": {
+      "bytes": 343140,
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+      "sha256": "c805f9436dbc268644c1d9584f01a601a653e028e08fd74b9b949f6cf8304d88"
+    },
+    "imported_site_files": 129,
+    "mapped_files": 61,
+    "numpy": "2.2.6",
+    "observed_bytes": 106454162,
+    "observed_files": {
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/BmpImagePlugin.py": 18565,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/ExifTags.py": 9753,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/GifImagePlugin.py": 39745,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/GimpGradientFile.py": 3898,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/GimpPaletteFile.py": 1427,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/Image.py": 142522,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/ImageChops.py": 7946,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/ImageColor.py": 9441,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/ImageDraw.py": 41322,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/ImageFile.py": 25037,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/ImageFont.py": 62067,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/ImageMath.py": 11478,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/ImageMode.py": 2681,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/ImageOps.py": 25012,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/ImagePalette.py": 8970,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/ImageSequence.py": 2192,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/JpegImagePlugin.py": 29859,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/JpegPresets.py": 12422,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/PaletteFile.py": 1211,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/PngImagePlugin.py": 48566,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/PpmImagePlugin.py": 12216,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/TiffTags.py": 16715,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/__init__.py": 2008,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/_binary.py": 2550,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/_deprecate.py": 2000,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/_imaging.cpython-310-x86_64-linux-gnu.so": 3045689,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/_imagingft.cpython-310-x86_64-linux-gnu.so": 281873,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/_imagingmath.cpython-310-x86_64-linux-gnu.so": 149184,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/_typing.py": 851,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/_util.py": 813,
+      "/home/lachlan/.local/lib/python3.10/site-packages/PIL/_version.py": 87,
+      "/home/lachlan/.local/lib/python3.10/site-packages/cffi/__init__.py": 511,
+      "/home/lachlan/.local/lib/python3.10/site-packages/cffi/api.py": 42169,
+      "/home/lachlan/.local/lib/python3.10/site-packages/cffi/error.py": 877,
+      "/home/lachlan/.local/lib/python3.10/site-packages/cffi/lock.py": 747,
+      "/home/lachlan/.local/lib/python3.10/site-packages/cffi/model.py": 21797,
+      "/home/lachlan/.local/lib/python3.10/site-packages/defusedxml/ElementTree.py": 4640,
+      "/home/lachlan/.local/lib/python3.10/site-packages/defusedxml/__init__.py": 1444,
+      "/home/lachlan/.local/lib/python3.10/site-packages/defusedxml/common.py": 4036,
+      "/home/lachlan/.local/lib/python3.10/site-packages/pillow.libs/libXau-154567c4.so.6.0.0": 22081,
+      "/home/lachlan/.local/lib/python3.10/site-packages/pillow.libs/libbrotlicommon-3ecfe81c.so.1": 144425,
+      "/home/lachlan/.local/lib/python3.10/site-packages/pillow.libs/libbrotlidec-ba690955.so.1": 58225,
+      "/home/lachlan/.local/lib/python3.10/site-packages/pillow.libs/libfreetype-be14bf51.so.6.20.1": 1422625,
+      "/home/lachlan/.local/lib/python3.10/site-packages/pillow.libs/libharfbuzz-89381d8f.so.0.60850.0": 3426361,
+      "/home/lachlan/.local/lib/python3.10/site-packages/pillow.libs/libjpeg-77ae51ab.so.62.4.0": 815793,
+      "/home/lachlan/.local/lib/python3.10/site-packages/pillow.libs/liblzma-13fa198c.so.5.4.5": 270265,
+      "/home/lachlan/.local/lib/python3.10/site-packages/pillow.libs/libopenjp2-05423b53.so": 581737,
+      "/home/lachlan/.local/lib/python3.10/site-packages/pillow.libs/libpng16-58efbb84.so.16.43.0": 281913,
+      "/home/lachlan/.local/lib/python3.10/site-packages/pillow.libs/libtiff-0a86184d.so.6.0.2": 725697,
+      "/home/lachlan/.local/lib/python3.10/site-packages/pillow.libs/libxcb-b8a56d01.so.1.1.0": 251425,
+      "/home/lachlan/miniconda3/bin/python3.10": 17175144,
+      "/home/lachlan/miniconda3/lib/libbz2.so.1.0.8": 229016,
+      "/home/lachlan/miniconda3/lib/libcrypto.so.1.1": 3287088,
+      "/home/lachlan/miniconda3/lib/libffi.so.8.1.2": 72144,
+      "/home/lachlan/miniconda3/lib/libgcc_s.so.1": 562024,
+      "/home/lachlan/miniconda3/lib/liblzma.so.5.6.4": 218304,
+      "/home/lachlan/miniconda3/lib/libstdc++.so.6.0.32": 13799120,
+      "/home/lachlan/miniconda3/lib/libz.so.1.2.13": 124744,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_bisect.cpython-310-x86_64-linux-gnu.so": 62472,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_blake2.cpython-310-x86_64-linux-gnu.so": 251704,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_bz2.cpython-310-x86_64-linux-gnu.so": 88896,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_contextvars.cpython-310-x86_64-linux-gnu.so": 27008,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_ctypes.cpython-310-x86_64-linux-gnu.so": 548912,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_datetime.cpython-310-x86_64-linux-gnu.so": 580080,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_elementtree.cpython-310-x86_64-linux-gnu.so": 334776,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_hashlib.cpython-310-x86_64-linux-gnu.so": 210608,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_json.cpython-310-x86_64-linux-gnu.so": 163064,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_lzma.cpython-310-x86_64-linux-gnu.so": 145376,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_opcode.cpython-310-x86_64-linux-gnu.so": 29720,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_pickle.cpython-310-x86_64-linux-gnu.so": 537224,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_posixsubprocess.cpython-310-x86_64-linux-gnu.so": 76248,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_random.cpython-310-x86_64-linux-gnu.so": 67328,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_sha512.cpython-310-x86_64-linux-gnu.so": 98040,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/_struct.cpython-310-x86_64-linux-gnu.so": 219400,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/array.cpython-310-x86_64-linux-gnu.so": 231120,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/binascii.cpython-310-x86_64-linux-gnu.so": 122768,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/fcntl.cpython-310-x86_64-linux-gnu.so": 57440,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/math.cpython-310-x86_64-linux-gnu.so": 259288,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/pyexpat.cpython-310-x86_64-linux-gnu.so": 954952,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/resource.cpython-310-x86_64-linux-gnu.so": 50280,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/select.cpython-310-x86_64-linux-gnu.so": 113568,
+      "/home/lachlan/miniconda3/lib/python3.10/lib-dynload/zlib.cpython-310-x86_64-linux-gnu.so": 138024,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/__editable___myshell_openvoice_0_0_0_finder.py": 3408,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/__editable___pocketpolyglot_studio_0_1_0_finder.py": 3442,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/_distutils_hack/__init__.py": 6755,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": 2833617,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0": 250985,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy.libs/libscipy_openblas64_-56d6093b.so": 25021457,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/__config__.py": 5281,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/__init__.py": 22147,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_array_api_info.py": 10381,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/__init__.py": 5612,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_add_newdocs.py": 208755,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_add_newdocs_scalars.py": 12603,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_asarray.py": 3912,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_dtype.py": 10734,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_dtype_ctypes.py": 3718,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_exceptions.py": 5379,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_internal.py": 29164,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_machar.py": 11565,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_methods.py": 9469,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_multiarray_umath.cpython-310-x86_64-linux-gnu.so": 10449209,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_string_helpers.py": 2837,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_type_aliases.py": 3489,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/_ufunc_config.py": 15030,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/arrayprint.py": 64812,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/einsumfunc.py": 52820,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/fromnumeric.py": 143907,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/function_base.py": 19733,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/getlimits.py": 26112,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/memmap.py": 12664,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/multiarray.py": 58137,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/numeric.py": 81726,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/numerictypes.py": 16125,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/overrides.py": 7211,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/printoptions.py": 1063,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/records.py": 36862,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/shape_base.py": 32883,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_core/umath.py": 2093,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_distributor_init.py": 407,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_expired_attrs_2_0.py": 3903,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_globals.py": 3090,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_pytesttester.py": 6325,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_typing/__init__.py": 5047,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_typing/_add_docstring.py": 3995,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_typing/_array_like.py": 5565,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_typing/_char_codes.py": 8786,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_typing/_dtype_like.py": 5964,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_typing/_nbit.py": 632,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_typing/_nbit_base.py": 2880,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_typing/_nested_sequence.py": 2608,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_typing/_scalars.py": 1031,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_typing/_shape.py": 231,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_typing/_ufunc.py": 153,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_utils/__init__.py": 3291,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_utils/_convertions.py": 329,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/_utils/_inspect.py": 7435,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/dtypes.py": 1312,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/exceptions.py": 7838,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/__init__.py": 3226,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_array_utils_impl.py": 1689,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_arraypad_impl.py": 32326,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_arraysetops_impl.py": 39309,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_arrayterator_impl.py": 7186,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_datasource.py": 22729,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_function_base_impl.py": 196038,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_histograms_impl.py": 38762,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_index_tricks_impl.py": 32179,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_iotools.py": 30941,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_nanfunctions_impl.py": 72150,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_npyio_impl.py": 99377,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_polynomial_impl.py": 44294,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_scimath_impl.py": 15691,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_shape_base_impl.py": 39353,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_stride_tricks_impl.py": 18025,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_twodim_base_impl.py": 33864,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_type_check_impl.py": 19220,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_ufunclike_impl.py": 6309,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_utils_impl.py": 23388,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/_version.py": 4854,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/array_utils.py": 130,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/format.py": 36200,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/introspect.py": 2715,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/mixins.py": 7337,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/npyio.py": 62,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/scimath.py": 118,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/lib/stride_tricks.py": 82,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/linalg/__init__.py": 2106,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/linalg/_linalg.py": 114680,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/linalg/_umath_linalg.cpython-310-x86_64-linux-gnu.so": 227657,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/linalg/linalg.py": 584,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/matrixlib/__init__.py": 242,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/matrixlib/defmatrix.py": 30800,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/typing/__init__.py": 5267,
+      "/home/lachlan/miniconda3/lib/python3.10/site-packages/numpy/version.py": 293,
+      "/usr/lib/locale/locale-archive": 8890496,
+      "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache": 27028,
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424,
+      "/usr/lib/x86_64-linux-gnu/libdl.so.2": 14408,
+      "/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0": 121144,
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": 952616,
+      "/usr/lib/x86_64-linux-gnu/libpthread.so.0": 14408,
+      "/usr/lib/x86_64-linux-gnu/librt.so.1": 14624,
+      "/usr/lib/x86_64-linux-gnu/libutil.so.1": 14408,
+      "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf": 343140
+    },
+    "pillow": "10.4.0",
+    "python": "3.10.13",
+    "python_prefix": "/home/lachlan/miniconda3",
+    "third_party_names": [
+      "PIL",
+      "__editable___myshell_openvoice_0_0_0_finder",
+      "__editable___pocketpolyglot_studio_0_1_0_finder",
+      "_distutils_hack",
+      "cffi",
+      "defusedxml",
+      "numpy"
+    ],
+    "torch_loaded": false
+  },
+  "timings": {
+    "bag": {
+      "splits": {
+        "dev": {
+          "fresh_process_s": 0.7710624346509576,
+          "load_s": 0.6224214639514685,
+          "predict_s": 0.03528175409883261,
+          "rss_kib": 262256,
+          "warm_s": [
+            0.018432481214404106,
+            0.01875294651836157,
+            0.018800820223987103
+          ]
+        },
+        "test": {
+          "fresh_process_s": 1.0132078770548105,
+          "load_s": 0.7405913127586246,
+          "predict_s": 0.16038395185023546,
+          "rss_kib": 262348,
+          "warm_s": [
+            0.14412379451096058,
+            0.14544221479445696,
+            0.14386301394551992
+          ]
+        }
+      },
+      "warm_load_s": 0.5751808043569326
+    },
+    "ordered": {
+      "splits": {
+        "dev": {
+          "fresh_process_s": 0.8130113957449794,
+          "load_s": 0.6617636419832706,
+          "predict_s": 0.03385875094681978,
+          "rss_kib": 259140,
+          "warm_s": [
+            0.025789731182157993,
+            0.027053633704781532,
+            0.02425569761544466
+          ]
+        },
+        "test": {
+          "fresh_process_s": 0.7701478125527501,
+          "load_s": 0.6327467318624258,
+          "predict_s": 0.021688899025321007,
+          "rss_kib": 259164,
+          "warm_s": [
+            0.012748717330396175,
+            0.0180956507101655,
+            0.012443874962627888
+          ]
+        }
+      },
+      "warm_load_s": 0.8428585864603519
+    },
+    "plain": {
+      "splits": {
+        "dev": {
+          "fresh_process_s": 0.8070047982037067,
+          "load_s": 0.6327225510030985,
+          "predict_s": 0.04555664677172899,
+          "rss_kib": 245752,
+          "warm_s": [
+            0.020005361177027225,
+            0.02074511256068945,
+            0.01986816991120577
+          ]
+        },
+        "test": {
+          "fresh_process_s": 1.1786391297355294,
+          "load_s": 0.754381219856441,
+          "predict_s": 0.2783626262098551,
+          "rss_kib": 245776,
+          "warm_s": [
+            0.15098713245242834,
+            0.14767039008438587,
+            0.15126695577055216
+          ]
+        }
+      },
+      "warm_load_s": 0.5461579477414489
+    }
+  }
+}
