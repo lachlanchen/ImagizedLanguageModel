@@ -1,0 +1,57 @@
+{
+  "questions": 96,
+  "articles": 45,
+  "qwen_calls_avoided": 12,
+  "arms": {
+    "native": {
+      "exact": 50,
+      "f1": 0.6695402687590187,
+      "seconds": 0.8741079699248075,
+      "median_ms": 8.623882662504911
+    },
+    "qwen": {
+      "exact": 40,
+      "f1": 0.5314950640318288,
+      "seconds": 14.0844392105937,
+      "median_ms": 119.58829453215003
+    },
+    "hybrid": {
+      "exact": 45,
+      "f1": 0.5752450640318288,
+      "seconds": 13.156043714378029,
+      "median_ms": 122.73807008750737
+    }
+  },
+  "comparisons": {
+    "exact": {
+      "delta": 0.052083333333333336,
+      "ci": [
+        0.01020408163265306,
+        0.10869565217391304
+      ]
+    },
+    "f1": {
+      "delta": 0.04374999999999999,
+      "ci": [
+        0.00627341029869892,
+        0.09666830065359476
+      ]
+    },
+    "speedup": {
+      "ratio": 1.0705679850547352,
+      "ci": [
+        1.0113659423861274,
+        1.1461434057397586
+      ]
+    }
+  },
+  "qualified": true,
+  "first_exact_gain": "5728ef8d2ca10214002daac6",
+  "first_exact_loss": null,
+  "native_routed_exact": 11,
+  "qwen_on_native_routed_exact": 6,
+  "peak_allocated_bytes": 1268354560,
+  "device": "NVIDIA GeForce RTX 4090 D",
+  "reservation": "b4705b122e0b7bb6b8a4de38945c3ff6981da470315bbc48ab715cc27982744d",
+  "outputs": "81726925389166c95d471cbeb12af39f5a8146b2d3d6b57ec9fe4a0918cb101f"
+}

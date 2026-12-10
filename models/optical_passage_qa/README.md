@@ -13,6 +13,10 @@ python -m scripts.answer_optical_passage_qa \
 
 This produces **Lisbon**. The same passage with the second question yields **1822**. Either input can instead use `--passage-text` or `--question-text`. Typed input is rendered to pixels before inference. For image input, use a row-major grid of monochrome 32 × 32 cells, one cell per glyph, with blank cells between English words. The validated rendering uses the repository’s Noto Sans face. The limits are 192 passage words, 32 question words and a 16-word answer. The model always selects an interval. Unanswerable questions, natural camera images and arbitrary typefaces require separate validation.
 
+### Answer multiple questions
+
+For several questions about the same image, `python -m scripts.read_page_questions` prepares the passage once and writes a PNG for each answer. With a single question, the native route in `python -m scripts.answer_page_with_fallback --mode native` also returns the selected text for the supported typeface. An optional `--mode hybrid` uses Qwen3-0.6B on low-confidence reads. [Two-question example and CPU timings](../../references/visual_page_reuse_result.md) · [Per-route accuracy and GPU timings](../../references/visual_reader_fallback_result.md)
+
 ### Reproduce the experiment
 
 The data pipeline consumes the official SQuAD 1.1 training and development JSON files. Save the files at `data/raw/visual_semantic_teacher/squad_train.json` and `data/raw/squad_v1.1/dev-v1.1.json`. The script verifies both hashes. The regression check on MiniLM uses revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. Its config, tokenizer and model.safetensors belong in `data/raw/visual_semantic_teacher/minilm/`. The released qualification result selects direct supervision. [SQuAD files and CC BY-SA 4.0 attribution](https://rajpurkar.github.io/SQuAD-explorer/) · [Pinned MiniLM release](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41)
