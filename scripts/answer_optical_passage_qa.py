@@ -73,6 +73,7 @@ def answer(net, encoder, passage, question):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", type=Path, default=RELEASE, help="Reader checkpoint directory")
     for name in ("passage", "question"):
         inputs = parser.add_mutually_exclusive_group(required=True)
         inputs.add_argument("--" + name, type=Path)
@@ -89,7 +90,7 @@ if __name__ == "__main__":
         )
 
     result, bounds = answer(
-        *load(),
+        *load(folder=args.model),
         pixels(args.passage, args.passage_text),
         pixels(args.question, args.question_text),
     )

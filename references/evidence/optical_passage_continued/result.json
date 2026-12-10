@@ -1,0 +1,94 @@
+{
+  "primary": {
+    "questions": 5511,
+    "articles": 47,
+    "exact": [
+      2705,
+      2776
+    ],
+    "f1": [
+      0.6092467741664422,
+      0.6208136461549476
+    ],
+    "exact_ci": [
+      0.003262042775238896,
+      0.022502757032459995
+    ],
+    "f1_ci": [
+      0.0036171235834238803,
+      0.019357013455019348
+    ]
+  },
+  "dev": {
+    "questions": 6389,
+    "articles": 48,
+    "exact": [
+      3114,
+      3206
+    ],
+    "f1": [
+      0.6060822571542009,
+      0.6183123173330969
+    ],
+    "exact_ci": [
+      0.004769624465201195,
+      0.0237019152842957
+    ],
+    "f1_ci": [
+      0.004274046362120819,
+      0.019825294206318133
+    ]
+  },
+  "reserved": {
+    "questions": 1957,
+    "articles": 20,
+    "exact": [
+      872,
+      876
+    ],
+    "f1": [
+      0.5977761973541666,
+      0.5990355743218497
+    ],
+    "exact_ci": [
+      -0.011545202057917868,
+      0.016922091258974162
+    ],
+    "f1_ci": [
+      -0.007952591402393924,
+      0.009903834818122296
+    ]
+  },
+  "qualified": true,
+  "cpu_median_ms": {
+    "original": 31.6443988122046,
+    "continued": 31.59066429361701
+  },
+  "cpu_reproduced": {
+    "original": 32,
+    "continued": 32
+  },
+  "first_gain": {
+    "id": "573314e3d058e614000b56f0",
+    "question": "What archdiocese is Warsaw the seat of?",
+    "old": "right bank",
+    "new": "a Roman Catholic",
+    "references": [
+      "Roman Catholic",
+      "Roman Catholic",
+      "Roman Catholic"
+    ]
+  },
+  "first_loss": {
+    "id": "57332e48d058e614000b5764",
+    "question": "When did the Warsaw Uprising begin?",
+    "old": "1 August 1944",
+    "new": "July 1944",
+    "references": [
+      "August 1944",
+      "the Red Army was nearing the city",
+      "1 August 1944"
+    ]
+  },
+  "decisions_sha256": "7748862fc60da327be4717748a04bb34c3065eb219c5dd55add9e17f384b3fb3"
+}
