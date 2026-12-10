@@ -5,6 +5,7 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
+import sqlite3
 from tempfile import TemporaryDirectory
 import torch
 
@@ -17,6 +18,18 @@ from scripts.write_pictured_origin_prose import load
 
 def lookup_page(character, entry, database):
     entries = rows(headword=character, database=database)
+    if not entries and len(character) == 1:
+        # Preserve exact headword precedence. Match only spellings that the
+        # catalogue explicitly attaches to this particular entry.
+        sql = """SELECT headword, entry_id FROM entry
+                 WHERE json_extract(fields,'$.traditional') = ?
+                    OR json_extract(fields,'$.simplified') = ?
+                 ORDER BY headword, entry_id"""
+        uri = Path(database).resolve().as_uri() + "?mode=ro"
+        with sqlite3.connect(uri, uri=True) as db:
+            aliases = db.execute(sql, (character, character)).fetchall()
+        for headword, eid in aliases:
+            entries.extend(r for r in rows(headword=headword, database=database) if r["entry"] == eid)
     if entry:
         entries = [r for r in entries if r["entry"] == entry]
     if not entries:
@@ -25,20 +38,24 @@ def lookup_page(character, entry, database):
             + (f" with id {entry}" if entry else "")
         )
     if len(entries) > 1:
-        choices = ", ".join(r["entry"] for r in entries)
-        raise ValueError(f"Choose one entry for {character!r} with --entry: {choices}")
+        choices = ", ".join(f"{r['head']} ({r['entry']})" for r in entries)
+        raise ValueError(f"Choose a catalogue headword with --character and entry ID with --entry: {choices}")
     r = entries[0]
+    headword = r["head"]
     vals = values(r)
     order = sorted(
         (j for j, v in enumerate(vals) if v is not None),
-        key=lambda j: sha256(f"{character}|key|{j}".encode()).digest(),
+        key=lambda j: sha256(f"{headword}|key|{j}".encode()).digest(),
     )
     image = pack_page(
-        pixels(character), [pixels(KEYS[j]) for j in order], [vals[j] for j in order]
+        pixels(headword), [pixels(KEYS[j]) for j in order], [vals[j] for j in order]
     )
-    return image, dict(
-        headword=character, entry=r["entry"], specimens=r["labels"], meaning=r["gloss"]
+    info = dict(
+        headword=headword, entry=r["entry"], specimens=r["labels"], meaning=r["gloss"]
     )
+    if character != headword:
+        info["requested_character"] = character
+    return image, info
 
 
 def main():
