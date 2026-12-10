@@ -15,3 +15,18 @@ Between 4–7 and 128–255 preceding tokens, the network's test lead rose by 0.
 Newlines can occur within source records. The test array touched 260 original records and contained 605 newline tokens. Using the recorded document starts instead gives gaps of 1.2451 and 2.5227 bits per token in the same two bins. A separate recount verified all 20 newline-bin counts and paired means across development and test and checked both prediction archives against their original digests. The network-only and paired tables use the same predictions. [Boundary sensitivity and input digests](evidence/gap_by_position_held_out/setting_B_e79_24_recount.json) · [Recount code](../scripts/check_held_position_table.py)
 
 The result motivates testing what a visual writer retains from earlier pictured language. In the usage-to-gloss task, a learned word and frame can express only 81 of 408 attached definitions. A shortlist of source-supported glyphs could guide an open decoder that retains probability for every glyph it can otherwise generate. The test of that design is whether it produces more complete, supported answers when the pictured usage changes. Token prediction alone cannot determine that outcome. [Gloss capacity](usage_planner_capacity_result.md) · [Masked writing outcomes](visual_usage_planner_assessment_result.md)
+
+## Frozen learner with 2²⁵ table cells
+
+On 65,535 test targets, the network averaged 2.7866 bits per token and the counting learner averaged 4.9190 after 339,389,076 training tokens. The passage-position analysis retained 46,080 test targets. [Development and test tables](evidence/gap_by_position_held_out/setting_B_e79_25.json)
+
+Each entry below gives learner minus network in bits per token. Parentheses give the 95% interval from resampling newline-delimited segments within the bin.
+
+| Split and passage boundary | 4–7 preceding tokens | 128–255 preceding tokens |
+| --- | ---: | ---: |
+| Development, newline | 1.4917 (1.3314–1.6503) | 2.2475 (2.0754–2.4086) |
+| Development, source record | 1.1019 | 2.1806 |
+| Test, newline | 1.6809 (1.5298–1.8432) | 2.3710 (2.2367–2.5144) |
+| Test, source record | 1.0544 | 2.3854 |
+
+The independent recount verified 20 newline bins across both splits. The test targets covered 260 original source records. Longer bins select passages that continue to those positions. [Source-record sensitivity and input digests](evidence/gap_by_position_held_out/setting_B_e79_25_recount.json)
