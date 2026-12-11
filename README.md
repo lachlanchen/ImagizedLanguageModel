@@ -2,6 +2,12 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+## Historical glyphs and bilingual reading
+
+Type a character or upload modern ink. The EquiSymbol subproject draws six historical forms in the browser and shows the corresponding catalogue specimens. In the live screenshot a model reading the pictured entry for 雀 wrote its Shuowen wording and the English gloss *sparrow*. It returned both requested fields on 9 of 24 held families, up from zero before a single-GPU update on 803 entries. The full chat runs in your own runtime. [Try the glyph model](https://lachlan.lazying.art/EquiSymbol/glyphs/?char=雀) · [Open the chat notebook](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb) · [Results and limitations](https://github.com/lachlanchen/EquiSymbol/blob/ede84df4366143b917eb95e344a072ac0d134b30/references/historical-glyph.md)
+
+[![Live EquiSymbol desk reading 雀](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/ede84df4366143b917eb95e344a072ac0d134b30/evidence/multimodal/historical-glyph/bilingual/browser.png)](https://lachlan.lazying.art/EquiSymbol/glyphs/?char=雀)
+
 The seal-script reader takes a cropped character image and returns its matched historical form and Xu Shen’s dictionary entry. On 1,386 headwords held out by family, it recovered 893 exact opening definitions with a separate reference atlas, compared with 382 using fixed optical features. Its first test gain recovered 禠 and 福也. [Run the reader](models/seal_gloss_reader/README.md) · [See the original crop and match](models/seal_gloss_reader/examples/si.html) · [Results and limitations](references/seal_gloss_reader_result.md)
 
 From the pictured clause 向聲。 and spelling 時亮 for 尚, ILM wrote **時亮切。十部。**, exactly matching Duan Yucai’s note. It matched 42 complete notes on 891 development clauses with references. All 42 give pronunciations. On 元 it wrote a pronunciation where the clause explained the meaning. [See both original outputs and run the writer](models/duan_spelling_program/examples/README.md)

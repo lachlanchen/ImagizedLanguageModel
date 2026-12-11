@@ -1,5 +1,11 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
+## 体验历史字形与字书问答
+
+输入一个字或上传现代字形，浏览器会生成六类历史字形，并列出已有的馆藏实例。截图里，同一个视觉语言主干读了「雀」的资料页，写出《说文》原文和英文 *sparrow*。用 803 张页面单卡训练后，同时读对两项的从 0/24 提高到 9/24。完整问答在自己的运行环境中执行。[打开字形研读室](https://lachlan.lazying.art/EquiSymbol/glyphs/?char=雀) · [运行视觉对话](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb) · [实验与限制](https://github.com/lachlanchen/EquiSymbol/blob/ede84df4366143b917eb95e344a072ac0d134b30/references/historical-glyph.md)
+
+[![研读室真实回答「雀」](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/ede84df4366143b917eb95e344a072ac0d134b30/evidence/multimodal/historical-glyph/bilingual/browser.png)](https://lachlan.lazying.art/EquiSymbol/glyphs/?char=雀)
+
 输入“尚”条的字形图像“向聲。”和反切用字“時亮”，ILM 写出了 **時亮切。十部。**，与段玉裁的注文完全一致。开发集中有注文可核对的 891 条原文里，模型完整写对了 42 条，都是注音。遇到解释字义的“元”条，它也给出了注音，答非所问。 [查看两份原始输出并运行模型](../models/duan_spelling_program/examples/README.md)
 
 这个 696,309 参数的模型用 28,469 条英文词源记录训练，读取图片中的问题和资料，直接输出答案图像。测试时分别替换前身词和来源语言，240 个未参与训练的词族中有 237 个在四种页面上都写出了两个值并自行停止。按预定顺序检查前 12 个回答，有 9 个添加了缺乏依据的细节。可在 CPU 上运行。 [运行模型](../models/pictured_origin_prose/) · [PDF](../publication/ilm-nature/manuscript.pdf)
