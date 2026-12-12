@@ -1,0 +1,126 @@
+{
+  "script": "9f1b3b531c631231c0c80d455cb15ecf3c910b7d1d02c900d60edb107bc21a18",
+  "native": "f0150363c1e373e9f57442aac7d10501bccdcbadf57625f21ebd9c521a0a41a9",
+  "pins": {
+    "references/evidence/shuowen_open_choice": "9bc5f85ef4601cc697823a11f76e358aa6f94b360b3e432c3d1e9ed55e6fdf0e",
+    "references/evidence/seal_radical_choice": "fbf30c28bb76c268b3adda5f0614434c80555367e1ddb4174dbab9afac8497d8",
+    "references/evidence/shuowen_physical_escape_score": "de5d59d6e646b7b5c685e2a3d61cd305fa2ba86c997e4a85c1122fa8acd0b549",
+    "references/evidence/shuowen_physical_transfer": "4630a4baaf6e4e5dc67df32295d7b1c8ad3c01fdaad0c066c74657b1e21b2319"
+  },
+  "comparisons": {
+    "dev": {
+      "earlier_pairs": 339,
+      "families": 40,
+      "choices": 100,
+      "answers": 200,
+      "ballot_cells": 128,
+      "cli": {
+        "correct": {
+          "bits": [
+            [
+              8224.901412097981,
+              21.339430269539584
+            ],
+            [
+              8229.901067187484,
+              22.541511601064464
+            ]
+          ],
+          "exchanged_minus_intact_bits": 3.797573757978114,
+          "decision": "intact",
+          "source": [
+            "51aeefa1456f36a0e01f7f2eb2b8269720f3f09eb6cf91816d55b820f1c14b10",
+            "8381273d68fca452c4650a0f72444ae72e78ac5b55aa532cf320e41008de04bf"
+          ],
+          "opening": [
+            "34031e2a0dbb92ad026c85cd304b62a8c129bdd42fae40d46034483e49f786a1",
+            "ccb6ffecf6a5d4377e620688538463978b54739bea8a5dae6d838b58273f054d"
+          ]
+        },
+        "incorrect": {
+          "bits": [
+            [
+              8217.414657436946,
+              10.548840590827972
+            ],
+            [
+              8211.003827837047,
+              4.181934890011686
+            ]
+          ],
+          "exchanged_minus_intact_bits": -0.043923899083157636,
+          "decision": "exchanged",
+          "source": [
+            "a20b13e0509c9927c78448104d59d9249b16010bcd9b497913524ceaba80f633",
+            "0b42284229fdcdbb48902b6000dd93d1d80f545c1182474edf202365c790abcb"
+          ],
+          "opening": [
+            "7a7543b5e16e564b96e48eebbb0c52e64e273f32ffa9616c49ce017ee80a58ed",
+            "efe1af31cd3458df05bc00f298f9a56a270653422d0a50ad9142342ce9d7c8ee"
+          ]
+        }
+      }
+    },
+    "test": {
+      "earlier_pairs": 353,
+      "families": 41,
+      "choices": 100,
+      "answers": 205,
+      "ballot_cells": 128,
+      "cli": {
+        "incorrect": {
+          "bits": [
+            [
+              8227.968668529078,
+              15.619831664988594
+            ],
+            [
+              8228.858738224886,
+              16.903144248774936
+            ]
+          ],
+          "exchanged_minus_intact_bits": -0.39324288797829077,
+          "decision": "exchanged",
+          "source": [
+            "d31b04bf0eaaba50e88f518a2fe91fc019f2a36503c9b72e56b5b36e1727c6ee",
+            "75ea329a968948067896716e19deaa160ce3cc6b5b66cb33546b145821afb1b8"
+          ],
+          "opening": [
+            "43fae4a6f67b2d835a0eaa4fb53bf8f6e4f7c2ed8de65b9cb0b0f48cc8f98665",
+            "0a6e1bdbd5a44c43d832ba6393982d5c0a010480d114fa10db2d5b7f649eb62d"
+          ]
+        },
+        "correct": {
+          "bits": [
+            [
+              10.055356128649915,
+              23.987336192452698
+            ],
+            [
+              20.86241890666296,
+              13.104669496129382
+            ]
+          ],
+          "exchanged_minus_intact_bits": 21.68972947433636,
+          "decision": "intact",
+          "source": [
+            "6787bd814d10f1c5851576ae0d209ba7a3d5cfc21e91263443bf06e2a5dff275",
+            "a90fefd076a3bbfca6a3144aeae09e03c687c477f0cbfb10e1c8d46d3ea81dc5"
+          ],
+          "opening": [
+            "0e8aac4259d5928e6c98fec254e8501fd69b63b9ea65342610b7c8c419c93cd9",
+            "7858e3caaa9af70c83089b2d93d0b06cd7fd5e40cd3802e0ecef4701a5dfda37"
+          ]
+        }
+      }
+    }
+  },
+  "seconds": 2.9073480665683746,
+  "resources": {
+    "cpu.max": "100000 100000",
+    "memory.max": "2147483648",
+    "memory.peak": "188264448",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0"
+  }
+}
