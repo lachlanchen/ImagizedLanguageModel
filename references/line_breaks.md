@@ -1,0 +1,19 @@
+# Which line layouts survive visual encoding?
+
+Suppose a detector has already located \(n\ge 1\) glyphs. Keep the payload and all optical choices fixed. Vary only the \(n-1\) yes/no decisions about starting a new row. The [line-aware input layer](https://github.com/lachlanchen/EquiSymbol/blob/f4464aec/guides/lines.md) represents each hard break by one visual mark \(m\). An interior glyph has a gap on each side. Equality here means equality of width, height and every RGBA value after any optical matching. In particular, a literal arrow may look similar to \(m\) without being equal.
+
+**Exact criterion.** All \(2^{n-1}\) layouts give different visible tapes if and only if **no interior glyph is equal to \(m\)**. Either endpoint can be equal to \(m\).
+
+For \(n=1\) there is only one layout. Otherwise remove the common first glyph. At each interior glyph, encountering \(m\) first identifies a break whenever that payload glyph differs from \(m\). Consume the optional mark and the glyph and continue. The length of the remaining suffix distinguishes the last gap. Conversely, if a payload cell equals \(m\), moving a lone break from just before to just after that cell leaves the same two consecutive copies of \(m\). This constructs different layouts with identical pixels even if every other glyph is unique.
+
+This is an input constraint. If every layout requires its own answer, a deterministic writer looking only at a flat tape can satisfy at most one member of the family. A representation able to keep all layouts distinct needs at least \(2^{n-1}\) states for this one payload. When the criterion holds, there exists a readout on the visible streams for any specified set of layout-dependent answers. Existence establishes neither learnability at a given parameter budget nor accurate line detection.
+
+## Counting the ambiguity on a given page
+
+Group neighboring gaps whenever the payload glyph between them is exactly \(m\). A group of \(k\) gaps then contains \(k-1\) literal marks. Inserting \(r\) new breaks gives the same run of \(k-1+r\) marks for every choice of those \(r\) gaps. Fixed endpoint marks add a constant. Consecutive groups are separated by a non-mark payload cell, so the runs can be measured separately. Thus the number of distinct visible streams is \(\prod_j(k_j+1)\). The number of layouts that produce the particular observation is \(\prod_j {k_j\choose r_j}\). With one interior return mark and two gaps there are four layouts but only three streams. Seeing one added break then leaves two possible placements, while seeing zero or two leaves just one.
+
+The implementation returns both counts, along with the payload positions of the marks and the detected boundaries. It groups gaps in one pass and uses arbitrary-precision integers. Keep the original scene to retain the geometry. Even if two tapes collide, the inserted mark has no source box, and the original image crop still has its own rectangle. The neural writer receives anonymous ink without that side information.
+
+## Scope of verification
+
+[LineBreaks.lean](../formal/ilm_theory/IlmTheory/LineBreaks.lean) checks eight declarations covering the two-or-more-cell criterion, a collision witness, the state lower bound, existence of a readout and the flat ceiling. The [scoped audit](evidence/line_breaks/axioms.txt) uses Lean 4.12. The product formulas above are a combinatorial derivation checked against the actual layer by enumeration. The [test](https://github.com/lachlanchen/EquiSymbol/blob/f4464aec/tests/test_layout_stream.py) crosses every binary payload of length one through six with every pattern of breaks. All 2,730 cases match. This is a test of encoding, separate from the [paired translation experiment](https://github.com/lachlanchen/EquiSymbol/blob/f4464aec/evidence/stream-v1/page-encoder/writing/glyph-law/student/layout/protocol.md).
