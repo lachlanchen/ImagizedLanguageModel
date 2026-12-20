@@ -1,0 +1,13 @@
+\pageheading{How much of the reader can we remove?}
+\displayfigure{Computing_with_four_letters_at_a_time.pdf}{Faster selection comes with a loss in accuracy}{\textbf{a}, Counts of exact answers on 903 additional MLQA articles and on the earlier paired questions in mixed type. Each entry counts questions. Erasure preserves question length. \textbf{b}, Median time for each of five timed sweeps divided by 64 individual requests, after warmup. The CPU used one core. Caching reuses the passage measurements. Timings include selection and returning the pixels and their addresses. They exclude segmentation. \textbf{c}, The Chinese timing example. The full reader identifies the East China Sea. The compact model copies a clause about the river's course instead.}
+\begin{multicols}{2}
+\section*{Groups of four}
+The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/page-encoder/glance}{compact reader} measures each glyph on a $16 \times 16$ grid. Two shared attention blocks make three passes over groups of four. Moving the boundaries by two cells in the middle pass lets neighbours meet across the initial partitions. The final layer scores intervals at the original resolution. At 0.94\% of the full parameter count, exact accuracy on the additional articles fell by 23.3 percentage points in English and 6.6 in Chinese (95\% paired intervals 17.9--28.6 and 4.0--9.3).
+
+Blanking the question reduced the compact reader from 109 to 18 correct answers among 374 English requests, and from 14 to five among 529 Chinese requests. This leaves two distinct conclusions. The smaller network still uses a question. In Chinese it nevertheless misses more than 97\% of the answers.
+\columnbreak
+\section*{Which work became cheaper?}
+On new page inputs, the two PyTorch readers differed in speed by a factor of 67.9 on the CPU and 3.69 on the GPU. Compiling the compact reader for AVX2 raised the CPU ratio to 137.8. With cached pages it fell to 39.9. The compiled version returned the same addresses and pixels as the compact network on all 5,631 supported requests. The compact model's speed therefore preserves its own errors as well as its successes.
+
+We timed whole requests with each system responsible for its own output. A separate interface check started 64 requests from seven representations, including byte sequences, two tokenizations and rendered pictures. All seven routes preserved the 27,574 question and passage cells. The answers also agreed, although just ten intervals were exact. A tokenizer can split the bytes of a character without splitting its visible shape.
+\end{multicols}

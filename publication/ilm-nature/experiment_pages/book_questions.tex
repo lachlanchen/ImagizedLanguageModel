@@ -1,0 +1,13 @@
+\pageheading{Finding the right row can cost the answer}
+\displayfigure{Answering_after_a_reader_opens_a_book.pdf}{What remains after opening the book}{\textbf{a}, Each entry supplied two distinct facts, one requested in each language. Lookup requires opening the right page. Other page uses the next entry. The same entries recur in two print conditions. \textbf{b}, Correct answers out of 256 per bar for facts and 128 per bar for counts. Controls use the other question to select rows for facts and displace the selection for counts. All answers require a stop. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/consultation}{Opening the book} and \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visual-evidence-selection}{choosing rows}.}
+\begin{multicols}{2}
+\section*{What did the page supply?}
+On 512 constructed requests for short values, the same writer gave 35 correct answers alone, 19 with another page and 356 when allowed to consult the collection. The heading reader found 493 entries. Even with the right page in view the writer made 137 errors.
+
+We trained a reader with 1.37 million parameters on 32,768 question images from separate entries. It compares the question with each row heading without seeing the value. The writer sees the title and selected rows, or the full page if none qualify.
+
+\section*{When a crop helps}
+The reader kept the desired row on 482 correct openings. Yet accuracy fell by 4.69 percentage points (95\% interval 0.98 to 8.40, resampling entries). Both the scale of the text and the visible context could change.
+
+On 128 further entries we asked how many drawings the page showed. Correct counts rose from 35 to 80 of 256. All the gains came from the English wording. The Chinese wording always left the full page in view. Each language used a single question form. Only four entries received correct counts in both languages.
+\end{multicols}

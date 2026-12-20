@@ -1,0 +1,13 @@
+\pageheading{Can the reader process the page before the question?}
+\displayfigure{When_the_page_is_read_before_the_question.pdf}{What it costs to delay the question}{\textbf{a}, Each print gives 512 requests on 256 articles. Location requires both boundaries. Spelling accepts the answer anywhere. Pair requires two correct locations in one article. \textbf{b}, Median times for opening the page and answering two questions on one RTX 4090 D. Ratios divide Qwen3-VL-2B-Instruct time by cached Page time, first for median sessions and then for complete passes. Ended retains pages where Qwen completed both answers without reaching the length limit.}
+\begin{multicols}{2}
+\section*{When to compare the pictures}
+A page read once might serve many questions. We took five of Bound's six layers and trained three readers on the same 335,002 questions for three passes. Joint let the two pictures interact throughout. Page processed them separately for three layers, delaying visual matches and changing the position information. Predict also learned to anticipate the shared and question-dependent parts of a teacher's state.
+
+On 128 English comments and 128 Chinese stories, Page lost 18 spellings to Joint in sans and 17 in serif. The paired differences were $-3.52$ and $-3.32$ percentage points (95\% intervals $[-6.05,-0.98]$ and $[-6.05,-0.59]$, resampling articles by collection). Predict gained one pair in sans and lost one in serif relative to Page.
+
+\section*{A misleading speed ratio}
+Page had 18.74 million learned entries. Storing its early representations cut the second answer time, but opening the page took more than half the session. Over full passes the time ratio exceeded 100. It fell below 62 when we removed capped replies. Page selects a span. Qwen can write beyond it.
+
+The stored implementation reproduced every scan over all four collections. It changed 17 replies, however, and matched the complete record including probabilities to $10^{-5}$ on only four calls. It cannot inherit the accuracy above. The six-layer reader remained faster at 4.82 and 4.93 ms per session. We kept that reader.
+\end{multicols}

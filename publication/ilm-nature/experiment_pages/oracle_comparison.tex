@@ -1,0 +1,13 @@
+\pageheading{How much can a larger visual teacher add?}
+\displayfigure{Matching_oracle_bone_drawings_across_collections.pdf}{Recognizing an oracle-bone drawing in a second collection}{\textbf{a}, We screened \href{https://www.nature.com/articles/s41597-024-03807-x}{HUST-OBC} test drawings against earlier outlines at a foreground Dice score of 0.93. The reader compared each retained drawing with up to five examples per editorial family. The last two columns use the larger example set. They give the number of queries with the right family among the five highest scores and the first-choice accuracy averaged across 1,268 families. \textbf{b}, First-choice gains and losses with intervals from 10,000 paired family resamples (pp, percentage points). \textbf{c}, The first guided model scored 12,480 modern names. The last two columns use a validation cutoff on the compact scores.}
+\begin{multicols}{2}
+\section*{Learning similarity}
+We trained a 1.39-million-parameter reader to match the \href{https://openaccess.thecvf.com/content_ICCV_2019/papers/Tung_Similarity-Preserving_Knowledge_Distillation_ICCV_2019_paper.pdf}{pattern of similarities} between different character identities in the visual encoder of Qwen3-VL. The teacher saw the 249,524 earlier training masks. Its original exposure to these collections is unknown. At inference, adding examples of each sign gained 794 matches. Distillation gained 66 and 68 across two runs.
+
+For each mask we compared its dot products against masks of other identities. The difference between these profiles in the two networks supplied a squared loss with a weight that fell during training. This objective required no new learned weights. The large encoder could be removed afterwards. Neither training run included a HUST-OBC image.
+\columnbreak
+\section*{A sign without a name}
+The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/heritage/oracle/eyes}{example reader} found the right family for 570 of 750 drawings whose names the classifier could never produce. That classifier still offered 144 names for these drawings. Reducing its table to 32 one-byte symbols per name plus shared vectors cost 11 correct readings among 3,316 supported drawings. We keep the original pixels with each guess.
+
+The output can instead be a reference drawing. A curator can add a sign to this collection without retraining a classifier. Our first guided model recovered 3,397 of 4,869 queries with one example per sign and 4,191 with up to five. The gallery and the learned visual representation have different costs. The representation occupies a fixed number of weights. Every additional example requires storage and another candidate comparison.
+\end{multicols}

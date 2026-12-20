@@ -1,0 +1,13 @@
+\pageheading{What is the question about?}
+\displayfigure{Finding_the_title_in_a_question.pdf}{Finding an illustrated article from a visual question}{\textbf{a}, Exact title spans on 102,634 repeated development requests. Gains and losses compare the learned boundaries with one learned query. The two partitions describe title length and original number of fields. \textbf{b}, Each character has English and Chinese requests in both orders of the pictures. Page counts correct articles. Full requires the article, name, pronunciation with tone, both historical pictures in the requested order and a natural stop. All four counts characters satisfying all four requests. Other prose was ungraded.}
+\begin{multicols}{2}
+\section*{One visit per question}
+We gave the reader a single trainable vector in place of its question field. One pass over 2,651,441 visual book requests taught this query to point to the right title in 37.66\% of cases. A vector of zeros gave 16.80\%.
+
+We then trained a 24-channel block to combine local evidence with global attention. We applied the same block five times, doubling the space between local samples at each pass. It scored pairs of endpoints spanning at most 96 marks, using the reader's first projection and the geometry. The score reached 95.42\%. Training used two passes and a new schedule. Neither selector saw the index while choosing its strip of pictures.
+\columnbreak
+\section*{What comes back}
+The new boundaries opened 917 pages in 1,024 requests. They gained 203 complete answers and lost two against one query, a rise of 19.63 points (95\% family interval 15.72 to 23.63). The 8,688 new weights brought the total to 20,740,921. The index and pictures occupy a further 323.45\,MB.
+
+With these boundaries the compact writer matched its given-page successes in English. It lost sixty in Chinese, missing the three-point tolerance. Even with the right page on every request the compact writer fell 71 answers short of the earlier system, which uses a different pointer and a larger writer.
+\end{multicols}

@@ -1,0 +1,17 @@
+\pageheading{Recognising a mark in context}
+\displayfigure{Choosing_between_repeated_marks.pdf}{Which occurrence belongs in the answer?}{\textbf{a}, Exact intervals on 498 English and 705 Chinese MLQA questions and 606 DRCD development questions. Differences (Shared minus each reader) in percentage points have paired 95\% intervals over articles. Drawn counts correct readings from returned pixels at 110,525 hidden positions. Pages has no drawing head. \textbf{b}, DRCD accuracy for the original print and a change of typeface with simplified and traditional forms exchanged in unambiguous pairs. The last two groups retain the 144 questions on 40 articles clear of detected long matches with pretraining.}
+\begin{multicols}{2}
+\section*{What the pictures share}
+We gave a vision model one glyph per patch and kept the features before patch merging. Its language layers saw the same pages as text. Subtracting each repeated picture's mean in each field removed the signal due solely to its identity. We trained a student to predict the remaining variation common to the two views. The student read pictures alone at inference.
+
+Canonical correlation fitted on 43.6 million repeated positions gave 32 pairs of projections. On 4.85 million other positions, mean correlation was 0.231. Rotating one view among repeats brought it to $-0.036$. Position and neighbouring print could both contribute. The student also learnt to predict the pretrained painter's features at masked sites.
+
+The reader ran four visual blocks in six passes, repeating the middle two. It first learnt to reconstruct missing pictures across 3.22 billion positions, then saw 472,448 presentations of questions. After adaptation it restored 45,854 missing marks, down from 57,822.
+\columnbreak
+\section*{Learning to use a question}
+Shared improved on Pages by 219 answers on DRCD but lost 16 on English MLQA. Removing the question left 15 correct on DRCD. The changes persisted on the screened Chinese articles. The screen cannot exclude paraphrases or earlier exposure to development questions.
+
+The matched controls blocked the extra gradient (Direct), displaced the targets among identical marks (Shifted) or used the language signal alone (Text). All three intervals against Shared included zero. When only the question changed and both views kept the same passage coordinates, the mean cosine between feature changes was 0.0024 (95\% interval $-0.0034$ to $0.0088$). Only 29 pages qualified, below the planned 32. Evidence that a picture varies with its context says little about which variation matters for a particular question.
+
+The reader used 16.38 million weights against 40.57 million for Pages, yet its median GPU time per question fell only from 19.40 to 18.32\,ms.
+\end{multicols}

@@ -1,0 +1,13 @@
+\pageheading{What does a tenfold smaller writer retain?}
+\displayfigure{Words_after_a_tenfold_reduction.pdf}{A shorter list of weights need not shorten a reply}{\textbf{a}, File sizes include the visual assets and the spelling projection. Fit covers each writer's measured run, including the teacher computation during Guided training. Shared's row gives its final training stage. Reply time covers all 2,048 translations together after loading. \textbf{b}, Mean character F-score (chrF$_2$) over both directions on OPUS and FLORES with zero for an invalid ending. Input effect is the first score less the score with mismatched sources. \textbf{c}, Counts of correct outputs on five of fourteen retention measures. An illustrated answer must return its required images.}
+\begin{multicols}{2}
+\section*{One drawing head, two students}
+Could the drawing head preserve the larger writer's language in a smaller model? Both students inherited the same pen. Solo learned from the training examples. Guided also tried to reproduce Shared's action probabilities and visual states. At inference both wrote their own glyphs. Each received 34,164,584 presentations, covering 2,004,016,578 decisions in 165,707 updates.
+
+The weight count fell by a factor of 10.24. Files fell by a factor of 4.8. Generation took longer on the translation sample. At the original length limits Guided finished only 578 of 1,024 replies in English and 977 in Chinese. Ending alone did not explain the loss. On the second OPUS sample into Chinese, Guided finished 109 of 112 but scored 0.082 against Shared's 0.283.
+\columnbreak
+\section*{A gain that did not generalize}
+Guidance added 0.0101 to the first mean translation score (paired 95\% interval 0.0061 to 0.0141). We drew 10,000 samples of sentence pairs within collections, keeping both directions together. On 448 further translations the gain was 0.0064 ($-0.0031$ to $0.0161$). Neither student met the retention requirements.
+
+Guided answered 80 more illustrated requests than Shared when the writer itself had to ask for the page. With the page supplied, Guided answered 90 fewer. Guided retained no exact arithmetic answers in either language. The change in weight count affected the use of context as well as the drawing process. We therefore tested whether a smaller writer could use the page representations already computed for reading.
+\end{multicols}

@@ -1,0 +1,13 @@
+\pageheading{Does a reader need the whole article?}
+\displayfigure{Reading_across_an_article.pdf}{Keeping evidence across overlapping views}{\textbf{a}, First uses the opening window. Raw compares unadjusted scores, Local normalizes each window separately and Link aligns them through shared intervals. Zero uses only overlap counts to weight windows. Fit learns these weights. Erase removes the question content. \textbf{b}, Late counts questions with every acceptable answer beyond the first window. Found counts those located by Fit. Gains and losses compare Fit with First across all questions. All and Spelled give correct locations and text. Both counts articles with two correct locations.}
+\begin{multicols}{2}
+\section*{One answer in two places}
+A single quotation can occur in two views of a page. Counting both gives an extra chance to anything printed near a window edge. Each view gets half weight when an interval occurs twice. We add its contributions back together at the original location.
+
+We fitted 2,310 coefficients on 60,564 questions from \href{https://arxiv.org/abs/1611.09830}{NewsQA} to compare views of the same article. On the development side we excluded 34 of 258 candidates after checking for common sequences of 47 characters in 9,258,002 earlier records. The retained articles contained 961--4,096 characters each.
+
+\section*{What was out of reach}
+On supplied glyphs Fit recovered 27 of 126 answers beyond the first window and gained 30 locations overall, or 6.70 percentage points (95\% interval 4.24--9.38). We resampled the 224 articles 10,000 times. Erasing the questions left 28 correct locations. Spelling introduced seven further errors on the sans print and two on serif.
+
+The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/article-scale}{long reader} improved over First in all three formats. The three paired intervals against Link included zero. The benefit of seeing more of the article is clearer than the advantage of fitting weights for that comparison.
+\end{multicols}

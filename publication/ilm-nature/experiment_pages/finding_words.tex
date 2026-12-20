@@ -1,0 +1,15 @@
+\pageheading{Finding the right words on a page}
+\displayfigure{Reading_two_questions.pdf}{Attention can improve without a gain in exact answers}{\textbf{a}, The page and question started as text. Interchanging the lamp counts changed the answer from 54 to 71. \textbf{b}, The first question asks where Li Ming went by train, the second where Wang Fang went. The cities are Wuhan and Suzhou. All marks in \textbf{a,b} are \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/follow-ink/examples}{original browser inputs and outputs} for two preselected demonstrations. \textbf{c}, Batched MLQA test. Location counts questions whose first attention peak touched the start of the answer. Answers counts articles with both strings correct and neither correct after exchanging pages.}
+\begin{multicols}{2}
+\section*{Where to look}
+Two questions can refer to nearby words on the same page. We taught a reader to revisit the image before writing each part of its answer. Both variants added 2.61 million parameters to the same Qwen3-VL-2B backbone and camera. Both saw 3,472 pages from SQuAD and CMRC, twice with typed questions and twice with pictures. Write learned the distribution of the next piece, including when to stop. Follow also predicted the region containing the next piece and its visual representation.
+
+For 121 of 128 English pages and 72 of 82 Chinese pages, Follow gave each question's own first region more mass than its partner's. Its exact answer advantage over Write was $-1.17$ percentage points (95\% article interval $-4.39$ to $2.00$), weighting the two languages equally. Silencing the added visual route gave small changes in either model. An attention mark alone gives weak evidence for the cause of a correct answer.
+\columnbreak
+\section*{One question at a time}
+We retained Write by the \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/follow-ink}{registered rule}. Applied individually to the same articles it passed on 46 English and 12 Chinese pages. The original model passed on none. It did include the target in 98 of 256 English and 10 of 164 Chinese replies. We counted only stopped answers, trimmed the ends and normalised the characters. A longer explanation could fail an exact match.
+
+Across 1,260 requests including typed questions and unrelated pages, Write took 402 s against 1,103 s and used 62 against 193 kJ of whole-board energy. It made 9,269 decisions against 71,468. The saving includes producing shorter replies. These are selected short questions on rendered pages. Performance on long explanations and unfamiliar scans remains uncertain.
+
+Keeping the page live at layer 25 and replaying the other GPU operations reproduced all 1,260 responses and 4,829,357 attention values. On 128 prepared requests, median time across four passes fell from 20.40 to 16.11 s and board energy from 4.33 to 3.85 kJ.
+\end{multicols}

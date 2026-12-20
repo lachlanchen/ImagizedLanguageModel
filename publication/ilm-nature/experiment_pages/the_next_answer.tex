@@ -1,0 +1,14 @@
+\pageheading{Anticipating the answer before writing it}
+\displayfigure{Anticipating_the_answer_before_writing.pdf}{Recognising answers and writing them freely}{\textbf{a}, Each group of bars covers 256 consecutive updates ending at the indicated step. For each of 4,096 training questions Forecast selected from the distinct answers in the update. For each of 2,048 pairs it also chose between the two assignments of the correct answers. \textbf{b}, The same development pages as in the preceding figure. The reader had to write both replies and stop, without supplied answers. The first three rows repeat the earlier measurements. The final column concerns separate book entries. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-ahead}{Training logs and complete comparisons}.}
+\begin{multicols}{2}
+\section*{An answer as a prediction target}
+Changing a question should change the intended answer. We asked whether the reader could anticipate that answer before the first stroke. Following the idea of prediction in representation space in \href{https://arxiv.org/abs/2301.08243}{I-JEPA} and \href{https://arxiv.org/abs/2512.10942}{VL-JEPA}, we kept the writing loss and predicted a direction for the future reply.
+
+We encoded 29,837 distinct answers in isolation with 18 frozen blocks. We averaged normalised token states, subtracted their training mean with one vote per request, and normalised again. A two-layer predictor read the last state of each prompt. We scored each distinct answer by cosine similarity divided by 0.07 and added one tenth of the negative log probability of the correct reply. Changing 368 later input positions left all 16 checked predictions unchanged.
+\section*{What the predictor learnt}
+The correct assignment beat its reversal in 15,624 of 16,384 training pairs. If each request assigns probabilities $p$ and $q$, respectively, to its own answer, $pq>1/4$ suffices. Indeed $p+q>1$ and hence $pq>(1-p)(1-q)$. This certified 9,737 assignments.
+
+Both smaller readers used rank eight in the same ten blocks. Forecast matched Prediction on passage pairs in total, gaining nine and losing nine. On entries it lost 9.38 percentage points (paired 95\% interval $-18.75$ to $-1.56$). Neither smaller reader met the translation and page requirements together.
+
+The two fits took 525 and 534 seconds on the same GPU. Making the targets and checking the predictor took a further 17 seconds. At inference we discarded the predictor and its targets. Cutting the update from 6.23 to 1.56 million parameters reduced the count including the frozen reader by only 0.219\%.
+\end{multicols}

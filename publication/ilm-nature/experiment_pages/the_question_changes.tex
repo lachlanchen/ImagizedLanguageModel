@@ -1,0 +1,14 @@
+\pageheading{What changes when the question changes?}
+\displayfigure{Reading_two_questions_from_the_same_picture.pdf}{Writing answers from a pictured request}{\textbf{a}, Paired counts passages with two correct answers out of 256. Loss counts those with distinct replies which both lost credit after exchanging the page. Books counts both correct on 64 dictionary pages. Translation gives mean sentence chrF$_2$ into Chinese (178) and English (251). Charts and science each use 24 test questions. \textbf{b}, Original page, question and answer images from a separate browser test with Prediction. Both railway notes accompany the first exact miss.}
+\begin{multicols}{2}
+\section*{Two ways to teach a reader}
+We retained the visual interface and used the pretrained Qwen3-VL-2B-Instruct. Each writer emitted a sequence of glyphs and piece boundaries. The recurrent input was the code recovered from these marks. This path leaves the pretrained embedding table intact. On 32,768 requests we trained 6.23 million weights through the last ten layers. All 2.13 billion original parameters remained in use. Caching the preceding states took 29.5 minutes on one RTX 4090 D. Each fit took a further nine minutes.
+
+Answers trained on the replies. Prediction also learned to reproduce the change in representation when we changed a question or source. A frozen reader saw the corresponding words where available. For the two differences $x$ (picture) and $y$ (direct), we added $0.12\|x-y\|^2/(0.04+\|y\|^2)$ to the loss. Even an exact match permits a common bias towards a wrong answer. We therefore required two correct replies.
+
+\href{https://arxiv.org/abs/2301.08243}{Assran and colleagues} predict representations of hidden image regions. \href{https://arxiv.org/abs/2610.39302}{Balestriero and LeCun} ask when predictive training aligns observations of the same scene. We use the typeset question and its spelling as two views, retaining a supervised language loss. Agreement between these views could reflect letter recognition alone. The exchange of pages tests whether the answer depends on what those letters refer to.
+\section*{Dependence on both images}
+Prediction gained 30.1 percentage points on paired passages over the original (95\% interval 24.6 to 35.9). It gained 0.8 points over Answers ($-1.6$ to 3.1). Each supplied 250 exact answers in 512 attempts.
+
+Li Ming's destination follows the change of page. Asked where Omar took the parcel, the reader wrote `baker' for `the bakery'. It answered 14 of 16 questions on these familiar notes exactly. On WMT22 its Chinese to English score fell by 0.0268 (loss 0.0043 to 0.0482). We retained the original general writer. For Prediction, 48 of 52 replies reproduced the complete packet on a separate single call. Prior exposure to benchmark material is unknown.
+\end{multicols}

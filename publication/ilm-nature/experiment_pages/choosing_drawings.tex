@@ -1,0 +1,13 @@
+\pageheading{Why the reader chose a different drawing}
+\displayfigure{Choosing_among_pictured_answers.pdf}{A correct cut left a choice among four pictures}{\textbf{a}, Both questions had to receive the right picture before and after the answers traded places. \textbf{b}, Cut counts requests where an exact cut was available and Hit requires identical ink at the correct location. Columns 1 and 2 compare the original and learned cuts. Erased removes the question content. Other counts selections of the companion answer. Each row represents 256 requests.}
+\begin{multicols}{2}
+\section*{A change of unit}
+Two questions referred to different phrases on a page. We substituted drawings for both phrases, then exchanged the drawings. The original Bound reader returned 29 exact pictures among 1,024 requests on the two prints. Posterior returned 19.
+
+We trained Posterior to add up the probabilities of all original answers that became the same interval on a changed page. Exact returns rose to 304, yet correct locations on intact pages fell from 206 to 185 of 512. Also predicting hidden features of each answer gave 303 exact returns. Both fits succeeded on all four requests in the same nine paragraph and typeface combinations out of 256.
+
+\section*{A choice beyond the cut}
+We added two distractors on a second set of paragraphs. Both sets reused previously studied texts. These placements test a sign's role in the passage. They imply no knowledge of historical signs.
+
+With language weights fixed, a \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visual-boundaries}{detector} trained for 16,384 steps made 1,023 of 1,024 cuts available. It added 406,339 entries. Exact returns rose from 304 to 652. Both signs were available in both arrangements for 255 groups. Only 75 passed all four questions. None did after erasure.
+\end{multicols}

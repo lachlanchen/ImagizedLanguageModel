@@ -1,0 +1,15 @@
+\pageheading{When does predicting an answer help a reader?}
+\displayfigure{Reading_the_ends_of_an_answer.pdf}{Matching the appearance of both ends of an answer}{\textbf{a}, Exact source intervals on English and Chinese MLQA and on traditional Chinese DRCD development. Each set contributes equally to the mean. Pages is an earlier large reader trained on fewer sources. The bottom row removes both similarity terms after training. \textbf{b}, Each English (EN) or Chinese (ZH) collection has 128 questions with distinct answers in pairs. Both counts pages with two correct answers. The first three rows change only the small camera's links to pictures in the question. Predict and Pages use the earlier, larger camera. \textbf{c}, Three alternating passes over 64 of these questions on one RTX 4090 D, from the original PNG and question strip through the returned evidence. No page cache.}
+\begin{multicols}{2}
+\section*{From a prediction to a location}
+We asked the \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/answer-prediction}{visual reader} to predict two feature vectors. Each should match the appearance of one end of the answer in a clean print. A moving average of the local encoder read the passage without the question. The training labels selected the target positions. At inference the reader adds four times each cosine similarity to its interval score.
+
+Each 386,084-parameter reader learned from the same 87,966 questions. Predict gained 2.59 points over stopping the prediction gradient (95\% paired interval 0.65 to 4.51) and 1.93 over shifting the targets by half a passage (0.10 to 3.77). Most of the gain came from DRCD. Repeated development sets and one initialization limit generalization.
+\columnbreak
+\section*{What the prediction cannot fix}
+On 500 of 1,809 questions, a \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/answer-prediction/capacity}{bound on the scores} ruled out every accepted location under any pair of unit predictions with the other terms fixed. The reader needed to learn better contextual scores.
+
+On uncut print an 18,870-weight camera used the question as a small alphabet. Linking crops to their matching question pictures gained 27 answers over using the crops alone. Feeding the camera the other question while the reader kept the correct one cost 11 answers. The advantage came from English.
+
+Pages had 101 times as many weights as the complete Linked system. It took 1.36 times as long and got 111 more answers right. Both visual recognition and contextual reasoning therefore enter the cost of a useful reader.
+\end{multicols}

@@ -1,0 +1,13 @@
+\pageheading{What counts as the right answer?}
+\displayfigure{Exact_answers_and_locations.pdf}{A short reply and a correct quotation measure different skills}{\textbf{a}, Share of 172 pictured English questions answered exactly or with the reference anywhere in a completed reply, including exact answers. Brief adds the same request for a short span to both readers. \textbf{b}, Question counts followed by article counts. Both requires two exact replies. Strict also requires losing both after substituting the page. \textbf{c}, Joint results for the ordinary writer and an independent region selector on all 86 articles.}
+\begin{multicols}{2}
+\section*{When brevity matters}
+Did the trained reader simply learn to be brief? We asked each model to copy the shortest continuous passage answering the question. We used 86 additional MLQA articles with two questions each. Every input was a picture of printed text. The unmodified reader now matched 31 answers and included the right words in a further 111. Write matched 106 answers and included the words in another 27. Many replies with the right words therefore failed the short-answer test.
+
+With this instruction Write gained 26 strict articles and lost none, an advantage of 30.23 percentage points (95\% paired interval 20.93 to 39.53). Adding the instruction to Write itself gained five and lost three. We kept its ordinary prompt. No reader passed a strict pair on six additional Spanish or nine German articles. No further Chinese articles qualified.
+\columnbreak
+\section*{The words in their original setting}
+A separate model with 262,144 weights predicts a region from the prompt and the page states after 18 language blocks. It chooses the three by seven cell window with greatest estimated probability. We required each cut to cover half its answer's character area and more than the other cut covered of the same answer.
+
+On average the window covered 4.51\% of the page and 62.67\% of the answer, compared with 5.22\% expected coverage of the answer at random. It contained the entire answer in 56 of 172 cases. Only 39 articles passed both region tests. Predicting a mean visual representation instead located both answers on 35. The two \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/asked-to-copy}{measurements} together leave 37 articles without either success. Pretraining exposure is unknown.
+\end{multicols}

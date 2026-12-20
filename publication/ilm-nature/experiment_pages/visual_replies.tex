@@ -1,0 +1,15 @@
+\pageheading{A drawing in the answer}
+\displayfigure{Selecting_a_title_and_returning_the_original_picture.pdf}{A page choice can determine the entire answer}{\textbf{a}, With the intended article in view, an answer requires the name, pronunciation and two specified historical forms in order. The next two columns require a numbered quotation, then restrict the quotation to an account of origin or construction. \textbf{b}, A second set asks about two orders of forms. A compact reader requests an article once per question. Either it or the Qwen language network with the compact sensors can write from that article. Credit requires the quotation. \textbf{c}, In a separate intervention we changed the illustration of a mountain while holding its caption fixed. We show the actual preview and the returned drawing. The seal form comes from the \href{https://codh.rois.ac.jp/tensho/book/TE00039/}{Seal Character Dataset}, NIJL and CODH/DHII, CC BY-SA 4.0.}
+\begin{multicols}{2}
+\section*{Whose eyes read the page?}
+We tested \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/glyph-dialogue}{three adapters} on Qwen3-VL-2B-Instruct. Each learned from 129,440 examples. With the pretrained vision tower, returning images directly or writing their local numbers gave the same scores. Using our sensors removed 407 million parameters at inference and cost five complete picture answers. A supplied drawing tests selection. It does not require a model to invent the strokes.
+
+To separate the choice of article from the choice of illustration, we reversed the order of the two periods in each language. Each request began with a new title prediction. No title address or target picture came with it. We checked returned images against the requested pair in order. This makes it possible for a writer to get the right character and still fail by repeating the first form.
+
+The two language components have 79.5 million and 1.72 billion parameters. These counts exclude sensors, adapters and reference material. The larger system also required the smaller reader to select the article.
+\columnbreak
+\section*{When the writer must search}
+The second \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/illustrated-dialogue}{panel} has 128 familiar articles and 306 drawings that the writers had not seen. The compact model answered 475 questions. In the other 37 it found no article 29 times and chose a different one eight times. A larger writer given the same choices recovered none of those losses. The intervention in \textbf{c} exposes a further weakness. Even with the wrong drawing attached, the model quoted the article. A source checksum detected the change. The writer gave no warning.
+
+The drawings differ from the writers' training examples in both raw pixels and the inputs to the visual encoders. The earlier optical work used the collection. The questions follow four patterns per language and test access to familiar accounts. For an unfamiliar character, identifying the right article is itself a separate experiment.
+\end{multicols}

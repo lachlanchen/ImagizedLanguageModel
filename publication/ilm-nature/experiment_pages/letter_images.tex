@@ -1,0 +1,15 @@
+\noindent{\sffamily\fontsize{14}{17}\selectfont Reading and returning written forms before assigning them names\par}
+\vspace{4pt}\noindent Imagized Language Model Project\par\medskip
+\noindent\textbf{A reader can recognise a sign, select the wrong occurrence and copy it perfectly. We test these operations separately by keeping writing as an editable stream of images. A visual encoder matched 2,312 of 2,315 unfamiliar ideographs across two fonts. A 2.61-million-parameter addition to a 2.13-billion-parameter language model revisited the page as it wrote. With identical requests for brief replies, exact answers rose from 31 to 106 on 172 printed English questions. Requiring both to be correct and neither to match on a substitute page left 33 successful pairs out of 86, up from seven. Predicting the next region improved attention more consistently than writing. On a separate set of 768 questions, choosing between an image, its proposed glyphs and both raised correct answers on two prints from 247 to 438. The advantage over glyphs alone disappeared when we relaxed the required format.}
+\displayfigure{Reading_beyond_the_training_alphabet.pdf}{A reader can select a form without a character code}{\textbf{a}, Each Noto Sans CJK query has one counterpart in a HanaMin gallery of 2,315 images. Counts give exact matches. \textbf{b}, Original inputs, outputs and references in fixed query order. Gain and loss refer to a change from normalized pixel similarity to learned features. Fonts from the Noto and GlyphWiki projects.}
+\begin{multicols}{2}
+\section*{A visual address}
+A \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/ancient/outside}{908,352-parameter encoder} maps a picture to a direction in 128 dimensions. The closest reference gives an address. We moved the images that these addresses return. Every answer moved as specified. Only the evaluator needed to know the letters.
+
+We also moved the reference pictures while leaving the queries fixed. Each choice followed its reference to the new row. Removing file metadata and reading the visible cells recovered every returned picture. These two interventions give the reader a practical use. A scholar can attach a photograph of a manuscript occurrence to a reference drawing and retrieve that photograph directly.
+\columnbreak
+\section*{What transferred}
+We excluded identities and pixels seen in either reading inventory and removed ambiguous images. Learned features gained 345 matches and lost one, a difference of 14.86 points (95\% interval 13.39--16.37, resampling characters). The comparison holds the typefaces fixed.
+
+Of 29,871 ideographs available in both fonts, 27,546 were already in the inventories. We excluded another six with familiar pixels and four with ambiguous shapes. This selection makes the visual test unusually clean. A historical form may have no close counterpart in a modern font, or one drawing may have more than one reading.
+\end{multicols}

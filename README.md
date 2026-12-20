@@ -2,6 +2,12 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+## A reader that can give the marks back
+
+[Read the paper](publication/ilm-nature/manuscript.pdf) · [Run the reader](https://github.com/lachlanchen/EquiSymbol/blob/main/READING.md) · [Get the page model](https://github.com/lachlanchen/EquiSymbol/tree/main/models/glyph-stream/follow-ink)
+
+Type a question, supply a picture or reuse the marks from a previous answer. The reader keeps the visible form of a sign even when it has no character code. On 172 printed English questions, a trained page update increased exact answers from 31 to 106 under the same request for brevity. Giving credit for the answer anywhere in the reply reversed that ordering. [Pages 5–7 of the article](publication/ilm-nature/manuscript.pdf#page=5) show how response format and the way a page is shown affect the result.
+
 ## Historical glyphs and bilingual reading
 
 Type a character or upload modern ink. The EquiSymbol subproject draws six historical forms in the browser and shows the corresponding catalogue specimens. In the live screenshot a model reading the pictured entry for 雀 wrote its Shuowen wording and the English gloss *sparrow*. It returned both requested fields on 9 of 24 held families, up from zero before a single-GPU update on 803 entries. The full chat runs in your own runtime. [Try the glyph model](https://lachlan.lazying.art/EquiSymbol/glyphs/?char=雀) · [Open the chat notebook](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb) · [Results and limitations](https://github.com/lachlanchen/EquiSymbol/blob/b4bb578c4c63d26575dc4154a6f75f233354df2c/references/historical-glyph.md)

@@ -1,0 +1,15 @@
+\pageheading{A fast first answer and a reusable page}
+\displayfigure{Time_to_the_first_visual_answer.pdf}{The time saved depends on how the question is counted}{\textbf{a}, Hits require an exact location on the same 1,024 questions. Spelled compares answer strings. The generator returns strings only. One pass comprises 128 successive calls on one RTX 4090 D. We give the median of three warm passes and the median and 95th percentile over individual calls. \textbf{b}, Ratios of pass times and of request medians differ because some generator answers took much longer than others. The three implementations use the same 21.16 million learned parameters.}
+\begin{multicols}{2}
+\section*{Where the time goes}
+At each position we projected the uncertainty over 28,534 possible marks into a mean visual input and probabilities of matching the question. Computing the sum in blocks retained 4,041 of 4,096 complete replies. Sharing a single intensity plane from decoding to citation then retained all 4,096 replies and scores of this streamed reader.
+
+On this second run, the streamed control took 0.610 and 0.670\,s per pass. The shared plane reduced those times by factors of 1.37 and 1.25. The same generator reference gives pass ratios of 87.47 and 69.10.
+
+Two further changes stopped at the training comparison. Packing lines into one raster preserved all 64 selected answers but changed some source boxes on seven of 32 JPEGs. A compiled calculation preserved the boxes and responses. It saved 10.33\% on clean images and 7.65\% on reduced JPEGs, below the 10\% required in both formats.
+\columnbreak
+\section*{What the reader retains}
+For another question on the same page, a reader can retain the measured features needed to calculate new matches. Testing both orders on all 1,024 images reproduced the earlier answers. Median second queries took 1.80 and 1.70\,ms. No saved page entered the first-answer comparison.
+
+None of these timings establishes equivalent quality. Against the generator, the weakest collection had lower spelling limits of $-11.33$ and $-8.98$ percentage points. We fixed the shared-plane implementation for new documents.
+\end{multicols}

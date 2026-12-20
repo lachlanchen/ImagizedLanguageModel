@@ -1,0 +1,13 @@
+\pageheading{Does surprise tell the reader where to look?}
+\displayfigure{Which_visual_positions_can_the_reader_spare.pdf}{The cost of removing predictable marks}{\textbf{a}, Counts on 2,500 ChartQA questions and 487 illustrated MMMU questions. Within 5\% also accepts numerical approximations. Times are median milliseconds per complete attempt, including failures. Other picture shifts the image and applies the learned rule. \textbf{b}, Total model time for the same questions on one RTX 4090 D, one request at a time. Selection follows full encoding. Lower resolution shortens the encoder's work as well. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/predictable-marks}{Costs and paired comparisons}.}
+\begin{multicols}{2}
+\section*{Anticipating a missing feature}
+Could a reader keep the marks hardest to anticipate? We kept every other column in every other row and used these anchors to predict features between them. We trained on 3,681 pictures without questions or answers. The anchors already encode the whole picture. On 414 other images the mean squared distance to a missing feature fell from 0.432 by interpolation to 0.314 by learning.
+
+We retained the anchors and the largest errors up to half the positions. A regular grid kept the same number. Views with at most 64 positions stayed intact.
+
+\section*{Prediction and relevance}
+On charts, learned selection beat the grid by 6.92 percentage points (95\% interval 5.24 to 8.65) but trailed interpolation by 1.08 (interval from 2.24 behind to 0.08 ahead). Against all positions it gained 50 answers and lost 268. With earlier overlaps excluded, 1,495 of 2,459 were correct against 1,707.
+
+Halving the positions saved only 6.8\% of total model time on charts. Even reducing the original resolution, the fastest method here, cost four accuracy points. We retained full images.
+\end{multicols}

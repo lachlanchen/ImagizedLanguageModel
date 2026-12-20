@@ -1,0 +1,13 @@
+\pageheading{Which question needs the drawing?}
+\displayfigure{Questions_with_mixed_answers.pdf}{An exchange of drawings changes which region the reader must return}{\textbf{a}, Each of 64 articles per language gives four groups, from two prints and two choices of answer to draw. A group passes if the reader gets both questions right before and after exchanging the picture with a distractor. \textbf{b}, Each mark and word column counts 512 individual questions. Other mark counts returning the other question's picture alone when asked for words. All 16 counts articles with no mixed errors, out of 128.}
+\begin{multicols}{2}
+\section*{Moving probability with the ink}
+On 80 articles, a reader trained to predict visual states (Predict) found 513 of 640 pictured answers but only 146 of 640 written ones. When asked for words, it selected the other answer's drawing 204 times. We changed the training design to show each of 45,842 paragraphs four ways. Two questions each had an answer in words or a picture, varied independently. Each picture stayed on the page, either at an answer or elsewhere.
+
+We continued the same 295,392 parameters for 24,168 updates per method. Balanced averaged the answer losses. Mapped also learned the Base reader's answer distribution on the original. When several intervals contract to one picture their probabilities add. Coupled assigned half the answer loss to each question's worst placement. The complete reader used 21.22 million parameters.
+
+\section*{A gain and its cost}
+The 128 test articles had appeared with both answers drawn. Their mixed layouts were new. Mapped improved over Balanced by 5.9 points in English and 3.5 in Chinese (95\% intervals 2.3 to 9.8 and 0.8 to 7.0, resampling articles). The extra gain for Coupled was 1.6 points in each language, uncertain in English. Erasing the question left zero complete groups.
+
+Coupled gained 102 word answers over Predict but lost 92 drawing answers. On the earlier 80 articles it completed 46 groups against 50. In Chinese, when all drawings were distractors, Coupled spelled 55 answers against 66 for Base out of 256. Ordinary reading remained within three points of Base. No continuation met all three requirements for pages with drawings.
+\end{multicols}

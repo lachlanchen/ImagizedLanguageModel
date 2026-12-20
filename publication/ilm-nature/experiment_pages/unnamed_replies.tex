@@ -1,0 +1,13 @@
+\pageheading{Can a writer give a picture as its answer?}
+\displayfigure{Writing_with_unnamed_pictures.pdf}{An autonomous writer gives different answers to different questions about a single passage}{\textbf{a}, We replaced two answers in a passage with distinct book images and asked each question before and after an exchange. Success required the right original picture and a stop. Before and After count questions. The last two columns count pairs with four correct answers, with questions or with blanks of the same width. \textbf{b}, Exact answers on earlier benchmarks. The assistant and visual writer differ in architecture, supervision and context. \textbf{c}, Each condition had 1,024 questions. We required the right name, pronunciation, two drawings in order and a stop. The final condition also required retrieval.}
+\begin{multicols}{2}
+\section*{The question changes the picture}
+A 54.75-million-parameter \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/page-encoder/writing}{writer} learned 2.00 billion actions over 165,707 updates. On 52 further English MLQA passages, 21 pairs passed, against none with blank questions (difference 26.9 to 53.8 points, 95\% interval). This falls short of a majority. No Chinese pair met the single-paragraph exclusions. Separate paragraphs allow a topic cue. The assigned role of each picture says little about its historical meaning.
+
+With two ordinary answers present, the model returned the correct span 52 times in 104 requests. When the answers became pictures, it returned 62 correct pictures before and 64 after exchange. The stricter four-way score asks whether a single passage supports both questions and both arrangements. Copying one especially distinctive sign would earn no credit there.
+\columnbreak
+\section*{Limits of the writing policy}
+The writer improved English extraction but lost ground on Chinese questions. Given the article it met all requirements on 572 trials, against 950 for the assistant. Without it, retrieval fell from 853 to four. A separate interpreter could rarely read the new drawings confidently. Only two of 256 translations stopped within 192 actions. Reversing the interior of 44 strips left every feedback summary unchanged.
+
+English MLQA moved from 233 to 305 correct answers in 512. Chinese moved from 108 to 81. In both cases an answer can be a run of pictures already on the page. Translation requires a sequence that often has no such source. A model that draws one cell at a time must then read enough of its previous work to decide what to put next.
+\end{multicols}

@@ -1,0 +1,13 @@
+\pageheading{Can language pass through a visible image?}
+\displayfigure{Drawing_a_missing_part_of_a_sentence.pdf}{Reading the stamp that fills a gap}{\textbf{a}, All three examples in the editor. The square number marks a gap. We show the original predictions enlarged and the highest name probability for each. Only the English letter was correct. The verse is attributed to Meng Haoran. The examples may be familiar from training. \textbf{b}, Exact gaps on 384 paragraphs with the surrounding pictures intact, reversed or erased, and when the targets remained visible. Each printing has 1,536 single letters or characters, 768 pairs and 768 runs of four. Shaping lets adjacent letters affect their printed forms. \textbf{c}, Correct, incorrect and withheld at a fixed score. A complete gap requires every position to reach the threshold.}
+\begin{multicols}{2}
+\section*{Learning from printed sequences}
+We trained a \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/page-encoder}{39.7-million-parameter model} on 14.69 billion character positions. Groups of four share attention. At each gap a painter emits 256 grey values. Only these bytes reach the classifier. Training used both clean drawings and their names. Two RTX 4090 D cards took 3.56 hours.
+
+We removed the target pictures before measuring any features. Putting different pictures underneath a gap gave the same prediction. Reversing the surrounding pictures preserved their inventory. This reduced complete recoveries in standard print by 68.23 percentage points (95\% interval 66.70 to 69.76). The order of the visible cells carried much of the information.
+\columnbreak
+\section*{What the pixels carry}
+The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/page-encoder/restoration}{paragraph test} kept 261,721 visible cells intact. The classifier recovered 649 of 1,805 hidden Han characters in standard print. On a separate monitoring set it named 5,918 of 28,334, against 663 by nearest drawing. A stamp can carry information that a reader cannot easily see. The two tests share source collections.
+
+The unit of success changed the practical result. The reader recovered 4,339 of 6,144 individual characters in standard print. It completed all eight gaps in only 95 of 384 paragraphs. Printing the same text with interactions between neighbouring letters reduced the latter count to 61. These were previously hidden positions on development material. The page provided both left and right context.
+\end{multicols}

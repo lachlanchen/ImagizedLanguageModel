@@ -14,5 +14,5 @@ The writer gained two meanings over direct voting on development and none on tes
 
 Given two crops and their two true openings, the writer assigned both correctly on 40 development pairs, tied on 295 and erred on four. On test the counts were 41, 307 and five. With half credit for ties, accuracy was 55.3\% and 55.1\% (95\% intervals 53.5--57.2\% and 53.3--56.9\%). Nearest retrieval and the frequency prior tied throughout. Direct voting resolved two test pairs, both correctly. \repo{references/evidence/seal_radical_choice/result.json}{Supplied-choice scores}.
 
-Eight CPU replays reproduced the original answers. Processing the two timed crops took 6.89 and 8.92 ms each for all four answers after loading (6.21 MB of project files). \repo{references/evidence/seal_radical_cli/README.md}{Runtime and model files}.
+A compact index reproduced all 1,386 primary records and strips. On 48 crops the median warm CPU pass took 325 ms, versus 474 ms for exhaustive single-answer lookup and 434 ms for the original four answers. \repo{references/seal_radical_serving_replay_result.md}{Deployment and timings}.
 \end{multicols}

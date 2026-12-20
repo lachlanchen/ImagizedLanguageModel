@@ -1,0 +1,13 @@
+\pageheading{Which answers survive compression?}
+\displayfigure{Keeping_the_depth_of_the_reader.pdf}{Language and depth affected different answers}{\textbf{a}, The same five readers saw 128 English comments and 128 passages of Chinese fiction. \textbf{b}, EN and ZH count exact spellings among 256 questions each. Both requires two correct locations on one article, out of 256. The median time per question covers three runs of 64 questions from PNG input to selection and spelling. The panel was reused, with identical questions in two printings.}
+\begin{multicols}{2}
+\section*{Keep twelve stages}
+A small change to a residual update can matter most where there is little variation between channels. An equal change to all channels disappears when their mean is subtracted. We used an \href{https://github.com/lachlanchen/EquiSymbol/blob/main/evidence/stream-v1/normalized-reading/theory.md}{upper bound on normalized error} to weight 917,841 training positions.
+
+Both students retained eight attention heads and 704 intermediate units per stage. Mean substituted the average contribution of deleted channels. Project used the surviving channels to predict the remainder. Before additional training, Project located 2,328 of 3,985 training answers, Mean 1,536 and Deep 2,850.
+
+\section*{A change of language}
+After 32,388 updates per student, Project spelled no more answers than Mean on the first print and three more on the second. Neither difference excluded zero. The two students each used 21.12 million entries.
+
+Compared with the six-stage Bound, Project gained 15 and 16 Chinese answers but lost seven and five in English. For both locations together on serif pages its difference was $-0.78$ percentage points (paired 95\% interval $-5.08$ to $3.52$). The lower limit fell just below the specified $-5$ points. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/normalized-reading}{comparison} retained Bound for repeated reading.
+\end{multicols}

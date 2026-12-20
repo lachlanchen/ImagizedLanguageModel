@@ -1,0 +1,13 @@
+\pageheading{When the right letter is followed by too much text}
+\displayfigure{Changing_the_length_of_the_answer.pdf}{Answering the question in the requested form}{\textbf{a}, Each school problem has short and extended instructions, in type and print. Answer checks the initial letter or last number. Format checks structure alone. Exact requires a correct answer in the requested form and a stop. The longer replies must include the option text or a line of working. \textbf{b}, On earlier questions the greatest improvement was in choosing one label without continuing. IFEval used a fixed subset. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/parallel-reading}{Scoring rules and checks}.}
+\begin{multicols}{2}
+\section*{Changing the length of a reply}
+We continued training on 4,096 ARC and Ape210K questions, each presented four ways, and 8,192 earlier requests. The two runs shared all examples and their order. One added a penalty at the first decision where two correct replies diverge, weighting unlikely actions most.
+
+Ordinary training raised success across all four versions from 35 to 272 of 500 OpenBookQA problems. The gain was 47.4 percentage points (95\% paired interval 43.0 to 51.8). The initial letter was correct in all four almost as often before training (270 versus 274).
+
+\section*{A cost in arithmetic}
+On CMATH development problems the complete count rose from zero to 67 of 600. Yet the number of problems with four correct final numerals fell from 201 to 176. Thirty-one references outside our number convention counted as misses. We could check the presence of working but not its validity.
+
+The added penalty gained one science problem and lost 17 arithmetic problems against ordinary training. Both runs lost at least 25 correct answers on typed Chinese arithmetic from the earlier comparison. Neither replaced the reader.
+\end{multicols}

@@ -1,0 +1,13 @@
+\pageheading{When should the reader leave a drawing unnamed?}
+\displayfigure{When_to_leave_a_drawing_unnamed.pdf}{A larger catalogue changes the cost of a confident answer}{\textbf{a}, We withheld 2,477 identities from representation learning. For 626 of these, we could test on further drawings. Intervals compare the two example budgets on the same queries. \textbf{b}, We reused a subset with 23 or 32 alternatives and repeated each query with a different vocabulary. An error is a wrong name. A refusal receives no credit when the sign is present. \textbf{c}, On a separate catalogue test the model must either name every drawing or apply a confidence threshold. False names count assignments among 272 drawings with no match. \textbf{d}, English and Chinese questions about each of 256 new drawings of known characters.}
+\begin{multicols}{2}
+\section*{The absent sign}
+We calibrated a \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/heritage/open/absence}{missing option} on 39 vocabularies and tested on 39 others. A cosine cutoff worked nearly as well. When we chose the most similar wrong vocabulary from 38, the new rule still gave 854 false names. For the full catalogue, modelling several versions of each sign improved forced choice but recovered fewer correct names after screening.
+
+The same drawing can be an unknown sign in one collection and a familiar one in another. We used each of 1,264 queries once with the right set and once with the next set. The rule selected a name 915 times. There were 859 correct names, five errors within a set and 51 substitutions when absent.
+\columnbreak
+\section*{From sign to article}
+A \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/heritage/open/lookup}{separate comparison} used drawings from EVOBC, Hanziyuan and OBIMD. The reader declined 112 and misidentified nine. Requiring every question to receive an answer raised complete replies from 270 to 358 of 512. The earlier reader achieved 375. The original drawing remains available when its proposed reading fails.
+
+How often readers bring a sign that actually has a match matters. With equal numbers of present and absent signs, 93.9\% of the proposed names were correct. With one present sign in ten, the same conditional rates imply 64.9\% precision. These are projections for the paired vocabulary experiment in \textbf{b}. We did not estimate how often a match exists in a reader's own archive.
+\end{multicols}

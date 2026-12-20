@@ -1,0 +1,11 @@
+\pageheading{What does predicting a hidden word teach the reader?}
+\displayfigure{Correct_answers_after_predicting_missing_words.pdf}{Two questions on each of 512 development pages}{\textbf{a}, Split supplies separated shapes. Site and Text count correct locations and complete spellings among 1,024 questions. Pair counts articles with both locations correct. Print 1 is a clean PNG and 2 a reduced JPEG. \textbf{b}, The same pages without the question. Four possible pretraining matches are retained.}
+\begin{multicols}{2}
+\section*{Learning to distinguish questions}
+A fixed \href{https://huggingface.co/deepset/xlm-roberta-large-squad2}{multilingual text reader} provided training signals for 328,674 of 335,002 requests. Full learned its distribution over locations. Conditional matched relative preferences outside the annotated answers. Change also predicted how the text reader's state changed under a second question. Compared with Conditional it gained 0.39 percentage points in locating both answers (95\% interval $-0.39$ to 1.17).
+\columnbreak
+\section*{Learning from missing print}
+Following \href{https://arxiv.org/abs/2301.08243}{I-JEPA}, Aligned predicted representations behind a mask. The text reader saw the intact words. Next rotated the targets on the same page. Direct omitted this prediction. All three adapted the four shared visual blocks for four passes and practised restoring signs from books.
+
+Direct gained 3.13 points over Grouped on both locations (0.98 to 5.27). Aligned added 0.20 points over Direct ($-0.98$ to 1.37) and cost 55\% more training time. We chose Direct for new pages. The 512 articles here had been used in earlier comparisons.
+\end{multicols}

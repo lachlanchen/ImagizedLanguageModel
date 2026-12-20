@@ -1,0 +1,13 @@
+\pageheading{What transfers to a new article?}
+\displayfigure{Visual_reading_across_two_typefaces.pdf}{Two questions about each of 256 unfamiliar documents}{\textbf{a}, Each typeface gives 512 questions. Spelled requires the complete answer text, allowing for whitespace. Located requires the right ink on the source page. Both texts and both sites count documents. Qwen supplies no source rectangle. Times are medians across three passes of 128 questions and across individual requests. \textbf{b}, Each collection contributes 128 questions in English (EN) or Chinese (ZH).}
+\begin{multicols}{2}
+\section*{Whole pages, different line breaks}
+We kept the reader fixed before opening a second set of news articles and reviews. Screening 288 passages against 9,258,002 training records found three with matching runs of 47 characters. We excluded those and retained 64 eligible documents per collection. The check cannot rule out paraphrases or prior exposure by Qwen.
+
+The Interaction reader spelled 47 and 35 more answers than the installed system. This comparison changes the camera as well as the training. For both locations correct on one document, the gains were 1.56 percentage points (95\% interval $-1.95$ to 5.08) and 3.13 (0.39 to 5.86). Removing the question left 42 and 44 correct locations. Removing the image left Qwen with four correct strings.
+\columnbreak
+\section*{A narrow measure of efficiency}
+The reader has 21.16 million learned weights, including its pen, a ratio of 100.56 to one against Qwen. Fixed bitmaps, optical tables and temporary arrays consume additional memory. Both models ran on the same RTX 4090 D. The reader found an answer in the image. Qwen generated a response and had to stop for credit.
+
+Pass times favoured the reader by factors of 98.37 and 108.25. Ratios of median request times were 47.63 and 52.32. The worst lower limits on the spelling change relative to Qwen were $-21.88$ and $-11.72$ points across collections. Neither typeface cleared the three-point margin. The remaining errors concern which marks answer the question as well as how to read them.
+\end{multicols}

@@ -1,0 +1,17 @@
+\pageheading{A better translation can come at a price}
+\displayfigure{Testing_the_writer_beyond_translation.pdf}{What else did the four writers retain?}{\textbf{a}, Correct responses to earlier questions. En denotes English and Zh Chinese. Arithmetic and reading require an exact answer. The illustrated task requires the name, a marked reading, both requested pictures in order and a valid end. In the first three conditions we supplied the article. In the fourth the writer had to request it. Each unfamiliar image counts separately under two assignments. \textbf{b}, The same 2,048 translations per writer receive a spelling after generation. Drawn excludes copies. Several counts marks with multiple printable names. Changed counts marks renamed by restricting the ordinary reader to those names. The three scores use the same stop and reference. Unique leaves a placeholder when the stamp is ambiguous. Printable fills only those gaps.}
+\begin{multicols}{2}
+\section*{The answer beyond a score}
+We \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/page-encoder/writing/glyph-law/retention}{tested 15,280 requests per writer}. Shared could replace Address only if none of 14 measures fell by more than two percentage points. English arithmetic fell five points (95\% interval 1.9 to 8.1). All 640 replies ended, but 68 previously correct answers became wrong and only 36 changed the other way. Chinese arithmetic lost 2.5 points (0.8 to 4.4). We retained Address.
+
+Shared gained on all four reading measures, with intervals including zero. Exchanging passages left one exact English MLQA answer and no Chinese answer. Finding a page remained much harder than writing from it.
+
+Shared answered 567 of 1,024 illustrated questions when given the entry but only three when required to ask for it first. The contrast identifies a practical boundary of the experiment. Learning to emit a picture from an open article does little on its own to teach a writer how to reach the article.
+\columnbreak
+\section*{Spelling after drawing}
+Of 37,515 pictures with just one name, the ordinary reader chose a different one on 33,723. Many occurred rarely or never in translation. Requiring the same picture on reprinting changed only 26 marks across 25 replies from Shared. The mean gain over Ordinary was 0.00019 (0.00007 to 0.00034).
+
+The 214 ambiguous drawings have 207 pairs of names, six triples and a quartet. Choosing one name per list takes $\lceil\log_2(2^{207}3^6\,4)\rceil=219$ bits. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/page-encoder/writing/glyph-law/spell/printable}{28 stored bytes} come on top of the drawings and name lists. The total is 9,813,898 bytes. Reprinting cannot identify the intended name.
+
+For a pair of names with the same pixels, another pass over the pixels alone leaves both names possible. A reader can use neighbouring words or preserve the ambiguity. Always selecting the first name can ensure a faithful reprint while still losing a distinction the author intended.
+\end{multicols}

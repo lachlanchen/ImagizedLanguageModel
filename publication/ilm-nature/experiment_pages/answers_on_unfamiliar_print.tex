@@ -1,0 +1,21 @@
+\pageheading{How much does the page cost?}
+\displayfigure{Answering_on_unfamiliar_print.pdf}{Two questions on each of 512 new documents}{\textbf{a}, Each news or reviews column comprises 256 questions. Local and Joint must return the correct visible area. Qwen3-VL-2B-Instruct can match a string without locating its occurrence. All gives the total number of correct answers, Both the number of documents with two correct answers. Time is the median of three complete passes over 128 queries on one RTX 4090 D, including spelling. Each question starts with the encoded page. \textbf{b}, All three readers now have to match the wording, ignoring whitespace. Each group comprises 512 questions.}
+\begin{multicols}{2}
+\section*{Most misses survive the camera}
+We changed the font to a sans serif, then reduced each image to two thirds of its size, enlarged it and compressed it. Joint gained 2.15 percentage points over Local on clean images (95\% paired document interval 0.00 to 4.30) and 4.30 on JPEG (2.25 to 6.35). The clean interval reached zero.
+
+On 640 of 710 clean misses the crops could have delivered an exact answer and the reader also failed when given separate glyphs. The visible sequence was already correct on 230 of these questions. Erasing the question reduced 314 hits to 27.
+\par On removing four pages with matches to visual pretraining, the clean advantage was 2.17 points (0.01 to 4.33). This secondary analysis does not change the original decision.
+
+\section*{Keeping several readings}
+A blurred letter can break a match with the question. We averaged visual features and the indicators of common runs over independent readings of each mark. We counted overlapping matches by their first occurrence. On JPEGs, this gave 317 correct locations against 320 with the most likely letters ($-0.29$ points, $-0.78$ to 0.10). Averaging only visual features also gave 320. All three recovered 71 pages with both answers right. We retained the earlier reader.
+\columnbreak
+\section*{Time and quality}
+Joint used 21.16 million weights, about 0.994\% of the generator count. The passes ran 8.27 and 7.23 times as fast. For median individual latency the factors were 3.91 and 3.64.
+
+Joint returned 287 and 294 correct spellings. The advantages over Qwen were 1.76 points ($-1.37$ to 4.88) and 2.34 ($-0.78$ to 5.37). Even on location scores, English reviews missed our three-point margin on both views.
+
+We stored the measurement of each exact glyph image in a 14.61\,MB table. Repeating all 10,240 requests, including controls, changed no answer or crop. Numerical scores changed by up to 0.000153. Joint's pass times fell to 3.73 and 4.11\,s, factors of 10.47 and 9.05 against Qwen.
+
+Processing all marks together and extracting only the selected ink cut pass times to 0.94 and 0.90\,s for the reader that averaged both features. This gave factors of 41.59 and 41.16. Median requests took 7.02 and 6.48\,ms, factors of 19.8 and 21.1. Long generator replies affected the pass ratio. We missed the quality margin on both views.
+\end{multicols}

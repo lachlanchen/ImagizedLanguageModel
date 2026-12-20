@@ -1,0 +1,13 @@
+\pageheading{The right pictures can tell the wrong history}
+\displayfigure{Returning_the_drawings_in_both_directions.pdf}{Reading the order of drawings from their captions}{\textbf{a}, Each of 128 new characters supplied a forward and a reverse request in each language. A pair requires both complete sequences of original drawings and two stops. The first three readers use the same heading choice. Automatic also identifies the task and title. Specified takes the task as given. \textbf{b}, Supplying the page removes heading errors. Set counts each occurrence and ignores order. Both sums the language columns. The order follows the collection. It cannot date an inscription. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/illustrated-order}{Original counts and method}.}
+\begin{multicols}{2}
+\section*{Which parts can move?}
+An earlier experiment trained the visual language model on 8,192 history requests. With stage deletions during training it returned both directions on just two of 256 pairs. On supplied pages, 403 of 450 wrong replies contained exactly the right drawings.
+
+We trained two small networks with 1.10 million parameters together. One finds the subject and direction in a photographed request. The other sees only the ink beside each drawing. It scores membership and learns to choose successively among the remaining pieces. Reversing the sign of the order score reverses the preference. Training used 49,152 rendered questions and 4,096 layouts. Caption vocabulary and layout conventions recur in evaluation.
+
+\section*{Selection and direction}
+On new subjects, reordering the earlier writer's selection on a supplied page gained 41.4 percentage points (95\% interval 35.9 to 46.9, resampling characters). Learning selection as well recovered every set. The Chinese instructions still yielded only 35 complete pairs. Covering the captions erased all successes.
+
+Starting from the question, automatic reading gained 42.2 points (37.5 to 46.9) over the earlier writer. It found 468 of 512 titles but missed the target of half the pairs. It also diverted unrelated requests. Correct pairs fell from 162 to 136 of 192 on words and from 134 to 125 of 256 on earlier sign questions. The specialised reader remains optional.
+\end{multicols}

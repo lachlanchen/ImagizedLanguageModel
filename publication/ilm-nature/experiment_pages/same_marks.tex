@@ -1,0 +1,15 @@
+\pageheading{Reading the answer as a new page}
+\displayfigure{A_reply_becomes_a_page.pdf}{A conversation can begin without a picture}{\textbf{a}, Three representations of a request led to byte-identical Chinese glyphs. \textbf{b}, We used those glyphs as a page and asked for the time. \textbf{c}, An independent Chinese request asked for an English translation of a sentence about the last train. All three responses are complete outputs of the \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/public-reader}{public reader}. \textbf{d}, Cost of 29 or one CUDA graph calls per recurrent step on the same RTX 4090 D. Each value is a median of four complete passes including input preparation. Steps count decisions. Energy covers the whole board. Compare executions within a row as the two readers gave answers of different lengths.}
+\begin{multicols}{2}
+\section*{An answer that the reader can use}
+The public edition pairs the original 2,127,532,032 parameters of Qwen3-VL-2B with a separate line reader of 4,044,182 parameters. A user can supply text, tokens, glyphs or a photograph. Each answer leaves a stream of visible marks. A second question can refer to these marks without a transcription by the user. All 13 requests in a fresh browser session ended normally. These familiar examples test the interface. They cannot establish transfer.
+
+Typed words first become marks. An exact match to the alphabet permits a return to the corresponding symbols. Alternatively, the user can ask the model to read the typeset question as a picture. For a photograph the camera proposes cuts, recording the original positions and the ink between them. A missed cut leaves the image available to the visual encoder. A separate proposal for a spelling can be wrong even if every pixel survives.
+
+In ordinary writing the pretrained model chooses a piece of text. The reader draws its marks and recovers the code for the next step. Thus the marks are accessible during generation. This mechanism preserves the vocabulary of the language model. To write a form outside that vocabulary, the model needs a different action, such as choosing an occurrence from the page.
+
+\section*{Where the time goes}
+Each new mark needs the earlier context. Previously 28 attention layers each joined past and present keys and values. The revised implementation writes each new position directly into its final address. A length stored on the device limits attention to the written prefix. This lets one GPU graph run the recurrent update while the glyphs remain accessible between decisions.
+
+All 742,359,296 scores agreed at 4,886 decisions. All 832 timed replies and a separate set of 29 browser responses kept their original glyphs. Reducing launches saved 1.43 s on the original weights and 0.17 s on the prediction model described next. The extra workspace cost 466 MiB and the shorter times overlapped on Prediction. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/continuous-ink}{Timing data and implementation}.
+\end{multicols}

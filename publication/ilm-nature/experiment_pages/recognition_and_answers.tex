@@ -1,0 +1,13 @@
+\pageheading{Can a better eye repair the answer?}
+\displayfigure{Choosing_and_restoring_a_glyph.pdf}{Local accuracy and the choice of evidence}{\textbf{a}, Recognition edits among 88,517 visible marks. On the same 512 questions, Reachable counts answers still present among the proposed intervals. Located requires the right physical interval. Spelled also requires the correct transcription. We repeated location after erasing the question. \textbf{b}, Correct predictions on 110,525 hidden marks, including 28,334 Han forms, and 18,403 visible marks. Each pair of columns reads the same output first with a trained spelling head, then by nearest reference image.}
+\begin{multicols}{2}
+\section*{What the camera can fix}
+We trained the line camera on two printings of 184,800 lines and six styles of shuffled marks. Its 671,813 weights learnt to cut the page and compare shapes. Joint also predicted context at masked positions from a frozen reader. Blocked withheld this gradient. Rotated exchanged targets between occurrences of the same mark.
+
+Joint reduced recognition edits by 90.3\%. It gained fourteen physical answers and lost twelve (difference 0.39 percentage points, paired interval $-1.56$ to 2.34). It left just one correct interval with the wrong spelling, down from eleven. Of 377 misses, 376 still had an exact interval available. Neither matched control showed a clear benefit from predicting context.
+\columnbreak
+\section*{What the writer can recover}
+We fitted a new drawing head (Canvas) on 402.65 million positions. Recall also learnt 9,472 gains on channels in the reader. We activated these changes only while drawing. All 256 replayed answers, their pixels and probabilities stayed identical.
+
+Recall recovered 887 additional spellings over Canvas, a gain of 0.80 points (interval 0.67 to 0.94). It remained 9.59 points below pretraining. Of the gain on hidden Han forms, 110 correct readings came through the trained head. The gain by image matching was one. The difference matters when the reader must show a shape that the spelling system cannot encode.
+\end{multicols}

@@ -1,0 +1,13 @@
+\pageheading{Which way does the line run?}
+\displayfigure{Reading_a_line_in_the_right_direction.pdf}{Separating a line of marks before reading their names}{\textbf{a,b}, Counts of complete recoveries on the original and additional images. Every mark must occur at the right position with at least 98\% of its foreground and limited ink from its neighbours. Narrow pairs compress two drawings into a square. Page is the general reader. Aspect divides the long axis into equal parts. \textbf{c}, Erroneous decisions to split a whole page as a single line. A lower count is better here. All tests measure segmentation.}
+\begin{multicols}{2}
+\section*{When labels reverse the direction}
+Two training routines mistook a row index for a reading direction. Joining images by adding rows taught the reader to cut along columns. We \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/open-print/one-sign/layout/crossings/runs/orientation}{corrected 22,902 labels} in 131,072 training images and refitted the same 234,318 weights. Recovery of compressed pairs rose from 4 to 760 of 768. Checking the number of foreground crossings in each proposed cell prevented 15 mistaken page splits but also rejected 11 correct book lines.
+
+Two adjacent characters can fit into the square usually occupied by one. Conversely a wide image can be a single sign whose strokes enclose white space. A wrong cut changes the number of objects presented to the language model. We therefore checked each crop against its own source in reading order, before asking the reader to name it.
+\columnbreak
+\section*{A cost of trusting geometry}
+The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/open-print/one-sign/layout/crossings/runs/orientation/pitch}{Pitch rule} favours nearly square cells and tests crossings at a second scale. We used both panels in its design. On a third set assembled from 1,024 unassigned HUST-OBC drawings it recovered 511 of 512 regular pairs, 504 of 512 compressed pairs and 156 of 188 unequal lines. It preserved 501 single signs against 503 for Page. It also misclassified two pages and recovered 51 book lines against a requirement of 54. We retained Page.
+
+The choice of rule has a cost on original book material. Of 74 regions on that panel, the Page rule recovered no complete lines. The new check recovered 51 using the same proposed boundaries and no extra parameters. More correct lines alone would not justify applying those cuts to sign collections. A single incorrect split can change which drawing is returned in response to a question.
+\end{multicols}

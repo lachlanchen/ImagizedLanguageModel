@@ -1,0 +1,14 @@
+\pageheading{A recurrent writer answers more questions}
+\displayfigure{Free_answers_and_translation.pdf}{Reading and translating with a common visual encoder}{\textbf{a}, Normalized exact answers with a natural stop on the same 512 articles, two questions per article. Erasure replaces the question with blank marks. \textbf{b}, On 971 English and 1,631 Chinese translations from WMT19, Ends counts replies that stopped within 192 decisions. Each score is mean sentence chrF$_2$, with zero for unfinished replies. Mean weights directions equally. Other article uses a mismatched reference. Shared is the larger visual writer.}
+\begin{multicols}{2}
+\section*{Two sets of weights for eight layers}
+We continued training Guided with local observations alone (Shape) or contextual features (Context). Their translation scores differed by at most 0.0012 across three earlier tests. We then trained Folded, sharing the reader with a writer that uses two alternating blocks for eight layers. Each layer keeps a separate history. On one RTX 4090 D, 165,707 updates took 5.32 hours and the board consumed 5.67 MJ. The 2.00 billion target positions include repeated examples. Teacher and reader pretraining cost extra.
+
+Folded answered 314 glyph questions against 225 for Context. Gains were 8.7 points on glyphs, 8.0 on clean print and 6.2 on JPEG (95\% lower limits 6.25, 5.76 and 3.91). We resampled articles within the four collections. These were previously tested pages. With original marks, 89 articles had both replies correct against 52 for Context and zero with the question erased. On JPEG, Folded answered only 8 of 256 questions about Chinese reviews.
+
+\section*{What the writer leaves unfinished}
+We screened both sides of the translation pairs against earlier evaluations and training text. We resampled the 157 articles translated into English and the 123 translated into Chinese independently. Folded gained 0.0022 over Context ($-0.0033$ to 0.0077). Of 512 unfinished replies, 403 ended in three identical runs of 4 to 32 pictures. But sentences completed by both Folded and Shared accounted for 58\% of their difference. These translations differed in wording after both writers had stopped.
+
+\section*{Other answers}
+On Chinese XQuAD, Folded improved from Context's 206 to 362 of 1,190. Correct book lookups rose from 56 to 103 of 1,024. But English answers requiring a new picture in both placements fell from 185 to 168 of 464, beyond the two-point limit. We retained the earlier reader. The complete Folded system uses 21,256,994 parameters. The 100.09-fold size ratio to Qwen excludes the picture palette and does not measure answer time.
+\end{multicols}

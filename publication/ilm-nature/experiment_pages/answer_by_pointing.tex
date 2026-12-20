@@ -1,0 +1,13 @@
+\pageheading{What did the page model learn to read?}
+\displayfigure{Pointing_to_the_answer_on_the_printed_page.pdf}{A reader trained on pixels can find a short answer}{\textbf{a}, Exact intervals on previously examined \href{https://aclanthology.org/2020.acl-main.653/}{MLQA} articles with mixed printing. Both counts articles with two exact answers. Pretraining and both random starts shared the camera, the question layers at initialization and the order of examples. We erased the question and its repeat cues for the pretrained reader. The last two readers had different training histories. \textbf{b}, The same visual models on five languages absent from question training. \textbf{c}, Both public examples, separate from MLQA. We translate the second question. The expected answer occupies only two cells before the full stop.}
+\begin{multicols}{2}
+\section*{Pointing from ink}
+After training on 67,442 English and Chinese questions, a \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/page-encoder/questions}{40.6-million-parameter reader} can select up to 96 consecutive cells using their shapes, positions and repetitions. Pretraining raised exact answers over the faster random start by 19.1 percentage points in English and 5.1 in Chinese. For both questions together the gains were 12.2 (95\% interval 5.3 to 19.1) and 0.9 ($-0.3$ to 2.5) points in 10,000 article resamples.
+
+We also kept the page and removed the question. Exact selections fell from 193 to three among 376 English questions and from 68 to two among 650 Chinese questions. With the questions erased, no article yielded two correct answers. The pretrained and faster random starts used 475 and 474 seconds of adaptation, respectively.
+\columnbreak
+\section*{Limits of transfer}
+On removing articles with detected long matches in pretraining, visual and native language readers tied at 164 of 324 English answers. In Chinese the gap remained large, 63 against 140 of 620. Across the other languages the reader recovered just 16 of 530. The selected interval returned 31 of 32 new marks inserted in earlier answers with every pixel intact. This last test asks whether the reader keeps the mark. Its meaning could remain unknown.
+
+We checked the interval calculation independently. Across conditions, a second calculation over 398,691,480 scores recovered every address. No tie affected selection. In the Chinese example the reader returns a fluent sentence already on the page, when the question calls for a short name. Reproducing the letters faithfully also preserves this error of scope.
+\end{multicols}

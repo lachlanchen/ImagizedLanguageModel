@@ -1,0 +1,12 @@
+\pageheading{The same layers for reading and writing}
+\displayfigure{Writing_with_the_matrices_used_for_reading.pdf}{Restoring depth changes which tasks the writer can do}{\textbf{a}, Mean sentence chrF$_2$, weighting languages equally. Other uses a different document's reference. Ends counts natural stops in English (996) and Chinese (802). Times cover the WMT20 responses in batches. \textbf{b}, Exact answers out of 1,024 on the same articles as the preceding figure, with two questions per article. Both counts articles. \textbf{c}, Original input and output sheets from the first English and Chinese requests in a separate browser check. Each row of cells continues the preceding row.}
+\begin{multicols}{2}
+\section*{Different weights at each depth}
+We used eight distinct layers in both directions of the task. Each read a page with bidirectional attention and wrote a reply causally. Four rank-32 updates per layer changed the matrices for reading. Both passes trained the common weights. The complete system has 21.13 million parameters. The same training schedule took 5.92 hours on one RTX 4090 D and the card used 6.25 MJ.
+
+On 280 WMT20 documents the new writer (Tied) recovered 69.6\% of the translation gap. Its gain over Folded was 0.1110 (95\% document interval 0.1038 to 0.1183). Its loss against Shared was 0.0484 (0.0427 to 0.0540). Only 86.2\% of English translations finished. Sentences that both Tied and Shared finished accounted for 79\% of their score difference.
+\section*{An answer of the wrong kind}
+Tied lost 66 answers from glyphs on the earlier passages and cleared eight of fourteen comparisons with Folded on other skills. On fourteen individual requests the answer pixels and stops agreed with batched generation. Scores or search effort differed on all fourteen.
+
+In the browser we gave Tied the four earlier notes, the same notes with exchanged facts and two photographed questions per version. It answered two of sixteen exactly. Asked where Nina had delivered a parcel, it copied Omar's name. Asked for a train destination it wrote unrelated suggestions until it ran out of space. The page reader retained its advantage on these examples.
+\end{multicols}

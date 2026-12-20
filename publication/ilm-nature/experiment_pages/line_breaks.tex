@@ -1,0 +1,13 @@
+\pageheading{A line break can mean three things}
+\displayfigure{What_does_the_reader_see_at_the_end_of_a_line.pdf}{When a change to the reading matters more than a change to the photograph}{\textbf{a}, In a constructed example, the model recovered the original text by making all three decisions in sequence. \textbf{b}, A clean and a damaged rendering of each of 289 development texts. We counted edits across 247,356 characters. \textbf{c}, A separate set of damaged MLQA pages. We asked two questions about each of 96 English and 76 Chinese articles. Columns count exact answers with a natural stop and articles with two such answers. The last row supplies the publisher's text.}
+\begin{multicols}{2}
+\section*{What a reader can omit}
+Our camera records a rectangle for each mark. It also inserts a break between lines. A \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/flow}{7,811-parameter network} can revise this break without deleting a mark. It learned the choice from line geometry, widths and character classes at 957,910 simulated boundaries. Mean page error fell from 1.91 to 0.48\%. The gain came at the cost of 151 additional missed paragraph breaks.
+
+Each of 289 texts produced a clean page and a damaged version. The camera saw the entire image. Always inserting a space gave 42 perfect pages of 578. Always joining the two sides gave 20. Both rules lost every paragraph boundary. The learned choice gave 281 perfect pages and kept 1,959 of the 2,114 true paragraph boundaries. This test used new typesetting of development text.
+\columnbreak
+\section*{What the partner actually uses}
+Qwen3-VL-2B-Instruct answered 89 English and 20 Chinese questions from the pictures alone. Adding the reading helped. Yet \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/flow/language/alignment}{whitening the pictures} while preserving their positions also helped relative to pictures alone. With the reading fixed, neither language showed a clear benefit of the original pixels over white. Changing the reading while keeping the image cost 37 English and 32 Chinese answers. These are repeated articles and a fixed model.
+
+With the image held fixed, leaving the lines separate gave 81 of 192 English answers and 39 of 152 Chinese answers. Joining the lines raised those counts to 109 and 47. Even giving the model the source text alongside the image yielded only 109 and 49. On these passages, improving the reading still further would leave many questions unresolved.
+\end{multicols}

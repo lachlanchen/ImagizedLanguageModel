@@ -1,0 +1,13 @@
+\pageheading{How much time does a second question cost?}
+\displayfigure{Reading_a_page_twice.pdf}{The effect of long answers on measured speed}{\textbf{a}, Time ratios on 32 bilingual sessions in each print. Each session starts from page bytes. A second question arrives only after the first answer. We timed three passes. Full pass compares median totals. Median session compares typical latencies. The last group restricts the totals to 24 sans and 23 serif sessions with two natural stops by the generator. \textbf{b}, Q1 and Q2 give correct spellings among 256 questions each. Timings are medians in milliseconds. The median of a sum can differ from the sum of the two medians.}
+\begin{multicols}{2}
+\section*{One page, two readings}
+We kept the visual direction and normalization of each observed mark. The reader can compare a new question with the original marks without locating them again. Qwen3-VL-2B-Instruct reused the visual prefix. The reader can quote up to 96 marks. The generator can answer more general questions.
+
+On a single RTX 4090 D a full pass took 151 and 155\,ms. Qwen took 19.43 and 23.67\,s. Long decodes increased those ratios to 128 and 152. A median session showed a smaller advantage (61 and 87). Selecting by the generator's stopping behaviour also reduced the difference.
+
+\section*{Which changes to keep}
+Summing within consecutive runs preserved 1,428 original replies and repeated 384 sessions exactly. The saving over the previous open page was only 14\% and 10\%, below the planned 20\%.
+
+We kept the original precision too. The reader uses 20.52 million entries against 2,127.53 million. A 41.31\,MB \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reader-storage}{compressed copy} changed 43 of 2,856 GPU replies including erased questions. Three fewer English answers were correct in sans. The installed copy required 108.56\,MB.
+\end{multicols}

@@ -1,0 +1,13 @@
+\pageheading{Which page should the reader answer first?}
+\displayfigure{Two_pages_and_two_orders.pdf}{Keeping both totals with their receipts}{\textbf{a}, Show two \href{https://github.com/clovaai/cord}{CORD v2} photographs in either order. Request both printed totals in display order or in reverse. Dev and Test count sets of four correct replies for each language. Both requires all eight, in English and Chinese. Lines counts replies with two lines and Exact counts two correct amounts in order on test. \textbf{b}, Cases with distinct initial actions for the two amounts. \textbf{c}, Complete glyphs from the browser. The same notes as on the previous page put Wuhan first in A, B and Suzhou first in B, A. All four answers reverse the cities. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/linked-pages}{All replies to the notes, controls and costs}.}
+\begin{multicols}{2}
+\section*{Crossing two reversals}
+Two changes should cancel. Swapping the pictures and reversing the instruction restores the original answer. We fitted the same 6.23 million parameters on 2,048 groups of four requests with rehearsal of earlier tasks. Half the groups used receipt photos. The rest paired passages, book entries, charts or science questions.
+
+One fit learnt from answers alone. A second also predicted the difference between the hidden states for the two pages read separately. We took the difference of differences over the four joint states. Any dependence on the image order alone or wording alone cancels. All 76 test cases in \textbf{b} already gave a positive interaction in the scores of the first two candidate marks. Other marks can still win.
+
+\section*{When the amounts follow the instruction}
+Answer training gained 59 points on test (95\% interval 46 to 72, resampling 50 photo pairs). Ten cases lacked an unambiguous key and remained failures. The extra contrast changed performance by $-3$ points ($-7$ to $0$). Reading one request at a time retained the 59 successes, with median time rising from 230 to 275 ms. The starting reader omitted a line on 238 of 400 batched test requests. The trained reader always wrote both.
+
+Transfer was limited. The trained reader solved all four orders on 8 of 256 passage pairs, 3 of 64 book pairs and 29 of 128 printed science pairs. Even the familiar travel notes still defeated it.
+\end{multicols}

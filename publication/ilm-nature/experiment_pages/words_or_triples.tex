@@ -1,0 +1,15 @@
+\pageheading{How much do the word groups contribute?}
+\displayfigure{Reading_without_a_word_table.pdf}{Locating an answer after removing the word table}{\textbf{a}, Correct locations on 512 questions per print. Each new model reads the same page twice, once with learned word groups and once in successive triples of marks. \textbf{b}, The triple reader loses the question or all visual features in separate tests. Spelling counts accepted strings at any position. Both requires the two correct locations in the same article, out of 256 articles.}
+\begin{multicols}{2}
+\section*{Reading in triples}
+A reader that uses a word table might rely on that table for most of its success. We trained three models to work both with and without one. The second path grouped consecutive marks by threes within each field. It kept character shapes, position and visual agreement between question and page.
+
+All three models learned answer locations and the instructor's distribution over intervals. Predict also estimated hidden states from masked pages, matching the instructor at the same positions. Moved displaced the targets by half a passage. All three saw the same 42.5 million masked positions over 32,388 updates each.
+
+With triples, Predict used 17.53 million floating entries. The word path used 17.63 million plus 3.15 million discrete assignments. Both counts include the camera and pen.
+
+\section*{Visual evidence survives}
+In sans type, Predict found 123 locations in triples on 128 English comments and 128 Chinese stories tested previously. Erasing the question left 24, removing the visual input left three. Predict and Moved tied on both prints. Their paired 95\% intervals ranged from $-2.15$ to $+2.15$ points, resampling articles by collection.
+
+With the word table the same model found 244 locations. Removing both boundaries and lookup saved 5.44 MB. Median time from page to answer fell from 4.21 to 3.53 ms on the timed sans subset. The loss of 121 answers outweighed this saving. These figures cover 192 timed calls on one RTX 4090 D, including spelling. This comparison leaves the separate contributions of boundaries and lookup unresolved.
+\end{multicols}

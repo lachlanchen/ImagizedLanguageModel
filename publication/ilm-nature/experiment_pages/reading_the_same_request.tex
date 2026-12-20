@@ -1,0 +1,13 @@
+\pageheading{A change of medium can change the answer}
+\displayfigure{A_question_in_type_and_as_a_picture.pdf}{Following the same request in type and print}{\textbf{a}, Correct, stopped replies from the three page readers without a reference page. Science requires a single choice label. Maths requires the answer alone on the last line. Instructions must pass all applicable strict checks. One unprintable instruction counts as a miss. \textbf{b}, The two Chinese pairs from four separately specified demonstrations. These are the reader's displayed glyphs. The city changes from Hangzhou to Suzhou. The lecture moves from Wednesday to Friday, but both answers give the day of the reading group. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visual-input}{Original streams}.}
+\begin{multicols}{2}
+\section*{A common input}
+We converted typed questions and two token vocabularies into unlabelled glyphs. Exact matching to the writer's alphabet recovered all 1,484 prompts. Six cells used explicit codes. An unresolved mark sent the strip to vision. For photographs we kept the detected regions, coordinates and remaining paper. All 1,483 available pictures could be reassembled exactly. The full picture still passed through the vision encoder.
+
+On 12 individual requests, reopening saved glyphs reproduced each typed answer. Reopening positioned regions reproduced each pictured answer. In each view seven also matched the earlier batched output. On a separate 52-request panel, replaying fixed GPU operations reduced Prediction's median time from 10.67 to 8.09 seconds, with identical replies.
+\section*{Following the output instruction}
+On \href{https://arxiv.org/abs/1803.05457}{ARC Challenge}, Prediction began 936 typed and 850 printed replies with the right label. We counted first labels after inspecting the strict scores. More printed answers contained the label alone. On \href{https://arxiv.org/abs/2210.03057}{Chinese MGSM} the last number was correct 168 and 110 times. Only 19 printed replies gave the right number on a line of its own.
+
+Neither update preserved performance under the planned five-point tolerance. We retained 120 earlier science questions, 100 earlier maths problems and 64 \href{https://arxiv.org/abs/2311.07911}{IFEval} prompts. On the additional 150 maths problems, Prediction met the requirement 84 times from type and 11 from print. Pretraining exposure is unknown.\par
+The 8,901 replies took between 324 and 364 seconds per reader, in groups of at most 16. The original wrote 158,302 decisions, compared with 90,458 for Prediction. Shorter replies change the cost of the task.
+\end{multicols}

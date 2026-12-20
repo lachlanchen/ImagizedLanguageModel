@@ -1,0 +1,14 @@
+\pageheading{What survives when a reader skips work?}
+\displayfigure{Returning_an_unencoded_picture_in_the_answer.pdf}{The returned picture can differ from its source}{\textbf{a}, The reader selected the first nine marks twice. We replaced the third working mark with a drawing before the second question. Counts give positions without a spelling. The original evidence remained available. \textbf{b}, Three warm passes on one RTX 4090 D. Each question starts from the PNG. The last three columns give median time per request with Focused, then Qwen3-VL-2B times divided by the Focused times for full passes and individual requests. \textbf{c}, A separate CPU comparison includes two questions per page with content intact and erased, 32 answers in each complete pass. Times are medians of three passes.}
+\begin{multicols}{2}
+\section*{Returning a mark without a name}
+An address can refer to a known image or a temporary picture in the message. The answer above went from 304 to 603 bytes with the drawing included. Reopening it recovered all nine original rectangles of the edited reply. This tests transport on one familiar example. It cannot establish that the reader understood the new symbol.
+
+\section*{What the question needs}
+Bound uses the most likely mark, its confidence and evidence for particular signs in the question. On the GPU, Focused kept these quantities and discarded unused probabilities. All 3,080 selections and their pictures matched, including controls. The serif saving fell short of the required 10\% on each print.
+\columnbreak
+\section*{What the CPU needs}
+The original camera also multiplied each full distribution by a table of visual vectors. Bound replaces that average with the vector of the winning mark. Omitting the average preserved positions, probabilities and answers across 30 paired calls. It reduced the time to open eight images by a factor of 9.98. This shortcut does not apply to a reader that uses the average.
+
+A separate \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-kit}{108.30\,MB installation} of the original reader reproduced 58 streams, three without a complete spelling. The local \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visual-phrases/study}{Book desk} adds 8,688 weights to locate a book title. Reading text on the selected page and writing an illustrated reply are separate tasks.
+\end{multicols}

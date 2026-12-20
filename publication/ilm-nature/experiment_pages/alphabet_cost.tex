@@ -1,0 +1,17 @@
+\pageheading{How many weights does a new drawing need?}
+\displayfigure{Writing_with_a_shared_alphabet.pdf}{One alphabet with two readouts}{\textbf{a}, We asked for both translations of each of 512 OPUS-100 pairs and 512 FLORES-101 pairs. En and Zh name the language of the reply. Each entry is a mean over sentences. We averaged the character overlap $5M/(C+4R)$ over orders one to six that fit the reference, where $M$ counts matched sequences with multiplicity, $C$ counts the candidate sequences and $R$ counts the reference sequences. A missing stop or invalid response earns zero. The last two columns count responses out of 2,048. Text is a separately trained 79.5-million-weight model. \textbf{b}, Each continuation supervised the same 634,132,504 decisions in 45,147 updates on one RTX 4090 D. We report peak allocated GPU memory and whole-board energy. \textbf{c}, The comparison excludes the common bank of 9,658,624 picture bytes, the optional spelling reader and the optical front end.}
+\begin{multicols}{2}
+\section*{A separate decision to write}
+The writer can return a span, draw, stop or ask for a source. When drawing, should it learn a separate linear rule for each of 37,729 images? We \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/page-encoder/writing/glyph-law}{continued the same body} with its prior readout (Repeat), one row per image (Dense) or a shared rule. Address is the original writer. The same spelling reader followed all four visual systems.
+
+Shared adds the log of each group size to its first score. This gives every drawing the same probability when the scores are neutral, even in a short group. A \repo{references/glyph_law.md}{common final map} limits the rank of within-group log odds to 112. With separate rows this rank can reach 255.
+
+Each continuation had 45,147 updates. Of 634,132,504 target decisions, 564,935,430 requested drawings. The shared output layer needs 193,440 learned weights against 9,658,624 for Dense. Both still use a common body of 54.49 million parameters and a bank of pictures.
+\columnbreak
+\section*{A gain with a cost}
+Shared gained 0.0436 over Repeat (95\% interval 0.0378 to 0.0493) and lost 0.0069 to Dense (0.0020 to 0.0117). We drew 10,000 paired samples within corpus, keeping both directions together. These intervals describe examples under a single fit per system.
+
+The gains over Repeat came chiefly in Chinese, 0.0829 on OPUS and 0.0871 on FLORES. Shared ended only 449 and 443 English replies within the budget. It missed the criterion of 461 in each group. The separately trained text model outscored Shared by 0.0949. Fewer weights in the readout did not make a complete translation faster here.
+
+Of 2,048 translations Shared ended 1,907 and reproduced eleven references exactly. Dense ended 1,916 and reproduced fourteen. The text assistant ended 2,039 and reproduced 24. Many translations can express the same meaning. Neither exact reproduction nor character overlap establishes semantic fidelity.
+\end{multicols}

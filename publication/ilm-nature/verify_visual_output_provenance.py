@@ -753,10 +753,20 @@ def main():
     plates.insert(following, (radical["file"], radical["details"], radical["file"] + ".pptx"))
     choice_pixels[radical["file"]] = radical_pixels
 
+    from scripts.figure_shuowen_context import publish as shuowen_context_figure
+    quotation, quotation_pixels = shuowen_context_figure()
+    plates.insert(following + 1, (quotation["file"], quotation["details"], quotation["file"] + ".pptx"))
+    choice_pixels[quotation["file"]] = quotation_pixels
+
     index=[]
     with fitz.open(pdf) as paper:
-        assert len(paper)==67, len(paper)
-        for page,(filename,items,deck) in zip((p for p in range(len(paper)) if p not in (44,50)),plates,strict=True):
+        from figure_stream_evidence import verify_front
+        index.extend(verify_front(paper, PAPER))
+        shift = len(index) + 1  # One page of discussion and methods without a figure.
+        expected_pages = shift + 68
+        assert len(paper) == expected_pages, len(paper)
+        legacy = (p + shift for p in range(68) if p not in (45, 51))
+        for page,(filename,items,deck) in zip(legacy,plates,strict=True):
             expected=Counter()
             for i, row in enumerate(items):
                 if filename in choice_pixels:
@@ -847,8 +857,8 @@ def main():
             if filename == inclusive["file"]:
                 index[-1]["typeface_panel"] = dict(file=typeface["file"], hashes=typeface["outputs"],
                                                   original_png_instances=sum(companion.values()))
-        assert '66,987' in paper[50].get_text() and '256 pairs' in ' '.join(paper[50].get_text().split())
-    result=dict(paper=hash_file(pdf),pages=67, seal_radical=radical["score"], masked_definitions=masked_definition["score"], masked_definition_trace=masked_definition["trace"], definition_count=definitions["score"], definition_count_freeze=definitions["freeze"], printed_head=printed["score"], printed_head_strips=printed["specimens"], headword_analysis=headword["score"], headword_strips=headword["replay"], e79_early_checkpoints=hash_file(crossing_receipt), oracle_account=signs["score"], hyz_topics=topics["score"], seal_gloss=seals["score"], tla_dictionary=dictionary["score"], tla_open_spelling=open_spelling["score"],
+        assert '66,987' in paper[shift+51].get_text() and '256 pairs' in ' '.join(paper[shift+51].get_text().split())
+    result=dict(paper=hash_file(pdf),pages=expected_pages, stream_pages=shift, shuowen_context=quotation["score"], seal_radical=radical["score"], masked_definitions=masked_definition["score"], masked_definition_trace=masked_definition["trace"], definition_count=definitions["score"], definition_count_freeze=definitions["freeze"], printed_head=printed["score"], printed_head_strips=printed["specimens"], headword_analysis=headword["score"], headword_strips=headword["replay"], e79_early_checkpoints=hash_file(crossing_receipt), oracle_account=signs["score"], hyz_topics=topics["score"], seal_gloss=seals["score"], tla_dictionary=dictionary["score"], tla_open_spelling=open_spelling["score"],
                 tla_phrases=phrases["score"], tla_phrase_capacity=hash_file(EVIDENCE/"tla_phrase_held_capacity/result.json"),
                 tla_phrase_costs=hash_file(EVIDENCE/"tla_phrase_accounting/result.json"),
                 tla_glossary=glossary["score"], tla_glossary_image_removal=glossary["supplement"],

@@ -1,0 +1,13 @@
+\pageheading{What does one correct answer cost?}
+\displayfigure{Price_of_an_answer_from_print.pdf}{Fewer weights, fewer correct regions}{\textbf{a}, Exact regions among 498 English and 705 Chinese MLQA questions and 606 DRCD development questions. The mean gives each collection equal weight. Brackets give paired 95\% intervals from 10,000 draws of articles. \textbf{b}, English and Chinese news and reviews from SQuADShifts and M2QA, 128 questions per column. Both counts pages with two correct answers. The last three rows give Qwen3-VL-2B-Instruct the question with a PNG, with the passage as text, or alone. \textbf{c}, Time on the same RTX 4090 D through selection of the region or generation of the string. All 192 calls per system contribute to seconds per success.}
+\begin{multicols}{2}
+\section*{Choosing which marks belong together}
+Adjacent glyphs share one context vector at one quarter resolution. We learned the shares from the marks, keeping their separate positions for quotation. Aligned also predicted linguistic features of the hidden marks. Blocked stopped the prediction gradient. Offset moved each target by half the field. Fixed used regular grouping.
+
+Aligned raised the mean over Pages by 2.42 points. It gained 109 answers on DRCD but lost 52 on English MLQA. Neither the auxiliary target nor the learned grouping improved the three-collection mean over its controls.
+\columnbreak
+\section*{Costs on the original page}
+Aligned selected 117 correct regions from the separated stream, but only 52 from whole pages. Its 5,300-fold reduction in weights against Qwen gave an 8.91-fold speed ratio on the timed questions. The quality loss exceeded the margin in all four collections.
+
+Pages and Qwen differed by four answers, or 0.78 points ($95\%$ interval $-3.32$ to $4.88$). Pages led 123 to 100 on English but trailed 17 to 36 on Chinese. Qwen received credit for a stopped answer matching the wording after whitespace removal, even if it appeared twice. Requiring a unique occurrence left 116. The visual readers had to cite exactly the right ink.
+\end{multicols}

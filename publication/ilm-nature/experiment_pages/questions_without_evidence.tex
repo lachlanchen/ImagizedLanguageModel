@@ -1,0 +1,13 @@
+\pageheading{When should a visual reader leave the page unmarked?}
+\displayfigure{Questions_without_evidence_on_the_page.pdf}{Answering and declining on the same passage}{\textbf{a}, Found counts correct source regions. Lost counts refusals on answerable questions and Refused counts correct refusals. Pairs require both decisions on the same page. The mean gives equal weight to the two success rates. \textbf{b}, Location when an answer exists (P) and refusal when it does not (N), in English (EN) and Chinese (ZH). Print 1 is a PNG and 2 a reduced JPEG.}
+\begin{multicols}{2}
+\section*{One outcome for missing evidence}
+The strongest quotation can be wrong even if the reader can locate every mark. On \href{https://arxiv.org/abs/1806.03822}{SQuAD 2.0} and \href{https://github.com/baidu/DuReader/tree/master/DuReader-Checklist}{DuReader Checklist}, we retained 4,058 answerable and 4,180 unanswerable English questions and 460 and 587 in Chinese. We used development passages that fit the length and printing limits.
+
+Two readers began with identical weights. Positive learned only on answerable requests. Evidence learned on both kinds. It assigns absence a weight of $N$ against $\exp(s_i)$ for each of $N$ candidate regions with score $s_i$. This gives absence probability one half at zero scores regardless of page size. Each reader used one calibrated threshold across both languages.
+\columnbreak
+\section*{The tradeoff reversed by language}
+Evidence raised the Chinese mean by 7.48 and 8.70 percentage points but lowered the English mean by 1.40 and 1.80. The 95\% intervals from 10,000 paired resamples excluded zero in each case. All English passages had appeared in earlier evaluations and represented 35 families. Excluding known training and evaluation overlaps left 1,032 Chinese requests with the same direction of change.
+
+Always declining scores 50\% on this mean but cannot solve any of the 3,644 English and three Chinese pairs. Evidence solved fewer English pairs than Positive. It also lost 77 and 71 correct regions against the earlier reader on 1,024 answerable questions. We retained the earlier system.
+\end{multicols}
