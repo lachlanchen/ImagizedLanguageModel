@@ -1,0 +1,13 @@
+\pageheading{A second question need not repeat every step}
+\displayfigure{Asking_again_on_the_same_page.pdf}{The point at which a page is saved affects the next answer}{\textbf{a}, Four timed passes over 32 pages with two questions, each typed and pictured. We reversed method order on alternate passes. \textbf{b}, First includes reopening each page and its first answer. Later covers the other three. Times exclude initial scanning. We give medians, whole-board energy and maximum allocated memory on one RTX 4090 D. \textbf{c}, The larger comparison asks whether every decision, displayed reply, stop or attention array matches an independent call. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/independent-reading}{Measurements and code}.}
+\begin{multicols}{2}
+\section*{What can be shared?}
+After locating the marks in a photograph the reader prepares the page for the visual encoder. We kept these samples for several questions and discarded the answer after each. The median time fell from 16.22 to 13.86 s (14.5\%). On 128 English and 82 Chinese pages we recovered every original response and attention map across 9,269 decisions. This comparison includes questions about a different page.
+
+The initial scans took 133 s for the pages and 45 s for the pictured questions across the larger comparison. The saving concerns repeated use of a page that has already been scanned.
+
+\section*{A faster route changes replies}
+We also processed the page through the last image delimiter in advance, carrying its internal state into each question. This saved more time, but changed 64 visible replies and two stops. Even where the same letters appeared, counts of tied choices could change. None of the 1,260 attention arrays agreed exactly.
+
+A causal model cannot use later questions to change its earlier state in exact arithmetic. Splitting the calculation alters the shapes of the matrix products at finite precision. We therefore share only the prepared image by default. The comparison tests repeatability. It gives no verdict on which changed answer is better.
+\end{multicols}

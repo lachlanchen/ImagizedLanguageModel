@@ -6,7 +6,9 @@
 
 [Read the paper](publication/ilm-nature/manuscript.pdf) · [Run the reader](https://github.com/lachlanchen/EquiSymbol/blob/main/READING.md) · [Get the page model](https://github.com/lachlanchen/EquiSymbol/tree/main/models/glyph-stream/follow-ink)
 
-Type a question, supply a picture or reuse the marks from a previous answer. The reader keeps the visible form of a sign even when it has no character code. On 172 printed English questions, a trained page update increased exact answers from 31 to 106 under the same request for brevity. Giving credit for the answer anywhere in the reply reversed that ordering. [Pages 5–7 of the article](publication/ilm-nature/manuscript.pdf#page=5) show how response format and the way a page is shown affect the result.
+Type a question, supply a picture or reuse the marks from a previous answer. The reader keeps the visible form of a sign even when it has no character code. On 172 printed English questions, a trained page update increased exact answers from 31 to 106 under the same request for brevity. Giving credit for the answer anywhere in the reply reversed that ordering. [Pages 5–8](publication/ilm-nature/manuscript.pdf#page=5) show how the requested format changes the result. On 384 questions in two prints, the same camera choice that helped one writer reduced success with another from 66 to 38.
+
+[The camera comparison](https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-speed) preserved 210,768 mark positions across 852 images. On 24 photographed questions, moving the optical reader onto the writer’s RTX 4090 D reduced time through the complete reply by 15.5%. For several questions about the same page, [reusing its prepared image](publication/ilm-nature/manuscript.pdf#page=22) preserved the output on all 1,260 calls.
 
 ## Historical glyphs and bilingual reading
 

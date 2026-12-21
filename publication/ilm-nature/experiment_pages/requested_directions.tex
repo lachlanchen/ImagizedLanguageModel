@@ -1,0 +1,13 @@
+\pageheading{A question can reverse the order of drawings}
+\displayfigure{Reading_the_requested_direction.pdf}{The question sets the direction of a visual reply}{\textbf{a}, Both the forward and the reverse answer must contain all and only the requested pictures in order and stop. Passing both languages requires all four answers. \textbf{b}, The action reader searched for an entry in a local collection. We changed its layout or contents and scored the drawings that remained. The last column supplies the correct page. \textbf{c}, When allowed to choose the task, each reader sometimes switched to drawing on unrelated questions. Parentheses give the number asked. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-intention}{Methods, examples and counts}.}
+\begin{multicols}{2}
+\section*{From a question to an action}
+A reader asked for historical forms can return the right drawings in the wrong order. We trained a decision on four layers of the frozen vision--language model as it read an image of the question. A hidden layer of 256 units separated ordinary requests from the two directions of reading. Training used 20,480 requests about 2,048 Chinese characters and 2,048 English words. We found no repeated question images or normalised wordings between training and evaluation.
+
+When the task was specified, all three models used the same heading check and page reader. The action model improved on the convolutional control for Chinese (77 versus 53 pairs) and tied in English (86). Hiding the captions erased every success.
+
+\section*{Which result transfers?}
+Across the 256 language pairs the action reader gained 49 and lost 25. The gain of 9.38 points had a paired 95\% interval of 3.91 to 14.84 resampling characters but $-2.34$ to 20.70 resampling the 16 wording groups. Also predicting the state of the typed request changed the score by $-1.17$ points ($-3.52$ to 1.17).
+
+Automatic switching exceeded the 5\% error limit on two controls. We kept the explicit request for drawings. In the browser the model passed both directions for 11 of 12 familiar characters. Sending the first question as a glyph sequence, a picture or either token encoding preserved the answer. The collection gives an order. It cannot establish the age of a new inscription.
+\end{multicols}

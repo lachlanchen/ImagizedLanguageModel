@@ -1,0 +1,15 @@
+\pageheading{A question can arrive as type or as a picture}
+\displayfigure{Reading_the_same_notice_in_two_ways.pdf}{Exchanging two locations on a notice changes the answer}{\textbf{a,b}, Each row gives the original notice and two complete replies from the adapted reader. We sent the question above each pair first as type and separately as a picture. In \textbf{b} the question asks where to report for duty on Tuesday. The locations are the east and south gates. \textbf{c}, The middle columns count exact short answers. An explanation can identify the right gate and fail this test. These four authored notices test the interface. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reader-access}{Inputs, controls and original output files}.}
+\begin{multicols}{2}
+\section*{What reached the reader}
+People can type without supplying an image, send an image or pass a stream of marks from an earlier turn. We kept the notice pixels fixed while changing how the question arrived. All eight replies from the adapted reader identified the requested place. Seven of eight from the public model also did so and stopped. One reached the limit of 64 steps. The clearest difference was how much the model wrote.
+
+Sending the first typed question again as a saved glyph stream or through either token interface preserved the reply. A selected picture could enter a new question. Reusing the first letter of the answer alone prompted a request for clarification.
+
+\section*{Keeping the original strokes}
+The adapted system used 2.128 billion pretrained Qwen3-VL parameters, 4.04 million for line reading and 2.61 million for the update. A separate installation reproduced the first typed example in each language. Cold calls took 11.23 and 11.31 s on one RTX 4090 D with weights present.
+
+For all 84 oversized training receipts we linked marks in the reduced view to the original ink. All 76,906 returned regions across question and page modes matched their source pixels. A region may contain several letters or only part of one. This check concerns access to ink. We evaluate what the model reads separately.
+
+Moving the optical network to the same card preserved 210,768 positions on 852 images. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-speed}{Optical time} fell from 342 to 122 s. On 24 pictured questions, median time through the reply fell from 31.67 to 26.75 s over three passes. All 144 calls matched their earlier answers, including mistakes.
+\end{multicols}
