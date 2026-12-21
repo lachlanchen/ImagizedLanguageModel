@@ -1,0 +1,13 @@
+\pageheading{Learning to quote in unfamiliar print}
+\displayfigure{Which_digit_disappears_when_the_print_changes.pdf}{A calculation survives a change of type, but a digit can disappear}{\textbf{a}, Both photographs must give a correct short answer under Choice. All three requires Mono, Slant and Mixed together. \textbf{b}, Gains, losses and 95\% intervals in percentage points compare Prints with Original. \textbf{c}, All eight selections from the first authored Choice illustration, outside the scored data. Six buses carried 24 people each, then 19 people left. The calculation ends in 125 in all four settings. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/quotation-transfer}{Record and output images}.}
+\begin{multicols}{2}
+\section*{Changing the lesson}
+A reader trained in one typeface lost 69 of 336 answers when the same replies appeared in serif type. We repeated training from the same initial weights. Over a cycle of five epochs each of the 2,573 teaching replies appeared once in each of five settings. This left the number of examples, the 25,858 parameters and all 1,620 updates unchanged.
+
+We kept all 1,344 replies to the earlier questions, including wrong and incomplete replies. The new settings used a fixed-width face, an italic face and a mixture of the two with small displacements and JPEG compression. Chinese characters had separate fallback faces. The compositor used the spelling. The model saw only the ordered glyphs. This isolates the effect of print under known segmentation.
+\columnbreak
+\section*{Counting every printing}
+Across all three new settings, Prints gained 72 and lost eight against Original. The difference was 19.0 percentage points (95\% interval 14.6 to 23.8, resampling questions within each collection). It retained 255 of 336 on the original type. With Photo, where the writer saw just the photograph, the joint count rose from 111 to 138.
+
+Predict also estimated an internal representation of the original cell. It lost 4.2 points against Prints under Choice (interval $-7.7$ to $-0.6$). We retained the simpler training objective. The fit took 26 seconds on one CPU core after preparing the inputs. Reading all 1,344 mixed replies took 8.31 seconds. This excludes writing the answers, setting the type and packing the selected pixels.
+\end{multicols}

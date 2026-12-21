@@ -1,0 +1,13 @@
+\pageheading{Reading around a drawing}
+\displayfigure{Locating_a_mark_without_naming_it.pdf}{Two questions about four unrecognised marks}{\textbf{a}, Cuts counts pages with all required drawings located. Transfer retains the earlier projection. Place learns a position. Predict estimates the hidden state of the replaced words. Seen shows Predict the drawings. Reverse exchanges the requested roles during scoring. \textbf{b}, All four returns on the first English success and first choice error with four drawings. Adapted \href{https://codh.rois.ac.jp/kmnist/index.html.en}{Kuzushiji-49} images from ROIS-DS CODH and NIJL, cropped, inverted and scaled (\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}). \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/ink-in-context}{Evidence and proofs}.}
+\begin{multicols}{2}
+\section*{Keeping the original}
+Two answer phrases in a paragraph acquired drawings in place of their spelling. Two more drawings stayed in place when the first pair exchanged roles. A detector trained on 10,403 drawings proposed cuts, without knowing how many to expect. We covered each cut with the same empty frame. The reader could use the question and the words around each frame. It could return any drawing by its address.
+
+We tested 1,352 distinct drawings on 338 previously studied paragraphs. On 334 pages the detector found all four marks. Predict passed 181 pages. On the second page illustrated above, the answers change when the marks move. Yet the two questions receive the same answer.
+\columnbreak
+\section*{What to predict}
+With two positions the squared error in predicting a hidden answer vector equals the squared error in position probabilities times half the squared distance between the vectors. Only the scale changes. With four positions the relative distances can also matter. A bound checked in Lean quantifies the error when the distances are replaced by a constant.
+
+Predict gained 24 English pages and lost five against Transfer on the four-mark test (95\% interval 7.0 to 22.7 percentage points). The corresponding Chinese gains and losses were 15 and 13. On the earlier two-mark test Transfer did better. Neither prediction nor equal distances met all the criteria for adoption. Each projection uses 262,144 parameters with a 122,715-parameter detector and a frozen 2.13-billion-parameter reader.
+\end{multicols}
