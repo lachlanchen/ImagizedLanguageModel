@@ -1,0 +1,17 @@
+\pageheading{How much detail belongs to one question?}
+\displayfigure{Reading_more_of_the_same_page.pdf}{Moving the second view to another question on the same page}{\textbf{a}, All 2,801 questions with the same 8B reader. Swapped gives ANLS in per cent when each question receives the next one's selection on a fixed cycle. Own gain compares the actual assignment against that exchange, with whole-image resampling. Exact counts complete answers. Mean time covers individually measured calls on one 4090 D. Field shared computations across conditions. \textbf{b}, The same questions under Variable. The second crop clips the last digit of 63.4. The reader had the overview too. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/matched-gaze}{Exchange and independent recount}.}
+\begin{multicols}{2}
+\section*{What a larger view costs}
+On 714 of the 4,096 training pages no fixed view could cover all the answer words. With $N$ sites in the overview, let $p(R)$ be the estimated probability that a site lies within a rectangle of $k$ sites. A budget $B$ for the overview and $C$ for detail gives an expected gain in log sampling density of
+\[
+p(R)\log(1+CN/(Bk)).
+\]
+At the same area this chooses the most likely region. Searching over areas balances coverage against magnification. Variable used $B=384$ and $C=512$. Counting the overview twice gives 1,280 positions. Full 2560 raised ANLS by 6.11 points over Whole (4.86 to 7.42). It gained 305 exact answers and lost 86.
+\columnbreak
+\section*{Keeping the regions fixed}
+Variable moved 2,789 regions. Its median area was 2.20\% of the grid. The three required improvements for Variable did not all hold.
+
+We kept the collection of regions on each image and exchanged their assignments. Suppose scores simply added a question effect to a region effect. Every assignment by permutation would have the same total. A difference requires an interaction. Field gained 8.16 points. Variable gained 8.77 points.
+
+On the \href{https://github.com/lachlanchen/EquiSymbol/blob/main/evidence/stream-v1/sightline/table-answers.md}{fourth article question}, both cropped readers gave 247 for a cell containing 159. All three whole views gave 159.
+\end{multicols}

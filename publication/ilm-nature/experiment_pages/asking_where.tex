@@ -1,0 +1,13 @@
+\pageheading{Looking twice at the same document}
+\displayfigure{Reading_by_changes_in_position.pdf}{A question determines where the next picture comes from}{\textbf{a}, On all 500 InfographicVQA validation images, Exact counts complete answers after case and space normalisation. ANLS gives mean edit similarity in per cent with zero credit through one half. Gain compares 8B Field with each 8B alternative, resampling images 10,000 times. \textbf{b}, The first two of four preselected questions on an \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/sightline}{article page}, fixed before scoring. The table entries are 53 and 63.4. Original pixels and replies appear at different magnifications. Both crops omit row labels. These examples are outside the benchmark.}
+\begin{multicols}{2}
+\section*{Which marks matter?}
+A title can stand out equally for every question. We recorded attention logits twice within a single pass, at the end of the image and just before the answer. Write $d_i$ for their difference at site $i$. Adding any common site preference and any offset to each row leaves $d_i-d_j$ unchanged. These contrasts capture every invariant distinction. If they agree, the shift of the first row supplies the site preference and the remaining difference is constant.
+
+This is the log change in the odds of two sites, as in a \href{https://doi.org/10.1073/pnas.1015616108}{binding equilibrium}. Following the centre and surround of a \href{https://pubmed.ncbi.nlm.nih.gov/13035466/}{retinal receptive field}, we also compared each change with its local mean. We fitted two coefficients per head on 4,096 DocVQA training pages, keeping the language and vision networks fixed.
+\columnbreak
+\section*{Answering from the detail}
+Field enlarged the most probable quarter of each dimension. The answering pass saw up to 384 positions on the overview and 512 on the crop. Whole spent 896 on the original. Field processed the overview twice. Centre enlarged the middle instead. After used only the last observation. Difference omitted the local comparison.
+
+Field won 227 exact answers against Whole and lost 282. At 8B it improved on Overview and Centre, lost to Whole and After and tied Difference in exact count. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-field}{2,304 fitted coefficients} on 8B selected the pixels. The answer came from the full network. The questions entered through its text alphabet. This tests visual reading of documents with questions supplied digitally.
+\end{multicols}
