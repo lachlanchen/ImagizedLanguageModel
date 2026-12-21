@@ -1,0 +1,13 @@
+\pageheading{A plausible quotation can answer the wrong question}
+\displayfigure{The_cost_of_an_unwarranted_reply.pdf}{What the page leaves out}{\textbf{a}, Two questions selected from four authored notices. Both scores exceed the cutoff of $-5.52$. The spelling replaces the zero in the room number with O. The topic is offered as the speaker. \textbf{b}, Located and Declined count correct decisions among answerable and unsupported questions. Mean gives equal weight to the two rates. English and Chinese refer to SQuAD and DuReader. M2QA contains Chinese creative writing, news and reviews.}
+\begin{multicols}{2}
+\section*{Checking a proposed reply}
+If a chosen region is wrong but an answer exists, both release and refusal score zero. Compare the log probabilities of a hit and of absence. We \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/quote-or-silence}{trained a second branch} on actual proposals, sharing the camera and four blocks with the reader. Removing questions seen during earlier training raised the mean by 1.14 points on clean English, but the result remained 4.71 points below simple interval confidence.
+
+One threshold protected hits in both languages during calibration. Just 33 Chinese hits determined the lower cutoff. English refusals became rare. Against confidence the Chinese mean gained 20.01 points on clean DuReader and lost 1.47 on M2QA.
+\columnbreak
+\section*{What a speed ratio covers}
+On 64 passages per language we asked one supported and one unsupported question each. Requiring exact spelling or correct refusal on Chinese M2QA gave 54 correct against 44 for Qwen3-VL-8B, a difference of 7.81 points (95\% interval $-2.34$ to 17.97). Warm time fell from 125.07 to 1.08 seconds on one RTX 4090 D, a factor of 116 (106 to 128, resampling passages). Excluding two capped replies gave 112 (101 to 124).
+
+On English SQuAD the factor was 105 (96 to 116) and correct responses fell from 66 to 48. Only the Chinese subset met the speed and five-point accuracy margins. The larger comparisons give no basis for routine withholding.
+\end{multicols}

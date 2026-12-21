@@ -1,0 +1,13 @@
+\pageheading{A missing amount changes which reader looks better}
+\displayfigure{One_amount_two_locations.pdf}{Returning an amount with the part of the receipt that supports it}{\textbf{a}, Original selections and replies on a separate receipt chosen before training (VulcanSphere, Wikimedia Commons, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}). The same amount appears twice. A question mark means no amount was found. \textbf{b}, Exact strings on 326 present fields, those also at the correct location (intersection over union at least half), all 500 fields including absences, and all five correct on a receipt out of 100. Time includes image decoding.}
+\begin{multicols}{2}
+\section*{Five questions together}
+We trained a detector, a writer and a field selector (6.07 million parameters) on 800 \href{https://github.com/clovaai/cord}{CORD} receipts. Joint training discouraged two fields from taking one site. It gave no clear gain. We then taught the writer and selector on predictions from detectors trained with the source photograph (Inside) or without it (Outside). Correctly located readings rose by eight on test, with a paired 95\% interval including zero.
+
+On the reused test set Outside recovered 28 more complete receipts than one request to the general 8B reader (16 to 40). It gained 52 correct absences but lost six printed amounts.
+\columnbreak
+\section*{Where the time goes}
+The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/detector-transfer}{specialist} took 2.69 of 3.88 seconds just to open the 100 pictures. Starting from compressed photographs, the 8B reader took 38.4 times as long (32.1 to 46.7). With images open the ratio reached 121.4 (110.2 to 133.5). We resampled whole receipts and timed each model separately on one RTX 4090 D.
+
+The lower limit for the difference on present fields was $-6.54$ percentage points, below the required $-2$. Neither clock establishes a hundredfold gain at matched quality.
+\end{multicols}
