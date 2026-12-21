@@ -1,0 +1,17 @@
+\pageheading{Which marks in a reply are the answer?}
+\displayfigure{Quoting_pixels_from_the_written_answer.pdf}{Selecting one interval after the writer stops}{\textbf{a}, Single requests with Choice. Original uses the earlier strict check. Position sees lengths and locations only. Rule sees the digital reply. Visual sees glyphs. New type sets the same replies in a serif font. Availability counts complete occurrences. \textbf{b}, Question-level intervals from 10,000 paired draws. \textbf{c}, An authored example outside the test. The original question asks how many books remain. Each reply appears beside its selected pixels. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visible-answer}{Methods and results}.}
+\begin{multicols}{2}
+\section*{A second reader}
+Three shelves with 18 books each held 54. Borrowing seven left 47. The Photo reader wrote 53. A second model placed 99.98\% of its interval probability on those digits. This confidence concerns where to look. The error remains.
+
+We trained the second model on 2,573 earlier replies to 525 questions. It saw $12\times12$ samples of each glyph and seven position and length features. Four convolutions with increasing range predicted the ends of an interval. Training credited all complete occurrences of the reference. The model has 25,858 parameters in addition to the writer.
+
+The reader saw neither the question nor its task. After learning from earlier batches, it took a single reply at a time. It had to choose a continuous run of the writer's own pixels. Independent double-precision calculations gave the same 2,688 choices across both input policies and both versions of the replies.
+\columnbreak
+\section*{What the reply contained}
+Each set contributed 112 questions previously tested in batches. We asked them singly on two prints. Choice delivered 36 answers on both prints under the strict check. The visual reader recovered 256 of 257 answers available under that condition. For the other 79 questions, at least one reply ran into its length limit or lacked a valid answer.
+
+Taking an initial standalone capital or the last number in the digital reply matched all 336 visual outcomes. The visual reader needs no such spelling, but changing the typeface, scale and spacing together cost 69 successes. Selection took 2.44 seconds in addition to 679.10 seconds for the writer across 672 Choice inputs.
+
+With Photo alone the visual reader found 192 answers, one fewer than the digital rule. Twelve Chinese questions matched a masked teaching pattern. Removing them left 67 of 100 successes under Choice. Exposure during the writer's original pretraining is unknown.
+\end{multicols}
