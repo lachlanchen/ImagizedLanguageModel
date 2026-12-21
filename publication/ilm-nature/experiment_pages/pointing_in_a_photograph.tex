@@ -1,0 +1,13 @@
+\pageheading{Where in a photograph is the answer?}
+\displayfigure{Checking_an_answer_against_the_original_photograph.pdf}{A second visual output for an answer in words}{\textbf{a}, Two questions fixed before inference. The reader returns a reply and a subset of the original photograph. Coffee photograph by \href{https://scikit-image.org/docs/stable/api/skimage.data.html}{Rachel Michetti}, CC0. \textbf{b}, Predicted area, overlap with the annotated region (intersection over union) and product of overlap and answer credit, all in per cent. Both counts full credit with overlap of at least one half. Differences give Paired minus each row in percentage points. Other question uses the original targets. \textbf{c}, Answer credit in per cent after covering different pixels. Intervals in b and c resample photographs in pairs.}
+\begin{multicols}{2}
+\section*{Observing the question}
+We used photographs and questions from people who are blind in \href{https://arxiv.org/abs/2202.01993}{VizWiz grounding}. We recorded how each of the Ink reader's 1,152 attention heads responded to each patch at the end of the photograph and again after the printed question. Paired learns a field $b_i$ from the initial response, its change and position. We used 6,468 training requests after excluding overlapping photographs.
+
+Each site updates its probability to $\sigma(b_i+1.5\sum_{j\sim i}(2p_j-1)/4)$ using its four neighbours. The maximum error contracts by a factor of at most $0.75$ per step. Independent learns without interaction.
+\columnbreak
+\section*{Testing the marked region}
+With 1,131 printed questions, mean answer credit was 77.67\%, rising to 82.26\% with typed questions. Paired gained 3.01 overlap points over Independent but lost 1.60 to After, which uses the final response and a local contrast. The combined criterion failed.
+
+Substitution changed 136 early measurements. Holding them fixed in turn preserved 8.71 of the 8.72 overlap points lost. Covering the predicted area impaired answers more than covering the same area elsewhere. This is evidence of relevance under erasure. It does not establish that the area alone justified the answer.
+\end{multicols}

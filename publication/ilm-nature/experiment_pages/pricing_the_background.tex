@@ -1,0 +1,12 @@
+\pageheading{Which pixels should a reader keep?}
+\displayfigure{Where_the_boundary_should_fall.pdf}{Holding the words fixed while changing the visual answer}{\textbf{a}, First photograph and table questions in the original demonstration. Returned pixels, with empty selections labelled. Coffee by Rachel Michetti, CC0. \textbf{b}, Overlap in per cent on printed questions (All), 514 new and 617 repeated renderings, unrelated questions (Other) and typed questions. Joint gives the mean product of overlap and answer credit. Both requires full credit and overlap of at least half. Miss counts no intersection. These three columns use intact printed questions.}
+\begin{multicols}{2}
+\section*{The price of background}
+Suppose a patch contains $a$ target pixels and $b$ others. Adding it changes the intersection and union by $a$ and $b$. At overlap $q$ the change helps exactly when $a>qb$. Find the best attainable $q$ for each training mask on the available grid. Teach a sigmoid the fraction $a/(a+qb)$ with weight $a+qb$. Then a decision at one half prices background at $q$, with no mask supplied at inference. A \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/regional-evidence}{bound checked in Lean} relates excess loss to missed overlap.
+
+\columnbreak
+\section*{The same reader, a different crop}
+Relative centres and scales each channel within a photograph. Pooled uses training moments. Area learns $a/(a+b)$ and selects sites at one half or by optimising a ratio of estimated counts. Four fits share initialisation, architecture and 14 passes over the same 6,468 observations.
+
+Relative Cost gained 9.95 points over After (95\% interval 8.84 to 11.07), including 10.83 on new renderings. Most of this gain survived with Area. Holding the architecture fixed, pricing background added 0.51 points (0.26 to 0.78). Within-image scaling cost 1.58 points against Pooled Cost. No spelling changed. For the table, Paired returned 77 and 76. Relative Cost now includes 53 but also the 53 in a different row. A larger cut can recover an answer while leaving it ambiguous.
+\end{multicols}

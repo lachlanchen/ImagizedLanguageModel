@@ -1,0 +1,13 @@
+\pageheading{Which signs must a reader keep for the next question?}
+\displayfigure{The_pixels_a_reader_keeps_between_questions.pdf}{Quoting the source after a spelling error}{\textbf{a}, First of four notices we wrote. The two questions with answers are shown. The reader also offered an answer to the unsupported third question about the speaker. All four strips are original outputs. \textbf{b}, Total time on one Intel Core i9-14900K thread, summed over 16 English and Chinese articles in two fonts each, through PNG and glyph serialization. First includes opening the page. Intervals use 10,000 paired draws of articles within the four collections.}
+\begin{multicols}{2}
+\section*{Reading the same marks twice}
+The first reply supplies the right room. Its spelling replaces zero by a capital O. Keeping the original ink lets a person check the difference.
+
+The reader also keeps the probability $p_i$ of matching each requested mark $i$. All ratios satisfy $p_i/p_j=\exp(s_i-s_j)$ for visual scores $s$. Two score vectors agree on every possible such query exactly when they differ by a common constant. Keeping the visual key and the shifted normaliser lets the reader compute each probability as needed. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/repeated-quotation}{proof} permits later questions to depend on previous replies.
+\columnbreak
+\section*{What can be discarded?}
+This network uses the winning embedding and the soft matches. Its first cache still computed a weighted average of 28,534 embeddings. Reduced omits this average. Reopen computes it for each request in \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/optical-scale}{larger units}. A factor of $2^{64}$ inside the matrix product avoids tiny intermediate magnitudes on the measured grid. That change alone cut export time over 64 requests from 176.54 to 26.21 seconds in a separate comparison.
+
+All three routes in the figure reproduced the original 64 replies, including errors. Opening time accounted for most of the saving over the first cache.
+\end{multicols}

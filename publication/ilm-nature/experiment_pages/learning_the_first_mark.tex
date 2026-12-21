@@ -1,0 +1,13 @@
+\pageheading{Can the start of a written answer guide learning?}
+\displayfigure{Learning_from_the_start_of_a_written_answer.pdf}{Predicting the next mark from a printed question}{\textbf{a}, Each of 5,000 \href{https://arxiv.org/abs/1904.08920}{TextVQA} questions was printed and typed. The scene was identical. Scores give mean agreement with ten references in per cent, with zero credit for missing stops or empty replies. Full counts full credits on printed questions. The last three columns compare Ink with each other reader on those questions, resampling photographs. \textbf{b}, Earlier tasks require two correct answers on each of 256 passage and 64 book pairs, and one per chart and science question (24 each). \textbf{c}, We supplied the preceding target actions on a sample of training sequences, including the last decision to stop.}
+\begin{multicols}{2}
+\section*{A prediction about visible marks}
+Two words can share a beginning. Could a teacher reading type help a learner seeing print by predicting that beginning? We grouped the next actions of a frozen 8B reader by their first one, two or four marks, and separately by complete action. A group ending early retained its boundary.
+
+We trained the last ten blocks with low-rank updates on 32,768 requests. Answer maximised the probability of the reference. Ink also matched square roots of group probabilities to a mixture of teacher and reference. Shuffle permuted the assignment of words to visible paths, preserving the sizes and nesting of the groups. Each \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/ink-prediction}{comparison} used the same order and initialisation.
+\columnbreak
+\section*{Transfer to a photograph}
+Ink gained 2.40 points over the original reader. Answer gained 2.26. Reassigning the paths changed the credit on just 32 questions, leaving a difference of 0.10 points with limits spanning zero. Training on printed questions helped. Whether the visible beginnings contributed remains uncertain.
+
+Ink lost 1.02 points on typed questions (95\% limits $-1.61$ to $-0.43$). It gained 82 passage pairs and lost five relative to the original reader. It solved no pairs on exchanged pages. On the earlier Chinese to English translations it lost 0.040 in mean character F score. We retain the original reader for general use.
+\end{multicols}

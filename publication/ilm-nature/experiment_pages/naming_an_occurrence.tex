@@ -1,0 +1,13 @@
+\pageheading{Giving an unfamiliar mark a temporary name}
+\displayfigure{Two_readings_with_a_temporary_alphabet.pdf}{Two readings of a page can isolate a preference for a location}{\textbf{a}, Two versions of an authored ledger and the original replies to the printed questions about dispatch and arrival. Public-domain oracle forms from \href{https://github.com/lachlanchen/EquiSymbol/blob/main/evidence/stream-v1/reading-desk/pages.md}{Wikimedia Commons} serve as shipping marks. \textbf{b}, Earlier two- and four-mark paragraphs, including failed detections. Each success required four exact crops. Cuts gives the maximum with the proposed rectangles. Predict and Transfer use the older, smaller readers. Other assigns each reply to the wrong question. \textbf{c}, Median single-request times on one RTX 4090 D, including detection and output.}
+\begin{multicols}{2}
+\section*{Bias and position}
+Put a different letter at each detected mark on a copy of the page. The reader scores each possible letter as its first answer. A preference for A could reflect either its location or the letter. Move every letter one place in a cycle and read again. Comparing scores for the same letter cancels a fixed preference for it.
+
+If the two scores are $a_j=v_j+\beta_j+c_0$ and $b_j=v_{j-1}+\beta_j+c_1$, then $d_i=b_{i+1}-a_{i+1}$ gives $v_k-v_0=k\bar d-\sum_{i<k}d_i$. Cycle returns the original pixels at the winning site. A position bias survives. Single uses one assignment and All averages over every rotation.
+\columnbreak
+\section*{Answering with one drawing}
+The same 8B reader made 25 gains and 12 losses on four-mark pages with typed questions when allowed a second reading. We resampled articles with translations together (change 3.85 points, 95\% interval 0.30 to 7.37). Printed questions gave 21 gains and 13 losses (2.37 points, $-0.89$ to 5.59).
+
+Cycle met the 70\% criterion only on typed questions. On printed questions it also fell short of the planned comparison with All. English retained 94 of 128 pages against 93 in type. Chinese fell from 66 to 53 of 82. On the printed questions, later scores departed from the additive prediction by 2.14 logits in mean centred root mean square error. The illustration above comes from 16 correct calls on authored records, spanning both languages and question formats. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/temporary-letters}{Methods and results}.
+\end{multicols}

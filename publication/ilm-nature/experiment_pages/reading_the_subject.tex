@@ -1,0 +1,15 @@
+\pageheading{What if a book has no entry for the character?}
+\displayfigure{Opening_an_illustrated_entry_by_its_printed_subject.pdf}{Reading the subject before consulting a book}{\textbf{a}, First pair in each training language. Targets give the centre of squared change between pictures. The original English frame lacks a space. \textbf{b}, Among 512 requests for illustrated subjects we count correct names and complete ordered replies. For 512 requests for missing subjects we count correct names, correct refusals with the name and any illustrated reply. The last column requires success on all eight questions per pair. \textbf{c}, Two separate browser examples with original drawings from \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/local-illustrations/examples}{Wikimedia Commons}. The research edition used for b differs from this public edition.}
+\begin{multicols}{2}
+\section*{A missing subject}
+A search restricted to illustrated entries once returned another character's drawings for water. We taught a network to look for the character first. We printed 16,384 pairs of English and Chinese questions. Only the character under discussion changed. If $w_i$ is the squared change at pixel $x_i$, the weighted centre $c$ uniquely minimises $\sum_i w_i\|x_i-c\|^2$ for positive total weight. Each question alone trained a 749,355-parameter network to predict that point.
+
+Point compares the patch at that location with type specimens of 88,447 characters. Open uses the general reader to search the same alphabet. Joint uses Open with a visual check when Point declines. Previous uses an earlier pointer. Closed searches the original illustrated inventory.
+\columnbreak
+\section*{Keeping or withholding the drawings}
+Joint read 252 of 256 available names in English but only 88 in Chinese. Previous read 252 and 166. Joint lost 30 perfect pairs against Previous and gained three (difference $-21.1$ percentage points, 95\% paired interval $-28.9$ to $-13.3$).
+
+Removing the target after reading suppressed 340 Joint answers. It left 125 wrong pages in place.
+
+Local uses a small direction reader. Deferred can omit the general model when an unavailable heading is already known. In 128 timed calls on one CPU core, with a 4090 D for the two general readers, Joint took 31.91 seconds, Deferred 26.25 and Local 19.57. Deferred preserved all 1,024 replies. Local used 5.75 million learned parameters but lost 62 complete answers against Joint.
+\end{multicols}
