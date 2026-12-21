@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-21 | [c2b47bfb](https://github.com/lachlanchen/ImagizedLanguageModel/commit/c2b47bfb) | [Quoting a short answer from a visual reply, 137 pages](2026-12-21-c2b47bfb/reading.pdf) | [Source and figures](2026-12-21-c2b47bfb/source.zip) · [Page check](2026-12-21-c2b47bfb/reproduction.json) |
 | 2026-12-21 | [fac7ee52](https://github.com/lachlanchen/ImagizedLanguageModel/commit/fac7ee52) | [When delivery and camera choice change the result, 136 pages](2026-12-21-fac7ee52/reading.pdf) | [Source and figures](2026-12-21-fac7ee52/source.zip) · [Page check](2026-12-21-fac7ee52/reproduction.json) |
 | 2026-12-21 | [78ae66ae](https://github.com/lachlanchen/ImagizedLanguageModel/commit/78ae66ae) | [Reading visual evidence under matched instructions, 132 pages](2026-12-21-78ae66ae/reading.pdf) | [Source and figures](2026-12-21-78ae66ae/source.zip) · [Page check](2026-12-21-78ae66ae/reproduction.json) |
 | 2026-12-04 | [27e5f290](https://github.com/lachlanchen/ImagizedLanguageModel/commit/27e5f290) | [Inferring an opening from a seal radical, 67 pages](2026-12-04-27e5f290/reading.pdf) | [Typesetting source and figures](2026-12-04-27e5f290/source.zip) |
