@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-22 | [23fa7427](https://github.com/lachlanchen/ImagizedLanguageModel/commit/23fa7427) | [Question-specific regions, visual dialogue and drawing sequences, 149 pages](2026-12-22-23fa7427/reading.pdf) | [Source and figures](2026-12-22-23fa7427/source.zip) · [Page check](2026-12-22-23fa7427/reproduction.json) |
 | 2026-12-21 | [a0b4faca](https://github.com/lachlanchen/ImagizedLanguageModel/commit/a0b4faca) | [Matching page detail to the question and ordering illustrated entries, 143 pages](2026-12-21-a0b4faca/reading.pdf) | [Source and figures](2026-12-21-a0b4faca/source.zip) · [Page check](2026-12-21-a0b4faca/reproduction.json) |
 | 2026-12-21 | [5e7cfae6](https://github.com/lachlanchen/ImagizedLanguageModel/commit/5e7cfae6) | [Quoting unfamiliar print and choosing drawings in context, 139 pages](2026-12-21-5e7cfae6/reading.pdf) | [Source and figures](2026-12-21-5e7cfae6/source.zip) · [Page check](2026-12-21-5e7cfae6/reproduction.json) |
 | 2026-12-21 | [c2b47bfb](https://github.com/lachlanchen/ImagizedLanguageModel/commit/c2b47bfb) | [Quoting a short answer from a visual reply, 137 pages](2026-12-21-c2b47bfb/reading.pdf) | [Source and figures](2026-12-21-c2b47bfb/source.zip) · [Page check](2026-12-21-c2b47bfb/reproduction.json) |
