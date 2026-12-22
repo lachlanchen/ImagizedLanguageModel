@@ -4,6 +4,7 @@ Published reading editions are listed newest first. Each snapshot preserves the 
 
 | Date | Revision | Reading edition | Cumulative manuscript |
 |---|---|---|---|
+| 2026-12-22 | [b5bb650c](https://github.com/lachlanchen/ImagizedLanguageModel/commit/b5bb650c) | [Diagram questions and exact stopping for printed evidence, 165 pages](2026-12-22-b5bb650c/reading.pdf) | [Source and figures](2026-12-22-b5bb650c/source.zip) · [Page check](2026-12-22-b5bb650c/reproduction.json) |
 | 2026-12-22 | [c01d8b5e](https://github.com/lachlanchen/ImagizedLanguageModel/commit/c01d8b5e) | [Locating a written reply and generating a missing Chinese expression, 162 pages](2026-12-22-c01d8b5e/reading.pdf) | [Source and figures](2026-12-22-c01d8b5e/source.zip) · [Page check](2026-12-22-c01d8b5e/reproduction.json) |
 | 2026-12-22 | [4a9e0ce1](https://github.com/lachlanchen/ImagizedLanguageModel/commit/4a9e0ce1) | [Spelling, refusal, histories and printed sentences, 157 pages](2026-12-22-4a9e0ce1/reading.pdf) | [Source and figures](2026-12-22-4a9e0ce1/source.zip) · [Page check](2026-12-22-4a9e0ce1/reproduction.json) |
 | 2026-12-22 | [76abb555](https://github.com/lachlanchen/ImagizedLanguageModel/commit/76abb555) | [Finding words in photographs, reading receipts and checking quotations, 153 pages](2026-12-22-76abb555/reading.pdf) | [Source and figures](2026-12-22-76abb555/source.zip) · [Page check](2026-12-22-76abb555/reproduction.json) |
