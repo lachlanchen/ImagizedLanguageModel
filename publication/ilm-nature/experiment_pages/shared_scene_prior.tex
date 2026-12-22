@@ -1,0 +1,16 @@
+\pageheading{Two cues can count the same scene twice}
+\displayfigure{Counting_the_scene_once.pdf}{What can a second reading add?}{\textbf{a}, Correct, located answers with one or two copies of the shared scene score. Gain is the difference in percentage points. \textbf{b}, Location alone, without writing an answer. Gain is the first row minus each comparator, pooled over questions. Both panels use paired 95\% intervals by photograph.}
+\begin{multicols}{2}
+\section*{A shared preference}
+A logo can dominate both readings before a question is asked. Let $u$ denote the scene logits, $a$ and $b$ the two cue increments. The product of the two posteriors uses $2u+a+b$. Subtracting $u$ is exact for calibrated logits if the cues are independent given location and photograph.
+
+The writer has seen the question. The model $Q(i,a,b)=P(i,a)P(i,b)/P(i)$ preserves the marginal law for either cue paired with site $i$. The chain rule gives the excess conditional log loss as $I(a;b\mid i)-D(P_{ab}\Vert Q_{ab})$. For positive joint laws, the \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/conditional-ink/theory.md}{excess log loss} is bounded by their conditional mutual information. Counting once helped with the map but gave no clear gain with just the two strips.
+\columnbreak
+\section*{Can we omit the writer?}
+Following the idea of \href{https://arxiv.org/abs/2301.08243}{predicting a hidden representation}, we taught a smaller network to predict where an unseen answer would direct attention. It learnt from the answer's effect on a coarse spatial distribution.
+
+Replacing the hidden teaching answer with an unrelated one cost 333 hits. Yet direct training on location alone gave 18 more hits than prediction. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/latent-return}{smaller model} did not recover the benefit of seeing the actual writing.
+
+\section*{A limit of the proof}
+Every difference between site scores is affine in the weight on $u$. A strict winner under both weights must therefore win throughout the interval between them. With the map, 2,987 choices passed this test. Of these, 887 still missed the annotated region.
+\end{multicols}

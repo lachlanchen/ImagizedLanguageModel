@@ -1,0 +1,15 @@
+\pageheading{Where did the reader find its answer?}
+\displayfigure{Locating_an_answer_on_a_bilingual_photograph.pdf}{Returning an answer to its source}{\textbf{a}, Correct wording and location by language and in total (Joint), location alone and published combined credit in per cent. The other reply comes from a different photograph in the same language. \textbf{b}, Both streams on the first three separate demonstration questions. Crops by Garblesohong (\href{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0}), YoshikiAsir and FAIWOODAS Shaumi (\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}).}
+\begin{multicols}{2}
+\section*{One writer, two languages}
+The adapted Qwen3-VL-8B writer completed 3,536 answers correctly on \href{https://openaccess.thecvf.com/content_CVPR_2020/papers/Wang_On_the_General_Value_of_Evidence_and_Bilingual_Scene-Text_Visual_CVPR_2020_paper.pdf}{EST-VQA}. We held its replies fixed. The released edition contains 1,995 English and 2,530 Chinese questions. A location counts when the intersection covers at least half the convex hull of the two regions.
+
+We trained a 16.08M visual network on 19,362 questions, using pictures of questions and answers. It proposes up to 6,400 rectangles against the previous 96. Its field of scores contains a preference for each region of the photograph, a match to the writer's marks with their character codes removed and an affinity to a map predicted from the writer's internal states. Combining these scores with the writer's map gained 789 jointly correct replies (17.44 percentage points, paired 95\% interval 16.00 to 18.92).
+\columnbreak
+\section*{What the writing adds}
+On the new rectangles with the same map, seeing the writer's own marks added 430 joint successes. Substitution lost 877 relative to the map. The two networks still put 974 correct answers in the wrong place.
+
+The improvements in location were larger in Chinese (27.47 points) than in English (8.67). Asking the smaller network to locate an answer from the printed question alone gave 1,229 Chinese hits but just 940 English hits. This left it behind the earlier large system in English.
+
+The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/answer-scene}{desktop} returns both streams. Its exit sign examples are separate from the test. Of the test questions, 1,717 repeat training wording. Pretraining overlap is unknown.
+\end{multicols}

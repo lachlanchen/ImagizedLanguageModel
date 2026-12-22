@@ -1,0 +1,13 @@
+\pageheading{Knowing when the drawing is missing}
+\displayfigure{An_illustration_the_dictionary_lacks.pdf}{The wrong illustration can look convincing}{\textbf{a}, First correct return, correct refusal and wrong return in Chinese print. The first two questions ask for oracle bone and Spring and Autumn forms of the same character. The rightmost reply loses a dot in identifying the heading. Public domain drawings from \href{https://commons.wikimedia.org/wiki/File:\%E6\%BF\%BC-oracle.svg}{Wikimedia} \href{https://commons.wikimedia.org/wiki/File:\%E5\%86\%96-oracle.svg}{Commons}. \textbf{b}, The right page and a correct drawing or explicit refusal are required. \textbf{c}, Mean of the two conditional success rates, English then Chinese.}
+\begin{multicols}{2}
+\section*{A question about absence}
+If a book shows only one period for a character, a choice among visible rows will give that drawing for any period. We gave the visual selector the names of the missing periods in the same print. It now withholds a drawing unless it beats every missing caption.
+
+On 19,536 printed questions this removed 12,554 false returns and kept all 6,929 correct pictures. Five pictures were still wrong. Where several captions mean the same refusal, \href{https://github.com/lachlanchen/EquiSymbol/blob/main/research/formal/UnavailableForms.lean}{adding their probabilities} maximises expected accuracy under a calibrated law. It changed no outcomes here.
+\columnbreak
+\section*{How much requires the page?}
+Only three periods occur anywhere in the book. We therefore tested those three separately. Even a rule given the true requested period and allowed to choose in hindsight when to refuse for that entire period trailed by 28.59 points in both languages (paired 95\% intervals 27.85 to 29.38).
+
+The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/unavailable-forms}{reader} took a median 80 ms per prepared request on one CPU core. Each language has one fixed sentence frame. Titles and drawings may recur from training. Absence concerns this edition alone.
+\end{multicols}

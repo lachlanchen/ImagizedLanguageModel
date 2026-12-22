@@ -1,0 +1,13 @@
+\pageheading{Local context helps identify the requested word}
+\displayfigure{The_object_behind_a_word.pdf}{The scene behind the print}{\textbf{a}, Counts for the first fit on 1,584 questions. Gain is Separation minus each row in percentage points, averaged over three fits with paired intervals by photograph. The last three rows alter the input to Separation. \textbf{b}, Returned crops with expected and read letters. The last question was in Chinese. Photographs by YoshikiAsir and FAIWOODAS Shaumi, \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}
+\begin{multicols}{2}
+\section*{Beyond the print}
+A word on a bus can look like a word on a shop. We supplied each candidate with a local view from a frozen \href{https://arxiv.org/abs/2304.07193}{DINOv2} encoder. We estimated background and contrast by fitting each patch feature to the fraction of the patch occupied by the word.
+
+Relative to print alone, this gained 2.86 points on spelling and location together (1.69 to 4.03). But a simpler difference of means won on location. A \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/surround-reading/theory.md}{bound on mixture error} does not guarantee the best answer.
+\columnbreak
+\section*{Size and time}
+With the image encoder the \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/surround-reading}{reader} has 36.4 million parameters. Against the previous best small reader it gained 113 joint successes and lost 75. It still trailed the larger system by 520 answers. On the directory it found just one of the 22 exit letters.
+
+The first answer took 47 ms on a new photograph and a follow-up took 6.3 ms (medians on one RTX 4090 D). Loading the reader in a fresh process and writing one answer took 4.9 s.
+\end{multicols}
