@@ -1,0 +1,13 @@
+\pageheading{A quotation has two scales}
+\displayfigure{The_room_number_on_the_notice.pdf}{Finding the marks and spelling out their meaning}{\textbf{a}, First of four authored notices. The reader chose the right room number but wrote a capital O for zero. The selected marks and the proposed spelling are separate image streams. \textbf{b}, Results on 128 English comments and 128 Chinese stories in sans and serif type, respectively. Location counts single questions with exact boundaries. Both counts pages with two correct locations, out of 256. Spelling ignores whitespace. The last column counts correct locations when we erase the question. The general reader supplied only a spelling.}
+\begin{multicols}{2}
+\section*{Where does a quotation end?}
+A reader may recognise a phrase before it knows which strokes to keep. We \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/interval-fibres}{trained two readers} on 335,002 questions. Both use a frozen multilingual encoder to find runs of marks. Conserve assigns probability to each pair of boundary runs, then divides that mass among the possible cuts. Flat compares all cuts at once.
+
+Conserve gained 29 locations per printing over the earlier 12-layer reader, Deep. The gain of 5.66 points had paired 95\% intervals of 1.37 to 9.96 and 1.76 to 9.77. On Chinese stories alone it located 119 and 117 answers against 98 and 99.
+\columnbreak
+\section*{Which change mattered?}
+The larger encoder on its own fell short of Deep. Refining its predictions raised location accuracy by 8.40 and 6.84 points. But the advantage of Conserve over Flat changed sign between printings. Exchanging their rules after training cost both readers correct answers.
+
+Each reader uses 349.5 million parameters. On 192 timed requests per printing, Conserve took 1.68 and 1.73 seconds. Deep took 0.85 and 0.92. All of these questions have answers. On asking who gave the lecture in the notice above, the same reader returned \emph{binary stars}.
+\end{multicols}

@@ -1,0 +1,13 @@
+\pageheading{When a short answer can be read a hundred times faster}
+\displayfigure{What_the_shuttle_notice_leaves_unsaid.pdf}{A reader can preserve a mistake as evidence}{\textbf{a}, One of four authored notices. Each answer pairs the original marks chosen by the larger reader (left) with its spelling (right). The fare is absent. The model selected \emph{weekend} and interchanged the lengths of the horizontal strokes in the final character. \textbf{b}, One answerable and one unsupported question per passage, on 128 passages in each language. Correct counts matching spellings among the former. Refused counts correct refusals among the latter. The factor divides total 8B time by each measured time. The intervals resample passages.}
+\begin{multicols}{2}
+\section*{Calibrating on visible marks}
+Multiply the odds that an answer exists by the conditional probability of the chosen interval. With correct probabilities the product gives the odds of a hit against absence. We \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visual-calibration}{chose a cutoff} using the marks in each question. English pairs with both decisions right rose from 55 to 1,499 of 3,644, across 866 pages. Grouping alone recovered most of the gain. In calibration the reader grouped two Chinese questions with English ones. Using the recorded labels with the same cutoffs changed no decision.
+
+The compact reader used 45.81 million values. On clean SQuAD and Chinese M2QA, warm single requests on one 4090 D took less than a hundredth of the time required by Qwen3-VL-8B. Mean spelling and refusal accuracy gained 11.72 and 10.55 points. Half the passages came from the preceding timing study. The new English half alone gave a factor of 108 (97 to 121).
+\columnbreak
+\section*{A change in the price of silence}
+The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/unbound-ink}{larger reader} preserved the odds against an empty answer when resolving coarse locations into individual marks. It retained 1,072 correct locations on 2,676 M2QA questions against 760 for the compact system. It also refused only 230 of 1,784 unsupported questions against 742. Their balanced location scores were 26.48\% and 35.00\%.
+
+In separate answerable sets both readers dropped more than a tenth of correct English locations. Neither met the retention criterion. The time comparison covers short quotations from familiar kinds of print. It excludes loading and gives no estimate for unrestricted conversation.
+\end{multicols}

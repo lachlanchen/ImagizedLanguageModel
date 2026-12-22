@@ -1,0 +1,13 @@
+\pageheading{When an unexpected mark belongs on the page}
+\displayfigure{A_missing_mark_in_a_line_of_type.pdf}{Reading the neighbours on both sides of a character}{\textbf{a}, A successful pair and the first pair of misses among eight authored pairs. The first two instructions ask readers to collect their belongings before leaving the vehicle or to retrieve their luggage afterwards. The missing units on the last two lines are a bottle and a box. The reader supplied the character for \emph{day} twice. \textbf{b}, First typeface on the LEMON v2 spelling test. Repairs match the entire line. Clean errors count interventions on correct sentences. F1 is twice the repairs divided by the sum of changed lines and lines requiring repair.}
+\begin{multicols}{2}
+\section*{Prediction from either side}
+A \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/surprising-ink}{reader with 17.91 million parameters} made two sweeps over printed characters. The states met just before either saw the mark to predict. Both sweeps used the same weights. Training supplied 83.9 million predictions from MiniMind and Chinese Wikipedia.
+
+On 22,252 lines the reader gained 6.53 F1 points over adjacent counts, with a 95\% interval of 5.84 to 7.20. Changing the assignment of pictures to character identities throughout training and evaluation left the score almost unchanged. The two typefaces gave no clear advantage to the ordinary assignment.
+\columnbreak
+\section*{Which character is the subject?}
+An unusual mark can be the reason for asking a question. We held it in place and used low contextual probability to help identify the character a reader wished to look up.
+
+On 488 new Chinese questions about the history of a character, the model found 451 headings. A position reader found 181, adjacent counts 438 and the model with permuted shapes 440. The natural shapes again had no clear advantage over the permutation. Because automatic editing harmed more correct lines than it repaired, the public reader changes a mark only on request.
+\end{multicols}

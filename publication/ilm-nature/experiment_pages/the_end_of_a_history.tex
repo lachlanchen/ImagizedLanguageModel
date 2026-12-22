@@ -1,0 +1,13 @@
+\pageheading{Keeping the drawings while reversing the answer}
+\displayfigure{Putting_the_older_form_last.pdf}{The same characters requested in two directions}{\textbf{a}, First complete set of four requests, with both Chinese questions shown. They ask for the earliest and the latest form of the same character first. The reader reversed the drawings. \textbf{b}, First incomplete set, with both English questions shown. The second reply ends with the wrong form. The drawings in both examples come from \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/read-history/examples}{Wikimedia Commons}. \textbf{c}, We kept all requests for available entries, including those for which the reader identified the wrong character.}
+\begin{multicols}{2}
+\section*{A decision about time}
+What can a larger model add after the reader has found a character in a book? We \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/read-history}{showed Qwen3-VL-8B} only the question and two possible orders. We varied their labels and line positions and summed four differences of scores. A separate visual reader selected the heading, read the captions and returned the original glyphs.
+
+On a repeated set of book requests this change gained 123 complete answers and lost 20. The paired 95\% interval over headings was 16.8 to 25.4 percentage points. Across 488 requests for absent entries the reader named 479 correctly and never returned an illustration.
+\columnbreak
+\section*{A second edition}
+On new questions about 32 headings from Commons the reader gained 32 complete answers and lost ten. The corresponding interval was 9.4 to 25.0 points. But the English requests for latest first fell from 30 to 27 of 32. One presentation of the choice matched or exceeded four in three of the four Commons groups.
+
+The local reader uses 23.66 million parameters. Consulting the larger model raises this to 8.79 billion. The public program offers both. Its replies show how forms follow one another in the chosen edition. They give no independent dating of a form.
+\end{multicols}
