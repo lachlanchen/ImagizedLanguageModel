@@ -1,0 +1,13 @@
+\pageheading{A reader can answer with the print itself}
+\displayfigure{Choosing_a_word_with_a_small_reader.pdf}{Choosing which word to return}{\textbf{a}, A street sign and two failures on a station directory. The intended answer precedes the model's secondary spelling. Crops from Garblesohong, \href{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0}, and FAIWOODAS Shaumi, \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}. \textbf{b}, Location requires at least half overlap by intersection over union. Pair requires both locations on one photograph. Dashes mark unscored conditions.}
+\begin{multicols}{2}
+\section*{What the question changes}
+A smaller reader learnt from 11,129 questions on 9,488 photographs. It sees the question as marks and weighs up to 96 possible answers. Each can recruit evidence from four other regions or leave those roles empty. Summing over assignments takes four sums of 97 terms instead of enumerating 88.5 million combinations per candidate.
+
+On the same development panel, seeing the question improved location by 20.8 points over erasure (18.1 to 23.4). Neither marginalising over context nor predicting a hidden word's representation showed a reliable gain over simpler controls.
+\columnbreak
+\section*{Where the saving costs accuracy}
+The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/word-binding}{small reader} has 14.1 million parameters, about one in 623 of the earlier reader with the first location head. It lost 14.1 points on spelling and location together (11.0 to 17.3). Against the later reader that searched with its own reply, the gap grew to 36.2 points.
+
+On one RTX 4090 D, median time was 36 ms for a new photograph and 6.7 ms for a follow-up. The directory exposes a cost of the reduction. It spelled only one of 22 exit letters correctly, compared with 21 for the larger writer.
+\end{multicols}

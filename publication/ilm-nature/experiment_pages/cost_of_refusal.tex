@@ -1,0 +1,13 @@
+\pageheading{The cost of declining an answer}
+\displayfigure{Refusing_the_missing_fare.pdf}{Learning from two questions on one page}{\textbf{a}, The shuttle notice and the two issued replies, north gate and five in the afternoon. The fare was withheld. This authored example was seen in earlier evaluations. \textbf{b}, Possible counts all correct locations before refusal. The score averages correct locations among supported questions (4,058, 460 and 2,676 in the three collections) and refusals among unsupported ones. JPEG changes the printing.}
+\begin{multicols}{2}
+\section*{The question changes}
+For 4,155 English passages we paired a question with a supported answer and one without. We repeated the contrast in a machine-assisted Chinese translation. This produced 7,410 sets of four requests. Conditioning on exactly one answer removes any common shift in the evidence. Absolute examples are still needed to decide when to answer.
+
+The reader estimated both the probability of an answer and the chance of locating it given that it exists. It released a quotation when a correct location was at least as probable as absence.
+\columnbreak
+\section*{Two controls}
+On M2QA the score changed from 51.62\% with the original course to 52.51\% with translations, then to 52.02\% with matched learning. Neither difference was reliable. Completing both decisions on the same page gave 307, 345 and 344 successes on 1,784 pairs.
+
+The matched score exceeded the earlier zero-threshold rule by 5.64 points (4.35 to 6.89). But the reader withheld 502 correct locations. It missed the \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/parallel-vacancy}{90\% retention criterion} on every panel. Warm speed ratios against the 8B model were 73 and 83 on separate English and Chinese questions.
+\end{multicols}
