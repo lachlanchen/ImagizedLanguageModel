@@ -1,5 +1,13 @@
 # Imagized Language Model: Engineering Goal
 
+## Can the reply help a reader find its source?
+
+The [bilingual photograph study](../RadialSpacesLearning/evidence/stream-v1/conditional-ink/) holds every word of the answer fixed. Of 4,525 questions, 2,132 earned credit for both wording and location using a learned map. Adding the written answer to the same map raises this to 2,562. A different map with an earlier spelling comparison gives 1,773. These are three separate conditions. Adding the same scene evidence twice costs 68 joint successes in the new map comparison. [Try the reader](../RadialSpacesLearning/evidence/stream-v1/answer-scene/). The indicated location can be wrong even for a correct answer.
+
+The [smaller reader](../RadialSpacesLearning/evidence/stream-v1/surround-reading/) with 36.4 million parameters still trails the large reader on photographs. Asking a narrower question makes a smaller model useful. For [visual quotation](../RadialSpacesLearning/evidence/stream-v1/visual-quotation/), a trained choice among illustrated fields gave 433/512 against 356 for an adapted 2B writer. The [historical atlas](../RadialSpacesLearning/evidence/stream-v1/unavailable-forms/) can withhold missing forms while retaining 6,929 of 6,952 correct visible returns. The book supplies the drawings. The model cannot establish that a picture missing from this edition is absent from the historical record.
+
+The reader must also learn **what to write**. Preserve these comparisons. The separate [centred gain study](../RadialSpacesLearning/evidence/stream-v1/reading-gain/protocol.md) tests a change inside the reader on ordinary answers. For [two questions on the same photograph](../RadialSpacesLearning/evidence/stream-v1/question-contrast/protocol.md), compare the first visible difference in the two replies with the first differing symbol and ordinary training. Score both replies independently. [The assignment proof](../RadialSpacesLearning/evidence/stream-v1/question-contrast/theory.md) shows why a perfect choice between supplied candidates can coexist with two wrong answers.
+
 ## Choosing where to read and when to stop
 
 [Changing a diagram](../RadialSpacesLearning/evidence/stream-v1/diagram-coupling/) cost the trained reader 740 correct answers on 3,088 multiple-choice questions. On the [bilingual desk](../RadialSpacesLearning/evidence/stream-v1/survey-reader/) anyone can submit a question as text, a token or glyph stream or a picture. A separate illustration is optional. The four open diagrams and sixteen author-written questions are reproducible examples.
