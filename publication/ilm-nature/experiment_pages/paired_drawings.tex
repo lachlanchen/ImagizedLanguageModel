@@ -1,0 +1,17 @@
+\pageheading{One key for two drawings}
+\displayfigure{One_key_for_two_drawings.pdf}{Combining two prints of the answer}{\textbf{a}, Only the eighth of ten authored examples gained a correct phrase. On discovering a fault, the earlier fit advised taking precautions in advance. Its successor advised repair. In the first example a loan arrives just in time. Both new replies missed, one warning of inescapable risk and the other of a poor bargain. \textbf{b}, Correct expressions written without choices, on the same gaps as in the preceding figure. Earlier and new refer to different fits. We varied the scoring keys while keeping each context fixed.}
+\begin{multicols}{2}
+\section*{A common word}
+We averaged the two unit vectors for each drawn phrase and kept the length of their mean. A single dot product then averages their logits. Given the same passage, the corresponding word probabilities $p,q$ combine as $r_i=\sqrt{p_iq_i}/A$, with $A=\sum_i\sqrt{p_iq_i}\leq1$.
+
+Relative to the mean log loss this saves $-\log A$ on every word in the bank. No other distribution \href{https://github.com/lachlanchen/EquiSymbol/blob/main/research/formal/PairedLetters.lean}{guarantees} more. The average saving was 0.24 nats on Development and 0.26 on Out, excluding two and five unsupported targets.
+\columnbreak
+\section*{What changed?}
+Learning with this rule gained 402 and 245 exact sans replies over the earlier matching head. Applying it to the old fit gained 357 and 246. The earlier serif keys alone did better still.
+
+The pooled head came within the planned two points of both larger tables. Both tables remained ahead. The final mixture lost 254 and 169 correct serif characters, missing a \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/paired-letters}{release condition}. Both paired intervals included zero.
+\end{multicols}
+\section*{Agreement without identity}
+The optical indices for the two prints already agreed in 23,004 of 23,011 Development windows. The model sees the actual drawings at those indices. On this subset, the earlier phrase head returned the same spelling for both prints in 8,521 windows. Using both keys at inference raised agreement to 12,931. Learning with both raised it to 13,104. Agreement includes shared mistakes.
+
+We held the 553,696 gaps, order, initial weights and update count fixed. Training took 1,568 seconds against 1,555 on one RTX 4090 D. The free gains in sans were 1.75 and 0.88 points (95\% intervals 1.35 to 2.14 and 0.60 to 1.15, resampling groups). The corresponding changes relative to pooling the earlier fit were within 0.20 points. Both intervals included zero.

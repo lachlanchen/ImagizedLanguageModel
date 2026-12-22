@@ -1,0 +1,17 @@
+\pageheading{When can a reader stop looking?}
+\displayfigure{When_the_next_crop_cannot_matter.pdf}{A spelling check on the same 96 regions per question}{\textbf{a}, Found and Joint count locations and correct replies at those locations among 1,584 questions. Unseen requires both on 247 words absent from the local training labels. Both counts photographs with two joint successes among 159 disjoint pairs. \textbf{b}, Synchronous time from decoded photographs and existing scores through selection on one RTX 4090 D. The original reader, proposals and final crop export are excluded.}
+\begin{multicols}{2}
+\section*{Does spelling suffice?}
+We ranked regions by the marks in a reply or by the probability that \href{https://arxiv.org/abs/2207.06966}{PARSeq} would read its spelling there. We computed which region would most often win in four independent draws from the location map. With normalised weights, let $w$ be a region's weight, $a$ the total scoring below it and $b$ the total scoring at or below it. If the first best draw wins, the four possible winning positions give
+\[
+   w(b^3+ab^2+a^2b+a^3).
+\]
+Visual ranking lost six joint answers relative to spelling. Exposure of the recogniser to these photographs is unresolved.
+
+The extra check applied spelling order after the earlier visual match. It gained four joint answers and lost one (+0.19 points, 95\% interval $-0.06$ to $+0.50$ over photographs).
+\columnbreak
+\section*{Bounding the unread scores}
+No crop can win unless drawn at least once. Its probability is therefore at most $1-(1-w)^4$. The leading site wins at least when drawn four times. These bounds can settle a choice before the first crop. Once some scores are known we can do better. For each rival, we placed the unread scores where they most favoured it over the leader. We \href{https://github.com/lachlanchen/EquiSymbol/blob/main/evidence/stream-v1/visual-competition/method.md}{stopped} only when the leader still won. Of 1,466 supported words, 1,348 needed no new crop. Another 118 replies had no supported spelling.
+
+Region evaluations fell from 140,736 to 1,280. Time for this check fell from 48.67 to 1.27 seconds. All 1,584 decisions agreed even though changing the batch size perturbed scores on 118 questions. With little evidence of better answers, we kept the earlier reader.
+\end{multicols}

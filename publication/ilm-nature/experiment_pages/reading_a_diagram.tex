@@ -1,0 +1,17 @@
+\pageheading{Reading a diagram}
+\displayfigure{Questions_about_a_diagram.pdf}{What changes with the picture?}{\textbf{a,b}, Original replies to the first question and both first-pass errors in 16 author-written checks. The reader named the blue curve but counted four minima instead of two. Higher resolution recovered the lower green label at left. Drawings by \href{https://commons.wikimedia.org/wiki/File:Mplwp_sin_cos_piaxis.svg}{Geek3} (\href{https://creativecommons.org/licenses/by/3.0/}{CC BY 3.0}) and \href{https://commons.wikimedia.org/wiki/File:Plant_cell_structure-en.svg}{LadyofHats}. \textbf{c}, Correct original indices on \href{https://arxiv.org/abs/1603.07396}{AI2D}. The last two columns exclude shared sets and any shared option, respectively, relative to adaptation. Earlier pretraining is unknown.}
+\begin{multicols}{2}
+\section*{Exchanging diagrams}
+We printed each question and four alternatives on one sheet beside the diagram. In four arrangements each option visited every row and carried each letter once. The adapted 8B reader chose a letter to return an original answer strip.
+
+Replacing the diagram cost 846 correct choices and recovered 106. The difference was 23.96 points (95\% interval 22.01 to 26.05 over 814 diagrams). With an unrelated picture 60.0\% remained correct.
+\columnbreak
+\section*{Changing the print}
+Four crossed readings gained 1.65 points over one (0.68 to 2.64). Keeping letters fixed on their rows while moving the options gave four more correct choices than crossing. The unadapted model scored 2,540 on one sheet, two fewer than the adapted reader.
+
+On the separate \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/survey-reader}{illustrations}, free replies matched 14 of 16 targets. A larger view gave 15. Changing the diagram left one. The questions were written after inspecting these drawings.
+\end{multicols}
+\section*{When can the reader skip a sheet?}
+Each of the 16 scores for a question depends on the alternative, its row and the letter beside it. In this arrangement their centred means leave one further contrast with four values $U_t$. At each of its four levels, every option, row and letter occurs once. With a purely additive response, the four scores at that level sum to zero after centring within each sheet.
+
+Replacing a missing score by the negative sum of its three companions therefore makes an error of $-4U_t$. Once averaged over sheets, the error cannot reverse a lead greater than the range of $U$. This \href{https://github.com/lachlanchen/EquiSymbol/blob/main/research/formal/DiagramCoupling.lean}{condition} certified 2,468 winners after all four readings. Without the last sheet 134 decisions changed. The lower limit for accuracy relative to four was $-1.06$ points, below the required $-1.00$.

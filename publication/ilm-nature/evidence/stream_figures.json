@@ -2705,6 +2705,153 @@
       "chapter": "answer_as_image"
     },
     {
+      "figure": "competition",
+      "name": "When_the_next_crop_cannot_matter",
+      "source": "EquiSymbol",
+      "sources": {
+        "visual-competition/result.json": "d7500d6a16296c17195a355240e6559946d15175248adf89d226e314803f98b3",
+        "visual-competition/recount.json": "7ee630d72fba789586a8d5d74c1eeba9ad072110fe7a9e45e075a4d07d21eb60",
+        "visual-competition/length.json": "d1cc98fbff7d8be5b82f6c7ad0af06c17feeadefa2a6f3e04c4d2eaff01b72e0"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "How the region was chosen",
+              "Found",
+              "Joint",
+              "Unseen",
+              "Both"
+            ],
+            [
+              "Location map",
+              "1,279",
+              "1,106",
+              "154",
+              "77"
+            ],
+            [
+              "Rank by visual similarity",
+              "1,316",
+              "1,163",
+              "165",
+              "83"
+            ],
+            [
+              "Rank by spelling probability",
+              "1,326",
+              "1,169",
+              "165",
+              "84"
+            ],
+            [
+              "Map and visual logits",
+              "1,316",
+              "1,190",
+              "170",
+              "86"
+            ],
+            [
+              "Map and spelling logits",
+              "1,315",
+              "1,192",
+              "168",
+              "86"
+            ],
+            [
+              "Extra spelling check",
+              "1,316",
+              "1,193",
+              "170",
+              "86"
+            ]
+          ],
+          "widths": [
+            298,
+            90,
+            90,
+            92,
+            78
+          ],
+          "y": 27,
+          "h": 26
+        }
+      ],
+      "charts": [
+        {
+          "categories": [
+            "One batch",
+            "Groups of eight",
+            "Stop when certain"
+          ],
+          "series": [
+            [
+              "Mean",
+              [
+                30.724,
+                65.236,
+                0.802
+              ],
+              "#006E70"
+            ],
+            [
+              "95th percentile",
+              [
+                38.563,
+                90.602,
+                6.014
+              ],
+              "#AB6934"
+            ]
+          ],
+          "x": 10,
+          "y": 247,
+          "w": 636,
+          "h": 199,
+          "maximum": 100
+        }
+      ],
+      "images": [],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Which word on the photograph supports the reply?",
+          "x": 28,
+          "y": 0,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "b",
+          "x": 4,
+          "y": 223,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Time for the extra spelling check per question (ms)",
+          "x": 28,
+          "y": 223,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        }
+      ],
+      "sha256": "7ffc81cf90c4f907b39da0036f672ca50e4eafbfe5722ac384e1f32546340075",
+      "pdf": "f6ccff956fd558f8f003217cc737489dd76e8209e61e6ab9ce77757ffe23e64d",
+      "png": "1dded14325c1b29741a4922f184d03f37bd36ba41f675a7f970881709facdc1b",
+      "chapter": "recognizing_ink"
+    },
+    {
       "figure": "smallchoice",
       "name": "Choosing_a_word_with_a_small_reader",
       "source": "EquiSymbol",
@@ -8233,6 +8380,228 @@
       "pdf": "c2a08b83e28a6b98f601ff4bc1fe754bee7f39346f3811234929ca835917a0f0",
       "png": "63e54b495b109fcaa2e1f87531234581a36162d2ce1612ad8e3dd8e802dcc286",
       "chapter": "setting_area"
+    },
+    {
+      "figure": "readscience",
+      "name": "Questions_about_a_diagram",
+      "source": "EquiSymbol",
+      "sources": {
+        "diagram-coupling/result.json": "60569b7295078d33c56e8dc88de1903890d66f5b69e639f493421304ad8a28d2",
+        "diagram-coupling/recount.json": "340a602b265a4b271083313b812dbc9c93a1c8bff11bfef74f5d29012e21269b",
+        "survey-reader/result.json": "2e0442c0eeed41bc7072b653622c9f54033250d23824bcf4f41bf6ccbb5d5e29",
+        "survey-reader/display.json": "ad2ba1a96e4348e6e4bb8aedb1f9e734c56402c2f9634b36e922e5ef0525256c"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "Reading",
+              "All (3,088)",
+              "New sets (2,929)",
+              "No overlap (2,422)"
+            ],
+            [
+              "One printed sheet",
+              "2,542",
+              "2,444",
+              "2,097"
+            ],
+            [
+              "Four sheets, fixed",
+              "2,597",
+              "2,476",
+              "2,113"
+            ],
+            [
+              "Four sheets, crossed",
+              "2,593",
+              "2,471",
+              "2,117"
+            ],
+            [
+              "Unrelated diagram",
+              "1,853",
+              "1,807",
+              "1,629"
+            ],
+            [
+              "Three sheets, crossed",
+              "2,580",
+              "2,462",
+              "2,109"
+            ],
+            [
+              "One typed question",
+              "2,600",
+              "2,483",
+              "2,116"
+            ]
+          ],
+          "widths": [
+            209,
+            116,
+            151,
+            172
+          ],
+          "y": 218,
+          "h": 32
+        }
+      ],
+      "charts": [],
+      "images": [
+        {
+          "file": "survey-reader/sources/sine.png",
+          "digest": "482b547ff706c2151efa8997ec7694246bd3a42511ecdce98a471a48ad4451c0",
+          "alt": "Sine and cosine, Geek3",
+          "position": {
+            "left": 5,
+            "top": 36.33333333333334,
+            "width": 206,
+            "height": 137.33333333333331
+          }
+        },
+        {
+          "file": "survey-reader/sources/plant.png",
+          "digest": "1fb944ac925d461de3dbdc03e6773428f639ccb5992887c696e4c0c44f4b9925",
+          "alt": "Plant cell, LadyofHats",
+          "position": {
+            "left": 327.5,
+            "top": 34.96666666666667,
+            "width": 191,
+            "height": 140.06666666666666
+          }
+        },
+        {
+          "file": "survey-reader/examples/01/first.png",
+          "digest": "27866ce07b283e7e21655e30ba7a246b8dcb52089c83ef558d43a00cf023f9ef",
+          "alt": "Issued marks for sin",
+          "position": {
+            "left": 237,
+            "top": 52.75,
+            "width": 54,
+            "height": 40.5
+          }
+        },
+        {
+          "file": "survey-reader/examples/04/first.png",
+          "digest": "28e4b1442ce0a0fe8c4a951c82fcb3e8c6ee74b75e56a324b39ec198d43f9c65",
+          "alt": "Issued marks for 4",
+          "position": {
+            "left": 236,
+            "top": 130,
+            "width": 56,
+            "height": 42
+          }
+        },
+        {
+          "file": "survey-reader/examples/14/first.png",
+          "digest": "219030b135a787b174da97132d31498257e8ca76694b2d58b59a0874023019da",
+          "alt": "Issued marks for Chloroplast",
+          "position": {
+            "left": 524,
+            "top": 57,
+            "width": 128,
+            "height": 32
+          }
+        },
+        {
+          "file": "survey-reader/examples/14/detail.png",
+          "digest": "70b41fc2ffb73dcffaea393aacbb00a20b2209b9f94af830190a731101802a1f",
+          "alt": "Issued marks for Vacuole",
+          "position": {
+            "left": 542,
+            "top": 133.75,
+            "width": 92,
+            "height": 34.5
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 18,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Reading a curve",
+          "x": 28,
+          "y": 0,
+          "w": 274,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "b",
+          "x": 326,
+          "y": 0,
+          "w": 18,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Finding a cell label",
+          "x": 350,
+          "y": 0,
+          "w": 298,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "Blue line",
+          "x": 216,
+          "y": 30,
+          "w": 99,
+          "h": 18,
+          "size": 14
+        },
+        {
+          "text": "Low points",
+          "x": 216,
+          "y": 109,
+          "w": 99,
+          "h": 18,
+          "size": 14
+        },
+        {
+          "text": "First",
+          "x": 531,
+          "y": 30,
+          "w": 115,
+          "h": 18,
+          "size": 14
+        },
+        {
+          "text": "Detail",
+          "x": 531,
+          "y": 109,
+          "w": 115,
+          "h": 18,
+          "size": 14
+        },
+        {
+          "text": "c",
+          "x": 4,
+          "y": 188,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Correct choices on science diagrams",
+          "x": 28,
+          "y": 188,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        }
+      ],
+      "sha256": "060ab79ed29a5d4da0e105c26fd43fa8114ae898cc1ff680376df73751fe05c7",
+      "pdf": "b4cdfbaf4f2278e880dc911c7b852d62da56b89ade75529e574b118c37cdfca1",
+      "png": "a08b5d583e60c263c9bb84aaa5e28a4332d501e87bff0c646d3449c81b764b85",
+      "chapter": "reading_a_diagram"
     },
     {
       "figure": "aphrase",
@@ -18812,6 +19181,205 @@
       "chapter": "writing_complete_phrases"
     },
     {
+      "figure": "pairedletter",
+      "name": "One_key_for_two_drawings",
+      "source": "EquiSymbol",
+      "sources": {
+        "paired-letters/result.json": "c3319c380d031c8005b983f8029e7f73c8e478bea9d37951a17128bb1e1e5a2b",
+        "paired-letters/recount.json": "bf955c31f1586446162e47926cdcf56b9c48c0e02a95d944879ee7d00f2defcd",
+        "paired-letters/service.json": "55c92c51e99daea6c1cbe8dcadb69ff448b5e96b354b1ea648a3ba4fe8345735",
+        "writing-phrases/service.json": "d4bd215b1552ba166633283ccb39feef86872ad02e4cbcb3343d71df8bdf17ef"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "Scoring keys",
+              "Dev sans",
+              "Dev serif",
+              "Out sans",
+              "Out serif"
+            ],
+            [
+              "Earlier, matching",
+              "3,058",
+              "3,608",
+              "1,773",
+              "2,106"
+            ],
+            [
+              "Earlier, serif only",
+              "3,484",
+              "3,608",
+              "2,059",
+              "2,106"
+            ],
+            [
+              "Earlier, pooled",
+              "3,415",
+              "3,484",
+              "2,019",
+              "2,081"
+            ],
+            [
+              "New, matching",
+              "3,227",
+              "3,273",
+              "1,850",
+              "1,902"
+            ],
+            [
+              "New, pooled",
+              "3,460",
+              "3,538",
+              "2,018",
+              "2,080"
+            ],
+            [
+              "New word table",
+              "3,703",
+              "3,773",
+              "2,225",
+              "2,308"
+            ],
+            [
+              "Earlier word table",
+              "3,770",
+              "3,830",
+              "2,308",
+              "2,358"
+            ]
+          ],
+          "widths": [
+            186,
+            114,
+            116,
+            116,
+            116
+          ],
+          "y": 232,
+          "h": 26
+        }
+      ],
+      "charts": [],
+      "images": [
+        {
+          "file": "writing-phrases/examples/08/text/free/answer.png",
+          "digest": "7f66bf4eb6ba3e715ef732beb83c4ef746832d712625651860457fe0e9756047",
+          "alt": "Earlier",
+          "position": {
+            "left": 151.99999999999997,
+            "top": 29.91803278688524,
+            "width": 474.00000000000006,
+            "height": 62.16393442622952
+          }
+        },
+        {
+          "file": "paired-letters/examples/08/text/free/answer.png",
+          "digest": "b88bf1255462dbc7e584b686aab4d651718ebecdfe129661734487cf02869e9d",
+          "alt": "New",
+          "position": {
+            "left": 151.99999999999997,
+            "top": 68.91803278688525,
+            "width": 474.00000000000006,
+            "height": 62.16393442622952
+          }
+        },
+        {
+          "file": "paired-letters/examples/01/text/free/answer.png",
+          "digest": "16dd490a27c78cfc69c9f6ce2ff4bfb7d7f43b553241809eb77c8aff6f84cb66",
+          "alt": "New, sans",
+          "position": {
+            "left": 152,
+            "top": 106.68181818181819,
+            "width": 474,
+            "height": 64.63636363636364
+          }
+        },
+        {
+          "file": "paired-letters/examples/01/serif/free/answer.png",
+          "digest": "05821506b2d9d27df0087891a404ae01bf055fe7cab3777d435fe6c29522f334",
+          "alt": "New, serif",
+          "position": {
+            "left": 152,
+            "top": 147.4193548387097,
+            "width": 474,
+            "height": 61.16129032258064
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "One repair and two responses to a loan",
+          "x": 28,
+          "y": 0,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "Earlier",
+          "x": 6,
+          "y": 40,
+          "w": 119,
+          "h": 23,
+          "size": 16
+        },
+        {
+          "text": "New",
+          "x": 6,
+          "y": 79,
+          "w": 119,
+          "h": 23,
+          "size": 16
+        },
+        {
+          "text": "New, sans",
+          "x": 6,
+          "y": 118,
+          "w": 119,
+          "h": 23,
+          "size": 16
+        },
+        {
+          "text": "New, serif",
+          "x": 6,
+          "y": 157,
+          "w": 119,
+          "h": 23,
+          "size": 16
+        },
+        {
+          "text": "b",
+          "x": 4,
+          "y": 202,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Correct expressions written in each typeface",
+          "x": 28,
+          "y": 202,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        }
+      ],
+      "sha256": "86d6e6660f31bfabc8f24be301bcfc83cd37e027e97d3cd43ec3b36c5a41b26f",
+      "pdf": "508e82ef8dc9968f83a5cba7bf1852f100962e0ca2bcbfb377f1ee3f316336a6",
+      "png": "1b4f4b2735b7c97d46bcc811892fd51e8de2b1bb151f38dbd3a93d2fa751a149",
+      "chapter": "paired_drawings"
+    },
+    {
       "figure": "readingphrases",
       "name": "Matching_visible_glyphs_to_pretrained_phrases",
       "source": "EquiSymbol",
@@ -21615,5 +22183,5 @@
       "chapter": "book_questions"
     }
   ],
-  "discussion_after": 33
+  "discussion_after": 35
 }
