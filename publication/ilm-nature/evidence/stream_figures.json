@@ -8674,6 +8674,268 @@
       "png": "7327983ff6d882b0ebe9b461fb7b464437c601c5e3766a00de54ceb82c04fab0"
     },
     {
+      "figure": "memory",
+      "name": "Visible_memory_and_the_length_of_the_reply",
+      "source": "EquiSymbol",
+      "sources": {
+        "visual-values/proof.json": "6f5b774206e72324de965fdcefc1d077634a89e408ece7c1a05c3578a1c52391",
+        "visual-values/result.json": "76cd6504cbd6d852eafbd48dde5f939043e312e312cb36685ae024197fc86f3a",
+        "visual-values/recount.json": "f4dc1efe9373f4536883a2cc4bf8e1bde39c8692ef77e8b791078beb9be4cada",
+        "visual-values/sealed.json": "62212559b5926049df3a521c08e6e33f77e1546a17a4c0e072d7d579a64265b3",
+        "visual-values/write-level.json": "7f9a3d4eb53a0da5cc0de923cccc98822fcab0a034d40869f5d460bf0659d0a7",
+        "visual-values/write-detail.json": "c5f985cd073ba2bdd1787e973c271bb241d3f34abf65db34aefcecc1e939b1e5",
+        "visual-values/fit-level.json": "4c5da964361eed7789413a0cc6a6b01ee7fd86f52d774a3104bfd779133b63a4",
+        "visual-values/fit-detail.json": "e26bef4c308e34fc425d553312f5390edeb2ac8f3e739f03e048c192748c7ddd",
+        "visual-values/replay-level.json": "c9bcc9977f2101f2151926dfc43989cd44b8510e8d36d790b9480610d3c94f3b",
+        "visual-values/replay-detail.json": "5710818a10b270ac590f59995271d04279c8e0dd80c737947d5e0122186ecab7",
+        "writing-span/proof.json": "33ec0549f62aa1b70b332b3516e64617643ca8cd4e3a07c06d33c1d1852f3bfc",
+        "writing-span/result.json": "7e111f1fc6a325d5850edba435000d54ec350184beb8b6fff265f2046342e3f0",
+        "writing-span/recount.json": "23d8e63139e827eb2f3951dd07c3c55000381b8fe083d2871297abc3301aef37",
+        "writing-span/sealed.json": "a7abc9d571bc09e560df3398c7b99a916d49e71e3daf573c6f6d10a3f72c7f15",
+        "writing-span/write.json": "a9a7da7d1a887f160774c3b5cfa2a3978da019d00cac93f4236e965e5d7eaf0b",
+        "writing-span/fit.json": "80044eb332d958e9955dfc45c5cd520e3da9c7da8c6174ae8ad988328a22d7da",
+        "writing-span/replay.json": "5cc508ba458110967fccff7f27cc1cb6c832568c128f11f75ff75f4ccbf0ac1b"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "Reader",
+              "Print",
+              "Type",
+              "English",
+              "Chinese",
+              "Books",
+              "En to Zh",
+              "Zh to En"
+            ],
+            [
+              "Original",
+              "75.12",
+              "83.40",
+              "21",
+              "2",
+              "25",
+              "0.384",
+              "0.519"
+            ],
+            [
+              "Ink",
+              "77.52",
+              "82.38",
+              "68",
+              "32",
+              "45",
+              "0.385",
+              "0.479"
+            ],
+            [
+              "Level",
+              "77.14",
+              "83.11",
+              "61",
+              "20",
+              "36",
+              "0.369",
+              "0.487"
+            ],
+            [
+              "Detail",
+              "77.31",
+              "82.97",
+              "67",
+              "21",
+              "35",
+              "0.374",
+              "0.494"
+            ],
+            [
+              "Plane",
+              "77.11",
+              "82.60",
+              "69",
+              "31",
+              "45",
+              "0.382",
+              "0.483"
+            ],
+            [
+              "Print*",
+              "77.11",
+              "83.40",
+              "69",
+              "31",
+              "45",
+              "0.382",
+              "0.483"
+            ],
+            [
+              "Token*",
+              "77.11",
+              "83.40",
+              "69",
+              "31",
+              "42",
+              "0.387",
+              "0.499"
+            ],
+            [
+              "Line",
+              "77.11",
+              "83.40",
+              "68",
+              "31",
+              "41",
+              "0.383",
+              "0.510"
+            ]
+          ],
+          "widths": [
+            94,
+            65,
+            65,
+            83,
+            85,
+            74,
+            91,
+            91
+          ],
+          "y": 26,
+          "h": 22
+        },
+        {
+          "values": [
+            [
+              "Comparison",
+              "Print",
+              "95% interval",
+              "Pairs",
+              "95% interval"
+            ],
+            [
+              "Detail minus Level",
+              "+0.17",
+              "-0.39 to +0.72",
+              "+2.73",
+              "-0.78 to +6.25"
+            ],
+            [
+              "Line minus Plane",
+              "0.00",
+              "0.00 to 0.00",
+              "-0.39",
+              "-1.17 to 0.00"
+            ],
+            [
+              "Line minus Token",
+              "0.00",
+              "0.00 to 0.00",
+              "-0.39",
+              "-1.17 to 0.00"
+            ]
+          ],
+          "widths": [
+            151,
+            68,
+            167,
+            75,
+            187
+          ],
+          "y": 258,
+          "h": 22
+        },
+        {
+          "values": [
+            [
+              "Reader",
+              "Before rounding",
+              "In memory",
+              "Median change",
+              "Median bound"
+            ],
+            [
+              "Level",
+              "87.785",
+              "87.786",
+              "2.897",
+              "12.693"
+            ],
+            [
+              "Detail",
+              "5.42e-15",
+              "0.020",
+              "1.516",
+              "5.644"
+            ]
+          ],
+          "widths": [
+            91,
+            154,
+            109,
+            147,
+            147
+          ],
+          "y": 377,
+          "h": 23.5
+        }
+      ],
+      "charts": [],
+      "images": [],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Adapting the picture or anticipating the length of the answer",
+          "x": 28,
+          "y": 0,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "b",
+          "x": 4,
+          "y": 233,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Paired differences with printed questions (percentage points)",
+          "x": 28,
+          "y": 233,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "c",
+          "x": 4,
+          "y": 351,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Effect of a change in the visual values at one attention head",
+          "x": 28,
+          "y": 351,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        }
+      ],
+      "sha256": "4866f84297ce2067804f0b43d4b240f14b2e410320d70ae59ea83adfa497a990",
+      "pdf": "6f340dfe387ea603846c7fa5e02786872491c4bf464b785e63d902d69c608da1",
+      "png": "211d3198ec058f7ed0e620456c468ba62e0b96d7e84def33efc1a10dfebdfdf2"
+    },
+    {
       "figure": "featuresurprise",
       "name": "Which_visual_positions_can_the_reader_spare",
       "source": "EquiSymbol",
@@ -24115,5 +24377,5 @@
       "chapter": "a_missing_period"
     }
   ],
-  "discussion_after": 41
+  "discussion_after": 42
 }

@@ -1,0 +1,16 @@
+\pageheading{When does the picture need to change the writer?}
+\displayfigure{Visible_memory_and_the_length_of_the_reply.pdf}{Two controls over adaptation}{\textbf{a}, TextVQA credit in per cent, complete pairs on 128 English and 128 Chinese passages and 64 entries, and WMT22 character F. Asterisks denote selections among saved replies. \textbf{b}, Pairs combines both languages. Limits use 10,000 paired resamples. \textbf{c}, Maximum norm of the spatial mean change before and after storage, then median direct response and bound before rounding across 8,320 head and image combinations in the first training batch.}
+\begin{multicols}{2}
+\section*{Differences within a picture}
+We fitted 6.55 million parameters to change what each image patch contributes to attention. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visual-values}{Detail} subtracts the mean change over the picture. Level keeps it. Both leave a purely textual input intact. The response to Detail at one head is bounded by the norm of the change times the norm of the centred attention weights. Uniform attention sees only rounding error.
+
+On 256 passages Level got both answers right on 81 and Detail on 88. Both exceeded Original's 23, yet neither retained Ink's reading and the original translation within the specified limits.
+
+\section*{A shared writer}
+After the first mark, the three readers Original, Level and Detail could \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/shared-writing}{share the same GPU operations}. Median time for 36 requests fell from 43.79 to 39.41\,s across four paired runs. All 288 timed replies matched. Preparation took 3.92\,s. The shortest replies showed no consistent gain.
+\columnbreak
+\section*{Predicting one line}
+\href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/writing-span}{Line} predicted whether a printed request would have a reply fitting in 1,120 pixels. It used Plane if that forecast exceeded one half. Its 4,097 coefficients read the state before the ten adjustable blocks. Print used Plane for all pictured questions. Token learnt from a limit of 16 tokens instead.
+
+Line used Plane for every printed TextVQA request but only 179 of 429 pictured translations. It recovered Original's typed score. Against Plane it gained 0.0266 on Chinese to English (95\% interval 0.0139 to 0.0393) but lost four entry pairs. Both translation lower limits still missed $-0.02$ against Original. Neither length target established an advantage on the reading criterion.
+\end{multicols}
