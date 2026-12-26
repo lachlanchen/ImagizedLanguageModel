@@ -1,0 +1,13 @@
+\pageheading{Where to look for the question}
+\displayfigure{The_second_view_of_a_question.pdf}{Changing rows can be located with little gain in reading.}{\textbf{a}, Row counts across substitutions of one question for the other. Final uses the last 96 rows. Best band uses the actual difference. \textbf{b}, Exact answers out of 192 per print. Four requires both questions in both prints, Eight also requires both placements, out of 96 articles. \textbf{c}, Paired 95\% intervals for Eight and for individual answers with the question last.}
+\begin{multicols}{2}
+\section*{Learning to look again}
+Across 649 training articles we asked which rows would change if the question changed. A convolutional predictor with 6,861 coefficients saw 7,788 printed pages over five passes, with no answers or manual boxes. It sees a single page at inference.
+
+On the same 96 reserved articles, Plane saw the entire respaced page. We added a twofold enlargement of one horizontal band, choosing it to maximise the predicted number of changing rows.
+\columnbreak
+\section*{The extra view}
+The predictor found all 9,796 changing rows with the question first. The final band found none. Yet only one more article was right in all four readings with the question first.
+
+The predicted view raised individual answers from 243 to 258 out of 768. It added 294,912 visual positions to 435,326. Against the fixed crop it lost one article across both placements. The evidence does not justify this extra cost.
+\end{multicols}

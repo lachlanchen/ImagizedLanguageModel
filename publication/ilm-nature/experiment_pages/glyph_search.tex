@@ -1,0 +1,13 @@
+\pageheading{When familiar phrases point to the wrong page}
+\displayfigure{Finding_a_page_through_its_visible_writing.pdf}{Matching the reader's copies displaced correct pages.}{\textbf{a}, Pages found on both questions by adjusted image search, image with isolated or reversed marks, ordered runs alone and the combined method. \textbf{b}, Both answers correct on the intended page. Fixed retains the earlier answer if the input is identical. Given supplies the right page. Stable counts individual selections that survive one mark substitution. \textbf{c}, Paired percentage point differences and 95\% intervals.}
+\begin{multicols}{2}
+\section*{Reading for a second time}
+The model copied 320 pages and 640 questions. We compared only the pixels of the resulting glyphs. Each run of up to eight marks earned weight for occurring on few pages. A sum over disjoint question intervals prevented double counting. We added this score to a bonus for image rank.
+
+Compared with adjusted image search the method gained ten page pairs but lost 78. One English page won 123 of 256 questions.
+\columnbreak
+\section*{The price of the copies}
+Of 272 unchanged inputs, four produced different answer packets. Fixing the earlier answers on all 272 left the total at 22. Only three pairs were gained and 51 were lost.
+
+Copying took 575~s before 203~s for the answers. A sorted index reproduced both tested rankings in 793~kB. It reduced peak memory from 268 to 122~MB but increased median search time for 640 questions from 2.12 to 57.69~s.
+\end{multicols}
