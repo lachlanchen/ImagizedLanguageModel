@@ -1,5 +1,11 @@
 # Imagized Language Model: Engineering Goal
 
+## What should an original drawing contribute?
+
+Two internal 81,920-coefficient readers have finished [matched training](../RadialSpacesLearning/evidence/stream-v1/reading-rotation/protocol.md). Each completed 2,048 steps and 589,192 supervised decisions on a single 4090 D. Keep the two complete sets of answers separate until the physical replay and joint seal. The training losses do not decide between them.
+
+On a page of unfamiliar characters the reader needs both the positions and the appearance of the forms it might write. The [temporary alphabet comparison](../RadialSpacesLearning/evidence/stream-v1/page-alphabet/protocol.md) tests that distinction by assigning a code to each printed original and then exchanging only its appearance component. The [frame identity](../RadialSpacesLearning/evidence/stream-v1/page-alphabet/theory.md) preserves the distances and addresses under that intervention. Judge copying and [free explanation](../RadialSpacesLearning/evidence/stream-v1/glyph-citations/protocol.md) separately. A correct illustration can accompany an unsupported statement. Preserve the full evidence and the previous reader.
+
 ## What should change inside the reader?
 
 The [8B Gain reader](../RadialSpacesLearning/models/glyph-stream/reading-gain/) replaced 81,920 coefficients in ten blocks after predicting the effect of seeing a printed question. [On the reused comparison](../RadialSpacesLearning/evidence/stream-v1/reading-gain/), it raised printed TextVQA credit from 75.12% to 78.10% and complete two-answer passages from 23 to 67 of 256. The larger Ink update got 100. The smaller fit missed the English to Chinese translation requirement. It also missed an exact repeat of its own answer through both [output formats](../RadialSpacesLearning/evidence/stream-v1/reading-gain/gallery.md). Keep the 8.77B inherited parameters in every comparison. Retain all four versions as controls and the existing general reader as default.
