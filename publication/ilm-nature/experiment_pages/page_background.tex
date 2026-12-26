@@ -1,0 +1,13 @@
+\pageheading{When the same page keeps winning}
+\displayfigure{Discounting_common_visual_matches.pdf}{Correcting for visual matches to unrelated questions.}{\textbf{a}, Both questions must locate the right page. Raw uses the packed code. Unit subtracts the entire background score. Full and Fitted subtract a learned fraction using individual or grouped training patches. Before and After also require two correct answers. Given supplies the page. \textbf{b}, The first two columns count successful searches. Matched counts agreement of Fitted with Full. Certified counts agreements guaranteed by the margin. Peaks give the most requests for a single page before and after adjustment. \textbf{c}, Differences in percentage points with 95\% intervals from resampling pages.}
+\begin{multicols}{2}
+\section*{A baseline for each page}
+One Chinese page won 62 of 256 searches. We estimated how well each page matches unrelated questions using 40,448 patches from training. We grouped them into 128 means per collection and stored three scores per page. A question selects the nearest background. On 576 calibration pages we learnt how much of it to subtract.
+
+A mean can miss matches to different parts of a page. A margin larger than the spread of these errors protects the choice.
+\columnbreak
+\section*{Five more complete pairs}
+The correction gained 13 pairs in search and five with both answers required. Reusing the old answers on all 576 unchanged inputs gave the same five gains, despite ten different output packets on repeated inputs.
+
+On these previously examined pages, the corrected system still gave two right answers on fewer than half as many Chinese or English passages as when given the page. We kept the earlier reader.
+\end{multicols}

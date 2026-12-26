@@ -1,0 +1,15 @@
+\pageheading{Can a reader find its own page?}
+\displayfigure{Finding_pages_from_printed_questions.pdf}{A question can locate the page without naming it.}{\textbf{a}, Pages ranked first for both questions. The reader saw the questions as images. Direct uses the original visual features. Initial uses an untrained projection. Soft keeps all probabilities. Packed keeps the most probable symbol in each group. Swapped uses another page's questions. \textbf{b}, Pages with two correct answers. Both also requires two correct page selections. The last two columns count single questions. \textbf{c}, Six examples fixed before training. Rank of six restricts the volume to the six named pages.}
+\begin{multicols}{2}
+\section*{Eight bytes per patch}
+We trained a shared projection on 5,632 pages with two question images each. Each page patch chooses one of sixteen symbols in each of sixteen groups. A question patch gives a probability to every symbol. Its best match on the page maximises the mean probability assigned to the stored symbols. The page wins on the sum across question patches.
+
+The code occupied one part in 128 of the storage for all probabilities. Search itself took longer (1.92 versus 1.39 seconds over 640 questions).
+\columnbreak
+\section*{Locating and reading}
+The code found 109 pages twice against 43 with direct matching. The paired gain was 21 points (95\% interval 16 to 25). The small pooled difference from keeping all probabilities hides a loss of ten Chinese pages.
+
+The reader answered both questions correctly on 145 supplied pages. Search and reading together succeeded on 65. Even a perfect choice from the first five could recover only 14 of those 32 Chinese pairs with the same replies.
+
+On six questions about our own article, Ink got two right after search and six with the intended pages.
+\end{multicols}

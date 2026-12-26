@@ -8936,6 +8936,1581 @@
       "png": "211d3198ec058f7ed0e620456c468ba62e0b96d7e84def33efc1a10dfebdfdf2"
     },
     {
+      "figure": "chinese",
+      "name": "Reading_Chinese_from_the_visible_page",
+      "source": "EquiSymbol",
+      "sources": {
+        "printed-language/data.json": "6bf7f671a83c0f6f17507c7ceb19ebd3a0ab64b22676c2cf38ae906b299441f2",
+        "printed-language/sealed.json": "57e68307d3f4ac2e34184b4be4e7768ea5c392f9da499672084abcac3f3366d2",
+        "printed-language/result.json": "6c861beca7184d5c2997c3260dbef26a6a26e9062554e1c23dcf0273333cdcf7",
+        "printed-language/review.json": "f2d2054ed4904abcfab1c1a6d4c2a939f9598bab6428a29e922dce7af151a7e8",
+        "printed-language/recount.json": "b478f45b89f015c4e018a11146477509c55ecd7cda8b7eee79a6a3f2bf460fa7",
+        "printed-language/write-original.json": "f4a5eaaa20a76284a4031931ea77ccee703969217aa6720101f1b7f978d85dba",
+        "printed-language/write-ink.json": "273d8f6d8ffec74320512a8783e3cb673f02594adcec8bb4840bc3ce28f259c8",
+        "printed-language/write-plane.json": "ceb03c834940ee917e359e0bbba5718b55c1b1192888200ffd335c322fb5756b",
+        "printed-language/write-detail.json": "6e0db3f4814f6a16a0c8a3a3c5addcbe42f763be653ebc2ebef31df77ad45439",
+        "recent-reading/sources.json": "89b1fdb930be2afec04c8023ae925f4ece44d806969c183312e30cd2da886a99",
+        "recent-reading/panel.json": "57ade7c1766aa73fe5681733f999a22aadee3e67b7331f698524e9596a7bcd3a",
+        "recent-reading/data.json": "39b13286336ef4d2b05dadcc7754ef11859f6717f5989d1ba3f8d050c055b9f0",
+        "recent-reading/sealed.json": "18da0dbbb194d29f070a39f56f19a0d41071562188bd8d00a084825eb8c30a6a",
+        "recent-reading/result.json": "ffd9de4a8ce86f7468f6b0c1a78443fa923d4521784d758fd91f9d07df0f952b",
+        "recent-reading/recount.json": "c65ab132beb596f5fa6546d621718524134826603b6a999a248bdf28874544d3",
+        "recent-reading/contrast.json": "801a3c24df46b598eb0b3f28e4b10b362f6a1302153aeebfedceebe52949a58f",
+        "recent-reading/contrast-original.json": "c98ec33bb4e38152db8fdf39029c27ddb20f03da34f2a93b2f03ba2a091d3850",
+        "recent-reading/contrast-ink.json": "5a7aab7cdeb968d953fb70735be8d9ce5b3426385062edbe94e455a4bcc66b95",
+        "recent-reading/contrast-plane.json": "b81137beeddd6af681f35cdab618d1eed1b94835959c35172b38f185e653e784",
+        "recent-reading/contrast-detail.json": "af96757e93ed84c17b787907ea90e1bd4ce6d518788c0a05a3f2735f47625652",
+        "recent-reading/write-original.json": "2a7f80245b3a8a687ab8e6554ab135c039c57e0bea1b8ce7dcaea3250d5862d8",
+        "recent-reading/write-ink.json": "c35b4ad5fbf30f68e6fa0813ad5f401ce834f0935899a26c18c6f43bab2c4ca3",
+        "recent-reading/write-plane.json": "3bc631ee1042d98db2cb7d79da9684787ce9c72c9b077d400da4c0aaeb0d7b4f",
+        "recent-reading/write-detail.json": "f875fa816250494b849ead341afd86233837271d65c2b74600f70aa91e223b3c",
+        "recent-reading/proof.json": "b8eb980932e55813a2f233376e0c91a430bf2fee6d227c17426390979f64405a",
+        "book-continuation/panel.json": "9b07b7e851418af6dad5b4b1f4b22c41e03a2d9b23f50cda981e061767a48064",
+        "book-continuation/data.json": "04b4abe62d0d0c5e633e4f604006eb19cf2096d73c61aa0f567eeb2e088a2b6e",
+        "book-continuation/sealed.json": "37d8e72bc76439f2c7ea728c957d3fac74436bef975ff3ded533614e17a51658",
+        "book-continuation/mask.json": "6fa7934a71610059be639c709887e4b8044e5dd2c266083fda8d67a5f5c9266d",
+        "book-continuation/review.json": "8450e65e03cddf02871a24b9f7aa903479096faa95d158bb8114e47f45fbf2d0",
+        "book-continuation/result.json": "0f2715f54fb95547c213340abadb437140d38544e9192a092fec083a62d29a41",
+        "book-continuation/recount.json": "ec62ad40518377b64820a54d8b3f455628ccca79c4d63a8385d991dff7773cae",
+        "book-continuation/write-original.json": "4a0fefab75d9384ed132cef10891ec6b5cb27e353d9604fcb7d25899b0616a5b",
+        "book-continuation/write-ink.json": "ab34d7b392afb3da27e4acf90e41b3947a562f6fcd0bcf0da92129622c16192e",
+        "book-continuation/write-plane.json": "50de955d3900d6655376cd5d0500b1bc282dea69558824561cdfb6b677be943b",
+        "book-continuation/write-detail.json": "495d8f7d5fa6cba62fe48fa1e8e359626652edce734cbf1a9f35b910fcafa507",
+        "page-phase/data.json": "bdc8ffe8038643698b8fe6613638d2386ce508fdcc69c368b18d94c1e21948f0",
+        "page-phase/write.json": "21faf3d6e90d5238d86e27d917d8daa93d01d35de54523f52f5a1a7fd27d51b6",
+        "page-phase/sealed.json": "f9346a3396e69d8c0e7f48f9a8d7ffe12af45eca7f4606e95131b9e5baeeaa22",
+        "page-phase/result.json": "c307783ac2486f57b6aff026eeff86c5a340da3aa6aaf9bf143382df79c8d8e0",
+        "page-phase/recount.json": "62643023e1d6b7569229283867d2011fae65cbbd6d71bef096a40e9ad62ed5d9",
+        "page-phase/proof.json": "d469090a99c320e088173527cc4bf1877f683d7d9bee791d0c9a48546d2b6aed"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "Reader",
+              "Correct",
+              "Both",
+              "Kept",
+              "Read",
+              "No Q",
+              "No text",
+              "Fixed",
+              "Books"
+            ],
+            [
+              "Original",
+              "12",
+              "2",
+              "7",
+              "32",
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "Ink",
+              "8",
+              "2",
+              "6",
+              "32",
+              "0",
+              "0",
+              "0",
+              "5"
+            ],
+            [
+              "Plane",
+              "8",
+              "2",
+              "6",
+              "32",
+              "0",
+              "0",
+              "0",
+              "5"
+            ],
+            [
+              "Detail",
+              "9",
+              "2",
+              "7",
+              "32",
+              "0",
+              "0",
+              "0",
+              "5"
+            ]
+          ],
+          "widths": [
+            86,
+            79,
+            58,
+            62,
+            59,
+            64,
+            84,
+            72,
+            84
+          ],
+          "y": 26,
+          "h": 22
+        },
+        {
+          "values": [
+            [
+              "Reader",
+              "Intact",
+              "Swap",
+              "All four",
+              "Typed",
+              "Offset",
+              "Signs",
+              "Branch",
+              "Leaf"
+            ],
+            [
+              "Original",
+              "24",
+              "18",
+              "17",
+              "19",
+              "32",
+              "24",
+              "20",
+              "19"
+            ],
+            [
+              "Ink",
+              "28",
+              "21",
+              "18",
+              "19",
+              "32",
+              "22",
+              "21",
+              "20"
+            ],
+            [
+              "Plane",
+              "31",
+              "20",
+              "19",
+              "21",
+              "32",
+              "22",
+              "21",
+              "20"
+            ],
+            [
+              "Detail",
+              "29",
+              "20",
+              "18",
+              "19",
+              "32",
+              "22",
+              "21",
+              "20"
+            ]
+          ],
+          "widths": [
+            86,
+            69,
+            67,
+            72,
+            66,
+            78,
+            70,
+            76,
+            64
+          ],
+          "y": 177,
+          "h": 22
+        },
+        {
+          "values": [
+            [
+              "Reader",
+              "End (S)",
+              "Read (S)",
+              "Next (S)",
+              "End (K)",
+              "Read (K)",
+              "Next (K)",
+              "Both"
+            ],
+            [
+              "Original",
+              "15",
+              "16",
+              "10",
+              "16",
+              "16",
+              "8",
+              "7"
+            ],
+            [
+              "Ink",
+              "16",
+              "16",
+              "12",
+              "16",
+              "16",
+              "11",
+              "9"
+            ],
+            [
+              "Plane",
+              "16",
+              "16",
+              "13",
+              "16",
+              "16",
+              "11",
+              "9"
+            ],
+            [
+              "Detail",
+              "16",
+              "16",
+              "11",
+              "14",
+              "16",
+              "5",
+              "4"
+            ]
+          ],
+          "widths": [
+            86,
+            76,
+            83,
+            79,
+            77,
+            89,
+            84,
+            74
+          ],
+          "y": 329,
+          "h": 23.4
+        }
+      ],
+      "charts": [],
+      "images": [],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "A question printed on the same page as a passage",
+          "x": 28,
+          "y": 0,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "b",
+          "x": 4,
+          "y": 151,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Two questions before and after exchanging the answer spans",
+          "x": 28,
+          "y": 151,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "c",
+          "x": 4,
+          "y": 303,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "A new paragraph for each of 16 books in two typefaces",
+          "x": 28,
+          "y": 303,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        }
+      ],
+      "sha256": "3ab8adf48074885828bd68768f45be93dee3f764d21e2df313645b769bbea670",
+      "pdf": "26b376e0ea7498525da2c0ead2647ba924e88379d39763e940205ae0085bbcf5",
+      "png": "a004a163c1359687101f7ec954956825c968d3dafa893f2d5f716642a7b1f3e8"
+    },
+    {
+      "figure": "twin",
+      "name": "Answers_across_page_layouts",
+      "source": "EquiSymbol",
+      "sources": {
+        "twin-print/pairs.json": "71ee4b8ac8dd998aaee256efbe1512b43f39edf2047002341864111332cb7930",
+        "twin-print/data.json": "9139b29910f12063598ffb8fc174f1d4d071d2e314a8a016c9ccf8b5e9377e30",
+        "twin-print/trial.json": "c794babb8508aa372cf559eb615cb66cdf634792ec37933cfe4b60ac7a61cf3c",
+        "twin-print/fit.json": "4f958978f5eef3479d49455e899459e5abee6882b2dbc6fe108f93464e8091e4",
+        "twin-print/write-plane.json": "beaed9b585a1b77dd068acb14abe45b00089ad86f62ff6a438d452fbffb2a4c3",
+        "twin-print/write-mean.json": "8b9013053bc37de3b64caad77a52a1b29e09318c0ef89a12761b4fa08e662265",
+        "twin-print/write-affinity.json": "525d1eec60ad2f2630a6333dc8849592d940578590c1095ca07a479bee40b78d",
+        "twin-print/sealed.json": "5b9930f54a31185c98d8f2cc3ef5d3daaed5b0a159591f81f72f56b2dd1f9670",
+        "twin-print/result.json": "1efe4d3abdb61a4ed28121249d0e92a16eeac044f8b07132fc880ead3e226c13",
+        "twin-print/recount.json": "7e61ba7f190f13bdd1069c61830a536a0b7a5d0b934da9b46a87edccda82d03a",
+        "twin-print/proof.json": "8b28f5c72ff14c4697d7ed73f889fb7d63a458674ddeb8f0e7e4bc5ab6d1fd2a",
+        "spacing-transfer/data.json": "485b455c581808f82ff1fea11e7b2d4cf10e2a9333212a18d39e5015502ccdfe",
+        "spacing-transfer/write.json": "cf2e17d38572a4686b05a09dc412bbfff5c5b8d1542f2e93ed9b337bad99edf4",
+        "spacing-transfer/sealed.json": "f1b847085d52b3a05ed4505e0c3ea6bf589a536643a9661babb29e94553684cb",
+        "spacing-transfer/result.json": "901afe66e428da932deb2a996b8f06c670663fd0f65f10aebbbdb5e8b7cd2373",
+        "spacing-transfer/recount.json": "1a1c6a2a4fcbc96488aef5177903395ce78307e743f4f3b5203f1133ee08faaa"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "Reader",
+              "Square",
+              "Prop.",
+              "Both",
+              "All four",
+              "Pilot S",
+              "Pilot P",
+              "News"
+            ],
+            [
+              "Plane",
+              "0",
+              "64",
+              "0",
+              "0",
+              "0",
+              "8",
+              "19"
+            ],
+            [
+              "Mean",
+              "0",
+              "70",
+              "0",
+              "0",
+              "0",
+              "9",
+              "15"
+            ],
+            [
+              "Affinity",
+              "0",
+              "56",
+              "0",
+              "0",
+              "0",
+              "8",
+              "12"
+            ]
+          ],
+          "widths": [
+            94,
+            85,
+            71,
+            69,
+            84,
+            84,
+            84,
+            77
+          ],
+          "y": 27,
+          "h": 23.5
+        },
+        {
+          "values": [
+            [
+              "Reader",
+              "Raw",
+              "Flow",
+              "Gains",
+              "Losses",
+              "Δ (pp)",
+              "Lower",
+              "Upper"
+            ],
+            [
+              "Original",
+              "0",
+              "75",
+              "75",
+              "0",
+              "39.1",
+              "32.3",
+              "45.8"
+            ],
+            [
+              "Plane",
+              "0",
+              "57",
+              "57",
+              "0",
+              "29.7",
+              "22.9",
+              "36.5"
+            ],
+            [
+              "Mean",
+              "0",
+              "66",
+              "66",
+              "0",
+              "34.4",
+              "27.6",
+              "41.7"
+            ],
+            [
+              "Affinity",
+              "0",
+              "58",
+              "58",
+              "0",
+              "30.2",
+              "23.4",
+              "37.0"
+            ]
+          ],
+          "widths": [
+            94,
+            69,
+            68,
+            78,
+            81,
+            87,
+            86,
+            85
+          ],
+          "y": 167,
+          "h": 22.4
+        },
+        {
+          "values": [
+            [
+              "Reader",
+              "Raw P",
+              "Flow P",
+              "Raw 2",
+              "Flow 2",
+              "Raw 4",
+              "Flow 4"
+            ],
+            [
+              "Original",
+              "70",
+              "74",
+              "0",
+              "62",
+              "0",
+              "13"
+            ],
+            [
+              "Plane",
+              "64",
+              "66",
+              "0",
+              "53",
+              "0",
+              "9"
+            ],
+            [
+              "Mean",
+              "70",
+              "71",
+              "0",
+              "59",
+              "0",
+              "12"
+            ],
+            [
+              "Affinity",
+              "56",
+              "60",
+              "0",
+              "54",
+              "0",
+              "10"
+            ]
+          ],
+          "widths": [
+            94,
+            90,
+            94,
+            91,
+            94,
+            91,
+            94
+          ],
+          "y": 326,
+          "h": 24
+        }
+      ],
+      "charts": [],
+      "images": [],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Exact answers on two layouts after learning from paired pages",
+          "x": 28,
+          "y": 0,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "b",
+          "x": 4,
+          "y": 140,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Square cells before and after changing the gaps",
+          "x": 28,
+          "y": 140,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "c",
+          "x": 4,
+          "y": 299,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Proportional type and answers retained across both layouts",
+          "x": 28,
+          "y": 299,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        }
+      ],
+      "sha256": "bdedaba5d6eefa002ec7eff479995a78d8002b873679039ad7e7620b41bb72fc",
+      "pdf": "4bb2f73dc99a209f92becc94e2344e80afbcce462f9ceb82481f8a1fa445a414",
+      "png": "004379b05a97e534b4b4b529b5df2e80b4cb6ac2da7a4c0f4b7b946af4029f48"
+    },
+    {
+      "figure": "rhythm",
+      "name": "Spacing_decisions_on_unfamiliar_print",
+      "source": "EquiSymbol",
+      "sources": {
+        "page-rhythm/fit.json": "31f2578d9aa2a8048a09b902b882d8911c401c945ace0c2855b79ee13a11960a",
+        "page-rhythm/selection.json": "5d7f0432687e008c1f5244e28f87b1918240da7155de1e5289c05abae2fcf69a",
+        "page-rhythm/data.json": "b6b836f4c47c57df6014cfceca96d6d5cff7c31c2f25360f6f65d34bf60e6338",
+        "page-rhythm/write.json": "94b2d931b5235eb2c9ece34702f6d2b26a1e25388608a7b0ff872976650e2fcc",
+        "page-rhythm/replay.json": "4936fe308b37d5da9f53f16564945f88106decb498eb8a8d15450d2ba4d8cde9",
+        "page-rhythm/sealed.json": "392cbe21a6a70be3e648331457c1aa5ab1493afbdd7c743ebc355841b02fec3a",
+        "page-rhythm/result.json": "d2bfebfd21358a4f3897a21614501b79de9d00d5e07b19234dd7de933a4e08dc",
+        "page-rhythm/recount.json": "966a09fab7c82d5637b630922320a34cc68630e6b9d5531c2bdd9e13cb3b7d98",
+        "page-rhythm/proof.json": "f6f227bbb7b066b9a081ab559131eab8abb83f2a171076a2f4fa7eb5a445557d"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "Print",
+              "Pictures",
+              "Grid",
+              "Changed",
+              "Transpose",
+              "Added",
+              "Lost"
+            ],
+            [
+              "Square serif",
+              "512",
+              "345",
+              "345",
+              "12",
+              "10",
+              "7"
+            ],
+            [
+              "Shaded JPEG",
+              "512",
+              "268",
+              "253",
+              "9",
+              "20",
+              "7"
+            ],
+            [
+              "Proportional",
+              "512",
+              "21",
+              "21",
+              "12",
+              "2",
+              "1"
+            ]
+          ],
+          "widths": [
+            137,
+            83,
+            59,
+            98,
+            110,
+            84,
+            77
+          ],
+          "y": 25,
+          "h": 20.5
+        },
+        {
+          "values": [
+            [
+              "Print",
+              "Raw",
+              "Auto",
+              "Forced",
+              "Δ (pp)",
+              "Lower",
+              "Upper"
+            ],
+            [
+              "Square serif",
+              "140",
+              "143",
+              "138",
+              "1.17",
+              "−1.95",
+              "4.30"
+            ],
+            [
+              "Shaded JPEG",
+              "116",
+              "129",
+              "133",
+              "5.08",
+              "1.17",
+              "8.98"
+            ],
+            [
+              "Proportional",
+              "142",
+              "143",
+              "136",
+              "0.39",
+              "−0.78",
+              "1.56"
+            ]
+          ],
+          "widths": [
+            137,
+            83,
+            59,
+            98,
+            110,
+            84,
+            77
+          ],
+          "y": 144,
+          "h": 20.5
+        },
+        {
+          "values": [
+            [
+              "Subject",
+              "Square",
+              "JPEG",
+              "Prop.",
+              "Typed"
+            ],
+            [
+              "Ancient Chinese",
+              "12 / 13",
+              "8 / 11",
+              "12 / 12",
+              "12"
+            ],
+            [
+              "Modern Chinese",
+              "11 / 14",
+              "11 / 10",
+              "11 / 12",
+              "17"
+            ],
+            [
+              "Chinese literature",
+              "15 / 14",
+              "14 / 16",
+              "16 / 16",
+              "22"
+            ],
+            [
+              "Chinese history",
+              "28 / 27",
+              "21 / 24",
+              "25 / 25",
+              "26"
+            ],
+            [
+              "Chinese food culture",
+              "15 / 15",
+              "12 / 14",
+              "17 / 17",
+              "23"
+            ],
+            [
+              "Arts",
+              "20 / 20",
+              "14 / 16",
+              "22 / 22",
+              "25"
+            ],
+            [
+              "World history",
+              "23 / 24",
+              "20 / 22",
+              "24 / 24",
+              "26"
+            ],
+            [
+              "Logic",
+              "16 / 16",
+              "16 / 16",
+              "15 / 15",
+              "22"
+            ]
+          ],
+          "widths": [
+            190,
+            117,
+            117,
+            117,
+            107
+          ],
+          "y": 262,
+          "h": 20.6
+        }
+      ],
+      "charts": [],
+      "images": [],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "When the image itself calls for more space between lines",
+          "x": 28,
+          "y": 0,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "b",
+          "x": 4,
+          "y": 119,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Questions answered correctly in both orders of the choices",
+          "x": 28,
+          "y": 119,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "c",
+          "x": 4,
+          "y": 237,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Counts by subject before and after automatic spacing",
+          "x": 28,
+          "y": 237,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        }
+      ],
+      "sha256": "dedb46f9c3dd21cf5c471b428c034fd9c050cc7b9e24ba1cb129918d36130388",
+      "pdf": "af74d1654563e8b414dc2233f88124778da7e7ab609d795d408a0574118be3e2",
+      "png": "71dcc4a12e209ba00bd3f6f76715a0d3184788e6138c674e5594393991efa8c9"
+    },
+    {
+      "figure": "search",
+      "name": "Finding_pages_from_printed_questions",
+      "source": "EquiSymbol",
+      "sources": {
+        "page-search/data.json": "55778b8109d368b8ec15fd3d84fd08c696d73aec9cd467521d80e888ed4cbf6f",
+        "page-search/features.json": "3416b6008b59f7b53ea8f5095ec6d900005a070adb97e9204090936caf08b547",
+        "page-search/fit.json": "2c9b5419378e6c555e31ce973ea182921f686d36460a70c6888c8e103900565c",
+        "page-search/rank.json": "56aa288381c75f308ab15af19e91255b5885f5f426880cdd430bccb29a959258",
+        "page-search/write.json": "85d08e13285f3a2523306a3bd150fbbaea4fdb47ea1d5883b439657aa8a4fcdc",
+        "page-search/sealed.json": "8ea076e74d98f4870ddbb465a6cc9d17562ef00c7b248fc35b214b4d1e925115",
+        "page-search/result.json": "41ec223207258d701647d7ec7a6d5cac557098914e3f3dc7ec805b77c70b6876",
+        "page-search/recount.json": "28a1c41a9b125921b86bf550320add8176df871019b36853eae622aea60793ea",
+        "page-search/delivery.json": "a98b508b6cbe046110ea3412c59475b5996ef0f8f7987337247edc3ff560ebe8",
+        "page-search/pdf.json": "8d29183cf165a3b8f561d3ea0daf0fbb92753bf18dd42d9c1aa4f74e55820cb5",
+        "page-search/proof.json": "74bbad7a0b2e91867d529d581f0b2af9ff7f18f8186117edaeb92943cc6e3862",
+        "page-search/diagnosis.json": "9df2e67ef2d37b3d06bad9fdbf5240d0e135f74c0bf262cdd4d7ca114fa18142"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "Collection",
+              "Pages",
+              "Direct",
+              "Initial",
+              "Soft",
+              "Packed",
+              "Swapped"
+            ],
+            [
+              "English",
+              "128",
+              "26",
+              "14",
+              "37",
+              "42",
+              "0"
+            ],
+            [
+              "Chinese",
+              "128",
+              "12",
+              "5",
+              "35",
+              "25",
+              "0"
+            ],
+            [
+              "Entries",
+              "64",
+              "5",
+              "2",
+              "34",
+              "42",
+              "0"
+            ],
+            [
+              "Total",
+              "320",
+              "43",
+              "21",
+              "106",
+              "109",
+              "0"
+            ]
+          ],
+          "widths": [
+            118,
+            70,
+            87,
+            86,
+            82,
+            96,
+            109
+          ],
+          "y": 24,
+          "h": 20.5
+        },
+        {
+          "values": [
+            [
+              "Collection",
+              "Pages",
+              "Given",
+              "Found",
+              "Both",
+              "One search",
+              "First five"
+            ],
+            [
+              "English",
+              "128",
+              "68",
+              "28",
+              "28",
+              "132 / 256",
+              "168 / 256"
+            ],
+            [
+              "Chinese",
+              "128",
+              "32",
+              "6",
+              "6",
+              "94 / 256",
+              "153 / 256"
+            ],
+            [
+              "Entries",
+              "64",
+              "45",
+              "31",
+              "31",
+              "96 / 128",
+              "119 / 128"
+            ],
+            [
+              "Total",
+              "320",
+              "145",
+              "65",
+              "65",
+              "322 / 640",
+              "440 / 640"
+            ]
+          ],
+          "widths": [
+            118,
+            70,
+            72,
+            72,
+            70,
+            123,
+            123
+          ],
+          "y": 160,
+          "h": 20.5
+        },
+        {
+          "values": [
+            [
+              "Topic",
+              "Key",
+              "Chosen",
+              "Rank",
+              "Rank of six",
+              "Stop",
+              "Glyphs"
+            ],
+            [
+              "Spelling check",
+              "11",
+              "11",
+              "1",
+              "1",
+              "close",
+              "5"
+            ],
+            [
+              "Drawing order",
+              "50",
+              "26",
+              "2",
+              "1",
+              "close",
+              "2"
+            ],
+            [
+              "Seal radicals",
+              "112",
+              "38",
+              "99",
+              "4",
+              "close",
+              "2"
+            ],
+            [
+              "Egyptian words",
+              "118",
+              "118",
+              "1",
+              "1",
+              "close",
+              "6"
+            ],
+            [
+              "Word origins",
+              "129",
+              "130",
+              "2",
+              "1",
+              "close",
+              "17"
+            ],
+            [
+              "Chinese entries",
+              "169",
+              "9",
+              "18",
+              "1",
+              "close",
+              "5"
+            ]
+          ],
+          "widths": [
+            142,
+            64,
+            78,
+            73,
+            109,
+            89,
+            93
+          ],
+          "y": 297,
+          "h": 21
+        }
+      ],
+      "charts": [],
+      "images": [],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Two question images find the same reference page",
+          "x": 28,
+          "y": 0,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "b",
+          "x": 4,
+          "y": 135,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Correct answers with the source supplied or selected visually",
+          "x": 28,
+          "y": 135,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "c",
+          "x": 4,
+          "y": 271,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Reading an earlier edition of this paper as 174 printed pages",
+          "x": 28,
+          "y": 271,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        }
+      ],
+      "sha256": "d89b3ac4b859ea46a523d52a3a3a35020c2f3765c2308a26ad00e56b29b26442",
+      "pdf": "04b4a1cbc54c04de217a42aa063d1e2da649f7afa672d90e20fd2e9d7a8df3fe",
+      "png": "c34072b3c95502c828608c4afab8c9c33b6a93641653e77d24a669874c321f9b"
+    },
+    {
+      "figure": "background",
+      "name": "Discounting_common_visual_matches",
+      "source": "EquiSymbol",
+      "sources": {
+        "page-centering/fit.json": "caee01cd1afa69fb823a035ec8a5cdefcc93690a41b83edc9f410eb7af20c0cb",
+        "page-centering/rank.json": "c9a99571887c4a4be68da716c76b7797dd1f81a8a7f9843e2876b152e90c27d6",
+        "page-centering/write.json": "9d2a0fe6a7ec512639487aa14c381cae460f2419cfc70380c6e85d48f38b9a86",
+        "page-centering/sealed.json": "c8215e8f870d1db52899d098b8d7eb20c4825339103e49c922da86e462d59777",
+        "page-centering/result.json": "ceda8b755a65c2ef05468c16bd83f7bcdf0d93f2d60ef6cc675be6bbc662d735",
+        "page-centering/recount.json": "cfcad02a7ce257e9a955faffb4f17b7a3ee999d854c523ad9174122831a45f63",
+        "page-centering/proof.json": "1c54754d41a3bf2be817f4bb8182ee5b20f09815fbf53b8b6d806df8156f0fc8",
+        "page-centering/unchanged.json": "9432bb42d8885c3a93007bb029cd86e938686931257600319d021fb5df24b2e6"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "Source",
+              "Pages",
+              "Raw",
+              "Unit",
+              "Full",
+              "Fitted",
+              "Before",
+              "After",
+              "Given"
+            ],
+            [
+              "English",
+              "128",
+              "42",
+              "46",
+              "42",
+              "42",
+              "28",
+              "28",
+              "68"
+            ],
+            [
+              "Chinese",
+              "128",
+              "25",
+              "37",
+              "36",
+              "34",
+              "6",
+              "9",
+              "32"
+            ],
+            [
+              "Entries",
+              "64",
+              "42",
+              "36",
+              "46",
+              "46",
+              "31",
+              "33",
+              "45"
+            ],
+            [
+              "All",
+              "320",
+              "109",
+              "119",
+              "124",
+              "122",
+              "65",
+              "70",
+              "145"
+            ]
+          ],
+          "widths": [
+            108,
+            68,
+            58,
+            58,
+            56,
+            69,
+            81,
+            71,
+            79
+          ],
+          "y": 25,
+          "h": 22
+        },
+        {
+          "values": [
+            [
+              "Source",
+              "Raw",
+              "Fitted",
+              "Matched",
+              "Certified",
+              "Peak 1",
+              "Peak 2"
+            ],
+            [
+              "English",
+              "132",
+              "132",
+              "256",
+              "256",
+              "13",
+              "13"
+            ],
+            [
+              "Chinese",
+              "94",
+              "115",
+              "231",
+              "124",
+              "62",
+              "36"
+            ],
+            [
+              "Entries",
+              "96",
+              "99",
+              "124",
+              "101",
+              "11",
+              "7"
+            ],
+            [
+              "All",
+              "322",
+              "346",
+              "611",
+              "481",
+              "62",
+              "36"
+            ]
+          ],
+          "widths": [
+            108,
+            70,
+            80,
+            115,
+            106,
+            84,
+            85
+          ],
+          "y": 176,
+          "h": 22
+        },
+        {
+          "values": [
+            [
+              "Change on pairs",
+              "Gains",
+              "Losses",
+              "Δ (pp)",
+              "Lower",
+              "Upper"
+            ],
+            [
+              "Fitted − raw",
+              "13",
+              "0",
+              "4.06",
+              "2.19",
+              "6.25"
+            ],
+            [
+              "Fitted − unit",
+              "21",
+              "18",
+              "0.94",
+              "−2.81",
+              "4.69"
+            ],
+            [
+              "Fitted − full",
+              "1",
+              "3",
+              "−0.63",
+              "−1.88",
+              "0.63"
+            ],
+            [
+              "After − before",
+              "5",
+              "0",
+              "1.56",
+              "0.31",
+              "3.13"
+            ]
+          ],
+          "widths": [
+            188,
+            83,
+            90,
+            93,
+            95,
+            99
+          ],
+          "y": 327,
+          "h": 22
+        }
+      ],
+      "charts": [],
+      "images": [],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Finding the same page twice and answering both questions",
+          "x": 28,
+          "y": 0,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "b",
+          "x": 4,
+          "y": 151,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "What changes for individual questions?",
+          "x": 28,
+          "y": 151,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "c",
+          "x": 4,
+          "y": 302,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Paired differences across 320 pages",
+          "x": 28,
+          "y": 302,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        }
+      ],
+      "sha256": "3a3c902685f91700d2b1c9a2a6697ba1babb36270a49f9c7ee8b0f655f2bbc46",
+      "pdf": "0c7d04e1ccee951b5c3c4127429345dc7d0bcfde3799f1d6ea6777d6c5daaeb1",
+      "png": "30fbb4b06af43ce1943fb5d936f43353eaf064b86944c251bfb7f2e87928dc77"
+    },
+    {
+      "figure": "alphabet",
+      "name": "An_alphabet_from_the_visible_page",
+      "source": "EquiSymbol",
+      "sources": {
+        "page-alphabet/data.json": "b7e2ee945cdc4c75a5a0ece4afd98c557e537023efdda1f98890e7750cb44672",
+        "page-alphabet/prefix.json": "656cf96e7aa73e927c5a7245eb665284fe30a11770a2db58403e1c24f6438ba5",
+        "page-alphabet/trial.json": "c39ca67410b217da50dc6a48949d0619c6019d0045a17e57f37d03315ffb017e",
+        "page-alphabet/fit-index.json": "c2d907216f9a4aa934e955a026a815d8777808cffa7a3101e400d9d6decbf61e",
+        "page-alphabet/fit-page.json": "2e12a4f6a322b6e1180960d6c0a07bd8292944a17a748b8a8bc7cebe4f5ddb0e",
+        "page-alphabet/replay-index.json": "a373a7b40139cb4ca9f41bdd8fb0843bf6edec3b2e4c02de7027b2bf58a74d54",
+        "page-alphabet/replay-page.json": "b95faceaad66e7dd3cf305727240554e76f1252af02a3252f561a93ad036d080",
+        "page-alphabet/write.json": "30282c81183b334629383173b31715515602876fd86b0dc5d339a5ebdafc0808",
+        "page-alphabet/sealed.json": "596beabb9258c15ff2dcb542726272a02f5acb058eb4a4e9863c1c8deaef45ae",
+        "page-alphabet/result.json": "ecef6aeb7e4799a4675ce82c705f21e65245ca93b6852a54a5b3dd993498a811",
+        "page-alphabet/recount.json": "f2c0d6f3664bdb243039bd07d7a29a4c84d14cfd3cd9acbb037f673d9e15f8ab",
+        "page-alphabet/use.json": "592208558f4bf3810d5fab5a2d13ba93c25595723d01730e386f8f419dc73765",
+        "page-alphabet/proof.json": "6ed89749124c223c5c00d8c56408460c455b4582611745c24565d100baf2160d",
+        "page-alphabet/browser.json": "51026c4def9942f2a050ec6b62466ae7c9bc814443e7dab1f5df479a91b0170b"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "Source",
+              "Writer",
+              "English",
+              "Chinese",
+              "Both",
+              "Type",
+              "Image",
+              "Given"
+            ],
+            [
+              "Characters",
+              "Index",
+              "24",
+              "26",
+              "15",
+              "39",
+              "32",
+              "102"
+            ],
+            [
+              "Characters",
+              "Page",
+              "26",
+              "27",
+              "17",
+              "39",
+              "29",
+              "101"
+            ],
+            [
+              "Entries",
+              "Index",
+              "15",
+              "6",
+              "5",
+              "39",
+              "50",
+              "22"
+            ],
+            [
+              "Entries",
+              "Page",
+              "18",
+              "8",
+              "4",
+              "39",
+              "45",
+              "27"
+            ]
+          ],
+          "widths": [
+            108,
+            74,
+            88,
+            87,
+            64,
+            64,
+            80,
+            83
+          ],
+          "y": 25,
+          "h": 22
+        },
+        {
+          "values": [
+            [
+              "Pair contrast",
+              "Characters (pp)",
+              "English entries (pp)"
+            ],
+            [
+              "Page − Index",
+              "2.3  (−1.6, 6.3)",
+              "3.9  (−0.8, 9.4)"
+            ],
+            [
+              "Page − Index, given",
+              "−0.8  (−6.3, 5.5)",
+              "3.9  (−0.8, 9.4)"
+            ],
+            [
+              "Page − Shift, given",
+              "60.9  (50.0, 71.1)",
+              "7.8  (2.3, 13.3)"
+            ]
+          ],
+          "widths": [
+            190,
+            229,
+            229
+          ],
+          "y": 170,
+          "h": 22
+        }
+      ],
+      "charts": [],
+      "images": [
+        {
+          "file": "page-alphabet/browser/oracle/answer.png",
+          "digest": "c8962e9446dafed560e1b517889578c62da8c99b539b6c6239a50b1300ec20c3",
+          "alt": "Complete visible output for Show the oracle-bone drawing of 山 first, then its bronze inscription.",
+          "position": {
+            "left": 62,
+            "top": 324.22222222222223,
+            "width": 208,
+            "height": 115.55555555555556
+          }
+        },
+        {
+          "file": "page-alphabet/browser/bronze/answer.png",
+          "digest": "a2e61f2c043656ecbb97117ed7e52cc4225e755b9c649e6aa5d856d4ab9ffe82",
+          "alt": "Complete visible output for Show the bronze inscription of 山 first, then its oracle-bone drawing.",
+          "position": {
+            "left": 386,
+            "top": 324.22222222222223,
+            "width": 208,
+            "height": 115.55555555555556
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Correct answers to both requests in each language",
+          "x": 28,
+          "y": 0,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "b",
+          "x": 4,
+          "y": 145,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Does the image contribute beyond an equally spaced index?",
+          "x": 28,
+          "y": 145,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "c",
+          "x": 4,
+          "y": 269,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Changing the order in a request about the character for mountain",
+          "x": 28,
+          "y": 269,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "Oracle bone, then bronze",
+          "x": 9,
+          "y": 295,
+          "w": 314,
+          "h": 22,
+          "size": 15
+        },
+        {
+          "text": "Bronze, then oracle bone",
+          "x": 333,
+          "y": 295,
+          "w": 314,
+          "h": 22,
+          "size": 15
+        }
+      ],
+      "sha256": "3ee0df2b2ad69dd343aa267930e2889ca3a99359dac9e7ec619d81a657d32fdb",
+      "pdf": "bcddf8cc55b216043d5ffc675aff3ac157cf62b4e183d6108c96691f95b43325",
+      "png": "e4c4daed42e7284908e7b5e5e81bcae662f6c1d192e11de9d82431f6bf6ce203"
+    },
+    {
       "figure": "featuresurprise",
       "name": "Which_visual_positions_can_the_reader_spare",
       "source": "EquiSymbol",
@@ -24377,5 +25952,5 @@
       "chapter": "a_missing_period"
     }
   ],
-  "discussion_after": 42
+  "discussion_after": 48
 }
