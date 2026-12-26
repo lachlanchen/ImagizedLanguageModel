@@ -4,6 +4,12 @@
 
 ## A reader that can give the marks back
 
+**[Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html)** · [Install the visual writer on one GPU](https://github.com/lachlanchen/EquiSymbol/blob/main/evidence/stream-v1/reading-edition/usage.md) · [Check the scan results](https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-edition)
+
+Ask about 水 by typing. No image is required. This answer places an oracle-bone drawing and a seal drawing among its written glyphs. Both match the atlas. Its explanation overlooks four marks on the early form. Open the viewer to take either picture back out and put it into a different question. The viewer edits recorded responses locally. New answers require the model.
+
+[![Part of an answer to a question about the visible history of 水](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/a394fa24ca737a2d5954b13203ca2b3b7e8943b9/evidence/stream-v1/reading-edition/samples/water.png)](https://lachlan.lazying.art/EquiSymbol/marks.html)
+
 [Read the paper](publication/ilm-nature/manuscript.pdf) · [Run the reader](https://github.com/lachlanchen/EquiSymbol/blob/main/READING.md) · [Get the page model](https://github.com/lachlanchen/EquiSymbol/tree/main/models/glyph-stream/follow-ink)
 
 Type a question, supply a picture or reuse the marks from a previous answer. The reader keeps the visible form of a sign even when it has no character code. On 172 printed English questions, a trained page update increased exact answers from 31 to 106 under the same request for brevity. Giving credit for the answer anywhere in the reply reversed that ordering. [Pages 5–8](publication/ilm-nature/manuscript.pdf#page=5) show how the requested format changes the result. On 384 questions in two prints, the same camera choice that helped one writer reduced success with another from 66 to 38.

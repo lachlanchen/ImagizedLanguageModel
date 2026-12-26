@@ -1,5 +1,9 @@
 # Imagized Language Model: Engineering Goal
 
+## Where does a returned drawing help?
+
+The [reader](../RadialSpacesLearning/evidence/stream-v1/reading-edition/) can take a word, page or mixed stream and write original drawings among its glyphs. Its two independent packet implementations agreed across 901 cells. On 64 historical pages the camera opened 62, yet the writer supplied both requested picture sequences on only 9 pages with rearranged caption images and 12 with predicted caption spellings. Selection alone had succeeded on 61. On a separate edited stream, the original writer recognized the repeated positions in 1 of 24 requests and Ink in 7. Those permutations involve one character. Keep the printed comparisons, edited streams and the incorrect words. Test whether returning a learned visual prefix before writing can preserve the requested order and let the explanation depend on its actual glyphs. Require both parts of the answer.
+
 ## What should an original drawing contribute?
 
 On the [matched reading comparison](../RadialSpacesLearning/evidence/stream-v1/reading-rotation/), Plane fitted 81,920 coefficients in 2,048 steps on a single 4090 D. It reached 100 complete passage pairs of 256 and 45 of 64 entries with the same counts as Ink, which fitted 12,124,160 coefficients. The plane and tile difference was unresolved. Both rotations missed the typing and translation requirements. Keep all 66,355 answers and the previous defaults. Compare against the same controls on new texts. The contrast between printed questions and translation motivates the [test restricted to visible positions](../RadialSpacesLearning/evidence/stream-v1/visual-values/protocol.md).
