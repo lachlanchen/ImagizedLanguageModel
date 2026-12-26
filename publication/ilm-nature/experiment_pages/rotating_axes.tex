@@ -1,0 +1,13 @@
+\pageheading{How much of the visual state should turn?}
+\displayfigure{Changing_the_axes_of_a_visual_reader.pdf}{Which directions matter for reading?}{\textbf{a}, TextVQA credit in per cent for printed and typed questions, complete pairs on 128 English and 128 Chinese passages and 64 entries, and WMT22 character F scores. \textbf{b}, Results on printed questions. Pairs combines the two languages. Limits use 10,000 paired samples of photographs or passages. \textbf{c}, Signs of query and gate projections on 64 training positions, 64 rows and 20 sites. Bounds include the measured rounding error.}
+\begin{multicols}{2}
+\section*{Two ways to turn}
+Keeping distances fixed within one layer still allows the next projection to change. We \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-rotation}{trained two rotations} after normalisation. Plane turned any two directions together. Tile mixed channels within groups of sixteen in four stages. Each fitted 81,920 numbers on the same 32,768 requests.
+
+The change $\delta$ under Plane stays in two dimensions. For a projection $b$, its effect is bounded by $\|\delta\|$ times the length of $b$ projected onto this plane. This tighter bound certified twenty times as many signs.
+\columnbreak
+\section*{An equal count hides changes}
+Plane gained ten passage pairs over Ink and lost ten. Each answered both questions on 100 of 256 passages and 45 of 64 entries. Neither rotation led the other on both tests. With exchanged passages neither completed a pair.
+
+Plane used 148 times fewer fitted parameters than Ink, with the same 8.77 billion frozen parameters. Both rotations missed the thresholds on typing and translation. Fitting took 31 and 33 minutes after shared preparation.
+\end{multicols}

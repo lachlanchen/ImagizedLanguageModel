@@ -8198,6 +8198,482 @@
       "chapter": "corrections_before_writing"
     },
     {
+      "figure": "gain",
+      "name": "Sensitivity_in_ten_reading_blocks",
+      "source": "EquiSymbol",
+      "sources": {
+        "reading-gain/result.json": "c20ee502757637b4b0d08d610b1232a8e203377072fcd4d6bd181a40d8816de9",
+        "reading-gain/recount.json": "49cfb1119c1131fc229bc05861c81c1a8d1aa40ffc49d3ab560c0e3d0085d9b3",
+        "reading-gain/fit.json": "8f2eb36aeac2ac2b7ec1bd3d1c01ab45a7afa9c8cd401eb0ee03457798bcc30d",
+        "reading-gain/demo.json": "8682f813fda60454000c64b640775cb7c9312b689c7fb35f6e3d1b18df063d90"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "Reader",
+              "Update",
+              "Print",
+              "Type",
+              "Pairs",
+              "Books",
+              "En to Zh",
+              "Zh to En"
+            ],
+            [
+              "Original",
+              "0",
+              "75.12",
+              "83.40",
+              "23",
+              "25",
+              "0.384",
+              "0.519"
+            ],
+            [
+              "State",
+              "118,784",
+              "76.39",
+              "84.01",
+              "26",
+              "27",
+              "0.386",
+              "0.522"
+            ],
+            [
+              "Ink",
+              "12,124,160",
+              "77.52",
+              "82.38",
+              "100",
+              "45",
+              "0.385",
+              "0.479"
+            ],
+            [
+              "Gain",
+              "81,920",
+              "78.10",
+              "83.54",
+              "67",
+              "29",
+              "0.378",
+              "0.525"
+            ]
+          ],
+          "widths": [
+            96,
+            113,
+            68,
+            68,
+            63,
+            69,
+            86,
+            85
+          ],
+          "y": 26,
+          "h": 23.3
+        },
+        {
+          "values": [
+            [
+              "Comparison",
+              "Print",
+              "95% interval",
+              "Pairs",
+              "95% interval"
+            ],
+            [
+              "Gain minus Original",
+              "2.98",
+              "2.31 to 3.67",
+              "17.19",
+              "12.50 to 22.27"
+            ],
+            [
+              "Gain minus State",
+              "1.70",
+              "1.09 to 2.33",
+              "16.02",
+              "11.33 to 20.70"
+            ],
+            [
+              "Gain minus Ink",
+              "0.57",
+              "-0.01 to 1.18",
+              "-12.89",
+              "-18.36 to -7.42"
+            ]
+          ],
+          "widths": [
+            161,
+            76,
+            157,
+            76,
+            178
+          ],
+          "y": 179,
+          "h": 22.1
+        }
+      ],
+      "charts": [],
+      "images": [
+        {
+          "file": "survey-reader/sources/sine.png",
+          "digest": "482b547ff706c2151efa8997ec7694246bd3a42511ecdce98a471a48ad4451c0",
+          "alt": "Sine and cosine by Geek3, CC BY 3.0",
+          "position": {
+            "left": 7.5,
+            "top": 302.6666666666667,
+            "width": 217,
+            "height": 144.66666666666666
+          }
+        },
+        {
+          "file": "reading-gain/examples/gain/chart/01/pictured/answer.png",
+          "digest": "27866ce07b283e7e21655e30ba7a246b8dcb52089c83ef558d43a00cf023f9ef",
+          "alt": "Gain, printed question 1",
+          "position": {
+            "left": 277.5,
+            "top": 334.125,
+            "width": 109,
+            "height": 81.75
+          }
+        },
+        {
+          "file": "reading-gain/examples/gain/chart/04/pictured/answer.png",
+          "digest": "28e4b1442ce0a0fe8c4a951c82fcb3e8c6ee74b75e56a324b39ec198d43f9c65",
+          "alt": "Gain, printed question 4",
+          "position": {
+            "left": 488.5,
+            "top": 334.125,
+            "width": 109,
+            "height": 81.75
+          }
+        }
+      ],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Changes at the last step and within the reader",
+          "x": 28,
+          "y": 0,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "b",
+          "x": 4,
+          "y": 152,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Difference in favour of Gain (percentage points)",
+          "x": 28,
+          "y": 152,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "c",
+          "x": 4,
+          "y": 278,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "What the reader saw in the blue curve",
+          "x": 28,
+          "y": 278,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "Legend",
+          "x": 233,
+          "y": 311,
+          "w": 198,
+          "h": 20,
+          "size": 15.5
+        },
+        {
+          "text": "Correct",
+          "x": 233,
+          "y": 418,
+          "w": 198,
+          "h": 20,
+          "size": 14.5
+        },
+        {
+          "text": "Number of minima",
+          "x": 444,
+          "y": 311,
+          "w": 198,
+          "h": 20,
+          "size": 15.5
+        },
+        {
+          "text": "Two expected",
+          "x": 444,
+          "y": 418,
+          "w": 198,
+          "h": 20,
+          "size": 14.5
+        }
+      ],
+      "sha256": "4791fd8b9ecae3e7c9b0892e701ef268dc77bff4be4a152359bf1f3e8955f84e",
+      "pdf": "be677988872c64e20bbc18988425040db59e561b2374e0d4f1cc9a30595308c4",
+      "png": "49d736816f6ba684b24abc8b9e56e80a3424f672ff8fa93f53fcd96fada23d1b"
+    },
+    {
+      "figure": "rotation",
+      "name": "Changing_the_axes_of_a_visual_reader",
+      "source": "EquiSymbol",
+      "sources": {
+        "reading-rotation/result.json": "372f31769594ce1bcef80d207d47a01cc7829b986e918214452b18862ad6118e",
+        "reading-rotation/recount.json": "08793bb3eb8a31e4e5740515ca3709392fd50e9d95c8a51549bdd5f5cf45ddc2",
+        "reading-rotation/replay-plane.json": "5afccdd9e8f18f3502d8398ab431b5da6e0fd9584029c33ddcb76a9d8d5cf1ae",
+        "reading-rotation/replay-tile.json": "eaf281eb20ce729ed6884794156ee6f94dcee9f86f75f91dea708c884247b6fb",
+        "reading-rotation/fit-plane.json": "e0dc38cb1b9efa4d1a14ade3ca6705a647ed91744425645dbbe319bd9df729c7",
+        "reading-rotation/fit-tile.json": "4fd3b93af31d06c4062098ec60c87d28e8abac231de2519f7472cd0699344007"
+      },
+      "tables": [
+        {
+          "values": [
+            [
+              "Reader",
+              "Print",
+              "Type",
+              "English",
+              "Chinese",
+              "Books",
+              "En to Zh",
+              "Zh to En"
+            ],
+            [
+              "Original",
+              "75.12",
+              "83.40",
+              "21",
+              "2",
+              "25",
+              "0.384",
+              "0.519"
+            ],
+            [
+              "Ink",
+              "77.52",
+              "82.38",
+              "68",
+              "32",
+              "45",
+              "0.385",
+              "0.479"
+            ],
+            [
+              "Gain",
+              "78.10",
+              "83.54",
+              "52",
+              "15",
+              "29",
+              "0.378",
+              "0.525"
+            ],
+            [
+              "Plane",
+              "77.11",
+              "82.60",
+              "69",
+              "31",
+              "45",
+              "0.382",
+              "0.483"
+            ],
+            [
+              "Tile",
+              "77.02",
+              "82.93",
+              "69",
+              "25",
+              "37",
+              "0.375",
+              "0.508"
+            ]
+          ],
+          "widths": [
+            92,
+            65,
+            65,
+            83,
+            85,
+            75,
+            91,
+            92
+          ],
+          "y": 25,
+          "h": 22.5
+        },
+        {
+          "values": [
+            [
+              "Comparison",
+              "Print",
+              "95% interval",
+              "Pairs",
+              "95% interval"
+            ],
+            [
+              "Plane minus Tile",
+              "+0.09",
+              "-0.46 to +0.65",
+              "+2.34",
+              "-1.56 to +6.25"
+            ],
+            [
+              "Plane minus Gain",
+              "-0.99",
+              "-1.58 to -0.38",
+              "+12.89",
+              "+7.81 to +17.97"
+            ],
+            [
+              "Tile minus Gain",
+              "-1.08",
+              "-1.63 to -0.56",
+              "+10.55",
+              "+6.25 to +15.23"
+            ],
+            [
+              "Plane minus Ink",
+              "-0.41",
+              "-0.89 to +0.07",
+              "0.00",
+              "-3.52 to +3.52"
+            ],
+            [
+              "Tile minus Ink",
+              "-0.50",
+              "-1.05 to +0.04",
+              "-2.34",
+              "-6.25 to +1.56"
+            ]
+          ],
+          "widths": [
+            151,
+            68,
+            167,
+            75,
+            187
+          ],
+          "y": 194,
+          "h": 21.5
+        },
+        {
+          "values": [
+            [
+              "Rotation",
+              "Tested",
+              "Unchanged",
+              "Full bound",
+              "Plane bound"
+            ],
+            [
+              "Plane",
+              "81,920",
+              "79,494",
+              "3,679",
+              "74,256"
+            ],
+            [
+              "Tile",
+              "81,920",
+              "78,482",
+              "11",
+              "Inapplicable"
+            ]
+          ],
+          "widths": [
+            112,
+            112,
+            135,
+            135,
+            154
+          ],
+          "y": 359,
+          "h": 25.7
+        }
+      ],
+      "charts": [],
+      "images": [],
+      "labels": [
+        {
+          "text": "a",
+          "x": 4,
+          "y": 0,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "A global plane and local groups of sixteen channels",
+          "x": 28,
+          "y": 0,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "b",
+          "x": 4,
+          "y": 168,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Paired differences in reading performance (percentage points)",
+          "x": 28,
+          "y": 168,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        },
+        {
+          "text": "c",
+          "x": 4,
+          "y": 332,
+          "w": 19,
+          "h": 21,
+          "size": 17
+        },
+        {
+          "text": "Which projection signs survive a change of axes?",
+          "x": 28,
+          "y": 332,
+          "w": 624,
+          "h": 21,
+          "size": 16.5
+        }
+      ],
+      "sha256": "7c8e7e2de04aaf6e7af1d38a36faa00a941a11748d83e85012972375a92312dc",
+      "pdf": "7ab5c32b554681cdde53e38e1512ffd9e533723a72769c5b892431218a1df45e",
+      "png": "7327983ff6d882b0ebe9b461fb7b464437c601c5e3766a00de54ceb82c04fab0"
+    },
+    {
       "figure": "featuresurprise",
       "name": "Which_visual_positions_can_the_reader_spare",
       "source": "EquiSymbol",
@@ -23530,5 +24006,5 @@
       "chapter": "a_missing_period"
     }
   ],
-  "discussion_after": 39
+  "discussion_after": 41
 }

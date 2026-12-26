@@ -1,0 +1,13 @@
+\pageheading{A small change inside the reader}
+\displayfigure{Sensitivity_in_ten_reading_blocks.pdf}{Sensitivity to printed questions}{\textbf{a}, Mean agreement in per cent with ten answers to each of 5,000 TextVQA questions. Pairs and Books require two exact replies to each of 256 passages and 64 entries. Translation gives mean character F scores on 178 and 251 WMT22 sentences. \textbf{b}, Paired 95\% limits from 10,000 samples of photographs or passages. \textbf{c}, The first correct and first incorrect chart replies to printed questions in the \href{https://github.com/lachlanchen/EquiSymbol/blob/main/evidence/stream-v1/reading-gain/gallery.md}{demonstration}. Gain read the legend and miscounted the minima. Graph by \href{https://commons.wikimedia.org/wiki/File:Mplwp_sin_cos_piaxis.svg}{Geek3}, \href{https://creativecommons.org/licenses/by/3.0/}{CC BY 3.0}.}
+\begin{multicols}{2}
+\section*{Twenty vectors}
+We changed the sensitivity of each channel before attention and before the feedforward layer in the final ten blocks. For each original gain vector $g$, we subtracted the mean relative change weighted by $g_i^2$. The update is therefore perpendicular to $g$ before rounding. Gain and Ink both saw 32,768 requests and predicted the corresponding typed states at 589,192 writing positions.
+
+Gain fitted one coefficient for every 148 in Ink. Both still used the same 8.77 billion backbone parameters. On one RTX 4090 D, Gain took 1,597 s and 439 kJ after 3,915 s and 1,108 kJ of shared preparation.
+\columnbreak
+\section*{Both questions right}
+Gain improved on State and Original with printed questions. It gained 46 passages and lost two against Original. Exchanging passages left no complete pair. Against Ink it lost 43 and gained ten. English to Chinese also missed the retention test. The lower limit against Original was $-0.0250$ with $-0.0200$ allowed.
+
+We checked all 13,271 replies on these previously used sets, including 18 that reached their limit. Writing took about 1,114 s before interruption and 1,881 s after resumption. The board meter covered the second period only (503 kJ).
+\end{multicols}
