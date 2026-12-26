@@ -1,5 +1,15 @@
 # Imagized Language Model: Engineering Goal
 
+## Which image should the reader see?
+
+The [reading table](../RadialSpacesLearning/docs/reading-table.md) takes ordinary typing, tokens, ordered glyphs, a page photograph or a local volume. A [printed library notice](../RadialSpacesLearning/evidence/stream-v1/reading-table/) changed two answers when the two doors exchanged roles. In a dictionary request, the same reader returned the two required historical forms of 馬 in the opposite order. For 日 it misnamed a drawing.
+
+The [page index](../RadialSpacesLearning/evidence/stream-v1/page-search/) learnt sixteen choices per patch from 5,632 sources on one RTX 4090 D. In three collections of 320 pages altogether, both questions located the intended page 109 times, against 43 with direct matching. Only 65 also got both answers right, against 145 when given the intended page. The eight bytes per patch save a factor of 128 in storage against full float32 probabilities. Search took longer with the discrete code. The Chinese pairs remain particularly difficult.
+
+On 32 recent reports, [Plane answered all four readings](../RadialSpacesLearning/evidence/stream-v1/recent-reading/) on 19, including two questions after swapping two visible facts. The reader continued [nine of sixteen books](../RadialSpacesLearning/evidence/stream-v1/book-continuation/) coherently in two layouts. These are separate panels. No single reader meets the original pilot. On a [second comparison](../RadialSpacesLearning/evidence/stream-v1/spacing-transfer/), changing white space helped where training on paired print alone failed. The [automatic correction](../RadialSpacesLearning/evidence/stream-v1/page-rhythm/) gained 3.13 percentage points across two grid printings of 256 Chinese exam questions. It missed the grid detection target and stays optional.
+
+Preserve the source picture and every emitted glyph. A comparison on the same printed questions must distinguish evidence for the right answer from evidence that the model has seen the right mark. The [page alphabet](../RadialSpacesLearning/evidence/stream-v1/page-alphabet/protocol.md) supplies this intervention in the output history. No reduction in fitted coefficients alone demonstrates a whole-model training advantage.
+
 ## Where does a returned drawing help?
 
 The [reader](../RadialSpacesLearning/evidence/stream-v1/reading-edition/) can take a word, page or mixed stream and write original drawings among its glyphs. Its two independent packet implementations agreed across 901 cells. On 64 historical pages the camera opened 62, yet the writer supplied both requested picture sequences on only 9 pages with rearranged caption images and 12 with predicted caption spellings. Selection alone had succeeded on 61. On a separate edited stream, the original writer recognized the repeated positions in 1 of 24 requests and Ink in 7. Those permutations involve one character. Keep the printed comparisons, edited streams and the incorrect words. Test whether returning a learned visual prefix before writing can preserve the requested order and let the explanation depend on its actual glyphs. Require both parts of the answer.

@@ -4,7 +4,9 @@
 
 ## A reader that can give the marks back
 
-**[Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html)** · [Install the visual writer on one GPU](https://github.com/lachlanchen/EquiSymbol/blob/main/evidence/stream-v1/reading-edition/usage.md) · [Check the scan results](https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-edition)
+**[Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html)** · [Run the reader on one GPU](https://github.com/lachlanchen/EquiSymbol/blob/068222d5/docs/reading-table.md) · [Check the scan results](https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-edition)
+
+[Read a notice and change the entrances](https://github.com/lachlanchen/EquiSymbol/tree/068222d5/evidence/stream-v1/reading-table) · [Inspect the page the model selected in a PDF](https://github.com/lachlanchen/EquiSymbol/tree/068222d5/evidence/stream-v1/page-search#ask-the-same-model-about-a-pdf)
 
 Ask about 水 by typing. No image is required. This answer places an oracle-bone drawing and a seal drawing among its written glyphs. Both match the atlas. Its explanation overlooks four marks on the early form. Open the viewer to take either picture back out and put it into a different question. The viewer edits recorded responses locally. New answers require the model.
 
