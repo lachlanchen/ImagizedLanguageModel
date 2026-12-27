@@ -1,0 +1,13 @@
+\pageheading{Which page explains the question?}
+\displayfigure{Which_page_explains_the_question.pdf}{Learning the language of questions from their marks}{\textbf{a}, Correct page twice. One copies one mark. Zero drops history. Runs drops image rank. Full retains all three sources of information. \textbf{b}, Both requests must also elicit the right answer. Before uses the image rank alone. Given supplies the correct page.}
+\begin{multicols}{2}
+\section*{When a common phrase matches}
+We learned to predict a mark from the four preceding shapes on 11,264 training questions. At each step the reader can instead copy up to eight marks from a page. We \href{https://github.com/lachlanchen/EquiSymbol/blob/main/research/formal/QuestionLikelihood.lean}{sum over all copy paths} matching the question and divide by the probability under the question model alone.
+
+We divide this ratio by the square of the earlier image rank. The same question also helped set that rank. The combined measure is a score for selecting a page.
+\columnbreak
+\section*{The cost of a wrong page}
+For 320 pages the reader found 168 twice, up from 122 (gain 14.4 percentage points, paired 95\% interval 9.4 to 19.4). Requiring the page and both answers gave 88 pairs, up from 70 (5.6 points, 2.2 to 9.1).
+
+Chinese stayed at nine pairs against 32 given the page, below the required half. Of 401 repeated inputs, seven answers changed. Retaining earlier replies on identical inputs gave 89 pairs. We reused the same three collections and the same fitted writer. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/question-likelihood}{paired comparisons} resample pages within each collection.
+\end{multicols}

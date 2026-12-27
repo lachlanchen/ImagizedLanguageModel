@@ -1,0 +1,13 @@
+\pageheading{When the subject of a request disappears}
+\displayfigure{Pointing_to_an_empty_site.pdf}{What a blank can reveal about a drawing request}{\textbf{a}, First Chinese success and first new false issue after erasure. In the second question the subject just before the full stop is missing. Original replies use public-domain drawings from Wikimedia Commons. \textbf{b}, Correct on both orders out of 96 subjects. For erasures, the cells count unwanted drawings.}
+\begin{multicols}{2}
+\section*{Can attention stop at white?}
+A reader that has to point at a mark may choose another word when the intended one disappears. We trained two identical readers on 32,768 triplets. Each saw two subjects in the same question and a third copy with the subject erased. Only one learnt to point into a white margin on the third copy.
+
+On erased and intact copies let $q,r,t$ denote attention to this site. A fixed response gives $q(1-r)(1-t)\leq 4/27$. The trained margin exceeded this bound on 30 of 96 Chinese triples. Neither control exceeded it.
+\columnbreak
+\section*{What the reader returned}
+Correct responses to both subjects and silence after erasure fell from 56 to 42 triples under margin training. It prevented ten false returns but introduced eighteen. The estimated reduction was $-8.3$ points (paired 95\% interval $-22.9$ to $+6.3$).
+
+Changing the training questions also mattered. In standard print the new control answered both orders for 68 Chinese subjects against 52 for the earlier reader. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/absent-point}{comparison} varies training volume as well as wording, so neither factor alone explains that gain.
+\end{multicols}
