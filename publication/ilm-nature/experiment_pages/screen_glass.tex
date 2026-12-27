@@ -1,0 +1,14 @@
+\pageheading{Where a quotation begins and ends}
+\displayfigure{Returning_to_the_original_page.pdf}{Which original pixels are present in the answer?}{\textbf{a}, For each browser face, the number of questions for which some legal interval could reproduce the answer exactly, then the number actually correct, out of 128. Print gives correct replies on the reference printer. \textbf{b}, Documents with both answers correct out of 64. All four requires both answers in both screenshots. Plane is judged on exact nonblank spelling and stopping.}
+\begin{multicols}{2}
+\section*{The limit imposed by a cut}
+We gave two extractive questions about each of 64 Chinese documents from \href{https://github.com/china-ai-law-challenge/CAIL2019}{CJRC}. These pages measure reading, with no inference about legal decisions. The 18-pixel Noto Sans and 26-pixel UMing images came from Chromium. The eye learned from another 6,291,456 synthetic marks, excluding UMing.
+
+All 128 answers were within reach on the reference print. On the screenshots, only 114 of 256 remained available to the adapted eye. None of the documents had four correct answers. Both small readers missed every answer after question erasure.
+
+\columnbreak
+\section*{Recovering the source coordinates}
+The eye reads a resized line. We tested a second pass on the original colour values of that line. It picks a boundary with little ink crossing between neighbours. It has no access to the words. All 640 interval decisions remained fixed.
+The new cuts made 216 answers available. Exact returns rose from 52 to 90, with 38 gains and no losses. Five of 64 documents passed all four views, compared with 16 for Plane.
+Two letters can share an antialiased pixel. In four answer erasures six such pixels retained a neighbouring stroke. A separate rendering of the answer resolved all six, and using pixel differences left every grade unchanged.
+\end{multicols}

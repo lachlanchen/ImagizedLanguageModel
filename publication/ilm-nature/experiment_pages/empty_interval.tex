@@ -1,0 +1,13 @@
+\pageheading{Knowing when to leave the page unmarked}
+\displayfigure{Can_a_quotation_be_withheld.pdf}{Returning a quotation or withholding an answer}{\textbf{a}, Exact quotations when an answer is present and correct refusals when it is absent. Each question must pass in both prints. Balanced accuracy gives both classes equal weight. \textbf{b}, Errors among individual quotations. The previous reader and the always-quote rule still require a readable page.}
+\begin{multicols}{2}
+\section*{A blank answer can be correct}
+The question and passage in DuReader Checklist can be perfectly legible even when no answer is available. We gave the reader one additional choice, the empty interval. Its score comes from the same two boundary functions, evaluated at the first position in the reader. It requires no additional parameters. We trained on 4,600 new images and 4,600 earlier images for three passes.
+
+One rule compares the best span with all possible spans. The other compares it with the empty answer. We fixed both thresholds on 259 separate questions.
+\columnbreak
+\section*{Errors among answers shown}
+On 997 development questions the explicit empty answer improved balanced accuracy by 2.03 percentage points over confidence alone (95\% paired interval 0.25 to 3.83). Requiring an answer on every readable page improved exact quotations from 95 to 133 of 447 after training.
+
+Withholding reduced mistakes, but 268 of the 433 answers actually issued were wrong. This falls short of our requirement that at least two thirds be correct. A refusal alone cannot establish that the source lacks a fact.
+\end{multicols}

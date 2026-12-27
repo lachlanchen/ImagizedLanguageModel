@@ -1,0 +1,15 @@
+\pageheading{Which interval answers this question?}
+\displayfigure{Which_span_answers_the_question.pdf}{Two training objectives for quoting from photographs}{\textbf{a}, A page requires correct answers to two questions in both prints. The adjacent columns count individual photographs. Plane writes an answer and is assessed on spelling. The smaller readers must recover the precise source ink and its position. \textbf{b}, Pages gained or lost by the complete interval reader. Only the endpoint control matches its initialization and course.}
+\begin{multicols}{2}
+\section*{Several places can be right}
+The same date may appear twice on a page. A reader taught just one address is penalized for choosing the other. In 13,606 of 60,422 training views the wording appeared in more than one place. We summed the probability of all accepted positions over legal intervals of up to 128 marks. On 56,840 views a second question about the same page gave a competing answer. We rewarded the reader for preferring the intended one.
+
+Both new readers began from \href{https://huggingface.co/hfl/chinese-pert-base-mrc}{HFL PERT}. They saw the same 46,420 printable requests from BiPaR, CMRC, DRCD and two C$^3$ collections. Their prior exposure is unknown. Each fit ran 11,331 updates in about nine minutes on one GPU.
+\columnbreak
+\section*{Testing the complete page}
+The interval fit completed 75 pages, up from 45 for the previous small fit and 62 for Plane. Both the interval fit and Plane answered 588 individual photographs correctly. What differed was how the correct replies clustered on each page.
+
+Against matched endpoints the change was $+2.75$ percentage points on novels and $-3.23$ on exams. Both paired intervals included zero. Compared with Plane, the lower limit on exams was $-9.68$ points. This missed the $-5$ point margin. The 85.84 million stored coefficients give a $102.14$-fold size ratio to Plane, with a narrower task.
+
+On removing either passage or question both readers withheld all 2,200 answers apiece. This tests detection of a missing region. An irrelevant question still occupies its allotted space.
+\end{multicols}
