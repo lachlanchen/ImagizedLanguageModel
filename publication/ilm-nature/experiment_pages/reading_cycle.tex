@@ -1,0 +1,12 @@
+\pageheading{Does correcting for answer position help?}
+\displayfigure{The_order_of_printed_answers.pdf}{Effects of the question and passage on visual choices}{\textbf{a}, The first three counts use 1,389 Chinese LogiQA test items. Each hidden field loses attention access but keeps its space. The earlier panels contain 182 passages of fiction and 93 exam passages with two questions each, and 1,819 multiple-choice items. Every count requires both printings. \textbf{b}, Cycle's first question in the first typeface on two authored examples. Each highlight marks the reader's choice. The answer below uses its original pixels. Red precedes Blue on both pages. Across two questions and two prints per notice Cycle scored 2/8.}
+\begin{multicols}{2}
+\section*{A position effect}
+Qwen3-VL-8B read each training page twice, moving each answer down one place with wraparound. Subtracting letter scores at fixed positions cancels an additive bias. Cycle sums the centered differences to estimate content. Mean averages scores after alignment. Both students learned from labels and these scores. On a third order of 256 training pages the root mean square error was 2.22 logits for Cycle and 1.73 for Mean.
+
+\columnbreak
+\section*{Reading new arguments}
+Training the 85.84M reader on labels raised its score from 374 to 579. Cycle reached 584, a gain of 0.36 percentage points over labels alone (95\% interval $-1.30$ to 2.09).
+
+Cycle solved three fewer passages of fiction than Transfer. The interval allowed a loss of 6.04 points, beyond the three permitted. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-cycle}{Training and tests} used one RTX 4090 D. The three students saw the same pages and answered without a teacher.
+\end{multicols}
