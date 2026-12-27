@@ -4,7 +4,11 @@
 
 ## A reader that can give the marks back
 
-**[Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html)** · [Run the reader on one GPU](https://github.com/lachlanchen/EquiSymbol/blob/068222d5/docs/reading-table.md) · [Check the scan results](https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-edition)
+**[Ask the character atlas](https://lachlan.lazying.art/EquiSymbol/eyes/?lang=en)** · **[中文试用](https://lachlan.lazying.art/EquiSymbol/eyes/)** · [Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html) · [Run the reader on one GPU](https://github.com/lachlanchen/EquiSymbol/blob/main/docs/one-reader.md) · [Check the scan results](https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-edition)
+
+[![The visual reader locates 馬 in the question and returns two script forms](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/c6a8673bf8dc92ad4f7d7b0b0cad588e3c3e9812/evidence/stream-v1/atlas-browser/screens/zh-first.png)](https://lachlan.lazying.art/EquiSymbol/eyes/)
+
+The [on-device reader](https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/atlas-browser/) accepts a typed question, a photograph of one or a sequence of glyphs. A network trained on 49,152 printed requests points to the character and reads the order of the script names. You can save each drawing at its original resolution. Check the subject in the red box before using a result. Across two orders and two typefaces, this reader succeeded for 96 of 96 illustrated headings in English and 64 in Chinese. [What failed](https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/point-and-read/).
 
 [Read a notice and change the entrances](https://github.com/lachlanchen/EquiSymbol/tree/068222d5/evidence/stream-v1/reading-table) · [Inspect the page the model selected in a PDF](https://github.com/lachlanchen/EquiSymbol/tree/068222d5/evidence/stream-v1/page-search#ask-the-same-model-about-a-pdf)
 

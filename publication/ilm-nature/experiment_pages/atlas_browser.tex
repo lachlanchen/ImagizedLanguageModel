@@ -1,0 +1,13 @@
+\clearpage\pageheading{Reading on a device without a language server}
+\displayfigure{A_question_in_a_browser.pdf}{Comparing the pictures that leave the reader}{\textbf{a}, The first two subject choices on the Chinese interface, horse and mountain. Each reply shows the original drawings in the requested order. Source images from Wikimedia Commons. \textbf{b}, Cases and agreement with the native reader. Strip compares the resampled pixels, List the caption sequence, Points the inspected frame indices, and Decision the heading, status and original returned pixels. Issued counts answers, including errors. Typed repeats standard questions.}
+\begin{multicols}{2}
+\section*{From a picture to a local computation}
+We moved the trained pointer to \href{https://lachlan.lazying.art/EquiSymbol/eyes/}{a web browser}. It uses WebAssembly for the visual filters and displaced patch comparisons. Neither a character code nor a file name tells the reader which form to find. A printer, a photo or an existing glyph sequence can supply the question.
+
+All 2,112 decisions agreed. A second reader of the file format recovered the drawings from all 1,100 nonempty replies. The largest absolute difference in probability was below $6.4\times 10^{-7}$. Agreement includes 54 wrong quotations when the subject was erased.
+\columnbreak
+\section*{The answer as a new input}
+With networking off, we reopened a question on two layouts in Chromium. Fourteen calls included twelve pairs of drawings and two refusals for missing forms. All 24 drawings survived the return trip.
+
+The initial files totalled 14.13 MB. Startup on a local server took 895 ms. From decoded image to reply the median after the first photograph was 41.6 ms on one processor core. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/atlas-browser}{test} checks implementation on the same panel. Its results concern the illustrated reader alone.
+\end{multicols}

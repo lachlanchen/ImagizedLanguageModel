@@ -1,0 +1,13 @@
+\pageheading{Which blank spaces can the reader spare?}
+\displayfigure{Reading_a_table_after_two_cells_move.pdf}{Small print on a full page}{\textbf{a}, Two values change places. First and Edited count correct answers out of 64. Both requires the right answer twice, also shown per language out of 32. Changed counts a different reply. \textbf{b}, All counts tables with four correct replies in one language, out of 16. Grid is the mean number of page positions. Times exclude initial model loading and preparing the page views.}
+\begin{multicols}{2}
+\section*{How much gap to keep}
+We rendered 16 pages of \href{https://arxiv.org/abs/2608.27370v2}{Luo et al.} and asked about two numbers per page. Ink can use 896 page positions. The larger view allows 2,560. Keeping 896, we trimmed margins, then allowed shorter interior gaps too. Every mark survives before the camera resizes the page.
+
+We require an internal gap to remain intact or to span eight camera pixels. A larger scale can fit into a \emph{smaller} grid when gaps cross an integer threshold. A \href{https://github.com/lachlanchen/EquiSymbol/blob/main/research/formal/PageBudget.lean}{proved lower bound} lets us skip impossible sizes.
+\columnbreak
+\section*{Does the answer move?}
+Using more positions gave 59 correct pairs, compared with 38 at the usual setting. With 896 positions either way, trimming the margins and compressing the gaps each yielded 48. The shortest permitted layout reached its resolution bound on 28 of 32 views and missed by one tick on the others.
+
+Against ordinary Ink the gain for compressed gaps was 15.6 points (95\% interval $0$ to $32.8$). Against the large view it was $-17.2$ ($-28.1$ to $-6.3$), with 65.3\% fewer page positions. Our \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/page-budget}{paired intervals} resample pages. They describe these selected cells in a single paper.
+\end{multicols}

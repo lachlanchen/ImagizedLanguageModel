@@ -1,0 +1,13 @@
+\clearpage\pageheading{Pointing to a character on the question}
+\displayfigure{Pointing_to_a_character.pdf}{A character is a variable with a visible value}{\textbf{a}, First English pair gained with the pointer in standard print. The two inputs and returned drawings retain their original pixels. Drawings from Wikimedia Commons. \textbf{b}, Both questions for the right heading with the original marks in order, out of 96. Both prints requires all four replies. List uses the earlier list reader, Title uses the earlier 8B heading choice and Given supplies the correct page.}
+\begin{multicols}{2}
+\section*{A position instead of a name}
+A network of 247,430 parameters learns where to look in a question and which caption images to seek. We trained it on 49,152 printed requests. The held headings and drawings were absent from this fit. It can compare the original patch with printed title shapes for the whole collection.
+
+Let $u$ be the mass of inspected points supporting one name, and $v$ the mass of a caption sequence. Any coupling places at least $u+v-1$ on both. We require this to exceed one half. The \href{https://github.com/lachlanchen/EquiSymbol/blob/main/research/formal/PointAndRead.lean}{bound} is sharp. It concerns the model's probabilities.
+\columnbreak
+\section*{Reading both orders}
+In English the gain across both prints was 62 headings (95\% paired interval 55.2 to 74.0 percentage points). In Chinese 23 headings gained and 15 lost ($-4.2$ to 20.8 points). Two of six question frames accounted for every missed Chinese pair in both prints. The pointer missed the initial character in one and followed an instruction word in the other.
+
+The bilingual criterion failed. The reader returned a picture for two missing requests in Chinese standard print. Erasing the heading still elicited 54 replies to 192 Chinese requests, all wrong. The warm medians for the full request were 154 ms on one CPU core and 285 ms for the earlier system on one GPU. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/point-and-read}{comparison} tests a fixed book. The pointer can quote a drawing without explaining its meaning.
+\end{multicols}

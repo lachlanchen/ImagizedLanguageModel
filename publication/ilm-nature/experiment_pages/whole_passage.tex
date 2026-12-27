@@ -1,0 +1,11 @@
+\pageheading{Two questions in two prints}
+\displayfigure{Both_answers_in_both_prints.pdf}{Teaching the writer to finish an answer}{\textbf{a}, Plane wrote west gate twice, even though the two desks changed places. This separate example preceded teaching. \textbf{b}, In 182 further passages, Grid and Prop.\ count exact answers out of 364, Both counts questions right in both prints. Pairs count two answers in one print. \textbf{c}, Fragments and extensions count errors in 728 answers. No Q and No P give the higher score in either print after removing one field, out of 128. Gains and losses concern all four replies.}
+\begin{multicols}{2}
+\section*{The first wrong mark}
+At the first error along a greedy path the prescribed mark has probability $p_i\le 1/2$. Hence $\sum_i(1/p_i-1)<1$ guarantees both paths through the stop (\href{https://github.com/lachlanchen/EquiSymbol/blob/main/research/formal/CompletePath.lean}{proof}). We taught 81,920 gains on 11,633 training questions. Mean weighs each decision equally. \href{https://arxiv.org/abs/2007.01162}{Tilt} gives weight proportional to $1/p_i$ within a question.
+\columnbreak
+\section*{Answering without a cue}
+Mean gained 12 square-print pairs and lost three relative to Plane. But the gain fell to just one passage when we required both answers in both prints (95\% interval $-2.75$ to 3.85 percentage points). Tilt gained three and lost six against Mean.
+
+Both fits together took 4,694 seconds on one RTX 4090 D. We kept Plane. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/whole-passage}{paired intervals} resample passages in these books.
+\end{multicols}

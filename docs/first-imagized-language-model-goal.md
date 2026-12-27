@@ -1,5 +1,13 @@
 # Imagized Language Model: Engineering Goal
 
+## What can a small visual reader do on its own?
+
+[Open the atlas](https://lachlan.lazying.art/EquiSymbol/eyes/) and ask for two script forms. The [247,430-parameter reader](../RadialSpacesLearning/evidence/stream-v1/point-and-read/) learns where to look and which forms to return. With two orders and two prints it succeeded on all 96 English subjects and 64 Chinese ones. The earlier system using a pretrained reader scored 34 and 56. Supplying the correct page raised both languages to 96. The model still quoted a wrong drawing 54 times after removal of the subject in Chinese. These failures all remain in the [browser test](../RadialSpacesLearning/evidence/stream-v1/atlas-browser/). Keep general questions on the existing model. A new visual pointer needs to recognize a missing subject and keep reading ordinary questions. Evaluate on unseen sentence frames, with the images and controls addressed before fitting.
+
+The [projection path](../RadialSpacesLearning/evidence/stream-v1/white-cuts/) preserved every pixel in 1,536 photographs and shortened 384 timed requests by a factor of 2.66. Use this option when only the complete photograph is required. It changes which regions are available for editing. The word detector and the identified fragments remain a separate test.
+
+For general visual language tasks, [new table lessons](../RadialSpacesLearning/evidence/stream-v1/local-lessons/) gave 252/384 exact answers against 250 before the lessons and 257 with the pretrained reader. The source interventions and the releases are retained. The [one-reader application](../RadialSpacesLearning/docs/one-reader.md) can load a course explicitly. It keeps the original reader as the default for ordinary questions.
+
 ## Which image should the reader see?
 
 The [glyph table](../RadialSpacesLearning/docs/glyph-page.md) now carries the original image as word regions and additional ink fragments. It restores the full raster using the visible streams, their positions and page dimensions. The photographed [examples](../RadialSpacesLearning/evidence/stream-v1/glyph-page/examples/) exercise typed, token, image and packet input, visible answer packets and a changed historical comparison. The component ablations on the whole collection remain separate.

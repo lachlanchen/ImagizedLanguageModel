@@ -1,0 +1,13 @@
+\pageheading{Chinese examination questions without choices}
+\displayfigure{Answers_without_choices.pdf}{Can reading transfer to another collection?}{\textbf{a}, Each question was printed in a grid and in proportional type. A pair requires both answers in one print. Four requires both pairs. Text gives the original language model the underlying words directly. \textbf{b}, Erasing a field leaves the other marks in place before the same spacing transform. \textbf{c}, A document contributes one observation to the comparison with the original visual reader. Ties include joint failures.}
+\begin{multicols}{2}
+\section*{Two questions from one examination}
+We took the reader chosen on novels and fixed it before asking any question from the \href{https://arxiv.org/abs/1904.09679v3}{C$^3$ examination collection}. We removed all answer choices. We kept two questions whose answers occurred at distinct places in the passage. This favours extraction. Published scores on the original choice task are incommensurable.
+
+Of 2,672 test documents, 93 qualified. Only 26 were dialogues. We screened for repeated passages and questions in earlier material. We cannot check the pretraining of the inherited model.
+\columnbreak
+\section*{Visible questions and typed questions}
+Plane gained 13 documents and lost one for all four answers. The change was $+12.9$ percentage points (95\% interval $+5.4$ to $+20.4$). For both proportional answers it also exceeded typed text by 12.9 points ($+4.3$ to $+22.6$). Those questions took 138 s compared with 57 s typed.
+
+Erasing either field left at most four answers right. We required both proportional answers on a quarter of the documents. Plane had 23 and needed 24, so the full claim fails. We score the \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/unseen-exams}{complete output} against the author's answer after removing whitespace. The intervals resample whole documents.
+\end{multicols}
