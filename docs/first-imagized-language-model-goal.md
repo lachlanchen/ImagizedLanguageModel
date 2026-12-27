@@ -1,5 +1,13 @@
 # Imagized Language Model: Engineering Goal
 
+## One visual reader with two answer spaces
+
+The [combined reader](../RadialSpacesLearning/evidence/stream-v1/united-reading/) uses one optical front end and one 85.84M state. A pair of endpoint scores can locate a continuous quotation or identify a complete alternative in the photograph. On repeated panels it answered both questions in both prints for 82 of 275 passages. Interleaving alone gave 77 and sequential learning 44. The gains over interleaving remain uncertain in both collections. The reader also selected 1,199 of 1,819 options in both prints. It missed the exam criterion on quotations. Use [Leaf](../RadialSpacesLearning/docs/leaf.md) as a research reader. Its first notice gives a correct time that changes to a wrong time on enlargement.
+
+[Compiled search](../RadialSpacesLearning/evidence/stream-v1/rapid-reading/) returned the original visible files and addresses for all enrolled photographs and erasures. Transfer with Direct execution answered 75 of 128 warm questions in 0.928 seconds against 75 in 99.837 seconds for Plane. This pooled timing ratio of 107.64 (100.68 to 114.28) includes four fewer correct answers on exams and four more on novels. The lower limit on novels falls below 100. No claim of a general hundredfold gain follows.
+
+We are testing [logic on printed alternatives](../RadialSpacesLearning/evidence/stream-v1/reading-cycle/protocol.md). Preserve source images, both printings, all three matched fits, every error and the training-only teacher comparison. Check free answers separately. A test that prints the right alternative on the page cannot establish the ability to compose it.
+
 ## Read at the centre and return the outline
 
 The [interval reader](../RadialSpacesLearning/evidence/stream-v1/whole-intervals/) sees 1,100 photographs of 275 Chinese passages. Across two questions and two prints it answered 75 complete pages, up from 45 for the older compact reader. The matched endpoint fit answered 73. The larger reader answered 62. A gain over the earlier course does not isolate a benefit of the new objective. Both the large reader and the interval reader answered 588 individual questions. The latter must also return the supplied strokes at the right position.

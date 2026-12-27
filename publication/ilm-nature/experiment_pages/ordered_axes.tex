@@ -1,0 +1,13 @@
+\pageheading{Which way does the text run?}
+\displayfigure{Which_way_does_the_text_run.pdf}{Choosing the direction of reading from a pair of scans}{\textbf{a}, Ridge and Axes count decisions to change the spacing. Changed counts alterations in the active image. Transposed counts positive decisions by Axes after transposition. \textbf{b}, Correct in both choice orders. Raw preserves spacing. Always changes it wherever the rule allows.}
+\begin{multicols}{2}
+\section*{A symmetry with a direction}
+A network reads two scans, along rows and columns. Presenting them in both orders gives two estimates of the spacing and two of the direction. We average the first pair and subtract the second. \href{https://github.com/lachlanchen/EquiSymbol/blob/main/research/formal/OrderedAxes.lean}{Transposing the page} now leaves spacing evidence unchanged and reverses direction. Only one orientation can pass both tests.
+
+We taught the network to bring its hidden states closer for clean and degraded pictures of the same page. It never saw an answer label.
+\columnbreak
+\section*{Changing the spacing}
+Each column of answer counts covers 512 questions. A text prompt gave 375 correct in both orders. The two-axis classifier has 5,498 coefficients. It changed 10 of 2,096 distinct natural scenes.
+
+Across the two grid conditions the gain over unchanged spacing was 1.37 percentage points (95\% interval $-1.07$ to $3.71$). The larger change on degraded pages was uncertain. The reader used 452,695 positions for the two grids, up from 360,208 without reflow. The result fails the accuracy criterion. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/ordered-axes}{paired comparison} uses the same model throughout and resamples questions within subjects.
+\end{multicols}

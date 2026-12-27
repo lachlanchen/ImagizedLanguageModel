@@ -1,0 +1,12 @@
+\pageheading{When the answer changes the question}
+\displayfigure{When_the_answer_changes_the_question.pdf}{A trade-off between sharing and answering}{\textbf{a}, Correct choices with complete ink in both fonts on C$^3$. Absent counts the subset whose answers do not occur in the passage. The last three columns remove all shared content, the question alone and the passage alone. \textbf{b}, The first two separately authored questions. Shared returns the correct day and an activity the library forbids on that day.}
+\begin{multicols}{2}
+\section*{Who can see the answer?}
+For each alternative, Full reads the question and passage again. Shared lets the alternatives read both but prevents information flowing back. It thus needs only one common state per layer. A \href{https://github.com/lachlanchen/EquiSymbol/blob/main/research/formal/BranchReading.lean}{projection argument} gives the same scores as duplicating that restricted computation. The choices agreed on all 3,636 completed images. Reversing the options changed three decisions. With two overflows this missed 99.9\% agreement.
+
+\columnbreak
+\section*{The price of sharing}
+Shared lost 7.64 percentage points to Full (95\% interval 5.21 to 10.09, resampling 1,353 documents). Among absent answers, seeing the passage still added 19.82 points to Shared (16.55 to 23.11).
+
+Both fits updated 78.36 million parameters on 9,857 questions. Shared took 190 s and Full 309 s for 7,395 steps each. On 128 warm calls the difference narrowed to 1.141 versus 1.221 s. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/branch-reading}{comparison} concerns 1,819 of 3,892 questions after layout and overlap exclusions. Prior exposure in the starting weights is unknown.
+\end{multicols}
