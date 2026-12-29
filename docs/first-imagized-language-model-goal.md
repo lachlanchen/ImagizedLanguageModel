@@ -1,5 +1,13 @@
 # Imagized Language Model: Engineering Goal
 
+## Reading a whole document and answering from its marks
+
+The [local application](../RadialSpacesLearning/docs/ilm-client.md) takes text, token identifiers, a glyph stream, a positioned page, a pasted passage or an original image. It can answer without a document. It can also return original marks with the page address for inspection. The [native extractor](../RadialSpacesLearning/evidence/stream-v1/document-eye/) can work alone on the CPU. The language companion uses local Qwen3-VL weights. Keep their roles clear in every measurement.
+
+On 256 Chinese screenshots the [reader selecting lines](../RadialSpacesLearning/evidence/stream-v1/reading-glance/) raised the companion's normalized matches from 20 to 46 at fixed resolution. On 320 further development questions [learning from the resulting images](../RadialSpacesLearning/evidence/stream-v1/mark-transfer/) raised mean ordered F1 from 0.424 to 0.512. The writer got 73 full answers, up from 66. The interval on the exact gain includes zero and mean time increased by 0.605 seconds. Leave the update optional. Moving a separate signal derived from the mark scores made little difference. There is no measured advantage from that extra input.
+
+The [historical series reader](../RadialSpacesLearning/evidence/stream-v1/book-history/) and [dictionary field reader](../RadialSpacesLearning/evidence/stream-v1/printed-fields/) preserve the original ink, including forms outside the character set. Retrieving a series of shapes and explaining an entry are separate tests. Check each against a particular page and test a page exchange. The next native writing comparison trains on when to continue along the visible sentence, when to jump and when to draw a mark from the learned bank. Test it on complete answers as well as marks. Keep the original and changed printings, caps and errors. A gain in conditional likelihood alone cannot establish a useful reader.
+
 ## One visual reader with two answer spaces
 
 The [combined reader](../RadialSpacesLearning/evidence/stream-v1/united-reading/) uses one optical front end and one 85.84M state. A pair of endpoint scores can locate a continuous quotation or identify a complete alternative in the photograph. On repeated panels it answered both questions in both prints for 82 of 275 passages. Interleaving alone gave 77 and sequential learning 44. The gains over interleaving remain uncertain in both collections. The reader also selected 1,199 of 1,819 options in both prints. It missed the exam criterion on quotations. Use [Leaf](../RadialSpacesLearning/docs/leaf.md) as a research reader. Its first notice gives a correct time that changes to a wrong time on enlargement.
