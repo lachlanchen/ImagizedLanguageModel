@@ -1,5 +1,13 @@
 # Imagized Language Model: Engineering Goal
 
+## What came from the right line?
+
+A valid sequence of glyphs can answer the wrong question. The [linked-position study](../RadialSpacesLearning/evidence/stream-v1/reading-bonds/) tested this on 725 repeated pictures. Learning whether adjacent marks belong together reduced the loss for labelled paths from 0.1501 to 0.0272 nats per position on Screen. The model still selected worse answers than the original Predict reader on average. The new decision rule comes close to the best expected F1 under its fitted distribution. The empirical result on that panel was 46.67% address F1 against 48.09% for Predict. Retain Predict.
+
+The [camera experiment](../RadialSpacesLearning/evidence/stream-v1/paper-margin/) separates lettering from geometry. On a further 96 Chinese articles a tighter crop preserved every chosen sequence and recovered ten more articles with all four locations right (25 to 35). The imagery changed with a pale outer border on many of these requests. Keep this option separate and verify original pixels through the running application.
+
+The [receipt action](../RadialSpacesLearning/docs/ilm-client.md#check-a-receipt-against-its-original-lines) makes this distinction inspectable on an everyday object. It supplies a transcription, an original crop and a position for each selected line. Missing money fields remain missing. The [transfer comparison](../RadialSpacesLearning/evidence/stream-v1/receipt-transfer/protocol.md) asks whether the pen can take more letters and train on partial evidence from a different collection. Of 394 additional numerical training totals, 268 occur repeatedly. The [code construction and gradient argument](../RadialSpacesLearning/evidence/stream-v1/receipt-transfer/derivation.md) specify exactly what the training target leaves unidentified. Test all released fields on the original pictures through the workspace with no manual cropping and check changed readings across devices.
+
 ## A single answer from the whole page
 
 The [31.6M reader](../RadialSpacesLearning/evidence/stream-v1/reading-windows/) compares every quotation of up to 96 marks with one empty answer across a passage of up to 4,096 marks. The [proof](../RadialSpacesLearning/evidence/stream-v1/reading-windows/partition.md) covers the seams between sections. Each of two fits used 162,549 questions and 26,339 updates from the same initial model. Their difference tests the cost of making independent local decisions during training.
