@@ -1,5 +1,11 @@
 # Imagized Language Model: Engineering Goal
 
+## When the letters are clear and the answer is still wrong
+
+On 128 further English passages, [refitting the camera](../RadialSpacesLearning/evidence/stream-v1/reading-reflow/) brought exact answers on clean English pages from 30 to 41, equalling the typed count. Visible edits fell from 1,457 to 139 and the new reader recovered all 3,497 clipped interword gaps. It still released too many guesses. Correct refusals fell from 73 to 71. Continue using Joint for passage queries with the score visible. Improve the judgment of whether a passage supports an answer and test it on other question groups, with no changes to this decision or these 508 passages. A separate 124 Chinese passages gave 85 exact answers and 100 correct refusals against 61 and 65 from the larger writer at 125 times the warm throughput. The English ratio was 74. These results concern extractive reading after domain training.
+
+The [receipt reader](../RadialSpacesLearning/docs/receipts.md) also runs in a clean CPU installation from versioned files. In the submodule run `python -m equisymbol.receipt`. It takes a picture or positioned glyphs. Across both forms, the saved batch and the interactive reader return the same original pixels on the [public example](../RadialSpacesLearning/evidence/stream-v1/receipt-transfer/portable.json). Inspect the line itself. The digits were correct for a discount that the reader called a tax. Compare training with incomplete or conflicting addresses on more vendors before changing the deployed reader.
+
 ## What came from the right line?
 
 A valid sequence of glyphs can answer the wrong question. The [linked-position study](../RadialSpacesLearning/evidence/stream-v1/reading-bonds/) tested this on 725 repeated pictures. Learning whether adjacent marks belong together reduced the loss for labelled paths from 0.1501 to 0.0272 nats per position on Screen. The model still selected worse answers than the original Predict reader on average. The new decision rule comes close to the best expected F1 under its fitted distribution. The empirical result on that panel was 46.67% address F1 against 48.09% for Predict. Retain Predict.
