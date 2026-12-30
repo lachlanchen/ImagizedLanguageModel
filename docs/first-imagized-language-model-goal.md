@@ -1,5 +1,15 @@
 # Imagized Language Model: Engineering Goal
 
+## Read the page and the question as pictures
+
+A visual reader with 32.17 million parameters now has a measured advantage on [short English screen questions](../RadialSpacesLearning/evidence/stream-v1/screen-energy/). Across 192 paragraphs with two questions and two layouts apiece, it answered 543 of 768 requests exactly and located the original ink for 518 of those answers. Given the same two pictures, Qwen3-VL-8B-Instruct answered 267 exactly and its 2B counterpart 134. All three lost every exact answer when given unrelated pages in 192 controls.
+
+Compared with the 8B reader, Lines gained 16.29 word F1 points and cut the time for 768 requests from 368.93 to 37.85 seconds and whole-board energy from 103.46 to 4.87 kJ with the models resident. The task rewards returning a short answer from a visible passage. These figures leave general conversation and sustained writing open. [Deferring uncertain answers](../RadialSpacesLearning/evidence/stream-v1/second-reader/) to 8B recovered 36 answers and lost 66.
+
+The next practical check is the [complete local service](../RadialSpacesLearning/evidence/stream-v1/passage-application/protocol.md), from the two original pictures through the saved glyphs and a second question. Preserve the returned marks separately from their predicted values. A user should be able to use either stream again. Keep a direct choice of task. [Predicting that choice from shared phrases](../RadialSpacesLearning/evidence/stream-v1/shared-phrases/) still loses answers in dialogue.
+
+For smaller alphabets, preserve dependence between the two learned coordinates. Making them independent [cost 23.45 more bits per line](../RadialSpacesLearning/evidence/stream-v1/coordinate-dependence/) without changing how many lines were read exactly. The immediate limit on using the compact Chinese reader is transfer between hands. Compare a fixed amount of practice on ordinary type with the same material in several hands, with and without predicting the representation of another view.
+
 ## A question can depend on evidence outside the first page
 
 A useful answer from a document should come with its original marks. The reader should say when it selected a learned reply and show what happens when the source page is taken away. It should take a typed or pictured question and accept the returned glyphs as input again. The first test of a replacement is better answers on real material under the same conditions.
