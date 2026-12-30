@@ -8,7 +8,15 @@ Compared with the 8B reader, Lines gained 16.29 word F1 points and cut the time 
 
 The next practical check is the [complete local service](../RadialSpacesLearning/evidence/stream-v1/passage-application/protocol.md), from the two original pictures through the saved glyphs and a second question. Preserve the returned marks separately from their predicted values. A user should be able to use either stream again. Keep a direct choice of task. [Predicting that choice from shared phrases](../RadialSpacesLearning/evidence/stream-v1/shared-phrases/) still loses answers in dialogue.
 
-For smaller alphabets, preserve dependence between the two learned coordinates. Making them independent [cost 23.45 more bits per line](../RadialSpacesLearning/evidence/stream-v1/coordinate-dependence/) without changing how many lines were read exactly. The immediate limit on using the compact Chinese reader is transfer between hands. Compare a fixed amount of practice on ordinary type with the same material in several hands, with and without predicting the representation of another view.
+For smaller alphabets, preserve dependence between the two learned coordinates. Making them independent [cost 23.45 more bits per line](../RadialSpacesLearning/evidence/stream-v1/coordinate-dependence/) without changing how many lines were read exactly. Continued practice with [varied Chinese hands](../RadialSpacesLearning/evidence/stream-v1/writing-hands/) raised exact answers from 16 to 73 of 512 compared with further practice in print. Predicting the representation of a printed line improved transcription but yielded 69 correct answers. The [ordered camera trial](../RadialSpacesLearning/evidence/stream-v1/reading-chain/protocol.md) asks whether surrounding marks can disambiguate a stroke on an unfamiliar page.
+
+## Give a reader evidence they can inspect
+
+A person checking a long record may want every name, even if some are uncertain. On [multi-answer development questions](../RadialSpacesLearning/evidence/stream-v1/reading-lists/) a change in decision alone raised part F1 from 46.29 to 52.71 points in English and 26.18 to 39.84 in Chinese. On 653 questions with no answer, correct empty returns fell from 531 to 499. Test the [two list views](../RadialSpacesLearning/evidence/stream-v1/list-application/protocol.md) in the same local application, with the original quotation and proposed reading still available independently. Retain ordinary single-answer reading for general questions.
+
+Keep a person in the review loop. [Looking for missing evidence](../RadialSpacesLearning/evidence/stream-v1/phrase-risk/) reduced automatic acceptances of unanswerable same-topic questions from 151 to six of 416, compared with the confidence of the selected phrase. On everyday pages the proposed check accepted 115 of 768 answers. Thirteen of those failed the wording or location requirement. The transfer and coverage criteria failed.
+
+For questions about a research paper, [measure which passages reach the writer](../RadialSpacesLearning/evidence/stream-v1/article-answers/protocol.md). Compare the local answer with and without the selected evidence and with a different passage. Keep selection, response quality, visible citations, language fluency and resource use as separate results.
 
 ## A question can depend on evidence outside the first page
 
