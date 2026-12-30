@@ -1,5 +1,20 @@
 # Imagized Language Model: Engineering Goal
 
+## Write an answer from what was read
+
+On 919 [English story questions](../RadialSpacesLearning/evidence/stream-v1/first-mark/), the 32.17M visual reader gave 310 exact replies. The adapted language writer gave 424 from its proposed spelling. Replacing the story while retaining the question cut that to 29. On 184 questions for which no single stretch could supply a complete reference, the compact Continue writer got two exact and the adapted writer got 16. These were repeated screen benchmarks. Retain every original mark and allow inspection of the reading.
+
+The larger calculation used the language part of Qwen3-VL-2B, without its image branch, 6.23M trainable parameters and the same compact reader. It wrote strips from 704 marks. The comparison retained 1.77B parameters. A [minimum-change correction](../RadialSpacesLearning/evidence/stream-v1/first-mark/law.md) from the visual forecast costs at most one extra bit on a whole stopped path when the two laws receive equal initial weight. This property did not prevent a decrease in greedy F1. Keep the compact reader for direct quotations.
+
+When one question applied to [two tellings of the same film](../RadialSpacesLearning/evidence/stream-v1/parallel-stories/), the adapted writer answered both exactly 33 times out of 106. Root did so 30 times. The F1 advantage on the second telling was 8.86 points [2.16, 15.64]. On the first it was 0.70 [−5.52, 6.98]. The [offline application](../RadialSpacesLearning/docs/story-reader.md) retains the input packets, output marks, elementary decisions and pointing reader's choice for inspection. Keep this writer experimental. Its observed advantage is limited to some kinds of stories.
+
+On [88 original research PDFs](../RadialSpacesLearning/evidence/stream-v1/paper-answers/) the companion saw only the regions selected by the optical search. On the second 44 papers, adding regions raised word F1 from 19.15 to 30.41. Only 12 of 149 replies were exact with even partial alignment to evidence for that answer. The paired lower limit on the gain was zero. Keep the multi-region option experimental on whole PDFs.
+
+Across [1,200 pictured follow-ups](../RadialSpacesLearning/evidence/stream-v1/photographed-turns/), changing how the system read the question accounted for most of the 1.54-point F1 gain. Independently, [keeping page coordinates and extracting the answer on demand](../RadialSpacesLearning/evidence/stream-v1/quick-reading/) reduced warm GPU time on 768 pictured English requests from 36.34 to 18.03 seconds. The application still pays for any complete glyph streams it returns. Count network time, serialization and cold load separately.
+
+
+The next qualification uses [real document and scene pictures](../RadialSpacesLearning/evidence/stream-v1/observed-pages/) through the application. Compare recognition, usable glyphs and answers on the same requests. For [shared training](../RadialSpacesLearning/evidence/stream-v1/reading-together/) test whether one set of weights can retain the direct reader’s evidence and the conversation reader’s ability to use earlier questions. Retain both original task choices while that comparison is open.
+
 ## Read the page and the question as pictures
 
 A visual reader with 32.17 million parameters now has a measured advantage on [short English screen questions](../RadialSpacesLearning/evidence/stream-v1/screen-energy/). Across 192 paragraphs with two questions and two layouts apiece, it answered 543 of 768 requests exactly and located the original ink for 518 of those answers. Given the same two pictures, Qwen3-VL-8B-Instruct answered 267 exactly and its 2B counterpart 134. All three lost every exact answer when given unrelated pages in 192 controls.
