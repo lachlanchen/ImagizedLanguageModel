@@ -1,5 +1,16 @@
 # Imagized Language Model: Engineering Goal
 
+## A question can depend on evidence outside the first page
+
+A useful answer from a document should come with its original marks. The reader should say when it selected a learned reply and show what happens when the source page is taken away. It should take a typed or pictured question and accept the returned glyphs as input again. The first test of a replacement is better answers on real material under the same conditions.
+
+* On 768 [English screen questions](../RadialSpacesLearning/evidence/stream-v1/stream-camera/), reading whole lines raised exact answers from 404 to 525. Changing the page left one exact reply. The small reader used no external language model. Check both the answers and the proposed cut positions at the desktop before offering the new camera.
+* [Two coordinates for one mark](../RadialSpacesLearning/evidence/stream-v1/paired-type/) reduced optical weights by 43.33%. The smaller camera gave 326 English and 170 Chinese exact answers against 330 and 168, each out of 512. It lost whole lines on a new Chinese face. Keep the trained comparison intact while testing transfer between styles. This saving concerns the camera alone.
+* With 350 questions over [2,238 typeset sheets](../RadialSpacesLearning/evidence/stream-v1/reading-volume/), choosing one sheet first gave 23 exact answers. Competition across all starts gave 68. A prior based on shared runs of marks gave 72, with no clear F1 advantage over 68. Test the simpler method on [other collections](../RadialSpacesLearning/evidence/stream-v1/wide-reading/protocol.md) before promotion. Check [page removal](../RadialSpacesLearning/evidence/stream-v1/without-page/protocol.md) against actual shortened documents. Preserve the original search for comparison.
+* For a [list of answers](../RadialSpacesLearning/evidence/stream-v1/answer-sets/), pooling alternative locations helped on English lists. The reader still missed most complete Chinese lists. Check whether a rule that rewards correct parts changes this behavior, keeping full-set agreement and partial credit separate.
+
+No task-specific reduction in parameters or latency establishes an advantage on general dialogue. Measure each camera, reader and companion at the same input boundary and include the tasks where they cannot supply an answer.
+
 ## How the next question changes where to look
 
 [Motion](../RadialSpacesLearning/evidence/stream-v1/turn-memory/) answered 7,983 questions on 500 printed English stories with 75.89 F1 and 68.23% exact agreement. On the 7,483 follow-ups, giving the reader the preceding question added 4.57 F1 points. Passing forward its distribution of attention to the printed marks added another 1.00 point. A [separate selection of evidence](../RadialSpacesLearning/evidence/stream-v1/marked-evidence/) lets the reader point to an explanation for a reply as short as *no*.
