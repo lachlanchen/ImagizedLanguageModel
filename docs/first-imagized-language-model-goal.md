@@ -1,5 +1,15 @@
 # Imagized Language Model: Engineering Goal
 
+## How the next question changes where to look
+
+[Motion](../RadialSpacesLearning/evidence/stream-v1/turn-memory/) answered 7,983 questions on 500 printed English stories with 75.89 F1 and 68.23% exact agreement. On the 7,483 follow-ups, giving the reader the preceding question added 4.57 F1 points. Passing forward its distribution of attention to the printed marks added another 1.00 point. A [separate selection of evidence](../RadialSpacesLearning/evidence/stream-v1/marked-evidence/) lets the reader point to an explanation for a reply as short as *no*.
+
+The operating mode still matters. [Choosing it from the page and the question](../RadialSpacesLearning/evidence/stream-v1/conditional-reading/) saved weight storage but lost 6.94 F1 points against using the appropriate reader for each of three collections, weighted equally. At a desk, give the reader the task. Do not infer the task from the origin or appearance of the page.
+
+The [trained visual index](../RadialSpacesLearning/evidence/stream-v1/scientific-reading/) found a supporting passage in its first five choices on 607 of 1,005 questions about 281 academic papers rendered with field boundaries. In only 36 cases did its first passage and short answer both agree with one annotation. Whole PDFs introduce a second problem. The model has to recover the passages before choosing among them. On [568 further pages](../RadialSpacesLearning/evidence/stream-v1/paper-links/), subtracting the score without direct links to the question gained seven passages in five but lost five first choices. It also lost five of 24 short replies overall on the three reference reports. Retain the original search and show the reader the source.
+
+Without a document the [ordinary conversation](../RadialSpacesLearning/evidence/stream-v1/open-questions/) uses an 8B companion. On 96 questions in English and two Chinese versions, recovering the exact input spelling did not make short factual replies reliable. The 192-decision limit interrupted 279 of 288 such answers. Keep hits on reference strings, complete answers, reading accuracy and cost separate in evaluating shorter responses.
+
 ## When the letters are clear and the answer is still wrong
 
 On 128 further English passages, [refitting the camera](../RadialSpacesLearning/evidence/stream-v1/reading-reflow/) brought exact answers on clean English pages from 30 to 41, equalling the typed count. Visible edits fell from 1,457 to 139 and the new reader recovered all 3,497 clipped interword gaps. It still released too many guesses. Correct refusals fell from 73 to 71. Continue using Joint for passage queries with the score visible. Improve the judgment of whether a passage supports an answer and test it on other question groups, with no changes to this decision or these 508 passages. A separate 124 Chinese passages gave 85 exact answers and 100 correct refusals against 61 and 65 from the larger writer at 125 times the warm throughput. The English ratio was 74. These results concern extractive reading after domain training.
