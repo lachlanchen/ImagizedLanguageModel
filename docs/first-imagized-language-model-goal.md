@@ -16,7 +16,13 @@ A person checking a long record may want every name, even if some are uncertain.
 
 Keep a person in the review loop. [Looking for missing evidence](../RadialSpacesLearning/evidence/stream-v1/phrase-risk/) reduced automatic acceptances of unanswerable same-topic questions from 151 to six of 416, compared with the confidence of the selected phrase. On everyday pages the proposed check accepted 115 of 768 answers. Thirteen of those failed the wording or location requirement. The transfer and coverage criteria failed.
 
-For questions about a research paper, [measure which passages reach the writer](../RadialSpacesLearning/evidence/stream-v1/article-answers/protocol.md). Compare the local answer with and without the selected evidence and with a different passage. Keep selection, response quality, visible citations, language fluency and resource use as separate results.
+For questions about research papers, the [five-field comparison](../RadialSpacesLearning/evidence/stream-v1/article-answers/) now supports offering the local Qwen3-VL 8B writer as an option. On all 1,005 previously scored QASPER development questions, Root alone gave 36 exact answers with a matching field. The companion with the same first field gave 56. Supplying up to five fields raised that count to 117 and raised answer F1 from 28.68 to 41.96. These fields were printed separately. One cited field can be insufficient evidence, and the companion matched only one of 146 free answers. Keep the native search results, reader and source images available independently.
+
+The [installed search](../RadialSpacesLearning/evidence/stream-v1/reading-installation/) opened all 117 pages of three actual reports outside the repository and reproduced the earlier 24 readings with their coordinates. Seven answers were exact with the right page ranked first. Check the companion again on complete PDFs through the public interface. Keep the matched answers, cost of opening a paper and steady-state question timings separate.
+
+## A writer that can move between several pieces of evidence
+
+A short quotation can be the right answer to a factual question. It often cannot explain why a character acts. The [next native comparison](../RadialSpacesLearning/evidence/stream-v1/continuing-ink/training.md) joins overlapping views of a story at the physical positions they own. Each writer may spell or copy individual marks. Only one learns when to continue a phrase. Its posterior retains every compatible address. Use the same 107,399 CoQA turns and 6,395 story questions in each fit. Keep all 1,935 evaluation questions, including 96 historical comparisons. Require both official splits to favour the new writer under the [registered tests](../RadialSpacesLearning/evidence/stream-v1/continuing-ink/protocol.md) before offering it in the application.
 
 ## A question can depend on evidence outside the first page
 
