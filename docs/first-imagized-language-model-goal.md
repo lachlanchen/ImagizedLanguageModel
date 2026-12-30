@@ -1,5 +1,15 @@
 # Imagized Language Model: Engineering Goal
 
+## Choose the evidence the answer needs
+
+A reader can now run in one [offline HTML file](../RadialSpacesLearning/evidence/stream-v1/portable-lines/). With no server it gave 544 exact answers to 768 pictured English passage questions, including 519 at the annotated location. The original GPU application scored 543 and 518. The paired F1 change was +0.05 points (95% interval −0.16 to +0.32). This tests portability on the same questions. On the workstation use `ilm-open --lines` to open the local reader. The original pixels remain available even for shapes without a name.
+
+An uncut picture can call for a quite different reader. On [160 original OCRBench v2 questions](../RadialSpacesLearning/evidence/stream-v1/observed-pages/) the whole-page option gave 105 complete matches and two with a different picture from the same collection. Guided reading gave 90 and saved 104 seconds. The standalone passage and field readers each gave at most two. The first two routes use Qwen3-VL-8B. The conversation writer often repeated an accepted string somewhere in its longer answer, an exploratory measure that includes denials, lists and guesses. Keep the modes visible to the person asking the question.
+
+On [96 MKQA questions in three language versions](../RadialSpacesLearning/evidence/stream-v1/answer-briefly/) the writer gave 30 whole answers after a short-answer instruction on the pictured question. With the same instruction and a verified reading of the typed glyph packet it gave 54. Four questions were correct in all three versions. An open question therefore needs a different test from a request for a passage in view.
+
+The next model decision concerns what the page contributes. Preserve the full [uncut scans](../RadialSpacesLearning/evidence/stream-v1/document-reading/), the prior [passage reader](../RadialSpacesLearning/evidence/stream-v1/screen-energy/) and the cost of locating their print. Require useful answers across both sources before recommending a shared reader. Test [complete customer reviews](../RadialSpacesLearning/evidence/stream-v1/customer-questions/) without assuming a purchase question has an answer. A refusal, an unreadable reply and a missed answer are separate outcomes.
+
 ## Write an answer from what was read
 
 On 919 [English story questions](../RadialSpacesLearning/evidence/stream-v1/first-mark/), the 32.17M visual reader gave 310 exact replies. The adapted language writer gave 424 from its proposed spelling. Replacing the story while retaining the question cut that to 29. On 184 questions for which no single stretch could supply a complete reference, the compact Continue writer got two exact and the adapted writer got 16. These were repeated screen benchmarks. Retain every original mark and allow inspection of the reading.
