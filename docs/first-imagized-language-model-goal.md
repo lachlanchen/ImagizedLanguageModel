@@ -1,5 +1,15 @@
 # Imagized Language Model: Engineering Goal
 
+## Use the answer as evidence
+
+The [local visual reader](../RadialSpacesLearning/docs/glyphs.md) accepts a typed page, a picture or a sequence of known and unknown marks. New questions can reuse marks emitted by an earlier answer. The independent reader can run on a CPU. Its [application checks](../RadialSpacesLearning/evidence/stream-v1/visual-desk/) include book drawings, questions about reports and repeated readings. The saved examples are observations on particular inputs. Measure generalization on complete held groups.
+
+In the pictured demonstration, four quoted quantities and one derived answer were correct. Reusing raw crops on their own lost one answer. The screenshot path uses both the crops and a proposed sequence. Keeping the same raw bytes does not ensure that the language reader sees the same input. A valid round trip must preserve both streams and recover the physical positions a reply cites.
+
+The [model comparison](../RadialSpacesLearning/evidence/stream-v1/answer-address/) used the same 231,446 real training questions twice per method. The input could be plain type or pictures of both fields. Keep both fitted readers and their fixed decisions. Preserve all of the original [review evidence](../RadialSpacesLearning/evidence/stream-v1/review-reading/) and [cyclone report trials](../RadialSpacesLearning/evidence/stream-v1/visual-desk/reports-result.md), including failures to select a phrase that the eye could read.
+
+The [paired stream test](../RadialSpacesLearning/evidence/stream-v1/paired-stream/protocol.md) compares exact reopening on all 13 earlier cyclone pages. A separate [long-page trial](../RadialSpacesLearning/evidence/stream-v1/article-views/protocol.md) trains the choice of a view with the same supervision as selection of an interval, then tests both readers on another season. The [refusal trial](../RadialSpacesLearning/evidence/stream-v1/paired-refusal/protocol.md) should improve the chance of retaining a supported reply while declining the unsupported question on the same passage. Keep the original readers as controls.
+
 ## Choose the evidence the answer needs
 
 A reader can now run in one [offline HTML file](../RadialSpacesLearning/evidence/stream-v1/portable-lines/). With no server it gave 544 exact answers to 768 pictured English passage questions, including 519 at the annotated location. The original GPU application scored 543 and 518. The paired F1 change was +0.05 points (95% interval −0.16 to +0.32). This tests portability on the same questions. On the workstation use `ilm-open --lines` to open the local reader. The original pixels remain available even for shapes without a name.

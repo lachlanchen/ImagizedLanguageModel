@@ -2,6 +2,18 @@
 
 [English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
 
+## Ask about a page, then reuse the answer
+
+**[Read a screenshot](https://lachlan.lazying.art/EquiSymbol/reading/camera.html)** · **[Inspect a calculation](https://lachlan.lazying.art/EquiSymbol/reading/calculation.html)** · [The model and local application](https://github.com/lachlanchen/EquiSymbol/tree/377d055f60bc60790c42ee4b2752bf4a05b41dfd/docs/glyphs.md) · [Python](https://github.com/lachlanchen/EquiSymbol/tree/377d055f60bc60790c42ee4b2752bf4a05b41dfd/docs/glyphs-cli.md)
+
+[![A page and question read from their pixels on the local CPU](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/377d055f60bc60790c42ee4b2752bf4a05b41dfd/evidence/stream-v1/visual-desk/screens/photos.png)](https://lachlan.lazying.art/EquiSymbol/reading/camera.html)
+
+Run `ilm-glyphs` on the training workstation. Type, paste a screenshot or choose a page in a PDF. Select a mark to inspect the original strokes. Download the reply as EQG to keep the drawings, their order and their boundaries. Both links above open saved readings, so you can inspect the answer with the model offline.
+
+Two of the questions about the receipt study returned **109** and **66**. We inserted their original glyphs between short labels. The numerical model chose both locations and subtraction. The result, **43**, is another strip that can be used on the next page. We chose these questions to show how to combine answers.
+
+On **383 pictured questions** from DROP, one new model returned **256 exact answers**, including 61 of the 70 target quantities absent from the page and question. It declined only 56 of 128 unsupported English questions in QuAC. The application keeps the separate readers. A new test on **2,140 questions about customer reviews** raised balanced accuracy from 40.26 to 60.73 after targeted training. On longer English reports the screen reader located only 9 of 26 answers exactly. [Training and evaluation](https://github.com/lachlanchen/EquiSymbol/tree/377d055f60bc60790c42ee4b2752bf4a05b41dfd/evidence/stream-v1/answer-address/) · [Replays and limitations](https://github.com/lachlanchen/EquiSymbol/tree/377d055f60bc60790c42ee4b2752bf4a05b41dfd/evidence/stream-v1/visual-desk/)
+
 ## A reader that can give the marks back
 
 **[Ask the character atlas](https://lachlan.lazying.art/EquiSymbol/eyes/?lang=en)** · **[中文试用](https://lachlan.lazying.art/EquiSymbol/eyes/)** · [Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html) · [Run the reader on one GPU](https://github.com/lachlanchen/EquiSymbol/blob/main/docs/one-reader.md) · [Check the scan results](https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-edition)
