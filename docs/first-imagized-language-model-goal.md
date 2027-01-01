@@ -2,6 +2,8 @@
 
 ## Use the answer as evidence
 
+[The two-page reader](../RadialSpacesLearning/evidence/stream-v1/two-readings/) takes one question and carries its first answer directly into its next visual input. Eight held requests reproduced the archived decisions on desktop and phone layouts, including errors. Two pictured examples also passed a separate file replay. [Paired practice](../RadialSpacesLearning/evidence/stream-v1/crossed-lessons/) improved complete answers from 83 to 108 out of 256. Swapping questions during practice gave 105 and no additional strict switches in aggregate. Keep Carry as an experimental option. Correct intermediate selections and correct final answers must be measured separately.
+
 The [local visual reader](../RadialSpacesLearning/docs/glyphs.md) accepts a typed page, a picture or a sequence of known and unknown marks. New questions can reuse marks emitted by an earlier answer. The independent reader can run on a CPU. Its [application checks](../RadialSpacesLearning/evidence/stream-v1/visual-desk/) include book drawings, questions about reports and repeated readings. The saved examples are observations on particular inputs. Measure generalization on complete held groups.
 
 In the pictured demonstration, four quoted quantities and one derived answer were correct. Reusing raw crops on their own lost one answer. The screenshot path uses both the crops and a proposed sequence. Keeping the same raw bytes does not ensure that the language reader sees the same input. A valid round trip must preserve both streams and recover the physical positions a reply cites.

@@ -4,6 +4,8 @@
 
 ## Ask about a page, then reuse the answer
 
+**[One question across two English pages](https://github.com/lachlanchen/EquiSymbol/tree/d25900021b499d45411758a522433de7502a27d3/evidence/stream-v1/two-readings)** · [See the original screen](RadialSpacesLearning/evidence/stream-v1/two-readings/reader/desktop/print0/second.png). Run `ilm-across` on the training workstation to inspect the intermediate glyphs. The experimental reader got both answers right on 83 of 256 pictured requests. Additional training brought that to 108, still below the majority required for deployment.
+
 **[Carry an answer to a second page](https://lachlan.lazying.art/EquiSymbol/reading/link.html?lang=en)** · [中文回放](https://lachlan.lazying.art/EquiSymbol/reading/link.html?lang=zh) · [Read a screenshot](https://lachlan.lazying.art/EquiSymbol/reading/camera.html) · [Inspect a calculation](https://lachlan.lazying.art/EquiSymbol/reading/calculation.html) · [Open a glyph file](https://lachlan.lazying.art/EquiSymbol/marks.html) · [Local readers, English and 中文](https://github.com/lachlanchen/EquiSymbol/tree/1bc14ae1fdda6752c6867411700bd73fe0fbfa2e/docs/reading.md) · [Python](https://github.com/lachlanchen/EquiSymbol/tree/1bc14ae1fdda6752c6867411700bd73fe0fbfa2e/docs/glyphs-cli.md)
 
 [![A page and question read from their pixels on the local CPU](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/1bc14ae1fdda6752c6867411700bd73fe0fbfa2e/evidence/stream-v1/visual-desk/screens/photos.png)](https://lachlan.lazying.art/EquiSymbol/reading/camera.html)
