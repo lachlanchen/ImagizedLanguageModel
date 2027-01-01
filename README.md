@@ -4,6 +4,16 @@
 
 ## Ask about a page, then reuse the answer
 
+**[Open EquiSymbol Read · 从原文中找答案](https://lachlan.lazying.art/EquiSymbol/read.html)** · [Offline copy, CLI and Python](RadialSpacesLearning/docs/read.md) · [Bilingual experiment](RadialSpacesLearning/evidence/stream-v1/open-reading/) · [Museum screenshots](RadialSpacesLearning/evidence/stream-v1/museum-screens/)
+
+Type a passage, show a picture or reopen a saved answer. Give the model a question in text or print. It returns a quotation in two layers. The first keeps the selected marks. The second shows the model’s reading. The browser runs both networks locally after a 52 MB download.
+
+With both inputs pictured, the reader matched the accepted answer on 202/256 English and 164/256 Chinese questions on held-out typeset passages. Replacing the page erased every exact match. On museum screenshots with typed questions it matched 11/16 English, 14/16 simplified Chinese and 10/16 traditional Chinese answers. These are questions whose answers appear in the passage. Check the highlight, especially for unfamiliar type.
+
+[![The browser highlights the morning meeting place in Chinese and shows both layers of the answer](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/7b87d7896898e58737684fd939acd103614cb29b/evidence/stream-v1/open-reading/examples/desktop-zh.png)](https://lachlan.lazying.art/EquiSymbol/read.html)
+
+### Work with local documents
+
 Open **EquiSymbol Visual Reader** or run `equisymbol` on the training workstation. Type or paste a passage, give it a picture, or reopen a glyph stream. Choose **Read only** to see the original shapes alongside the model’s reading. Save both layers, close the page and ask about it later. [Try the saved English and Chinese readings](https://github.com/lachlanchen/EquiSymbol/tree/6c4e6d1108f48aca776019f858c305edcc2465cc/evidence/stream-v1/reading-room) · [Command line and Python](RadialSpacesLearning/docs/glyphs-cli.md#turn-a-picture-into-a-reusable-glyph-stream).
 
 [![The visual reader shows the original picture, the proposed reading and a single mark in context](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/6c4e6d1108f48aca776019f858c305edcc2465cc/evidence/stream-v1/reading-room/reader/desktop/en-picture.png)](https://github.com/lachlanchen/EquiSymbol/tree/6c4e6d1108f48aca776019f858c305edcc2465cc/evidence/stream-v1/reading-room)
