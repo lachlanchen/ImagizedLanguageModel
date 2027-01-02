@@ -12,6 +12,14 @@ The [browser reader](https://github.com/lachlanchen/EquiSymbol/tree/dc211d1a425f
 
 [![A highlighted answer to a Traditional Chinese question with both sets of marks](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/coherent-reading/examples/desktop-tc.png)](https://lachlan.lazying.art/EquiSymbol/read-page.html)
 
+### Use a drawing in place of a word
+
+[Glyph Studio · 字形工作台](https://github.com/lachlanchen/EquiSymbol/blob/b484b347e80316a2e2a8f96f689c1df71e232a1d/docs/glyph-studio.md) accepts text, pictures, native IDs and saved glyphs. Open **EquiSymbol Glyph Studio** on the training workstation or run `ilm-unified`. The [local installation](https://github.com/lachlanchen/EquiSymbol/tree/b484b347e80316a2e2a8f96f689c1df71e232a1d/evidence/stream-v1/studio-port/) uses a 4B language body with trained visual readers and writing updates. It needs the workstation weights and a free GPU. The public reader above runs separately.
+
+In the [recorded example](https://github.com/lachlanchen/EquiSymbol/tree/b484b347e80316a2e2a8f96f689c1df71e232a1d/evidence/stream-v1/studio-ink/) the passage assigns a different drawing of 樊 to each gate. Reversing them changed the writer’s answer to the question about the north gate. Its [saved answer](https://github.com/lachlanchen/EquiSymbol/blob/b484b347e80316a2e2a8f96f689c1df71e232a1d/evidence/stream-v1/studio-ink/examples/desktop-unlisted-answer.eqr) preserves the actual pixels. The reader can use a sign without knowing its meaning.
+
+[![The writer returns a bronze form of 樊 from an illustrated notice](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/b484b347e80316a2e2a8f96f689c1df71e232a1d/evidence/stream-v1/studio-ink/examples/desktop-unlisted.png)](https://github.com/lachlanchen/EquiSymbol/blob/b484b347e80316a2e2a8f96f689c1df71e232a1d/docs/glyph-studio.md)
+
 ### Follow a quotation on the original picture
 
 On the training workstation, open **EquiSymbol Read and Write** or run `ilm-read-write`. A [trained quotation writer](https://github.com/lachlanchen/EquiSymbol/tree/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/answer-runs/) and a [translator](https://github.com/lachlanchen/EquiSymbol/tree/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/phrase-ink/) share a pretrained 4B body. A reply can trace back to more than one location. Switch between matches or [open the saved example](https://github.com/lachlanchen/EquiSymbol/tree/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/pictured-reading/). This edition uses local weights and a GPU. The public browser edition uses a smaller reader.
