@@ -4,13 +4,23 @@
 
 ## Ask about a page, then reuse the answer
 
-**[Open EquiSymbol Read · 从原文中找答案](https://lachlan.lazying.art/EquiSymbol/read.html)** · [Offline copy, CLI and Python](RadialSpacesLearning/docs/read.md) · [Bilingual experiment](RadialSpacesLearning/evidence/stream-v1/open-reading/) · [Museum screenshots](RadialSpacesLearning/evidence/stream-v1/museum-screens/)
+**[Open the reader · 从字形读懂一页](https://lachlan.lazying.art/EquiSymbol/read-page.html)** · [Offline, Python and command line](https://github.com/lachlanchen/EquiSymbol/blob/dc211d1a425fd3ffe0229ef84dddbb04b9509226/docs/read.md) · [Use the local 4B reader](https://github.com/lachlanchen/EquiSymbol/blob/dc211d1a425fd3ffe0229ef84dddbb04b9509226/docs/read-write.md) · [Try a Chinese character](https://lachlan.lazying.art/EquiSymbol/eyes/)
 
-Type a passage, show a picture or reopen a saved answer. Give the model a question in text or print. It returns a quotation in two layers. The first keeps the selected marks. The second shows the model’s reading. The browser runs both networks locally after a 52 MB download.
+Type a passage, drop in a picture or open a saved glyph stream. Ask a question in text or print. The camera keeps the original marks beside its proposed reading. Download the quotation to check those marks or use them as the next passage.
 
-With both inputs pictured, the reader matched the accepted answer on 202/256 English and 164/256 Chinese questions on held-out typeset passages. Replacing the page erased every exact match. On museum screenshots with typed questions it matched 11/16 English, 14/16 simplified Chinese and 10/16 traditional Chinese answers. These are questions whose answers appear in the passage. Check the highlight, especially for unfamiliar type.
+The [browser reader](https://github.com/lachlanchen/EquiSymbol/tree/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/coherent-reading/) answered 38 of 48 questions on museum screenshots and none on substituted pages. With both inputs pictured, it gave exact quotations on 204 of 256 English, 162 of 256 Simplified Chinese and 134 of 246 Traditional Chinese questions. These are development passages rendered for the comparison. The reader can return an irrelevant span. Check the original.
 
-[![The browser highlights the morning meeting place in Chinese and shows both layers of the answer](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/7b87d7896898e58737684fd939acd103614cb29b/evidence/stream-v1/open-reading/examples/desktop-zh.png)](https://lachlan.lazying.art/EquiSymbol/read.html)
+[![A highlighted answer to a Traditional Chinese question with both sets of marks](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/coherent-reading/examples/desktop-tc.png)](https://lachlan.lazying.art/EquiSymbol/read-page.html)
+
+### Follow a quotation on the original picture
+
+On the training workstation, open **EquiSymbol Read and Write** or run `ilm-read-write`. A [trained quotation writer](https://github.com/lachlanchen/EquiSymbol/tree/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/answer-runs/) and a [translator](https://github.com/lachlanchen/EquiSymbol/tree/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/phrase-ink/) share a pretrained 4B body. A reply can trace back to more than one location. Switch between matches or [open the saved example](https://github.com/lachlanchen/EquiSymbol/tree/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/pictured-reading/). This edition uses local weights and a GPU. The public browser edition uses a smaller reader.
+
+[![The reader locates the answer on a two-column programme](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/pictured-reading/examples/desktop-columns-map.png)](https://github.com/lachlanchen/EquiSymbol/tree/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/pictured-reading/examples/desktop-columns.png)
+
+Expanding the writer to all 10,120 shapes already recognized by its camera raised Traditional Chinese exact answers from 109 to **182 of 246**. On bilingual service listings, changing the reading order raised correctly located fields from 69 to 96 of 144. [Extending the alphabet](https://github.com/lachlanchen/EquiSymbol/tree/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/full-script/) recovered 21 more. The same reader found 143 of 144 fields given the text in reading order. Verify the highlighted field before using it.
+
+[Continued training on Chinese search questions](https://github.com/lachlanchen/EquiSymbol/tree/dc211d1a425fd3ffe0229ef84dddbb04b9509226/evidence/stream-v1/authentic-questions/) recovered four answers on a second set of 128 answerable questions. It lost 28 correct refusals on the 128 unsupported questions. The app keeps the first update.
 
 ### Work with local documents
 
